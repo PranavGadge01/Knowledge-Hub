@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
+import { site } from './config'
 import { pageUrl, seoPage, structuredData } from '../seo/metadata'
 
 export function usePageTitle() {
@@ -19,7 +20,7 @@ export function usePageTitle() {
     meta('name', 'description', page.description)
     meta('name', 'robots', page.noindex ? 'noindex, follow' : 'index, follow')
     for (const [key, value] of Object.entries({
-      'og:title': page.title, 'og:description': page.description, 'og:type': page.type, 'og:url': pageUrl(page.path),
+      'og:title': page.title, 'og:description': page.description, 'og:type': page.type, 'og:url': pageUrl(page.path), 'og:site_name': site.name,
     })) meta('property', key, value)
     meta('name', 'twitter:card', 'summary')
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')

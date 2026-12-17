@@ -28,4 +28,7 @@ for (const route of ['bookmarks', 'progress', 'search']) {
 }
 assert.ok((await readFile(path.join(dist, '404.html'), 'utf8')).includes('content="noindex, follow"'))
 assert.ok((await readFile(path.join(dist, 'robots.txt'), 'utf8')).includes(`${urls[0].origin}/sitemap.xml`))
+assert.ok((await readFile(path.join(dist, 'index.html'), 'utf8')).includes('"@type":"WebSite"'), 'Missing website identity')
+const llms = await readFile(path.join(dist, 'llms.txt'), 'utf8')
+assert.ok(llms.startsWith('# Knowledge Hub\n') && urls.every(url => llms.includes(`(${url.href})`)), 'Incomplete llms.txt')
 console.log(`Verified SEO output for ${urls.length} public pages.`)

@@ -11,7 +11,7 @@ const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
 const vite = await createServer({ server: { middlewareMode: true, watch: null }, appType: 'custom' })
 
 try {
-  const { publicPages, utilityPages, canonicalOrigin, pageUrl, structuredData, renderPage } =
+  const { publicPages, utilityPages, canonicalOrigin, pageUrl, structuredData, renderPage, site } =
     await vite.ssrLoadModule('/src/seo/prerender.tsx')
   const base = template
     .replace(/<title>[\s\S]*?<\/title>\s*/i, '')
@@ -46,6 +46,7 @@ try {
       tag('property', 'og:description', page.description),
       tag('property', 'og:type', page.type),
       tag('property', 'og:url', pageUrl(page.path)),
+      tag('property', 'og:site_name', site.name),
       tag('name', 'twitter:card', 'summary'),
     ]
     if (!page.noindex) tags.push(`<link rel="canonical" href="${escapeHtml(pageUrl(page.path))}" />`)
@@ -63,6 +64,12 @@ try {
   const urls = publicPages.map(page => `  <url><loc>${escapeHtml(pageUrl(page.path))}</loc></url>`).join('\n')
   await writeFile(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`)
   await writeFile(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${canonicalOrigin}/sitemap.xml\n`)
+  const links = pages => pages.map(page => `- [${page.title.replaceAll('[', '').replaceAll(']', '')}](${pageUrl(page.path)})`).join('\n')
+  await writeFile(path.join(dist, 'llms.txt'), [
+    `# ${site.name}`, '', '> A technical learning library with Java lessons, interactive diagrams, and practice.', '',
+    '## Library', '', links(publicPages.filter(page => page.type === 'website')), '',
+    '## Lessons and guides', '', links(publicPages.filter(page => page.type === 'article')), '',
+  ].join('\n'))
   const missing = { path: '/404', title: 'Page unavailable · Knowledge Hub', description: 'This page is unavailable.', type: 'website', noindex: true }
   await writeFile(path.join(dist, '404.html'), htmlFor(missing, '<main><h1>Page unavailable</h1><a href="/library">Open library</a></main>'))
   console.log(`Generated ${publicPages.length} public pages, ${utilityPages.length} private pages, sitemap and robots file.`)

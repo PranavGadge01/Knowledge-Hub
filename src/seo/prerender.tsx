@@ -5,6 +5,7 @@ import { App } from '../app/App'
 import { ProgressProvider } from '../progress/Provider'
 
 export { publicPages, utilityPages, canonicalOrigin, pageUrl, structuredData } from './metadata'
+export { site } from '../app/config'
 
 export async function renderPage(path: string): Promise<string> {
   let error: unknown

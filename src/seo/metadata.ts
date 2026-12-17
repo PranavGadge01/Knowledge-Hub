@@ -23,7 +23,7 @@ export const pageUrl = (path: string) => new URL(path, canonicalOrigin).href
 const branded = (title: string) => `${title} · ${site.name}`
 
 export const publicPages: SeoPage[] = [
-  { path: '/', title: site.name, description: site.description, type: 'website' },
+  { path: '/', title: 'Knowledge Hub | Java Master Notes, Diagrams & Practice', description: 'Explore Java Master Notes with detailed lessons, interactive diagrams, quizzes, and hands-on practice covering core and advanced Java topics.', type: 'website' },
   { path: '/library', title: branded('Library'), description: 'Browse the Knowledge Hub technical library, Java subjects, chapters and learning resources.', type: 'website' },
   ...subjects.flatMap(subject => [
     { path: subjectPath(subject.id), title: branded(subject.name), description: subject.description, type: 'website' as const },
@@ -49,6 +49,13 @@ export function seoPage(pathname: string): SeoPage {
 export function structuredData(page: SeoPage) {
   if (page.noindex) return null
   const url = pageUrl(page.path)
+  if (page.path === '/') return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'WebSite', '@id': `${url}#website`, name: site.name, url },
+      { '@type': 'WebPage', '@id': `${url}#webpage`, name: page.title, description: page.description, url, isPartOf: { '@id': `${url}#website` } },
+    ],
+  }
   return page.type === 'article'
     ? { '@context': 'https://schema.org', '@type': 'LearningResource', name: page.title.replace(` · ${site.name}`, ''), description: page.description, url, learningResourceType: 'Lesson' }
     : { '@context': 'https://schema.org', '@type': 'WebPage', name: page.title, description: page.description, url }
