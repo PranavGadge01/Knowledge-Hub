@@ -1,0 +1,60 @@
+This is a classical concurrency problem and an important foundation for application workers, messaging systems and request processing.
+
+A producer generates data.
+
+A consumer processes data. A shared buffer allows both sides to operate without needing to execute at exactly the same speed.
+
+<Flow steps={['Producer generates jobs', 'Bounded FIFO queue stores Job A, Job B and Job C', 'Consumer removes and processes jobs']} />
+
+The producer waits if the buffer is full; the consumer waits if it is empty.
+
+#### 9.13.1 Build a bounded buffer using wait() and notifyAll()
+
+ProducerConsumerDemo.java
+
+Expected output under ordinary uninterrupted execution:
+
+Internal working
+
+When the buffer is full, the producer waits, releasing the buffer's monitor.
+
+When the consumer removes an element, it notifies waiting threads.
+
+The producer eventually reacquires the monitor, verifies that space is available and inserts the next item.
+
+When the buffer is empty, the consumer waits until an applicable state change allows it to continue.
+
+The demonstration assumes both workers produce and consume exactly five items without external cancellation. A production implementation needs a coordinated shutdown policy so that interruption or early failure of one worker cannot leave the other waiting indefinitely.
+
+The working bounded-buffer lab lets you change capacity, offer values and poll the FIFO queue. Each click models an attempted operation. Actual waiting threads resume when the required conditions are satisfied; the browser lab does not create those waiting threads.
+
+#### 9.13.2 Modern solution — BlockingQueue
+
+We normally do not need to manually implement the wait-notify buffer.
+
+Java already provides BlockingQueue implementations.
+
+| Operation | Throws on failure | Immediate special value | Wait indefinitely | Wait with timeout |
+| --- | --- | --- | --- | --- |
+| Insert | add() | offer() | put() | offer(e, time, unit) |
+| Remove | remove() | poll() | take() | poll(time, unit) |
+
+For a bounded queue, put() waits when there is no available capacity.
+
+take() waits when no item is available.
+
+Complete BlockingQueue program
+
+Expected output under ordinary uninterrupted execution:
+
+The DONE value is a simple termination signal, also called a poison pill.
+
+In production, a termination signal should not be confused with valid customer data. With multiple consumers, the shutdown policy must ensure that every worker can terminate.
+
+A poison pill alone also does not solve every failure or interruption scenario.
+
+## Interactive experiment
+
+<JavaNextLab chapter={9} id="bounded-buffer" />
+
+<Download id="reconstructed-concurrency" />

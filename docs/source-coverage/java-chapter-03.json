@@ -1,0 +1,4857 @@
+{
+  "schemaVersion": 1,
+  "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+  "sourcePath": "sources/ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+  "sha256": "5731507d12fd7dc1df8e2deba8505efc8b4453475c32d78d52e32840339d2161",
+  "pageCount": 175,
+  "pages": [
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 1,
+      "description": "Export cover, timestamp, conversation URL and export index.",
+      "contentTypes": [
+        "export metadata"
+      ],
+      "destinations": [],
+      "treatment": [
+        "Excluded export metadata"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 2,
+      "description": "Chapter title and volume, plus the opening request, timer and activity log.",
+      "contentTypes": [
+        "chapter material",
+        "export metadata"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "Chapter introduction and contents",
+          "anchor": null
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Excluded export metadata"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 3,
+      "description": "Four OOP pillars, connections to Chapters 1–2 and enterprise design, and start of the original-notes integration table.",
+      "contentTypes": [
+        "chapter material",
+        "diagram or illustration",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "Chapter introduction and contents",
+          "anchor": null
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated visual"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": "Figure pillars is represented in the chapter or its roadmap.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 4,
+      "description": "Source-integration table continues. The original static-method, abstract-class and constructor-order doubts are identified, followed by roadmap entries 3.1–3.7.",
+      "contentTypes": [
+        "chapter material",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "Chapter introduction and contents",
+          "anchor": null
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "Roadmap entries use the chapter’s generated table of contents and stable anchors.",
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 5,
+      "description": "Roadmap entries 3.8–3.24, followed by the college management example and the first procedural arrays.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "Chapter introduction and contents",
+          "anchor": null
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.1",
+          "anchor": "section-3-1"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "Roadmap entries use the chapter’s generated table of contents and stable anchors.",
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 6,
+      "description": "Procedural example continues with marks and separate functions. The comparison diagram contrasts related state and behavior in one Student with independent procedural data and functions.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "diagram or illustration"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.1",
+          "anchor": "section-3-1"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated visual"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": "Figure procedural-oop is represented in the chapter or its roadmap.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 7,
+      "description": "State, behavior and identity table. Encapsulation, abstraction, inheritance and polymorphism illustrations and explanations.",
+      "contentTypes": [
+        "chapter material",
+        "diagram or illustration",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.1",
+          "anchor": "section-3-1"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated visual"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": "Figure oop-examples is represented in the chapter or its roadmap.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 8,
+      "description": "The payment illustration concludes the four pillars. The Student blueprint and independent instances introduce classes and objects.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "diagram or illustration"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.1",
+          "anchor": "section-3-1"
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.2",
+          "anchor": "section-3-2"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated visual"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": "Figure blueprint is represented in the chapter or its roadmap. Figure oop-examples is represented in the chapter or its roadmap.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 9,
+      "description": "Student class syntax, fields and method table. Object instantiation, independent state and the start of StudentDemo.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.2",
+          "anchor": "section-3-2"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 10,
+      "description": "StudentDemo continues through two independent objects and their outputs. The class–object comparison begins.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.2",
+          "anchor": "section-3-2"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 11,
+      "description": "Class–object comparison ends. Runtime class metadata versus instance state and shared method implementations lead into the object-creation statement breakdown.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "diagram or illustration",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.2",
+          "anchor": "section-3-2"
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.3",
+          "anchor": "section-3-3"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated visual"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": "Figure creation-statement is represented in the chapter or its roadmap.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 12,
+      "description": "Class availability, allocation and field defaults, constructor execution, reference assignment and logical stack/heap diagram. JVM allocation optimization caveat.",
+      "contentTypes": [
+        "chapter material",
+        "diagram or illustration"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.3",
+          "anchor": "section-3-3"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated visual"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": "Figure stack-heap is represented in the chapter or its roadmap.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 13,
+      "description": "Declaration, null and allocation statements. Object identity and aliasing experiment begins with Amit and shared references.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "interactive simulation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.3",
+          "anchor": "section-3-3"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Reconstructed"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": "The PDF preserved the initial view and visible controls. Its original interactive implementation and hidden states were unavailable.",
+      "reconstruction": "The object-identity browser experiment reproduces the visible scenario and models additional control states.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 14,
+      "description": "Aliasing experiment concludes with the reset/help text. Constructor motivation, declaration rules and initialization purpose introduce 3.4.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "interactive simulation",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.3",
+          "anchor": "section-3-3"
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.4",
+          "anchor": "section-3-4"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Reconstructed"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": "The PDF preserved the initial view and visible controls. Its original interactive implementation and hidden states were unavailable.",
+      "reconstruction": "The object-identity browser experiment reproduces the visible scenario and models additional control states.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 15,
+      "description": "Constructor rules table, explicit no-argument example and expected output. Introduction to compiler-supplied default constructors.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.4",
+          "anchor": "section-3-4"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 16,
+      "description": "Default versus no-argument constructor distinction and default field value. First half of ParameterizedDemo.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.4",
+          "anchor": "section-3-4"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 17,
+      "description": "ParameterizedDemo completes with Amit and Neha output. Parameter values initialize each object separately.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.4",
+          "anchor": "section-3-4"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 18,
+      "description": "Constructor argument-to-field diagram. Lost implicit constructor after an explicit declaration, and the start of overloads.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "diagram or illustration"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.4",
+          "anchor": "section-3-4"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated visual"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": "Figure constructor-fields is represented in the chapter or its roadmap.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 19,
+      "description": "Three Student overloads and initialized defaults. Constructor-selection experiment opens with the available signatures and roll-number control.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "interactive simulation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.4",
+          "anchor": "section-3-4"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Reconstructed"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": "The PDF preserved the initial view and visible controls. Its original interactive implementation and hidden states were unavailable.",
+      "reconstruction": "The constructor-selection browser experiment reproduces the visible scenario and models additional control states.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 20,
+      "description": "Constructor-selection name, invocation and result. Constructor-versus-method table, constructor restrictions and void-return mistake.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "interactive simulation",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.4",
+          "anchor": "section-3-4"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Reconstructed"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": "The PDF preserved the initial view and visible controls. Its original interactive implementation and hidden states were unavailable.",
+      "reconstruction": "The constructor-selection browser experiment reproduces the visible scenario and models additional control states.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 21,
+      "description": "Explanation of why void Student() is an ordinary method. The current-object this reference and constructor shadowing mistake follow.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.4",
+          "anchor": "section-3-4"
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.5",
+          "anchor": "section-3-5"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 22,
+      "description": "Field-versus-parameter diagram. this qualifies a field, calls instance methods and starts the example of passing the current object.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "diagram or illustration"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.5",
+          "anchor": "section-3-5"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated visual",
+        "Enhanced"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": "Figure this-shadowing is represented in the chapter or its roadmap.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": [
+        "Toggle the field assignment and inspect the resulting value."
+      ]
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 23,
+      "description": "Returning this for fluent Student setters and method chaining. Spring Security connection and this(...) as constructor invocation.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.5",
+          "anchor": "section-3-5"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 24,
+      "description": "Static context has no implicit instance. Same-class delegation and the start of ChainDemo.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.5",
+          "anchor": "section-3-5"
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.6",
+          "anchor": "section-3-6"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 25,
+      "description": "ChainDemo completes, including output order and delegation back to the calling constructor.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.6",
+          "anchor": "section-3-6"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 26,
+      "description": "Same-class chaining flow. Explicit and implicit superclass delegation with the start of ParentChildDemo.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "diagram or illustration"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.6",
+          "anchor": "section-3-6"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated visual"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": "Figure chaining is represented in the chapter or its roadmap.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 27,
+      "description": "ParentChildDemo output, original doubt about which constructor runs first, and implicit super() example.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.6",
+          "anchor": "section-3-6"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 28,
+      "description": "Implicit super() with an accessible constructor, failing missing no-argument constructor, and explicit parameterized repair.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.6",
+          "anchor": "section-3-6"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 29,
+      "description": "Recursive chaining restriction and Java 17 version context. InitializationDemo begins with Parent initialization and fields.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.6",
+          "anchor": "section-3-6"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 30,
+      "description": "InitializationDemo concludes with first- and second-object output. The source initialization timeline begins.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "interactive simulation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.6",
+          "anchor": "section-3-6"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Reconstructed"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": "The PDF preserved the initial view and visible controls. Its original interactive implementation and hidden states were unavailable.",
+      "reconstruction": "The initialization-order browser experiment reproduces the visible scenario and models additional control states.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 31,
+      "description": "Initialization timeline continues. One Child object includes Parent- and Child-declared fields. Copying then introduces shallow versus deep state.",
+      "contentTypes": [
+        "chapter material",
+        "diagram or illustration",
+        "interactive simulation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.6",
+          "anchor": "section-3-6"
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.7",
+          "anchor": "section-3-7"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated visual",
+        "Reconstructed"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": "The PDF preserved the initial view and visible controls. Its original interactive implementation and hidden states were unavailable.",
+      "reconstruction": "Figure child-state is represented in the chapter or its roadmap. The initialization-order browser experiment reproduces the visible scenario and models additional control states.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 32,
+      "description": "User-defined copy constructor and CopyDemo, including Ram/Rahul and separately allocated Student instances.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.7",
+          "anchor": "section-3-7"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 33,
+      "description": "CopyDemo output and immutable String handling. Shallow copy and shared marks array begin.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.7",
+          "anchor": "section-3-7"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 34,
+      "description": "Shallow copy changes the original array and prints 100. Cloning that mutable array protects the original. Copy visualizer begins.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "interactive simulation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.7",
+          "anchor": "section-3-7"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Reconstructed"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": "The PDF preserved the initial view and visible controls. Its original interactive implementation and hidden states were unavailable.",
+      "reconstruction": "The object-copying browser experiment reproduces the visible scenario and models additional control states.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 35,
+      "description": "Visual proof of shared and cloned marks arrays, assignment/shallow/deep comparison, and deep-copy boundaries including nested arrays.",
+      "contentTypes": [
+        "chapter material",
+        "interactive simulation",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.7",
+          "anchor": "section-3-7"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Reconstructed"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": "The PDF preserved the initial view and visible controls. Its original interactive implementation and hidden states were unavailable.",
+      "reconstruction": "The object-copying browser experiment reproduces the visible scenario and models additional control states.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 36,
+      "description": "Shared entity caveat completes object copying. Static class-associated values, the shared college example and static counters begin.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.7",
+          "anchor": "section-3-7"
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.8",
+          "anchor": "section-3-8"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 37,
+      "description": "Student construction counter code and output. The source six-slot counter experiment begins.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "interactive simulation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.8",
+          "anchor": "section-3-8"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Reconstructed"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": "The PDF preserved the initial view and visible controls. Its original interactive implementation and hidden states were unavailable.",
+      "reconstruction": "The static-counter browser experiment reproduces the visible scenario and models additional control states.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 38,
+      "description": "Counter shows the shared field and six slots. Thread-safety caveat for count++, static methods, and Math examples.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "interactive simulation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.8",
+          "anchor": "section-3-8"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Reconstructed"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": "The PDF preserved the initial view and visible controls. Its original interactive implementation and hidden states were unavailable.",
+      "reconstruction": "The static-counter browser experiment reproduces the visible scenario and models additional control states.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 39,
+      "description": "StaticBlockDemo and output. Static nested classes enter through NestedDemo.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.8",
+          "anchor": "section-3-8"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 40,
+      "description": "NestedDemo output, Jav.var, the temp inner-class example and Java 16+ static declaration rules. Static inheritance question follows.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.8",
+          "anchor": "section-3-8"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 41,
+      "description": "StaticInheritanceDemo shows inherited static field, method and shared field changes, with outputs.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.8",
+          "anchor": "section-3-8"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 42,
+      "description": "Static method and field hiding distinction, HotSpot class mirrors and Metaspace qualification. final comparison and basic declaration.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "diagram or illustration"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.8",
+          "anchor": "section-3-8"
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.9",
+          "anchor": "section-3-9"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated visual"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": "Figure final is represented in the chapter or its roadmap.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 43,
+      "description": "Blank final fields, constructor assignment, static final constants, compile-time constants and final methods.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.9",
+          "anchor": "section-3-9"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 44,
+      "description": "Final classes, final references to mutable collections and the String example. Access categories begin.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.9",
+          "anchor": "section-3-9"
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.10",
+          "anchor": "section-3-10"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 45,
+      "description": "Access-level nesting diagram, access matrix and nested class/module accessibility caveats.",
+      "contentTypes": [
+        "chapter material",
+        "diagram or illustration",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.10",
+          "anchor": "section-3-10"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated visual"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": "Figure access is represented in the chapter or its roadmap.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 46,
+      "description": "Top-level class restrictions and cross-package source tree. Def1 declares all four member access levels.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.10",
+          "anchor": "section-3-10"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 47,
+      "description": "Def3 and Def4 illustrate unrelated and subclass access across packages, plus compile setup.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.10",
+          "anchor": "section-3-10"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 48,
+      "description": "Compile and run commands and Def3/Def4 outputs. Protected access with Child and Parent-typed qualifiers.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.10",
+          "anchor": "section-3-10"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 49,
+      "description": "Protected qualifier example concludes, interactive access matrix, and encapsulation introduction with account invariants.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "interactive simulation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.10",
+          "anchor": "section-3-10"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Reconstructed"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": "The PDF preserved the initial view and visible controls. Its original interactive implementation and hidden states were unavailable.",
+      "reconstruction": "The access-checker browser experiment reproduces the visible scenario and models additional control states.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 50,
+      "description": "EncapsulationDemo begins by rejecting a negative opening balance and invalid deposits, using Math.addExact.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.10",
+          "anchor": "section-3-10"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 51,
+      "description": "EncapsulationDemo finishes with controlled withdrawals, balance reads, and expected outputs.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.10",
+          "anchor": "section-3-10"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 52,
+      "description": "BankAccount operation diagram and encapsulation lab with ₹1,000 opening balance and ₹500 starting amount.",
+      "contentTypes": [
+        "chapter material",
+        "diagram or illustration",
+        "interactive simulation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.10",
+          "anchor": "section-3-10"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated visual",
+        "Reconstructed"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": "The PDF preserved the initial view and visible controls. Its original interactive implementation and hidden states were unavailable.",
+      "reconstruction": "Figure bank-encapsulation is represented in the chapter or its roadmap. The bank-account browser experiment reproduces the visible scenario and models additional control states.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 53,
+      "description": "Why unrestricted setters defeat encapsulation. Immutable StudentIdentity introduces final fields, validation and read access.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.10",
+          "anchor": "section-3-10"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 54,
+      "description": "StudentIdentity concludes with defensive copying and immutable DTOs. Inheritance motivates reusing Person state and behavior.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.10",
+          "anchor": "section-3-10"
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.11",
+          "anchor": "section-3-11"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 55,
+      "description": "Person, Student and Teacher model plus Parent and Child example, with the first half of InheritanceDemo.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.11",
+          "anchor": "section-3-11"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 56,
+      "description": "InheritanceDemo and output, then IS-A subtype examples and the Car/Engine contrast.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.11",
+          "anchor": "section-3-11"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 57,
+      "description": "Inheritance diagrams for single, multilevel, hierarchical and invalid multiple class inheritance. HAS-A context and inherited-member rules begin.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "diagram or illustration"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.11",
+          "anchor": "section-3-11"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated visual",
+        "Corrected visual notation"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": "Figure inheritance-types is represented in the chapter or its roadmap.",
+      "consolidation": null,
+      "corrections": [
+        "UML relation directions and markers are explicit where applicable. See the visual inventory."
+      ],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 58,
+      "description": "Inherited-member table, package-private correction and original private Parent-state doubt with controlled getter.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.11",
+          "anchor": "section-3-11"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 59,
+      "description": "Parent private-state example concludes. Hypothetical class diamond raises method and state questions, followed by Java’s one-superclass choice.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "diagram or illustration"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.11",
+          "anchor": "section-3-11"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated visual",
+        "Corrected visual notation"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": "Figure inheritance-diamond is represented in the chapter or its roadmap.",
+      "consolidation": null,
+      "corrections": [
+        "UML relation directions and markers are explicit where applicable. See the visual inventory."
+      ],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 60,
+      "description": "The super keyword and SuperFieldDemo begin, selecting Child and Parent fields within one object.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.11",
+          "anchor": "section-3-11"
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.12",
+          "anchor": "section-3-12"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 61,
+      "description": "SuperFieldDemo outputs 20, 20, 10. SuperMethodDemo calls a parent implementation and adds specialized behavior.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.12",
+          "anchor": "section-3-12"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 62,
+      "description": "SuperMethodDemo output, Person/Student superclass constructor example, and start of this-versus-super comparison.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.12",
+          "anchor": "section-3-12"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 63,
+      "description": "this-versus-super comparison ends. Overloading misconception, same-name signatures and start of OverloadingDemo.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.12",
+          "anchor": "section-3-12"
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.13",
+          "anchor": "section-3-13"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 64,
+      "description": "Calculator overloads and all calls and outputs in OverloadingDemo.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.13",
+          "anchor": "section-3-13"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 65,
+      "description": "Overload-selection diagram, compile-time selection, and first half of InheritedOverloadDemo.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "diagram or illustration"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.13",
+          "anchor": "section-3-13"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated visual"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": "Figure overloads is represented in the chapter or its roadmap.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 66,
+      "description": "InheritedOverloadDemo completion. Valid signature differences, invalid return-only changes, and widening/boxing/varargs example begins.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.13",
+          "anchor": "section-3-13"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 67,
+      "description": "Overload phases and most-specific selection. Overriding begins with correction of the earlier same-class misconception.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.13",
+          "anchor": "section-3-13"
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.14",
+          "anchor": "section-3-14"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 68,
+      "description": "OverridingDemo starts with Animal, Dog and Cat sound implementations.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.14",
+          "anchor": "section-3-14"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 69,
+      "description": "OverridingDemo output, Animal hierarchy and override rules table opening.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "diagram or illustration",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.14",
+          "anchor": "section-3-14"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated visual",
+        "Corrected visual notation"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": "Figure animal-hierarchy is represented in the chapter or its roadmap.",
+      "consolidation": null,
+      "corrections": [
+        "UML relation directions and markers are explicit where applicable. See the visual inventory."
+      ],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 70,
+      "description": "Override rules table concludes. Correct and invalid @Override examples and covariant factory return begin.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "official references",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.14",
+          "anchor": "section-3-14"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 71,
+      "description": "Covariant factory example and invalid primitive replacement. Reduced access example.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.14",
+          "anchor": "section-3-14"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 72,
+      "description": "Public contract explanation, private method non-overriding example, and static method hiding begins.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.14",
+          "anchor": "section-3-14"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 73,
+      "description": "HidingDemo and output, guidance to qualify static methods with class names, and field-hiding example begins.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.14",
+          "anchor": "section-3-14"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 74,
+      "description": "FieldHidingDemo outputs 10 and 20. Start of overloading, overriding and hiding comparison.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.14",
+          "anchor": "section-3-14"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 75,
+      "description": "Comparison of selection and return types concludes. Polymorphism terminology, parametric preview and runtime dispatch introduction.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "diagram or illustration",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.14",
+          "anchor": "section-3-14"
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.15",
+          "anchor": "section-3-15"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated visual"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": "Figure polymorphism is represented in the chapter or its roadmap.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 76,
+      "description": "Dynamic dispatch diagram and Animal-to-Dog invocation. Introduction to a member available only on Dog.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "diagram or illustration"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.15",
+          "anchor": "section-3-15"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated visual"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": "Figure dispatch is represented in the chapter or its roadmap.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 77,
+      "description": "Dog sound and fetch example, valid and invalid calls through Animal, compile-time/runtime mental model, and dispatch experiment controls.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "interactive simulation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.15",
+          "anchor": "section-3-15"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Reconstructed"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": "The PDF preserved the initial view and visible controls. Its original interactive implementation and hidden states were unavailable.",
+      "reconstruction": "The dynamic-dispatch browser experiment reproduces the visible scenario and models additional control states.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": [
+        "A standalone DispatchFixture demonstrates the three modeled member accesses with Java 17-compatible bytecode."
+      ]
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 78,
+      "description": "Dispatch experiment diagram, generated code and console. Bytecode sequence starts with new, dup, invokespecial and astore_1.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "interactive simulation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.15",
+          "anchor": "section-3-15"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Reconstructed"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": "The PDF preserved the initial view and visible controls. Its original interactive implementation and hidden states were unavailable.",
+      "reconstruction": "The dynamic-dispatch browser experiment reproduces the visible scenario and models additional control states.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": [
+        "A standalone DispatchFixture demonstrates the three modeled member accesses with Java 17-compatible bytecode."
+      ]
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 79,
+      "description": "Bytecode sequence concludes with aload_1 and invokevirtual. Instruction reference table, optimization caveat and polymorphic array.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.15",
+          "anchor": "section-3-15"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 80,
+      "description": "Polymorphic array output, Strategy connection and opening of CombinedDemo.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.15",
+          "anchor": "section-3-15"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 81,
+      "description": "CombinedDemo output, and compile-time overload selection versus runtime override. Casting section begins.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "official references"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.15",
+          "anchor": "section-3-15"
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.16",
+          "anchor": "section-3-16"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 82,
+      "description": "Upcasting diagram, unchanged object identity, downcasting, and the start of unsafe cast example.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "diagram or illustration"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.16",
+          "anchor": "section-3-16"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated visual"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": "Figure upcasting is represented in the chapter or its roadmap.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 83,
+      "description": "ClassCastException example, instanceof and Java 17 pattern matching. Reference Casting Checker controls and initial code.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "interactive simulation",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.16",
+          "anchor": "section-3-16"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Reconstructed"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": "The PDF preserved the initial view and visible controls. Its original interactive implementation and hidden states were unavailable.",
+      "reconstruction": "The reference-casting browser experiment reproduces the visible scenario and models additional control states.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 84,
+      "description": "Casting checker result and guidance on preferring polymorphic behavior. Driving analogy and payment abstraction introduce abstract classes.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "diagram or illustration",
+        "interactive simulation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.16",
+          "anchor": "section-3-16"
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.17",
+          "anchor": "section-3-17"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated visual",
+        "Reconstructed"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": "The PDF preserved the initial view and visible controls. Its original interactive implementation and hidden states were unavailable.",
+      "reconstruction": "Figure driving is represented in the chapter or its roadmap. The reference-casting browser experiment reproduces the visible scenario and models additional control states.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 85,
+      "description": "Abstraction-versus-encapsulation table, direct construction restriction and the abstract method definition.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.17",
+          "anchor": "section-3-17"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 86,
+      "description": "Abstract method declaration requirements, concrete implementation obligation and opening of VehicleDemo.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.17",
+          "anchor": "section-3-17"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 87,
+      "description": "VehicleDemo continues with Car/Bike implementations and polymorphic Vehicle variables.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.17",
+          "anchor": "section-3-17"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 88,
+      "description": "VehicleDemo output and Vehicle inheritance diagram. The source introduces the original abstract-class doubts.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "diagram or illustration"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.17",
+          "anchor": "section-3-17"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated visual",
+        "Corrected visual notation"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": "Figure vehicle-hierarchy is represented in the chapter or its roadmap.",
+      "consolidation": null,
+      "corrections": [
+        "UML relation directions and markers are explicit where applicable. See the visual inventory."
+      ],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 89,
+      "description": "Original doubts 1–3 and examples covering an abstract member, abstract classes without abstract methods and abstract subclass deferral.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.17",
+          "anchor": "section-3-17"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 90,
+      "description": "AbstractChildDemo and Puppy barks output answer the deferral question.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.17",
+          "anchor": "section-3-17"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 91,
+      "description": "Abstract Animal, abstract Dog and concrete Puppy diagram. Doubt 4 and Template Method example begin.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "diagram or illustration"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.17",
+          "anchor": "section-3-17"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated visual",
+        "Corrected visual notation"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": "Figure abstract-hierarchy is represented in the chapter or its roadmap.",
+      "consolidation": null,
+      "corrections": [
+        "UML relation directions and markers are explicit where applicable. See the visual inventory."
+      ],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 92,
+      "description": "Template Method behavior, doubt 5 about abstract constructors and start of AbstractConstructorDemo.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.17",
+          "anchor": "section-3-17"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 93,
+      "description": "AbstractConstructorDemo output, constructor explanation, doubt 6 on private/final/static, and constructor-trap introduction.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.17",
+          "anchor": "section-3-17"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 94,
+      "description": "ConstructorTrap program and the export’s broken reveal showing 0. Source constructor-dispatch sequence continues on page 95.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "diagram or illustration",
+        "interactive answer reveal"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.17",
+          "anchor": "section-3-17"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated visual",
+        "Reconstructed",
+        "Enhanced"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": "The exporter printed unsupported popover markup instead of an operable control.",
+      "reconstruction": "Figure constructor-dispatch is represented in the chapter or its roadmap. A working reveal preserves the visible output 0 and its explanation.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": [
+        "Step-by-step Child field and dispatch trace from 0 to 100."
+      ]
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 95,
+      "description": "Explanation of 0, constructor-dispatch flow, JLS execution link and constructor practice. Interfaces and the coupling problem begin.",
+      "contentTypes": [
+        "chapter material",
+        "diagram or illustration",
+        "interactive answer reveal",
+        "official references"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.17",
+          "anchor": "section-3-17"
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.18",
+          "anchor": "section-3-18"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated visual",
+        "Reconstructed",
+        "Enhanced"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": "The exporter printed unsupported popover markup instead of an operable control.",
+      "reconstruction": "Figure constructor-dispatch is represented in the chapter or its roadmap. A working reveal preserves the visible output 0 and its explanation.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": [
+        "Step-by-step Child field and dispatch trace from 0 to 100."
+      ]
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 96,
+      "description": "Checkout directly coupled to UPIPayment, change pressure, and the Payment interface design.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.18",
+          "anchor": "section-3-18"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 97,
+      "description": "Checkout/Payment contract diagram, interface definition and early Payment declaration syntax.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "diagram or illustration"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.18",
+          "anchor": "section-3-18"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated visual",
+        "Corrected visual notation"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": "Figure payment-contract is represented in the chapter or its roadmap.",
+      "consolidation": null,
+      "corrections": [
+        "UML relation directions and markers are explicit where applicable. See the visual inventory."
+      ],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 98,
+      "description": "Interface implementation syntax and public visibility requirement. PaymentDemo begins with Payment and UPIPayment.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.18",
+          "anchor": "section-3-18"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 99,
+      "description": "PaymentDemo’s CardPayment, CashPayment and Checkout, including nonpositive amount validation.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.18",
+          "anchor": "section-3-18"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 100,
+      "description": "PaymentDemo sample dispatch/output and beginning of its three-provider interface experiment.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "interactive simulation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.18",
+          "anchor": "section-3-18"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Reconstructed"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": "The PDF preserved the initial view and visible controls. Its original interactive implementation and hidden states were unavailable.",
+      "reconstruction": "The payment-implementations browser experiment reproduces the visible scenario and models additional control states.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 101,
+      "description": "Constructor-injection flow, generated sample code and output panel. Interface fields begin.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "interactive simulation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.18",
+          "anchor": "section-3-18"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Reconstructed"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": "The PDF preserved the initial view and visible controls. Its original interactive implementation and hidden states were unavailable.",
+      "reconstruction": "The payment-implementations browser experiment reproduces the visible scenario and models additional control states.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 102,
+      "description": "Interface constants and explicit modifiers. Evolution of interfaces across Java 7, 8 and 9.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.18",
+          "anchor": "section-3-18"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 103,
+      "description": "Java 9 private helper and Java 17 sealed-interface context. DefaultMethodDemo begins.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.18",
+          "anchor": "section-3-18"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 104,
+      "description": "DefaultMethodDemo output, reasons for introducing defaults, and interface static methods/example.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.18",
+          "anchor": "section-3-18"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 105,
+      "description": "Why interface static methods are called through their declaring type. LoggerDemo begins with private method reuse.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.18",
+          "anchor": "section-3-18"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 106,
+      "description": "LoggerDemo outputs, interface-method comparison and first two contracts in the Smartphone example.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "official references",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.18",
+          "anchor": "section-3-18"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 107,
+      "description": "Phone and Smartphone complete the multiple-contract example and realization diagram.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "diagram or illustration"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.18",
+          "anchor": "section-3-18"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated visual",
+        "Corrected visual notation"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": "Figure smartphone is represented in the chapter or its roadmap.",
+      "consolidation": null,
+      "corrections": [
+        "UML relation directions and markers are explicit where applicable. See the visual inventory."
+      ],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 108,
+      "description": "Alternative interface reference types and multiple-interface extension, with SmartDevice and first implementation methods.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.18",
+          "anchor": "section-3-18"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 109,
+      "description": "SmartDevice completion, extends versus implements, class plus interface inheritance and the default conflict introduction.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.18",
+          "anchor": "section-3-18"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 110,
+      "description": "Unrelated A/B defaults, the C compile-time conflict and start of explicit override resolution.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.18",
+          "anchor": "section-3-18"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 111,
+      "description": "Explicit A call and both-call example. Five-mode default-method conflict resolver begins.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "interactive simulation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.18",
+          "anchor": "section-3-18"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Reconstructed",
+        "Corrected visual notation"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": "The PDF preserved the initial view and visible controls. Its original interactive implementation and hidden states were unavailable.",
+      "reconstruction": "The default-method-conflict browser experiment reproduces the visible scenario and models additional control states.",
+      "consolidation": null,
+      "corrections": [
+        "UML relation directions and markers are explicit where applicable. See the visual inventory."
+      ],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 112,
+      "description": "Conflict resolver’s compilation result, four resolution rules, and functional-interface definition, annotation and example.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "interactive simulation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.18",
+          "anchor": "section-3-18"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Reconstructed",
+        "Corrected visual notation"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": "The PDF preserved the initial view and visible controls. Its original interactive implementation and hidden states were unavailable.",
+      "reconstruction": "The default-method-conflict browser experiment reproduces the visible scenario and models additional control states.",
+      "consolidation": null,
+      "corrections": [
+        "UML relation directions and markers are explicit where applicable. See the visual inventory."
+      ],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 113,
+      "description": "Lambda output, marker interfaces and the opening constructor question.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.18",
+          "anchor": "section-3-18"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 114,
+      "description": "Interface constructor answer and anonymous implementing class. Abstract class/interface comparison begins.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.18",
+          "anchor": "section-3-18"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 115,
+      "description": "Abstract class/interface comparison and decision diagram. Combining an interface with an abstract base begins.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "diagram or illustration",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.18",
+          "anchor": "section-3-18"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated visual"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": "Figure abstract-or-interface is represented in the chapter or its roadmap.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 116,
+      "description": "Combined base/interface example finishes. Object relationships, IS-A and HAS-A begin.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.18",
+          "anchor": "section-3-18"
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.19",
+          "anchor": "section-3-19"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 117,
+      "description": "UML relationship comparison, then association definition and AssociationDemo begins.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "diagram or illustration"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.19",
+          "anchor": "section-3-19"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated visual",
+        "Corrected visual notation"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": "Figure uml-relationships is represented in the chapter or its roadmap.",
+      "consolidation": null,
+      "corrections": [
+        "UML relation directions and markers are explicit where applicable. See the visual inventory."
+      ],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 118,
+      "description": "AssociationDemo body and output. Longer-lived field association begins.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.19",
+          "anchor": "section-3-19"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 119,
+      "description": "Longer-lived association completes, cardinality examples, and AggregationDemo begins.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.19",
+          "anchor": "section-3-19"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 120,
+      "description": "AggregationDemo continues with Department’s collection of external Teacher objects.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.19",
+          "anchor": "section-3-19"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 121,
+      "description": "AggregationDemo sample and output. Composition starts with exclusive logical ownership and Order’s private items.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.19",
+          "anchor": "section-3-19"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 122,
+      "description": "CompositionDemo constructs private OrderItems, displays the order and creates sample entries.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.19",
+          "anchor": "section-3-19"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 123,
+      "description": "CompositionDemo output, ownership API explanation and original reachability experiment.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "interactive simulation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.19",
+          "anchor": "section-3-19"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Reconstructed",
+        "Corrected visual notation"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": "The PDF preserved the initial view and visible controls. Its original interactive implementation and hidden states were unavailable.",
+      "reconstruction": "The ownership browser experiment reproduces the visible scenario and models additional control states.",
+      "consolidation": null,
+      "corrections": [
+        "UML relation directions and markers are explicit where applicable. See the visual inventory."
+      ],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 124,
+      "description": "Reachability clarification, comparison of association/aggregation/composition and Hibernate mapping caveats.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.19",
+          "anchor": "section-3-19"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 125,
+      "description": "Problematic Car extends Engine design and interface-based replacement with injected Engine.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.19",
+          "anchor": "section-3-19"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 126,
+      "description": "PetrolEngine, ElectricEngine and Car implementations plus demonstration code and output start.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.19",
+          "anchor": "section-3-19"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 127,
+      "description": "Electric engine output and qualifier about ownership of injected dependencies. Object roots and hierarchy diagram.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "diagram or illustration",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.19",
+          "anchor": "section-3-19"
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.20",
+          "anchor": "section-3-20"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated visual",
+        "Corrected visual notation"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": "Figure object-hierarchy is represented in the chapter or its roadmap.",
+      "consolidation": null,
+      "corrections": [
+        "UML relation directions and markers are explicit where applicable. See the visual inventory."
+      ],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 128,
+      "description": "Object method table, default toString representation and identity hash explanation.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.20",
+          "anchor": "section-3-20"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 129,
+      "description": "Custom toString and output, sensitive information caveat and two Student objects with equal roll numbers.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.20",
+          "anchor": "section-3-20"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 130,
+      "description": "Reference versus logical equality, default Object behavior and beginning of the final Student equals implementation.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.20",
+          "anchor": "section-3-20"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 131,
+      "description": "EqualityDemo completes with final roll number, Integer.hashCode and false/true/true sample output.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.20",
+          "anchor": "section-3-20"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 132,
+      "description": "Roll-number scope caveat, equality experiment, equality contract table and equals/hashCode implication.",
+      "contentTypes": [
+        "chapter material",
+        "interactive simulation",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.20",
+          "anchor": "section-3-20"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Reconstructed"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": "The PDF preserved the initial view and visible controls. Its original interactive implementation and hidden states were unavailable.",
+      "reconstruction": "The object-equality browser experiment reproduces the visible scenario and models additional control states.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 133,
+      "description": "Hash collisions and mutable-key warning, getClass example/output, and the object lifecycle section opens.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.20",
+          "anchor": "section-3-20"
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.21",
+          "anchor": "section-3-21"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 134,
+      "description": "Object lifecycle diagram, reachability after clearing a reference, destructor question and finalization introduction.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "diagram or illustration"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.21",
+          "anchor": "section-3-21"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated visual"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": "Figure object-lifecycle is represented in the chapter or its roadmap.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 135,
+      "description": "Finalization caveats, deterministic resource cleanup, AutoCloseable and ResourceDemo begins.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.21",
+          "anchor": "section-3-21"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 136,
+      "description": "ResourceDemo finishes with output and cleanup flow. final/finally/finalize comparison starts.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "diagram or illustration"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.21",
+          "anchor": "section-3-21"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated visual"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": "Figure resources is represented in the chapter or its roadmap.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 137,
+      "description": "final/finally/finalize comparison, alternate object creation paths and the SOLID section opening.",
+      "contentTypes": [
+        "chapter material",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.21",
+          "anchor": "section-3-21"
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.22",
+          "anchor": "section-3-22"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 138,
+      "description": "SOLID principles overview. Student doing too much and the start of separated responsibilities.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "diagram or illustration"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.22",
+          "anchor": "section-3-22"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated visual"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": "Figure solid is represented in the chapter or its roadmap.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 139,
+      "description": "StudentRepository, EmailService and ReportService. Open/Closed Principle and tightly coupled branches versus injected Payment.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.22",
+          "anchor": "section-3-22"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 140,
+      "description": "Checkout extension/configuration caveat, Bird/Penguin Liskov problem and the redesigned separation of flight.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.22",
+          "anchor": "section-3-22"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 141,
+      "description": "Flyable, Sparrow and Penguin redesign completes. Interface Segregation discussion and the oversized Machine example.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.22",
+          "anchor": "section-3-22"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 142,
+      "description": "Printable, Scannable and Faxable separation. Dependency Inversion begins with direct NotificationService dependency, then MessageSender.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.22",
+          "anchor": "section-3-22"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 143,
+      "description": "Constructor-injected MessageSender, application wiring, Dependency Inversion versus Injection, and coupling comparison diagram.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "diagram or illustration"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.22",
+          "anchor": "section-3-22"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated visual"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": "Figure coupling is represented in the chapter or its roadmap.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 144,
+      "description": "Java OOP to Spring connection table. Student Management System v2 scope and MarksReport evolution illustration.",
+      "contentTypes": [
+        "chapter material",
+        "diagram or illustration",
+        "integrated SchoolApp project",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.22",
+          "anchor": "section-3-22"
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.23",
+          "anchor": "section-3-23"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated visual"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": "Figure project-overview is represented in the chapter or its roadmap.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 145,
+      "description": "Project architecture diagram and start of SchoolApp imports. The seven top-level declarations include six supporting types plus the entry point.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "diagram or illustration",
+        "integrated SchoolApp project"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.23",
+          "anchor": "section-3-23"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated visual",
+        "Corrected visual notation"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": "Figure school-uml is represented in the chapter or its roadmap.",
+      "consolidation": null,
+      "corrections": [
+        "UML relation directions and markers are explicit where applicable. See the visual inventory.",
+        "The PDF’s six-type wording counts the supporting types. SchoolApp brings the total number of top-level declarations to seven."
+      ],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 146,
+      "description": "Person name validation and contract, GradingPolicy declaration and StandardGrading opening.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "integrated SchoolApp project"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.23",
+          "anchor": "section-3-23"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 147,
+      "description": "StandardGrading thresholds and failing-mark rule. Result construction and first defensive copy.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "integrated SchoolApp project"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.23",
+          "anchor": "section-3-23"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 148,
+      "description": "Result validates length and mark range, uses a long total and copies marks for the grading policy. Student declaration starts.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "integrated SchoolApp project"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.23",
+          "anchor": "section-3-23"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 149,
+      "description": "Student constructor validation, composition, average and grade delegation and role override opening.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "integrated SchoolApp project"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.23",
+          "anchor": "section-3-23"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 150,
+      "description": "Student role implementation and Classroom’s injected GradingPolicy, aggregation and report formatting.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "integrated SchoolApp project"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.23",
+          "anchor": "section-3-23"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 151,
+      "description": "SchoolApp entry point, Amit/Neha fixture, caller-side marks mutation, reporting and polymorphic role call.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "integrated SchoolApp project"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.23",
+          "anchor": "section-3-23"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 152,
+      "description": "ArrayList and Stream preview, compilation and original observed output. Class/interface responsibilities and encapsulation begin.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "integrated SchoolApp project",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.23",
+          "anchor": "section-3-23"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 153,
+      "description": "OOP decisions in SchoolApp and the defensive-copying explanation begins.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "integrated SchoolApp project"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.23",
+          "anchor": "section-3-23"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 154,
+      "description": "Defensive-copying proof and complete supplementary PassFailGrading policy source from the PDF.",
+      "contentTypes": [
+        "Java code, commands or output",
+        "chapter material",
+        "integrated SchoolApp project"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.23",
+          "anchor": "section-3-23"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 155,
+      "description": "The original grading strategy experiment, project limitations and start of chapter revision.",
+      "contentTypes": [
+        "chapter material",
+        "integrated SchoolApp project",
+        "interactive simulation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.23",
+          "anchor": "section-3-23"
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.24",
+          "anchor": "section-3-24"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Reconstructed"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": "The PDF preserved the initial view and visible controls. Its original interactive implementation and hidden states were unavailable.",
+      "reconstruction": "The grading-strategy browser experiment reproduces the visible scenario and models additional control states.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": [
+        "SchoolApp explorer models student validation, aggregation, grading and the two marks arrays."
+      ]
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 156,
+      "description": "Complete OOP mental model and first quick revision table rows.",
+      "contentTypes": [
+        "chapter material",
+        "diagram or illustration",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.24",
+          "anchor": "section-3-24"
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming?mode=revision",
+          "section": "Revision",
+          "anchor": null
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated visual"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": "Figure mental-model is represented in the chapter or its roadmap.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 157,
+      "description": "Quick revision cheat sheet continues through equality.",
+      "contentTypes": [
+        "chapter material",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.24",
+          "anchor": "section-3-24"
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming?mode=revision",
+          "section": "Revision",
+          "anchor": null
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 158,
+      "description": "Quick revision ends and the consolidated 15-row original-notes correction table begins.",
+      "contentTypes": [
+        "chapter material",
+        "table or navigation",
+        "technical correction table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.24",
+          "anchor": "section-3-24"
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming?mode=revision",
+          "section": "Revision",
+          "anchor": null
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 159,
+      "description": "Original-notes correction table concludes. Interview questions 1–9 have collapsed answers.",
+      "contentTypes": [
+        "chapter material",
+        "interview questions",
+        "table or navigation",
+        "technical correction table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.24",
+          "anchor": "section-3-24"
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming?mode=revision",
+          "section": "Revision",
+          "anchor": null
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming?mode=practice",
+          "section": "Interview questions",
+          "anchor": "interview"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Reconstructed"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": "Collapsed interview answers were not recoverable from the export.",
+      "reconstruction": "Interview answers are newly authored responses to the original prompts.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 160,
+      "description": "Interview questions 10–28 have collapsed answers.",
+      "contentTypes": [
+        "chapter material",
+        "interview questions"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.24",
+          "anchor": "section-3-24"
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming?mode=practice",
+          "section": "Interview questions",
+          "anchor": "interview"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Reconstructed"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": "Collapsed interview answers were not recoverable from the export.",
+      "reconstruction": "Interview answers are newly authored responses to the original prompts.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 161,
+      "description": "Interview questions 29–40 and opening of coding challenge 1, with collapsed answers.",
+      "contentTypes": [
+        "chapter material",
+        "interview questions",
+        "predict-the-output challenges"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.24",
+          "anchor": "section-3-24"
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming?mode=practice",
+          "section": "Interview questions",
+          "anchor": "interview"
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming?mode=practice",
+          "section": "Predict the output",
+          "anchor": "challenges"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Reconstructed"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": "Collapsed interview answers were not recoverable from the export. Collapsed challenge answers were not recoverable from the export.",
+      "reconstruction": "Interview answers are newly authored responses to the original prompts. Challenge output, expected compile failures and explanations are supplied from isolated Java fixtures.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 162,
+      "description": "Challenge 1 concludes, followed by challenge 2, challenge 3 and start of challenge 4. Answers were collapsed.",
+      "contentTypes": [
+        "chapter material",
+        "predict-the-output challenges"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.24",
+          "anchor": "section-3-24"
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming?mode=practice",
+          "section": "Predict the output",
+          "anchor": "challenges"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Reconstructed"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": "Collapsed challenge answers were not recoverable from the export.",
+      "reconstruction": "Challenge output, expected compile failures and explanations are supplied from isolated Java fixtures.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 163,
+      "description": "Challenge 4 concludes, followed by challenge 5 and start of challenge 6. Answers were collapsed.",
+      "contentTypes": [
+        "chapter material",
+        "predict-the-output challenges"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.24",
+          "anchor": "section-3-24"
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming?mode=practice",
+          "section": "Predict the output",
+          "anchor": "challenges"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Reconstructed"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": "Collapsed challenge answers were not recoverable from the export.",
+      "reconstruction": "Challenge output, expected compile failures and explanations are supplied from isolated Java fixtures.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 164,
+      "description": "Challenge 6 concludes, followed by challenge 7 and start of challenge 8. Answers were collapsed.",
+      "contentTypes": [
+        "chapter material",
+        "predict-the-output challenges"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.24",
+          "anchor": "section-3-24"
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming?mode=practice",
+          "section": "Predict the output",
+          "anchor": "challenges"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Reconstructed"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": "Collapsed challenge answers were not recoverable from the export.",
+      "reconstruction": "Challenge output, expected compile failures and explanations are supplied from isolated Java fixtures.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 165,
+      "description": "Challenge 8 concludes, followed by challenges 9 and 10 and start of challenge 11. Answers were collapsed.",
+      "contentTypes": [
+        "chapter material",
+        "predict-the-output challenges"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.24",
+          "anchor": "section-3-24"
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming?mode=practice",
+          "section": "Predict the output",
+          "anchor": "challenges"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Reconstructed"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": "Collapsed challenge answers were not recoverable from the export.",
+      "reconstruction": "Challenge output, expected compile failures and explanations are supplied from isolated Java fixtures.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 166,
+      "description": "Challenge 11 concludes, challenge 12 explores constructor dispatch, and MCQ 1 begins. Challenge answers were collapsed.",
+      "contentTypes": [
+        "chapter material",
+        "multiple-choice quiz",
+        "predict-the-output challenges"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.24",
+          "anchor": "section-3-24"
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming?mode=practice",
+          "section": "Predict the output",
+          "anchor": "challenges"
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming?mode=practice",
+          "section": "Chapter quiz",
+          "anchor": "quiz"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Reconstructed"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": "Collapsed challenge answers were not recoverable from the export. The exported quiz showed prompts and options without interactions or checked answers.",
+      "reconstruction": "Challenge output, expected compile failures and explanations are supplied from isolated Java fixtures. The answer key and feedback are supplied through the shared quiz engine.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 167,
+      "description": "Multiple-choice questions 2–6 and their choices.",
+      "contentTypes": [
+        "chapter material",
+        "multiple-choice quiz"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.24",
+          "anchor": "section-3-24"
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming?mode=practice",
+          "section": "Chapter quiz",
+          "anchor": "quiz"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Reconstructed"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": "The exported quiz showed prompts and options without interactions or checked answers.",
+      "reconstruction": "The answer key and feedback are supplied through the shared quiz engine.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 168,
+      "description": "Multiple-choice questions 7–10 and question 11 through its first three options.",
+      "contentTypes": [
+        "chapter material",
+        "multiple-choice quiz"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.24",
+          "anchor": "section-3-24"
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming?mode=practice",
+          "section": "Chapter quiz",
+          "anchor": "quiz"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Reconstructed"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": "The exported quiz showed prompts and options without interactions or checked answers.",
+      "reconstruction": "The answer key and feedback are supplied through the shared quiz engine.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 169,
+      "description": "The final option of question 11, all of questions 12–15 and the start of question 16.",
+      "contentTypes": [
+        "chapter material",
+        "multiple-choice quiz"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.24",
+          "anchor": "section-3-24"
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming?mode=practice",
+          "section": "Chapter quiz",
+          "anchor": "quiz"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Reconstructed"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": "The exported quiz showed prompts and options without interactions or checked answers.",
+      "reconstruction": "The answer key and feedback are supplied through the shared quiz engine.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 170,
+      "description": "The last two options of question 16, questions 17–20 and the original quiz submit control.",
+      "contentTypes": [
+        "chapter material",
+        "multiple-choice quiz"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.24",
+          "anchor": "section-3-24"
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming?mode=practice",
+          "section": "Chapter quiz",
+          "anchor": "quiz"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Reconstructed"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": "The exported quiz showed prompts and options without interactions or checked answers.",
+      "reconstruction": "The answer key and feedback are supplied through the shared quiz engine.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 171,
+      "description": "Assignments introduction, all six Fundamentals items, and six Inheritance and Polymorphism items, with last description continuing on page 172.",
+      "contentTypes": [
+        "chapter material",
+        "practical assignments"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.24",
+          "anchor": "section-3-24"
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming?mode=practice",
+          "section": "Practical assignments",
+          "anchor": "assignments"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Reconstructed"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": "The assignment tracker preserves all prompts and difficulty groups, with progress stored in the current browser.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 172,
+      "description": "Last Level 2 assignment description, eight Level 3 interface and relationship assignments, and four Level 4 mini-projects.",
+      "contentTypes": [
+        "chapter material",
+        "practical assignments"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.24",
+          "anchor": "section-3-24"
+        },
+        {
+          "route": "/library/java/core-java/object-oriented-programming?mode=practice",
+          "section": "Practical assignments",
+          "anchor": "assignments"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Reconstructed"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": "The assignment tracker preserves all prompts and difficulty groups, with progress stored in the current browser.",
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 173,
+      "description": "Source integration coverage table and the PDF author’s Java 17-compatible compilation and verification methodology.",
+      "contentTypes": [
+        "chapter material",
+        "source verification statements",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.24",
+          "anchor": "section-3-24"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 174,
+      "description": "PDF author’s nine reported results, limits on isolated snippet verification and official links. Handbook transition starts with Chapter 1.",
+      "contentTypes": [
+        "chapter material",
+        "official references",
+        "source verification statements",
+        "table or navigation"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.24",
+          "anchor": "section-3-24"
+        },
+        {
+          "route": "/library/java/roadmap",
+          "section": "Chapter 4 preview and content availability",
+          "anchor": "chapter-4"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "Source chapter availability and Chapter 4 preview use the shared handbook roadmap. The original chapter-complete wording describes available content.",
+      "corrections": [],
+      "supplementaryEnhancements": []
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1913.pdf",
+      "page": 175,
+      "description": "Handbook availability summary, upcoming Chapter 4 topics and JVM memory preview illustration. The closing timestamp and model annotation are export metadata.",
+      "contentTypes": [
+        "chapter material",
+        "diagram or illustration",
+        "export metadata"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/object-oriented-programming",
+          "section": "3.24",
+          "anchor": "section-3-24"
+        },
+        {
+          "route": "/library/java/roadmap",
+          "section": "Chapter 4 preview and content availability",
+          "anchor": "chapter-4"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Excluded export metadata",
+        "Recreated visual"
+      ],
+      "verification": "PDF render and extracted material mapped. Implementation test status is recorded separately.",
+      "missing": null,
+      "reconstruction": "A text diagram in 3.24 previews Chapter 4 and distinguishes the logical method area from HotSpot class metadata. The original raster is retained in the PDF.",
+      "consolidation": "Source chapter availability and Chapter 4 preview use the shared handbook roadmap. The original chapter-complete wording describes available content.",
+      "corrections": ["The preview replaces the raster's implication that HotSpot Metaspace is a later name for the JVM method area."],
+      "supplementaryEnhancements": []
+    }
+  ]
+}

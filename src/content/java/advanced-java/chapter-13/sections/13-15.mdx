@@ -1,0 +1,32 @@
+### Two people edit the same row
+
+Priya and Dev both load Student 101 at version 0. Priya saves a new name. Dev’s form still contains the old data. Without a conflict rule, Dev can overwrite Priya’s change without realizing it.
+
+```java
+@Version
+private long version;
+```
+
+For normal versioned entity updates, Hibernate includes the expected version in the UPDATE condition and advances it on success:
+
+```sql
+UPDATE students SET name=?, version=1 WHERE id=101 AND version=0;
+```
+
+If another transaction already advanced the row to version 1, the old condition matches no row. Hibernate reports an optimistic-lock conflict. Roll back, reload and ask the application/user how to resolve it. Blind automatic retries can lose user intent.
+
+<JavaAdvancedLab chapter={13} id="optimistic-locking" />
+
+**Optimistic locking** expects conflicts to be uncommon and detects them when writing. **Pessimistic locking** asks the database to hold a lock earlier, such as a row lock for a short seat-allocation transaction. Waiting, timeouts and deadlocks remain possible. Neither approach should keep a transaction open while a person edits a web form.
+
+For edits spanning HTTP requests, carry a version value with the form or API and check it against the loaded entity. A `@Version` field alone detects overlapping database-unit conflicts; it cannot detect an old browser form if the server loads the latest row and silently replaces its fields without comparing the form’s version. Our project demonstrates store-level optimistic locking; extending the form contract for user-visible edit conflicts is a separate exercise.
+
+### Thread safety and equality
+
+Share the factory, not a Session. Do not store a session or managed entity graph in a servlet instance field and use it concurrently. Session attributes can also be accessed by concurrent requests; a login session is not a Hibernate session. Prepare immutable view data or DTOs for the request boundary.
+
+An entity’s `equals`/`hashCode` design needs care. A generated ID changes from null to a value, so hashing an unsaved entity by that mutable ID and then placing it in a HashSet can break lookup assumptions. Reference equality is reliable only for the same object, and persistence-context identity does not span sessions. A stable unique natural key can help if it truly stays stable; otherwise choose and document an identity strategy and avoid problematic hashed collections. Proxy subclasses also complicate naive exact-class comparisons.
+
+### One transaction per business decision
+
+Enrollment should check the course, student and available seats and write the enrollment within one appropriate transaction, protected by constraints/locking. Checking availability in one transaction and inserting in another creates a race. Every additional pool connection or request thread can increase concurrency; it does not fix an invalid transaction boundary.

@@ -1,0 +1,94 @@
+<Revision />
+
+### Chapter 5 coverage and quality review
+
+### Original notes integration
+
+The wrapper-class material on pages 9–12 of your PDF has been retained and substantially expanded. Your original primitive-memory confusion, eight-wrapper table, collection examples, parsing examples and autoboxing/unboxing snippets are incorporated into Sections 5.12–5.17.
+
+| Topic | Treatment |
+| --- | --- |
+| Primitive vs object understanding | Preserved and refined |
+| Wrapper-class memory diagram | Corrected and expanded |
+| All eight wrapper classes | Covered |
+| Original parsing example | Expanded |
+| Original autoboxing example | Preserved with bytecode inspection |
+| Primitive generic type restriction | Explained |
+| String internals | Added |
+| Immutability and String pool | Added |
+| StringBuilder and StringBuffer | Added |
+| Unicode and encoding | Added |
+| Regex and formatting | Added |
+| Integer caching | Expanded |
+| Null unboxing | Added |
+| Generic classes and interfaces | Detailed new material |
+| Bounded types and wildcards | Added |
+| PECS and wildcard capture | Added |
+| Type erasure and bridge methods | Added |
+| Generic restrictions and heap pollution | Added |
+| Integrated practical project | Compiled and executed |
+
+### Verification reported by the PDF author
+
+The PDF attributes the following checks to a selected OpenJDK 21 run targeting Java 17.
+
+| Check | Reported result |
+| --- | --- |
+| Compile-time versus runtime String identity | Passed |
+| UTF-16, code-point and UTF-8 lengths | Passed |
+| Integer cache boundaries | Passed |
+| StringBuilder growth from 16 to 34 | Passed |
+| Trailing empty split fields | Passed |
+| Boxing and unboxing bytecode | Verified |
+| Modern concatenation bytecode | Verified |
+| Generic runtime class identity | Passed |
+| PECS copy | Passed |
+| Compiler-generated bridge method | Verified |
+| ScoreApp | Passed |
+
+The author distinguishes these checks from the remaining standalone snippets. This handbook reports its independent compiler, runtime and browser checks separately. Browser labs use educational models.
+
+### Official reference material
+
+| Reference | Purpose |
+| --- | --- |
+
+[docs.oracle.com](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html)
+
+String behavior and methods
+
+[docs.oracle.com](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/StringBuilder.html)
+
+Mutable text construction
+
+[docs.oracle.com](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/StringBuffer.html)
+
+Synchronized mutable text
+
+[openjdk.org](https://openjdk.org/jeps/254)
+
+| Modern String storage |  |
+| --- | --- |
+| Reference | Purpose |
+
+[openjdk.org](https://openjdk.org/jeps/280)
+
+Modern concatenation bytecode
+
+[docs.oracle.com](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html)
+
+Parsing, caching and numeric utilities
+
+[docs.oracle.com](https://docs.oracle.com/javase/specs/jls/se17/html/jls-5.html)
+
+Boxing, unboxing and conversions
+
+[docs.oracle.com](https://docs.oracle.com/javase/specs/jls/se17/html/jls-4.html)
+
+Generics and type erasure
+
+[docs.oracle.com](https://docs.oracle.com/javase/tutorial/java/generics/)
+
+Generic classes, methods and wildcards
+
+[Upcoming: Exception Handling and File Handling](/library/java/roadmap#chapter-6)

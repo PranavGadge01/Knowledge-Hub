@@ -1,0 +1,165 @@
+LinkedHashMap combines a hash table with a doubly linked ordering structure.
+
+It provides predictable iteration order while retaining efficient hash-based lookup.
+
+#### 7.17.1 Insertion-order mode
+
+
+
+Map&lt;Integer, String&gt; map =
+
+```java
+
+ new LinkedHashMap<>();
+ map.put(30, "C");
+ map.put(10, "A");
+ map.put(20, "B");
+ map.put(10, "Updated A");
+ System.out.println(map);
+
+```
+
+**Output:**
+
+```java
+
+ {30=C, 10=Updated A, 20=B}
+
+```
+
+Updating an existing key does not change its insertion position in the ordinary insertion-order mode.
+
+#### 7.17.2 Internal structure
+
+
+
+Hash table
+
+Bucket structure for key lookup
+
+30 = C
+
+before · after 10 = A
+
+before · after 20 = B
+
+before · after
+
+Head Tail
+
+Independent linked encounter order
+
+The hash table supports lookup. The linked structure determines iteration order.
+
+#### 7.17.3 Access-order mode
+
+
+
+LinkedHashMap can also maintain access order:
+
+LinkedHashMap&lt;Integer, String&gt; cache =
+
+```java
+
+ new LinkedHashMap<>(
+
+```
+
+16, 0.75f, true
+
+```java
+
+ );
+
+```
+
+The third constructor argument selects access-order behavior.
+
+Successful applicable accesses, such as get(), move the corresponding mapping toward the most-recently accessed end.
+
+This makes it useful for implementing a simple LRU cache.
+
+#### 7.17.4 What is LRU?
+
+
+
+LRU stands for Least Recently Used.
+
+Suppose a cache can store only three records.
+
+Initially:
+
+A → B → C
+
+A is the least recently accessed record.
+
+If we access A:
+
+B → C → A
+
+Now B is the least recently accessed record.
+
+If we insert D and must remove one record, B is evicted:
+
+C → A → D
+
+Complete LRU cache implementation
+
+```java
+
+ import java.util.*;
+ public class LruDemo {
+ static class LruCache<K, V>
+ extends LinkedHashMap<K, V> {
+ private static final long serialVersionUID = 1L;
+ private final int limit;
+ LruCache(int limit) {
+ super(16, 0.75f, true);
+ if (limit <= 0) {
+ throw new IllegalArgumentException(
+ "Limit must be positive"
+ );
+ }
+ this.limit = limit;
+ }
+ @Override
+ protected boolean removeEldestEntry(
+ Map.Entry<K, V> eldest) {
+ return size() > limit;
+ }
+ }
+ public static void main(String[] args) {
+
+```
+
+LruCache&lt;String, Integer&gt; cache =
+
+```java
+
+ new LruCache<>(3);
+ cache.put("A", 10);
+ cache.put("B", 20);
+ cache.put("C", 30);
+ cache.get("A");
+ cache.put("D", 40);
+ System.out.println(cache);
+ }
+ }
+
+```
+
+**Expected output:**
+
+```java
+
+ {C=30, A=10, D=40}
+
+```
+
+## Interactive experiment
+
+<JavaNextLab chapter={7} id="lru-cache" />
+
+Three-entry educational cache. The demonstration does not implement expiration, concurrency, weighted capacity or persistence.
+
+This is a useful foundation for understanding application caching. For production caches, additional concerns include concurrency, maximum memory, expiration and invalidation.

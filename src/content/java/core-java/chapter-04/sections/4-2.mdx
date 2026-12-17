@@ -1,0 +1,52 @@
+The Java Virtual Machine Specification defines several logical runtime data areas.
+
+It is important to distinguish these specification-defined areas from the particular way a JVM implementation such as HotSpot stores them physically. \[Chapter 2. The Structure of the Java Virtual Machine\]
+
+<SourceFigure src="/assets/java/memory-and-types/page-9-figure-1.webp" description={"JVM runtime data areas; Shared between threads; Heap; Method Area; Instances and arrays; Class structures; Thread 1; Thread 2; PC register; PC register; JVM stack; JVM stack; Native method stack*; Native method stack*"} width={951} height={860} />
+
+\*Native method stacks depend on the JVM implementation and its support for native methods. Each JVM thread has its own JVM stack and PC register.
+
+### Runtime memory area comparison
+
+| Memory area | Shared or individual? | Main purpose |
+| --- | --- | --- |
+| Heap | Shared | Class instances and arrays |
+| Method Area | Shared | Class-related runtime structures |
+| Runtime constant pool | Per loaded class or interface, within Method Area | Runtime constants and symbolic references |
+| JVM stack | Per thread | Method invocation frames |
+| PC register | Per thread | Current JVM instruction tracking |
+| Native method stack | Typically per thread, when implemented | Native method execution support |
+
+HotSpot additionally uses implementation-specific memory structures, including Metaspace, the JIT Code Cache, garbage collector bookkeeping and other native allocations.
+
+#### 4.2.1 Program Counter register
+
+Each JVM thread has its own program counter.
+
+Suppose two threads execute different methods simultaneously.
+
+Thread 1
+
+Thread 2
+
+<SourceFigure src="/assets/java/memory-and-types/page-10-figure-1.webp" description={"Two threads have their own PCs. Thread 1 points at iadd and thread 2 points at getfield."} width={951} height={411} />
+
+For a non-native method, the PC register contains the address of the JVM instruction currently being executed.
+
+For a native method, its value is undefined under the JVM specification.
+
+It should not be confused with a Java source-code line number.
+
+#### 4.2.2 Native method stack
+
+Java can interact with native code through mechanisms such as JNI — Java Native Interface.
+
+~~~java
+public native void performNativeOperation();
+~~~
+
+Such a declaration does not contain an ordinary Java method body. Its implementation must be supplied through the appropriate native integration.
+
+Native execution can be used for operating-system services, existing native libraries and lower-level operations.
+
+Native memory problems are particularly important because they may occur even when the Java heap is not full.

@@ -1,0 +1,442 @@
+Management System CHAPTER 7 MINI PROJECT PrintJobManager
+
+Multiple collections working together inside one Java application
+
+Job records
+
+LinkedHashMap Completed jobs
+
+HashSet
+
+Pending jobs
+
+PriorityQueue Customer statistics
+
+TreeMap
+
+Rather than building another application that merely stores student names in an ArrayList, we will build a simplified print-job management engine.
+
+The objective is to understand how an application can use several collections simultaneously, each responsible for a specific requirement.
+
+#### 7.27.1 Requirements
+
+
+
+A customer submits a print job containing:
+
+Unique job ID.
+
+Customer name.
+
+Number of pages.
+
+The system maintains submitted jobs, rejects duplicate IDs, processes jobs by page count, tracks completed jobs and generates customer statistics.
+
+For learning purposes, the queue uses shortest-job-first ordering.
+
+System architecture Submit print job
+
+Validation and duplicate-ID check
+
+ID · Customer · Page count
+
+LinkedHashMap
+
+All submitted jobs PriorityQueue
+
+Pending jobs
+
+Process next job
+
+HashSet
+
+Completed IDs TreeMap
+
+Pages per customer
+
+#### 7.27.2 Complete runnable implementation
+
+
+
+PrintJobManager.java
+
+```java
+
+ import java.util.*;
+ public class PrintJobManager {
+ // 1. Immutable job data
+ record Job(
+
+```
+
+int id, String customer, int pages
+
+```java
+
+ ) {}
+ // 2. Application manager
+ static final class Manager {
+ private final Map<Integer, Job> jobs =
+ new LinkedHashMap<>();
+ private final Set<Integer> completed =
+ new HashSet<>();
+ private final Queue<Job> pending =
+ new PriorityQueue<>(
+ Comparator.comparingInt(Job::pages)
+ .thenComparingInt(Job::id)
+ );
+ private final Map<String, Integer>
+ pagesByCustomer = new TreeMap<>();
+ // 3. Submit and validate jobs
+ void submit(Job job) {
+ Objects.requireNonNull(job);
+ if (job.id() <= 0
+ || job.pages() <= 0
+ || job.customer() == null
+ || job.customer().isBlank()) {
+ throw new IllegalArgumentException(
+ "Invalid job"
+ );
+ }
+ if (jobs.putIfAbsent(
+ job.id(), job) != null) {
+ throw new IllegalArgumentException(
+ "Duplicate job ID"
+ );
+ }
+ pending.offer(job);
+ }
+ // 4. Process the next pending job
+ Job processNext() {
+ Job job = pending.poll();
+ if (job == null) {
+ return null;
+ }
+ completed.add(job.id());
+ pagesByCustomer.merge(
+ job.customer(),
+ job.pages(),
+
+```
+
+Integer::sum
+
+```java
+
+ );
+ return job;
+ }
+ // 5. Generate a report
+ void report() {
+ for (Job job : jobs.values()) {
+ System.out.printf(
+ "%d | %s | %d | %s%n",
+ job.id(),
+ job.customer(),
+ job.pages(),
+ completed.contains(job.id())
+
+```
+
+? "DONE" : "PENDING"
+
+```java
+
+ );
+ }
+ System.out.println(
+ "Pages by customer: "
+
+```
+
++ pagesByCustomer
+
+```java
+
+ );
+ }
+ }
+ // 6. Application entry point
+ public static void main(String[] args) {
+ Manager manager = new Manager();
+ manager.submit(
+ new Job(101, "Amit", 20)
+ );
+ manager.submit(
+ new Job(102, "Neha", 2)
+ );
+ manager.submit(
+ new Job(103, "Amit", 5)
+ );
+ try {
+ manager.submit(
+ new Job(101, "Rahul", 3)
+ );
+ } catch (IllegalArgumentException e) {
+ System.out.println(e.getMessage());
+ }
+ Job next;
+ while ((next = manager.processNext())
+ != null) {
+ System.out.println(
+ "Processed: " + next.id()
+ );
+ }
+ manager.report();
+ }
+ }
+
+```
+
+Compile and execute
+
+javac --release 17 -Xlint:all PrintJobManager.java
+
+java PrintJobManager
+
+I compiled and executed this implementation using OpenJDK 21.0.12.1, targeting Java 17. It compiled without warnings under -Xlint:all .
+
+Actual verified console output
+
+Duplicate job ID Processed: 102 Processed: 103 Processed: 101 101 | Amit | 20 | DONE 102 | Neha | 2 | DONE 103 | Amit | 5 | DONE
+
+```java
+
+  Pages by customer: {Amit=25, Neha=2}
+
+```
+
+#### 7.27.3 Detailed code walkthrough
+
+
+
+Step 1 — Store all submitted jobs Map&lt;Integer, Job&gt; jobs =
+
+```java
+
+ new LinkedHashMap<>();
+
+```
+
+Each job ID maps to exactly one job.
+
+LinkedHashMap preserves submission order for the report, even though processing happens in a different order.
+
+Step 2 — Prevent duplicate IDs
+
+```java
+
+ jobs.putIfAbsent(job.id(), job)
+
+```
+
+If a valid job is already associated with that ID, putIfAbsent() returns its existing value.
+
+We then throw an IllegalArgumentException instead of overwriting the original job.
+
+Step 3 — Organize the processing queue
+
+Queue&lt;Job&gt; pending =
+
+```java
+
+ new PriorityQueue<>(
+ Comparator.comparingInt(Job::pages)
+ .thenComparingInt(Job::id)
+ );
+
+```
+
+The queue processes shorter jobs first.
+
+If two jobs contain the same number of pages, the smaller ID is processed first.
+
+Step 4 — Track completed jobs
+
+```java
+
+ completed.add(job.id());
+
+```
+
+HashSet stores completed IDs and supports efficient membership checks.
+
+There is no need to iterate over the complete job history each time we want to determine whether a specific job is finished.
+
+Step 5 — Aggregate customer statistics
+
+```java
+
+ pagesByCustomer.merge(
+ job.customer(),
+ job.pages(),
+
+```
+
+Integer::sum
+
+```java
+
+ );
+
+```
+
+If a customer is new, merge() creates the initial mapping.
+
+If the customer already has completed pages, merge() combines the previous total with the new number of pages.
+
+For example:
+
+Amit: 5 pages Amit: another 20 pages Amit: 25 total pages
+
+TreeMap maintains the customer names in their natural sorted order.
+
+#### 7.27.4 Interactive Print Job Manager
+
+
+
+Print Job Management dashboard
+
+Total jobs
+
+3 Pending
+
+3 Completed
+
+0
+
+Submit a new job
+
+Job ID
+
+104 Number of pages
+
+8
+
+Customer name
+
+Rahul
+
+Submit job Pending priority order
+
+Smallest page count first Process next
+
+1 Job #102 — Neha
+
+2 pages Next
+
+2 Job #103 — Amit
+
+5 pages
+
+3 Job #101 — Amit
+
+20 pages
+
+LinkedHashMap — submission-order history
+
+ID Customer Pages Status
+
+101 Amit 20 Pending
+
+102 Neha 2 Pending
+
+103 Amit 5 Pending
+
+TreeMap — completed pages per customer
+
+Process a job to generate statistics.
+
+Three jobs submitted.
+
+Reset application
+
+Interactive simulation of the Java project. The pending list is displayed in processing order, not the heap's internal iteration order. No actual printing or external job submission occurs.
+
+#### 7.27.5 Why we chose these collections
+
+
+
+Requirement Collection Reason
+
+All jobs accessible by ID LinkedHashMap Efficient lookup and predictable report order
+
+Next shortest job PriorityQueue Efficient priority-based retrieval
+
+Completed job membership HashSet Fast membership checking Requirement Collection Reason
+
+Customer totals TreeMap Sorted customer statistics
+
+Immutable job details Record Avoids changing priority and key fields while stored
+
+#### 7.27.6 Complexity analysis
+
+
+
+Let n be the number of stored jobs and c the number of distinct customers.
+
+Operation Typical complexity
+
+Duplicate-ID check
+
+```java
+
+            Expected O(1)
+
+```
+
+Submit pending job
+
+```java
+
+            O(log n) heap work
+
+```
+
+Process next job
+
+```java
+
+            O(log n + log c), excluding occasional allocation and assuming good
+
+```
+
+hashing
+
+Determine completed status
+
+```java
+
+            Expected O(1)
+
+```
+
+Iterate submitted jobs
+
+```java
+
+            O(n)
+
+```
+
+Iterate customer totals
+
+```java
+
+            O(c)
+
+```
+
+Project limitations
+
+This is a single-threaded, in-memory learning project.
+
+The jobs do not survive application restarts, and processing marks jobs as complete without communicating with a physical printer.
+
+There is no cancellation, retry system, payment processing, database transaction, fairness mechanism or concurrency control. The integer page totals can also overflow in very large workloads.
+
+A production implementation would need additional state-management guarantees across its collections or persistence operations.
+
+## Interactive experiment
+
+<JavaNextLab chapter={7} id="print-job-manager" />

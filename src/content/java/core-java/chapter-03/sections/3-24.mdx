@@ -1,0 +1,65 @@
+<Revision />
+
+### Chapter coverage and quality review
+
+### Source integration
+
+| Topic | Status |
+| --- | --- |
+| Original classes and objects notes | Preserved and expanded |
+| Static members and nested-class example | Preserved and technically refined |
+| Access specifier package examples | Reconstructed |
+| Constructors and constructor chaining | Expanded |
+| Copy constructor | Expanded with defensive copying |
+| Inheritance and its types | Preserved and expanded |
+| Static method inheritance doubt | Resolved |
+| Overloading and overriding | Corrected and expanded |
+| Abstract-class doubts | Explicitly resolved |
+| Interface section | Completed |
+| Dynamic method dispatch | Detailed expansion |
+| Composition and aggregation | Added |
+| Object class and equality | Added |
+| Object lifecycle | Corrected and expanded |
+| SOLID principles | Added |
+| Integrated OOP project | Implemented and tested |
+
+### Technical verification
+
+The PDF author reports compiling and executing SchoolApp on OpenJDK 21 using javac --release 17.
+
+The PDF author also reports checking the following behaviors in a separate program.
+
+| Verified behavior | Result |
+| --- | --- |
+| Superclass and subclass initialization order | Passed |
+| Static blocks do not repeat for the second object | Passed |
+| Static method hiding | Passed |
+| Dynamic instance method dispatch | Passed |
+| Field hiding through parent references | Passed |
+| Explicit interface default-method resolution | Passed |
+| Abstract subclass deferring implementation | Passed |
+| Independent mutable array copy | Passed |
+| Integrated project grading and defensive copying | Passed |
+
+The PDF author describes the remaining standalone snippets as educational examples, some of which the author did not compile. For this handbook, the complete examples and SchoolApp were compiled separately with a Java 17 target and checked against their expected output. The interactive diagrams model selected Java behaviors in the browser.
+
+The chapter adds SOLID, immutable classes, Object and defensive copying beyond the earlier notes. Chapter 4 continues with nested classes, JVM memory management and garbage collectors. Chapter 5 covers generics, strings and wrapper classes.
+
+### Official reference material
+
+- [Java 17 Language Specification, Chapter 8: Classes](https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html)
+- [Java 17 Language Specification, Chapter 9: Interfaces](https://docs.oracle.com/javase/specs/jls/se17/html/jls-9.html)
+- [Java 17 Language Specification, Chapter 12: Execution](https://docs.oracle.com/javase/specs/jls/se17/html/jls-12.html)
+- [Java 17 Language Specification, Chapter 15: Expressions](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html)
+- [Java 17 API, java.lang.Object](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html)
+- [Java 17 Virtual Machine Specification, Chapter 6: JVM instruction set](https://docs.oracle.com/javase/specs/jvms/se17/html/jvms-6.html)
+
+### Handbook and next chapter
+
+The original source recorded handbook availability at **3 of 36 chapters (8.33%)**. The current [handbook roadmap](/library/java/roadmap) shows the updated availability alongside your own learning progress.
+
+<Flow steps={["Thread stacks and frames", "Heap and reachability", "Logical method area and HotSpot class metadata", "Nested classes and initialization"]} />
+
+[Chapter 4, Memory Management and Class Structure](/library/java/core-java/memory-management-and-class-structure), continues with JVM memory areas, stack frames, heap, Metaspace, garbage collection, memory leaks, reachability, strong and weak references, packages, imports, nested and inner classes, anonymous classes, and initialization internals.
+
+Continue with [strings, wrappers and generics](/library/java/core-java/strings-wrappers-and-generics), followed by [exceptions and file handling](/library/java/roadmap#chapter-6), [collections](/library/java/roadmap#chapter-7), [modern Java](/library/java/roadmap#chapter-8), and [multithreading](/library/java/roadmap#chapter-9). Object contracts and constructor injection also support the later [Spring](/library/java/roadmap#spring-framework-and-boot) and [Hibernate](/library/java/roadmap#chapter-13) topics.

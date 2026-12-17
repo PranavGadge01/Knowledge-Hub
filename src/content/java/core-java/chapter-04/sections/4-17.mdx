@@ -1,0 +1,211 @@
+#### 4.17.1 What does import actually do?
+
+An import declaration allows an applicable type or static member to be referred to using a shorter name within a compilation unit.
+
+Without import:
+
+~~~java
+java.util.Scanner scanner =
+    new java.util.Scanner(System.in);
+~~~
+
+With import:
+
+~~~java
+import java.util.Scanner;
+
+Scanner scanner = new Scanner(System.in);
+~~~
+
+The import does not copy the Scanner class into our source file.
+
+It also does not, by itself, create an object or initialize the imported class at runtime.
+
+#### 4.17.2 Types of import declarations
+
+| Import type | Example |
+| --- | --- |
+| Single-type import | `import java.util.Scanner;` |
+| Type-import-on-demand | `import java.util.*;` |
+| Single static import | `import static java.lang.Math.PI;` |
+| Static import-on-demand | `import static java.lang.Math.*;` |
+
+### Single-type import
+
+~~~java
+import java.util.ArrayList;
+import java.util.List;
+~~~
+
+Makes the relevant type names available without repeatedly writing their full names.
+
+### Wildcard import
+
+~~~java
+import java.util.*;
+~~~
+
+Allows applicable accessible types directly within `java.util` to be resolved by simple name when needed.
+
+It does not recursively import subpackages.
+
+For example, this does not import `java.util.concurrent.ConcurrentHashMap` .
+
+You must use:
+
+~~~java
+import java.util.concurrent.ConcurrentHashMap;
+~~~
+
+### Static import
+
+Static imports allow applicable static members to be used without writing the declaring type's name every time.
+
+<Download id="static-import-demo" />
+
+~~~java filename=StaticImportDemo.java
+import static java.lang.Math.PI;
+import static java.lang.Math.sqrt;
+
+public class StaticImportDemo {
+
+    public static void main(String[] args) {
+        double area = PI * 5 * 5;
+
+        System.out.println(area);
+
+        System.out.println(sqrt(25));
+    }
+}
+~~~
+
+Expected output:
+
+~~~text
+78.53981633974483
+5.0
+~~~
+
+Static imports can improve readability for familiar mathematical constants and testing assertions.
+
+Avoid excessive static imports when they make the source of an operation unclear.
+
+#### 4.17.3 What if two packages contain a class with the same
+
+### name?
+
+For example, Java contains both:
+
+~~~text
+java.util.Date
+
+java.sql.Date
+~~~
+
+When both types are needed, use their fully qualified names where necessary.
+
+~~~java
+java.util.Date currentDate =
+    new java.util.Date();
+
+java.sql.Date sqlDate =
+    java.sql.Date.valueOf("2026-12-02");
+~~~
+
+Java does not provide Python-style import aliases using `as` .
+
+#### 4.17.4 Do wildcard imports consume more memory?
+
+Not simply because they are wildcard imports.
+
+Import declarations primarily affect compile-time name resolution. They do not instruct the JVM to instantiate or initialize every class in the package. Explicit imports may still be preferable for readability and avoiding naming ambiguity.
+
+#### 4.17.5 Classpath
+
+The classpath tells Java tooling where to look for applicable application classes and libraries in the traditional classpath-based execution model.
+
+Example:
+
+~~~bash
+java -cp out com.example.school.app.Main
+~~~
+
+Here, `out` is the root from which the package's binary path can be located.
+
+<SourceFigure src="/assets/java/memory-and-types/page-90-figure-1.webp" description={"com.example.school.app.Main; com/example/school/app/Main.class; out/com/example/school/app/Main.class"} width={951} height={441} />
+
+Multiple classpath entries use different separators depending on the operating system.
+
+Windows:
+
+~~~bash
+java -cp "out;lib/*" com.example.school.app.Main
+~~~
+
+Linux/macOS:
+
+~~~bash
+java -cp "out:lib/*" com.example.school.app.Main
+~~~
+
+#### 4.17.6 JAR files
+
+JAR stands for Java Archive.
+
+A JAR file can package class files, resources and metadata into a single archive.
+
+~~~bash
+jar --create --file school.jar -C out .
+~~~
+
+Inspect its contents:
+
+~~~bash
+jar --list --file school.jar
+~~~
+
+Run our application using the JAR on the classpath:
+
+~~~bash
+java -cp school.jar com.example.school.app.Main
+~~~
+
+An executable JAR with suitable manifest information can also be launched using `java`
+
+`-jar` .
+
+Maven and Gradle automate many of these tasks for larger applications.
+
+#### 4.17.7 Packages vs modules
+
+Java 9 introduced the Java Platform Module System.
+
+Packages organize types. Modules organize packages and declare dependencies and accessibility boundaries.
+
+~~~java
+module com.example.school {
+
+    requires java.sql;
+
+    exports com.example.school.model;
+}
+~~~
+
+A module descriptor is normally placed in a file called `module-info.java` .
+
+`requires` declares a module dependency.
+
+`exports` exposes a package to applicable other modules.
+
+`opens` supports applicable reflective access.
+
+Public visibility alone does not necessarily make a type accessible across named module boundaries.
+
+| Package | Module |
+| --- | --- |
+| Organizes related types | Organizes packages and dependencies |
+| Provides namespace | Provides an additional architectural boundary |
+| Uses `package` declaration | Uses `module-info.java` |
+| Supports package-private access | Controls exports and reflective openness |
+
+For our initial Spring Boot learning journey, ordinary classpath-based projects will be sufficient. Modules are introduced here for completeness. \[Chapter 7. Packages and Modules\]

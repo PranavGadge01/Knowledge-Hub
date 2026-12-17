@@ -1,0 +1,211 @@
+#### 5.11.1 What is a regular expression?
+
+A regular expression, commonly called regex, describes a text pattern.
+
+It can be used for:
+
+Input validation.
+
+Searching.
+
+Extracting information.
+
+Splitting text. Replacing text.
+
+Example:
+
+~~~java
+String rollNumber = "101";
+
+System.out.println(
+    rollNumber.matches("[0-9]+")
+);
+~~~
+
+Output:
+
+~~~text
+true
+~~~
+
+### Essential regex syntax
+
+| Pattern | Meaning |
+| --- | --- |
+| `.` | Almost any single character |
+| `[0-9]` | ASCII digit |
+| `[A-Z]` | ASCII uppercase letter |
+| `\d` | Digit, with Unicode behavior depending on flags |
+| `\s` | Whitespace, depending on flags |
+| `+` | One or more repetitions |
+| `*` | Zero or more repetitions |
+| `?` | Zero or one occurrence, or another special meaning depending on position |
+| `\{3\}` | Exactly three repetitions |
+| `^` | Beginning anchor |
+| `$` | Ending anchor |
+
+Java String literals require escaping backslashes.
+
+~~~java
+String regex = "\\d+";
+~~~
+
+Here, the Java compiler interprets `\\` as one backslash, which is then interpreted by the regex engine.
+
+#### 5.11.2 matches() vs find()
+
+`String.matches()` checks whether the entire String satisfies the pattern.
+
+~~~java
+System.out.println(
+    "Student101".matches("\\d+")
+);
+~~~
+
+Output:
+
+~~~text
+false
+~~~
+
+To search for a matching portion, use Pattern and Matcher.
+
+<Download id="regex-demo" />
+
+~~~java filename=RegexDemo.java
+import java.util.regex.Pattern;
+import java.util.regex.Matcher;
+
+public class RegexDemo {
+
+    public static void main(String[] args) {
+
+        Pattern pattern =
+            Pattern.compile("\\d+");
+
+        Matcher matcher =
+            pattern.matcher("Student101");
+
+        if (matcher.find()) {
+
+            System.out.println(matcher.group());
+        }
+    }
+}
+~~~
+
+Output:
+
+~~~text
+101
+~~~
+
+#### 5.11.3 replace() vs replaceAll()
+
+~~~java
+String text = "Java123Spring456";
+~~~
+
+~~~java
+text.replace("123", "X");
+~~~
+
+Result:
+
+~~~text
+JavaXSpring456
+~~~
+
+~~~java
+text.replaceAll("\\d+", "X");
+~~~
+
+Result:
+
+~~~text
+JavaXSpringX
+~~~
+
+`replace()` supports literal replacements, while `replaceAll()` accepts a regex pattern.
+
+Its replacement argument also has special rules for `$` and backslash characters.
+
+Use `Pattern.quote()` when converting arbitrary literal text into a regex pattern and
+
+`Matcher.quoteReplacement()` when necessary for literal replacement text.
+
+<JavaCoreLab id="validation" />
+
+#### 5.11.4 String formatting
+
+~~~java
+String name = "Amit";
+
+int rollNumber = 101;
+
+double average = 85.6789;
+
+String report = String.format(
+    java.util.Locale.ROOT,
+    "%s | Roll: %d | Average: %.2f%%",
+    name,
+    rollNumber,
+    average
+);
+
+System.out.println(report);
+~~~
+
+Output:
+
+~~~text
+Amit | Roll: 101 | Average: 85.68%
+~~~
+
+| Format | Purpose |
+| --- | --- |
+| `%s` | String representation |
+| `%d` | Decimal integer |
+| `%f` | Floating-point value |
+| `%.2f` | Two decimal places |
+| `%n` | Platform-appropriate line separator |
+| `%%` | Literal percent sign |
+
+Java 15 also introduced the instance method `formatted()` :
+
+~~~java
+String message =
+    "Student %s scored %d".formatted("Amit", 85);
+~~~
+
+#### 5.11.5 Text blocks
+
+Java 15 standardized text blocks for more readable multiline String literals.
+
+~~~java
+String json = """
+    {
+        "name": "Amit",
+        "marks": 85
+    }
+    """;
+
+System.out.print(json);
+~~~
+
+Output:
+
+~~~text
+{
+    "name": "Amit",
+    "marks": 85
+}
+~~~
+
+Text blocks are useful for readable JSON examples, SQL statements, HTML snippets and test fixtures.
+
+For production JSON generation, use a suitable serialization library such as Jackson rather than manually inserting unescaped user-controlled values into a JSON String.
+
+### PART II — WRAPPER CLASSES
+
+Directly based on pages 9–12 of your original Java.BasicAdv.pdf notes.

@@ -1,0 +1,47 @@
+Sometimes an object is shared across threads, but each thread needs its own logically independent value. ThreadLocal supports values associated with the current thread.
+
+Each thread uses the same ThreadLocal key, while set() and get() access that thread's own association:
+
+| Thread | set() value | get() value |
+| --- | --- | --- |
+| Thread A | Amit | Amit |
+| Thread B | Neha | Neha |
+
+The key object is shared; the per-thread associations are distinct.
+
+#### 9.15.1 Complete ThreadLocal program
+
+Possible output:
+
+#### 9.15.2 Why remove() is important in thread pools
+
+Thread pools reuse worker threads. A worker serving Customer A may later serve Customer B.
+
+If thread-local information is not cleared, the later task may accidentally observe the earlier task's data.
+
+This is particularly dangerous for authentication context, tenant identifiers and request-specific information.
+
+The general pattern is to clear request-specific state even if the task fails:
+
+```java
+try {
+    currentCustomer.set(customer);
+    processRequest();
+} finally {
+    currentCustomer.remove();
+}
+```
+
+In OpenJDK, ThreadLocal associations are maintained using per-thread structures. Their entries use weak references to ThreadLocal keys, but values can remain strongly reachable until applicable cleanup occurs.
+
+Consequently, long-lived pool workers can retain forgotten values and contribute to memory leaks.
+
+#### 9.15.3 Important limitations
+
+ThreadLocal does not automatically make an object thread-safe. If multiple threads store references to the same mutable object, that object may still be shared.
+
+An ordinary ThreadLocal value also does not automatically follow a task when it moves to a different executor thread.
+
+In Spring-based applications, context propagation and cleanup should follow the framework's supported mechanisms rather than assuming every asynchronous task inherits the originating request context.
+
+PART IV — MODERN TASK MANAGEMENT

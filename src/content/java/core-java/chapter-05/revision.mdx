@@ -1,0 +1,44 @@
+### Complete Chapter 5 mental model
+
+<SourceFigure src="/assets/java/memory-and-types/page-294-figure-1.webp" description={"Strings; Creation · Immutability · String pool; Equality · Methods · Concatenation; StringBuilder · StringBuffer · Unicode; Wrapper classes; Eight primitive wrapper types; Parsing · Boxing · Unboxing; Caching · Identity · Null handling; Generics; Classes · Interfaces · Methods; Bounds · Invariance · Wildcards · PECS; Type erasure · Bridge methods · Restrictions"} width={951} height={961} />
+
+### Quick revision cheat sheet
+
+| Concept | Remember this |
+| --- | --- |
+| String | Immutable reference type representing text |
+| String pool | Canonical interned String objects |
+| `new String()` | Creates a distinct String object |
+| `==` | Reference identity for two String references |
+| `equals()` | String content comparison |
+| `intern()` | Returns canonical String reference |
+| `compareTo()` | Lexicographical comparison |
+| `substring(a,b)` | Start inclusive, end exclusive |
+| `split()` | Regex-based splitting |
+| `strip()` | Uses Java's Unicode whitespace classification |
+| StringBuilder | Mutable text construction |
+| StringBuffer | Mutable buffer with synchronized operations |
+| Compact Strings | Latin-1 or UTF-16 internal representation in modern OpenJDK |
+| Unicode code point | Numerical Unicode identifier |
+| UTF-16 | Java String's logical indexing model |
+| UTF-8 | Common byte encoding for external text |
+| Wrapper class | Object representation of a primitive value |
+| `parseInt()` | String to primitive int |
+| `valueOf()` | Returns applicable wrapper or String representation depending on declaring class |
+| Autoboxing | Primitive to wrapper conversion |
+| Unboxing | Wrapper to primitive conversion |
+| Integer cache | Guaranteed valueOf() cache from -128 to 127 |
+| Null unboxing | NullPointerException |
+| Generics | Parameterized type-safe reuse |
+| T | Generic type parameter |
+| Diamond operator | Type argument inference during creation |
+| Bounded type | Restricts a type parameter |
+| Invariance | Subtype relationships do not automatically transfer to parameterized types |
+| `<?>` | Unknown type argument |
+| `<? extends T>` | Suitable for producing T values |
+| `<? super T>` | Suitable for consuming T values |
+| PECS | Producer Extends, Consumer Super |
+| Type erasure | Maps generic types to erased forms |
+| Bridge method | Compiler-generated method preserving applicable polymorphic behavior |
+| Heap pollution | Broken generic type contract due to unsafe operations |
+

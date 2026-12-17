@@ -1,0 +1,44 @@
+### What problem does OOP solve?
+
+Imagine we are developing a college management system.
+
+The system contains students, teachers, subjects, attendance records and examinations.
+
+Using a purely procedural approach, we might organize the program around separate data arrays and functions.
+
+~~~java
+String[] studentNames = {"Amit", "Neha"};
+
+int[] studentRollNumbers = {101, 102};
+double[] studentMarks = {85.5, 92.0};
+~~~
+
+We would then create functions to calculate grades, display details and update marks.
+
+This can work for smaller programs. However, as an application grows, keeping related data and behavior organized becomes increasingly difficult.
+
+What if a student's name changes? What if we introduce fees, attendance, email addresses and multiple subjects?
+
+OOP allows us to represent each student as an object that combines its state with relevant behavior.
+
+<OopFigure id="procedural-oop" />
+
+### Technical definition
+
+Object-oriented programming is a programming paradigm that organizes software around objects, their state, their behavior and their interactions.
+
+Every object generally has three characteristics.
+
+| Characteristic | Meaning | Student example |
+| --- | --- | --- |
+| State | Current data stored by the object | Name, marks, roll number |
+| Behavior | Operations the object supports | Study, display details |
+| Identity | Distinguishes one object from another | Two independently created Student objects |
+
+Two objects can contain identical data and still have different identities.
+
+### The four pillars of OOP
+
+<OopFigure id="oop-examples" />
+
+These four concepts work together. We will learn not only their individual definitions but also how to use them in software architecture.

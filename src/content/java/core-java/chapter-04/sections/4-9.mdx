@@ -1,0 +1,94 @@
+Garbage collection is not a single algorithm.
+
+Different collectors combine several algorithms and optimization techniques to identify unreachable objects, reclaim memory and reduce the effect of collection on application performance.
+
+#### 4.9.1 Reference counting
+
+In a simple reference-counting system, an object maintains a count of the references pointing to it.
+
+Whenever a reference is added, its count increases. Whenever a reference is removed, its count decreases.
+
+When the reference count reaches zero, the object can be reclaimed.
+
+<SourceFigure src="/assets/java/memory-and-types/page-41-figure-1.webp" description={"Two references; One reference; No references; Object; Object; Object; Count = 2; Count = 1; Count = 0; Simplified reference-counting model"} width={951} height={345} />
+
+### Major limitation: Circular references
+
+If object A refers to B and B refers to A, both reference counts may remain greater than zero even after the application stops using them.
+
+Simple reference counting alone cannot reclaim these isolated cycles.
+
+Java's mainstream HotSpot collectors instead primarily use tracing-based techniques.
+
+#### 4.9.2 Mark and sweep algorithm
+
+Mark and sweep consists of two conceptual phases.
+
+Mark: Begin at GC roots and traverse the object graph, identifying live objects.
+
+Sweep: Reclaim the memory occupied by objects that were not marked live.
+
+Before collection
+
+A
+
+B
+
+C
+
+D
+
+E
+
+F
+
+G
+
+H
+
+<SourceFigure src="/assets/java/memory-and-types/page-42-figure-1.webp" description={"Initially A through H occupy the heap. Marking identifies A, C, D and G. Sweeping leaves the survivors in place with free gaps."} width={951} height={487} />
+
+### Advantages
+
+Mark and sweep can reclaim unreachable object cycles and does not necessarily need to move all surviving objects.
+
+### Disadvantage: Memory fragmentation
+
+Although there is enough total free memory, it may be divided into many smaller gaps.
+
+For example, four separate 10-byte gaps do not automatically provide a single contiguous 40-byte allocation.
+
+#### 4.9.3 Mark and compact algorithm
+
+Mark and compact adds a compaction step.
+
+After identifying live objects, the collector moves them into a more compact arrangement and updates relevant references.
+
+<SourceFigure src="/assets/java/memory-and-types/page-43-figure-1.webp" description={"Fragmented heap; A; Free; C; D; Free; Free; G; Free; After compaction; A; C; D; G; Free; Free; Free; Free"} width={951} height={387} />
+
+Compaction helps reduce fragmentation, but moving objects and updating references requires additional work.
+
+#### 4.9.4 Copying and evacuation algorithms
+
+A copying collector moves surviving objects from a source memory area into a destination area.
+
+The original area can then be reclaimed.
+
+<SourceFigure src="/assets/java/memory-and-types/page-43-figure-2.webp" description={"Source space; Destination; A; A · Live; C; B · Dead; C · Live; Free space; D · Dead; Only surviving objects need to be copied."} width={951} height={510} />
+
+Copying is especially attractive when most objects in a collected area are short-lived.
+
+However, evacuation requires sufficient destination space and appropriate reference updating.
+
+<JavaCoreLab id="gc-algorithms" />
+
+### Algorithm comparison
+
+| Algorithm | Main benefit | Main limitation |
+| --- | --- | --- |
+| Reference counting | Can detect zero-count objects promptly | Simple implementation cannot reclaim isolated cycles |
+| Mark-sweep | Reclaims unreachable object graphs | Can leave fragmentation |
+| Mark-compact | Reduces fragmentation | Requires object movement |
+| Copying | Efficient when few objects survive | Requires destination capacity |
+
+Real HotSpot collectors combine these ideas rather than implementing only one textbook algorithm.

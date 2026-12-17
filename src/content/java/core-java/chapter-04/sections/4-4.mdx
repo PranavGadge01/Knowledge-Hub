@@ -1,0 +1,172 @@
+### What is heap memory?
+
+The heap is the JVM runtime area used for class instances and arrays.
+
+Unlike JVM stacks, the heap is shared among threads.
+
+~~~java
+Student student = new Student();
+
+int[] marks = new int[5];
+~~~
+
+Both the Student instance and the array are heap objects in the JVM's logical memory model.
+
+#### 4.4.1 Stack references and heap objects
+
+<Download id="heap-demo" />
+
+~~~java filename=HeapDemo.java
+class Student {
+    int rollNumber = 101;
+
+    String name = "Amit";
+}
+
+public class HeapDemo {
+
+    public static void main(String[] args) {
+
+        int number = 50;
+
+        Student student = new Student();
+
+        int[] marks = {85, 90, 76};
+    }
+}
+~~~
+
+<SourceFigure src="/assets/java/memory-and-types/page-18-figure-1.webp" description={"main() frame; Heap; Student object A; int number; rollNumber = 101; 50; name = Reference C; Student student; Reference A; String C: \"Amit\"; int[] marks; int[] object B; Reference B; 85; 90; 76"} width={951} height={824} />
+
+The figure shows local references, primitive instance fields, reference instance fields and array elements separately. String internals are omitted.
+
+Notice that a reference can itself be stored inside a heap object.
+
+The rule is not "all references are on the stack."
+
+A reference's storage depends on where and how the reference variable is declared.
+
+#### 4.4.2 Stack vs heap
+
+| Stack | Heap |
+| --- | --- |
+| Per thread | Shared among threads |
+| Contains invocation frames | Contains class instances and arrays |
+| Frames normally follow LIFO lifetimes | Objects have reachability-based lifetimes |
+| Contains local values and operand stacks | Contains instance state |
+| Excessive depth can cause StackOverflowError | Allocation failure can cause OutOfMemoryError |
+| Frames are discarded on method completion | Unreachable objects may be reclaimed by GC |
+
+### Which is faster, stack or heap?
+
+Stack-frame allocation can be very efficient because of its structured lifetime.
+
+However, modern JVMs can also allocate many small heap objects very quickly using allocation mechanisms such as TLABs.
+
+Therefore, the claim that heap allocation is always slow is an oversimplification.
+
+#### 4.4.3 Internal object structure in HotSpot
+
+Consider:
+
+~~~java
+class Employee {
+
+    int id;
+
+    double salary;
+}
+~~~
+
+A typical HotSpot object may contain more than just its declared fields.
+
+<SourceFigure src="/assets/java/memory-and-types/page-20-figure-1.webp" description={"Illustrative HotSpot object layout: mark word, class information pointer, instance fields and alignment padding."} width={951} height={503} />
+
+Object alignment
+
+The object header supports runtime operations such as class identification, locking and identity-hash-related information.
+
+Arrays additionally require length information.
+
+The exact byte sizes and field layout depend on JVM version, architecture, alignment settings and compression options.
+
+### Illustrative 64-bit HotSpot object size
+
+Consider an ordinary class with two int fields:
+
+~~~java
+class Point {
+
+    int x;
+
+    int y;
+}
+~~~
+
+Under a common traditional HotSpot configuration with compressed class pointers and eight-byte object alignment:
+
+| Component | Example size |
+| --- | --- |
+| Mark word | 8 bytes |
+| Class pointer | 4 bytes |
+| Two int fields | 8 bytes |
+| Alignment padding | 4 bytes |
+| Illustrative total | 24 bytes |
+
+This is an example, not a Java specification guarantee. Use Java Object Layout (JOL) or suitable profiling tools to inspect actual object layouts.
+
+#### 4.4.4 TLAB — Thread-Local Allocation Buffer
+
+Although the heap is shared, many JVM allocations do not require every thread to compete for the same allocation pointer.
+
+HotSpot can reserve a small heap allocation area for an individual thread.
+
+This is called a Thread-Local Allocation Buffer.
+
+<SourceFigure src="/assets/java/memory-and-types/page-21-figure-1.webp" description={"Shared Java heap; Thread 1 TLAB; Thread 2 TLAB; Obj; Obj; Obj; Free; Obj; Obj; Free; Free; Fast allocations within reserved heap space"} width={951} height={485} />
+
+A TLAB is still part of the heap, not part of the JVM stack.
+
+Objects allocated within it are ordinary heap objects and may later be accessed by other threads if safely published.
+
+#### 4.4.5 Escape analysis and scalar replacement
+
+Consider:
+
+~~~java
+class Point {
+
+    int x;
+    int y;
+
+    Point(int x, int y) {
+
+        this.x = x;
+        this.y = y;
+    }
+}
+
+class Calculator {
+
+    static int calculate() {
+
+        Point p = new Point(10, 20);
+
+        return p.x + p.y;
+    }
+}
+~~~
+
+The Point object is only required to calculate the sum of its two fields.
+
+A JIT compiler may determine that the object does not escape the relevant execution scope. It may replace the object with individual scalar values and eliminate its allocation entirely.
+
+Conceptually optimized result:
+
+~~~text
+return 10 + 20;
+~~~
+
+This is why it is misleading to claim that every `new` expression necessarily causes a permanent, observable physical heap allocation.
+
+Do not confuse allocation elimination with a guaranteed JVM feature that places every non-escaping object on the stack. Optimization is implementation- and execution- dependent.

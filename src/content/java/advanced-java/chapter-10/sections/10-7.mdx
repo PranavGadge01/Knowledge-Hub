@@ -1,0 +1,81 @@
+## 10.7 · Batch work, pooling and DAO design
+
+### Batch statements reduce round trips
+
+When importing many students, sending one INSERT per student can require many application/database round trips. PreparedStatement.addBatch queues parameter sets; executeBatch sends a group of operations through the driver. Batching is a performance technique, not a promise that every row succeeds atomically. Drivers and databases report batch counts and failures differently, so combine it with an explicit transaction when the whole import must succeed or fail together.
+
+~~~java
+String sql = "INSERT INTO students (name, email, department_id) VALUES (?, ?, ?)";
+try (PreparedStatement statement = connection.prepareStatement(sql)) {
+    for (StudentInput item : students) {
+        statement.setString(1, item.name());
+        statement.setString(2, item.email());
+        statement.setLong(3, item.departmentId());
+        statement.addBatch();
+    }
+    int[] counts = statement.executeBatch();
+}
+~~~
+
+Decide the batch size based on memory, driver behavior and transaction duration. Very large batches can consume memory, hold locks longer and make failures harder to recover.
+
+Each executeBatch result entry can be a nonnegative affected-row count or Statement.SUCCESS_NO_INFO. A failure can produce BatchUpdateException; inspect its update counts and exception chain. Some drivers stop at the first failure while others continue and mark failed entries with Statement.EXECUTE_FAILED. Do not assume that receiving fewer counts means the remaining work was committed or undone. An explicit rollback governs the transaction, while the counts describe what the driver reports executing.
+
+<JavaAdvancedLab chapter={10} id="batch-processing" />
+
+### Why not open a new physical connection for every request?
+
+Opening a database connection involves network work, authentication and server resources. A busy backend may process many web requests at once, but the database can safely and efficiently serve only a limited number of active sessions. Reusing a bounded set of connections reduces repeated setup and helps enforce a capacity limit.
+
+DataSource is a standard JDBC interface for obtaining connections. A connection pool is one implementation: it owns physical database connections and lends a logical Connection to a borrower. When the application calls close() on a pooled connection, the pool normally resets and returns that logical connection to its idle set; close() does not necessarily close the physical socket. Always return the connection promptly.
+
+HikariCP is one widely used pool implementation. The project configures a small maximum pool size, a connection timeout and environment-based credentials. Pool size should be chosen with measured workload and database capacity in mind. A pool does not make the database unlimited; if every connection is busy, requests wait or time out.
+
+<JavaAdvancedLab chapter={10} id="connection-pool" />
+
+The application may have 40 HTTP worker threads but only 10 database connections. Requests waiting for database access can queue, so tune request concurrency, pool capacity, query time, database limits and workload together. A single pool per application process also multiplies across replicas: four instances with a 10-connection limit can request up to 40 database connections.
+
+### Separate persistence from application rules
+
+A DAO (Data Access Object) groups the SQL and row mapping for one part of the domain. A service layer coordinates an operation that follows application rules and may span more than one DAO method. The console UI reads inputs and displays messages; it should not own SQL strings.
+
+| Layer | Responsibility in the Student System |
+| --- | --- |
+| Main | Console interaction and converting user input. |
+| StudentService | Validation and transaction-level use cases. |
+| StudentDao / JdbcStudentDao | Student SQL, parameter binding and row mapping. |
+| Database | Build and close the configured DataSource. |
+| MySQL | Persist rows, enforce keys and execute SQL. |
+
+This separation makes the database calls easier to inspect and lets a future Servlet controller use the same service and DAO without moving SQL into HTTP handling.
+
+### Page a query instead of loading everything
+
+A page is one bounded slice of results. For a small administration list, an explicit stable ordering and LIMIT/OFFSET are easy to understand:
+
+~~~java
+String sql = "SELECT id, name, email, department_id FROM students ORDER BY id LIMIT ? OFFSET ?";
+try (PreparedStatement page = connection.prepareStatement(sql)) {
+    page.setInt(1, 20); // maximum rows in this page
+    page.setInt(2, 40); // skip the first two pages
+    try (ResultSet rows = page.executeQuery()) {
+        while (rows.next()) { /* map each row */ }
+    }
+}
+~~~
+
+Large offsets still make the database skip earlier results and concurrent inserts/deletes can shift page boundaries. For a sequential “next page” flow, keyset pagination instead asks WHERE id > ? ORDER BY id LIMIT ? using the last seen key. It avoids an ever-growing offset but changes how random page jumps work. Validate page limits, use a unique stable order and test query plans with representative data.
+
+### Reliability details that pay off
+
+- Use try-with-resources for Connection, PreparedStatement, CallableStatement and ResultSet. JDBC resources implement AutoCloseable; nested resources close in reverse order even when an exception occurs.
+- Catch SQLException at a boundary that can decide what to do. Its SQLState and vendor error code help diagnosis; avoid exposing credentials, connection strings or stack traces to end users.
+- Set reasonable connection and query timeouts when supported; define how an unavailable database is reported.
+- For pagination, order by a stable unique key and use parameterized LIMIT/OFFSET or keyset pagination as appropriate. Large offsets can be expensive.
+- Validate user input and enforce the same important rules in the database with constraints.
+- Do not share one mutable Connection among unrelated concurrent requests. A pooled connection is borrowed for a bounded unit of work and returned.
+- Keep transaction boundaries in the service operation that needs atomic behavior; do not commit after every low-level DAO statement when a business operation spans multiple statements.
+
+### JDBC tradeoffs
+
+JDBC is explicit and gives us direct control over SQL, parameters, results and transaction boundaries. It also means we write row mapping, repetitive CRUD statements and relationship queries ourselves. Later, Hibernate can reduce some object-to-row mapping work, but it still uses JDBC underneath and does not remove the need to understand SQL, indexes, transactions, connection limits or query behavior.

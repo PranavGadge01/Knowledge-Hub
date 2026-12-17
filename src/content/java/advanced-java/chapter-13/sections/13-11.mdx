@@ -1,0 +1,57 @@
+### Start with the real relationship
+
+A department has many students; a student belongs to one department. In the database, each student row contains a `department_id` foreign key. In Java, Student contains a Department reference and Department may contain a collection of Students. The foreign key is the bridge between those representations.
+
+```java
+// Student: the side that maps the foreign key
+@ManyToOne(fetch = FetchType.LAZY)
+@JoinColumn(name = "department_id")
+private Department department;
+
+// Department: the inverse view of the same relationship
+@OneToMany(mappedBy = "department")
+private List<Student> students = new ArrayList<>();
+```
+
+The **owning side** controls writing the relationship’s foreign-key/join-table mapping. Here that is Student. `mappedBy="department"` names the Java property on Student, not a SQL column. It tells Hibernate that the Department collection is the inverse view of the same link. Ownership is about writing the link; it does not imply ownership of every entity’s lifetime.
+
+```java
+public void addStudent(Student student) {
+    students.add(student);
+    student.setDepartment(this);
+}
+```
+
+The helper keeps both Java directions consistent. Updating only the inverse collection can leave the database link unchanged. Updating only Student’s department can write the foreign key while an already-loaded Department collection remains stale in Java.
+
+```sql
+UPDATE students SET department_id = ? WHERE id = ?;
+```
+
+This is the conceptual SQL for moving a student. Nullability and existing foreign-key constraints determine whether removing a department association is allowed. Hibernate does not make an invalid relationship valid.
+
+### One-to-one and many-to-many
+
+A student may have one private profile. A one-to-one relationship can use a unique foreign key; `@OneToOne` alone does not replace thinking about uniqueness and optionality in the actual schema. A bidirectional inverse profile link also uses `mappedBy` on the side without the writable join column.
+
+Students can attend many courses and courses can contain many students. A relational join table stores pairs. A direct `@ManyToMany` with `@JoinTable` is suitable when the link is only membership. If enrollment carries a date, grade, status or seat reservation, it deserves an **Enrollment entity** with two `@ManyToOne` links and a uniqueness constraint on `(student_id, course_id)`. That is the design used in the project’s persistence extension.
+
+```text
+Student 101 ← Enrollment 501 → Course 7
+                  │
+             enrolledOn, grade
+```
+
+The arrows show references whose keys are stored in the enrollment row. They are not extra copies of the complete Student and Course data.
+
+### Cascade and orphan removal
+
+`cascade=PERSIST` means persisting the parent propagates persistence to related new children. `MERGE` and `REMOVE` are separate operations; `ALL` includes several behaviors and should be chosen deliberately. Deleting a student should not delete a Course shared by other students. Avoid cascading REMOVE across a shared many-to-many graph.
+
+`orphanRemoval=true` suits a privately owned child whose lifetime ends when it is removed from its parent relationship, such as a profile or private order line. Removing a shared Course from a student’s courses should delete the association, not the Course itself. A database `ON DELETE` rule is another mechanism; distinguish it from provider cascade.
+
+<JavaAdvancedLab chapter={13} id="relationships" />
+
+Try the inverse-only edit first, then the owning edit, then both. Compare the Java graph with the stored link. Test cascade PERSIST and orphan removal separately.
+
+Unidirectional relationships expose one navigation direction. Bidirectional ones expose both and require synchronization. Add the reverse collection only when application behavior needs it; every association adds loading, equality and serialization considerations.

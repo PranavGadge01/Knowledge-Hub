@@ -1,0 +1,143 @@
+An application might store marks as integers and still need a fractional average. Java's conversion rules allow the program to use a value of one type in a context that expects another.
+
+### 2.5.1 Widening primitive conversion
+
+A widening conversion moves a numeric value to another primitive type along an allowed path. It often happens without an explicit cast.
+
+<figure className="diagram">
+  <Flow steps={['byte', 'short', 'int', 'long', 'float', 'double']} />
+  <Flow steps={['char', 'int', 'long', 'float', 'double']} />
+  <figcaption>Common widening paths. A source type can also widen directly to any later type in its path.</figcaption>
+</figure>
+
+~~~java
+int number = 100;
+long largeNumber = number;
+double decimal = largeNumber;
+System.out.println(decimal);
+~~~
+
+~~~text
+100.0
+~~~
+
+<Callout kind="clarification" title="Widening can round a value">
+  For example, converting a large long to float can lose significant bits. The conversions int to float, long to float and long to double can lose precision even though Java allows them without an explicit cast. [Java 17 Language Specification `5.1.2](https://docs.oracle.com/javase/specs/jls/se17/html/jls-5.html#jls-5.1.2)
+</Callout>
+
+### 2.5.2 Narrowing primitive conversion
+
+A narrowing conversion can discard information and usually requires an explicit cast.
+
+~~~java
+double price = 99.99;
+int roundedDown = (int) price;
+System.out.println(roundedDown);
+~~~
+
+~~~text
+99
+~~~
+
+For a finite floating-point value within the integer range, the cast discards the fraction and **truncates toward zero**. In particular, a negative value moves toward zero, although the earlier example's variable is named `roundedDown`.
+
+~~~java
+System.out.println((int) 9.99);  // 9
+System.out.println((int) -9.99); // -9
+
+long result = Math.round(9.99);
+System.out.println(result);    // 10
+~~~
+
+`Math.round` rounds to the nearest integer, with ties toward positive infinity. For a `double` argument its result type is `long`. When casting floating-point values to `int`, Java also defines `NaN` to become zero and out-of-range values to saturate to the appropriate `int` limit. A later narrowing from `int` to `byte` applies the bit-truncation rule. [Java 17 Language Specification `5.1.3](https://docs.oracle.com/javase/specs/jls/se17/html/jls-5.html#jls-5.1.3) · [Java 17 Math.round](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Math.html#round(double))
+
+#### What happens when narrowing exceeds the integer range?
+
+~~~java
+int number = 130;
+byte result = (byte) number;
+System.out.println(result);
+~~~
+
+~~~text
+-126
+~~~
+
+<figure className="diagram">
+  <Flow steps={['int 130 · 00000000 00000000 00000000 10000010', 'Retain 10000010', 'Signed byte · −128 + 2 = −126']} />
+  <figcaption>The cast discards the upper 24 bits and interprets the low eight bits as a signed byte.</figcaption>
+</figure>
+
+Start at `130`, then try small negatives and the byte range boundaries.
+
+<JavaFundamentals id="casting" />
+
+### 2.5.3 Numeric promotion
+
+~~~java
+byte a = 10;
+byte b = 20;
+byte c = a + b; // Compilation error
+~~~
+
+Why reject the assignment when 30 fits in a byte? Binary numeric promotion converts each `byte` operand to `int` first. The expression's type is `int`.
+
+<figure className="diagram">
+  <div className="diagram-grid">
+    <Flow steps={['byte a = 10', 'int value 10']} />
+    <Flow steps={['byte b = 20', 'int value 20']} />
+  </div>
+  <div className="diagram-card"><code>int result = 30</code></div>
+  <figcaption>Both operands become int values before the addition.</figcaption>
+</figure>
+
+Store the `int` result or explicitly narrow the result to `byte` after checking that the value fits the use case.
+
+~~~java
+int c = a + b;
+~~~
+
+~~~java
+byte c = (byte) (a + b);
+~~~
+
+| Operand types | Type of the arithmetic result |
+| --- | --- |
+| `byte + byte` | `int` |
+| `short + short` | `int` |
+| `char + int` | `int` |
+| `int + long` | `long` |
+| `long + float` | `float` |
+| `float + double` | `double` |
+
+In a numeric binary expression using this promotion, `double` takes precedence, followed by `float`, then `long`. Otherwise the operands are promoted to `int`. Assignment contexts permit a representable compile-time constant expression of type `byte`, `short`, `char` or `int` to be narrowed to `byte`, `short` or `char` without an explicit cast. The following expression is a compile-time constant with the value 30. [Java 17 Conversions and Contexts](https://docs.oracle.com/javase/specs/jls/se17/html/jls-5.html)
+
+~~~java
+byte result = 10 + 20; // Valid
+~~~
+
+### 2.5.4 Parsing vs casting
+
+Parsing interprets text using the format expected by the target type. Java has no ordinary primitive cast from `String` to `int`.
+
+~~~java
+String input = "123";
+int number = Integer.parseInt(input);
+~~~
+
+~~~java
+int number = (int) input; // Invalid
+~~~
+
+| Conversion | Method |
+| --- | --- |
+| `String` to `int` | `Integer.parseInt("123")` |
+| `String` to `long` | `Long.parseLong("123")` |
+| `String` to `double` | `Double.parseDouble("12.5")` |
+| `String` to `boolean` | `Boolean.parseBoolean("true")` |
+| `int` to `String` | `String.valueOf(123)` |
+| `double` to `String` | `Double.toString(12.5)` |
+
+Invalid numeric input, for example `Integer.parseInt("abc")`, throws `NumberFormatException`. `Boolean.parseBoolean` instead returns `true` for a case-insensitive match of `"true"` and returns `false` otherwise, including for `null`. [Java 17 Integer.parseInt](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html#parseInt(java.lang.String)) · [Java 17 Boolean.parseBoolean](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Boolean.html#parseBoolean(java.lang.String))
+
+In Spring MVC, a query parameter arrives as text. The framework's conversion mechanisms can bind the supplied text to a typed Java parameter.

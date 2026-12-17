@@ -1,0 +1,7 @@
+### A persistence review
+
+You inherit a servlet with a static Session, `hbm2ddl.auto=update`, a ten-department loop that reads every lazy student collection, and a success redirect sent before commit. Explain the failure modes, then redesign one request through controller, service, transaction-scoped store and prepared view DTO.
+
+Extend the Student edit form with its original version. Have two browser sessions edit the same student. Preserve the first successful edit and give the second user a clear conflict choice. Add a test that proves an old form cannot silently overwrite a new value.
+
+Finally, add enrollment through the existing service/store architecture: enforce a unique student/course pair, validate authorization and demonstrate rollback when the second part of the business operation fails. Do not begin a Spring conversion.

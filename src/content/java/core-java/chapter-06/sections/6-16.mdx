@@ -1,0 +1,115 @@
+Your original notes mention File as one of Java's predefined classes.
+
+Let us understand what a File object represents.
+
+```java
+
+ import java.io.File;
+ File file = new File("notes.txt");
+
+```
+
+This creates a Java File object representing an abstract pathname.
+
+It does not necessarily create a real file on disk.
+
+#### 6.16.1 File object vs actual file
+
+
+
+| Java heap | Filesystem |
+| --- | --- |
+| A `File` object stores the abstract pathname `notes.txt` | An entry at that pathname may or may not exist |
+| Constructing the object describes a location | Creating or opening the disk file requires a separate filesystem operation |
+
+Constructing File does not create or open the disk file.
+
+The File class can represent both files and directories.
+
+It mainly supports pathname operations, metadata checks and basic filesystem actions. It is not itself a byte-reading or text-writing stream.
+
+#### 6.16.2 Important `File` methods
+
+| Method | Purpose |
+| --- | --- |
+| `exists()` | Checks whether the pathname exists |
+| `getName()` | Returns the last pathname component |
+| `getPath()` | Returns its pathname representation |
+| `getAbsolutePath()` | Returns an absolute pathname |
+| `getParent()` | Returns the parent pathname, if present |
+| `isFile()` | Checks whether it represents a normal file |
+| `isDirectory()` | Checks whether it represents a directory |
+| `length()` | Returns the applicable file length in bytes |
+| `createNewFile()` | Creates an empty file if it does not exist |
+| `mkdir()` | Creates one directory |
+| `mkdirs()` | Creates directories, including necessary parents |
+| `listFiles()` | Lists entries for an applicable directory |
+| `delete()` | Attempts to delete the pathname |
+| `renameTo()` | Attempts to rename or move the pathname |
+| `toPath()` | Converts to a corresponding `Path` object |
+
+Some legacy `File` operations return `false` on failure without detailed diagnostic information. Other operations can throw exceptions. Check return values or use the modern `Files` API when appropriate.
+
+**Complete program: `LegacyFileDemo.java`**
+
+```java
+import java.io.File;
+import java.io.IOException;
+
+public class LegacyFileDemo {
+    public static void main(String[] args) throws IOException {
+        File directory = new File("java6-lab");
+        if (!directory.isDirectory() && !directory.mkdirs()) {
+            throw new IOException("Unable to create directory");
+        }
+        File file = new File(directory, "notes.txt");
+        if (file.createNewFile()) {
+            System.out.println("New file created");
+        } else {
+            System.out.println("File already exists");
+        }
+        System.out.println("Name: " + file.getName());
+        System.out.println("Exists: " + file.exists());
+        System.out.println("Regular file: " + file.isFile());
+        System.out.println("Path: " + file.getAbsolutePath());
+    }
+}
+```
+
+Possible first-run output (the absolute path depends on the working directory):
+
+```text
+New file created
+Name: notes.txt
+Exists: true
+Regular file: true
+Path: .../java6-lab/notes.txt
+```
+
+Subsequent runs normally report that the file already exists.
+
+#### 6.16.3 Limitations of the legacy File API
+
+
+
+The File API is useful, but newer Java APIs offer more expressive error handling and more powerful filesystem functionality.
+
+For example:
+
+```java
+
+ boolean deleted = file.delete();
+
+```
+
+If deleted is false, the API does not necessarily explain why.
+
+Modern code can use:
+
+```java
+
+ Files.delete(path);
+
+```
+
+This can report an IOException subtype indicating a relevant failure.

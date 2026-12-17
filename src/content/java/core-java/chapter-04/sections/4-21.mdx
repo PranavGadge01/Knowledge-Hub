@@ -1,0 +1,189 @@
+A local class is declared within a block, commonly inside a method.
+
+It is useful when a type is only required within a particular operation.
+
+~~~java
+class Outer {
+
+    void execute() {
+
+        class Local {
+
+            void show() {
+
+                System.out.println("Local class");
+            }
+        }
+
+        Local local = new Local();
+
+        local.show();
+    }
+}
+~~~
+
+The Local class's simple name is normally accessible only within its applicable lexical scope.
+
+#### 4.21.1 Complete program
+
+<Download id="local-class-demo" />
+
+~~~java filename=LocalClassDemo.java
+public class LocalClassDemo {
+
+    private String college = "SPIT";
+
+    void generateReport(String name) {
+
+        int passingMarks = 40;
+
+        class Report {
+
+            void print() {
+
+                System.out.println(college);
+
+                System.out.println(name);
+
+                System.out.println(passingMarks);
+            }
+        }
+
+        Report report = new Report();
+
+        report.print();
+    }
+
+    public static void main(String[] args) {
+
+        LocalClassDemo demo =
+            new LocalClassDemo();
+
+        demo.generateReport("Amit");
+    }
+}
+~~~
+
+Expected output:
+
+~~~text
+SPIT
+Amit
+40
+~~~
+
+The local class accesses:
+
+An enclosing instance field.
+
+A method parameter.
+
+A local variable.
+
+#### 4.21.2 Final and effectively final variables
+
+Local and anonymous classes can capture applicable local variables and parameters only when those variables are final or effectively final.
+
+Explicitly final:
+
+~~~java
+final int marks = 40;
+~~~
+
+Effectively final:
+
+~~~java
+int marks = 40;
+
+// Never reassigned
+~~~
+
+This variable is not declared final, but it behaves as effectively final under the applicable language rules.
+
+Invalid:
+
+~~~java
+void show() {
+
+    int marks = 40;
+
+    marks = 50;
+
+    class Local {
+
+        void print() {
+
+            // Compilation error
+            System.out.println(marks);
+        }
+    }
+}
+~~~
+
+Because marks was reassigned, it is not effectively final.
+
+#### 4.21.3 Why does Java restrict captured local variables?
+
+Consider:
+
+~~~java
+class Demo {
+
+    Runnable createTask() {
+
+        int number = 100;
+
+        class LocalTask implements Runnable {
+
+            @Override
+            public void run() {
+                System.out.println(number);
+            }
+        }
+
+        return new LocalTask();
+    }
+}
+~~~
+
+Usage:
+
+~~~java
+Demo demo = new Demo();
+
+Runnable task = demo.createTask();
+
+task.run();
+~~~
+
+The `createTask()` invocation has already completed by the time `run()` is invoked.
+
+How can it still access number?
+
+The compiler can capture the local variable's value and store that value as part of the created object.
+
+<SourceFigure src="/assets/java/memory-and-types/page-109-figure-1.webp" description={"createTask() frame; LocalTask object; number = 100; Captured value: 100; Task still reachable; Method returned; Frame discarded; run() prints 100"} width={951} height={530} />
+
+The local object does not need to keep the entire original method invocation alive. When a local variable contains an object reference, the captured value is a reference, not a deep copy of the object.
+
+### Can we modify an object through a captured final reference?
+
+Yes, if the referenced object is mutable.
+
+~~~java
+int[] counter = {0};
+
+class Task {
+
+    void increment() {
+
+        counter[0]++;
+    }
+}
+~~~
+
+The variable `counter` itself is effectively final because it is never reassigned.
+
+Modifying an array element does not reassign that reference.
+
+This distinction is useful when studying lambdas, but mutable captured state also requires caution in concurrent applications.

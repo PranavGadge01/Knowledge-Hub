@@ -1,0 +1,23 @@
+## Request flow checklist
+
+1. Set encoding before reading form parameters.
+2. Validate every client value and allowlist every resource name.
+3. Keep request data out of servlet instance fields.
+4. Use request attributes for forward-time view data.
+5. Use session attributes only for small identity/workflow state.
+6. Rotate the session ID at login; invalidate at logout.
+7. Protect mutations with POST, CSRF validation and a transaction.
+8. Use 303 Post/Redirect/Get after successful writes.
+9. Keep SQL in a DAO/repository and HTML in JSP/EL/JSTL.
+10. Encode output and return after forward/redirect/sendError.
+
+## Compare the terms
+
+| Compare | First concept | Second concept |
+| --- | --- | --- |
+| Parameter / attribute | A parameter is client supplied. | An attribute is server attached. |
+| Cookie / session | A cookie is browser stored. | A session is server state located by an identifier. |
+| Filter / listener | A filter wraps a request path. | A listener observes lifecycle events. |
+| JSP / EL and JSTL | A JSP is translated into a servlet. | EL and JSTL keep its presentation readable. |
+| Authentication / authorization | Authentication establishes identity. | Authorization checks permission. |
+

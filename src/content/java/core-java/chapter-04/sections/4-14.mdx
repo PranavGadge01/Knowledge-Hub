@@ -1,0 +1,123 @@
+#### 4.14.1 StackOverflowError
+
+A StackOverflowError commonly occurs when a thread requires more stack space than is available.
+
+<Download id="stack-overflow-demo" />
+
+~~~java filename=StackOverflowDemo.java
+public class StackOverflowDemo {
+
+    static void recurse() {
+
+        recurse();
+    }
+
+    public static void main(String[] args) {
+
+        recurse();
+    }
+}
+~~~
+
+The program repeatedly invokes the method without terminating.
+
+Eventually, it will ordinarily fail with:
+
+~~~text
+java.lang.StackOverflowError
+~~~
+
+The exact number of calls depends on the stack configuration, JVM, compilation and platform.
+
+Increasing the stack size may allow deeper recursion, but it does not fix infinite recursion.
+
+#### 4.14.2 OutOfMemoryError: Java heap space
+
+This error occurs when the JVM cannot satisfy a heap allocation request.
+
+Possible causes include an undersized heap, a growing live set, unusually large allocations or memory leaks.
+
+Example controlled demonstration:
+
+<Download id="heap-exhaustion-demo" />
+
+~~~java filename=HeapExhaustionDemo.java
+import java.util.ArrayList;
+import java.util.List;
+
+public class HeapExhaustionDemo {
+
+    public static void main(String[] args) {
+
+        List<byte[]> retained = new ArrayList<>();
+
+        while (true) {
+            retained.add(new byte[1024 * 1024]);
+        }
+    }
+}
+~~~
+
+Run this intentionally failing exercise only in an isolated local JVM with a small heap limit:
+
+~~~bash
+javac HeapExhaustionDemo.java
+java -Xmx32m HeapExhaustionDemo
+~~~
+
+The retained list prevents its arrays from becoming unreachable.
+
+An eventual heap allocation failure is expected. Do not run this example as part of a production service.
+
+#### 4.14.3 Other OutOfMemoryError categories
+
+| Error message or category | Possible underlying problem |
+| --- | --- |
+| Java heap space | Heap allocation cannot be satisfied |
+| Metaspace | Class metadata storage exhausted |
+| Compressed class space | Class metadata pointer space exhausted |
+| GC overhead limit exceeded | JVM spends excessive effort collecting with little recovery under applicable policies |
+| Unable to create native thread | Thread count, OS resources or native memory exhausted |
+| Direct buffer memory | NIO direct-memory allocation limit or related exhaustion |
+
+Different errors require different investigations.
+
+Increasing `-Xmx` will not automatically fix native thread exhaustion or a class loader leak.
+
+#### 4.14.4 Important JVM configuration flags
+
+| Flag | Purpose |
+| --- | --- |
+| `-Xms256m` | Initial heap size configuration |
+| `-Xmx1024m` | Maximum heap size |
+| `-Xss512k` | Thread stack size configuration |
+| `-XX:MaxMetaspaceSize=256m` | Metaspace limit |
+| `-XX:MaxDirectMemorySize=128m` | Applicable direct-buffer memory limit |
+| `-XX:+HeapDumpOnOutOfMemoryError` | Request heap dump for applicable out-of-memory events |
+| `-XX:HeapDumpPath=...` | Heap dump destination |
+| `-Xlog:gc*` | Unified GC logging |
+| `-XX:+UseG1GC` | Select G1 collector |
+
+Example:
+
+~~~bash
+java -Xms128m -Xmx512m -XX:+UseG1GC -Xlog:gc* MyApp
+~~~
+
+These are HotSpot options. Exact availability can depend on the JVM and platform.
+
+#### 4.14.5 Why -Xmx is not the entire application's RAM usage
+
+Suppose we configure:
+
+~~~bash
+java -Xmx1024m MyApp
+~~~
+
+This limits the Java heap, not the whole Java process.
+
+The JVM may also need memory for Metaspace, thread stacks, native libraries, GC bookkeeping, JIT code and direct buffers.
+
+<JavaCoreLab id="budget" />
+
+This distinction is particularly important when deploying Java applications on VPS instances, Docker containers and memory-constrained cloud environments.

@@ -1,0 +1,66 @@
+LinkedHashSet provides uniqueness together with predictable insertion-order traversal.
+
+```java
+
+ import java.util.*;
+ public class LinkedHashSetDemo {
+ public static void main(String[] args) {
+
+```
+
+Set&lt;Integer&gt; numbers =
+
+```java
+
+ new LinkedHashSet<>();
+ numbers.add(30);
+ numbers.add(10);
+ numbers.add(20);
+ numbers.add(10);
+ System.out.println(numbers);
+ }
+ }
+
+```
+
+**Output:**
+
+[30, 10, 20]
+
+The duplicate 10 does not change its original position.
+
+Internal working
+
+LinkedHashSet combines hash-based membership with an encounter-order linked structure through its backing LinkedHashMap.
+
+30
+
+Entry 10
+
+Entry 20
+
+Entry
+
+Linked insertion order
+
+Hash table provides membership lookup
+
+Use cases:
+
+Removing duplicates while preserving the original input order.
+
+Maintaining a unique list of recently selected categories.
+
+Collecting distinct records in their encounter order.
+
+A particularly useful one-line conversion is:
+
+List&lt;String&gt; uniqueNames =
+
+```java
+
+ new ArrayList<>(
+ new LinkedHashSet<>(names)
+ );
+
+```

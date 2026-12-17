@@ -1,0 +1,694 @@
+Coding challenges
+
+Assume the required imports and enclosing class or method declarations are present.
+
+Try predicting each result before revealing the answer.
+
+Challenge 1 of 25
+
+Lambda execution
+
+```java
+
+   Function<Integer,Integer> f = n -> n * n;
+   System.out.println(f.apply(5));
+
+```
+
+Reveal output
+
+Challenge 2 of 25
+
+Predicate composition
+
+```java
+
+   Predicate<Integer> p = n -> n > 0;
+   Predicate<Integer> q = n -> n % 2 == 0;
+   System.out.println(p.and(q).test(-4));
+
+```
+
+Reveal output
+
+Challenge 3 of 25
+
+Function composition
+
+```java
+
+   Function<Integer,Integer> f = n -> n * 2;
+   Function<Integer,Integer> g = n -> n + 5;
+   System.out.println(f.compose(g).apply(10));
+
+```
+
+Reveal output
+
+Challenge 4 of 25
+
+Captured variable
+
+```java
+
+   int x = 10;
+   Supplier<Integer> s = () -> x;
+   x = 20;
+
+```
+
+Reveal output
+
+Challenge 5 of 25
+
+Supplier laziness
+
+```java
+
+   Supplier<String> s = () -> {
+   System.out.println("Executed");
+   return "Java";
+   };
+   System.out.println("Created");
+
+```
+
+Reveal output
+
+Challenge 6 of 25
+
+Lazy stream
+
+```java
+
+   Stream.of(1,2,3).filter(n -> {
+   System.out.println(n);
+   return true;
+   });
+   System.out.println("Done");
+
+```
+
+Reveal output
+
+Challenge 7 of 25
+
+Filter and map
+
+```java
+
+   System.out.println(Stream.of(1,2,3,4)
+   .filter(n -> n % 2 == 0)
+   .map(n -> n * 10)
+   .toList());
+
+```
+
+Reveal output
+
+Challenge 8 of 25
+
+Operation order
+
+```java
+
+   System.out.println(Stream.of(30,10,20)
+   .limit(2).sorted().toList());
+
+```
+
+Reveal output
+
+Challenge 9 of 25
+
+Flattening
+
+```java
+
+   System.out.println(Stream.of(List.of(1,2),List.of(3,4))
+   .flatMap(List::stream).toList());
+
+```
+
+Reveal output
+
+Challenge 10 of 25
+
+Distinct elements
+
+```java
+
+   System.out.println(Stream.of(3,1,3,2,1)
+   .distinct().toList());
+
+```
+
+Reveal output
+
+Challenge 11 of 25
+
+Stream reuse
+
+```java
+
+   Stream<Integer> s = Stream.of(1,2,3);
+   s.count();
+   s.count();
+
+```
+
+Reveal output
+
+Challenge 12 of 25
+
+Empty stream matching
+
+```java
+
+   System.out.println(Stream.empty().allMatch(x -> false));
+   System.out.println(Stream.empty().anyMatch(x -> true));
+
+```
+
+Reveal output
+
+Challenge 13 of 25
+
+Reduction identity
+
+```java
+
+   System.out.println(Stream.of(2,3,4)
+   .reduce(1, (a,b) -> a*b));
+
+```
+
+Reveal output
+
+Challenge 14 of 25
+
+Primitive range
+
+```java
+
+   System.out.println(IntStream.range(1,5).sum());
+
+```
+
+Reveal output
+
+Challenge 15 of 25
+
+Duplicate map keys
+
+```java
+
+   Stream.of("A","A").collect(
+   Collectors.toMap(Function.identity(),String::length)
+   );
+
+```
+
+Reveal output
+
+Challenge 16 of 25
+
+Unmodifiable stream result
+
+```java
+
+   List<Integer> list = Stream.of(1,2).toList();
+   list.add(3);
+
+```
+
+Reveal output
+
+Challenge 17 of 25
+
+Optional empty value
+
+```java
+
+   System.out.println(Optional.ofNullable(null).orElse("Guest"));
+
+```
+
+Reveal output
+
+Challenge 18 of 25
+
+Optional transformation
+
+```java
+
+   System.out.println(Optional.of("Java")
+   .map(String::length).orElse(0));
+
+```
+
+Reveal output
+
+Challenge 19 of 25
+
+Optional null mapping
+
+```java
+
+   System.out.println(Optional.of("Java").map(s -> null));
+
+```
+
+Reveal output
+
+Challenge 20 of 25
+
+Immutable date
+
+```java
+
+   LocalDate d = LocalDate.of(2026,1,10);
+   d.plusDays(5);
+   System.out.println(d);
+
+```
+
+Reveal output
+
+Challenge 21 of 25
+
+Local type inference
+
+```java
+
+   var n = 10;
+   n = "Java";
+
+```
+
+Reveal output
+
+Challenge 22 of 25
+
+Switch expression
+
+```java
+
+   int n = 2;
+   String s = switch(n) {
+   case 1 -> "One";
+   case 2 -> "Two";
+   default -> "Other";
+   };
+   System.out.println(s);
+
+```
+
+Reveal output
+
+Challenge 23 of 25
+
+Record equality
+
+```java
+
+   record Point(int x,int y) {}
+   Point a = new Point(1,2);
+   Point b = new Point(1,2);
+   System.out.println(a.equals(b));
+   System.out.println(a == b);
+
+```
+
+Reveal output
+
+Challenge 24 of 25
+
+Pattern matching
+
+```java
+
+   Object o = "Java";
+   if(o instanceof String s && s.length() > 2) {
+   System.out.println(s.length());
+   }
+
+```
+
+Reveal output
+
+Challenge 25 of 25
+
+Sealed class restriction
+
+```java
+
+   sealed class A permits B {}
+   final class B extends A {}
+   final class C extends A {}
+
+```
+
+Reveal output
+
+Interactive MCQ assessment — Chapter 8
+
+Modern Java knowledge check 0/35
+
+1. Which feature was introduced in Java 8?
+
+Records
+
+Sealed classes
+
+Lambda expressions
+
+Local variable var
+
+2. How many logical abstract method contracts does a functional interface have?
+
+Zero One
+
+Exactly two
+
+Unlimited
+
+3. Which functional interface returns a boolean?
+
+Consumer
+
+Supplier
+
+Predicate
+
+BiFunction
+
+4. Which functional interface accepts no input and returns a value?
+
+Supplier
+
+Consumer
+
+Predicate
+
+BiConsumer
+
+5. Which method belongs to Function?
+
+test()
+
+accept()
+
+apply()
+
+get()
+
+6. What does Consumer.accept() return?
+
+int
+
+boolean
+
+String
+
+void
+
+7. Which notation represents a method reference?
+
+-&gt;
+
+:: =&gt;
+
+**
+
+8. What condition applies to local variables captured by lambdas?
+
+They must always be static
+
+They must be final or effectively final
+
+They must be public
+
+They must be primitive
+
+9. When were interface default methods introduced?
+
+Java 5
+
+Java 7
+
+Java 8
+
+Java 17
+
+10. Which operation is terminal?
+
+filter()
+
+map()
+
+sorted()
+
+collect()
+
+11. Which operation retains elements satisfying a condition?
+
+map()
+
+filter()
+
+reduce()
+
+count()
+
+12. Which operation flattens nested element sequences?
+
+sorted()
+
+flatMap() distinct()
+
+skip()
+
+13. What is lazy stream evaluation?
+
+Processing occurs only during compilation
+
+Intermediate stages defer element processing until needed
+
+Every stage immediately copies the whole source
+
+Streams never execute
+
+14. Which is a stateful intermediate operation?
+
+map()
+
+filter()
+
+sorted()
+
+forEach()
+
+15. Can a consumed stream pipeline be reused?
+
+Yes
+
+No
+
+Only if parallel
+
+Only if its elements are Strings
+
+16. What does anyMatch() return for an empty stream?
+
+true
+
+false
+
+null
+
+It always throws
+
+17. What is the correct identity for multiplication?
+
+0
+
+1
+
+-1 10
+
+18. Which operation groups elements using classification keys?
+
+Collectors.groupingBy()
+
+Collectors.joining()
+
+Stream.skip()
+
+Optional.map()
+
+19. Which collector creates true and false partitions?
+
+counting()
+
+partitioningBy()
+
+summingInt()
+
+toSet()
+
+20. Which values are produced by IntStream.range(1,4)?
+
+1,2,3,4
+
+0,1,2,3
+
+1,2,3
+
+2,3,4
+
+21. Are parallel streams guaranteed to outperform sequential streams?
+
+Always
+
+No
+
+Only for three elements
+
+Only on Windows
+
+22. What happens when Optional.of(null) executes?
+
+Returns Optional.empty()
+
+Returns null
+
+Throws NullPointerException Returns an empty String
+
+23. Which method evaluates its fallback supplier only when Optional is empty?
+
+orElse()
+
+orElseGet()
+
+get()
+
+isPresent()
+
+24. Which date/time type identifies a point on the global timeline?
+
+LocalTime
+
+LocalDate
+
+LocalDateTime
+
+Instant
+
+25. Which type represents a calendar-based amount such as two months?
+
+Duration
+
+Period
+
+Instant
+
+LocalTime
+
+26. Which release introduced local variable var?
+
+Java 8
+
+Java 9
+
+Java 10
+
+Java 17
+
+27. Which keyword supplies a value from a block inside a switch expression?
+
+break
+
+continue yield
+
+throw
+
+28. Which type is produced by a text block?
+
+TextBlock
+
+StringBuilder
+
+String
+
+char[]
+
+29. In which version were records finalized?
+
+Java 8
+
+Java 11
+
+Java 15
+
+Java 16
+
+30. Are records necessarily deeply immutable?
+
+Yes
+
+No
+
+Only if they implement Runnable
+
+Only in Java 17
+
+31. What does instanceof return for a null reference?
+
+true
+
+false
+
+null
+
+It always throws
+
+32. In which Java release were sealed classes finalized?
+
+Java 8
+
+Java 10
+
+Java 16 Java 17
+
+33. Which modifier reopens a permitted sealed subclass for ordinary inheritance?
+
+final
+
+abstract
+
+non-sealed
+
+static
+
+34. Which version introduced Stream.toList()?
+
+Java 8
+
+Java 9
+
+Java 11
+
+Java 16
+
+35. What is the permanent Java release for pattern matching in switch?
+
+Java 8
+
+Java 14
+
+Java 17
+
+Java 21
+
+Submit assessment

@@ -1,0 +1,41 @@
+.di-figure {
+  display: grid;
+  justify-items: center;
+  gap: .5rem;
+  padding: 1rem .5rem;
+  margin-inline: 0;
+}
+
+.di-node {
+  display: grid;
+  justify-items: center;
+  min-width: 0;
+  padding: .75rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  background: var(--surface);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.di-node span { font-size: .875rem; color: var(--muted); }
+.di-container, .di-dependency {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.di-selection { display: grid; justify-items: center; gap: .4rem; }
+.di-figure svg { color: var(--accent); align-self: center; }
+.di-relation { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: .55rem; }
+.di-question { display: grid; gap: .65rem; margin: 0 0 .9rem; border: 0; padding: 0; }
+.di-question legend { margin-bottom: .7rem; font-weight: 650; }
+.di-option { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: .65rem; }
+.di-option input { accent-color: var(--accent); }
+.guide-table-scroll { overflow-x: auto; }
+.guide-syllabus table { width: 100%; }
+.guide-syllabus th[scope="row"] { text-align: left; }
+
+@media (max-width: 440px) {
+  .di-relation { grid-template-columns: minmax(0, 1fr); justify-items: stretch; }
+  .di-injection-arrow { justify-self: center; transform: rotate(90deg); }
+}

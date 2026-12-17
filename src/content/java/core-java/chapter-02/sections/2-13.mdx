@@ -1,0 +1,260 @@
+### 2.13.1 Method overloading
+
+Method overloading allows multiple methods to have the same name but different parameter lists.
+
+Consider an addition operation that needs to support several types.
+
+```java filename=OverloadDemo.java
+public class OverloadDemo {
+
+    static int add(int a, int b) {
+
+        return a + b;
+    }
+
+    static double add(double a, double b) {
+
+        return a + b;
+    }
+
+    static int add(int a, int b, int c) {
+
+        return a + b + c;
+    }
+
+    public static void main(String[] args) {
+
+        System.out.println(add(10, 20));
+
+        System.out.println(add(2.5, 3.5));
+
+        System.out.println(add(10, 20, 30));
+    }
+}
+```
+
+<Download id="overload-demo" />
+
+Output:
+
+```text
+30
+6.0
+60
+```
+
+| Invocation | Selected overload |
+| --- | --- |
+| add(10, 20) | add(int, int) |
+| add(2.5, 3.5) | add(double, double) |
+| add(10, 20, 30) | add(int, int, int) |
+
+The compiler selects an applicable overload based on the method invocation and argument types.
+
+This is why overloading is commonly described as compile-time polymorphism.
+
+#### Ways to overload a method
+
+Change the number of parameters:
+
+```java
+void show(int a) {}
+
+void show(int a, int b) {}
+```
+
+Change parameter types:
+
+```java
+void show(int a) {}
+
+void show(double a) {}
+```
+
+Change the order of different parameter types:
+
+```java
+void show(int a, String b) {}
+
+void show(String a, int b) {}
+```
+
+#### Can we overload methods by changing only the return type?
+
+No.
+
+```java
+int calculate(int a) {
+    return a;
+}
+
+double calculate(int a) {
+    return a;
+}
+```
+
+This produces a compilation error because both methods have the same signature.
+
+### 2.13.2 How Java selects overloaded methods
+
+Overload resolution happens in phases.
+
+Broadly, Java first considers applicable fixed-arity methods using strict invocation conversions, then considers looser conversions such as boxing or unboxing, and finally considers variable-arity invocation.
+
+Within an applicable phase, it selects the most specific method when one exists.
+
+[JLS 17 · Conversions and contexts](https://docs.oracle.com/javase/specs/jls/se17/html/jls-5.html) · [JLS 17 · Method invocation](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.12)
+
+#### Example
+
+```java filename=ResolutionDemo.java
+public class ResolutionDemo {
+
+    static void show(long value) {
+        System.out.println("long");
+    }
+
+    static void show(Integer value) {
+        System.out.println("Integer");
+    }
+
+    static void show(int... values) {
+        System.out.println("varargs");
+    }
+
+    public static void main(String[] args) {
+        show(10);
+    }
+}
+```
+
+<Download id="resolution-demo" />
+
+Output:
+
+```text
+long
+```
+
+Why?
+
+The integer literal can undergo primitive widening to long in an earlier overload-resolution phase than the alternatives requiring boxing or variable-arity invocation.
+
+#### Ambiguous method invocation
+
+```java
+static void show(String value) {}
+
+static void show(Integer value) {}
+```
+
+Calling:
+
+```java
+show(null);
+```
+
+causes a compilation error because both reference-type overloads are applicable and neither is more specific than the other.
+
+An explicit cast can disambiguate:
+
+```java
+show((String) null);
+```
+
+<JavaFundamentals id="overload-resolution" />
+
+### 2.13.3 Variable arguments — varargs
+
+Suppose we want a method to add any number of integers.
+
+Without varargs, we may need multiple overloads:
+
+```java
+add(int a, int b);
+
+add(int a, int b, int c);
+add(int a, int b, int c, int d);
+```
+
+Java provides variable-arity parameters.
+
+```java
+static int sum(int... numbers) {
+
+    int total = 0;
+
+    for (int number : numbers) {
+
+        total += number;
+    }
+
+    return total;
+}
+```
+
+Usage:
+
+```java
+System.out.println(sum(10, 20));
+
+System.out.println(sum(10, 20, 30));
+
+System.out.println(sum());
+
+System.out.println(sum(1, 2, 3, 4, 5));
+```
+
+Output:
+
+```text
+30
+60
+0
+15
+```
+
+#### Internal working
+
+<figure className="diagram">
+  <Flow steps={["sum(10, 20, 30)", "Compiler supplies int[] {10, 20, 30}", "sum processes the array"]} />
+  <figcaption>A variable-arity call groups these arguments into an array. The callee processes the array.</figcaption>
+</figure>
+
+Inside the method, the varargs parameter behaves as an array.
+
+An existing compatible array can also be passed directly:
+
+```java
+int[] values = {10, 20, 30};
+
+System.out.println(sum(values));
+```
+
+#### Rules of varargs
+
+Only one varargs parameter is allowed, and it must appear last.
+
+```java
+static void show(String name, int... marks) {
+    // Valid
+}
+```
+
+Invalid:
+
+```java
+static void show(int... marks, String name) {
+    // Compilation error
+}
+```
+
+Also, these two declarations cannot coexist as separate overloads:
+
+```java
+void show(int[] values) {}
+
+void show(int... values) {}
+```
+
+They have the same relevant method signature.

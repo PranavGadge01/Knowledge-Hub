@@ -1,0 +1,168 @@
+### What problem does the String pool solve?
+
+Imagine an application repeatedly using the same text:
+
+~~~java
+String status1 = "ACTIVE";
+String status2 = "ACTIVE";
+String status3 = "ACTIVE";
+~~~
+
+Because String objects are immutable, these literals can safely refer to the same canonical String object.
+
+This reduces unnecessary duplication.
+
+#### 5.4.1 String literals vs new String()
+
+~~~java
+String a = "Java";
+
+String b = "Java";
+
+String c = new String("Java");
+
+String d = new String("Java");
+~~~
+
+<SourceFigure src="/assets/java/memory-and-types/page-169-figure-1.webp" description={"Heap; a; Interned String; \"Java\"; b; Distinct String object 1; \"Java\"; c; Distinct String object 2; d; \"Java\""} width={951} height={684} />
+
+Four reference variables and three distinct String identities in this example.
+
+~~~java
+System.out.println(a == b);
+
+System.out.println(a == c);
+System.out.println(c == d);
+
+System.out.println(a.equals(c));
+~~~
+
+Output:
+
+~~~text
+true
+false
+false
+true
+~~~
+
+#### 5.4.2 How many objects does new String("Java") create?
+
+This is a popular interview question.
+
+~~~java
+String s = new String("Java");
+~~~
+
+The explicit `new` expression creates one distinct String object.
+
+The literal `"Java"` also refers to an interned String, which may already exist.
+
+Therefore:
+
+If the corresponding interned object already exists, only the explicit new String is needed for this expression.
+
+Otherwise, establishing the literal's canonical object may also be involved.
+
+Do not memorize the unconditional answer "exactly two objects." Literal resolution timing and additional internal allocations complicate an exact allocation count.
+
+#### 5.4.3 Where is the String pool located?
+
+In modern HotSpot, the interned String objects are heap objects.
+
+The internal table used to manage interning is an implementation detail.
+
+The String pool should not be confused with:
+
+Metaspace.
+
+The runtime constant pool of a class.
+
+The class-file constant pool. These are distinct concepts, as explained in Chapter 4.
+
+#### 5.4.4 The intern() method
+
+`intern()` returns the canonical String reference for an equivalent textual value.
+
+~~~java
+String a = "Java";
+
+String b = new String("Java");
+
+String c = b.intern();
+
+System.out.println(a == c);
+~~~
+
+Output:
+
+~~~text
+true
+~~~
+
+Calling intern() does not necessarily change the original reference variable.
+
+~~~java
+b.intern();
+
+System.out.println(a == b); // false
+~~~
+
+To update the reference:
+
+~~~java
+b = b.intern();
+
+System.out.println(a == b); // true
+~~~
+
+#### 5.4.5 Compile-time vs runtime concatenation
+
+Consider:
+
+~~~java
+String a = "Java";
+
+String b = "Ja" + "va";
+
+String part = "Ja";
+
+String c = part + "va";
+final String constant = "Ja";
+
+String d = constant + "va";
+~~~
+
+~~~java
+System.out.println(a == b);
+
+System.out.println(a == c);
+
+System.out.println(a == d);
+~~~
+
+Output:
+
+~~~text
+true
+false
+true
+~~~
+
+Why?
+
+`"Ja" + "va"` is a constant expression. The compiler can represent its result as the
+
+interned constant `"Java"` .
+
+`part + "va"` is not a constant expression. The concatenation is evaluated at runtime
+
+and produces a distinct String result.
+
+`constant + "va"` is a constant expression because `constant` is a final String variable
+
+initialized with a constant expression.
+
+Not every final variable is a compile-time constant.
+
+<JavaCoreLab id="string-identity" />

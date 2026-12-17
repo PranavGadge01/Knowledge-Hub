@@ -1,0 +1,179 @@
+### What is inheritance?
+
+Inheritance allows a class to extend an existing class, obtaining eligible members and defining specialized behavior.
+
+The original notes explain this using Parent and Child classes and examples such as Dog and Animal.
+
+### Why do we need inheritance?
+
+Imagine a management system with students and teachers.
+
+Both have a name, email and a method for displaying their basic details.
+
+Instead of repeating this implementation, we can introduce a common base class.
+
+~~~java
+class Person {
+
+    String name;
+
+    String email;
+    void displayDetails() {
+
+        System.out.println(name + " " + email);
+    }
+}
+
+class Student extends Person {
+
+    int rollNumber;
+}
+
+class Teacher extends Person {
+
+    String subject;
+}
+~~~
+
+Student and Teacher can reuse eligible Person members.
+
+#### 3.11.1 Basic inheritance program
+
+~~~java filename=InheritanceDemo.java
+class Parent {
+
+    int x = 10;
+
+    void show() {
+
+        System.out.println("Parent class method");
+    }
+}
+
+class Child extends Parent {
+
+    int y = 20;
+
+    void display() {
+
+        System.out.println("Child class method");
+    }
+}
+public class InheritanceDemo {
+
+    public static void main(String[] args) {
+
+        Child c = new Child();
+
+        System.out.println(c.x);
+
+        System.out.println(c.y);
+
+        c.show();
+
+        c.display();
+    }
+}
+~~~
+
+<Download id="inheritance-demo" />
+
+Output:
+
+~~~text
+10
+20
+Parent class method
+Child class method
+~~~
+
+The Child object supports operations and state defined by its superclass and its own class.
+
+#### 3.11.2 IS-A relationship
+
+Inheritance describes a subtype relationship.
+
+Dog is an Animal.
+
+Car is a Vehicle.
+
+Student is a Person.
+
+But consider:
+
+~~~java
+class Engine {
+}
+class Car extends Engine {
+}
+~~~
+
+This is a poor representation because a Car is not an Engine. A Car has an Engine.
+
+That relationship is better represented using composition or aggregation.
+
+#### 3.11.3 Types of inheritance
+
+<OopFigure id="inheritance-types" />
+
+Java supports hybrid type hierarchies through combinations of class inheritance and multiple interface implementation.
+
+#### 3.11.4 What is inherited and what is not?
+
+| Parent member | Inherited? |
+| --- | --- |
+| public instance field | Generally yes |
+| protected instance field | Generally yes |
+| package-private member | Subject to package and inheritance rules |
+| private member | Not inherited |
+| accessible static class field | Generally yes |
+| accessible static class method | Generally yes |
+| constructor | No |
+| final instance method | Can be inherited but cannot be overridden |
+
+Your original notes say that only public and protected members are inherited. This needs correction because package-private members can also be inherited under applicable same-package conditions.
+
+### Important doubt: Are private parent fields present in a Child object?
+
+Yes, superclass-declared private instance state is still part of the Child object's logical state. However, those private fields are not inherited as accessible Child members.
+
+The Parent class can provide operations that access them.
+
+~~~java
+class Parent {
+
+    private int secret = 100;
+
+    public int getSecret() {
+
+        return secret;
+    }
+}
+
+class Child extends Parent {
+
+    void display() {
+        System.out.println(getSecret());
+
+        // System.out.println(secret); // Error
+    }
+}
+~~~
+
+The inherited public method provides controlled access to the superclass's private state.
+
+#### 3.11.5 Why Java does not support multiple class inheritance
+
+Your notes discuss the ambiguity and diamond problem in detail.
+
+Consider the following hypothetical hierarchy:
+
+<OopFigure id="inheritance-diamond" />
+
+If B and C each redefine a method from A, allowing D to extend both B and C raises questions about method resolution, shared superclass state and initialization.
+
+Some languages define rules to resolve such cases. Java instead restricts ordinary classes to one direct superclass.
+
+However, it allows multiple interface inheritance, with specific rules for resolving default-method conflicts.
+
+We will explore those rules in Section 3.18.

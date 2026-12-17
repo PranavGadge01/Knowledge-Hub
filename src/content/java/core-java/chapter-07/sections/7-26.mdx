@@ -1,0 +1,94 @@
+Knowing which method to call is not enough.
+
+An important part of programming is choosing a data structure that performs well for the expected workload.
+
+#### 7.26.1 Big-O notation revision
+
+
+
+Big-O describes how a function's growth is bounded asymptotically as the input size increases. In data-structure analysis, it helps describe how operation costs grow with the number of elements.
+
+| Growth class | Example operation | Illustrative work for input size n |
+| --- | --- | --- |
+| `O(1)` | ArrayList indexed access | Constant as n grows |
+| `O(log n)` | TreeMap key search | Grows with the logarithm of n |
+| `O(n)` | Linear search through a list | Proportional to n |
+| `O(n log n)` | Efficient comparison-based sorting | Proportional to n log n |
+| `O(n²)` | Repeated linear lookup inside a loop over n elements | Proportional to n² |
+
+At n = 1,000, unit-coefficient growth functions give the following illustrations. These are mathematical models rather than timings or exact operation counts.
+
+| Model | Work at n = 1,000 |
+| --- | ---: |
+| Constant: 1 | 1 |
+| Logarithmic: log₂ n | About 10 |
+| Linear: n | 1,000 |
+| Linearithmic: n log₂ n | About 9,966 |
+| Quadratic: n² | 1,000,000 |
+
+The same growth class can have different constant factors in real applications. Compare mathematical growth separately from measured performance.
+
+#### 7.26.2 Interactive complexity calculator
+
+
+
+Choose an operation to compare its model at 10, 100, 1,000 and 10,000 elements. The calculator shows estimated growth for the selected operation, not measured execution time.
+
+<JavaNextLab chapter={7} id="complexity-calculator" />
+
+#### 7.26.3 Master time-complexity table
+
+
+
+| Collection | Indexed access | Search / lookup | Insert / add | Remove |
+| --- | --- | --- | --- | --- |
+| `ArrayList` | `O(1)` | `O(n)` | End: amortized `O(1)`; arbitrary position: `O(n)` | End: `O(1)`; arbitrary position: `O(n)` |
+| `LinkedList` | `O(n)` | `O(n)` | End: `O(1)`; at a known iterator cursor: `O(1)` | End: `O(1)`; at a known iterator cursor: `O(1)` |
+| `HashSet` | — | Expected `O(1)` membership | Expected amortized `O(1)` | Expected `O(1)` |
+| `LinkedHashSet` | — | Expected `O(1)` membership | Expected amortized `O(1)` | Expected `O(1)` |
+| `TreeSet` | — | `O(log n)` | `O(log n)` | `O(log n)` |
+| `ArrayDeque` | — | `O(n)` | Ends: amortized `O(1)` | Ends: amortized `O(1)` |
+| `PriorityQueue` | — | Arbitrary element: `O(n)` | `O(log n)` heap work | Head: `O(log n)` |
+| `HashMap` | — | Key: expected `O(1)` | Expected amortized `O(1)` | Key: expected `O(1)` |
+| `LinkedHashMap` | — | Key: expected `O(1)` | Expected amortized `O(1)` | Key: expected `O(1)` |
+| `TreeMap` | — | Key: `O(log n)` | `O(log n)` | `O(log n)` |
+
+Hash-based costs assume reasonable hash distribution and suitable key operations. The table omits occasional allocation costs where noted by amortization and assumes constant-cost elementary comparisons and hashing. Finding an arbitrary LinkedList position still costs O(n); removing or inserting through an iterator already positioned at that node is O(1). PriorityQueue insertion can incur backing-array expansion.
+
+#### 7.26.4 Which collections allow null?
+
+
+
+| Collection | Null support |
+| --- | --- |
+| `ArrayList`, `LinkedList`, `Vector`, `Stack` | Yes |
+| `HashSet`, `LinkedHashSet` | At most one null element |
+| `TreeSet` | Depends on ordering; natural ordering rejects null |
+| `ArrayDeque`, `PriorityQueue` | No |
+| `HashMap`, `LinkedHashMap` | One null key; null values allowed |
+| `TreeMap` | Null keys depend on comparator; null values allowed |
+| `Hashtable`, `ConcurrentHashMap` | Neither null keys nor values |
+| `List.of(...)`, `Set.of(...)`, `Map.of(...)` | No |
+
+Even when a collection permits null, consider whether null is meaningful within the application's own domain model.
+
+#### 7.26.5 Collection selection decisions
+
+
+
+| Need | Starting choice | Reason or boundary |
+| --- | --- | --- |
+| Ordered sequence that permits duplicates | `ArrayList` | Indexed access is O(1); middle insertion shifts elements |
+| Unique elements with no required encounter order | `HashSet` | Expected O(1) membership under suitable hashing |
+| Unique elements in insertion order | `LinkedHashSet` | Predictable encounter order with hash-based membership |
+| Unique elements in sorted order | `TreeSet` | Sorted traversal and navigation in O(log n) |
+| FIFO or LIFO operations at either end | `ArrayDeque` | Efficient queue and stack operations; null elements are rejected |
+| Repeatedly retrieve the highest- or lowest-priority element | `PriorityQueue` | The head follows its comparator; iteration is not fully sorted |
+| Ordinary key lookup | `HashMap` | Expected O(1) lookup under suitable hashing |
+| Predictable encounter or access order for mappings | `LinkedHashMap` | Supports insertion-order or access-order traversal |
+| Sorted keys or key-range search | `TreeMap` | Navigable range operations backed by ordered keys |
+| Concurrent shared map updates | `ConcurrentHashMap` | Concurrent map operations; null keys and values are rejected |
+
+This selection is a starting point. Also consider memory overhead, concurrency, mutability, ordering requirements and the relative frequency of each operation.
+
+PART VII — PRACTICAL APPLICATION

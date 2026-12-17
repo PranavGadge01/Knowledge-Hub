@@ -1,0 +1,84 @@
+### What is a String?
+
+A String represents a sequence of text.
+
+In Java, `String` is a class belonging to the `java.lang` package.
+
+~~~java
+String name = "Amit";
+String college = "SPIT";
+
+String message = "Welcome to Java";
+~~~
+
+Unlike an `int` , `double` or `char` , String is a reference type.
+
+Java gives it special language support through string literals and the `+` concatenation operator.
+
+#### 5.1.1 Why do we need strings?
+
+Imagine storing a student's name using individual characters.
+
+~~~java
+char[] name = {'A', 'm', 'i', 't'};
+~~~
+
+This works, but repeatedly managing character arrays becomes inconvenient.
+
+String provides a complete abstraction for textual data.
+
+~~~java
+String name = "Amit";
+
+System.out.println(name.length());
+
+System.out.println(name.toUpperCase());
+
+System.out.println(name.contains("mi"));
+~~~
+
+Output:
+
+~~~text
+4
+AMIT
+true
+~~~
+
+### String vs char vs char\[\]
+
+| Feature | char | char\[\] | String |
+| --- | --- | --- | --- |
+| Type | Primitive | Reference | Reference |
+| Represents | One UTF-16 code unit | Array of UTF-16 code units | Text sequence |
+| Mutable contents | Not applicable | Yes | No |
+| Example | `'A'` | `{'A', 'B'}` | `"AB"` |
+| Text manipulation methods | Not directly | Limited array operations | Extensive API |
+
+A `char` does not necessarily represent an entire human-readable character. We will explore that important distinction in the Unicode section.
+
+#### 5.1.2 Is String a primitive type?
+
+No.
+
+The following eight types are Java's primitive types:
+
+~~~text
+byte, short, int, long
+float, double
+char, boolean
+~~~
+
+String is not part of this list.
+
+~~~java
+String text = null;
+~~~
+
+A String reference can be null.
+
+~~~java
+int number = null; // Compilation error
+~~~
+
+An int variable cannot hold null.

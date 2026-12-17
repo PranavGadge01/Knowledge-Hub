@@ -1,0 +1,86 @@
+## Start with two servlets
+
+Suppose `/first` reads a name and `/second` builds the response. We could make the browser visit the second servlet itself, or keep the move inside Tomcat. A **request dispatcher** is a container-provided object that lets server code pass a request to another resource in the same application. It can forward the request or include another resource’s output.
+
+First obtain the dispatcher. A leading slash in `request.getRequestDispatcher("/second")` means a path relative to this web application’s root, not the computer’s file system. A relative path is interpreted relative to the current request path. `getServletContext().getRequestDispatcher(...)` requires a context-relative path beginning with `/`.
+
+```java
+// FirstServlet: source example reconstructed for Jakarta Servlet
+@WebServlet("/first")
+public class FirstServlet extends HttpServlet {
+    @Override
+    protected void doGet(HttpServletRequest request,
+                         HttpServletResponse response)
+            throws ServletException, IOException {
+        String name = request.getParameter("name");
+        request.setAttribute("greeting", "Welcome " + name);
+        request.getRequestDispatcher("/second").forward(request, response);
+        return;
+    }
+}
+```
+
+`getParameter` reads client input. `setAttribute` attaches a Java object to the request. `forward` invokes the target through the container, with the same request and response objects or permitted wrappers. The browser does not receive a command to navigate. It waits for the one original request to finish.
+
+```java
+@WebServlet("/second")
+public class SecondServlet extends HttpServlet {
+    @Override
+    protected void doGet(HttpServletRequest request,
+                         HttpServletResponse response) throws IOException {
+        response.setContentType("text/plain;charset=UTF-8");
+        response.getWriter().println(request.getAttribute("greeting"));
+    }
+}
+```
+
+For `GET /first?name=Ana`, the browser address stays `/first?name=Ana`; the teaching output is `Welcome Ana`. The target executes with the forwarded target path information. The original path information is available through `jakarta.servlet.forward.*` request attributes. A named dispatcher is a distinct case where path adjustment differs; do not assume every dispatch has identical mapping behavior.
+
+<Callout kind="doubt" title="What if I call the second servlet directly?">
+
+It still executes. But it may not have the `greeting` attribute that the first servlet normally creates. Design the target to validate prerequisites, or put JSP views under `/WEB-INF` so browsers must use a controller. A hidden link alone does not protect a resource.
+
+</Callout>
+
+### Why response commitment matters
+
+Tomcat normally buffers output. A response becomes **committed** when status and headers are sent, for example after a buffer fills or a flush. Before a forward the response must be uncommitted; a committed response causes `IllegalStateException`. A forward clears uncommitted body content and hands response generation to the target. The normal synchronous forward finishes the target response before returning. Forward does not magically stop Java execution in the caller; return explicitly and do not write afterward. Asynchronous dispatch is a separate flow.
+
+The original source explains this using a caller that writes after `forward()`. Preserve the lesson—stop writing—without promising that every attempted writer call must throw the same exception on every container. The API’s reliable boundary is that a committed response cannot be reset or have its headers changed.
+
+### Include: borrow another resource’s output
+
+A page can assemble a header, main content and footer. In the source walkthrough, the main servlet writes opening HTML, includes `/header`, writes a three-item list, includes `/footer`, and writes closing HTML. The console order is main-before → header → main-middle → footer → main-after. The browser remains at `/include-demo`.
+
+```java
+response.setContentType("text/html;charset=UTF-8");
+PrintWriter out = response.getWriter();
+out.println("<h1>Main Servlet Output</h1>");
+request.getRequestDispatcher("/header").include(request, response);
+out.println("<p>This is the main content section.</p>");
+request.getRequestDispatcher("/footer").include(request, response);
+out.println("<p>After both includes.</p>");
+```
+
+The caller keeps responsibility for the response. Included code cannot change status or headers, including content type. Set them in the caller first. Do not close the container-owned response writer in an included fragment. Use try-with-resources for your own files and JDBC resources; response lifecycle belongs to the container.
+
+<JavaAdvancedLab chapter={12} id="dispatch-flow" />
+
+### Retained details from the original two-servlet walkthrough
+
+The full source demonstration uses **/servlet1** and **/servlet2**. Servlet1 reads the **username** parameter and uses **Guest** when it is absent. It adds three request attributes: username, fromServlet = Servlet1, and a timestamp from new Date().toString(). Servlet2 retrieves those attributes, prints timestamp/thread diagnostics, and builds a page showing the data. The browser stays at /servlet1. The console order is entry into Servlet1 → processing → adding attributes → creating dispatcher → forwarding → entry into Servlet2 → reading attributes → generating response → returning to Servlet1 for non-response cleanup/logging → exiting Servlet1.
+
+The source labels reading a username as an “authentication check.” Reading a parameter alone does not authenticate anyone; the revised project actually verifies a password hash. Diagnostics such as timestamp and thread name illustrate execution order and are not proof that every request uses a different thread. The HTML wrapper, CSS colors and decorative console borders do not change dispatch semantics.
+
+~~~java
+String username = request.getParameter("username");
+if (username == null) username = "Guest";
+request.setAttribute("username", username);
+request.setAttribute("fromServlet", "Servlet1");
+request.setAttribute("timestamp", new java.util.Date().toString());
+request.getRequestDispatcher("/servlet2").forward(request, response);
+// Non-response logging/cleanup can occur here, but do not write/redirect.
+return;
+~~~
+
+The original header fragment says “Website Header / Welcome to our website!”; the footer shows a copyright line and a generated date. They are reconstructed as separate response fragments in the include model. Request attributes remain available to both fragments. Keep output encoding in mind when replacing fixed strings with a user’s name.

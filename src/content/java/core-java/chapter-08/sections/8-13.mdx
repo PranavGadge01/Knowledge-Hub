@@ -1,0 +1,161 @@
+A major advantage of the Stream API is that the same general pipeline can be evaluated sequentially or in parallel.
+
+#### 8.13.1 Sequential stream
+
+
+
+```java
+
+ numbers.stream()
+ .map(n -> n * n)
+ .collect(Collectors.toList());
+
+```
+
+Processes the pipeline in sequential mode.
+
+#### 8.13.2 Parallel stream
+
+
+
+```java
+
+ numbers.parallelStream()
+ .map(n -> n * n)
+ .collect(Collectors.toList());
+
+```
+
+Allows the implementation to divide work among multiple execution tasks.
+
+Alternatively:
+
+```java
+
+ numbers.stream()
+ .parallel()
+ .map(n -> n * n)
+ .collect(Collectors.toList());
+
+```
+
+#### 8.13.3 Internal parallel execution
+
+
+
+A simplified parallel reduction of the ordered values [1, 2, 3, 4, 5, 6, 7, 8] can split work into four ranges and combine their partial sums:
+
+| Partition | Partial sum |
+| --- | ---: |
+| [1, 2] | 3 |
+| [3, 4] | 7 |
+| [5, 6] | 11 |
+| [7, 8] | 15 |
+| Combined | 3 + 7 + 11 + 15 = 36 |
+
+<Flow steps={["Split source into partitions", "Evaluate partial sums", "Combine partial results", "Return total 36"]} />
+
+Conceptual task partitioning and combination. Actual task counts, thread counts and splitting boundaries are implementation-dependent.
+
+The source Spliterator can divide the input into smaller portions.
+
+The runtime evaluates partial operations and combines their results where appropriate.
+
+OpenJDK's parallel stream implementation generally uses Fork/Join task machinery and commonly executes through the shared ForkJoinPool.
+
+This does not guarantee that a separate thread is created for each element or operation.
+
+#### 8.13.4 Complete runnable parallel-stream example
+
+```java
+import java.util.stream.IntStream;
+
+public class ParallelStreamDemo {
+    public static void main(String[] args) {
+        int sequential = IntStream.rangeClosed(1, 1000).sum();
+        int parallel = IntStream.rangeClosed(1, 1000).parallel().sum();
+        System.out.println(sequential);
+        System.out.println(parallel);
+    }
+}
+```
+
+Verified result:
+
+500500 500500
+
+The reduction is appropriate for parallel execution because integer addition satisfies the required associativity and identity behavior.
+
+The example does not establish that parallel evaluation is faster.
+
+#### 8.13.5 The shared mutable state problem
+
+
+
+Incorrect:
+
+```java
+
+ List<Integer> result = new ArrayList<>();
+ IntStream.rangeClosed(1, 1000)
+ .parallel()
+ .forEach(result::add);
+
+```
+
+Multiple tasks may modify the same unsynchronized ArrayList concurrently.
+
+Possible consequences include lost elements or invalid collection state.
+
+Correct:
+
+```java
+List<Integer> result = IntStream.rangeClosed(1, 1000)
+    .parallel()
+    .boxed()
+    .collect(Collectors.toList());
+```
+
+The collector manages applicable partial accumulation and combination without requiring every task to mutate the same ordinary ArrayList.
+
+#### 8.13.6 When should we use parallel streams?
+
+
+
+| Scenario | Suitability |
+| --- | --- |
+| Large CPU-intensive transformations | Potentially useful |
+| Easily partitionable arrays and lists | Often a reasonable candidate |
+| Small collections | Overhead may dominate |
+| Blocking network calls | Usually prefer explicit concurrency management |
+| Database queries with thread-bound context | Avoid casual parallelization |
+| Shared mutable state | Requires redesign or careful coordination |
+| Strict ordering and expensive coordination | Parallel benefit may be reduced |
+
+Parallel streams can be slower because of splitting, scheduling, synchronization, merging, cache effects and competition for CPU resources.
+
+Interactive parallel-performance model
+
+Number of elements 10,000
+
+10000
+
+Work per element 20 µs
+
+20
+
+Ideal workers 2 4 8
+
+Sequential model 200.0 ms
+
+Parallel model 59.0 ms
+
+Modeled speedup 3.39×
+
+Hypothetical model: parallel time = sequential work divided by workers + 5 ms setup + 0.0004 ms per element. These are illustrative assumptions, not measured Java performance.
+
+For actual performance comparisons, benchmark representative workloads using a suitable methodology, such as JMH, accounting for JVM warm-up and optimization.
+
+## Interactive experiment
+
+<JavaNextLab chapter={8} id="parallel-performance" />

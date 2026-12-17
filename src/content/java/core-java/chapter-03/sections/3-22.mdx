@@ -1,0 +1,252 @@
+Supplementary professional software development material.
+
+Knowing Java syntax is not enough to design maintainable applications. A person may understand every OOP keyword and still create tightly coupled, difficult- to-maintain software.
+
+SOLID provides five design principles that help guide object-oriented application development.
+
+<OopFigure id="solid" />
+
+#### 3.22.1 Single Responsibility Principle — SRP
+
+Suppose a Student class handles:
+
+~~~java
+class Student {
+
+    void calculateMarks() {}
+
+    void connectToDatabase() {}
+
+    void sendEmail() {}
+
+    void generatePDF() {}
+}
+~~~
+
+This class has several unrelated reasons to change.
+
+A better separation might be:
+
+~~~java
+class Student {
+    // Student state and relevant behavior
+}
+
+class StudentRepository {
+    // Persistence operations
+}
+
+class EmailService {
+    // Email delivery
+}
+
+class ReportService {
+    // Report generation
+}
+~~~
+
+This separation resembles the layered architecture used in Spring Boot.
+
+#### 3.22.2 Open/Closed Principle — OCP
+
+Suppose Checkout directly checks every available payment type.
+
+~~~java
+if (type.equals("UPI")) {
+
+    // Process UPI
+
+} else if (type.equals("CARD")) {
+
+    // Process card
+
+} else if (type.equals("CASH")) {
+
+    // Process cash
+}
+~~~
+
+Whenever a new payment implementation is introduced, we must modify this conditional structure.
+
+Using a Payment interface allows Checkout's core logic to remain stable while new implementations are introduced.
+
+~~~java
+class Checkout {
+
+    private final Payment payment;
+    Checkout(Payment payment) {
+
+        this.payment = payment;
+    }
+
+    void completeOrder(int amount) {
+
+        payment.pay(amount);
+    }
+}
+~~~
+
+New implementations still need to be selected or configured somewhere, but Checkout itself does not need to know their internal details.
+
+#### 3.22.3 Liskov Substitution Principle — LSP
+
+Suppose:
+
+~~~java
+class Bird {
+
+    void fly() {
+    }
+}
+
+class Penguin extends Bird {
+
+    @Override
+    void fly() {
+
+        throw new UnsupportedOperationException();
+    }
+}
+~~~
+
+Although a Penguin is a Bird, this particular Bird abstraction promises flight behavior.
+
+Penguin cannot satisfy that promise.
+
+Better:
+
+~~~java
+abstract class Bird {
+    abstract void eat();
+}
+
+interface Flyable {
+
+    void fly();
+}
+
+class Sparrow extends Bird implements Flyable {
+
+    void eat() {
+    }
+
+    public void fly() {
+    }
+}
+
+class Penguin extends Bird {
+
+    void eat() {
+    }
+}
+~~~
+
+Now only birds capable of satisfying the flight contract implement Flyable.
+
+#### 3.22.4 Interface Segregation Principle — ISP
+
+Poor interface design:
+
+~~~java
+interface Machine {
+
+    void print();
+
+    void scan();
+
+    void fax();
+}
+~~~
+
+A basic printer that cannot scan or fax would still be forced to implement unrelated operations if it implemented Machine.
+
+Better:
+
+~~~java
+interface Printable {
+
+    void print();
+}
+
+interface Scannable {
+
+    void scan();
+}
+
+interface Faxable {
+
+    void fax();
+}
+~~~
+
+A class can implement only the contracts that it supports.
+
+#### 3.22.5 Dependency Inversion Principle — DIP
+
+Consider:
+
+~~~java
+class NotificationService {
+
+    EmailSender sender = new EmailSender();
+}
+~~~
+
+The high-level service directly depends on a particular low-level implementation.
+
+Better:
+
+~~~java
+interface MessageSender {
+
+    void send(String message);
+}
+
+class EmailSender implements MessageSender {
+
+    public void send(String message) {
+
+        System.out.println("Email: " + message);
+    }
+}
+
+class NotificationService {
+
+    private final MessageSender sender;
+
+    NotificationService(MessageSender sender) {
+
+        this.sender = sender;
+    }
+
+    void notifyUser(String message) {
+
+        sender.send(message);
+    }
+}
+~~~
+
+<OopFigure id="coupling" />
+
+The service now depends on an abstraction and receives its dependency from outside.
+
+This illustrates both Dependency Inversion as a design principle and Dependency Injection as a technique for supplying dependencies.
+
+They are related, but they are not the same thing.
+
+### How all of this connects to Spring Boot
+
+| Java OOP concept | Application in Spring |
+| --- | --- |
+| Classes | Controllers, services, repositories, components |
+| Objects | Spring-managed beans |
+| Constructors | Constructor-based dependency injection |
+| Interfaces | Repository and service contracts |
+| Polymorphism | Interchangeable implementations |
+| Encapsulation | Domain entities and business rules |
+| Composition | Services collaborating with repositories |
+| Abstract classes | Shared implementation and extension points |
+| Method overriding | Framework extension and proxy behavior |
+| Annotations | Metadata used by framework infrastructure |
+
+You should now begin to see why Spring requires a strong foundation in Core Java.

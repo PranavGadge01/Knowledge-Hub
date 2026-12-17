@@ -1,0 +1,51 @@
+## Put common checks around the destination
+
+Every controller needs UTF-8, timing and perhaps a login check. Repeating those lines makes it easy to forget one route. A **filter** is a component the container places before a target resource. It receives the request, response and a `FilterChain`. Calling `chain.doFilter` lets the next filter or target run. Omitting that call deliberately stops the chain, for example after a 403.
+
+```java
+public void doFilter(ServletRequest request, ServletResponse response,
+                     FilterChain chain)
+        throws IOException, ServletException {
+    request.setCharacterEncoding("UTF-8"); // before parameter parsing
+    long start = System.nanoTime();
+    try {
+        chain.doFilter(request, response);
+    } finally {
+        request.getServletContext().log(
+            "Duration ns: " + (System.nanoTime() - start));
+    }
+}
+```
+
+With filters A then B, the successful order is A-before → B-before → target → B-after → A-after. A finally block ensures timing/cleanup happens on failure too. Do not assume the response is still uncommitted in post-processing; set necessary headers before passing down the chain. A wrapper can deliberately intercept body generation, but buffering an entire response has memory and streaming implications.
+
+An authentication filter checks **who** is signed in. Authorization checks **what that identity may do**. Hiding an admin button is only presentation; a direct HTTP request still needs a server-side role check. Use context paths when building redirects, and return after stopping the chain. Apply filters to the relevant dispatcher types: REQUEST is the normal browser entry, while FORWARD, INCLUDE, ERROR and ASYNC are separate dispatcher types. Avoid accidental recursive dispatch or duplicate processing. For deterministic ordering, declare filter mappings in web.xml rather than relying on discovery order.
+
+<JavaAdvancedLab chapter={12} id="filter-chain" />
+
+### Observe lifecycle events with listeners
+
+A `ServletContextListener` observes application startup/shutdown, an `HttpSessionListener` observes session creation/destruction, and a `ServletRequestListener` observes a request entering/leaving application scope. Attribute listeners observe additions/replacements/removals. A listener reacts to the container’s lifecycle; it does not receive an ordinary controller route.
+
+```java
+public final class AppListener implements ServletContextListener {
+    @Override public void contextInitialized(ServletContextEvent event) {
+        event.getServletContext().setAttribute("studentService", createService());
+    }
+    @Override public void contextDestroyed(ServletContextEvent event) {
+        // Close application-owned pools/executors if this app created them.
+    }
+}
+```
+
+Session destruction can result from logout, idle expiry or application shutdown. Avoid using a listener as a guaranteed business transaction processor; a process crash can prevent graceful callbacks. When maintaining counters, use thread-safe state and define what the count actually means.
+
+### Errors, uploads and asynchronous work
+
+Configure 404, 500 and exception pages through `<error-page>` in web.xml. Error dispatch exposes `jakarta.servlet.error.*` attributes. Show a safe message to the browser; log diagnostic details server-side. Do not expose stack traces, SQL, credentials or raw user values in an error page. A page under WEB-INF can be forwarded to by the container without becoming a public direct URL.
+
+Multipart forms use `enctype="multipart/form-data"` and a servlet configured with `@MultipartConfig`. Set file and request size limits. Read `request.getPart("photo")`, validate type using content and a strict allowlist, choose a server-generated storage name, and store outside publicly executable directories. A client filename can contain path tricks; do not treat it as a trusted filesystem path. Stream large files and clean up rejected temporary parts.
+
+Async processing starts with `request.startAsync()` only when the servlet and relevant filters support it. It releases the original request thread while work continues; it does not make blocking database calls non-blocking or remove capacity limits. Set a timeout, arrange error handling, and call `complete()` or dispatch exactly as the lifecycle requires. Do not access request/response after completion. Prefer container-managed async facilities over creating unbounded raw threads.
+
+<JavaAdvancedLab chapter={12} id="listener-timeline" />

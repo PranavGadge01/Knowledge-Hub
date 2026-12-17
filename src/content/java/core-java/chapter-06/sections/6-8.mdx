@@ -1,0 +1,125 @@
+These two keywords look similar but perform different jobs.
+
+throw
+
+Explicitly throws a Throwable object.
+
+throw new
+
+```java
+
+  IllegalArgumentException(
+  "Invalid marks"
+  );
+
+```
+
+Used in executable statements. throws
+
+Declares exception types in a method or constructor signature.
+
+```java
+
+            void read()
+            throws IOException {
+            }
+
+```
+
+Describes the exception contract.
+
+#### 6.8.1 Using throw for validation
+
+
+
+```java
+
+ public class ValidationDemo {
+ static void validateMarks(int marks) {
+ if (marks < 0 || marks > 100) {
+ throw new IllegalArgumentException(
+ "Marks must be between 0 and 100"
+ );
+ }
+ System.out.println("Valid marks");
+ }
+ public static void main(String[] args) {
+ try {
+ validateMarks(120);
+ } catch (IllegalArgumentException e) {
+ System.out.println(e.getMessage());
+ }
+ }
+ }
+
+```
+
+**Output:**
+
+Marks must be between 0 and 100
+
+The throw statement immediately transfers execution into exception handling.
+
+#### 6.8.2 Using throws to delegate responsibility
+
+
+
+```java
+
+ import java.io.IOException;
+ import java.nio.file.Files;
+ import java.nio.file.Path;
+ public class ThrowsDemo {
+ static String readFile(String filename)
+ throws IOException {
+ return Files.readString(
+ Path.of(filename)
+ );
+ }
+ public static void main(String[] args) {
+ try {
+ String text = readFile("notes.txt");
+ System.out.println(text);
+ } catch (IOException e) {
+ System.out.println(
+ "Unable to load notes"
+ );
+ }
+ }
+ }
+
+```
+
+The readFile() method does not know whether the application should retry, create a new file, display an error or terminate.
+
+It therefore lets the caller decide.
+
+throw vs throws comparison
+
+throw throws
+
+Throws an exception object Declares exception types
+
+Appears in executable code Appears in method or constructor declaration
+
+Transfers control immediately Does not itself throw anything
+
+Operates on one Throwable reference Can list multiple exception types
+
+```java
+
+Example: throw new IOException()
+
+```
+
+Example: throws IOException
+
+Advanced doubt: Can we throw null?
+
+```java
+
+ throw null;
+
+```
+
+This compiles, but execution throws NullPointerException because there is no actual Throwable object to throw.

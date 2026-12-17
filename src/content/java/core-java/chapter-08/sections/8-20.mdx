@@ -1,0 +1,102 @@
+FINALIZED IN JAVA 14
+
+The traditional switch statement can be verbose and susceptible to accidental fall-through.
+
+#### 8.20.1 Traditional switch statement
+
+
+```java
+String dayType;
+switch (day) {
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+        dayType = "Weekday";
+        break;
+    case 6:
+    case 7:
+        dayType = "Weekend";
+        break;
+    default:
+        dayType = "Invalid day";
+}
+```
+
+#### 8.20.2 Modern switch expression
+
+
+```java
+String dayType = switch (day) {
+    case 1, 2, 3, 4, 5 -> "Weekday";
+    case 6, 7 -> "Weekend";
+    default -> "Invalid day";
+};
+```
+
+The switch directly produces a value. Arrow-based case rules do not use traditional fall-through behavior.
+
+#### 8.20.3 Using yield
+
+
+When a switch-expression case requires multiple statements, use a block with `yield` to provide its result.
+
+```java
+int price = switch (membership) {
+    case "PREMIUM" -> {
+        int base = 1000;
+        int discount = 200;
+        yield base - discount;
+    }
+    case "STANDARD" -> 1000;
+    default -> throw new IllegalArgumentException("Unknown membership");
+};
+```
+
+`yield` supplies the value of the applicable switch-expression branch. It is not equivalent to returning from the surrounding method.
+
+Interactive switch expression laboratory
+
+Choose day number: 1 2 3 4 5 6 7 8
+
+| Matching case | Result |
+| --- | --- |
+| 1, 2, 3, 4, 5 | Weekday |
+| 6, 7 | Weekend |
+| Any other value | Invalid day |
+
+The lab displays the selected branch and returned result; the sample selection is `6` (Weekend).
+
+#### 8.20.4 Exhaustiveness
+
+
+A switch expression must cover all possible applicable selector values, either through a `default` branch or through another valid exhaustive case arrangement. For example, a switch expression covering every constant of an enum may not require an explicit default.
+
+```java
+enum Status { PENDING, PAID, CANCELLED }
+
+Status status = Status.PAID;
+String message = switch (status) {
+    case PENDING -> "Payment required";
+    case PAID -> "Order confirmed";
+    case CANCELLED -> "Order cancelled";
+};
+```
+
+If the selector is null, an ordinary enum switch under the Java 17 baseline throws `NullPointerException`.
+
+#### 8.20.5 Switch expressions vs pattern matching for switch
+
+
+| Feature | Permanent release |
+| --- | --- |
+| Switch expressions | Java 14 |
+| Pattern matching for instanceof | Java 16 |
+| Pattern matching for switch | Java 21 |
+
+Pattern matching for switch was previewed in Java 17. Our examples intentionally avoid preview syntax so they compile with an ordinary Java 17 target.
+
+## Interactive experiment
+
+<JavaNextLab chapter={8} id="switch-expression" />

@@ -1,0 +1,800 @@
+Coding challenges
+
+Concurrency-related output can be nondeterministic. For these exercises, determine whether the result is guaranteed, merely possible, a compilation error or an execution problem.
+
+Assume required imports and enclosing declarations are present.
+
+Challenge 1 of 24
+
+Calling run() directly
+
+```java
+
+   Thread t = new Thread(() ->
+   System.out.println(Thread.currentThread().getName()),
+   "worker");
+   t.run();
+
+```
+
+Reveal output
+
+Challenge 2 of 24
+
+Starting a worker
+
+```java
+
+   Thread t = new Thread(() ->
+   System.out.println(Thread.currentThread().getName()),
+   "worker");
+   t.start();
+   t.join();
+
+```
+
+Reveal output
+
+Challenge 3 of 24
+
+Initial state
+
+```java
+
+   Thread t = new Thread(() -> {});
+   System.out.println(t.getState());
+
+```
+
+Reveal output
+
+Challenge 4 of 24
+
+Restarting a terminated thread
+
+```java
+
+   Thread t = new Thread(() -> {});
+   t.start();
+   t.join();
+   t.start();
+
+```
+
+Reveal output
+
+Challenge 5 of 24
+
+Unordered workers
+
+```java
+
+   new Thread(() -> System.out.println("A")).start();
+   new Thread(() -> System.out.println("B")).start();
+
+```
+
+Reveal output
+
+Challenge 6 of 24
+
+Joining a worker
+
+```java
+
+   Thread t = new Thread(() -> System.out.println("A"));
+   t.start();
+   t.join();
+   System.out.println("B");
+
+```
+
+Reveal output
+
+Challenge 7 of 24
+
+Unsafe increment
+
+```java
+
+   // Shared field: int count = 0;
+   Runnable r = () -> count++;
+   Thread a = new Thread(r);
+   Thread b = new Thread(r);
+   a.start(); b.start();
+   a.join(); b.join();
+   System.out.println(count);
+
+```
+
+Reveal output
+
+Challenge 8 of 24
+
+Atomic counter
+
+```java
+
+   AtomicInteger n = new AtomicInteger(10);
+   System.out.println(n.getAndIncrement());
+   System.out.println(n.incrementAndGet());
+
+```
+
+Reveal output
+
+Challenge 9 of 24
+
+Compare and set
+
+```java
+
+   AtomicInteger n = new AtomicInteger(5);
+   System.out.println(n.compareAndSet(5,10));
+   System.out.println(n.compareAndSet(5,20));
+   System.out.println(n.get());
+
+```
+
+Reveal output
+
+Challenge 10 of 24
+
+Missing monitor ownership
+
+```java
+
+   Object lock = new Object();
+   lock.notifyAll();
+
+```
+
+Reveal output
+
+Challenge 11 of 24
+
+Reentrant acquisition
+
+```java
+
+   ReentrantLock lock = new ReentrantLock();
+   lock.lock();
+   lock.lock();
+   System.out.println(lock.getHoldCount());
+   lock.unlock();
+   lock.unlock();
+
+```
+
+Reveal output
+
+Challenge 12 of 24
+
+Semaphore capacity
+
+```java
+
+   Semaphore s = new Semaphore(1);
+   System.out.println(s.tryAcquire());
+   System.out.println(s.tryAcquire());
+
+```
+
+Reveal output
+
+Challenge 13 of 24
+
+Latch completion
+
+```java
+
+   CountDownLatch latch = new CountDownLatch(2);
+   latch.countDown();
+   latch.countDown();
+   latch.countDown();
+   System.out.println(latch.getCount());
+
+```
+
+Reveal output
+
+Challenge 14 of 24
+
+Bounded queue
+
+```java
+
+   BlockingQueue<Integer> q = new ArrayBlockingQueue<>(1);
+   System.out.println(q.offer(10));
+   System.out.println(q.offer(20));
+   System.out.println(q.poll());
+
+```
+
+Reveal output
+
+Challenge 15 of 24
+
+Future completion
+
+```java
+
+   ExecutorService e = Executors.newSingleThreadExecutor();
+   try {
+   Future<Integer> f = e.submit(() -> 10 + 20);
+   System.out.println(f.get());
+   } finally { e.shutdown(); }
+
+```
+
+Reveal output
+
+Challenge 16 of 24
+
+Future task failure
+
+```java
+
+   ExecutorService e = Executors.newSingleThreadExecutor();
+   try {
+   Future<Integer> f = e.submit(() -> {
+   throw new IllegalStateException("Failed");
+   });
+   f.get();
+   } finally { e.shutdown(); }
+
+```
+
+Reveal output
+
+Challenge 17 of 24
+
+CompletableFuture transformation
+
+```java
+
+   System.out.println(CompletableFuture.completedFuture(10)
+   .thenApply(n -> n * 2)
+   .thenApply(n -> n + 5)
+   .join());
+
+```
+
+Reveal output
+
+Challenge 18 of 24
+
+CompletableFuture recovery
+
+```java
+
+   System.out.println(CompletableFuture.<Integer>failedFuture(
+   new RuntimeException("Failed")
+   ).exceptionally(e -> 100).join());
+
+```
+
+Reveal output
+
+Challenge 19 of 24
+
+CompletableFuture composition
+
+```java
+
+   var f = CompletableFuture.completedFuture(10)
+   .thenCompose(n -> CompletableFuture.completedFuture(n + 5));
+   System.out.println(f.join());
+
+```
+
+Reveal output
+
+Challenge 20 of 24
+
+Future aggregation
+
+```java
+
+   var a = CompletableFuture.completedFuture(10);
+   var b = CompletableFuture.completedFuture(20);
+   System.out.println(a.thenCombine(b,Integer::sum).join());
+
+```
+
+Reveal output
+
+Challenge 21 of 24
+
+Concurrent map update
+
+```java
+
+   ConcurrentMap<String,Integer> m = new ConcurrentHashMap<>();
+   m.merge("Java",1,Integer::sum);
+   m.merge("Java",1,Integer::sum);
+   System.out.println(m.get("Java"));
+
+```
+
+Reveal output
+
+Challenge 22 of 24
+
+Thread-local isolation
+
+```java
+
+   ThreadLocal<String> t = new ThreadLocal<>();
+   t.set("Main");
+   Thread worker = new Thread(() -> System.out.println(t.get()));
+   worker.start();
+   worker.join();
+   t.remove();
+
+```
+
+Reveal output
+
+Challenge 23 of 24
+
+Single-worker dependency
+
+```java
+
+   ExecutorService e = Executors.newFixedThreadPool(1);
+   e.submit(() -> e.submit(() -> 42).get());
+
+```
+
+Reveal output Challenge 24 of 24
+
+Virtual thread check
+
+```java
+
+   Thread t = Thread.startVirtualThread(() ->
+   System.out.println(Thread.currentThread().isVirtual()));
+   t.join();
+
+```
+
+Reveal output
+
+Interactive MCQ assessment — Chapter 9
+
+Concurrency knowledge check 0/45
+
+1. Which resources are normally shared among threads in the same JVM process?
+
+All local variables
+
+Heap objects accessible to the threads
+
+Each thread's private execution stack
+
+Each thread's program counter
+
+2. Can concurrent execution exist without multiple CPU cores?
+
+Yes
+
+No
+
+Only with virtual threads
+
+Only with processes
+
+3. Which method starts independent thread execution?
+
+run()
+
+join()
+
+start()
+
+sleep() 4. What is the state of a newly constructed, unstarted Thread?
+
+WAITING
+
+NEW
+
+BLOCKED
+
+TERMINATED
+
+5. How many official Thread.State values exist in Java 17?
+
+4
+
+5
+
+6
+
+7
+
+6. Which state specifically represents waiting to acquire an intrinsic monitor?
+
+BLOCKED
+
+NEW
+
+TERMINATED
+
+RUNNABLE
+
+7. Does sleep() release a held intrinsic monitor?
+
+Always
+
+Never merely because of sleep()
+
+Only for static methods
+
+Only after 100 milliseconds
+
+8. Which method waits for another thread to terminate?
+
+interrupt()
+
+yield()
+
+join()
+
+run() 9. Which method checks and clears the current thread's interrupt status?
+
+isInterrupted()
+
+Thread.interrupted()
+
+interrupt()
+
+isAlive()
+
+10. Can a started Thread instance be started again after termination?
+
+Yes
+
+No
+
+Only when daemon
+
+Only after join
+
+11. Which monitor protects an instance synchronized method?
+
+Thread.class
+
+The current object
+
+Every object of that class
+
+The entire JVM
+
+12. Which monitor protects a static synchronized method?
+
+The calling thread
+
+The caller's stack
+
+The declaring Class object
+
+Every instance
+
+13. Is an ordinary shared int increment automatically atomic?
+
+Yes
+
+No
+
+Only for small integers
+
+Only when inside main 14. Which problem involves tasks waiting in a circular dependency?
+
+Livelock
+
+Deadlock
+
+Compilation failure
+
+Boxing
+
+15. Which situation best describes livelock?
+
+Tasks actively retry but do not make progress
+
+Every thread terminates successfully
+
+A variable is immutable
+
+The application has only one task
+
+16. What does the Java Memory Model define?
+
+Only heap capacity
+
+Thread priority assignments
+
+Shared-memory behavior and synchronization ordering
+
+File storage format
+
+17. Which keyword provides memory-ordering semantics for a shared field?
+
+transient
+
+native
+
+volatile
+
+abstract
+
+18. Does volatile make count++ atomic?
+
+Yes
+
+No
+
+Only on Java 17
+
+Only on a single CPU core 19. Which operation performs a conditional atomic update?
+
+compareAndSet()
+
+Thread.sleep()
+
+Object.notify()
+
+Future.get()
+
+20. Which class is useful for high-contention statistical counters?
+
+StringBuffer
+
+LongAdder
+
+TreeSet
+
+ThreadLocal
+
+21. Which explicit-lock method supports a timed acquisition attempt?
+
+sleep()
+
+tryLock(time, unit)
+
+join()
+
+notifyAll()
+
+22. Where should an acquired ReentrantLock normally be released?
+
+In the constructor
+
+In finally
+
+Before acquisition
+
+Only when the program exits
+
+23. Which class declares wait(), notify() and notifyAll()?
+
+Thread
+
+Runnable
+
+Object
+
+ExecutorService
+
+24. What does wait() release while waiting? Every lock held by the thread
+
+Only the target object's intrinsic monitor
+
+No locks
+
+All JVM resources
+
+25. Why should a monitor wait use a while-loop?
+
+To force repeated thread creation
+
+To recheck the required condition after waking
+
+To avoid compilation
+
+To increase CPU usage
+
+26. Which BlockingQueue method waits for an element?
+
+peek()
+
+take()
+
+contains()
+
+size()
+
+27. Which class controls concurrent access through permits?
+
+Semaphore
+
+Future
+
+ArrayList
+
+ThreadLocal
+
+28. Which synchronization utility is one-shot?
+
+Semaphore
+
+CyclicBarrier
+
+CountDownLatch
+
+ReentrantLock
+
+29. Which synchronization utility coordinates reusable phase boundaries? CyclicBarrier
+
+AtomicBoolean
+
+FutureTask
+
+StringBuilder
+
+30. Which method clears the current thread's ThreadLocal association?
+
+clearAll()
+
+remove()
+
+interrupt()
+
+shutdown()
+
+31. Which ExecutorService method returns a Future?
+
+execute()
+
+submit()
+
+shutdown()
+
+isTerminated()
+
+32. Does shutdown() immediately interrupt every active worker task?
+
+Yes
+
+No
+
+Only on fixed pools
+
+Only after rejection
+
+33. Which standard executor factory uses an unbounded work queue with a fixed number of workers?
+
+newFixedThreadPool()
+
+newVirtualThreadPerTaskExecutor()
+
+newCachedThreadPool()
+
+Neither
+
+34. Which rejection policy normally throws RejectedExecutionException? DiscardPolicy
+
+CallerRunsPolicy
+
+AbortPolicy
+
+DiscardOldestPolicy
+
+35. Which functional interface can return a task result and declare checked exceptions?
+
+Runnable
+
+Consumer
+
+Callable
+
+Predicate
+
+36. Which exception normally wraps a failed computation retrieved with Future.get()?
+
+IllegalMonitorStateException
+
+ExecutionException
+
+ClassCastException
+
+ArrayIndexOutOfBoundsException
+
+37. Which CompletableFuture method flattens a dependent asynchronous stage?
+
+thenRun()
+
+thenCompose()
+
+isDone()
+
+completeOnTimeout()
+
+38. Which method combines successful results from two completion stages?
+
+thenCombine()
+
+thenRun()
+
+cancel() isCancelled()
+
+39. Which CompletableFuture method provides exceptional recovery?
+
+isDone()
+
+thenAccept()
+
+exceptionally()
+
+getNumberOfDependents()
+
+40. Which executor is associated with work stealing?
+
+ForkJoinPool
+
+ThreadLocal
+
+Semaphore
+
+AtomicInteger
+
+41. Which Fork/Join task type returns a result?
+
+RecursiveAction
+
+RecursiveTask
+
+Runnable only
+
+Thread.State
+
+42. Which ConcurrentHashMap operation can atomically combine a mapping's value with another value?
+
+A separate get followed by put
+
+merge()
+
+toString()
+
+size() followed by put
+
+43. Does a singleton Spring service automatically become thread-safe?
+
+Yes
+
+No
+
+Only if it has two methods Only if it uses constructors
+
+44. Which Java version permanently introduced virtual threads?
+
+Java 8
+
+Java 11
+
+Java 17
+
+Java 21
+
+45. Are virtual threads normally intended to be pooled like platform threads?
+
+Yes
+
+No
+
+Only for every database
+
+Only for numerical calculations
+
+Submit assessment

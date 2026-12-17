@@ -1,0 +1,598 @@
+In [Chapter 2’s integrated project](/library/java/core-java/java-programming-fundamentals#section-2-16), MarksReport was a procedural console application.
+
+Now we will redesign it using object-oriented principles.
+
+<OopFigure id="project-overview" />
+
+### Project architecture
+
+<OopFigure id="school-uml" />
+
+### Complete runnable implementation
+
+The source places six supporting types and the SchoolApp entry point in one file for compilation. Professional applications often separate the types into their own files and packages.
+
+<Download id="school-app" />
+
+~~~java filename=SchoolApp.java
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Arrays;
+import java.util.Objects;
+
+// 1. Abstract parent class
+abstract class Person {
+    private final String name;
+
+    protected Person(String name) {
+        this.name = Objects.requireNonNull(name);
+
+        if (name.isBlank()) {
+            throw new IllegalArgumentException(
+                "Blank name"
+            );
+        }
+    }
+
+    public final String getName() {
+        return name;
+    }
+
+    public abstract String role();
+}
+
+// 2. Common grading contract
+interface GradingPolicy {
+    String grade(int[] marks);
+}
+
+// 3. Standard grading implementation
+final class StandardGrading
+        implements GradingPolicy {
+
+    @Override
+    public String grade(int[] marks) {
+        for (int mark : marks) {
+            if (mark < 40) {
+                return "F";
+            }
+        }
+
+        double average =
+            Arrays.stream(marks)
+                  .average()
+                  .orElseThrow();
+
+        if (average >= 90) return "A+";
+        if (average >= 80) return "A";
+        if (average >= 70) return "B";
+        if (average >= 60) return "C";
+        return "D";
+    }
+}
+
+// 4. Immutable Result class
+final class Result {
+    private final int[] marks;
+
+    Result(int[] marks) {
+        Objects.requireNonNull(marks);
+        this.marks = marks.clone();
+
+        if (this.marks.length == 0) {
+            throw new IllegalArgumentException(
+                "No marks"
+            );
+        }
+
+        for (int mark : this.marks) {
+            if (mark < 0 || mark > 100) {
+                throw new IllegalArgumentException(
+                    "Invalid mark"
+                );
+            }
+        }
+    }
+
+    double average() {
+        long total = 0;
+        for (int mark : marks) {
+            total += mark;
+        }
+        return (double) total / marks.length;
+    }
+
+    String grade(GradingPolicy policy) {
+        return policy.grade(marks.clone());
+    }
+}
+
+// 5. Student inherits from Person
+final class Student extends Person {
+    private final int rollNumber;
+    private final Result result;
+
+    Student(
+            int rollNumber,
+            String name,
+            int[] marks) {
+        super(name);
+        if (rollNumber <= 0) {
+            throw new IllegalArgumentException(
+                "Invalid roll"
+            );
+        }
+        this.rollNumber = rollNumber;
+        this.result = new Result(marks);
+    }
+
+    public int getRollNumber() {
+        return rollNumber;
+    }
+
+    public double average() {
+        return result.average();
+    }
+
+    public String grade(GradingPolicy policy) {
+        return result.grade(policy);
+    }
+
+    @Override
+    public String role() {
+        return "Student";
+    }
+}
+
+// 6. Classroom aggregates Student objects
+final class Classroom {
+    private final List<Student> students =
+        new ArrayList<>();
+    private final GradingPolicy policy;
+
+    Classroom(GradingPolicy policy) {
+        this.policy =
+            Objects.requireNonNull(policy);
+    }
+
+    void add(Student student) {
+        students.add(
+            Objects.requireNonNull(student)
+        );
+    }
+
+    void report() {
+        for (Student s : students) {
+            System.out.printf(
+                java.util.Locale.ROOT,
+                "%d %s | %.2f%% | %s%n",
+                s.getRollNumber(),
+                s.getName(),
+                s.average(),
+                s.grade(policy)
+            );
+        }
+    }
+}
+
+// 7. Entry point
+public class SchoolApp {
+    public static void main(String[] args) {
+        int[] marks = {85, 90, 76};
+        Student amit =
+            new Student(101, "Amit", marks);
+        marks[0] = 0;
+
+        Student neha =
+            new Student(
+                102,
+                "Neha",
+                new int[]{95, 35}
+            );
+
+        Classroom classroom =
+            new Classroom(new StandardGrading());
+        classroom.add(amit);
+        classroom.add(neha);
+        classroom.report();
+
+        Person person = amit;
+        System.out.println(person.role());
+    }
+}
+~~~
+
+`ArrayList` provides a resizable collection of students, while `Arrays.stream(marks).average()` calculates the average using the Stream API. For
+
+now, treat them as convenient alternatives to the fixed arrays and manual loops studied in Chapter 2.
+
+### Compile and execute
+
+~~~bash
+javac --release 17 SchoolApp.java
+
+java SchoolApp
+~~~
+
+### Actual verified output
+
+The PDF author verified this output on OpenJDK 21 with a Java 17 compilation target.
+
+~~~text
+101 Amit | 83.67% | A
+102 Neha | 65.00% | F
+Student
+~~~
+
+### Understanding the project class by class
+
+| Class or interface | Responsibility |
+| --- | --- |
+| Person | Common identity and abstract role contract |
+| Student | Student-specific identity and result behavior |
+| Result | Validated, internally owned marks and calculations |
+| GradingPolicy | Abstraction for grading behavior |
+| StandardGrading | Specific grading implementation |
+| Classroom | Manages existing Student objects and produces reports |
+| SchoolApp | Creates and connects the objects |
+
+<CodeTabs tabs={["Person", "GradingPolicy", "StandardGrading", "Result", "Student", "Classroom", "SchoolApp"]}>
+
+<div>
+
+Owns name validation and common access. Its abstract role() makes subclasses supply their specific role.
+
+~~~java filename=Person
+abstract class Person {
+    private final String name;
+
+    protected Person(String name) {
+        this.name = Objects.requireNonNull(name);
+
+        if (name.isBlank()) {
+            throw new IllegalArgumentException(
+                "Blank name"
+            );
+        }
+    }
+
+    public final String getName() {
+        return name;
+    }
+
+    public abstract String role();
+}
+~~~
+
+</div>
+
+<div>
+
+Defines the grade(int[]) contract. Classroom receives an implementation at construction.
+
+~~~java filename=GradingPolicy
+interface GradingPolicy {
+    String grade(int[] marks);
+}
+~~~
+
+</div>
+
+<div>
+
+Rejects grades for any mark below 40 with F. Otherwise, thresholds are applied to the average.
+
+~~~java filename=StandardGrading
+final class StandardGrading
+        implements GradingPolicy {
+
+    @Override
+    public String grade(int[] marks) {
+        for (int mark : marks) {
+            if (mark < 40) {
+                return "F";
+            }
+        }
+
+        double average =
+            Arrays.stream(marks)
+                  .average()
+                  .orElseThrow();
+
+        if (average >= 90) return "A+";
+        if (average >= 80) return "A";
+        if (average >= 70) return "B";
+        if (average >= 60) return "C";
+        return "D";
+    }
+}
+~~~
+
+</div>
+
+<div>
+
+Copies the caller’s array, validates the copy, computes the average and supplies a fresh copy to each grading call.
+
+~~~java filename=Result
+final class Result {
+    private final int[] marks;
+
+    Result(int[] marks) {
+        Objects.requireNonNull(marks);
+        this.marks = marks.clone();
+
+        if (this.marks.length == 0) {
+            throw new IllegalArgumentException(
+                "No marks"
+            );
+        }
+
+        for (int mark : this.marks) {
+            if (mark < 0 || mark > 100) {
+                throw new IllegalArgumentException(
+                    "Invalid mark"
+                );
+            }
+        }
+    }
+
+    double average() {
+        long total = 0;
+        for (int mark : marks) {
+            total += mark;
+        }
+        return (double) total / marks.length;
+    }
+
+    String grade(GradingPolicy policy) {
+        return policy.grade(marks.clone());
+    }
+}
+~~~
+
+</div>
+
+<div>
+
+Initializes its Person state with super(name), validates the roll number and creates its own Result.
+
+~~~java filename=Student
+final class Student extends Person {
+    private final int rollNumber;
+    private final Result result;
+
+    Student(
+            int rollNumber,
+            String name,
+            int[] marks) {
+        super(name);
+        if (rollNumber <= 0) {
+            throw new IllegalArgumentException(
+                "Invalid roll"
+            );
+        }
+        this.rollNumber = rollNumber;
+        this.result = new Result(marks);
+    }
+
+    public int getRollNumber() {
+        return rollNumber;
+    }
+
+    public double average() {
+        return result.average();
+    }
+
+    public String grade(GradingPolicy policy) {
+        return result.grade(policy);
+    }
+
+    @Override
+    public String role() {
+        return "Student";
+    }
+}
+~~~
+
+</div>
+
+<div>
+
+Collects Student references and combines each Student’s average with the injected policy’s result.
+
+~~~java filename=Classroom
+final class Classroom {
+    private final List<Student> students =
+        new ArrayList<>();
+    private final GradingPolicy policy;
+
+    Classroom(GradingPolicy policy) {
+        this.policy =
+            Objects.requireNonNull(policy);
+    }
+
+    void add(Student student) {
+        students.add(
+            Objects.requireNonNull(student)
+        );
+    }
+
+    void report() {
+        for (Student s : students) {
+            System.out.printf(
+                java.util.Locale.ROOT,
+                "%d %s | %.2f%% | %s%n",
+                s.getRollNumber(),
+                s.getName(),
+                s.average(),
+                s.grade(policy)
+            );
+        }
+    }
+}
+~~~
+
+</div>
+
+<div>
+
+Creates the sample Students and Classroom, prints reports and shows dispatch through a Person reference.
+
+~~~java filename=SchoolApp
+public class SchoolApp {
+    public static void main(String[] args) {
+        int[] marks = {85, 90, 76};
+        Student amit =
+            new Student(101, "Amit", marks);
+        marks[0] = 0;
+
+        Student neha =
+            new Student(
+                102,
+                "Neha",
+                new int[]{95, 35}
+            );
+
+        Classroom classroom =
+            new Classroom(new StandardGrading());
+        classroom.add(amit);
+        classroom.add(neha);
+        classroom.report();
+
+        Person person = amit;
+        System.out.println(person.role());
+    }
+}
+~~~
+
+</div>
+
+</CodeTabs>
+
+### From construction to report
+
+<Flow steps={["SchoolApp creates Student", "Person validates name", "Student validates roll number", "Result clones and validates marks", "Classroom stores the Student reference", "Result passes a copy of marks to the policy"]} />
+
+### Where have we used every OOP concept?
+
+Encapsulation
+
+private final int[] marks;
+
+External code cannot directly modify the Result's internal marks.
+
+Abstraction
+
+abstract class Person
+
+Defines a common structure and an abstract role contract.
+
+Inheritance
+
+Student extends Person
+
+Student reuses Person's name handling and specializes its behavior.
+
+Polymorphism
+
+Person person = amit;
+
+The Person reference invokes Student's role() implementation.
+
+Constructor chaining
+
+super(name);
+
+Initializes the Person portion of the Student object.
+
+Composition
+
+this.result = new Result(marks);
+
+Student internally creates and owns its Result.
+
+Aggregation
+
+classroom.add(amit);
+
+An independently created Student is supplied to Classroom.
+
+Defensive copying
+
+this.marks = marks.clone();
+
+Protects internal marks from changes to the caller's original array.
+
+Dependency Injection
+
+new Classroom(new StandardGrading())
+
+The grading implementation is supplied through the constructor.
+
+### Why does Amit still have an average of 83.67%?
+
+Look closely at this code:
+
+~~~java
+int[] marks = {85, 90, 76};
+Student amit = new Student(101, "Amit", marks);
+
+marks[0] = 0;
+~~~
+
+The caller modifies the original marks array after constructing the Student.
+
+However, Result created a defensive copy:
+
+~~~java
+this.marks = marks.clone();
+~~~
+
+Therefore, its original marks remain 85, 90 and 76.
+
+This is not merely a theoretical concept. It is a practical use of encapsulation, immutability and defensive copying.
+
+### Extending the project
+
+Suppose another institution uses a different grading system.
+
+We can introduce another implementation:
+
+~~~java
+class PassFailGrading implements GradingPolicy {
+
+    @Override
+    public String grade(int[] marks) {
+
+        for (int mark : marks) {
+
+            if (mark < 40) {
+
+                return "FAIL";
+            }
+        }
+
+        return "PASS";
+    }
+}
+~~~
+
+Then supply it:
+
+~~~java
+Classroom classroom =
+    new Classroom(new PassFailGrading());
+~~~
+
+The Classroom, Student and Result classes do not need changes to their grading integration.
+
+<JavaOop id="grading-strategy" />
+
+<JavaOop id="school-project-explorer" />
+
+This is a small-scale example of the architecture that we will implement using Spring Boot.
+
+### Current project limitations
+
+The project uses hardcoded sample data to focus on OOP. It does not yet include interactive input, unique-roll-number enforcement, database persistence, multiple classrooms, authentication or a graphical interface. These are suitable extensions for subsequent chapters.

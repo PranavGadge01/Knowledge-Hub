@@ -1,0 +1,40 @@
+## 10.1 · Why a database?
+
+### Start with the problem
+
+Imagine a Student Management program with three students in an ArrayList. The program can search quickly while it is running. Close the program and start it again: the list is empty because those objects were in process memory. We can write them to a file, but then we must design how to update one record without accidentally overwriting another, reject duplicate emails, relate a student to a department, and let multiple program instances work with the same data.
+
+A database server is a separate program that stores data on durable storage and offers well-defined operations to other programs. A database management system (DBMS) is the software that manages storage, queries, constraints and concurrent access. A relational database management system (RDBMS) organizes much of its data into tables and relates tables through keys.
+
+### Java objects and database rows
+
+An object has fields and references. A row has named columns and values. These are two representations of the same facts, but they are not identical: a Java reference can be null, a database column can be SQL NULL, and a Java object can exist without having been saved at all.
+
+| Java model | Relational model |
+| --- | --- |
+| Student object | One row in students |
+| id field | id column |
+| Department reference | department_id foreign-key value |
+| ArrayList of students | Rows returned by a SELECT query |
+| Object lost when the process ends | Committed row remains after the process ends |
+
+### When is a file still enough?
+
+A file can be a good choice for a small export, application settings, a local cache, or a simple append-only log. A database becomes useful when people need shared structured data, safe simultaneous updates, query flexibility, relationships, constraints, and recoverable transactions. The choice depends on the shape and lifetime of the data; a database is not automatically better for every file.
+
+### The four pieces we will keep distinct
+
+1. Java objects hold values and application behavior.
+2. SQL says what data to create, read, change, or remove.
+3. JDBC provides Java interfaces for sending SQL and receiving rows.
+4. The selected database and its driver perform database-specific communication and execution.
+
+JDBC does not store the data. MySQL does not create Java Student objects. Our Java code performs the mapping between the returned columns and object fields.
+
+<JavaAdvancedLab chapter={10} id="jdbc-pipeline" />
+
+### Technical name: persistence
+
+Persistence means that data can remain available after the current program execution ends. A committed database change is durable under the database's configured durability guarantees. A change sitting only in an uncommitted transaction is not yet the same as a committed database value.
+
+**Remember:** an ArrayList is a data structure inside one JVM process; a database is a separate persistence service that can coordinate durable shared records.

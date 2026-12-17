@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_1.xsd" version="6.1">
+ <display-name>Student MVC</display-name>
+ <listener><listener-class>edu.knowledgehub.student.config.AppListener</listener-class></listener>
+ <filter><filter-name>encoding</filter-name><filter-class>edu.knowledgehub.student.filter.EncodingFilter</filter-class></filter><filter-mapping><filter-name>encoding</filter-name><url-pattern>/*</url-pattern><dispatcher>REQUEST</dispatcher></filter-mapping>
+ <filter><filter-name>access</filter-name><filter-class>edu.knowledgehub.student.filter.AccessFilter</filter-class></filter><filter-mapping><filter-name>access</filter-name><url-pattern>/app/*</url-pattern><dispatcher>REQUEST</dispatcher></filter-mapping>
+ <servlet><servlet-name>auth</servlet-name><servlet-class>edu.knowledgehub.student.controller.AuthController</servlet-class></servlet><servlet-mapping><servlet-name>auth</servlet-name><url-pattern>/login</url-pattern><url-pattern>/register</url-pattern><url-pattern>/logout</url-pattern></servlet-mapping>
+ <servlet><servlet-name>students</servlet-name><servlet-class>edu.knowledgehub.student.controller.StudentController</servlet-class></servlet><servlet-mapping><servlet-name>students</servlet-name><url-pattern>/app/*</url-pattern></servlet-mapping>
+ <session-config><session-timeout>30</session-timeout><cookie-config><http-only>true</http-only></cookie-config><tracking-mode>COOKIE</tracking-mode></session-config>
+ <welcome-file-list><welcome-file>login</welcome-file></welcome-file-list>
+ <error-page><error-code>403</error-code><location>/WEB-INF/views/error.jsp</location></error-page><error-page><error-code>404</error-code><location>/WEB-INF/views/error.jsp</location></error-page><error-page><error-code>500</error-code><location>/WEB-INF/views/error.jsp</location></error-page><error-page><exception-type>java.lang.Throwable</exception-type><location>/WEB-INF/views/error.jsp</location></error-page>
+</web-app>

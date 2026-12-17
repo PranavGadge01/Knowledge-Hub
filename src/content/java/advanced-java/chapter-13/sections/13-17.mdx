@@ -1,0 +1,29 @@
+### Diagnose the boundary that actually failed
+
+An exception is evidence about a failing operation, not a reason to change annotations at random. Record the operation, transaction state, SQLState/vendor cause when present, bound values with sensitive data removed, and the deepest useful cause. Return a clear safe response to the browser; keep stack traces in appropriate logs.
+
+| Symptom | Likely question | Useful next step |
+| --- | --- | --- |
+| Unknown/not-an-entity type | Was the annotated class registered? | Check entity package/import and bootstrap registration |
+| Missing table/column | Does schema match mapping? | Check selected database, migration history and physical names |
+| Duplicate key | Is identity/unique data already present? | Inspect constraint and validated values; handle conflict |
+| Transient association failure | Is a referenced new object persistent? | Persist deliberately or select a suitable cascade |
+| LazyInitializationException | Is data accessed after context closes? | Load required view data inside the service/store unit |
+| Stale/optimistic-lock error | Did another writer change the version? | Roll back, reload and resolve the conflict |
+| Transaction required | Is a mutation/lock outside a boundary? | Start and complete the intended transaction |
+| Too many SELECTs | Which loop initializes associations? | Measure SQL count and use a deliberate fetch plan |
+| Connection timeout | Are units too slow or connections leaked? | Inspect pool metrics, long transactions and DB capacity |
+
+### A small debugging routine
+
+Reproduce one operation with a known record. Enable suitable local SQL logging. Predict which statements should run before observing them. Inspect whether a flush occurred before the expected commit. Confirm that the transaction actually committed rather than merely reaching `persist()`. Reload in a new context to avoid mistaking a managed field value for a committed database value.
+
+For performance, start with a realistic count of students, departments and enrollments. A query that looks fine with two rows may multiply data badly with thousands. Inspect pagination, projections, join cardinality and indexes before adding caches.
+
+### Recovering after failure
+
+Roll back the active transaction, discard the session, release resources and propagate a meaningful application failure. A constraint violation may appear late at commit. Continuing to use the same session after a persistence failure can combine invalid tracking state with another operation.
+
+Keep a failed operation’s error response separate from the successful redirect path. In particular, do not report registration success before both Account and Student rows have committed. Our register method writes both in one transaction; a failure rolls both back.
+
+**Debugging exercise:** intentionally use an unmigrated training database with schema validation enabled. Identify the first clear error and fix the schema through the migration, rather than disabling validation and letting the first user request fail later.

@@ -1,0 +1,290 @@
+### What is parsing?
+
+Parsing interprets text as a value of a particular type.
+
+When reading form input, CSV data, environment variables or command-line arguments, values often arrive as Strings.
+
+~~~java
+String input = "123";
+~~~
+
+To perform numerical arithmetic, convert the text into an appropriate numeric type.
+
+#### 5.14.1 Your original Integer.parseInt() example
+
+~~~java
+int number = Integer.parseInt("123");
+
+System.out.println(number + 10);
+~~~
+
+Output:
+
+~~~text
+133
+~~~
+
+Compare this with:
+
+~~~java
+System.out.println("123" + 10);
+~~~
+
+Output:
+
+~~~text
+12310
+~~~
+
+The first performs arithmetic. The second performs text concatenation.
+
+<SourceFigure src="/assets/java/memory-and-types/page-214-figure-1.webp" description={"\"123\"; parseInt(); 123; String input; Validate and parse; Primitive int; Invalid format or out-of-range value → NumberFormatException"} width={951} height={256} />
+
+#### 5.14.2 parseInt() vs valueOf() vs toString()
+
+| Method | Input | Return type |
+| --- | --- | --- |
+| `Integer.parseInt("123")` | String | int |
+| `Integer.valueOf("123")` | String | Integer |
+| `Integer.valueOf(123)` | int | Integer |
+| `Integer.toString(123)` | int | String |
+| `String.valueOf(123)` | int | String |
+| `number.intValue()` | Integer receiver | int |
+
+### Complete conversion example
+
+<Download id="conversion-demo" />
+
+~~~java filename=ConversionDemo.java
+public class ConversionDemo {
+
+    public static void main(String[] args) {
+
+        String text = "123";
+
+        int primitive =
+            Integer.parseInt(text);
+
+        Integer wrapper =
+            Integer.valueOf(text);
+
+        String converted =
+            Integer.toString(primitive);
+
+        System.out.println(primitive + 1);
+
+        System.out.println(wrapper + 1);
+
+        System.out.println(converted + 1);
+    }
+}
+~~~
+
+Output:
+
+~~~text
+124
+124
+1231
+~~~
+
+#### 5.14.3 Parsing different number systems
+
+Java supports parsing integers using a radix.
+
+~~~java
+int binary = Integer.parseInt("1010", 2);
+
+int octal = Integer.parseInt("17", 8);
+
+int hexadecimal = Integer.parseInt("FF", 16);
+~~~
+
+Output values:
+
+~~~text
+10
+15
+255
+~~~
+
+Converting in the other direction:
+
+~~~java
+System.out.println(
+    Integer.toBinaryString(10)
+);
+
+System.out.println(
+    Integer.toOctalString(15)
+);
+
+System.out.println(
+    Integer.toHexString(255)
+);
+~~~
+
+Output:
+
+~~~text
+1010
+17
+ff
+~~~
+
+The radix must be within the supported range from 2 to 36.
+
+<JavaCoreLab id="parse-int" />
+
+Try:
+
+`1010` with radix 2.
+
+`FF` with radix 16.
+
+`102` with radix 2.
+
+`2147483648` with radix 10.
+
+#### 5.14.4 Numeric limits and overflow
+
+Your notes mention Integer.MAX\_VALUE.
+
+Let's understand its significance.
+
+~~~java
+System.out.println(Integer.MIN_VALUE);
+
+System.out.println(Integer.MAX_VALUE);
+~~~
+
+Output:
+
+~~~text
+-2147483648
+2147483647
+~~~
+
+An int represents a signed 32-bit integer.
+
+Its range is `−2³¹ ≤ x ≤ 2³¹ − 1`.
+
+Adding 1 to the maximum int produces overflow under ordinary int arithmetic.
+
+~~~java
+int number = Integer.MAX_VALUE;
+
+System.out.println(number + 1);
+~~~
+
+Output:
+
+~~~text
+-2147483648
+~~~
+
+To detect overflow explicitly:
+
+~~~java
+Math.addExact(Integer.MAX_VALUE, 1);
+~~~
+
+This throws ArithmeticException.
+
+Parsing an out-of-range String behaves differently.
+
+~~~java
+Integer.parseInt("2147483648");
+~~~
+
+This throws NumberFormatException rather than wrapping the input to the minimum int.
+
+#### 5.14.5 Other numeric conversions
+
+~~~java
+byte b = Byte.parseByte("100");
+
+short s = Short.parseShort("1000");
+
+long l = Long.parseLong("10000000000");
+
+float f = Float.parseFloat("3.14");
+
+double d = Double.parseDouble("99.99");
+~~~
+
+There is no `Character.parseChar()` method.
+
+To obtain one UTF-16 code unit from a String:
+
+~~~java
+String text = "A";
+
+char c = text.charAt(0);
+~~~
+
+Validate the required length first.
+
+For a Unicode code point that may require two code units, use `codePointAt()` and appropriate code-point validation.
+
+#### 5.14.6 Boolean parsing trap
+
+~~~java
+System.out.println(
+    Boolean.parseBoolean("true")
+);
+
+System.out.println(
+    Boolean.parseBoolean("TRUE")
+);
+
+System.out.println(
+    Boolean.parseBoolean("yes")
+);
+
+System.out.println(
+    Boolean.parseBoolean("1")
+);
+~~~
+
+Output:
+
+~~~text
+true
+true
+false
+false
+~~~
+
+Boolean.parseBoolean() returns true only when the input equals `"true"` ignoring case. Other inputs, including null, return false.
+
+Unlike numeric parsing, it does not report an invalid-format exception for `"yes"` .
+
+If an application requires strict true/false validation, check both accepted literals explicitly.
+
+#### 5.14.7 Floating-point special values
+
+~~~java
+double x = Double.parseDouble("NaN");
+
+double y = Double.parseDouble("Infinity");
+
+System.out.println(Double.isNaN(x));
+
+System.out.println(Double.isInfinite(y));
+System.out.println(Double.isFinite(y));
+~~~
+
+Output:
+
+~~~text
+true
+true
+false
+~~~
+
+A successful Double.parseDouble() call does not guarantee that the result is finite or acceptable for your business rules.
+
+For monetary calculations, consider BigDecimal constructed from suitable decimal text, or integer minor-unit arithmetic, rather than relying on binary floating point.
+
+Also note that `Double.MIN_VALUE` represents the smallest positive nonzero double, not the most negative double.

@@ -1,0 +1,34 @@
+An important distinction for interviews is knowing which Java version actually introduced a feature.
+
+Modern Java syntax is frequently grouped under the label "Java 8 features," even when some features arrived several years later.
+
+| Java release | Year | Selected features and additions |
+| --- | ---: | --- |
+| Java 8 | 2014 | Lambdas, method references, Stream API, Optional, java.time, default and static interface methods, CompletableFuture |
+| Java 9 | 2017 | Module system, JShell, private interface methods, collection factory methods, stream and Optional enhancements |
+| Java 10 | 2018 | Local variable type inference with var, collection copyOf() methods |
+| Java 11 | 2018 | Standard HTTP Client, String.isBlank(), strip(), lines(), repeat(), Files.readString() and writeString(), var in lambda parameters |
+| Java 14 | 2020 | Switch expressions finalized |
+| Java 15 | 2020 | Text blocks finalized |
+| Java 16 | 2021 | Records and pattern matching for instanceof finalized; Stream.toList() and mapMulti() added |
+| Java 17 | 2021 | Sealed classes finalized; pattern matching for switch available as a preview feature, not yet a permanent Java 17 feature |
+
+These are selected milestone releases. Java 8, 11 and 17 are long-term-support releases under common vendor support policies. Several features were initially introduced as previews before becoming permanent; the timeline identifies their permanent release unless otherwise stated. [Java Language Changes Summary; Java Language Changes]
+
+We are intentionally retaining Java 17 as the handbook's baseline, not claiming that it is the latest Java release. This also prepares us for the Java 17 minimum requirement of Spring Boot 3.x in later chapters.
+
+#### 8.18.1 Checking feature compatibility
+
+
+```sh
+java -version
+javac -version
+
+# Target Java 8 using a compatible modern JDK
+javac --release 8 Program.java
+
+# Or target Java 17
+javac --release 17 Program.java
+```
+
+The `--release` compiler option, introduced in JDK 9, checks applicable language rules, bytecode targets and exposed standard-library APIs for the selected target release. A program using records will fail to compile with `--release 8`.

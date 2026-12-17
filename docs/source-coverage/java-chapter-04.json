@@ -1,0 +1,3663 @@
+{
+  "schemaVersion": 1,
+  "chapter": 4,
+  "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261203-1940(1).pdf",
+  "sourcePath": "sources/ChatGPT-Structure Java Notes Plan-20261203-1940(1).pdf",
+  "sha256": "f223e1b079c5bacb80ccc80c50ffbaa9b8a967cb2fd99547683a84dc65dde7c5",
+  "pdfPageCount": 316,
+  "sourceRange": [
+    1,
+    153
+  ],
+  "coveragePages": 153,
+  "pages": [
+    {
+      "page": 1,
+      "chapter": 4,
+      "description": "Combined document cover",
+      "sections": [],
+      "destinations": [],
+      "contentTypes": [
+        "Export metadata"
+      ],
+      "treatment": [
+        "Excluded cover or conversation prompt and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 2,
+      "chapter": 4,
+      "description": "Conversation prompt and export activity",
+      "sections": [],
+      "destinations": [],
+      "contentTypes": [
+        "Export metadata"
+      ],
+      "treatment": [
+        "Excluded cover or conversation prompt and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 3,
+      "chapter": 4,
+      "description": "Memory Management and Class Structure",
+      "sections": [],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure"
+      ],
+      "contentTypes": [
+        "Source graphics: page-3-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 4,
+      "chapter": 4,
+      "description": "Where is the reference variable s stored?",
+      "sections": [],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 5,
+      "chapter": 4,
+      "description": "Destructor and finalize() — pages 17–18",
+      "sections": [],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 6,
+      "chapter": 4,
+      "description": "4.1 Introduction to memory management",
+      "sections": [
+        "4.1"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-1"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 7,
+      "chapter": 4,
+      "description": "Programmer explicitly releases dynamically",
+      "sections": [
+        "4.1"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-1"
+      ],
+      "contentTypes": [
+        "Source graphics: page-7-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 8,
+      "chapter": 4,
+      "description": "4.2 JVM runtime memory areas",
+      "sections": [
+        "4.1",
+        "4.2"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-1",
+        "/library/java/core-java/memory-management-and-class-structure#section-4-2"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 9,
+      "chapter": 4,
+      "description": "*Native method stacks depend on the JVM implementation and its support for native methods.",
+      "sections": [
+        "4.2"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-2"
+      ],
+      "contentTypes": [
+        "Source graphics: page-9-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 10,
+      "chapter": 4,
+      "description": "4.2.1 Program Counter register",
+      "sections": [
+        "4.2"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-2"
+      ],
+      "contentTypes": [
+        "Source graphics: page-10-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 11,
+      "chapter": 4,
+      "description": "4.3 Stack memory and stack frames",
+      "sections": [
+        "4.2",
+        "4.3"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-2",
+        "/library/java/core-java/memory-management-and-class-structure#section-4-3"
+      ],
+      "contentTypes": [
+        "Complete Java programs: StackDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 12,
+      "chapter": 4,
+      "description": "public static void main(String[] args) {",
+      "sections": [
+        "4.3"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-3"
+      ],
+      "contentTypes": [
+        "Complete Java programs: StackDemo.java",
+        "Interactive jvm-stack"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "jvm-stack"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 13,
+      "chapter": 4,
+      "description": "4.3.2 What is a stack frame?",
+      "sections": [
+        "4.3"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-3"
+      ],
+      "contentTypes": [
+        "Interactive jvm-stack"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "jvm-stack"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 14,
+      "chapter": 4,
+      "description": "Parameters · Primitive values · References",
+      "sections": [
+        "4.3"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-3"
+      ],
+      "contentTypes": [
+        "Source graphics: page-14-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 15,
+      "chapter": 4,
+      "description": "4.3.3 Internal execution using Java bytecode",
+      "sections": [
+        "4.3"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-3"
+      ],
+      "contentTypes": [
+        "Complete Java programs: FrameDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 16,
+      "chapter": 4,
+      "description": "The descriptor (II)I means two int parameters and an int return type.",
+      "sections": [
+        "4.3"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-3"
+      ],
+      "contentTypes": [
+        "Interactive bytecode"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "bytecode"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 17,
+      "chapter": 4,
+      "description": "4.3.4 Is every local variable stored on the physical stack?",
+      "sections": [
+        "4.3",
+        "4.4"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-3",
+        "/library/java/core-java/memory-management-and-class-structure#section-4-4"
+      ],
+      "contentTypes": [
+        "Complete Java programs: HeapDemo.java",
+        "Interactive bytecode"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "bytecode"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 18,
+      "chapter": 4,
+      "description": "public static void main(String[] args) {",
+      "sections": [
+        "4.4"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-4"
+      ],
+      "contentTypes": [
+        "Complete Java programs: HeapDemo.java",
+        "Source graphics: page-18-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 19,
+      "chapter": 4,
+      "description": "4.4.2 Stack vs heap",
+      "sections": [
+        "4.4"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-4"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 20,
+      "chapter": 4,
+      "description": "Links object to class metadata",
+      "sections": [
+        "4.4"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-4"
+      ],
+      "contentTypes": [
+        "Source graphics: page-20-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 21,
+      "chapter": 4,
+      "description": "4.4.4 TLAB — Thread-Local Allocation Buffer",
+      "sections": [
+        "4.4"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-4"
+      ],
+      "contentTypes": [
+        "Source graphics: page-21-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 22,
+      "chapter": 4,
+      "description": "4.5 Method Area, Metaspace and Code Cache",
+      "sections": [
+        "4.4",
+        "4.5"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-4",
+        "/library/java/core-java/memory-management-and-class-structure#section-4-5"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 23,
+      "chapter": 4,
+      "description": "4.5.1 Method Area",
+      "sections": [
+        "4.5"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-5"
+      ],
+      "contentTypes": [
+        "Source graphics: page-23-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 24,
+      "chapter": 4,
+      "description": "4.5.3 Runtime constant pool",
+      "sections": [
+        "4.5"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-5"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 25,
+      "chapter": 4,
+      "description": "4.5.5 Code Cache",
+      "sections": [
+        "4.5"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-5"
+      ],
+      "contentTypes": [
+        "Source graphics: page-25-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 26,
+      "chapter": 4,
+      "description": "4.5.6 Method Area vs Metaspace",
+      "sections": [
+        "4.5",
+        "4.6"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-5",
+        "/library/java/core-java/memory-management-and-class-structure#section-4-6"
+      ],
+      "contentTypes": [
+        "Source graphics: page-26-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 27,
+      "chapter": 4,
+      "description": "4.6.1 Where are static variables actually stored?",
+      "sections": [
+        "4.6"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-6"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 28,
+      "chapter": 4,
+      "description": "4.6.2 Primitive and reference storage",
+      "sections": [
+        "4.6"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-6"
+      ],
+      "contentTypes": [
+        "Source graphics: page-28-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 29,
+      "chapter": 4,
+      "description": "4.6.3 Wrapper object memory",
+      "sections": [
+        "4.6"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-6"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 30,
+      "chapter": 4,
+      "description": "4.6.4 Interactive memory placement explorer",
+      "sections": [
+        "4.6"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-6"
+      ],
+      "contentTypes": [
+        "Interactive memory-placement"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "memory-placement"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 31,
+      "chapter": 4,
+      "description": "4.7 Class loading, linking and initialization",
+      "sections": [
+        "4.7"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-7"
+      ],
+      "contentTypes": [
+        "Interactive memory-placement"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "memory-placement"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 32,
+      "chapter": 4,
+      "description": "4.7.1 Class loaders",
+      "sections": [
+        "4.7"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-7"
+      ],
+      "contentTypes": [
+        "Source graphics: page-32-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 33,
+      "chapter": 4,
+      "description": "4.7.2 Loading does not always mean initialization",
+      "sections": [
+        "4.7"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-7"
+      ],
+      "contentTypes": [
+        "Complete Java programs: LoaderDemo.java, ClassInitDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 34,
+      "chapter": 4,
+      "description": "public static void main(String[] args)",
+      "sections": [
+        "4.7"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-7"
+      ],
+      "contentTypes": [
+        "Complete Java programs: ClassInitDemo.java",
+        "Interactive class-loading"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "class-loading"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 35,
+      "chapter": 4,
+      "description": "4.7.3 When does a class get initialized?",
+      "sections": [
+        "4.7"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-7"
+      ],
+      "contentTypes": [
+        "Interactive class-loading"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "class-loading"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 36,
+      "chapter": 4,
+      "description": "4.7.4 Class unloading",
+      "sections": [
+        "4.7",
+        "4.8"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-7",
+        "/library/java/core-java/memory-management-and-class-structure#section-4-8"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 37,
+      "chapter": 4,
+      "description": "4.8.2 What are GC roots?",
+      "sections": [
+        "4.8"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-8"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 38,
+      "chapter": 4,
+      "description": "4.8.3 Island of isolation",
+      "sections": [
+        "4.8"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-8"
+      ],
+      "contentTypes": [
+        "Complete Java programs: IsolationDemo.java",
+        "Source graphics: page-38-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 39,
+      "chapter": 4,
+      "description": "The two objects form a cycle, but neither is reachable from the application through",
+      "sections": [
+        "4.8"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-8"
+      ],
+      "contentTypes": [
+        "Complete Java programs: IsolationDemo.java",
+        "Interactive gc-reachability"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "gc-reachability"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 40,
+      "chapter": 4,
+      "description": "4.8.4 Ways objects become unreachable",
+      "sections": [
+        "4.8"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-8"
+      ],
+      "contentTypes": [
+        "Interactive gc-reachability"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "gc-reachability"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 41,
+      "chapter": 4,
+      "description": "4.9 Garbage collection algorithms",
+      "sections": [
+        "4.8",
+        "4.9"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-8",
+        "/library/java/core-java/memory-management-and-class-structure#section-4-9"
+      ],
+      "contentTypes": [
+        "Source graphics: page-41-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 42,
+      "chapter": 4,
+      "description": "4.9.3 Mark and compact algorithm",
+      "sections": [
+        "4.9"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-9"
+      ],
+      "contentTypes": [
+        "Source graphics: page-42-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 43,
+      "chapter": 4,
+      "description": "4.9.4 Copying and evacuation algorithms",
+      "sections": [
+        "4.9"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-9"
+      ],
+      "contentTypes": [
+        "Source graphics: page-43-figure-1, page-43-figure-2"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 44,
+      "chapter": 4,
+      "description": "Interactive garbage collection algorithm lab",
+      "sections": [
+        "4.9"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-9"
+      ],
+      "contentTypes": [
+        "Interactive gc-algorithms"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "gc-algorithms"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 45,
+      "chapter": 4,
+      "description": "4.10 Generational garbage collection",
+      "sections": [
+        "4.9",
+        "4.10"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-9",
+        "/library/java/core-java/memory-management-and-class-structure#section-4-10"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 46,
+      "chapter": 4,
+      "description": "Traditional generational heap",
+      "sections": [
+        "4.10"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-10"
+      ],
+      "contentTypes": [
+        "Source graphics: page-46-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 47,
+      "chapter": 4,
+      "description": "4.10.2 Minor, major, mixed and full GC",
+      "sections": [
+        "4.10"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-10"
+      ],
+      "contentTypes": [
+        "Interactive promotion"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "promotion"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 48,
+      "chapter": 4,
+      "description": "4.10.3 How does a young collection find references from old",
+      "sections": [
+        "4.10"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-10"
+      ],
+      "contentTypes": [
+        "Source graphics: page-48-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 49,
+      "chapter": 4,
+      "description": "4.11 Java garbage collectors",
+      "sections": [
+        "4.10",
+        "4.11"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-10",
+        "/library/java/core-java/memory-management-and-class-structure#section-4-11"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 50,
+      "chapter": 4,
+      "description": "4.11.2 Serial GC",
+      "sections": [
+        "4.11"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-11"
+      ],
+      "contentTypes": [
+        "Source graphics: page-50-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 51,
+      "chapter": 4,
+      "description": "G1 has been the default collector on typical server-class HotSpot configurations since",
+      "sections": [
+        "4.11"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-11"
+      ],
+      "contentTypes": [
+        "Source graphics: page-51-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 52,
+      "chapter": 4,
+      "description": "4.11.5 ZGC — Z Garbage Collector",
+      "sections": [
+        "4.11"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-11"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 53,
+      "chapter": 4,
+      "description": "When its available heap is exhausted, the application cannot continue allocating",
+      "sections": [
+        "4.11"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-11"
+      ],
+      "contentTypes": [
+        "Interactive collector"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "collector"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 54,
+      "chapter": 4,
+      "description": "4.12 Strong, soft, weak and phantom references",
+      "sections": [
+        "4.11",
+        "4.12"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-11",
+        "/library/java/core-java/memory-management-and-class-structure#section-4-12"
+      ],
+      "contentTypes": [
+        "Source graphics: page-54-figure-1",
+        "Interactive collector"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "collector"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 55,
+      "chapter": 4,
+      "description": "4.12.2 SoftReference",
+      "sections": [
+        "4.12"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-12"
+      ],
+      "contentTypes": [
+        "Complete Java programs: SoftDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 56,
+      "chapter": 4,
+      "description": "4.12.3 WeakReference",
+      "sections": [
+        "4.12"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-12"
+      ],
+      "contentTypes": [
+        "Complete Java programs: SoftDemo.java, WeakDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 57,
+      "chapter": 4,
+      "description": "4.12.4 WeakHashMap",
+      "sections": [
+        "4.12"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-12"
+      ],
+      "contentTypes": [
+        "Complete Java programs: WeakDemo.java, WeakMapDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 58,
+      "chapter": 4,
+      "description": "4.12.5 PhantomReference and ReferenceQueue",
+      "sections": [
+        "4.12"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-12"
+      ],
+      "contentTypes": [
+        "Complete Java programs: WeakMapDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 59,
+      "chapter": 4,
+      "description": "A phantom reference is commonly associated with a ReferenceQueue .",
+      "sections": [
+        "4.12"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-12"
+      ],
+      "contentTypes": [
+        "Complete Java programs: WeakMapDemo.java, PhantomDemo.java",
+        "Source graphics: page-59-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 60,
+      "chapter": 4,
+      "description": "4.12.6 Reference comparison",
+      "sections": [
+        "4.12"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-12"
+      ],
+      "contentTypes": [
+        "Complete Java programs: PhantomDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 61,
+      "chapter": 4,
+      "description": "The Java API distinguishes these reference categories and provides ReferenceQueue for",
+      "sections": [
+        "4.12"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-12"
+      ],
+      "contentTypes": [
+        "Complete Java programs: PhantomDemo.java",
+        "Interactive references"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "references"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 62,
+      "chapter": 4,
+      "description": "4.13 Memory leaks in Java",
+      "sections": [
+        "4.13"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-13"
+      ],
+      "contentTypes": [
+        "Complete Java programs: CacheLeak.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 63,
+      "chapter": 4,
+      "description": "ArrayList and backing storage",
+      "sections": [
+        "4.13"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-13"
+      ],
+      "contentTypes": [
+        "Complete Java programs: BoundedCache.java",
+        "Source graphics: page-63-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 64,
+      "chapter": 4,
+      "description": "4.13.2 Memory leaks caused by listeners",
+      "sections": [
+        "4.13"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-13"
+      ],
+      "contentTypes": [
+        "Interactive cache"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "cache"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 65,
+      "chapter": 4,
+      "description": "4.13.3 ThreadLocal memory retention",
+      "sections": [
+        "4.13"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-13"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 66,
+      "chapter": 4,
+      "description": "4.13.4 Non-static inner-class memory retention",
+      "sections": [
+        "4.13"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-13"
+      ],
+      "contentTypes": [
+        "Source graphics: page-66-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 67,
+      "chapter": 4,
+      "description": "4.13.6 Normal heap behavior vs suspected memory leak",
+      "sections": [
+        "4.13"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-13"
+      ],
+      "contentTypes": [
+        "Source graphics: page-67-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 68,
+      "chapter": 4,
+      "description": "4.14 JVM memory errors and configuration",
+      "sections": [
+        "4.13",
+        "4.14"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-13",
+        "/library/java/core-java/memory-management-and-class-structure#section-4-14"
+      ],
+      "contentTypes": [
+        "Complete Java programs: StackOverflowDemo.java",
+        "Source graphics: page-68-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 69,
+      "chapter": 4,
+      "description": "4.14.2 OutOfMemoryError: Java heap space",
+      "sections": [
+        "4.14"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-14"
+      ],
+      "contentTypes": [
+        "Complete Java programs: HeapExhaustionDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 70,
+      "chapter": 4,
+      "description": "4.14.3 Other OutOfMemoryError categories",
+      "sections": [
+        "4.14"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-14"
+      ],
+      "contentTypes": [
+        "Complete Java programs: HeapExhaustionDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 71,
+      "chapter": 4,
+      "description": "4.14.5 Why -Xmx is not the entire application's RAM usage",
+      "sections": [
+        "4.14"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-14"
+      ],
+      "contentTypes": [
+        "Interactive budget"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "budget"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 72,
+      "chapter": 4,
+      "description": "4.15 JVM monitoring and diagnostic tools",
+      "sections": [
+        "4.14",
+        "4.15"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-14",
+        "/library/java/core-java/memory-management-and-class-structure#section-4-15"
+      ],
+      "contentTypes": [
+        "Interactive budget"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "budget"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 73,
+      "chapter": 4,
+      "description": "4.15.2 Runtime memory information",
+      "sections": [
+        "4.15"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-15"
+      ],
+      "contentTypes": [
+        "Complete Java programs: MemoryInfo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 74,
+      "chapter": 4,
+      "description": "4.15.3 MemoryMXBean",
+      "sections": [
+        "4.15"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-15"
+      ],
+      "contentTypes": [
+        "Complete Java programs: MemoryInfo.java, MXBeanDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 75,
+      "chapter": 4,
+      "description": "4.15.4 Important diagnostic tools",
+      "sections": [
+        "4.15"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-15"
+      ],
+      "contentTypes": [
+        "Complete Java programs: MXBeanDemo.java",
+        "Source graphics: page-75-tool-323, page-75-tool-325, page-75-tool-326, page-75-tool-327"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 76,
+      "chapter": 4,
+      "description": "12345 com.example.Application",
+      "sections": [
+        "4.15"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-15"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 77,
+      "chapter": 4,
+      "description": "4.15.6 Understanding a class histogram",
+      "sections": [
+        "4.15"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-15"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 78,
+      "chapter": 4,
+      "description": "4.15.7 Shallow heap vs retained heap",
+      "sections": [
+        "4.15"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-15"
+      ],
+      "contentTypes": [
+        "Source graphics: page-78-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 79,
+      "chapter": 4,
+      "description": "4.15.8 Native Memory Tracking — NMT",
+      "sections": [
+        "4.15"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-15"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 80,
+      "chapter": 4,
+      "description": "4.15.9 Java Flight Recorder — JFR",
+      "sections": [
+        "4.15"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-15"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 81,
+      "chapter": 4,
+      "description": "4.16 Packages in Java",
+      "sections": [
+        "4.15",
+        "4.16"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-15",
+        "/library/java/core-java/memory-management-and-class-structure#section-4-16"
+      ],
+      "contentTypes": [
+        "Source graphics: page-81-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 82,
+      "chapter": 4,
+      "description": "4.16.2 Why are packages useful?",
+      "sections": [
+        "4.16"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-16"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 83,
+      "chapter": 4,
+      "description": "4.16.3 Built-in packages",
+      "sections": [
+        "4.16"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-16"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 84,
+      "chapter": 4,
+      "description": "A named package is declared using the package keyword.",
+      "sections": [
+        "4.16"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-16"
+      ],
+      "contentTypes": [
+        "Complete Java programs: Student.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 85,
+      "chapter": 4,
+      "description": "package com.example.school.app;",
+      "sections": [
+        "4.16"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-16"
+      ],
+      "contentTypes": [
+        "Complete Java programs: Main.java, Student.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 86,
+      "chapter": 4,
+      "description": "4.16.5 Do source folders have to match package names?",
+      "sections": [
+        "4.16"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-16"
+      ],
+      "contentTypes": [
+        "Complete Java programs: Main.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 87,
+      "chapter": 4,
+      "description": "4.16.7 Package naming convention",
+      "sections": [
+        "4.16",
+        "4.17"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-16",
+        "/library/java/core-java/memory-management-and-class-structure#section-4-17"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 88,
+      "chapter": 4,
+      "description": "import static java.lang.Math.PI;",
+      "sections": [
+        "4.17"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-17"
+      ],
+      "contentTypes": [
+        "Complete Java programs: StaticImportDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 89,
+      "chapter": 4,
+      "description": "4.17.3 What if two packages contain a class with the same",
+      "sections": [
+        "4.17"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-17"
+      ],
+      "contentTypes": [
+        "Complete Java programs: StaticImportDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 90,
+      "chapter": 4,
+      "description": "4.17.5 Classpath",
+      "sections": [
+        "4.17"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-17"
+      ],
+      "contentTypes": [
+        "Source graphics: page-90-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 91,
+      "chapter": 4,
+      "description": "4.17.7 Packages vs modules",
+      "sections": [
+        "4.17"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-17"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 92,
+      "chapter": 4,
+      "description": "4.18 Access control and class structure",
+      "sections": [
+        "4.17",
+        "4.18"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-17",
+        "/library/java/core-java/memory-management-and-class-structure#section-4-18"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 93,
+      "chapter": 4,
+      "description": "4.18.2 Revisit your original Def1, Def3 and Def4 examples",
+      "sections": [
+        "4.18"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-18"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 94,
+      "chapter": 4,
+      "description": "4.18.4 How many classes can one Java file contain?",
+      "sections": [
+        "4.18"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-18"
+      ],
+      "contentTypes": [
+        "Complete Java programs: Main.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 95,
+      "chapter": 4,
+      "description": "4.19 Nested classes in Java",
+      "sections": [
+        "4.18",
+        "4.19"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-18",
+        "/library/java/core-java/memory-management-and-class-structure#section-4-19"
+      ],
+      "contentTypes": [
+        "Source graphics: page-95-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 96,
+      "chapter": 4,
+      "description": "4.19.1 Static nested classes",
+      "sections": [
+        "4.19"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-19"
+      ],
+      "contentTypes": [
+        "Complete Java programs: StaticNestedDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 97,
+      "chapter": 4,
+      "description": "void displayOuter(Outer outer) {",
+      "sections": [
+        "4.19"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-19"
+      ],
+      "contentTypes": [
+        "Complete Java programs: StaticNestedDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 98,
+      "chapter": 4,
+      "description": "4.20 Member inner classes",
+      "sections": [
+        "4.19",
+        "4.20"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-19",
+        "/library/java/core-java/memory-management-and-class-structure#section-4-20"
+      ],
+      "contentTypes": [
+        "Source graphics: page-98-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 99,
+      "chapter": 4,
+      "description": "4.20.1 Complete member inner-class program",
+      "sections": [
+        "4.20"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-20"
+      ],
+      "contentTypes": [
+        "Complete Java programs: InnerClassDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 100,
+      "chapter": 4,
+      "description": "4.20.2 Internal memory working",
+      "sections": [
+        "4.20"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-20"
+      ],
+      "contentTypes": [
+        "Complete Java programs: InnerClassDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 101,
+      "chapter": 4,
+      "description": "Compilers commonly represent the enclosing-instance relationship through a",
+      "sections": [
+        "4.20"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-20"
+      ],
+      "contentTypes": [
+        "Source graphics: page-101-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 102,
+      "chapter": 4,
+      "description": "4.20.3 Outer.this and variable shadowing",
+      "sections": [
+        "4.20"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-20"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 103,
+      "chapter": 4,
+      "description": "4.20.4 Your original java1 and temp.fun1() program",
+      "sections": [
+        "4.20"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-20"
+      ],
+      "contentTypes": [
+        "Interactive enclosing"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "enclosing"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 104,
+      "chapter": 4,
+      "description": "This example appears on page 8 of your PDF and is especially interesting because it",
+      "sections": [
+        "4.20"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-20"
+      ],
+      "contentTypes": [
+        "Complete Java programs: java1.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 105,
+      "chapter": 4,
+      "description": "4.21 Local classes",
+      "sections": [
+        "4.20",
+        "4.21"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-20",
+        "/library/java/core-java/memory-management-and-class-structure#section-4-21"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 106,
+      "chapter": 4,
+      "description": "4.21.1 Complete program",
+      "sections": [
+        "4.21"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-21"
+      ],
+      "contentTypes": [
+        "Complete Java programs: LocalClassDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 107,
+      "chapter": 4,
+      "description": "4.21.2 Final and effectively final variables",
+      "sections": [
+        "4.21"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-21"
+      ],
+      "contentTypes": [
+        "Complete Java programs: LocalClassDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 108,
+      "chapter": 4,
+      "description": "4.21.3 Why does Java restrict captured local variables?",
+      "sections": [
+        "4.21"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-21"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 109,
+      "chapter": 4,
+      "description": "Runnable task = demo.createTask();",
+      "sections": [
+        "4.21"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-21"
+      ],
+      "contentTypes": [
+        "Source graphics: page-109-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 110,
+      "chapter": 4,
+      "description": "4.22 Anonymous classes",
+      "sections": [
+        "4.21",
+        "4.22"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-21",
+        "/library/java/core-java/memory-management-and-class-structure#section-4-22"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 111,
+      "chapter": 4,
+      "description": "class EnglishGreeting implements Greeting {",
+      "sections": [
+        "4.22"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-22"
+      ],
+      "contentTypes": [
+        "Complete Java programs: AnonymousDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 112,
+      "chapter": 4,
+      "description": "4.22.2 Extending a class anonymously",
+      "sections": [
+        "4.22"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-22"
+      ],
+      "contentTypes": [
+        "Complete Java programs: AnonymousDemo.java, AnonymousAnimal.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 113,
+      "chapter": 4,
+      "description": "4.22.3 Anonymous class constructors",
+      "sections": [
+        "4.22"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-22"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 114,
+      "chapter": 4,
+      "description": "4.22.4 Anonymous class vs lambda",
+      "sections": [
+        "4.22"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-22"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 115,
+      "chapter": 4,
+      "description": "4.22.5 Complete comparison of all four nested-class types",
+      "sections": [
+        "4.22"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-22"
+      ],
+      "contentTypes": [
+        "Complete Java programs: NestedLab.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 116,
+      "chapter": 4,
+      "description": "// Non-static member inner class",
+      "sections": [
+        "4.22"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-22"
+      ],
+      "contentTypes": [
+        "Complete Java programs: NestedLab.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 117,
+      "chapter": 4,
+      "description": "public static void main(String[] args) {",
+      "sections": [
+        "4.22"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-22"
+      ],
+      "contentTypes": [
+        "Complete Java programs: NestedLab.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 118,
+      "chapter": 4,
+      "description": "4.23 Complete Java initialization order",
+      "sections": [
+        "4.22",
+        "4.23"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-22",
+        "/library/java/core-java/memory-management-and-class-structure#section-4-23"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 119,
+      "chapter": 4,
+      "description": "static int shared = initializeStatic();",
+      "sections": [
+        "4.23"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-23"
+      ],
+      "contentTypes": [
+        "Complete Java programs: InitDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 120,
+      "chapter": 4,
+      "description": "4.23.2 Initialization with inheritance",
+      "sections": [
+        "4.23"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-23"
+      ],
+      "contentTypes": [
+        "Complete Java programs: InitDemo.java, InheritanceInitDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 121,
+      "chapter": 4,
+      "description": "System.out.println(\"Parent instance block\");",
+      "sections": [
+        "4.23"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-23"
+      ],
+      "contentTypes": [
+        "Complete Java programs: InheritanceInitDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 122,
+      "chapter": 4,
+      "description": "System.out.println(\"Child field\");",
+      "sections": [
+        "4.23"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-23"
+      ],
+      "contentTypes": [
+        "Complete Java programs: InheritanceInitDemo.java",
+        "Interactive initialization"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "initialization"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 123,
+      "chapter": 4,
+      "description": "4.23.3 Advanced doubt: Does initializing an outer class",
+      "sections": [
+        "4.23"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-23"
+      ],
+      "contentTypes": [
+        "Interactive initialization"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "initialization"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 124,
+      "chapter": 4,
+      "description": "System.out.println(\"Outer initialized\");",
+      "sections": [
+        "4.23"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-23"
+      ],
+      "contentTypes": [
+        "Complete Java programs: NestedInitDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 125,
+      "chapter": 4,
+      "description": "4.23.4 What happens if static initialization fails?",
+      "sections": [
+        "4.23",
+        "4.24"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-23",
+        "/library/java/core-java/memory-management-and-class-structure#section-4-24"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 126,
+      "chapter": 4,
+      "description": "4.24.1 Complete runnable code",
+      "sections": [
+        "4.24"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-24"
+      ],
+      "contentTypes": [
+        "Complete Java programs: MemoryLab.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 127,
+      "chapter": 4,
+      "description": "\"PID: \" + ProcessHandle.current().pid()",
+      "sections": [
+        "4.24"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-24"
+      ],
+      "contentTypes": [
+        "Complete Java programs: MemoryLab.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 128,
+      "chapter": 4,
+      "description": "4.24.2 Compile the program",
+      "sections": [
+        "4.24"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-24"
+      ],
+      "contentTypes": [
+        "Complete Java programs: MemoryLab.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 129,
+      "chapter": 4,
+      "description": "4.24.3 Actual verified program execution",
+      "sections": [
+        "4.24"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-24"
+      ],
+      "contentTypes": [
+        "Source graphics: page-129-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 130,
+      "chapter": 4,
+      "description": "4.24.4 Interactive MemoryLab simulation",
+      "sections": [
+        "4.24"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-24"
+      ],
+      "contentTypes": [
+        "Interactive memory-lab"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "memory-lab"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 131,
+      "chapter": 4,
+      "description": "4.24.5 Attach diagnostic tools to the real program",
+      "sections": [
+        "4.24"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-24"
+      ],
+      "contentTypes": [
+        "Interactive memory-lab"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "memory-lab"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 132,
+      "chapter": 4,
+      "description": "The program prints its PID and pauses for input after finishing its allocation loop.",
+      "sections": [
+        "4.24"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-24"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 133,
+      "chapter": 4,
+      "description": "4.24.6 Concepts applied in this project",
+      "sections": [
+        "4.24",
+        "4.25"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-24",
+        "/library/java/core-java/memory-management-and-class-structure#section-4-25"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 134,
+      "chapter": 4,
+      "description": "PC register · Frames · Operand stack",
+      "sections": [
+        "4.25"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-25"
+      ],
+      "contentTypes": [
+        "Source graphics: page-134-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 135,
+      "chapter": 4,
+      "description": "HotSpot native class metadata storage",
+      "sections": [
+        "4.25"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-25"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 136,
+      "chapter": 4,
+      "description": "Compile-time name-resolution convenience",
+      "sections": [
+        "4.25"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-25"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [
+        "Original-notes correction table retained in the chapter"
+      ],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 137,
+      "chapter": 4,
+      "description": "Declaring Student s creates an",
+      "sections": [
+        "4.25"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-25",
+        "/library/java/core-java/memory-management-and-class-structure?mode=practice#interview"
+      ],
+      "contentTypes": [
+        "Assessment: interview"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Preserved visible assessment material"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "interview answers"
+      ],
+      "technicalCorrections": [
+        "Original-notes correction table retained in the chapter"
+      ],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 138,
+      "chapter": 4,
+      "description": "10. Does every object contain a separate copy of method code?",
+      "sections": [
+        "4.25"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-25",
+        "/library/java/core-java/memory-management-and-class-structure?mode=practice#interview"
+      ],
+      "contentTypes": [
+        "Assessment: interview"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Preserved visible assessment material"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "interview answers"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 139,
+      "chapter": 4,
+      "description": "29. What is the difference between shallow size and retained size?",
+      "sections": [
+        "4.25"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-25",
+        "/library/java/core-java/memory-management-and-class-structure?mode=practice#interview",
+        "/library/java/core-java/memory-management-and-class-structure?mode=practice#challenges"
+      ],
+      "contentTypes": [
+        "Assessment: interview, challenges"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Preserved visible assessment material"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "interview answers",
+        "challenges answers"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 140,
+      "chapter": 4,
+      "description": "System.out.println(b != null);",
+      "sections": [
+        "4.25"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-25",
+        "/library/java/core-java/memory-management-and-class-structure?mode=practice#challenges"
+      ],
+      "contentTypes": [
+        "Assessment: challenges"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Preserved visible assessment material"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "challenges answers"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 141,
+      "chapter": 4,
+      "description": "static { System.out.println(\"A\"); }",
+      "sections": [
+        "4.25"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-25",
+        "/library/java/core-java/memory-management-and-class-structure?mode=practice#challenges"
+      ],
+      "contentTypes": [
+        "Assessment: challenges"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Preserved visible assessment material"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "challenges answers"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 142,
+      "chapter": 4,
+      "description": "System.out.println(Outer.this.x);",
+      "sections": [
+        "4.25"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-25",
+        "/library/java/core-java/memory-management-and-class-structure?mode=practice#challenges"
+      ],
+      "contentTypes": [
+        "Assessment: challenges"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Preserved visible assessment material"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "challenges answers"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 143,
+      "chapter": 4,
+      "description": "static { System.out.println(\"S\"); }",
+      "sections": [
+        "4.25"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-25",
+        "/library/java/core-java/memory-management-and-class-structure?mode=practice#challenges"
+      ],
+      "contentTypes": [
+        "Assessment: challenges"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Preserved visible assessment material"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "challenges answers"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 144,
+      "chapter": 4,
+      "description": "ConcurrentHashMap<String, String> map;",
+      "sections": [
+        "4.25"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-25",
+        "/library/java/core-java/memory-management-and-class-structure?mode=practice#challenges",
+        "/library/java/core-java/memory-management-and-class-structure?mode=practice#quiz"
+      ],
+      "contentTypes": [
+        "Assessment: challenges, quiz"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Preserved visible assessment material"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "challenges answers",
+        "quiz answers"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 145,
+      "chapter": 4,
+      "description": "5. Does declaring Student s create an object?",
+      "sections": [
+        "4.25"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-25",
+        "/library/java/core-java/memory-management-and-class-structure?mode=practice#quiz"
+      ],
+      "contentTypes": [
+        "Assessment: quiz"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Preserved visible assessment material"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "quiz answers"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 146,
+      "chapter": 4,
+      "description": "9. Which collector is the typical server-class HotSpot default for Java 17?",
+      "sections": [
+        "4.25"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-25",
+        "/library/java/core-java/memory-management-and-class-structure?mode=practice#quiz"
+      ],
+      "contentTypes": [
+        "Assessment: quiz"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Preserved visible assessment material"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "quiz answers"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 147,
+      "chapter": 4,
+      "description": "14. Which command produces an object-class histogram?",
+      "sections": [
+        "4.25"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-25",
+        "/library/java/core-java/memory-management-and-class-structure?mode=practice#quiz"
+      ],
+      "contentTypes": [
+        "Assessment: quiz"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Preserved visible assessment material"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "quiz answers"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 148,
+      "chapter": 4,
+      "description": "19. Can anonymous classes declare named constructors?",
+      "sections": [
+        "4.25"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-25",
+        "/library/java/core-java/memory-management-and-class-structure?mode=practice#quiz",
+        "/library/java/core-java/memory-management-and-class-structure?mode=practice#assignments"
+      ],
+      "contentTypes": [
+        "Assessment: quiz, assignments"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Preserved visible assessment material"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "quiz answers"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 149,
+      "chapter": 4,
+      "description": "Create primitive, reference, static and instance fields. Draw their logical memory locations.",
+      "sections": [
+        "4.25"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-25",
+        "/library/java/core-java/memory-management-and-class-structure?mode=practice#assignments"
+      ],
+      "contentTypes": [
+        "Assessment: assignments"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Preserved visible assessment material"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 150,
+      "chapter": 4,
+      "description": "Compile the original temp.fun1() program under Java 17 and compare compilation using an",
+      "sections": [
+        "4.25"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-25",
+        "/library/java/core-java/memory-management-and-class-structure?mode=practice#assignments"
+      ],
+      "contentTypes": [
+        "Assessment: assignments"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Preserved visible assessment material"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 151,
+      "chapter": 4,
+      "description": "Reachability and reference strengths",
+      "sections": [
+        "4.25"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-25"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 152,
+      "chapter": 4,
+      "description": "Live JVM heap inspection using jcmd",
+      "sections": [
+        "4.25"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-25"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 153,
+      "chapter": 4,
+      "description": "Introduction to Java and JVM Internals",
+      "sections": [
+        "4.25"
+      ],
+      "destinations": [
+        "/library/java/core-java/memory-management-and-class-structure#section-4-25",
+        "/library/java/roadmap#chapter-5"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Consolidated availability and next-chapter preview into shared navigation"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    }
+  ]
+}

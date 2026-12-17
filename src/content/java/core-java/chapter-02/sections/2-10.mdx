@@ -1,0 +1,515 @@
+### The problem arrays solve
+
+Imagine that we want to store marks for 60 students.
+
+Without arrays:
+
+```java
+int marks1 = 85;
+int marks2 = 90;
+int marks3 = 75;
+
+// ... 57 more variables
+```
+
+This is difficult to maintain, search, sort or process.
+
+An array allows us to store multiple values under a single variable.
+
+```java
+int[] marks = {85, 90, 75, 80, 95};
+```
+
+### What is an array?
+
+An array is an object containing a fixed number of indexed components of the same declared component type.
+
+Every Java array has a length established when the array is created.
+
+<figure className="diagram">
+  <Flow steps={["Index 0 · 85", "Index 1 · 90", "Index 2 · 75", "Index 3 · 80", "Index 4 · 95"]} />
+  <figcaption>The five slots in marks are indexed from 0 to 4. The length is 5.</figcaption>
+</figure>
+
+Array indices begin at zero.
+
+If the array length is `n`, valid indices range from 0 to `n - 1`.
+
+### 2.10.1 Array declaration and creation
+
+#### Declaration only
+
+```java
+int[] marks;
+```
+
+Declares an array reference variable. It does not create an array.
+
+#### Array creation
+
+```java
+marks = new int[5];
+```
+
+Creates an array object containing five int elements, initially zero.
+
+#### Declaration and creation together
+
+```java
+int[] marks = new int[5];
+```
+
+#### Array initialization
+
+```java
+int[] marks = {85, 90, 75, 80, 95};
+```
+
+Alternative:
+
+```java
+int[] marks = new int[]{85, 90, 75, 80, 95};
+```
+
+Prefer `int[] marks` over `int marks[]` because it makes the variable's array type clearer.
+
+### 2.10.2 Accessing and modifying elements
+
+```java
+int[] marks = {85, 90, 75};
+
+System.out.println(marks[0]);
+
+marks[1] = 95;
+
+System.out.println(marks[1]);
+
+System.out.println(marks.length);
+```
+
+Output:
+
+```text
+85
+95
+3
+```
+
+Notice that `length` is a field-like array member, not a method.
+
+```java
+marks.length   // Correct
+
+// marks.length() // Incorrect
+```
+
+Strings, in contrast, provide a `length()` method.
+
+### Interactive array editor
+
+<JavaFundamentals id="array-editor" />
+
+### 2.10.3 Array memory representation
+
+Arrays are objects, including arrays of primitive types.
+
+```java
+int[] numbers = new int[4];
+```
+
+<figure className="diagram">
+  <Flow steps={["main() frame · numbers stores reference A", "Heap · reference A points to one int[] object of length 4", "Contents · [0, 0, 0, 0]"]} />
+  <figcaption>Logical reference and array object. Physical object headers and memory layout depend on the JVM.</figcaption>
+</figure>
+
+#### Array default values
+
+```java
+int[] numbers = new int[3];
+// [0, 0, 0]
+
+boolean[] flags = new boolean[3];
+// [false, false, false]
+
+String[] names = new String[3];
+// [null, null, null]
+```
+
+Creating an array of object references does not automatically create the objects themselves.
+
+```java
+Student[] students = new Student[3];
+```
+
+Initially, all three array elements are null.
+
+You must create the actual objects separately:
+
+```java
+students[0] = new Student();
+students[1] = new Student();
+students[2] = new Student();
+```
+
+### 2.10.4 Array traversal and input
+
+ArrayInput.java
+
+```java filename=ArrayInput.java
+import java.util.Scanner;
+
+public class ArrayInput {
+
+    public static void main(String[] args) {
+
+        try (Scanner sc = new Scanner(System.in)) {
+
+            int[] marks = new int[5];
+
+            for (int i = 0; i < marks.length; i++) {
+
+                System.out.print(
+                    "Enter marks " + (i + 1) + ": "
+                );
+
+                marks[i] = sc.nextInt();
+            }
+
+            System.out.println("Entered marks:");
+
+            for (int mark : marks) {
+                System.out.println(mark);
+            }
+        }
+    }
+}
+```
+
+<Download id="array-input" />
+
+The first loop uses an index because it needs to assign values to array elements.
+
+The second loop uses enhanced for because it only needs to read each element.
+
+### 2.10.5 Find sum, average, minimum and maximum
+
+```java filename=ArrayStatistics.java
+public class ArrayStatistics {
+
+    public static void main(String[] args) {
+        int[] marks = {85, 90, 75, 80, 95};
+
+        int sum = 0;
+
+        int max = marks[0];
+        int min = marks[0];
+
+        for (int mark : marks) {
+
+            sum += mark;
+
+            if (mark > max) {
+                max = mark;
+            }
+
+            if (mark < min) {
+                min = mark;
+            }
+        }
+
+        double average = (double) sum / marks.length;
+
+        System.out.println("Sum: " + sum);
+        System.out.println("Average: " + average);
+        System.out.println("Maximum: " + max);
+        System.out.println("Minimum: " + min);
+    }
+}
+```
+
+<Download id="array-statistics" />
+
+Output:
+
+```text
+Sum: 425
+Average: 85.0
+Maximum: 95
+Minimum: 75
+```
+
+Initializing max and min to the first element works even when every number is negative.
+
+Initializing max to zero would produce the wrong result for an all-negative array. This program assumes a nonempty array. In a reusable method, we should handle empty arrays explicitly.
+
+### 2.10.6 Searching arrays
+
+#### Linear search
+
+Linear search checks each element until the required value is found.
+
+```java
+static int linearSearch(int[] arr, int target) {
+
+    for (int i = 0; i < arr.length; i++) {
+
+        if (arr[i] == target) {
+            return i;
+        }
+    }
+
+    return -1;
+}
+```
+
+It works with both sorted and unsorted arrays.
+
+#### Binary search
+
+Binary search repeatedly divides the search range into two parts.
+
+Requirement: The array must be sorted according to the same ordering used by the search.
+
+```java
+static int binarySearch(int[] arr, int target) {
+
+    int low = 0;
+    int high = arr.length - 1;
+
+    while (low <= high) {
+
+        int mid = low + (high - low) / 2;
+
+        if (arr[mid] == target) {
+            return mid;
+        } else if (arr[mid] < target) {
+            low = mid + 1;
+
+        } else {
+            high = mid - 1;
+        }
+    }
+
+    return -1;
+}
+```
+
+Using `low + (high - low) / 2` avoids potential integer overflow from adding two large indices.
+
+### Interactive search visualizer
+
+<JavaFundamentals id="array-search" />
+
+| Linear search | Binary search |
+| --- | --- |
+| Works with unsorted arrays | Requires sorted data |
+| Worst-case time O(n) | Worst-case time O(log n) |
+| Sequential traversal | Repeatedly halves the search range |
+| Simple implementation | More efficient on large sorted arrays |
+
+### 2.10.7 Array sorting
+
+Sorting arranges values in a specified order.
+
+#### Bubble sort implementation
+
+Bubble sort repeatedly compares adjacent elements and swaps them when they are in the wrong order.
+
+```java filename=BubbleSort.java
+import java.util.Arrays;
+
+public class BubbleSort {
+
+    static void sort(int[] arr) {
+
+        for (int i = 0; i < arr.length - 1; i++) {
+
+            boolean swapped = false;
+
+            for (int j = 0;
+                 j < arr.length - i - 1;
+                 j++) {
+
+                if (arr[j] > arr[j + 1]) {
+
+                    int temp = arr[j];
+                    arr[j] = arr[j + 1];
+                    arr[j + 1] = temp;
+
+                    swapped = true;
+                }
+            }
+
+            if (!swapped) {
+                break;
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+
+        int[] numbers = {5, 2, 8, 1, 3};
+
+        sort(numbers);
+
+        System.out.println(Arrays.toString(numbers));
+    }
+}
+```
+
+<Download id="bubble-sort" />
+
+Output:
+
+```text
+[1, 2, 3, 5, 8]
+```
+
+### Interactive bubble sort
+
+<JavaFundamentals id="bubble-sort" />
+
+Bubble sort has quadratic worst-case time complexity, O(n²). Its optimized version can finish in O(n) time for already sorted data.
+
+In real applications, prefer Java's standard sorting methods unless you have a specific reason to implement your own algorithm.
+
+### 2.10.8 Arrays utility class
+
+Java provides `java.util.Arrays` for common array operations.
+
+```java
+import java.util.Arrays;
+```
+
+| Method | Purpose |
+| --- | --- |
+| `Arrays.toString(arr)` | Readable array representation |
+| `Arrays.sort(arr)` | Sort array |
+| `Arrays.binarySearch(arr, key)` | Search sorted array |
+| `Arrays.equals(a, b)` | Compare corresponding elements |
+| `Arrays.copyOf(arr, size)` | Create a resized copy |
+| `Arrays.copyOfRange(arr, from, to)` | Copy a range |
+| `Arrays.fill(arr, value)` | Fill array elements |
+| `Arrays.deepToString(arr)` | Readable nested array representation |
+| `Arrays.deepEquals(a, b)` | Compare nested array contents |
+
+These operations are available in the [Arrays API (Java SE 17 & JDK 17)](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Arrays.html).
+
+#### Complete example
+
+```java filename=ArraysDemo.java
+import java.util.Arrays;
+
+public class ArraysDemo {
+
+    public static void main(String[] args) {
+        int[] numbers = {50, 10, 30, 20};
+
+        Arrays.sort(numbers);
+
+        System.out.println(Arrays.toString(numbers));
+
+        int index = Arrays.binarySearch(numbers, 30);
+
+        System.out.println("Index: " + index);
+
+        int[] copy = Arrays.copyOf(numbers, 6);
+
+        System.out.println(Arrays.toString(copy));
+    }
+}
+```
+
+<Download id="arrays-demo" />
+
+Output:
+
+```text
+[10, 20, 30, 50]
+Index: 2
+[10, 20, 30, 50, 0, 0]
+```
+
+Note that the library method `Arrays.binarySearch()` returns a negative value encoding the insertion point when the key is missing, not necessarily -1. Our earlier custom implementation simply returns -1.
+
+### 2.10.9 Array assignment vs copying
+
+Consider:
+
+```java
+int[] a = {10, 20, 30};
+
+int[] b = a;
+
+b[0] = 99;
+
+System.out.println(Arrays.toString(a));
+```
+
+Output:
+
+```text
+[99, 20, 30]
+```
+
+Why did a change when we modified b?
+
+Both variables refer to the same array object.
+
+<figure className="diagram">
+  <div className="diagram-grid">
+    <div><strong>Reference assignment</strong><Flow steps={["a and b", "Same array object", "[99, 20, 30]"]} /></div>
+    <div><strong>Independent primitive arrays</strong><Flow steps={["a → [10, 20, 30]", "b → [99, 20, 30]", "Two array objects"]} /></div>
+  </div>
+  <figcaption>Assignment copies a reference. Copying the array creates a separate object.</figcaption>
+</figure>
+
+To copy an array:
+
+```java
+int[] b = Arrays.copyOf(a, a.length);
+```
+
+Or:
+
+```java
+int[] b = a.clone();
+```
+
+For a primitive array, this produces an independent array of primitive values.
+
+For an array containing object references, these approaches produce a shallow copy: the array object is new, but its reference elements can still refer to the same objects.
+
+### 2.10.10 Array errors and limitations
+
+| Error or limitation | Cause |
+| --- | --- |
+| ArrayIndexOutOfBoundsException | Invalid index |
+| NegativeArraySizeException | Creating an array with negative length |
+| NullPointerException | Accessing an array through null |
+| ArrayStoreException | Storing an incompatible object in a reference array |
+| Fixed length | An existing array cannot be resized |
+
+A common off-by-one mistake:
+
+```java
+for (int i = 0; i <= arr.length; i++) {
+    System.out.println(arr[i]);
+}
+```
+
+The last iteration attempts to access `arr[arr.length]`, which is invalid.
+
+Correct:
+
+```java
+for (int i = 0; i < arr.length; i++) {
+    System.out.println(arr[i]);
+}
+```
+
+#### Why do we need ArrayList if arrays already exist?
+
+Arrays have a fixed length. ArrayList provides a resizable list abstraction with convenient operations such as adding and removing elements.
+
+We will explore its internal working in [Chapter 7](/library/java/roadmap#chapter-7).

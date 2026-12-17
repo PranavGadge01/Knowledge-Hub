@@ -1,0 +1,68 @@
+A well-designed application distinguishes failures it can recover from, failures it should report, and failures it should propagate.
+
+Poor practice Better approach
+
+Empty catch block Handle, document or propagate
+
+Catching Exception everywhere Catch expected specific types
+
+Losing the cause Preserve original exceptions when wrapping
+
+Using exceptions as routine loop control Use ordinary conditions
+
+Returning null for every failure Define an explicit, meaningful failure contract
+
+Showing stack traces to customers Log technical details internally
+
+Catching Error to continue blindly Apply appropriate failure and shutdown policies
+
+Repeating logs at every layer Log at the appropriate ownership boundary
+
+Relying on GC to close resources Use try-with-resources
+
+Swallowing InterruptedException Propagate or restore interrupt status as appropriate
+
+Handling InterruptedException
+
+Consider:
+
+```java
+
+ try {
+ Thread.sleep(1000);
+ } catch (InterruptedException e) {
+ Thread.currentThread().interrupt();
+ return;
+ }
+
+```
+
+For operations such as sleep(), interruption is reported using InterruptedException and the interrupt status is cleared.
+
+If the method cannot propagate the exception but needs to preserve the cancellation signal, restoring the interrupt status is often appropriate.
+
+We will study thread cancellation more deeply in Chapter 9.
+
+How exceptions fit into a backend architecture
+
+Controller
+
+Return an appropriate client response
+
+Service
+
+Apply domain rules; translate failures
+
+Repository
+
+Read or write persistent data
+
+Database / File system
+
+May report I/O or persistence failures Failure propagation
+
+For instance, a missing database record might become a meaningful StudentNotFoundException at the service layer, and an HTTP 404 response at the controller boundary.
+
+The exact Spring mechanisms, including @ExceptionHandler , @ControllerAdvice and transaction rollback behavior, belong to later chapters.
+
+PART II — FILE HANDLING AND JAVA I/O

@@ -1,0 +1,126 @@
+Java 7 introduced NIO.2 and the `Path` and `Files` APIs. `Path.of()` was added in Java 11; Java 7 code can use `Paths.get()`.
+
+For new filesystem-oriented applications, these APIs are usually a good starting point.
+
+#### 6.17.1 Difference between `File`, `Path` and `Files`
+
+| Type | Role |
+| --- | --- |
+| `File` | Legacy pathname representation with metadata checks and basic operations |
+| `Path` | Modern abstraction that identifies a filesystem location |
+| `Files` | Static utility methods that perform filesystem operations |
+
+```java
+
+ Path path = Path.of("notes.txt");
+ Files.writeString(path, "Hello Java");
+ String text = Files.readString(path);
+
+```
+
+Path identifies the location, while Files performs the actual operation.
+
+#### 6.17.2 Absolute and relative paths
+
+
+
+An absolute path identifies a location using a complete pathname according to the filesystem. Windows example:
+
+```java
+
+ Path path = Path.of(
+ "C:\\Users\\Student\\notes.txt"
+ );
+
+```
+
+Linux example:
+
+```java
+
+ Path path = Path.of(
+ "/home/student/notes.txt"
+ );
+
+```
+
+Relative path:
+
+```java
+
+ Path path = Path.of("data", "notes.txt");
+
+```
+
+A relative path is resolved against the applicable working directory when required.
+
+Inspect the current directory using:
+
+```java
+
+ System.out.println(
+ Path.of("").toAbsolutePath()
+ );
+
+```
+
+Use Path.of() with separate path components instead of manually constructing paths using slash characters.
+
+#### 6.17.3 Important `Path` methods
+
+| Method | Purpose |
+| --- | --- |
+| `Path.of(...)` | Creates a path from components |
+| `getFileName()` | Returns the last path component |
+| `getParent()` | Returns the parent path |
+| `getRoot()` | Returns the root component, if present |
+| `isAbsolute()` | Checks whether the path is absolute |
+| `toAbsolutePath()` | Obtains an absolute path |
+| `normalize()` | Removes redundant lexical path elements |
+| `resolve(...)` | Resolves another path against this path |
+| `relativize(...)` | Computes a relative path between compatible paths |
+| `toRealPath()` | Resolves an existing path to a real filesystem location |
+| `startsWith(...)` | Tests a pathname-component prefix |
+| `toFile()` | Converts supported `Path` objects to `File` |
+
+**Complete program: `PathDemo.java`**
+
+```java
+import java.nio.file.Path;
+
+public class PathDemo {
+    public static void main(String[] args) {
+        Path base = Path.of("data");
+        Path report = base.resolve("reports/result.txt");
+        System.out.println(report);
+        System.out.println(report.getFileName());
+        System.out.println(report.getParent());
+        Path redundant = Path.of("data/../notes.txt");
+        System.out.println(redundant.normalize());
+    }
+}
+```
+
+Illustrative Linux output:
+
+```text
+data/reports/result.txt
+result.txt
+data/reports
+notes.txt
+```
+
+Path separators may appear differently on Windows.
+
+The working path normalizer below uses editable input and the preserved example paths. It models ordinary Unix-style path components only; it does not query the filesystem, resolve symbolic links or validate existence.
+
+| Operation | Behavior |
+| --- | --- |
+| `normalize()` | Simplifies path components lexically, without accessing the filesystem |
+| `toRealPath()` | Accesses the filesystem to resolve an existing path and, by default, follows symbolic links |
+
+A normalized path is not necessarily a secure or existing path. We revisit this distinction in secure file handling.
+
+#### Interactive experiment
+
+<JavaNextLab chapter={6} id="path-normalization" />

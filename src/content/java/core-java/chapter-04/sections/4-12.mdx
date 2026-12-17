@@ -1,0 +1,283 @@
+Until now, we have mostly used ordinary Java references.
+
+~~~java
+Student student = new Student();
+~~~
+
+Java also provides special reference objects through the `java.lang.ref` package.
+
+These allow an application to interact with garbage collection and object reachability in more controlled ways.
+
+<SourceFigure src="/assets/java/memory-and-types/page-54-figure-1.webp" description={"Strong reference; Ordinary reference that keeps an object strongly reachable.; SoftReference; May be cleared in response to memory demand.; WeakReference; Can be cleared when the object becomes weakly reachable.; PhantomReference; Supports reachability notifications and post-mortem cleanup mechanisms."} width={951} height={487} />
+
+Conceptual ordering of reference strength, not numerical probabilities of collection.
+
+#### 4.12.1 Strong references
+
+Ordinary Java references are strong references.
+
+~~~java
+Student student = new Student();
+~~~
+
+An object that remains strongly reachable is not eligible for ordinary garbage collection merely because the application is under memory pressure.
+
+~~~java
+Student another = student;
+
+student = null;
+~~~
+
+The object remains strongly reachable through `another` , assuming that reference remains live.
+
+Strong references are used in almost every ordinary Java application.
+
+#### 4.12.2 SoftReference
+
+A soft reference permits the JVM to clear its referent according to its reference- processing policy, commonly in response to memory demand.
+
+<Download id="soft-demo" />
+
+~~~java filename=SoftDemo.java
+import java.lang.ref.SoftReference;
+
+public class SoftDemo {
+
+    public static void main(String[] args) {
+
+        SoftReference<byte[]> reference =
+            new SoftReference<>(new byte[1024]);
+
+        byte[] data = reference.get();
+
+        if (data != null) {
+            System.out.println("Data available");
+
+        } else {
+
+            System.out.println("Recreate data");
+        }
+    }
+}
+~~~
+
+If the referent has been cleared, `get()` returns null.
+
+### Use case: Memory-sensitive caches
+
+Soft references have historically been used for caches containing expensive-to- recreate data.
+
+However, soft-reference retention is not a predictable cache expiration policy.
+
+For production caches, an explicit maximum size, weight limit and expiration policy are usually easier to monitor and tune.
+
+#### 4.12.3 WeakReference
+
+A weak reference does not keep its referent strongly or softly reachable.
+
+Once an object becomes weakly reachable, the garbage collector can clear its associated weak references as part of reference processing.
+
+<Download id="weak-demo" />
+
+~~~java filename=WeakDemo.java
+import java.lang.ref.WeakReference;
+
+public class WeakDemo {
+
+    public static void main(String[] args)
+            throws InterruptedException {
+
+        Object object = new Object();
+
+        WeakReference<Object> weak =
+            new WeakReference<>(object);
+
+        System.out.println(
+            "Before: " + (weak.get() != null)
+        );
+
+        object = null;
+        System.gc();
+
+        Thread.sleep(200);
+
+        System.out.println(
+            "After: " + (weak.get() != null)
+        );
+    }
+}
+~~~
+
+Possible output:
+
+~~~text
+Before: true
+After: false
+~~~
+
+The second line is not guaranteed. The timing of garbage collection and reference processing is nondeterministic.
+
+### Correct way to use a weak reference
+
+Avoid this pattern:
+
+~~~java
+if (weak.get() != null) {
+~~~
+
+~~~java
+    weak.get().toString();
+}
+~~~
+
+The second call to `get()` could return null if the referent is cleared between calls.
+
+Instead:
+
+~~~java
+Object value = weak.get();
+
+if (value != null) {
+~~~
+
+~~~java
+    System.out.println(value.toString());
+}
+~~~
+
+The local variable can maintain a strong reference while the object is needed.
+
+#### 4.12.4 WeakHashMap
+
+Java provides a `WeakHashMap` whose keys are held using weak references.
+
+<Download id="weak-map-demo" />
+
+~~~java filename=WeakMapDemo.java
+import java.util.Map;
+import java.util.WeakHashMap;
+
+public class WeakMapDemo {
+
+    public static void main(String[] args)
+            throws InterruptedException {
+        Map<Object, String> map =
+            new WeakHashMap<>();
+
+        Object key = new Object();
+
+        map.put(key, "Student metadata");
+
+        System.out.println(map.size());
+
+        key = null;
+        System.gc();
+
+        Thread.sleep(200);
+
+        System.out.println(map.size());
+    }
+}
+~~~
+
+Possible output:
+
+~~~text
+1
+0
+~~~
+
+The entry may disappear when the key is no longer strongly reachable and its weak reference is processed.
+
+Important: WeakHashMap values are held strongly. If a value directly or indirectly refers back to its key, that relationship can prevent the key from becoming weakly reachable.
+
+WeakHashMap is not a universal replacement for a properly bounded cache.
+
+#### 4.12.5 PhantomReference and ReferenceQueue
+
+A phantom reference is used when an application needs notification related to an object's phantom reachability.
+
+Unlike a soft or weak reference:
+
+~~~text
+phantom.get()
+~~~
+
+always returns null.
+
+A phantom reference is commonly associated with a `ReferenceQueue` .
+
+<SourceFigure src="/assets/java/memory-and-types/page-59-figure-1.webp" description={"Object; Initially strongly reachable; Phantom reachability; Collector determines applicable lifecycle state; ReferenceQueue; PhantomReference is enqueued; Cleanup logic; Process associated external resource information"} width={951} height={544} />
+
+### Complete phantom reference example
+
+<Download id="phantom-demo" />
+
+~~~java filename=PhantomDemo.java
+import java.lang.ref.PhantomReference;
+import java.lang.ref.Reference;
+import java.lang.ref.ReferenceQueue;
+
+public class PhantomDemo {
+
+    public static void main(String[] args)
+            throws InterruptedException {
+
+        ReferenceQueue<Object> queue =
+            new ReferenceQueue<>();
+
+        Object object = new Object();
+
+        PhantomReference<Object> phantom =
+            new PhantomReference<>(object, queue);
+
+        System.out.println(phantom.get());
+        object = null;
+        System.gc();
+
+        Reference<?> notification =
+            queue.remove(1000);
+
+        if (notification == phantom) {
+
+            System.out.println(
+                "Phantom reference received"
+            );
+
+        } else {
+
+            System.out.println(
+                "No notification observed"
+            );
+        }
+    }
+}
+~~~
+
+Possible output:
+
+~~~text
+null
+Phantom reference received
+~~~
+
+The program may instead print `No notification observed` .
+
+The one-second timeout prevents the experiment from waiting indefinitely.
+
+Phantom references do not allow the reclaimed object to be retrieved. Cleanup mechanisms must hold any necessary external-resource information separately.
+
+Java's `Cleaner` API builds upon related reference-processing mechanisms, but explicit resource cleanup using `close()` and try-with-resources remains preferable when possible.
+
+#### 4.12.6 Reference comparison
+
+| Refere nce | Keeps object strongly reachable? | Can retrieve referent? | Typical purpose |
+| --- | --- | --- | --- |
+| Strong | Yes, while reference is live | Yes | Normal object usage |
+| Soft | No | Until cleared | Memory-sensitive references |
+| Weak | No | Until cleared | Associations that should not independently retain objects |
+| Phanto m | No | Never through `get()` | Reachability notification |
+
+The Java API distinguishes these reference categories and provides `ReferenceQueue` for notification of relevant reachability transitions. \[java.lang.ref (Java SE 17 & JDK 17)\]
+
+<JavaCoreLab id="references" />

@@ -1,0 +1,59 @@
+## Original doubt: does forward return to the first servlet?
+
+The quick notes contain a two-servlet experiment, a handwritten client → servlet1 → servlet2 diagram and a console screenshot. Preserve the question precisely: after servlet1 calls forward, does Java execution continue in servlet1?
+
+<JavaAdvancedLab chapter={11} id="forward-redirect" />
+
+~~~java
+System.out.println("In The First SERVLET");
+RequestDispatcher dispatcher = request.getRequestDispatcher("/servlet2");
+dispatcher.forward(request, response);
+System.out.println("In The First SERVLET after work done in Second servlet");
+~~~
+
+The target logs:
+
+~~~java
+System.out.println("In The Second SERVLET");
+~~~
+
+The screenshot shows this sequence, transcribed without its IDE toolbar:
+
+~~~text
+In The First SERVLET
+In The Second SERVLET
+In The First SERVLET after work done in Second servlet
+~~~
+
+That demonstrates ordinary synchronous call return. forward is not the Java return statement. The same request/response objects, or permitted wrappers, participate in server-side dispatch. The browser does not issue a second request and its address bar does not change merely because the server forwarded internally.
+
+## Java control flow and response completion are separate
+
+The notes then add a response line in each servlet. For a normal synchronous forward, the target’s output becomes the response and the response is committed/closed before forward returns. The first servlet must not attempt to append another response. A clear handler ends with:
+
+~~~java
+request.getRequestDispatcher("/servlet2").forward(request, response);
+return;
+~~~
+
+The source says writing afterwards “may not appear” and quotes an exception about sendRedirect after commitment. The exact effect of a later writer call is not established by that exception. The portable rule is to obey forward’s completion contract. A redirect after commit is a different prohibited operation; do not claim every post-forward println necessarily throws that redirect exception.
+
+## Why include is different
+
+The final handwritten diagram shows servlet2 returning to servlet1 and the browser receiving:
+
+~~~text
+End of Servlet2
+End of Servlet1
+~~~
+
+include lets a target contribute content while the caller continues generating the response. The included resource cannot change response status or headers; such attempts are ignored under the API contract. It can write content. This makes a header/footer inclusion different from a forward that delegates completion.
+
+~~~java
+request.getRequestDispatcher("/servlet2").include(request, response);
+response.getWriter().println("End of Servlet1");
+~~~
+
+This chapter preserves the original experiment and doubt. Chapter 12 provides functional forwarding/include/redirect laboratories, request attributes, dispatch path rules and complete MVC examples. The source localhost link is an illustrative address, not a currently running remote resource.
+
+**Technical references:** [Servlet 6.1 specification, request dispatching](https://jakarta.ee/specifications/servlet/6.1/jakarta-servlet-spec-6.1#dispatching-requests) and [RequestDispatcher API](https://jakarta.ee/specifications/servlet/6.1/apidocs/jakarta.servlet/jakarta/servlet/RequestDispatcher.html). The completion explanation here concerns synchronous dispatch; asynchronous processing has a separate lifecycle.

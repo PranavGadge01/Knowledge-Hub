@@ -1,0 +1,131 @@
+FINALIZED IN JAVA 17
+
+In Chapter 3, we studied inheritance and the final keyword. An ordinary class can generally be extended by any class satisfying its accessibility and construction requirements. A final class cannot be extended. Sealed classes allow inheritance while restricting which classes are allowed to participate.
+
+#### 8.24.1 The sealed hierarchy
+
+
+```java
+sealed interface Payment permits CashPayment, CardPayment {}
+
+record CashPayment(long amount) implements Payment {}
+record CardPayment(long amount, String cardLastFour) implements Payment {}
+```
+
+Only `CashPayment` and `CardPayment` are permitted direct implementations of this sealed interface. Records are implicitly final, satisfying the applicable permitted-subtype restriction.
+
+| Type | Role in hierarchy |
+| --- | --- |
+| `Payment` | Sealed interface listing its permitted direct implementations |
+| `CashPayment` | Permitted final record implementation |
+| `CardPayment` | Permitted final record implementation |
+| Any unlisted direct implementation | Compilation error |
+
+#### 8.24.2 final, sealed and non-sealed
+
+
+A permitted direct subclass of a sealed class must explicitly continue the inheritance policy, using an applicable modifier.
+
+```java
+sealed class Vehicle
+        permits Car, CommercialVehicle, SpecialVehicle {}
+
+final class Car extends Vehicle {}
+
+sealed class CommercialVehicle extends Vehicle
+        permits Truck {}
+
+final class Truck extends CommercialVehicle {}
+
+non-sealed class SpecialVehicle extends Vehicle {}
+```
+
+`Car` cannot be extended further. `CommercialVehicle` has its own restricted set of permitted subclasses. `SpecialVehicle` reopens inheritance for subsequent subclasses, subject to ordinary Java rules.
+
+| Declaration | Inheritance effect |
+| --- | --- |
+| `final class Car` | No subclasses are allowed |
+| `sealed class CommercialVehicle permits Truck` | Only the listed direct subtype is allowed; that subtype continues the policy |
+| `non-sealed class SpecialVehicle` | Subsequent subclasses are allowed under ordinary Java rules |
+
+Permitted subclasses must also satisfy Java's placement rules: they must belong to the same named module, or the same package if the sealed type belongs to an unnamed module. A sealed interface's permitted direct subinterfaces must themselves use an applicable sealed or non-sealed declaration.
+
+#### 8.24.3 Complete program combining modern Java features
+
+
+```java
+public class ShapeDemo {
+    sealed interface Shape permits Circle, Rectangle {}
+
+    record Circle(double radius) implements Shape {
+        Circle {
+            if (!Double.isFinite(radius) || radius <= 0) {
+                throw new IllegalArgumentException("Invalid radius");
+            }
+        }
+    }
+
+    record Rectangle(double width, double height) implements Shape {
+        Rectangle {
+            if (!Double.isFinite(width) || !Double.isFinite(height)
+                    || width <= 0 || height <= 0) {
+                throw new IllegalArgumentException("Invalid dimensions");
+            }
+        }
+    }
+
+    static double area(Shape shape) {
+        if (shape instanceof Circle c) {
+            return Math.PI * c.radius() * c.radius();
+        }
+        if (shape instanceof Rectangle r) {
+            return r.width() * r.height();
+        }
+        throw new IllegalArgumentException("Unsupported or null shape");
+    }
+
+    public static void main(String[] args) {
+        var rectangle = new Rectangle(4, 5);
+        var circle = new Circle(2);
+        System.out.println(area(rectangle));
+        System.out.println(area(circle));
+    }
+}
+```
+
+**Expected output:**
+
+```text
+20.0
+12.566370614359172
+```
+
+An equivalent sealed Shape hierarchy, record declarations and instanceof patterns were compiled successfully under the Java 17 target in the execution checks.
+
+Interactive modern Java shape laboratory
+
+The lab selects a Circle or Rectangle, shows the matching instanceof branch, and displays its calculated area. For the sample Circle with radius 2, the shown branch is:
+
+```java
+if (shape instanceof Circle c) {
+    return Math.PI * c.radius() * c.radius();
+}
+```
+
+Sample calculated area: 12.57.
+
+| Feature | Application in the example |
+| --- | --- |
+| Sealed interface | Restricts permitted shape types |
+| Records | Model shape dimensions |
+| Compact constructor | Validates dimensions |
+| instanceof pattern matching | Selects the applicable calculation |
+| var | Infers local variable types |
+
+Sealed types are especially useful for closed domain models, such as a controlled set of application events or processing results. They are less appropriate when unrestricted third-party extension is an explicit architectural goal.
+
+PART V — PRACTICAL APPLICATION
+
+## Interactive experiment
+
+<JavaNextLab chapter={8} id="modern-shapes" />

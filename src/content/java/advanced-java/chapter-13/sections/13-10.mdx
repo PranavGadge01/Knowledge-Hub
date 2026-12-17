@@ -1,0 +1,48 @@
+### Query the model with bound values
+
+SQL names database tables and columns. **HQL** names Hibernate entities and their mapped properties. **JPQL** is Jakarta Persistence’s portable entity query language; HQL supports it and additional Hibernate features. A valid provider extension is not automatically portable JPQL.
+
+```java
+List<Student> students = session.createQuery(
+    "select s from Student s where lower(s.name) like :name order by s.id",
+    Student.class)
+    .setParameter("name", "%" + search.toLowerCase(Locale.ROOT) + "%")
+    .setFirstResult(page * pageSize)
+    .setMaxResults(pageSize)
+    .getResultList();
+```
+
+`Student` is the entity name, not necessarily `students`, its table name. `s` is an alias. `:name` is a named value parameter. The second argument tells Java/Hibernate the expected result type. The first result is a zero-based offset; maximum results limits the page. Stable ordering is essential: without it, paging can repeat or omit rows as plans and data change. Large offsets may become expensive; keyset pagination is a useful later alternative.
+
+Parameters represent values, not arbitrary entity names, sort clauses or identifiers. Choose dynamic ordering from an allowlist. A LIKE parameter treats `%` and `_` as pattern characters unless we deliberately escape them. It prevents SQL injection but does not automatically turn a pattern search into a literal substring search.
+
+<JavaAdvancedLab chapter={13} id="hql" />
+
+### Other result shapes
+
+```java
+Long total = session.createQuery(
+    "select count(s) from Student s", Long.class).getSingleResult();
+
+List<String> names = session.createQuery(
+    "select s.name from Student s order by s.name", String.class)
+    .getResultList();
+```
+
+Aggregation combines rows; projections select only the values a screen needs. A DTO constructor projection can return a view object without exposing a full managed entity. `getSingleResult()` fails when a required single result is missing or not unique; choose APIs and error handling to match the expected cardinality.
+
+A native query expresses actual SQL and can use database-specific features. Map its result carefully; a partial selection cannot always be treated as a complete managed entity. The Criteria API builds a query through Java objects. It helps with composed optional filters; it does not automatically produce better SQL or prevent all runtime naming mistakes. A generated metamodel can improve type safety.
+
+### Bulk changes are different
+
+```java
+int changed = session.createMutationQuery(
+    "update Student s set s.name = :name where s.id = :id")
+    .setParameter("name", "Renamed")
+    .setParameter("id", 101L)
+    .executeUpdate();
+```
+
+Bulk DML changes matching database rows directly; it does not walk every managed object, invoke normal per-entity cascading, or automatically refresh the context’s old field values. Flush pending changes first as appropriate, then clear or refresh affected managed data. Bulk version handling is also different from ordinary `@Version` updates. Use an explicit transaction and understand affected-row counts.
+
+**Exercise:** compare a paged student list, an aggregate count and a department fetch join. Explain both the result type and the SQL row volume before optimizing.

@@ -1,0 +1,183 @@
+All eight primitive wrapper classes are in the `java.lang` package.
+
+They are implicitly available in ordinary Java source files without explicit imports.
+
+Byte
+
+byte
+
+8-bit signed integer
+
+Short
+
+short
+
+16-bit signed integer
+
+Integer
+
+int
+
+32-bit signed integer
+
+Long
+
+long
+
+64-bit signed integer
+
+Float
+
+float
+
+32-bit `fl`oating point
+
+Double
+
+doubl e
+
+64-bit `fl`oating point
+
+Character
+
+char
+
+16-bit UTF-16 code unit
+
+Boolean true or false
+
+boole an
+
+#### 5.13.1 Wrapper hierarchy
+
+<SourceFigure src="/assets/java/memory-and-types/page-210-figure-1.webp" description={"Object; Number; Character; Boolean; Numeric primitive wrappers; Byte; Short; Integer; Long; Float; Double; Character and Boolean do not extend Number."} width={951} height={631} />
+
+Number is an abstract class providing conversion operations such as:
+
+~~~java
+intValue();
+
+longValue();
+
+floatValue();
+
+doubleValue();
+~~~
+
+Classes such as BigInteger and BigDecimal also extend Number, but they are not additional primitive wrapper classes.
+
+Java also provides `Void` , commonly used to represent the absence of a result in reflective and generic APIs. It is not a wrapper for a ninth primitive value type.
+
+#### 5.13.2 Complete program using all wrappers
+
+WrapperDemo.java
+
+<Download id="wrapper-demo" />
+
+~~~java filename=WrapperDemo.java
+public class WrapperDemo {
+
+    public static void main(String[] args) {
+
+        Byte b = 10;
+
+        Short s = 1000;
+
+        Integer i = 100000;
+
+        Long l = 10000000000L;
+
+        Float f = 3.14F;
+
+        Double d = 99.99;
+
+        Character c = 'A';
+
+        Boolean active = true;
+        System.out.println(b);
+
+        System.out.println(s);
+
+        System.out.println(i);
+
+        System.out.println(l);
+
+        System.out.println(f);
+
+        System.out.println(d);
+
+        System.out.println(c);
+
+        System.out.println(active);
+    }
+}
+~~~
+
+Expected output:
+
+~~~text
+10
+1000
+100000
+10000000000
+3.14
+99.99
+A
+true
+~~~
+
+#### 5.13.3 Wrapper classes are immutable
+
+~~~java
+Integer a = 100;
+
+Integer b = a;
+
+a = a + 50;
+
+System.out.println(a);
+
+System.out.println(b);
+~~~
+
+Output:
+
+~~~text
+150
+100
+~~~
+
+The original Integer object is unchanged.
+
+The arithmetic expression unboxes `a` , performs addition and boxes the result before assigning the new reference to `a` .
+
+This is similar to String reassignment.
+
+#### 5.13.4 Useful wrapper APIs
+
+| Wrapper | Important methods and constants |
+| --- | --- |
+| Byte | `parseByte()` , `valueOf()` , `MIN_VALUE` , `MAX_VALUE` |
+| Short | `parseShort()` , `valueOf()` , `MIN_VALUE` , `MAX_VALUE` |
+| Integer | `parseInt()` , `compare()` , `toBinaryString()` , `bitCount()` |
+| Long | `parseLong()` , `compare()` , `toHexString()` |
+| Float | `parseFloat()` , `isNaN()` , `isFinite()` , `isInfinite()` |
+| Double | `parseDouble()` , `isNaN()` , `isFinite()` , `isInfinite()` |
+| Character | `isDigit()` , `isLetter()` , `isWhitespace()` , `toUpperCase()` |
+| Boolean | `parseBoolean()` , `valueOf()` , `TRUE` , `FALSE` |
+
+Prefer boxing or `valueOf()` to explicit wrapper constructors.
+
+For example:
+
+~~~java
+Integer a = Integer.valueOf(100);
+~~~
+
+Avoid:
+
+~~~java
+Integer a = new Integer(100);
+~~~
+
+Wrapper constructors such as Integer(int) are deprecated for removal in Java 17. Integer is also a value-based class; application logic should not depend on its identity or use it as a synchronization lock. \[Integer (Java SE 17 & JDK 17)\]

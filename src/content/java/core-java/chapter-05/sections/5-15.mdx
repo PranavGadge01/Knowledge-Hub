@@ -1,0 +1,183 @@
+Your original PDF contains this exact example:
+
+~~~java
+Integer x = 10;
+
+int y = x;
+~~~
+
+The notes initially attribute this automatic conversion to the JVM and later correctly mention the compiler.
+
+Let's understand the complete process.
+
+#### 5.15.1 Boxing
+
+Boxing converts a primitive value into a reference to its corresponding wrapper representation.
+
+Manual boxing:
+
+~~~java
+Integer number = Integer.valueOf(10);
+~~~
+
+Autoboxing:
+
+~~~java
+Integer number = 10;
+~~~
+
+Java's language rules allow the latter conversion automatically.
+
+#### 5.15.2 Unboxing
+
+Unboxing converts a wrapper reference into its primitive value.
+
+Manual unboxing:
+
+~~~java
+int number = wrapper.intValue();
+~~~
+
+Automatic unboxing:
+
+~~~java
+int number = wrapper;
+~~~
+
+### Compiler-generated behavior
+
+~~~java
+Integer x = 10;
+
+int y = x;
+~~~
+
+Typical javac translation:
+
+~~~java
+Integer x = Integer.valueOf(10);
+
+int y = x.intValue();
+~~~
+
+Autoboxing
+
+<SourceFigure src="/assets/java/memory-and-types/page-221-figure-1.webp" description={"Autoboxing uses Integer.valueOf to convert int 10 to Integer. Unboxing uses intValue to retrieve int 10."} width={951} height={368} />
+
+intValue()
+
+#### 5.15.3 Actual bytecode verification
+
+The PDF author reports that they compiled equivalent boxing and unboxing methods using `javac --release 17` .
+
+~~~java
+static Integer box(int i) {
+
+    return i;
+}
+
+static int unbox(Integer i) {
+
+    return i;
+}
+~~~
+
+The inspected bytecode contained these instructions:
+
+~~~java
+static java.lang.Integer box(int);
+  0: iload_0
+  1: invokestatic Integer.valueOf:(I)Ljava/lang/Integer;
+  4: areturn
+
+static int unbox(java.lang.Integer);
+  0: aload_0
+  1: invokevirtual Integer.intValue:()I
+  4: ireturn
+~~~
+
+Constant pool indices are omitted for readability.
+
+The compiler recognizes boxing and unboxing contexts and generates the appropriate runtime operations. The JVM executes those instructions.
+
+#### 5.15.4 Boxing inside collections
+
+<Download id="boxing-collection-demo" />
+
+~~~java filename=BoxingCollectionDemo.java
+import java.util.ArrayList;
+
+public class BoxingCollectionDemo {
+
+    public static void main(String[] args) {
+
+        ArrayList<Integer> marks =
+            new ArrayList<>();
+
+        marks.add(85);
+        marks.add(90);
+
+        int first = marks.get(0);
+
+        int second = marks.get(1);
+
+        System.out.println(first + second);
+    }
+}
+~~~
+
+Output:
+
+~~~text
+175
+~~~
+
+Conceptually:
+
+~~~java
+marks.add(Integer.valueOf(85));
+
+marks.add(Integer.valueOf(90));
+
+int first = marks.get(0).intValue();
+~~~
+
+The collection holds references to Integer objects, not primitive int slots.
+
+#### 5.15.5 Boxing and arithmetic
+
+~~~java
+Integer a = 10;
+
+Integer b = 20;
+
+Integer c = a + b;
+~~~
+
+The calculation involves:
+
+1\. Unbox a to the primitive value 10.
+
+2\. Unbox b to the primitive value 20.
+
+3\. Perform primitive int addition.
+
+4\. Box the result 30 into an Integer reference.
+
+5\. Assign that reference to c.
+
+#### 5.15.6 Widening and boxing rules
+
+Java does not permit every imaginable combination of numeric conversion and boxing automatically.
+
+| Code | Valid? | Explanation |
+| --- | --- | --- |
+| `long x = 10;` | Yes | Primitive widening |
+| `Integer x = 10;` | Yes | int boxing |
+| `Long x = 10L;` | Yes | long boxing |
+| `Long x = 10;` | No | int widening followed by boxing is not allowed here |
+| `Number x = 10;` | Yes | Boxing followed by reference widening |
+| `Byte x = 10;` | Yes | Special constant narrowing and boxing rule |
+| `long y = Integer.valueOf(10);` | Yes | Unboxing followed by widening |
+
+These behaviors follow the Java conversion rules rather than a general assumption that any numeric types can be automatically converted into one another. \[Chapter 5. Conversions and Contexts\]

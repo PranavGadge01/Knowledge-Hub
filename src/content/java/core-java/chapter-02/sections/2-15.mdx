@@ -1,0 +1,115 @@
+Recursion occurs when a method invokes itself, directly or indirectly, to solve a smaller version of a problem.
+
+A recursive solution normally has two essential parts.
+
+| Part | Responsibility |
+| --- | --- |
+| Base case | Defines when the recursion terminates. |
+| Recursive case | Reduces the problem and invokes the method again. |
+
+### 2.15.1 Factorial using recursion
+
+The factorial of a nonnegative integer is:
+
+**n! = n × (n − 1) × ⋯ × 1** for positive integers. The base case defines **0! = 1**.
+
+Java implementation:
+
+```java filename=FactorialDemo.java
+public class FactorialDemo {
+
+    static long factorial(int n) {
+
+        if (n < 0 || n > 20) {
+            throw new IllegalArgumentException(
+                "Enter a number between 0 and 20"
+            );
+        }
+
+        if (n == 0 || n == 1) {
+            return 1;
+        }
+
+        return n * factorial(n - 1);
+    }
+
+    public static void main(String[] args) {
+
+        System.out.println(factorial(5));
+    }
+}
+```
+
+<Download id="factorial-demo" />
+
+Output:
+
+```text
+120
+```
+
+The upper limit prevents overflow for an ordinary signed long result. For larger factorials, we can use `BigInteger`.
+
+### Interactive recursion visualizer
+
+<JavaFundamentals id="factorial" />
+
+### 2.15.2 Factorial using iteration
+
+```java
+static long factorial(int n) {
+
+    if (n < 0 || n > 20) {
+        throw new IllegalArgumentException();
+    }
+
+    long result = 1;
+
+    for (int i = 2; i <= n; i++) {
+
+        result *= i;
+    }
+    return result;
+}
+```
+
+#### Recursion vs iteration
+
+| Recursion | Iteration |
+| --- | --- |
+| Repeated method calls | Repeated loop execution |
+| Requires a terminating condition | Requires a terminating condition for finite loops |
+| May consume additional stack space | Often uses constant auxiliary space |
+| Natural for tree and recursive structures | Natural for sequential repetition |
+| Can cause StackOverflowError | Can produce infinite loops |
+
+For factorial, both implementations take O(n) time. The recursive implementation uses O(n) additional call-stack space, while the iterative implementation uses O(1) auxiliary space under the usual fixed-width arithmetic model.
+
+Java does not guarantee tail-call optimization, so even tail-recursive code can exhaust the stack.
+
+### 2.15.3 Common recursion mistakes
+
+Missing base case:
+
+```java
+static void repeat() {
+
+    repeat();
+}
+```
+
+This can eventually throw `StackOverflowError`.
+
+Another mistake is having a base case but never progressing toward it.
+
+```java
+static int count(int n) {
+
+    if (n == 0) {
+        return 0;
+    }
+    return count(n); // n never changes
+}
+```
+
+A recursive method must ensure its recursive calls progress toward termination for valid input.

@@ -1,0 +1,247 @@
+.java-advanced .arg-fields select {
+  max-width: 100%;
+}
+
+.java-array-cells,
+.java-sort-bars,
+.java-subject-bars {
+  padding: 0;
+  list-style: none;
+}
+
+.java-array-cells {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin: .5rem 0;
+}
+
+.java-array-cells > li,
+.java-sort-bars > li,
+.java-subject-bars > li {
+  margin: 0;
+}
+
+.java-array-cells > li {
+  min-width: 4.3rem;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  background: var(--soft);
+}
+
+.java-array-cells > li > :is(button, div) {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: .2rem;
+  width: 100%;
+  padding: .35rem;
+  color: var(--body);
+  line-height: 1.25;
+}
+
+.java-array-cells > li > button {
+  cursor: pointer;
+  border-radius: inherit;
+}
+
+.java-array-cells small,
+.java-cell-state {
+  font-size: .71rem;
+  color: var(--muted);
+}
+
+.java-array-cells .active,
+.java-sort-bars .active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.java-array-cells .eliminated {
+  background: var(--surface);
+}
+
+.java-array-cells .eliminated code {
+  color: var(--muted);
+}
+
+.java-advanced .arg-fields .java-sort-input input {
+  width: min(100%, 19rem);
+}
+
+.java-sort-bars {
+  display: flex;
+  gap: .25rem;
+  margin: .65rem 0;
+  overflow-x: auto;
+  padding-block-end: .2rem;
+}
+
+.java-sort-bars > li {
+  flex: 1 0 3rem;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: .15rem;
+  padding: .3rem .15rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  background: var(--soft);
+}
+
+.java-sort-bars small {
+  color: var(--muted);
+  font-size: .69rem;
+}
+
+.java-sort-bars .sorted {
+  background: var(--violet-soft);
+}
+
+.java-sort-bar {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  width: 100%;
+  height: 6.5rem;
+}
+
+.java-sort-bar > div {
+  display: flex;
+  justify-content: center;
+}
+
+.java-sort-bar > div:first-child {
+  align-items: end;
+  border-bottom: 1px solid var(--line);
+}
+
+.java-sort-bar span {
+  width: min(67%, 2.75rem);
+  max-height: 100%;
+  border-radius: .22rem;
+  background: var(--accent);
+}
+
+.java-sort-bar > div:last-child span {
+  background: var(--violet, var(--accent-strong));
+}
+
+.java-matrices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: .5rem;
+}
+
+.java-matrices legend,
+.java-project-fields legend {
+  padding-inline: .25rem;
+  font-size: .85rem;
+  font-weight: 680;
+}
+
+.java-matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .25rem;
+}
+
+.java-matrix-grid > :is(input, button) {
+  min-width: 0;
+  min-height: 2.5rem;
+  padding: .3rem;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: .8rem var(--mono);
+  text-align: center;
+}
+
+.java-matrix-grid > button {
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.java-matrix-grid > .related {
+  background: var(--violet-soft);
+}
+
+.java-matrix-grid > .active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.java-primitive {
+  grid-template-columns: 1fr;
+}
+
+.java-advanced .frame code svg {
+  display: inline-block;
+  vertical-align: middle;
+  color: var(--accent-strong);
+}
+
+.java-project-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.6rem), 1fr));
+  gap: .45rem;
+  min-width: 0;
+  margin-block: .55rem;
+  padding: .5rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+}
+
+.java-project-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: .25rem;
+}
+
+.java-project-field > label {
+  display: grid;
+  gap: .2rem;
+  font-size: .83rem;
+  font-weight: 630;
+}
+
+.java-project-field input {
+  width: 100%;
+  min-width: 0;
+}
+
+.java-subject-bars {
+  display: grid;
+  gap: .3rem;
+  margin-block: .6rem 0;
+}
+
+.java-subject-bars > li {
+  display: grid;
+  gap: .2rem;
+  padding: .4rem .5rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  font-size: .81rem;
+}
+
+.java-subject-bars .failed {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.java-subject-bars .failed .meter::-webkit-progress-value {
+  background: var(--danger);
+}
+
+.java-subject-bars .failed .meter::-moz-progress-bar {
+  background: var(--danger);
+}
+
+@media (max-width: 550px) {
+  .java-stack-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

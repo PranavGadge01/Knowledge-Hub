@@ -1,0 +1,182 @@
+#### 5.19.1 Complete generic class program
+
+GenericBoxDemo.java
+
+<Download id="generic-box-demo" />
+
+~~~java filename=GenericBoxDemo.java
+class Box<T> {
+
+    private T value;
+
+    Box(T value) {
+
+        this.value = value;
+    }
+    void set(T value) {
+
+        this.value = value;
+    }
+
+    T get() {
+
+        return value;
+    }
+}
+
+public class GenericBoxDemo {
+
+    public static void main(String[] args) {
+
+        Box<String> language =
+            new Box<>("Java");
+
+        Box<Integer> marks =
+            new Box<>(85);
+
+        Box<Double> price =
+            new Box<>(99.50);
+
+        System.out.println(language.get());
+
+        System.out.println(marks.get());
+
+        System.out.println(price.get());
+    }
+}
+~~~
+
+Output:
+
+~~~text
+Java
+85
+99.5
+~~~
+
+The same Box implementation supports multiple types without losing the compile-time type contract.
+
+<JavaCoreLab id="generic-box" />
+
+#### 5.19.2 Multiple type parameters
+
+<Flow steps={["Pair<K, V> declares two independent type parameters", "Pair<Integer, String> binds K to Integer and V to String", "key() and value() preserve the two distinct types"]} />
+
+A generic class can declare more than one type parameter.
+
+~~~java
+class Pair<K, V> {
+
+    private final K key;
+
+    private final V value;
+
+    Pair(K key, V value) {
+        this.key = key;
+
+        this.value = value;
+    }
+
+    K getKey() {
+
+        return key;
+    }
+
+    V getValue() {
+
+        return value;
+    }
+}
+~~~
+
+Usage:
+
+~~~java
+Pair<Integer, String> student =
+    new Pair<>(101, "Amit");
+
+Pair<String, Double> product =
+    new Pair<>("Laptop", 45000.0);
+~~~
+
+The two type parameters are independent.
+
+### Common naming conventions
+
+| Name | Typical meaning |
+| --- | --- |
+| T | Type |
+| E | Element |
+| K | Key |
+| V | Value |
+| N | Number |
+| R | Result |
+
+These are conventions. Java does not require generic type parameters to use single- letter names.
+
+#### 5.19.3 Generic interfaces
+
+~~~java
+interface Repository<T> {
+
+    void save(T item);
+
+    T find();
+}
+~~~
+
+A class can implement a specific parameterized form:
+
+~~~java
+class StringRepository
+        implements Repository<String> {
+
+    private String value;
+
+    @Override
+    public void save(String item) {
+
+        value = item;
+    }
+
+    @Override
+    public String find() {
+
+        return value;
+    }
+}
+~~~
+
+Alternatively, it can preserve the generic type parameter.
+
+~~~java
+class MemoryRepository<T>
+        implements Repository<T> {
+
+    private T value;
+
+    @Override
+    public void save(T item) {
+        value = item;
+    }
+
+    @Override
+    public T find() {
+
+        return value;
+    }
+}
+~~~
+
+Usage:
+
+~~~java
+Repository<Integer> repository =
+    new MemoryRepository<>();
+
+repository.save(101);
+
+Integer result = repository.find();
+~~~
+
+This establishes a reusable repository contract similar in principle to the generic repository interfaces we will use in Spring Data JPA.

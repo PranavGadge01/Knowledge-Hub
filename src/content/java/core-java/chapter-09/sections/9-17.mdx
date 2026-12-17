@@ -1,0 +1,133 @@
+#### 9.17.1 Why use a thread pool?
+
+Creating a platform thread involves allocating execution resources and coordinating with the JVM and operating system.
+
+A thread pool can reuse existing worker threads for multiple independent tasks.
+
+This can reduce thread-creation overhead and control the number of concurrently executing tasks.
+
+However, a pool is not automatically safe or efficient simply because it reuses threads. Queue size, task duration, blocking behavior and overload handling matter.
+
+#### 9.17.2 Common Executors factory methods
+
+| Factory method | Behavior | Important limitation |
+| --- | --- | --- |
+| `newFixedThreadPool(n)` | Fixed number of worker threads | Unbounded work queue |
+| `newSingleThreadExecutor()` | One worker at a time | Unbounded work queue |
+| `newCachedThreadPool()` | Reuses available workers and creates more when needed | Potentially excessive thread creation |
+| `newScheduledThreadPool(n)` | Delayed and periodic execution | Delayed-task queue is unbounded |
+| `newWorkStealingPool()` | Work-stealing execution | No guaranteed task execution order |
+| `newVirtualThreadPerTaskExecutor()` | New virtual thread per task | Java 21; not a bounded resource pool |
+
+The convenience factories are useful for learning and suitable controlled workloads.
+
+For services accepting uncontrolled external traffic, explicit resource limits are usually important.
+
+#### 9.17.3 ThreadPoolExecutor constructor
+
+Each constructor argument controls a different aspect of the pool.
+
+| Parameter | Example | Meaning |
+| --- | --- | --- |
+| `corePoolSize` | 2 | Ordinary core-worker target |
+| `maximumPoolSize` | 4 | Upper limit on worker count |
+| `keepAliveTime` | 30 | Idle timeout for applicable excess workers |
+| `unit` | `SECONDS` | Timeout unit |
+| `workQueue` | Capacity 5 | Pending task storage |
+| `threadFactory` | Default | Creates worker `Thread` objects |
+| `handler` | `AbortPolicy` | Handles rejected task submissions |
+
+Core workers are ordinarily created as tasks arrive unless configured to start in advance.
+
+By default, idle timeout applies to workers beyond the core size. Core-thread timeout can also be enabled explicitly.
+
+#### 9.17.4 How ThreadPoolExecutor accepts a task
+
+The simplified acceptance policy is:
+
+| Decision | If yes | If no |
+| --- | --- | --- |
+| Is the executor running? | Continue admission | Invoke the rejection handler |
+| Is the worker count below `corePoolSize`? | Try to start a core worker | Try to enqueue the task |
+| Did the queue accept it? | Enqueue and allow a worker to execute it | Check the worker count against `maximumPoolSize` |
+| Is the worker count below `maximumPoolSize`? | Try to start an additional worker | Invoke the rejection handler |
+
+An available worker executes accepted tasks. Continue to the next decision when the previous acceptance attempt does not succeed. The real implementation also rechecks executor state and handles concurrent worker changes.
+
+One important detail is that after the core size is reached, the executor ordinarily attempts queueing before expanding toward maximumPoolSize.
+
+Consequently, with an unbounded queue, maximumPoolSize may have little practical effect because queueing does not ordinarily fail due to capacity.
+
+[ThreadPoolExecutor (Java SE 17 &amp; JDK 17)]
+
+The interactive thread-pool lab starts with **2 core workers**, **4 maximum workers**, a **queue capacity of 3**, and zero active, queued, or rejected tasks. Its admission model uses `AbortPolicy`; idle timeout, thread-creation failure and real concurrent state races are omitted.
+
+With the default configuration above:
+
+Tasks 1 and 2 create core workers.
+
+Tasks 3, 4 and 5 fill the queue.
+
+Tasks 6 and 7 create additional workers.
+
+Task 8 is rejected if no task has completed yet.
+
+Notice that tasks assigned directly to additional workers may begin before some previously queued tasks. A ThreadPoolExecutor does not universally guarantee FIFO execution across all accepted tasks.
+
+#### 9.17.5 Rejection policies
+
+When the executor cannot accept additional work, its RejectedExecutionHandler decides what happens.
+
+| Policy | Behavior |
+| --- | --- |
+| `AbortPolicy` | Throws `RejectedExecutionException` |
+| `CallerRunsPolicy` | Normally executes the rejected task on the submitting thread if the executor is not shut down |
+| `DiscardPolicy` | Silently drops the rejected task |
+| `DiscardOldestPolicy` | Normally removes the head of the queue and retries submission, when not shut down |
+| Custom handler | Implements an application-specific overload strategy |
+
+For essential business operations, silent discard is particularly dangerous.
+
+CallerRunsPolicy can provide a form of backpressure because the submitting thread becomes occupied with work. However, it may be inappropriate if that thread is responsible for an event loop, a latency-sensitive request or a locked resource. Backpressure means controlling how much work enters a system so that producers do not overwhelm its capacity.
+
+#### 9.17.6 How many threads should a pool contain?
+
+A rough starting point for CPU-intensive tasks is a worker count near the available processor count.
+
+For blocking workloads, additional workers may improve utilization while others wait.
+
+A commonly used estimation model is `N ≈ C × U × (1 + W/S)`, where `C` is the number of available processors, `U` is the desired CPU-utilization fraction, `W` is average waiting time per task, and `S` is average CPU service time per task.
+
+For example, `C = 4`, `U = 0.8`, `W = 80 ms`, and `S = 20 ms` yield an illustrative estimate of `N ≈ 16` workers. The pool-sizing lab lets you vary these inputs.
+
+Heuristic only. Real sizing requires load tests, latency targets, memory limits and downstream resource limits. This result is not a recommended production configuration.
+
+If a database supports only ten concurrent connections, increasing an executor to hundreds of worker threads may merely cause additional waiting, resource pressure and timeouts.
+
+Thread-pool sizing must be considered together with downstream capacity.
+
+#### 9.17.7 ScheduledExecutorService
+
+This executor supports delayed and recurring tasks.
+
+| Scheduling method | Behavior |
+| --- | --- |
+| schedule(task, delay, unit) | Runs once after the initial delay. |
+| scheduleAtFixedRate(task, initialDelay, period, unit) | Targets recurring start times relative to the initial schedule. |
+| scheduleWithFixedDelay(task, initialDelay, delay, unit) | Waits the specified delay after one execution finishes before scheduling the next. |
+
+| Fixed rate | Fixed delay |
+| --- | --- |
+| Targets recurring start times relative to the initial schedule. | Waits the specified delay after the previous execution finishes. |
+| May run late if execution takes too long. | Next execution naturally shifts with task duration. |
+| Successive executions of the same scheduled task do not overlap. | Successive executions also do not overlap. |
+
+An uncaught exception from a periodic task generally suppresses its subsequent scheduled executions.
+
+Use a deliberate error-handling and observability strategy, and shut down the scheduler when the application no longer needs it.
+
+## Interactive experiment
+
+<JavaNextLab chapter={9} id="thread-pool" />
+
+<JavaNextLab chapter={9} id="pool-sizing" />

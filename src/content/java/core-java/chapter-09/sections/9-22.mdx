@@ -1,0 +1,105 @@
+Knowing how to use Thread, synchronized and ExecutorService is necessary, but professional concurrency requires thinking at the architectural level.
+
+#### 9.22.1 What is thread safety?
+
+An object or operation is thread-safe when concurrent access preserves its required correctness properties under the supported usage conditions.
+
+Consider a bank account.
+
+The relevant requirement is not simply that a balance field can be read or written safely. The account must also prevent two overlapping withdrawals from spending the same available money.
+
+Complete thread-safe account demonstration One possible output:
+
+Either customer can win the race for the monitor, but only one withdrawal succeeds.
+
+This is correct for the in-memory Account object. It is not a complete banking transaction implementation.
+
+If the balance is stored in a database and accessed by multiple application instances, a Java monitor alone cannot protect all copies of that state.
+
+#### 9.22.2 Major thread-safety strategies
+
+| Strategy | How it helps |
+| --- | --- |
+| Immutability | Construct state once and prevent subsequent mutation; use immutable components or defensive copies. |
+| Thread confinement | Keep mutable state accessible only to one execution context. |
+| Synchronization | Protect related operations using a consistent lock. |
+| Atomic operations | Use indivisible updates for independently managed values. |
+| Concurrent data structures | Use collections designed for concurrent access. |
+| Message passing | Transfer work and results through queues rather than sharing arbitrary mutable state. |
+
+#### 9.22.3 Avoid unnecessary shared state
+
+Consider a service that calculates invoice totals: If one InvoiceService instance serves multiple requests concurrently, they can interfere with its total field.
+
+A better implementation is:
+
+The total variable is local to each invocation.
+
+Assuming the supplied prices list is not being unsafely modified by another thread, the service no longer requires a lock for its calculation.
+
+This is especially relevant in Spring Boot, where service beans are commonly singleton-scoped by default and can be used by multiple request threads.
+
+A singleton service is not automatically thread-safe.
+
+#### 9.22.4 Thread-safe singleton initialization
+
+A simple and reliable pattern for lazy singleton initialization uses class initialization.
+
+Java's class-initialization guarantees coordinate construction and publication of the singleton instance.
+
+However, safe construction does not guarantee that all subsequent mutable methods of that singleton are thread-safe.
+
+#### 9.22.5 Application-level race conditions
+
+Many concurrency bugs occur at the business-logic level rather than in low-level data structures.
+
+| Application area | Potential race |
+| --- | --- |
+| Attendance management | Two requests create attendance for the same lecture and student. |
+| Printing platform | Two workers claim the same print job. |
+| Inventory | Two customers purchase the final available item. |
+| Banking | Concurrent withdrawals exceed the available balance. |
+| Authentication | Multiple attempts reuse a one-time token. |
+| Invoice processing | Repeated requests create duplicate payment records. |
+
+Java locks can coordinate threads sharing the same JVM objects.
+
+They cannot independently coordinate every application process, service instance or database transaction.
+
+For distributed applications, correctness may additionally require:
+
+Database transactions and unique constraints.
+
+Atomic conditional updates.
+
+Optimistic or pessimistic database locking.
+
+Idempotency keys.
+
+Reliable message-processing and retry mechanisms.
+
+These will become important in our Spring Data, transaction-management and microservices chapters.
+
+#### 9.22.6 Thread starvation deadlock in executors
+
+An executor can become stuck even without an ordinary synchronized lock cycle.
+
+Consider:
+
+A task running on the only worker submits another task to the same executor and waits for its Future.
+
+| Single worker | Task queue |
+| --- | --- |
+| Outer task is running and waits on `nested.get()`. | Inner task is queued and needs the unavailable worker. |
+
+The outer task occupies the only worker while waiting for the inner task, so neither task can make progress.
+
+This is a thread starvation deadlock.
+
+Avoid blocking dependencies on tasks that require capacity from the same saturated executor. Prefer appropriate asynchronous composition or another execution architecture.
+
+Simply increasing the pool size may hide the issue without eliminating it.
+
+## Interactive experiment
+
+<JavaNextLab chapter={9} id="concurrent-collection-selector" />

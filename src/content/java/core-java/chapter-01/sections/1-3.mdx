@@ -1,0 +1,176 @@
+Java’s portability, object model, threading APIs, managed memory, safety checks, runtime optimizations, networking, dynamic loading, and standard library make it a practical choice for many backend systems. These features address different problems, so it helps to understand the mechanism behind each one.
+
+### 1. Platform independence
+
+The compiler produces bytecode that a compatible JVM can execute on Windows, Linux, or macOS. Portability depends on whether the program’s dependencies and platform-specific features also work on the target. See the [native executable and bytecode comparison](#section-1-1).
+
+### 2. Object-oriented programming
+
+Java organizes much of an application’s state and behavior in classes and objects. The illustrative class below groups a student’s name and roll number with the behavior `study()`. Creating an object from the class gives it state of its own.
+
+~~~java filename=Student.java
+class Student {
+    String name;
+    int rollNumber;
+
+    void study() {
+        System.out.println("Student is studying");
+    }
+}
+~~~
+
+<Diagram id="oop" />
+
+| Pillar | Mechanism | Example from the source illustrations |
+| --- | --- | --- |
+| Encapsulation | Control access to the internal state of an object. | A `Human` class keeps `int age` and `String name` private. Public methods `getAge()`, `setAge(int)`, `getName()`, and `setName(String)` can control how callers read and modify state. After `Human obj = new Human()`, code in a separate top-level class may call `obj.setAge(25)` or `obj.getName()`. Direct writes such as `obj.age = 25` and `obj.name = "Alice"` fail access checking. |
+| Inheritance | Derive classes from an existing class. | `Car`, `Bike`, and `Truck` each extend `Vehicle`. |
+| Polymorphism | Use different implementations through a common type. | Overloading supplies different parameter lists, as in `void print(int a)` and `void print(String s)`. The compiler selects an overload. In the overriding example, `Dog`, `Cat`, and `Cow` each implement `Animal.makeSound()` in their own way. Invocation of the instance method dispatches to the receiver’s implementation at runtime. |
+| Abstraction | Expose the behavior a caller needs while hiding implementation details. | A driver works with the dashboard, steering wheel, and pedals while the vehicle hides the mechanisms beneath them. |
+
+<figure>
+  <img src="/assets/java/oop-dashboard.webp" width="480" height="248" loading="lazy" alt="Driver uses a steering wheel and dashboard while the mechanical parts beneath remain out of sight in a normal car." />
+  <figcaption>Abstraction in the source illustration compares a driver’s controls with the mechanisms they operate.</figcaption>
+</figure>
+
+<Callout kind="doubt" title="Is Java purely object-oriented?">
+  Java includes primitives such as `int`, `char`, `double`, and `boolean`. A primitive is a value, while a wrapper variable holds a reference to an object. Chapter 5 covers wrappers and autoboxing in more depth.
+</Callout>
+
+~~~java
+int a = 10;       // Primitive value
+Integer b = 10;   // Wrapper object reference
+~~~
+
+### 3. Simplicity and developer ergonomics
+
+Java uses managed references and supplies built-in mechanisms for recurring programming tasks. Some responsibilities still fall to the application developer.
+
+| C/C++ feature | Java approach |
+| --- | --- |
+| Explicit pointer arithmetic | Managed object references. |
+| Manual memory deallocation | Garbage collection for ordinary Java objects. |
+| Multiple class inheritance (C++) | A class can extend one class and implement multiple interfaces. |
+| Header files | Packages and imports organize types and enable shorter names. |
+| User-defined operator overloading (C++) | Java does not permit user-defined operator overloads. |
+| Manual native resource management | Structured resource-handling APIs. |
+
+Files, sockets, and database connections still need to be closed by the application at the appropriate time.
+
+### 4. Multithreading
+
+A thread is an independent path of execution within a running process. In a Spring Boot food-delivery application, a thread could process a customer order while others fetch a restaurant menu or send a notification. Concurrency can improve responsiveness, handle multiple requests, and make better use of processing resources. This diagram illustrates independent tasks inside one process. Actual web frameworks schedule work according to their execution model.
+
+<Diagram id="threads" />
+
+| Multithreading | Multitasking |
+| --- | --- |
+| Multiple threads execute within a process. | Multiple tasks or processes execute. |
+| Threads may share memory. | Processes generally have separate address spaces. |
+| Threads usually have lower creation overhead. | Process creation is usually more expensive. |
+| Java and the OS both provide support. | The OS primarily manages scheduling. |
+
+<Callout kind="clarification" title="Java threading and operating-system multitasking">
+  The original underlying notes say Java supports multithreading but not multitasking. Java provides thread APIs and can also launch separate processes. The operating system usually manages multitasking across those processes. [Java 17 ProcessBuilder](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/ProcessBuilder.html)
+</Callout>
+
+### 5. Automatic memory management
+
+In C, dynamically allocated memory generally needs to be released explicitly. This is an illustrative snippet.
+
+~~~c
+int *ptr = malloc(sizeof(int));
+free(ptr);
+~~~
+
+Java automatically manages memory for ordinary objects. In the example below, the object originally referenced by `s` becomes eligible for garbage collection after `s = null` if no other live path reaches it.
+
+~~~java
+Student s = new Student();
+s = null;
+~~~
+
+<Diagram id="gc" />
+
+The garbage collector identifies unreachable objects and may reclaim their memory later. A still-reachable object can cause a memory leak when the application holds on to it after it has stopped using it. Clearing references does not close files or database connections. Finalization is unreliable, and later Java releases deprecate it for removal. For closeable resources, use a construct such as try-with-resources. The [JVM architecture section](#section-1-8) includes a simulator with a second reference, and a later chapter treats memory management in more detail. [Java reference objects](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/ref/package-summary.html) · [Java 21 finalization](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#finalize())
+
+### 6. Security mechanisms
+
+| Mechanism | Purpose |
+| --- | --- |
+| Bytecode verification | Check structural and type-safety constraints. |
+| Array bounds checking | Reject invalid array index access. |
+| Type checking | Prevent many incompatible operations. |
+| Managed references | Avoid ordinary raw pointer arithmetic. |
+| Access modifiers | Control access to classes and members. |
+| Security APIs | Support encryption, signatures, and secure communication. |
+
+<Callout kind="warning" title="Application security remains a developer responsibility">
+  The language and runtime provide safety mechanisms. Applications still need authentication, authorization, input validation, protections against SQL injection, and maintenance of dependencies with known vulnerabilities.
+</Callout>
+
+### 7. Robustness and exceptions
+
+Robustness is the ability to respond reliably to unexpected conditions. Java supports this through type checking, runtime checks, managed memory, and exception handling. The integer division in this program throws an `ArithmeticException`. The `catch` block handles it and control continues with the next statement after the `try`/ `catch`.
+
+~~~java filename=Main.java
+public class Main {
+    public static void main(String[] args) {
+        try {
+            int result = 10 / 0;
+            System.out.println(result);
+        } catch (ArithmeticException e) {
+            System.out.println("Cannot divide by zero");
+        }
+        System.out.println("Program continues");
+    }
+}
+~~~
+
+~~~text
+Cannot divide by zero
+Program continues
+~~~
+
+<Download id="robustness" />
+
+### 8. Performance
+
+The JVM can interpret bytecode and compile frequently executed code at runtime. A Just-In-Time compiler optimizes hot paths and emits native machine instructions. This can improve performance in long-running applications. [1.10 Interpreter and JIT compiler](#section-1-10) covers profiling, optimization, and warm-up.
+
+### 9. Distributed applications
+
+Java applications can communicate across computers using HTTP, sockets, remote services, message queues, and REST APIs. These mechanisms enable distributed microservices and other large backend systems.
+
+### 10. Dynamic and extensible
+
+Java supports class loading at runtime, reflection to inspect classes, and integration with external libraries. The source uses two statements to get the `Class` object for `java.lang.String` and print its name. This is an illustrative snippet.
+
+~~~java
+Class<?> type = Class.forName("java.lang.String");
+System.out.println(type.getName());
+~~~
+
+~~~text
+java.lang.String
+~~~
+
+Spring and Hibernate use runtime class information. Spring can use it to discover components and resolve dependencies. The downloadable program below adds a `main` method and declares the checked exception so you can run the snippet directly.
+
+<Download id="reflection" />
+
+### 11. Rich standard library
+
+Java provides classes and APIs for common tasks. The number of classes depends on the Java release and installed libraries. Learn what the APIs do and how to find them in the documentation.
+
+| Class or API | Purpose |
+| --- | --- |
+| `String` | Text handling. |
+| `Math` | Mathematical operations. |
+| `Scanner` | Reading input. |
+| `ArrayList` | Resizable lists. |
+| `HashMap` | Key-value storage. |
+| `LocalDate` | Representing dates. |
+| `Files` | File operations. |
+| `HttpClient` | HTTP communication. |
+| JDBC API | Database connectivity. |

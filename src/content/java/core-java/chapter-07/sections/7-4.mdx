@@ -1,0 +1,142 @@
+A List represents an ordered sequence of elements.
+
+Its primary characteristics are positional access, preservation of sequence order and support for duplicate elements.
+
+```java
+
+ List<String> names = new ArrayList<>();
+ names.add("Amit");
+ names.add("Neha");
+ names.add("Amit");
+ System.out.println(names);
+
+```
+
+**Output:**
+
+[Amit, Neha, Amit]
+
+Ordered does not necessarily mean sorted.
+
+The elements remain in their list sequence, but Java does not automatically arrange them alphabetically.
+
+#### 7.4.1 Important List-specific methods
+
+
+
+Method Purpose
+
+```java
+
+get(index)
+
+```
+
+Retrieves an element
+
+```java
+
+set(index, value)
+
+```
+
+Replaces an existing element
+
+```java
+
+add(index, value)
+
+```
+
+Inserts an element at a position
+
+```java
+
+remove(index)
+
+```
+
+Removes an element by index Method Purpose
+
+```java
+
+indexOf(value)
+
+```
+
+Finds first matching position
+
+```java
+
+lastIndexOf(value)
+
+```
+
+Finds last matching position
+
+```java
+
+listIterator()
+
+```
+
+Supports bidirectional list traversal
+
+```java
+
+subList(from, to)
+
+```
+
+Returns a view of a selected range
+
+```java
+
+sort(comparator)
+
+```
+
+Sorts elements
+
+```java
+
+replaceAll(operator)
+
+```
+
+Transforms each element
+
+#### 7.4.2 Complete List example
+
+
+
+```java
+
+ import java.util.*;
+ public class ListDemo {
+ public static void main(String[] args) {
+
+```
+
+List&lt;String&gt; names =
+
+```java
+
+ new ArrayList<>();
+ names.add("Amit");
+ names.add("Neha");
+ names.add("Rahul");
+ names.add(1, "Priya");
+ names.set(0, "Arjun");
+ System.out.println(names);
+ System.out.println(names.get(2));
+ names.remove("Rahul");
+ System.out.println(names);
+ }
+ }
+
+```
+
+**Output:**
+
+[Arjun, Priya, Neha, Rahul] Neha [Arjun, Priya, Neha]

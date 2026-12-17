@@ -1,0 +1,6 @@
+/dist/
+/sources/
+/docs/
+/tmp/
+/test-results/
+/playwright-report/

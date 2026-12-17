@@ -1,0 +1,143 @@
+An exception does not have to be handled in the method where it occurs.
+
+If no suitable handler is found there, it can propagate to the caller.
+
+Complete propagation program
+
+PropagationDemo.java
+
+```java
+
+ public class PropagationDemo {
+ static void methodC() {
+ System.out.println("C starts");
+ int divisor = 0;
+ int result = 10 / divisor;
+ System.out.println("C ends");
+ }
+ static void methodB() {
+ System.out.println("B starts");
+ methodC();
+ System.out.println("B ends");
+ }
+ static void methodA() {
+ System.out.println("A starts");
+ methodB();
+ System.out.println("A ends");
+ }
+ public static void main(String[] args) {
+ try {
+ methodA();
+ } catch (ArithmeticException e) {
+ System.out.println(
+ "Exception caught in main"
+ );
+ }
+ System.out.println("Program continues");
+ }
+ }
+
+```
+
+**Output:**
+
+```text
+A starts
+B starts
+C starts
+Exception caught in main
+Program continues
+```
+
+None of the "ends" messages is printed.
+
+#### 6.9.1 Internal working
+
+
+
+When methodC throws ArithmeticException, the JVM first searches for an applicable handler in that method.
+
+If none exists, the method invocation completes abruptly and its frame is discarded.
+
+The exception is then considered at the caller's invocation instruction.
+
+The process continues until a suitable handler is found or the thread terminates.
+
+This process is called stack unwinding.
+
+Applicable finally blocks and automatic resource cleanup execute during this process.
+
+Interactive stack unwinding simulator
+
+JVM call stack Step 1/8 main()
+
+Handler available
+
+The main thread starts.
+
+Console
+
+No output yet
+
+Reset Back Next step
+
+#### 6.9.2 Where does the exception object live?
+
+
+
+The exception itself is an ordinary object in the JVM's logical heap model.
+
+The reference to that object can be passed between exception-handling mechanisms as stack frames are unwound. Handler frame
+
+Exception e
+
+Reference Heap object
+
+ArithmeticException
+
+Message: / by zero
+
+Cause: null
+
+Stack-trace information
+
+Suppressed: none
+
+The Throwable object's captured stack trace can remain available after the original method frames have disappeared.
+
+This is why you can inspect the location of a failure after catching it higher up the call chain.
+
+A JVM may optimize exception construction or omit some diagnostic information in particular situations, so a complete stack trace is not universally guaranteed.
+
+#### 6.9.3 Reading a stack trace
+
+
+
+Suppose the previous program has no catch in main.
+
+An illustrative trace is:
+
+Exception in thread "main" java.lang.ArithmeticException: / by zero
+
+```java
+
+ at PropagationDemo.methodC(PropagationDemo.java:7)
+ at PropagationDemo.methodB(PropagationDemo.java:15)
+ at PropagationDemo.methodA(PropagationDemo.java:23)
+ at PropagationDemo.main(PropagationDemo.java:31)
+
+```
+
+Read the exception type and message first.
+
+Then inspect the top relevant application frame, followed by its callers. For wrapped exceptions, also inspect the cause chain.
+
+What happens when nobody catches the exception? The thread's uncaught-exception handling mechanism is invoked and the affected thread terminates.
+
+This does not necessarily terminate the entire JVM. Other running non-daemon threads may keep the process alive.
+
+That distinction becomes important in multithreaded applications.
+
+## Interactive experiment
+
+<JavaNextLab chapter={6} id="stack-unwinding" />

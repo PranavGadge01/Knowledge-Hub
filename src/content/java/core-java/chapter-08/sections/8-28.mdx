@@ -1,0 +1,209 @@
+These exercises are organized so that you first become comfortable with individual functional interfaces, then learn to combine stream operations, and finally apply them to realistic software problems.
+
+## Chapter 8 practical assignments
+
+There are 47 assignments across six levels. The assignment tracker below the lesson saves completion separately from this source task list.
+
+### Level 1 — Lambda expressions and functional interfaces
+
+| Assignment | Goal |
+| --- | --- |
+| Lambda calculator | Implement addition, subtraction, multiplication and division using a custom functional interface. |
+| Anonymous class conversion | Rewrite anonymous Runnable and Comparator implementations using lambdas. |
+| Predicate validator | Validate positive numbers, student marks and non-blank names using reusable predicates. |
+| Function composition | Build temperature or measurement transformation functions and combine them. |
+| Consumer chain | Combine formatted output and logging actions using Consumer.andThen(). |
+| Supplier factory | Create objects lazily using Supplier and constructor references. |
+| Method reference laboratory | Implement all four categories of method references. |
+| Bytecode inspection | Compile a lambda and inspect invokedynamic using javap -c -p. |
+
+### Level 2 — Basic Stream API
+
+| Assignment | Goal |
+| --- | --- |
+| Even number filter | Extract even integers from a list. |
+| Square transformation | Calculate squares using map(). |
+| Remove duplicates | Use distinct() and investigate custom object equality. |
+| Sort student records | Sort students by marks and name using stream comparators. |
+| Top five scores | Sort scores descending and apply limit(5). |
+| In-memory pagination | Use skip() and limit() to retrieve selected result pages. |
+| Flatten departments | Combine nested lists of students using flatMap(). |
+| Generate sequences | Produce finite arithmetic sequences from Stream.iterate(). |
+
+### Level 3 — Reduction and collectors
+
+| Assignment | Goal |
+| --- | --- |
+| Numeric reduction | Calculate sum, product, minimum and maximum using reduce(). |
+| Word frequency map | Use groupingBy() and counting() to calculate word frequencies. |
+| Department analytics | Group students by department and calculate average marks. |
+| Passing and failing students | Partition records using partitioningBy(). |
+| Duplicate-key handling | Experiment with toMap() duplicate-key failures and merge functions. |
+| Nested grouping | Group students by department and examination result. |
+| Custom mutable reduction | Collect strings using a supplier, accumulator and combiner. |
+| Primitive stream statistics | Calculate numeric count, sum, minimum, maximum and average. |
+
+### Level 4 — Optional, date and time
+
+| Assignment | Goal |
+| --- | --- |
+| Optional student lookup | Implement a lookup that returns Optional rather than null. |
+| Fallback execution | Compare orElse() and orElseGet() with a logging fallback method. |
+| Nested Optional | Use flatMap() to retrieve an optional contact from a student. |
+| Strict date validator | Parse dates with DateTimeFormatter and ResolverStyle.STRICT. |
+| Age calculator | Calculate calendar age using Period.between(). |
+| Attendance duration | Calculate the difference between two valid timestamps. |
+| Time-zone converter | Represent a fixed Instant in multiple regional time zones. |
+| Testable expiry checker | Use an injected Clock to test whether a subscription has expired. |
+
+### Level 5 — Modern Java 9–17
+
+| Assignment | Goal |
+| --- | --- |
+| Interface conflict resolver | Create two conflicting default methods and resolve them explicitly. |
+| Type inference experiment | Compare explicit declarations and var with generic constructors. |
+| Switch-based grading | Implement grade or status classification using a switch expression. |
+| SQL text block | Write a readable parameterized SQL query using a text block. |
+| Validated record | Build a Student or Product record with a compact constructor. |
+| Defensive record copying | Protect a record's list component using an appropriate immutable snapshot. |
+| Pattern matching | Process heterogeneous object values using instanceof patterns. |
+| Sealed domain model | Build a sealed notification, payment or shape hierarchy. |
+| Version compatibility | Compile selected programs with --release 8, 11 and 17 and explain failures. |
+
+### Level 6 — Integrated backend-style projects
+
+| Assignment | Goal |
+| --- | --- |
+| OrderAnalytics extension | Add date-range filtering and daily/monthly revenue summaries. |
+| Student performance engine | Calculate department rankings, pass rates and top-performing students. |
+| Inventory analytics | Group products by category and identify low-stock items. |
+| Log file analyzer | Combine Files.lines(), streams and grouping collectors to summarize errors. |
+| PrintFlow-style analytics | Calculate completed-job counts, printed pages and customer totals. |
+| Parallel stream benchmark | Compare sequential and parallel CPU-bound workloads using a proper benchmark methodology. |
+
+## Chapter 8 coverage and quality review
+
+### Original notes integration
+
+| Original material | Treatment |
+| --- | --- |
+| Stream reference in Core Java overview | Expanded into complete Stream API coverage |
+| Interface abstraction | Connected to functional interfaces |
+| Original interfaces A, B and class C | Preserved and extended |
+| Multiple inheritance and diamond problem | Expanded to modern default-method conflict resolution |
+| Static method inheritance doubt | Clarified class vs interface static methods |
+| Lambda expressions | Detailed new material |
+| Functional interfaces | Detailed new material |
+| Collectors and reduction | Added |
+| Primitive and parallel streams | Added |
+| Optional | Added |
+| Date and Time API | Added |
+| Java 9–17 language features | Added |
+| Interactive laboratories | Added |
+| OrderAnalytics project | Implemented and executed |
+
+### Important misconceptions corrected
+
+| Incorrect assumption | Correct understanding |
+| --- | --- |
+| Interfaces cannot contain implemented methods | Java 8 introduced default and static methods |
+| Every lambda is an anonymous inner class | javac commonly uses invokedynamic |
+| Functional interfaces cannot have other methods | Default, static and applicable private methods are permitted |
+| Captured references cannot identify mutable objects | Effectively final restricts variable reassignment, not object mutation |
+| Streams store their own independent collection | Streams process elements from a source |
+| Every intermediate operation creates a temporary list | Many operations can be fused |
+| All intermediate lambda bodies always execute | Short-circuiting and optimizations may avoid them |
+| Streams can be reused | A stream pipeline is single-use |
+| Parallel streams always improve performance | Overhead and workload characteristics determine performance |
+| reduce() can safely mutate any shared object | Mutable reduction requires an appropriate collection strategy |
+| Stream.toList() was introduced in Java 8 | It was added in Java 16 |
+| Optional eliminates every null-related error | It represents absence explicitly |
+| orElse() is lazy | Its argument is evaluated before invocation |
+| LocalDateTime identifies a unique global time | A zone or offset is additionally required |
+| var is dynamically typed | It is compile-time type inference |
+| Records guarantee deep immutability | Referenced components may be mutable |
+| Sealed means no inheritance | Sealed permits restricted direct inheritance |
+| Every modern Java feature belongs to Java 8 | Features must be distinguished by release |
+
+### Technical verification recorded in the source
+
+The source reports focused compilation, execution and bytecode-inspection checks with OpenJDK 21.0.12.1, using Java 8 and Java 17 compilation targets where appropriate. These are the source author’s recorded results; current Knowledge Hub verification is maintained in the source-coverage and implementation records.
+
+### Recorded checks
+
+| Verification | Source result |
+| --- | --- |
+| Java 8-compatible lambda compilation | Passed |
+| invokedynamic bytecode inspection | Verified |
+| Function.compose() and andThen() | Passed |
+| Lazy stream pipeline construction | Passed |
+| findFirst() short-circuit traversal | Passed |
+| Consumed-stream reuse failure | Verified |
+| flatMap() flattening | Passed |
+| Parallel integer summation | Passed |
+| Empty stream matching behavior | Passed |
+| Optional.map() transformation | Passed |
+| Asia/Kolkata fixed-instant conversion | Passed |
+| Local variable var compilation | Passed |
+| Switch expression compilation | Passed |
+| Text block compilation | Passed |
+| Records and sealed interfaces | Passed |
+| instanceof pattern matching | Passed |
+| Stream.toList() modification rejection | Verified |
+| OrderAnalytics compilation | Passed without warnings |
+| Revenue and customer aggregation results | Passed |
+
+### Source scope and limitations
+
+The source author inspected extracted text from the complete 27-page Java.BasicAdv.pdf and a rendered overview of all pages. Small handwritten annotations may not be fully legible at overview resolution.
+
+Most Java 8 and modern Java material was new because the original PDF contained introductory references to these concepts. The interface example was preserved, and corrections and additions were distinguished from the original material.
+
+Java 17 remains the primary baseline; runnable modern examples exclude preview-only syntax. The OrderAnalytics project demonstrates how the language features apply to backend data processing.
+
+The source’s technical checks used a JDK 21 runtime targeting Java 8 or Java 17; they did not use separate native JDK 8 and JDK 17 installations. Only examples identified in the verification table were independently tested. Other code samples give expected outputs.
+
+The interactive laboratories are educational simulations. The performance calculator uses hypothetical assumptions, with no measured benchmark claim.
+
+### Official reference material
+
+| Reference | Purpose |
+| --- | --- |
+| docs.oracle.com | Original stream architecture |
+| docs.oracle.com | Stream operations and modern additions |
+| docs.oracle.com | Functional-interface contracts |
+| docs.oracle.com | Runtime lambda linkage |
+| docs.oracle.com | Grouping, partitioning and collection |
+| docs.oracle.com | Mutable reduction internals |
+| docs.oracle.com | Value presence and absence |
+| docs.oracle.com | Dates, times, zones and durations |
+| docs.oracle.com | Language feature version verification |
+| openjdk.org | var |
+| openjdk.org | Modern switch |
+| openjdk.org | Multiline String literals |
+| openjdk.org | Record classes |
+| openjdk.org | Type patterns |
+| openjdk.org | Restricted inheritance |
+
+### Source volume handoff
+
+The export’s completion snapshot marked Chapters 1–8 complete and Chapter 9 next. These figures describe that source snapshot rather than your saved reading progress.
+
+### Volume 01 snapshot
+
+| Chapter | Topic marked complete in the source |
+| --- | --- |
+| 1 | Introduction to Java and JVM Internals |
+| 2 | Java Programming Fundamentals |
+| 3 | Object-Oriented Programming |
+| 4 | Memory Management and Class Structure |
+| 5 | Strings, Wrapper Classes and Generics |
+| 6 | Exception Handling and File Handling |
+| 7 | Java Collections Framework |
+| 8 | Java 8 Features and Modern Java |
+
+The snapshot showed Core Java at 8/9 (88.89%), with one chapter remaining, and the planned complete handbook at 8/36 (22.22%), with 28 chapters remaining.
+
+### Continue with Chapter 9
+
+Threads, Runnable, thread lifecycle, synchronization, race conditions, deadlocks, the Java Memory Model, volatile, locks, atomic variables, executors, thread pools, Future, CompletableFuture, Fork/Join and concurrent programming complete the Core Java volume. The chapter explains overlapping work, shared-memory problems, and backend thread and asynchronous-operation management.

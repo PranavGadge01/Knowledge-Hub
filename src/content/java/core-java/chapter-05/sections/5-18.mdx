@@ -1,0 +1,136 @@
+Your original notes mention that generics work with reference types and use this example:
+
+~~~java
+ArrayList<Integer> list = new ArrayList<>();
+
+list.add(10);
+~~~
+
+But what does the Integer inside angle brackets actually mean?
+
+Why is it useful? What would happen if Java did not support generics?
+
+#### 5.18.1 The problem before generics
+
+Imagine creating a container that can store any object.
+
+~~~java
+class Box {
+
+    private Object value;
+
+    void set(Object value) {
+
+        this.value = value;
+    }
+
+    Object get() {
+
+        return value;
+    }
+}
+~~~
+
+Because ordinary class instances can be referenced through Object, this Box can hold different types.
+
+~~~java
+Box box = new Box();
+
+box.set("Java");
+~~~
+
+However, retrieving the value requires an explicit cast.
+
+~~~java
+String text = (String) box.get();
+~~~
+
+What happens if someone changes the contents?
+
+~~~java
+box.set(100);
+
+String text = (String) box.get();
+~~~
+
+The compiler permits this cast, but execution fails with:
+
+~~~text
+java.lang.ClassCastException
+~~~
+
+The actual object is an Integer, not a String.
+
+#### 5.18.2 Solution: Generic types
+
+Instead of designing Box to accept every Object without a specific type contract, we introduce a type parameter.
+
+~~~java
+class Box<T> {
+
+    private T value;
+
+    void set(T value) {
+
+        this.value = value;
+    }
+
+    T get() {
+
+        return value;
+    }
+}
+~~~
+
+Usage:
+
+~~~java
+Box<String> box = new Box<>();
+
+box.set("Java");
+
+String text = box.get();
+~~~
+
+This no longer requires a manually written cast.
+
+The compiler also rejects incompatible values.
+
+~~~java
+box.set(100); // Compilation error
+~~~
+
+<SourceFigure src="/assets/java/memory-and-types/page-234-figure-1.webp" description={"A box storing Object accepts both Java and 100, with runtime cast risk. Box<String> accepts Java and rejects 100 at compile time."} width={951} height={613} />
+
+| Container contract | Values accepted through this API | Retrieval |
+| --- | --- | --- |
+| Object-based Box | Both String and Integer values | Caller casts and may encounter `ClassCastException` |
+| `Box<String>` | String values; `100` is rejected at compile time | String returned without a manually written cast |
+
+### Technical definition
+
+Generics allow classes, interfaces, constructors and methods to be parameterized using types. Their main benefits are compile-time type checking, reusable algorithms and reduced explicit casting. Java introduced generics in Java 5.
+
+#### 5.18.3 Generic terminology
+
+Consider:
+
+~~~java
+class Box<T> {
+}
+~~~
+
+And:
+
+~~~java
+Box<String> box = new Box<>();
+~~~
+
+| Term | Meaning |
+| --- | --- |
+| Generic class | `Box<T>` declaration |
+| Type parameter | `T` |
+| Type argument | `String` |
+| Parameterized type | `Box<String>` |
+| Raw type | `Box` used without type arguments |
+| Diamond operator | `<>` , used to infer applicable type arguments |

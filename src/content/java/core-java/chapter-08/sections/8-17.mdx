@@ -1,0 +1,74 @@
+#### 8.17.1 Collection.forEach()
+
+
+```java
+names.forEach(System.out::println);
+```
+
+This provides a convenient callback-based traversal without explicitly writing an enhanced for-loop.
+
+#### 8.17.2 Collection.removeIf()
+
+
+```java
+List<Integer> numbers = new ArrayList<>(Arrays.asList(10, 15, 20, 25));
+numbers.removeIf(n -> n % 2 != 0);
+```
+
+**Result:** `[10, 20]`
+
+Unlike `Stream.filter()`, `removeIf()` modifies the original mutable collection.
+
+#### 8.17.3 List.replaceAll()
+
+
+```java
+names.replaceAll(name -> name.toUpperCase(Locale.ROOT));
+```
+
+This transforms elements in the original list, if supported.
+
+#### 8.17.4 Map.computeIfAbsent()
+
+
+```java
+Map<String, List<String>> departments = new HashMap<>();
+departments.computeIfAbsent("IT", key -> new ArrayList<>()).add("Amit");
+departments.computeIfAbsent("IT", key -> new ArrayList<>()).add("Neha");
+```
+
+**Result:** `{IT=[Amit, Neha]}`
+
+The mapping function creates a value when there is no existing non-null mapping for the key.
+
+#### 8.17.5 Map.merge()
+
+
+```java
+Map<String, Integer> frequency = new HashMap<>();
+for (String word : words) {
+    frequency.merge(word, 1, Integer::sum);
+}
+```
+
+This is an elegant frequency-counting pattern.
+
+#### 8.17.6 Other Java 8 additions
+
+
+| Feature | Purpose |
+| --- | --- |
+| `StringJoiner` | Delimited string construction |
+| `String.join()` | Joins character sequences |
+| `Base64` | Binary-to-text encoding and decoding |
+| `CompletableFuture` | Composable asynchronous operations |
+| `Arrays.parallelSort()` | Parallel sorting |
+| `Spliterator` | Traversal and partitioning |
+| Repeatable annotations | Repeated applicable annotation declarations |
+| Type annotations | Annotations in additional type-use locations |
+
+`CompletableFuture` will be studied in Chapter 9, where we can properly understand asynchronous execution, executors, exceptions and thread management.
+
+Base64 is an encoding scheme, not encryption or password protection.
+
+PART IV — MODERN JAVA (JAVA 9 TO JAVA 17)

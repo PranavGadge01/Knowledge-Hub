@@ -1,0 +1,153 @@
+Class loading was introduced in Chapter 1. We will now focus on its relationship to memory and initialization.
+
+When a JVM needs a class, it must obtain its binary representation and prepare it for use.
+
+<SourceFigure src="/assets/java/memory-and-types/page-32-figure-1.webp" description={"Loading; Obtain class binary and define runtime class; Verification; Check class-file structural and type safety; Preparation; Create static fields and assign default values; Resolution; Resolve symbolic references as required; Initialization; Execute class initialization logic"} width={951} height={769} />
+
+Verification, preparation and resolution belong to linking. Resolution can be performed lazily, so not all symbolic references need to be resolved before initialization.
+
+#### 4.7.1 Class loaders
+
+| Class loader | Typical responsibility in Java 17 |
+| --- | --- |
+| Bootstrap | Core runtime classes |
+| Platform | Platform modules and supported platform classes |
+| Application | Application classes on the classpath or applicable module path |
+| Custom | Application-defined loading mechanisms |
+
+Class loaders commonly use a delegation mechanism, in which they ask a parent loader to load a class before attempting their own loading.
+
+Custom loading strategies can differ.
+
+### Complete class loader inspection program
+
+<Download id="loader-demo" />
+
+~~~java filename=LoaderDemo.java
+public class LoaderDemo {
+
+    public static void main(String[] args) {
+
+        System.out.println(
+            String.class.getClassLoader()
+        );
+
+        System.out.println(
+            LoaderDemo.class.getClassLoader()
+        );
+
+        System.out.println(
+            ClassLoader.getPlatformClassLoader()
+        );
+    }
+}
+~~~
+
+Typical HotSpot output:
+
+~~~text
+null
+jdk.internal.loader.ClassLoaders$AppClassLoader@...
+jdk.internal.loader.ClassLoaders$PlatformClassLoader@...
+~~~
+
+The `null` for String represents bootstrap loading in this API. It does not mean that String was loaded without a class-loading mechanism.
+
+#### 4.7.2 Loading does not always mean initialization
+
+Consider:
+
+<Download id="class-init-demo" />
+
+~~~java filename=ClassInitDemo.java
+class Config {
+
+    static {
+
+        System.out.println("Config initialized");
+    }
+
+    static final int LIMIT = 100;
+    static int timeout = 30;
+}
+
+public class ClassInitDemo {
+
+    public static void main(String[] args)
+            throws Exception {
+
+        System.out.println(Config.LIMIT);
+
+        Class.forName(
+            "Config",
+            false,
+            ClassInitDemo.class.getClassLoader()
+        );
+
+        System.out.println("Class loaded");
+
+        System.out.println(Config.timeout);
+    }
+}
+~~~
+
+Expected output:
+
+~~~text
+100
+Class loaded
+Config initialized
+30
+~~~
+
+Why?
+
+`LIMIT` is a compile-time constant variable. Reading it does not ordinarily trigger
+
+Config's initialization.
+
+`Class.forName()` with `initialize = false` requests loading without initialization.
+
+Reading the non-constant static field `timeout` triggers initialization before its value is used.
+
+<JavaCoreLab id="class-loading" />
+
+#### 4.7.3 When does a class get initialized?
+
+Common initialization triggers include:
+
+| Operation | Initialization of declaring class? |
+| --- | --- |
+| `new Config()` | Yes, when needed |
+| Calling a static method declared by Config | Yes, when needed |
+| Reading a non-constant static field declared by Config | Yes, when needed |
+| Assigning a static field declared by Config | Yes, when needed |
+| `Class.forName("Config")` | Normally yes |
+| `Class.forName("Config", false, loader)` | No initialization requested |
+| `Config.class` | No |
+| Reading a compile-time constant | No, by itself |
+| `new Config[10]` | Does not initialize the component class by itself |
+
+Class initialization is synchronized by the JVM so that concurrent requests normally observe the completed initialization or its failure.
+
+For class initialization, superclass initialization and certain relevant superinterface initialization rules also apply. \[Chapter 12. Execution\]
+
+#### 4.7.4 Class unloading
+
+Classes do not necessarily remain in memory for the entire lifetime of a JVM.
+
+A class may be unloaded when its defining class loader can be reclaimed, subject to JVM rules and collector behavior.
+
+This matters in:
+
+Application-server redeployments.
+
+Plugin-based applications.
+
+Dynamic proxy generation.
+
+Development hot-reload mechanisms.
+
+If an obsolete class loader remains reachable, classes and metadata associated with it may remain retained.
+
+This is one way a Java application can develop a Metaspace leak.

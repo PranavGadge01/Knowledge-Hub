@@ -1,0 +1,29 @@
+## Evolve the same application
+
+Our core Java Student Management program held objects and later files. Chapter 10 introduced MySQL, parameterized JDBC and a service/DAO boundary. We now add an HTTP adapter to that persistence code. The user opens a browser; the database responsibilities do not move into HTML.
+
+The [complete Student servlet project](/assets/java/advanced-java/chapter-11/student-web.zip) contains a standalone Maven WAR build with registration, listing, details, search, update and deletion; server validation; JDBC persistence; safe error handling; a plain HelloServlet deployment probe; and HTML generated directly by servlets. The schema and local configuration instructions accompany the project.
+
+| Browser action | Servlet behavior | Persistence |
+| --- | --- | --- |
+| Open list | GET reads search input, service returns students, renderer creates table | SELECT with bound search value |
+| Open details | GET validates id, returns details or 404 | SELECT by primary key |
+| Submit registration | POST validates fields, calls create, redirects to a readable result | INSERT, generated key |
+| Submit update | POST validates id and fields, checks affected row | UPDATE with WHERE id = ? |
+| Submit delete | POST validates id and operation, handles missing row | DELETE with WHERE id = ? |
+
+GET does not mutate data. POST form operations use a redirect to avoid accidentally repeating a submission when the result page is refreshed. A redirect does not itself make an operation safe or prevent all duplicate requests; database constraints and an appropriate idempotency strategy remain relevant for critical operations.
+
+<JavaAdvancedLab chapter={11} id="integrated-dashboard" />
+
+## Understand the files before running them
+
+The model represents a student. The JDBC DAO binds SQL parameters, maps rows and closes owned resources. The service validates and coordinates operations. The application listener creates application-owned infrastructure and closes it when the context stops. Servlets hold a service reference rather than a current-user field or shared Connection. The HTML renderer encodes data before inserting it into markup. Configuration is loaded locally and does not appear in the handbook frontend.
+
+Set database configuration in the environment, run the schema on an isolated learning database, build with Java 17 and Maven, and deploy student-app.war to Tomcat 11. Start with /student-app/hello. Then use /student-app/students. Deliberately test an unknown ID, blank name, malformed email, duplicate constrained value and stopped database. Record actual outcomes rather than assuming compilation proves integration.
+
+## Why JSP comes next
+
+Direct output.println HTML makes the HTTP boundary visible. As a page grows, Java code becomes cluttered with quotes, concatenation, tags and conditional fragments. Presentation changes require editing Java. Mixing SQL into those strings would compound the problem. Chapter 12 moves the view into JSP while retaining servlet coordination and the existing service/DAO. This is the next response to a concrete maintenance problem.
+
+The source ProductServlet’s product/name/price snippets remain useful method examples; they are not a separate replacement project. We keep one Student Management System so each new technology solves a problem in the same application.

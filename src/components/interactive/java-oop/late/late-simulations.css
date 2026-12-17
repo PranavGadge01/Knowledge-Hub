@@ -1,0 +1,72 @@
+.java-oop-graph {
+  margin: .8rem 0;
+  min-width: 0;
+  text-align: center;
+}
+
+.java-oop-graph svg {
+  display: block;
+  width: 100%;
+  max-width: 415px;
+  height: auto;
+  margin-inline: auto;
+  overflow: visible;
+}
+
+.java-oop-line {
+  fill: none;
+  stroke: var(--accent-strong);
+  stroke-width: 1.5;
+}
+
+.java-oop-line:is(.realization, .dependency, .invalid) { stroke-dasharray: 5 3; }
+.java-oop-line.invalid { stroke: var(--danger); }
+.java-oop-line.inactive { opacity: .5; }
+.java-oop-edge-label { fill: var(--ink); font-size: 12px; }
+
+.java-oop-marker {
+  fill: var(--surface);
+  stroke: var(--accent-strong);
+  stroke-width: 1.5;
+}
+
+.java-oop-marker.filled { fill: var(--accent-strong); }
+
+.java-oop-node > rect { fill: var(--accent-soft); stroke: var(--accent); }
+.java-oop-node.reference > rect { fill: var(--soft); stroke: var(--line); }
+.java-oop-node.type > rect { fill: var(--violet-soft); stroke: var(--line); }
+.java-oop-node.inactive > rect { fill: var(--soft); stroke: var(--line); stroke-dasharray: 3 2; }
+.java-oop-node.error > rect { fill: var(--danger-soft); stroke: var(--danger); }
+.java-oop-node text { fill: var(--ink); font-size: 12.5px; }
+.java-oop-node-title { font-size: 14px; font-weight: 650; }
+
+.java-oop-controls {
+  border: 0;
+  min-width: 0;
+  margin: .8rem 0;
+  padding: 0;
+}
+
+.java-oop-controls legend { font-size: .85rem; font-weight: 650; padding: 0; }
+.java-oop-controls .sim-controls { margin-block: .35rem 0; }
+.java-oop-slider, .java-oop-input { display: grid; gap: .35rem; min-width: 0; font-size: .86rem; }
+.java-oop-slider { grid-template-columns: 1fr auto; }
+.java-oop-slider input { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); }
+.java-oop-marks, .java-oop-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: .65rem 1rem;
+  margin-block: .65rem;
+}
+
+.java-oop-fields > * { min-width: 0; }
+.java-oop-input > :is(input, select) { width: 100%; }
+.java-oop-input > input { min-width: 0; }
+.java-oop-metrics { margin-block: .55rem; }
+.java-oop-metrics > div { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .15rem .75rem; padding: .25rem 0; }
+.java-oop-metrics :is(dt, dd) { margin: 0; overflow-wrap: anywhere; }
+.java-oop-metrics dd { font-weight: 650; }
+.java-oop-section { margin-block: .7rem; }
+.java-oop-section > summary { cursor: pointer; font-weight: 650; }
+.java-oop-timeline { display: grid; gap: .3rem; }
+.java-oop-timeline [aria-current="step"] { color: var(--accent-strong); font-weight: 650; }

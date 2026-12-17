@@ -1,0 +1,36 @@
+### Give the idea its proper name
+
+Automatically translating between Java objects and relational data is **object-relational mapping**, usually shortened to ORM. An ORM maps values and relationships; it also needs rules for object identity, change detection and database access.
+
+JPA originally meant Java Persistence API. Its modern specification is **Jakarta Persistence**. A specification describes annotations, interfaces and required behavior. It does not itself connect to MySQL and implement those rules. **Hibernate ORM** is a persistence provider: working software that implements Jakarta Persistence and offers additional APIs.
+
+| Name | Responsibility | Example |
+| --- | --- | --- |
+| JDBC | Database communication API | `Connection`, `PreparedStatement` |
+| Jakarta Persistence | Standard mapping and persistence contract | `@Entity`, `EntityManager` |
+| Hibernate ORM | Provider implementing that contract and extra features | `SessionFactory`, `Session` |
+| MySQL Connector/J | MySQL JDBC driver implementation | JDBC URL and network protocol |
+
+Using `jakarta.persistence.Entity` does not mean a class depends on a particular database. Its provider still generates database-specific SQL and the schema still needs a design. Source examples using `javax.persistence` belong to older Java EE/JPA generations. Do not mix both annotation packages in one modern project.
+
+### Two ways to use the same provider
+
+```java
+// Standard Jakarta Persistence API:
+EntityManager entityManager = entityManagerFactory.createEntityManager();
+
+// Hibernate native API:
+Session session = sessionFactory.openSession();
+```
+
+An `EntityManager` and a Hibernate `Session` both represent a persistence context and a unit of work. A Hibernate `Session` implements the Jakarta Persistence contract and exposes additional methods. This chapter uses native bootstrap and `Session` so the names in the original notes remain recognizable. The entities use standard Jakarta annotations where possible.
+
+### Architecture after the first successful example
+
+The source lists Configuration, Metadata, SessionFactory, Session, Transaction, Dialect and Cache. Think of them in order. Configuration supplies settings. Mapping metadata describes classes, columns and associations. The factory holds the prepared mapping model and shared services. A session handles a particular unit of work. A transaction gives related database changes a boundary. The dialect adapts generated SQL to the database’s capabilities. Caches may avoid selected repeated work.
+
+A factory can use an externally managed `DataSource`; it does not necessarily create its own production connection pool. Opening a session also does not guarantee that a physical connection is immediately borrowed. Connection acquisition and release depend on configuration and work performed.
+
+The formal names are useful once the responsibilities are clear. Keep asking two practical questions: **who owns this object’s lifetime, and what work reaches the database?**
+
+Reference: [Hibernate ORM introduction](https://docs.hibernate.org/orm/7.4/introduction/html_single/Hibernate_Introduction.html) and [Jakarta Persistence 3.2 specification](https://jakarta.ee/specifications/persistence/3.2/jakarta-persistence-spec-3.2).

@@ -1,0 +1,22 @@
+### Practice with simulations
+
+Predict each result before you step forward. Try a missing argument, a live alias, and an older Java runtime.
+
+<Simulation id="arguments" />
+<Simulation id="compilation" />
+<Simulation id="stack-frame" />
+<Simulation id="reachability" />
+<Simulation id="operand" />
+<Simulation id="compatibility" />
+
+### Supplementary debugging and prediction
+
+<details>
+  <summary>What does add(2147483647, 1) return?</summary>
+  <p>It returns −2147483648. JVM <code>iadd</code> wraps signed 32-bit values.</p>
+</details>
+
+<details>
+  <summary>A driver is present during compilation, but Class.forName fails at runtime. Where should you look?</summary>
+  <p>Check that the driver is on the runtime classpath and compare the configured class name with the actual driver class.</p>
+</details>

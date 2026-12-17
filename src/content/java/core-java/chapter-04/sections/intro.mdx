@@ -1,0 +1,54 @@
+<SourceFigure src="/assets/java/memory-and-types/page-3-figure-1.webp" description={"Inside the Java Virtual Machine; Stack; Heap; Method frames · Local variables; Objects · Arrays; Metaspace; Code Cache; Runtime class metadata; JIT-compiled machine code; Garbage Collection; Reachability · Reclamation · Memory reuse"} width={951} height={582} />
+
+Simpli`fi`ed HotSpot JVM memory architecture. Not all memory areas are represented here.
+
+In Chapter 3, we learned how to create objects, initialize them using constructors, organize classes, use inheritance and establish relationships between objects.
+
+In this chapter, we will go one level deeper.
+
+When you write the following code:
+
+~~~java
+Student s = new Student(101, "Amit");
+~~~
+
+Several questions arise:
+
+Where is the Student object actually stored? Where is the reference variable `s` stored?
+
+Does each object contain its own copy of every method?
+
+Where are static variables stored?
+
+How does the JVM know when an object is no longer required?
+
+Can a Java application suffer from memory leaks despite automatic garbage collection?
+
+What happens when a Spring Boot application runs out of memory?
+
+By the end of this chapter, you should be able to reason about these questions using the actual JVM execution model, rather than simply memorizing that objects go into the heap and variables go into the stack.
+
+All examples continue to use our Java 17 baseline, with HotSpot-specific behavior explicitly identified.
+
+### Integration with your original notes
+
+I reopened your `Java.BasicAdv.pdf` and reviewed the relevant sections on memory management, static members, primitive and wrapper storage, nested classes, packages, access specifiers and garbage collection.
+
+| Original notes | Treatment in Chapter 4 |
+| --- | --- |
+| Stack and heap memory — page 2 | Detailed explanation with execution diagrams |
+| Automatic garbage collection — pages 2–3 | Corrected and expanded |
+| Class and object memory — pages 6–7 | Expanded into JVM runtime memory areas |
+| Four nested class types — page 7 | Complete code and internal working |
+| `java1` , `temp.fun1()` and `jav.var` — page 8 | Original example preserved and explained |
+| Static memory location — pages 8–9 | Important technical correction |
+| Primitive and wrapper memory — pages 9–12 | Expanded with reference behavior |
+| Packages — page 12 | Completed from the unfinished topic |
+| Package and access examples — pages 13–15 | Preserved and expanded |
+| Destructor and `finalize()` — pages 17–18 | Updated lifecycle explanation |
+
+Garbage collection algorithms, modern collectors, reference strengths, diagnostic tools and memory-leak investigation are substantial new additions beyond your original PDF.
+
+### Chapter connections
+
+Review [JVM internals and frames](/library/java/core-java/introduction-to-java#section-1-8), [arrays](/library/java/core-java/java-programming-fundamentals#section-2-10), [method calls](/library/java/core-java/java-programming-fundamentals#section-2-12), and Chapter 3’s [references](/library/java/core-java/object-oriented-programming#section-3-3), [constructors](/library/java/core-java/object-oriented-programming#section-3-4) and [static members](/library/java/core-java/object-oriented-programming#section-3-8). This chapter connects to [String pooling](/library/java/core-java/strings-wrappers-and-generics#section-5-4), [wrapper caching](/library/java/core-java/strings-wrappers-and-generics#section-5-16), and the upcoming topics of [resource management](/library/java/roadmap#chapter-6), [collections](/library/java/roadmap#chapter-7) and [concurrency](/library/java/roadmap#chapter-9).

@@ -1,0 +1,28 @@
+## Start with an everyday request
+
+You open a college website. Your browser shows a student search form. You enter 101 and press Search. The browser needs a representation of student 101, but it cannot call a method inside an unrelated Java process directly. The two programs need an agreed communication protocol.
+
+The **client** initiates an interaction. A browser is one client; a mobile application, command-line tool or another server can also be a client. The **server** accepts requests and provides a service. These are roles played by programs, not requirements for expensive hardware. A laptop can run both browser and server during development.
+
+The source says “Web App = Client + Server + Internet.” That is a useful first picture, with one correction: the public Internet is not required. A browser and server can communicate on a private network or on one machine through loopback. A page may also retain offline features. A networked interaction still requires the two sides to be reachable through an appropriate channel.
+
+| Component | Responsibility in our student application |
+| --- | --- |
+| Browser | Collect form fields, send a request, render HTML/CSS, execute permitted JavaScript. |
+| HTTP server/container | Accept connections, parse HTTP, select the application and handler. |
+| Servlet | Read HTTP input, validate the request, call application services, create an HTTP result. |
+| Service | Apply rules such as a nonblank name or valid enrollment operation. |
+| DAO | Execute parameterized JDBC SQL and map rows to Java objects. |
+| Database | Store data and enforce relational constraints and transactions. |
+
+Opening a website, submitting a login form and requesting marks all follow the broad request/response pattern. A database query is usually an internal server operation. The browser receives only the representation the server chooses to expose; it does not receive a JDBC connection or a Java Student reference.
+
+<JavaAdvancedLab chapter={11} id="client-server" />
+
+## Internet and web
+
+The **Internet** is a network of interconnected networks. The **World Wide Web** is an application system that uses URLs, HTTP and related standards to link and retrieve resources. Email and many other Internet applications are not the web.
+
+The source examples describe a browser client on a laptop, mobile, PC or tablet. Its server can provide HTML, JSON, images or another media type. The database can run on the same machine or a separate service. Real deployment may include proxies, load balancers, caches and several application instances; we begin with one browser and one Tomcat instance so each responsibility is visible.
+
+**Remember this:** “server” can mean hardware, a running process or a role. Ask which meaning is intended before reasoning about a web architecture.

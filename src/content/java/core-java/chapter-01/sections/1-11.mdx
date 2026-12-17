@@ -1,0 +1,37 @@
+Java bytecode is portable across compatible runtimes. JVM implementations are built for particular operating systems and processor architectures, and each runtime supports a specific range of class-file versions. A Java 17 JVM cannot normally load an ordinary class file produced for Java 21.
+
+| Java version | Class-file major version |
+| --- | --- |
+| Java 8 | 52 |
+| Java 11 | 55 |
+| Java 17 | 61 |
+| Java 21 | 65 |
+| Java 25 | 69 |
+
+If the JVM encounters a class file with a version it cannot support, it can throw `UnsupportedClassVersionError`. The source begins the compatibility checker with Java 21 class-file major version 65 and a Java 17 runtime supporting through 61. [Java Virtual Machine Specification, class-file versions](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-4.html#jvms-4.1)
+
+<Simulation id="compatibility" />
+
+<Callout kind="warning" title="Scope of the compatibility check">
+  The checker compares ordinary class-file major versions. Separately verify dependencies, removed APIs, preview feature requirements and native binaries for the chosen operating system and architecture.
+</Callout>
+
+### Compile for an older Java version
+
+Suppose development uses JDK 21 and deployment runs Java 17. Choose the older target when compiling `Home.java`.
+
+```bash
+javac --release 17 Home.java
+```
+
+For a release supported by the installed compiler, `--release` selects the language level, target class-file level and relevant documented platform APIs for that release. Inspect the result with `javap`.
+
+```bash
+javap -verbose Home
+```
+
+```text
+major version: 61
+```
+
+The original chapter reports verifying this output using JDK 21 and `--release 17`. The platform-independent format still requires a compatible runtime and dependencies, including platform-specific libraries when the application uses them. [Oracle javac command reference](https://docs.oracle.com/en/java/javase/17/docs/specs/man/javac.html)

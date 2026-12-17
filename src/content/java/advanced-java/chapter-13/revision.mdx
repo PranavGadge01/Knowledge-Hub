@@ -1,0 +1,25 @@
+### Follow one object
+
+<Flow steps={['new: transient object', 'persist or successful find: managed identity', 'Edit: dirty-checking tracks changes', 'flush: execute pending SQL', 'commit or rollback: finish the transaction']} />
+
+`find` returns a managed identity or null. Rollback can undo flushed database work. `detach`, `clear` or closing the Session stops tracking. `merge` returns a managed copy, leaving the detached argument detached.
+
+### Keep the boundaries distinct
+
+| Pair | Difference |
+| --- | --- |
+| Hibernate / Jakarta Persistence | Implementation / specification |
+| SessionFactory / Session | Shared thread-safe factory / non-thread-safe unit of work |
+| Flush / commit | Synchronize SQL / complete transaction |
+| First-level identity / query cache | Reuse managed identity / optional query result information |
+| Owning side / inverse side | Writes mapped link / points back with mappedBy |
+| Cascade / orphan removal | Propagate operation / delete privately owned child when unlinked |
+| JDBC batching / batch fetching | Group writes / group association reads |
+| EAGER / fetch join | Availability requirement / specific query fetching choice |
+| validate / migration | Check mapping expectations / intentionally change schema and data |
+
+An IDENTITY key can require early INSERT. A query can trigger automatic flush. EAGER can still issue secondary selects. One initial query plus N lazy collection queries is N+1 under that plan. Avoid global Sessions, unlimited context growth and automatic destructive schema settings on real data.
+
+<JavaAdvancedLab chapter={13} id="flush-commit" />
+
+Revisit ownership, fetch counting and optimistic locking before attempting the complete project. Explain every observed SQL statement.

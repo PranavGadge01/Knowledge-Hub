@@ -1,0 +1,92 @@
+Concurrency correctness includes ensuring that tasks can continue to make progress.
+
+#### 9.8.1 Deadlock
+
+A deadlock can occur when multiple threads wait for resources held by one another, and none can proceed.
+
+Consider two locks:
+
+Thread 1:
+
+Thread 2:
+
+A possible execution is:
+
+| Step | Thread 1 | Thread 2 |
+| ---: | --- | --- |
+| 1 | Acquires lock A | — |
+| 2 | — | Acquires lock B |
+| 3 | Waits for lock B | — |
+| 4 | — | Waits for lock A |
+
+Neither thread can finish its critical section and release its existing lock.
+
+<Diagram id="deadlock-cycle" />
+
+The diagram's ownership and wait-for edges form a circular wait, so neither thread can progress.
+
+#### 9.8.2 Four necessary conditions for classical resource
+
+deadlock
+
+The Coffman conditions are:
+
+| Condition | Meaning |
+| --- | --- |
+| Mutual exclusion | A resource has exclusive ownership |
+| Hold and wait | A task holds one resource while requesting another |
+| No preemption | Held resources cannot simply be forcibly taken away |
+| Circular wait | Tasks form a cycle of resource dependencies |
+
+Preventing at least one of these conditions can prevent the corresponding class of resource deadlock.
+
+#### 9.8.3 Interactive deadlock laboratory
+
+Use the working graph below to compare opposite acquisition order with a consistent global lock order. The teaching model demonstrates how consistent ordering removes this circular dependency; it is not a real thread scheduler.
+
+#### 9.8.4 Complete safe lock-ordering example
+
+Both workers acquire the locks in the same order.
+
+One possible output:
+
+The lines can appear in reverse order, but neither worker can create the previous A-to- B-to-A circular dependency.
+
+#### 9.8.5 Detecting deadlock with Java management APIs
+
+Java provides ThreadMXBean for thread diagnostics.
+
+Required imports:
+
+This can detect applicable monitor and ownable-synchronizer deadlocks involving platform threads. Not every form of application-level waiting cycle is detectable by this API.
+
+#### 9.8.6 Livelock
+
+In a livelock, threads remain active and respond to each other, but useful work fails to progress.
+
+Imagine two people trying to pass one another in a narrow corridor. Both move left, then both move right, repeatedly.
+
+They are not permanently blocked, but neither gets through.
+
+Concurrent retry algorithms can exhibit similar behavior when every participant repeatedly backs off and retries in exactly the same way.
+
+Typical prevention techniques include coordination, bounded retries and randomized backoff.
+
+#### 9.8.7 Starvation
+
+Starvation occurs when a thread repeatedly fails to obtain the resources or CPU opportunity needed to progress.
+
+For example, a heavily contended lock may repeatedly be acquired by other threads while one waiting thread makes little progress.
+
+A fair ReentrantLock can help reduce some lock-acquisition starvation patterns, but it does not guarantee fair CPU scheduling or eliminate every starvation possibility.
+
+| Problem | What happens? | Useful work |
+| --- | --- | --- |
+| Deadlock | Tasks wait on a circular dependency | Stops for affected tasks |
+| Livelock | Tasks continue reacting or retrying | No meaningful progress |
+| Starvation | One task repeatedly loses access to resources | Other tasks may continue |
+| Lock contention | Multiple tasks compete for a resource | Usually continues, possibly more slowly |
+
+## Interactive experiment
+
+<JavaNextLab chapter={9} id="deadlock" />

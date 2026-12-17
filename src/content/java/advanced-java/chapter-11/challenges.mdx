@@ -1,0 +1,47 @@
+## Predict output and diagnose the boundary
+
+These are supplementary prompts. The structured practice cards provide answer explanations; these longer variants help you distinguish console output, HTTP response output and database effects.
+
+### Forward is a Java call
+
+~~~java
+System.out.println("first before");
+request.getRequestDispatcher("/second").forward(request, response);
+System.out.println("first after");
+~~~
+
+If the target returns normally, the final console line can execute. The synchronous forwarded response is complete before forward returns. A console println cannot establish that the browser received extra content. Add an explicit return after forwarding and compare a deliberate response write in an isolated container experiment.
+
+### Commitment changes the available actions
+
+~~~java
+response.getWriter().print("started");
+response.flushBuffer();
+response.sendRedirect("/other");
+~~~
+
+The explicit flush commits the response. sendRedirect then throws IllegalStateException. Move the redirect decision before output rather than trying to repair a response already sent.
+
+### Two requests, one field
+
+~~~java
+private String currentName;
+// A writes Asha, B writes Ben, A renders currentName
+~~~
+
+A can render Ben. A servlet instance commonly handles concurrent requests. A request-local value removes this particular shared field; a local alias to a shared mutable object still needs safe ownership or coordination.
+
+### A JSON body does not become form parameters
+
+~~~http
+POST /students HTTP/1.1
+Content-Type: application/json
+
+{"name":"Asha"}
+~~~
+
+Reading getParameter("name") does not parse this JSON into a parameter. Decide which representation the endpoint accepts, check Content-Type, parse it with the appropriate API and validate the resulting data.
+
+### A method can be idempotent with different responses
+
+Deleting an existing resource can return success. Repeating the same DELETE can return 404. The intended effect remains that the resource is absent. Response equality is a different property. For browser HTML forms, the project uses explicit POST actions and does not pretend that a hidden _method field changes HTTP semantics automatically.

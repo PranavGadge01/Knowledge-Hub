@@ -1,0 +1,3484 @@
+{
+  "schemaVersion": 1,
+  "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+  "sourcePath": "sources/ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+  "sha256": "6f399598c81bf2c8d96a89a1f04cbef2fec48b7893b14b93ef38a3e15af21e6b",
+  "pageCount": 139,
+  "pages": [
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 1,
+      "description": "Export cover, timestamp, saved conversation URL and index. Administrative metadata excluded.",
+      "contentTypes": [
+        "export metadata"
+      ],
+      "destinations": [],
+      "treatment": [
+        "Excluded export metadata"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 2,
+      "description": "Chapter and volume title retained. Conversation request, work log, timer and branding excluded.",
+      "contentTypes": [
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "Introduction and chapter contents",
+          "anchor": null
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Excluded export metadata"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 3,
+      "description": "Four-part programming model, relationship to Chapter 1, source integration statement and first six roadmap entries.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "Introduction and chapter contents",
+          "anchor": null
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 4,
+      "description": "Chapter roadmap continues from page 3 (intro/navigation). `2.1` begins with the token definition and `int marks = 85;`.",
+      "contentTypes": [
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "Introduction and chapter contents",
+          "anchor": null
+        },
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.1",
+          "anchor": "section-2-1"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 5,
+      "description": "Token classification figure recreated as the colored token explorer. Classification table and keyword examples preserved.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "interaction or disclosure"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.1",
+          "anchor": "section-2-1"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": "Browser interaction recreated from the displayed state or added as a marked enhancement.",
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 6,
+      "description": "Continued keyword examples, prohibited `class` name, contextual `var` explanation, identifiers and all nine validity rows preserved.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.1",
+          "anchor": "section-2-1"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 7,
+      "description": "Unicode identifier guidance, naming conventions table and three forms of comment preserved.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.1",
+          "anchor": "section-2-1"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 8,
+      "description": "Javadoc example and comment guidance continue `2.1`. Typed variable examples and the four-card visual begin `2.2`.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.1",
+          "anchor": "section-2-1"
+        },
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.2",
+          "anchor": "section-2-2"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 9,
+      "description": "Variable declaration, first assignment, reassignment and static typing preserved. Variable-kinds diagram recreated as grouped cards including the source's parameter note.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.2",
+          "anchor": "section-2-2"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 10,
+      "description": "`LocalDemo.java` and output `20` preserved as isolated complete program. Definite-assignment error and Student instance-field snippet preserved.",
+      "contentTypes": [
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.2",
+          "anchor": "section-2-2"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 11,
+      "description": "Two independent Student objects, shared college example and start of `VariableDemo.java` preserved.",
+      "contentTypes": [
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.2",
+          "anchor": "section-2-2"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 12,
+      "description": "`VariableDemo.java` continued, rejoined and verified with all eight output lines.",
+      "contentTypes": [
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.2",
+          "anchor": "section-2-2"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 13,
+      "description": "`main()` frame, Student references, two distinct heap objects and shared college field recreated as memory cards. Logical storage clarification retained. Instance/static experiment uses source defaults.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "interaction or disclosure"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.2",
+          "anchor": "section-2-2"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": "The PDF shows an initial or partial experiment state. The original runtime implementation is absent.",
+      "reconstruction": "Browser interaction recreated from the displayed state or added as a marked enhancement.",
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 14,
+      "description": "Instance/static experiment observations and reset behavior recreated. Local/instance/static comparison table and the start of scope example preserved.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "interaction or disclosure"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.2",
+          "anchor": "section-2-2"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": "The PDF shows an initial or partial experiment state. The original runtime implementation is absent.",
+      "reconstruction": "Browser interaction recreated from the displayed state or added as a marked enhancement.",
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 15,
+      "description": "`ScopeDemo.java`, output, shadowing, block scope and dependency injection context finish `2.2`. Definition of a data type starts `2.3`.",
+      "contentTypes": [
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.2",
+          "anchor": "section-2-2"
+        },
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.3",
+          "anchor": "section-2-3"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 16,
+      "description": "Type hierarchy recreated as a grouped figure. Primitive table rows `byte` to `char` preserved.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.3",
+          "anchor": "section-2-3"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 17,
+      "description": "`boolean` table row joined to page 16. Integer-width chart recreated with proportional meters. Numeric declarations, underscores, `L` suffix, `2⁸ = 256` and two's-complement context preserved.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.3",
+          "anchor": "section-2-3"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory",
+        "Corrected"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": "Restored signed-range superscripts.",
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 18,
+      "description": "Minimum and maximum mathematical formulas restored from visual superscripts. Signed-byte experiment uses `5 / 0x05`, all eight weights and boundary examples. `OverflowDemo.java` preserved.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "interaction or disclosure"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.3",
+          "anchor": "section-2-3"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory",
+        "Corrected"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": "The PDF shows an initial or partial experiment state. The original runtime implementation is absent.",
+      "reconstruction": "Restored the signed-byte formulas. Browser interaction recreated from the displayed state or added as a marked enhancement.",
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 19,
+      "description": "Overflow output and range wraparound recreated. `Math.addExact` error observed independently. Backend financial and counting implications and float literal examples preserved.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.3",
+          "anchor": "section-2-3"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 20,
+      "description": "Float/double comparison table, `DecimalDemo.java`, printed value and mathematical-versus-IEEE value cards preserved.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.3",
+          "anchor": "section-2-3"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 21,
+      "description": "`MoneyDemo.java` and output preserved. Decimal string and factory precision guidance, banking example and first two `char` declarations preserved.",
+      "contentTypes": [
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.3",
+          "anchor": "section-2-3"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 22,
+      "description": "Unicode literal and three output lines preserved. UTF-16 emoji-length example, boolean examples, invalid integer condition and unspecified boolean storage preserved.",
+      "contentTypes": [
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.3",
+          "anchor": "section-2-3"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 23,
+      "description": "Reference declarations, primitive/reference memory diagram, comparison rows and Java Language Specification introduction link preserved.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.3",
+          "anchor": "section-2-3"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 24,
+      "description": "Remaining comparison rows joined to page 23. `null` behavior and `DefaultDemo.java` preserved.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.3",
+          "anchor": "section-2-3"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 25,
+      "description": "`DefaultDemo.java` output, eight wrapper mappings and autoboxing/unboxing example preserved.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.3",
+          "anchor": "section-2-3"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 26,
+      "description": "Generic type argument and wrapper caching introduction finish `2.3`. Literal examples and four integer bases table begin `2.4`.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.3",
+          "anchor": "section-2-3"
+        },
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.4",
+          "anchor": "section-2-4"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 27,
+      "description": "`LiteralDemo.java` and four output lines preserved and verified, plus octal mistake and start of the escape table.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.4",
+          "anchor": "section-2-4"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 28,
+      "description": "Escape table completed, plain-text backslashes verified in source and fenced examples. `final` and `static final` snippets preserved. Final-reference example starts.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.4",
+          "anchor": "section-2-4"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory",
+        "Corrected"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": "Recovered escape sequence backslashes.",
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 29,
+      "description": "Array mutation through a final reference, `var` inference and invalid uses finish `2.4`. Heading starts `2.5`.",
+      "contentTypes": [
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.4",
+          "anchor": "section-2-4"
+        },
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.5",
+          "anchor": "section-2-5"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 30,
+      "description": "Widening conversion figure recreated as two flows, including `char` joining via `int`. Fractional-average motivation, implicit conversion output and widening rounding caveat preserved.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.5",
+          "anchor": "section-2-5"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 31,
+      "description": "Positive and negative truncation, `Math.round`, cast of `130` and output `-126` preserved.",
+      "contentTypes": [
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.5",
+          "anchor": "section-2-5"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 32,
+      "description": "Bit-retention illustration and casting playground recreated with source default `130` and its low eight bits. Numeric-promotion introduction preserved.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "interaction or disclosure"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.5",
+          "anchor": "section-2-5"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": "The PDF shows an initial or partial experiment state. The original runtime implementation is absent.",
+      "reconstruction": "Browser interaction recreated from the displayed state or added as a marked enhancement.",
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 33,
+      "description": "Byte addition error preserved and independently observed. Promotion diagram rebuilt with both input branches. Correct forms, first four promotion table rows and official Java 17 conversions link preserved.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.5",
+          "anchor": "section-2-5"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 34,
+      "description": "Table continued and joined, constant-expression `byte` assignment, parsing/casting distinction and six conversion methods preserved.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.5",
+          "anchor": "section-2-5"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 35,
+      "description": "Invalid numeric input and Spring MVC examples finish `2.5`. Arithmetic table, operands, expression and integer division output start `2.6`.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.5",
+          "anchor": "section-2-5"
+        },
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.6",
+          "anchor": "section-2-6"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 36,
+      "description": "Floating-point division result and arithmetic calculator recreated with default operands `10` and `3`. Even/odd example starts.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "interaction or disclosure"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.6",
+          "anchor": "section-2-6"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": "The PDF shows an initial or partial experiment state. The original runtime implementation is absent.",
+      "reconstruction": "Browser interaction recreated from the displayed state or added as a marked enhancement.",
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 37,
+      "description": "Remainder example and output rejoined. Negative remainder, `Math.floorMod` and unary table preserved.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.6",
+          "anchor": "section-2-6"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 38,
+      "description": "Prefix and postfix values preserved. Two-mode increment experiment restored.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "interaction or disclosure"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.6",
+          "anchor": "section-2-6"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": "The PDF shows an initial or partial experiment state. The original runtime implementation is absent.",
+      "reconstruction": "Browser interaction recreated from the displayed state or added as a marked enhancement.",
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 39,
+      "description": "Unsupported reveal replaced with a native details control using visible source answer and explanation. Assignment table and byte compound-assignment example preserved.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "interaction or disclosure"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.6",
+          "anchor": "section-2-6"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory",
+        "Corrected"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": "Replaced unsupported exporter popover with keyboard-operable disclosure. Browser interaction recreated from the displayed state or added as a marked enhancement.",
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 40,
+      "description": "Single left operand evaluation preserved. Broken relational table completed using a marked reconstructed `5 <= 10` example. Only the admin question, blank code region and an AND node with a short line survive from its graphic.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "interaction or disclosure"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.6",
+          "anchor": "section-2-6"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory",
+        "Corrected",
+        "Unavailable source material recorded"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": "The inputs and most arrows of the admin example are absent, and the less-or-equal row is malformed.",
+      "reconstruction": "Restored the <= row and reconstructed the admin operands. Browser interaction recreated from the displayed state or added as a marked enhancement.",
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 41,
+      "description": "Null guard and false/true branches recreated and preserved. Reconstructed `2.6.5` separates missing logical operator explanation, truth tables and admin condition inputs from the surviving short-circuit passage. Bitwise operands begin.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "interaction or disclosure"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.6",
+          "anchor": "section-2-6"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory",
+        "Corrected",
+        "Unavailable source material recorded"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": "The start of logical-operator subsection 2.6.5 is absent. The short-circuit example survives.",
+      "reconstruction": "Restored the missing logical-operator heading and AND/OR/NOT material. Browser interaction recreated from the displayed state or added as a marked enhancement.",
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 42,
+      "description": "Bitwise table and four-bit visualization recreated with defaults `5` and `3`. Repaired literal pipe representation. Boolean forms and first half of permission snippet preserved.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "interaction or disclosure"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.6",
+          "anchor": "section-2-6"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory",
+        "Corrected"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": "The PDF shows an initial or partial experiment state. The original runtime implementation is absent.",
+      "reconstruction": "Rendered actual operator pipe glyphs. Browser interaction recreated from the displayed state or added as a marked enhancement.",
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 43,
+      "description": "Permission snippet and two outputs rejoined. Shift operator table, examples and 5-to-10 bit illustration recreated.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "interaction or disclosure"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.6",
+          "anchor": "section-2-6"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": "Browser interaction recreated from the displayed state or added as a marked enhancement.",
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 44,
+      "description": "Shift distance masking and `1 << 32` preserved. Ternary syntax, source example, output and equivalent branching preserved.",
+      "contentTypes": [
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.6",
+          "anchor": "section-2-6"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 45,
+      "description": "Complete precedence table restored with literal pipe characters and math grouping.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.6",
+          "anchor": "section-2-6"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory",
+        "Corrected"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": "Rendered actual pipe glyphs in precedence rows.",
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 46,
+      "description": "Grouping and concatenation outputs complete operators. Input → processing → output diagram starts console I/O.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.6",
+          "anchor": "section-2-6"
+        },
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.7",
+          "anchor": "section-2-7"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 47,
+      "description": "InputStream and PrintStream comparison. print and println examples and output. Introduction to printf.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.7",
+          "anchor": "section-2-7"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 48,
+      "description": "Formatted name, age and marks and nine format specifiers. Output playground begins.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "interaction or disclosure"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.7",
+          "anchor": "section-2-7"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": "The PDF shows an initial or partial experiment state. The original runtime implementation is absent.",
+      "reconstruction": "Browser interaction recreated from the displayed state or added as a marked enhancement.",
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 49,
+      "description": "Playground shows 123.45678 to two places, formatter caveat and beginning of InputDemo.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "interaction or disclosure"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.7",
+          "anchor": "section-2-7"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": "The PDF shows an initial or partial experiment state. The original runtime implementation is absent.",
+      "reconstruction": "Browser interaction recreated from the displayed state or added as a marked enhancement.",
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 50,
+      "description": "InputDemo completed. Sample session, System.in closing caveat and first four Scanner methods.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.7",
+          "anchor": "section-2-7"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 51,
+      "description": "Four more Scanner methods, API citation, newline bug snippet and initial input-stream cells.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "interaction or disclosure"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.7",
+          "anchor": "section-2-7"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": "Browser interaction recreated from the displayed state or added as a marked enhancement.",
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 52,
+      "description": "Token consumed, returned empty line, both newline fixes and opening of ValidationDemo.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "interaction or disclosure"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.7",
+          "anchor": "section-2-7"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": "Browser interaction recreated from the displayed state or added as a marked enhancement.",
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 53,
+      "description": "ValidationDemo completed with rejected 150 and abc and accepted 85. Discard invalid tokens. BufferedReader opening.",
+      "contentTypes": [
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.7",
+          "anchor": "section-2-7"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 54,
+      "description": "ReaderDemo and Scanner/BufferedReader comparison. I/O preview and conditional-logic introduction.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.7",
+          "anchor": "section-2-7"
+        },
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.8",
+          "anchor": "section-2-8"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 55,
+      "description": "Decision applications, if syntax and example, if-else example.",
+      "contentTypes": [
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.8",
+          "anchor": "section-2-8"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 56,
+      "description": "Pass/fail flowchart and opening of ordered six-branch grading ladder.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.8",
+          "anchor": "section-2-8"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 57,
+      "description": "Grading ladder complete. Grade 87 walkthrough and incorrect-order 95 example.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "interaction or disclosure"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.8",
+          "anchor": "section-2-8"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": "The PDF shows an initial or partial experiment state. The original runtime implementation is absent.",
+      "reconstruction": "Browser interaction recreated from the displayed state or added as a marked enhancement.",
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 58,
+      "description": "Nested admin/login branches and first cases of traditional switch.",
+      "contentTypes": [
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.8",
+          "anchor": "section-2-8"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 59,
+      "description": "Traditional case groups, break explanation, One/Two/Three example and execution simulation.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "interaction or disclosure"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.8",
+          "anchor": "section-2-8"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": "The PDF shows an initial or partial experiment state. The original runtime implementation is absent.",
+      "reconstruction": "Browser interaction recreated from the displayed state or added as a marked enhancement.",
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 60,
+      "description": "Switch experiment with toggle and fixed break at case 3. Modern arrow switch expression.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "interaction or disclosure"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.8",
+          "anchor": "section-2-8"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": "The PDF shows an initial or partial experiment state. The original runtime implementation is absent.",
+      "reconstruction": "Browser interaction recreated from the displayed state or added as a marked enhancement.",
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 61,
+      "description": "Multiple labels, yield, if-else/switch comparison and loop introduction.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.8",
+          "anchor": "section-2-8"
+        },
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.9",
+          "anchor": "section-2-9"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 62,
+      "description": "Four loop families, for syntax, 1–5 example and output.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.9",
+          "anchor": "section-2-9"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 63,
+      "description": "For-loop branches and update cycle, full six-row dry run, loop experiment starts.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "interaction or disclosure"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.9",
+          "anchor": "section-2-9"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": "The PDF shows an initial or partial experiment state. The original runtime implementation is absent.",
+      "reconstruction": "Browser interaction recreated from the displayed state or added as a marked enhancement.",
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 64,
+      "description": "Loop simulation state and controls. while example and do-while introduction.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "interaction or disclosure"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.9",
+          "anchor": "section-2-9"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": "The PDF shows an initial or partial experiment state. The original runtime implementation is absent.",
+      "reconstruction": "Browser interaction recreated from the displayed state or added as a marked enhancement.",
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 65,
+      "description": "do-while prints 10 before false condition, entry-test diagrams and loop-choice table begins.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.9",
+          "anchor": "section-2-9"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 66,
+      "description": "Loop-choice rows, enhanced for, output and primitive local-copy example.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.9",
+          "anchor": "section-2-9"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 67,
+      "description": "Indexed mutation, break output and continue opening.",
+      "contentTypes": [
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.9",
+          "anchor": "section-2-9"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 68,
+      "description": "Continue output, guard-clause return, break/continue comparison and labeled example starts.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.9",
+          "anchor": "section-2-9"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 69,
+      "description": "Labeled break example and output. Nested loop, example output and traversal opening.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "interaction or disclosure"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.9",
+          "anchor": "section-2-9"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": "The PDF shows an initial or partial experiment state. The original runtime implementation is absent.",
+      "reconstruction": "Browser interaction recreated from the displayed state or added as a marked enhancement.",
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 70,
+      "description": "3×4 zero-based traversal and pattern program begins.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "interaction or disclosure"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.9",
+          "anchor": "section-2-9"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory",
+        "Corrected"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": "The PDF shows an initial or partial experiment state. The original runtime implementation is absent.",
+      "reconstruction": "Distinguished zero-based experiment coordinates from one-based demonstration counters. Browser interaction recreated from the displayed state or added as a marked enhancement.",
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 71,
+      "description": "Pattern program completes with five rows. Intentional and accidental infinite loops.",
+      "contentTypes": [
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.9",
+          "anchor": "section-2-9"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 72,
+      "description": "Empty for-loop and one Hello. Array motivation and initial marks declaration.",
+      "contentTypes": [
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.9",
+          "anchor": "section-2-9"
+        },
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.10",
+          "anchor": "section-2-10"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 73,
+      "description": "Five indexed marks, length/index rules and declaration, creation and initialization examples.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.10",
+          "anchor": "section-2-10"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 74,
+      "description": "Alternative array initialization, element reads and writes, length versus length(), editor opening.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "interaction or disclosure"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.10",
+          "anchor": "section-2-10"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": "The PDF shows an initial or partial experiment state. The original runtime implementation is absent.",
+      "reconstruction": "Browser interaction recreated from the displayed state or added as a marked enhancement.",
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 75,
+      "description": "Array editor initial state, Java accumulator caveat, primitive array object example.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "interaction or disclosure"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.10",
+          "anchor": "section-2-10"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": "The PDF shows an initial or partial experiment state. The original runtime implementation is absent.",
+      "reconstruction": "Browser interaction recreated from the displayed state or added as a marked enhancement.",
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 76,
+      "description": "Frame-to-heap array relationship, default values, separate Student allocations.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.10",
+          "anchor": "section-2-10"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 77,
+      "description": "ArrayInput and start of ArrayStatistics. Reasons for indexed versus enhanced iteration.",
+      "contentTypes": [
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.10",
+          "anchor": "section-2-10"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 78,
+      "description": "ArrayStatistics completes with sum, average, maximum and minimum. All-negative input caveat.",
+      "contentTypes": [
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.10",
+          "anchor": "section-2-10"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 79,
+      "description": "Empty input caveat, linear search, sorted precondition, first half of binary search.",
+      "contentTypes": [
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.10",
+          "anchor": "section-2-10"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 80,
+      "description": "Binary search completion, overflow-safe midpoint, search simulation and complexity comparison.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "interaction or disclosure"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.10",
+          "anchor": "section-2-10"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory",
+        "Corrected"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": "The PDF shows an initial or partial experiment state. The original runtime implementation is absent.",
+      "reconstruction": "Explained custom not-found sentinel separately from Java Arrays.binarySearch behavior. Browser interaction recreated from the displayed state or added as a marked enhancement.",
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 81,
+      "description": "Search comparison continues, bubble sort introduction and optimized program starts.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.10",
+          "anchor": "section-2-10"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 82,
+      "description": "BubbleSort source completes, sorted output and sort stepper initial state.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "interaction or disclosure"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.10",
+          "anchor": "section-2-10"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": "The PDF shows an initial or partial experiment state. The original runtime implementation is absent.",
+      "reconstruction": "Browser interaction recreated from the displayed state or added as a marked enhancement.",
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 83,
+      "description": "Complexity and early exit, nine Arrays utility methods, API reference and ArraysDemo opening.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.10",
+          "anchor": "section-2-10"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 84,
+      "description": "ArraysDemo completion, sample output, negative insertion-point encoding and aliasing example.",
+      "contentTypes": [
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.10",
+          "anchor": "section-2-10"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 85,
+      "description": "Aliasing outcome, separate array copies, shallow-copy caveat, first array errors.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.10",
+          "anchor": "section-2-10"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 86,
+      "description": "Array errors, off-by-one, ArrayList preview and student matrix introduction.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.10",
+          "anchor": "section-2-10"
+        },
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.11",
+          "anchor": "section-2-11"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 87,
+      "description": "Matrix table continuation, declaration, creation, initialization, indexing and output.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.11",
+          "anchor": "section-2-11"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 88,
+      "description": "Indexed marks matrix with 92 highlighted, array-of-arrays explanation and allocation.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.11",
+          "anchor": "section-2-11"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 89,
+      "description": "Three separate row references, cell mutation and MatrixDemo opening.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.11",
+          "anchor": "section-2-11"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 90,
+      "description": "MatrixDemo completion, output, array length expressions and enhanced traversal.",
+      "contentTypes": [
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.11",
+          "anchor": "section-2-11"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 91,
+      "description": "Jagged-array lengths and course-registration example. MatrixAddition begins.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.11",
+          "anchor": "section-2-11"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 92,
+      "description": "MatrixAddition code and output. Simulator initial matrices.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "interaction or disclosure"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.11",
+          "anchor": "section-2-11"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": "The PDF shows an initial or partial experiment state. The original runtime implementation is absent.",
+      "reconstruction": "Browser interaction recreated from the displayed state or added as a marked enhancement.",
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 93,
+      "description": "Matrix simulator conclusion, 3D array example, method reuse begins.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "interaction or disclosure"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.11",
+          "anchor": "section-2-11"
+        },
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.12",
+          "anchor": "section-2-12"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": "The PDF shows an initial or partial experiment state. The original runtime implementation is absent.",
+      "reconstruction": "Browser interaction recreated from the displayed state or added as a marked enhancement.",
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 94,
+      "description": "Reusable order total, method definition, modifers, return type, name, parameters and body.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "interaction or disclosure"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.12",
+          "anchor": "section-2-12"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": "Browser interaction recreated from the displayed state or added as a marked enhancement.",
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 95,
+      "description": "Method anatomy table, positional argument arrows and four-pattern introduction.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.12",
+          "anchor": "section-2-12"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 96,
+      "description": "Four method patterns and MethodDemo opening.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.12",
+          "anchor": "section-2-12"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 97,
+      "description": "MethodDemo completes and prints four lines. Static versus instance invocation examples.",
+      "contentTypes": [
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.12",
+          "anchor": "section-2-12"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 98,
+      "description": "Instance call completed, static/instance comparison and explicit receiver example starts.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.12",
+          "anchor": "section-2-12"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 99,
+      "description": "Receiver example finishes, StackDemo and output 25, call-stack experiment opening.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "interaction or disclosure"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.12",
+          "anchor": "section-2-12"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": "The PDF shows an initial or partial experiment state. The original runtime implementation is absent.",
+      "reconstruction": "Browser interaction recreated from the displayed state or added as a marked enhancement.",
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 100,
+      "description": "Eight-state call stack controls and signature definition, with generic-method caveat.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "interaction or disclosure"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.12",
+          "anchor": "section-2-12"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": "The PDF shows an initial or partial experiment state. The original runtime implementation is absent.",
+      "reconstruction": "Browser interaction recreated from the displayed state or added as a marked enhancement.",
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 101,
+      "description": "Valid return, missing return, void guard clause and overloading introduction.",
+      "contentTypes": [
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.12",
+          "anchor": "section-2-12"
+        },
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.13",
+          "anchor": "section-2-13"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 102,
+      "description": "OverloadDemo and results 30, 6.0 and 60.",
+      "contentTypes": [
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.13",
+          "anchor": "section-2-13"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 103,
+      "description": "Invocation-to-overload matching, compile-time selection, count/type/order changes.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.13",
+          "anchor": "section-2-13"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 104,
+      "description": "Duplicate signature error, overload phases and official links, ResolutionDemo opening.",
+      "contentTypes": [
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.13",
+          "anchor": "section-2-13"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 105,
+      "description": "ResolutionDemo result long, ambiguous null and explicit cast, varargs motivation.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "interaction or disclosure"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.13",
+          "anchor": "section-2-13"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": "Browser interaction recreated from the displayed state or added as a marked enhancement.",
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 106,
+      "description": "Variable-arity sum, four calls and results, array packing begins.",
+      "contentTypes": [
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.13",
+          "anchor": "section-2-13"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 107,
+      "description": "Packing diagram, existing arrays, last-position rule and duplicate int[]/int... signatures.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.13",
+          "anchor": "section-2-13"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 108,
+      "description": "Formal signature conclusion, pass-by-value explanation, PassValueDemo and output 10.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.13",
+          "anchor": "section-2-13"
+        },
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.14",
+          "anchor": "section-2-14"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 109,
+      "description": "Before/after primitive frames and PassArrayDemo with [99, 20, 30].",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.14",
+          "anchor": "section-2-14"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 110,
+      "description": "Aliasing explanation, ReassignDemo with [10, 20, 30], simulation modes begin.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "interaction or disclosure"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.14",
+          "anchor": "section-2-14"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": "The PDF shows an initial or partial experiment state. The original runtime implementation is absent.",
+      "reconstruction": "Browser interaction recreated from the displayed state or added as a marked enhancement.",
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 111,
+      "description": "Stack/heap simulator snapshot and primitive swap example starts.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "interaction or disclosure"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.14",
+          "anchor": "section-2-14"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": "The PDF shows an initial or partial experiment state. The original runtime implementation is absent.",
+      "reconstruction": "Browser interaction recreated from the displayed state or added as a marked enhancement.",
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 112,
+      "description": "Primitive swap fails, shared-array swap succeeds, summary table begins.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.14",
+          "anchor": "section-2-14"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 113,
+      "description": "Five caller-effect rows, Hibernate dirty checking, recursive and base cases.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.14",
+          "anchor": "section-2-14"
+        },
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.15",
+          "anchor": "section-2-15"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 114,
+      "description": "Factorial formula and base case, bounded FactorialDemo, output 120 and experiment opening.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "interaction or disclosure"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.15",
+          "anchor": "section-2-15"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": "The PDF shows an initial or partial experiment state. The original runtime implementation is absent.",
+      "reconstruction": "Browser interaction recreated from the displayed state or added as a marked enhancement.",
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 115,
+      "description": "Factorial descent snapshot, iterative factorial source begins.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "interaction or disclosure"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.15",
+          "anchor": "section-2-15"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": "The PDF shows an initial or partial experiment state. The original runtime implementation is absent.",
+      "reconstruction": "Browser interaction recreated from the displayed state or added as a marked enhancement.",
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 116,
+      "description": "Iterative source completes, recursion/iteration comparison and complexity, two failure examples.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.15",
+          "anchor": "section-2-15"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 117,
+      "description": "Failure to progress, project requirements, input-processing-output card and architecture heading.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.15",
+          "anchor": "section-2-15"
+        },
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.16",
+          "anchor": "section-2-16"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 118,
+      "description": "Six-stage project architecture figure, beginning of MarksReport and readInt signature.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.16",
+          "anchor": "section-2-16"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 119,
+      "description": "readInt validation/retry loop and sum method.",
+      "contentTypes": [
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.16",
+          "anchor": "section-2-16"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 120,
+      "description": "highest, passedAll, and grade opening.",
+      "contentTypes": [
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.16",
+          "anchor": "section-2-16"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 121,
+      "description": "Grade branches and main through validation and collection of subject marks.",
+      "contentTypes": [
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.16",
+          "anchor": "section-2-16"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 122,
+      "description": "main completes calculation and formatted report. Java 17 compilation command.",
+      "contentTypes": [
+        "chapter material"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.16",
+          "anchor": "section-2-16"
+        }
+      ],
+      "treatment": [
+        "Preserved"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 123,
+      "description": "Run command, Amit terminal session, method table and Controller/Service/Repository connection.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.16",
+          "anchor": "section-2-16"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 124,
+      "description": "Interactive Student Result Analyzer with three marks, report, grade and per-subject bars.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "interaction or disclosure"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.16",
+          "anchor": "section-2-16"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": "The PDF shows an initial or partial experiment state. The original runtime implementation is absent.",
+      "reconstruction": "Browser interaction recreated from the displayed state or added as a marked enhancement.",
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 125,
+      "description": "Source runtime claims and five project test cases, OOP/REST preview and revision opening.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.16",
+          "anchor": "section-2-16"
+        },
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.17",
+          "anchor": "section-2-17"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory",
+        "Corrected"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": "Attributed the reported run to the PDF and recorded independent runs separately.",
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 126,
+      "description": "Seven-branch mental model and beginning of the cheat sheet.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.17",
+          "anchor": "section-2-17"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 127,
+      "description": "Quick revision table continues from widening through pass-by-value.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.17",
+          "anchor": "section-2-17"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 128,
+      "description": "Recursion finishes the cheat sheet. Interview questions 1–15 visible and answers collapsed.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "assessment"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.17",
+          "anchor": "section-2-17"
+        },
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals?mode=practice",
+          "section": "Practice and assessment",
+          "anchor": null
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory",
+        "Unavailable source material recorded"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": "Collapsed interview answers are absent.",
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 129,
+      "description": "Interview questions 16–25. First code challenge and second begins. Answers collapsed.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "assessment"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.17",
+          "anchor": "section-2-17"
+        },
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals?mode=practice",
+          "section": "Practice and assessment",
+          "anchor": null
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory",
+        "Unavailable source material recorded"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": "Collapsed interview and coding-challenge answers are absent.",
+      "reconstruction": null,
+      "consolidation": null
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 130,
+      "description": "Challenges 2–5 and opening of 6. Original answers collapsed.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "assessment"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.17",
+          "anchor": "section-2-17"
+        },
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals?mode=practice",
+          "section": "Practice and assessment",
+          "anchor": null
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory",
+        "Unavailable source material recorded"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": "Collapsed coding-challenge answers are absent.",
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 131,
+      "description": "Challenge 6 continued and challenges 7–9. Original answers collapsed.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "assessment"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.17",
+          "anchor": "section-2-17"
+        },
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals?mode=practice",
+          "section": "Practice and assessment",
+          "anchor": null
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory",
+        "Unavailable source material recorded"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": "Collapsed coding-challenge answers are absent.",
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 132,
+      "description": "Challenge 10. Quiz questions 1–3 and first answer choice for question 4.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "assessment"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.17",
+          "anchor": "section-2-17"
+        },
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals?mode=practice",
+          "section": "Practice and assessment",
+          "anchor": null
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory",
+        "Unavailable source material recorded"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": "Collapsed coding-challenge answers are absent.",
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 133,
+      "description": "Quiz question 4 continued, questions 5–8 and first two options of question 9.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "assessment"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.17",
+          "anchor": "section-2-17"
+        },
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals?mode=practice",
+          "section": "Practice and assessment",
+          "anchor": null
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 134,
+      "description": "Quiz question 9 continued, questions 10–13 and first two options of question 14.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "assessment"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.17",
+          "anchor": "section-2-17"
+        },
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals?mode=practice",
+          "section": "Practice and assessment",
+          "anchor": null
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 135,
+      "description": "Quiz question 14 continued, question 15, independent-practice direction and six beginner tasks.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "assessment"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.17",
+          "anchor": "section-2-17"
+        },
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals?mode=practice",
+          "section": "Practice and assessment",
+          "anchor": null
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 136,
+      "description": "Last two beginner tasks, eight intermediate tasks and three advanced tasks.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "assessment"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.17",
+          "anchor": "section-2-17"
+        },
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals?mode=practice",
+          "section": "Practice and assessment",
+          "anchor": null
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 137,
+      "description": "Last five advanced tasks, coverage and quality table begins.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table",
+        "assessment"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.17",
+          "anchor": "section-2-17"
+        },
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals?mode=practice",
+          "section": "Practice and assessment",
+          "anchor": null
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 138,
+      "description": "Coverage table completes, source runtime claims, six Java 17 references and availability indicator.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.17",
+          "anchor": "section-2-17"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory",
+        "Corrected"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": "Mapped publication status to availability separately from browser learner progress.",
+      "consolidation": "The corresponding subsections, programs, tables and figures are continuous across physical page breaks."
+    },
+    {
+      "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261202-1758.pdf",
+      "page": 139,
+      "description": "Two of 36 chapters available, OOP topics/links, embedded mini preview and excluded export footer.",
+      "contentTypes": [
+        "chapter material",
+        "visual or table"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/core-java/java-programming-fundamentals",
+          "section": "2.17",
+          "anchor": "section-2-17"
+        },
+        {
+          "route": "/library/java/roadmap",
+          "section": "Object-Oriented Programming",
+          "anchor": "chapter-3"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Recreated or retained as annotated in visual inventory",
+        "Embedded image restored"
+      ],
+      "verification": "Visual contact sheet and extracted text reviewed. See the Java verification report for execution evidence.",
+      "missing": null,
+      "reconstruction": "Recovered the full-size embedded OOP preview and resized it for the chapter. Linked the existing Chapter 3 roadmap entry.",
+      "consolidation": null
+    }
+  ]
+}

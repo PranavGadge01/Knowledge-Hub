@@ -1,0 +1,185 @@
+## Complete Chapter 8 mental model
+
+Functional programming and lambdas lead into functional-interface contracts and method references. Streams apply those functions through source, intermediate and terminal stages; collectors and reductions organize results. Optional and java.time make absence and time explicit, while Java 9–17 adds language and data-model features.
+
+<Flow steps={['Functional programming and lambdas', 'Functional interfaces and method references', 'Stream pipelines and data processing', 'Optional and java.time', 'Java 9–17 language features']} />
+
+### Quick revision cheat sheet
+
+| Area | Concept | Remember this |
+| --- | --- | --- |
+| Programming model | Functional programming | Computation through composable functions |
+| Programming model | Declarative programming | Describe the desired result |
+| Lambda expressions | Lambda | Concise implementation of a functional-interface contract |
+| Functional interfaces | SAM | Single abstract method contract |
+| Functional interfaces | @FunctionalInterface | Compiler validation of functional-interface rules |
+| Lambda expressions | Effectively final | A variable satisfying non-reassignment rules without explicit final |
+| Lambda expressions | invokedynamic | Common bytecode mechanism supporting lambda linkage |
+| Functional interfaces | Predicate | Input → boolean |
+| Functional interfaces | Function | Input → transformed result |
+| Functional interfaces | Consumer | Input → action without result |
+| Functional interfaces | Supplier | No input → result |
+| Functional interfaces | BiFunction | Two inputs → result |
+| Functional interfaces | UnaryOperator | Same input and result type |
+| Functional interfaces | BinaryOperator | Two inputs and result of the same type |
+| Function composition | andThen() | Execute the current function, then another |
+| Function composition | compose() | Execute another function, then the current function |
+| Method references | Method reference | Concise reference to an existing method or constructor |
+| Interfaces | Default method | Inheritable interface implementation |
+| Streams | Stream | Data-processing sequence, not storage |
+| Streams | Intermediate operation | Returns another stream stage |
+| Streams | Terminal operation | Evaluates the pipeline |
+| Streams | Lazy evaluation | Processing deferred until needed |
+| Streams | Short-circuiting | Avoids unnecessary traversal |
+| Stream operations | filter() | Select elements |
+| Stream operations | map() | Transform elements |
+| Stream operations | flatMap() | Transform and flatten |
+| Stream operations | distinct() | Remove equivalent elements |
+| Stream operations | sorted() | Arrange by ordering |
+| Stream operations | limit() | Restrict result length |
+| Stream operations | skip() | Discard initial elements |
+| Reduction and collection | reduce() | Combine values into an aggregate |
+| Reduction and collection | collect() | Accumulate a structured result |
+| Collectors | groupingBy() | Group elements by a classification key |
+| Collectors | partitioningBy() | Divide elements into true and false groups |
+| Streams | Primitive streams | Specialized int, long and double processing |
+| Streams | Parallel stream | Allows partitioned parallel execution |
+| Optional | Optional | Represents a possibly absent non-null value |
+| Optional | orElseGet() | Lazily evaluates a fallback supplier when empty |
+| Date and time | LocalDate | Calendar date without time or zone |
+| Date and time | Instant | Global timeline position |
+| Date and time | ZonedDateTime | Date/time with regional zone rules |
+| Date and time | Period | Calendar-based amount |
+| Date and time | Duration | Time-based amount |
+| Modern Java | var | Compile-time local variable type inference |
+| Modern Java | Switch expression | A switch that produces a result |
+| Modern Java | Text block | Multiline String literal |
+| Modern Java | Record | Concise component-based data carrier |
+| Modern Java | instanceof pattern | Type check and variable binding |
+| Modern Java | Sealed class | Restricts permitted direct subclasses |
+
+### Important interview questions
+
+Tap each question to reveal the answer. There are 61 interview questions.
+
+1. What major programming features did Java 8 introduce?
+
+2. What is functional programming?
+
+3. Is Java a purely functional language?
+
+4. What is a lambda expression?
+
+5. What is a functional interface?
+
+6. Is @FunctionalInterface mandatory?
+
+7. Can a functional interface contain default and static methods?
+
+8. What is an effectively final variable?
+
+9. Can a lambda modify an instance field?
+
+10. Does every lambda create an anonymous class?
+
+11. What does this refer to inside a lambda?
+
+12. What is the difference between Predicate and Function?
+
+13. What is a Consumer?
+
+14. What is a Supplier?
+
+15. What is a BiFunction?
+
+16. How do compose() and andThen() differ?
+
+17. What are the four method-reference categories?
+
+18. What is the purpose of interface default methods?
+
+19. Can two interfaces have conflicting default methods?
+
+20. Are interface static methods inherited?
+
+21. What is the difference between a collection and a stream?
+
+22. What are the three components of a stream pipeline?
+
+23. What is lazy evaluation?
+
+24. Can a stream be reused after a terminal operation?
+
+25. What is the difference between filter() and map()?
+
+26. What is the difference between map() and flatMap()?
+
+27. What is a stateful intermediate operation?
+
+28. What is short-circuiting?
+
+29. What does anyMatch() return for an empty stream?
+
+30. What does allMatch() return for an empty stream?
+
+31. What is the difference between findFirst() and findAny()?
+
+32. What is reduction?
+
+33. Why must parallel reduction operations be associative?
+
+34. What is an identity in reduction?
+
+35. What is the difference between reduce() and collect()?
+
+36. How does groupingBy() differ from partitioningBy()?
+
+37. What happens when Collectors.toMap() encounters duplicate keys?
+
+38. What is the difference between Stream.toList() and Collectors.toList()?
+
+39. Why are primitive streams useful?
+
+40. Are parallel streams always faster?
+
+41. Why is shared ArrayList mutation dangerous inside a parallel stream?
+
+42. Do all streams need to be explicitly closed?
+
+43. Can Optional contain a present null value?
+
+44. What is the difference between Optional.of() and ofNullable()?
+
+45. What is the difference between orElse() and orElseGet()?
+
+46. What happens if Optional.get() is called when empty?
+
+47. What does Optional.map() return when its mapping function produces null?
+
+48. What is the difference between LocalDateTime and Instant?
+
+49. What is the difference between Period and Duration?
+
+50. Does var make Java dynamically typed?
+
+51. Which Java version introduced var?
+
+52. What does yield do in a switch expression?
+
+53. Are text blocks a new data type?
+
+54. What are records?
+
+55. Are records deeply immutable?
+
+56. Can a record extend another ordinary class?
+
+57. What is pattern matching for instanceof?
+
+58. Does instanceof match null?
+
+59. What is a sealed class?
+
+60. What is the difference between final and sealed?
+
+61. When were records, text blocks and sealed classes finalized?

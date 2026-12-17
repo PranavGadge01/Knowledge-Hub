@@ -1,0 +1,80 @@
+Concurrency bugs are difficult because they may depend on timing, workload and scheduling.
+
+A program can run correctly hundreds of times before exposing a hidden race.
+
+#### 9.23.1 Thread dumps
+
+A thread dump records information about threads and their execution stacks at a particular moment.
+
+Useful commands include:
+
+List discoverable Java processes.
+
+Obtain thread and lock information for a selected JVM. An alternative on applicable JDK installations:
+
+Replace &lt;PID&gt; with the actual Java process ID.
+
+Illustrative thread-dump excerpt
+
+This is a simplified educational excerpt, not a captured dump from an actual application.
+
+The shared lock identifier suggests that worker-A is waiting for a monitor held by worker-B.
+
+A single dump is only a snapshot. Multiple dumps can help distinguish temporary contention from a persistent problem.
+
+#### 9.23.2 Java Flight Recorder
+
+JFR can collect runtime diagnostic information such as thread activity, monitor contention, allocation, CPU sampling and other events.
+
+**Example:**
+
+On Windows, enter the command on one line or use the continuation syntax appropriate to your shell.
+
+The resulting recording can be inspected using a compatible tool such as JDK Mission Control.
+
+#### 9.23.3 What should we monitor in a worker system?
+
+| Metric | What it helps identify |
+| --- | --- |
+| Active worker count | Current execution pressure |
+| Queue depth | Backlog and saturation |
+| Completed tasks | Processing throughput |
+| Rejected tasks | Capacity or lifecycle failures |
+| Task waiting time | Queueing delays |
+| Task execution time | Slow processing |
+| Timeout and failure rate | Reliability issues |
+| CPU and memory usage | Resource pressure |
+| Database connection utilization | Downstream bottlenecks |
+
+ThreadPoolExecutor exposes inspection methods such as `getPoolSize()`, `getActiveCount()`, `getCompletedTaskCount()`, `getTaskCount()`, `getLargestPoolSize()` and `getQueue().size()`. These values can be approximate or represent individual observations rather than one consistent atomic snapshot.
+
+#### 9.23.4 Testing concurrent code
+
+Do not use Thread.sleep() as the primary method of coordinating a correctness test.
+
+Prefer explicit coordination mechanisms that establish the required test conditions.
+
+For example:
+
+Workers await the latch before accessing shared state, and the test releases them together.
+
+Useful testing techniques:
+
+| Technique | Purpose |
+| --- | --- |
+| CountDownLatch | Coordinate concurrent test starts |
+| CyclicBarrier | Force participants to reach selected test phases |
+| `Future.get(timeout)` | Prevent a test from waiting indefinitely |
+| Repeated stress tests | Explore varying execution schedules |
+| jcstress | Specialized concurrency correctness testing |
+| JMH | JVM-aware performance benchmarking |
+
+Performance testing and correctness testing are different activities.
+
+A faster implementation is not useful if it loses records or violates business rules.
+
+#### 9.23.5 When should we use each mechanism?
+
+| Problem | Recommended starting point | Use when |
+| --- | --- | --- |
+| Concurrent counter | AtomicInteger or AtomicLong | One independently updated counter needs atomic operations. |

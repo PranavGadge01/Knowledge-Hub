@@ -1,0 +1,358 @@
+An **operator** acts on one or more **operands**. In `int total = 10 + 20;`, `+` is the operator, `10` and `20` are its operands, and `10 + 20` is the expression that provides the initial value.
+
+### 2.6.1 Arithmetic operators
+
+| Operator | Meaning | Example | Result |
+| --- | --- | --- | --- |
+| `+` | Addition | `10 + 3` | `13` |
+| `-` | Subtraction | `10 - 3` | `7` |
+| `*` | Multiplication | `10 * 3` | `30` |
+| `/` | Division | `10 / 3` | `3` |
+| `%` | Remainder | `10 % 3` | `1` |
+
+#### Integer division
+
+~~~java
+int a = 10;
+int b = 3;
+double result = a / b;
+System.out.println(result);
+~~~
+
+~~~text
+3.0
+~~~
+
+Why does this print `3.0`? The operands are integers, so Java first computes the integer quotient `3` and then widens that result to `double` during assignment. Casting an operand changes the calculation itself.
+
+~~~java
+double result = (double) a / b;
+~~~
+
+~~~text
+3.3333333333333335
+~~~
+
+Integer division truncates toward zero. A zero integer divisor produces `ArithmeticException` for division and remainder. Floating-point division follows IEEE 754 rules. For example, `10.0 / 0.0` gives positive infinity, and `0.0 / 0.0` gives NaN. Starting with the source values `10` and `3`, switch between integer and double calculations.
+
+<JavaFundamentals id="arithmetic" />
+
+#### Remainder
+
+~~~java
+int number = 17;
+if (number % 2 == 0) {
+    System.out.println("Even");
+} else {
+    System.out.println("Odd");
+}
+~~~
+
+~~~text
+Odd
+~~~
+
+Java's `%` returns the remainder. A nonzero integer remainder has the dividend's sign. Use `Math.floorMod` when you need a nonnegative result with a positive divisor. [Java 17 Language Specification `15.17](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.17) · [Java 17 Math.floorMod](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Math.html#floorMod(int,int))
+
+~~~java
+System.out.println(-10 % 3);              // -1
+System.out.println(Math.floorMod(-10, 3)); // 2
+~~~
+
+### 2.6.2 Unary operators
+
+Unary operators take a single operand.
+
+| Operator | Meaning |
+| --- | --- |
+| `+x` | Unary positive |
+| `-x` | Negation |
+| `++x` | Prefix increment |
+| `x++` | Postfix increment |
+| `--x` | Prefix decrement |
+| `x--` | Postfix decrement |
+| `!x` | Boolean negation |
+| `~x` | Bitwise complement |
+
+#### Prefix vs postfix increment
+
+Postfix increment produces the previous value and still increments the variable. After the first example, `x` is `6` and `y` is `5`.
+
+~~~java
+int x = 5;
+int y = x++;
+~~~
+
+Prefix increment increments first and produces the updated value. Both `x` and `y` are `6` in the second example.
+
+~~~java
+int x = 5;
+int y = ++x;
+~~~
+
+<JavaFundamentals id="increment" />
+
+#### Predict the output
+
+~~~java
+int x = 5;
+System.out.println(x++);
+System.out.println(++x);
+System.out.println(x);
+~~~
+
+<details className="diagram">
+<summary>Reveal answer</summary>
+
+~~~text
+5
+7
+7
+~~~
+
+The first expression produces `5` and makes `x` equal to `6`. The second increments `x` to `7` before producing its value. The last line reads `7`.
+
+</details>
+
+### 2.6.3 Assignment operators
+
+| Operator | Example | Meaning |
+| --- | --- | --- |
+| `=` | `x = 10` | Assign 10 |
+| `+=` | `x += 5` | Add and assign |
+| `-=` | `x -= 5` | Subtract and assign |
+| `*=` | `x *= 5` | Multiply and assign |
+| `/=` | `x /= 5` | Divide and assign |
+| `%=` | `x %= 5` | Calculate remainder and assign |
+
+A compound assignment includes a conversion back to the left operand's type. For a simple variable, `x += 5` behaves like `x = (byte) (x + 5)`.
+
+~~~java
+byte x = 10;
+x += 5; // Valid
+// x = x + 5; // Compilation error
+~~~
+
+A compound assignment evaluates its left-hand operand once. For example, with `values[index++] += 5`, the index increment happens once. Rewriting this as a plain assignment with `index++` on both sides would change behavior. [Java 17 Language Specification `15.26.2](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.26.2)
+
+### 2.6.4 Relational operators
+
+Relational and equality operators compare their operands and produce a `boolean` result.
+
+| Operator | Meaning | Example |
+| --- | --- | --- |
+| `==` | Equal | `10 == 10` |
+| `!=` | Not equal | `10 != 5` |
+| `>` | Greater than | `10 > 5` |
+| `<` | Less than | `5 < 10` |
+| `>=` | Greater than or equal | `10 >= 10` |
+| `<=` | Less than or equal | `5 <= 10` |
+
+The last example is reconstructed. The export preserves the operator and its meaning but clips the example after `5`. For object references, `==` and `!=` compare reference identity, including comparisons with `null`. [Java 17 Language Specification `15.20–15.21](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.20)
+
+### 2.6.5 Logical operators
+
+<Callout kind="note" title="Reconstructed from an incomplete export">
+  Page 40 shows the question “Can the user access the admin dashboard?” and an AND box. The conditions feeding that box and the main logical-operator explanation are missing. The following operands, truth tables and explorer supply a Java 17 teaching example. The short-circuit example below is preserved from page 41.
+</Callout>
+
+| Operator | Meaning | When it is true |
+| --- | --- | --- |
+| `&&` | Conditional AND | Both operands are true |
+| `\|\|` | Conditional OR | At least one operand is true |
+| `!` | NOT | Its single operand is false |
+
+| `a` | `b` | `a && b` | `a \|\| b` | `!a` |
+| --- | --- | --- | --- | --- |
+| false | false | false | false | true |
+| false | true | false | true | true |
+| true | false | false | true | false |
+| true | true | true | true | false |
+
+#### Can the user access the admin dashboard?
+
+In this reconstructed rule the user must be logged in and have the admin role. The two requirements feed the AND expression, which grants access only when both hold.
+
+~~~java
+boolean isLoggedIn = true;
+boolean isAdmin = false;
+boolean canAccessDashboard = isLoggedIn && isAdmin;
+System.out.println(canAccessDashboard); // false
+~~~
+
+<JavaFundamentals id="logic" />
+
+#### Short-circuit evaluation
+
+~~~java
+String name = null;
+if (name != null && name.length() > 0) {
+    System.out.println("Valid name");
+}
+~~~
+
+Java evaluates the left operand first. With `&&`, a false left operand is enough to determine the result. In this case Java skips `name.length()`, avoiding a null-reference exception. With `||`, Java stops evaluating as soon as the left operand is true.
+
+<figure className="diagram">
+  <div className="diagram-card"><code>name != null</code></div>
+  <div className="diagram-grid">
+    <Flow steps={['false', 'Stop · expression is false']} />
+    <Flow steps={['true', 'Evaluate name.length() > 0', 'Use its result']} />
+  </div>
+  <figcaption>For conditional AND, the right operand is skipped when the left operand is false.</figcaption>
+</figure>
+
+[Java 17 Language Specification `15.23–15.24](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.23)
+
+### 2.6.6 Bitwise operators
+
+Bitwise operators act on the individual bits of integral values. The source uses `a = 5` and `b = 3`. The displayed binary abbreviations show the lowest four bits.
+
+~~~java
+int a = 5; // 0101
+int b = 3; // 0011
+~~~
+
+| Operator | Operation | Result |
+| --- | --- | --- |
+| `&` | Bitwise AND | `a & b` is `1` |
+| `\|` | Bitwise OR | `a \| b` is `7` |
+| `^` | Bitwise XOR | `a ^ b` is `6` |
+| `~` | Bitwise complement of `a` | `~a` is `-6` |
+
+The original controls restrict `a` and `b` to `0` through `15`. Use the visualizer to compare matching bits and see how each pair contributes to the result.
+
+<JavaFundamentals id="bitwise" />
+
+The boolean forms of `&` and `|` always evaluate both operands. Boolean `^` is true when the operands differ. These operators can act on booleans without applying bitwise operations to integer representations.
+
+#### Permission flags
+
+Give each permission its own bit. Combine them with OR, then test one bit with AND.
+
+~~~java
+int READ = 1;   // 001
+int WRITE = 2;  // 010
+int DELETE = 4; // 100
+int permissions = READ | WRITE;
+
+boolean canWrite = (permissions & WRITE) != 0;
+boolean canDelete = (permissions & DELETE) != 0;
+System.out.println(canWrite);
+System.out.println(canDelete);
+~~~
+
+~~~text
+true
+false
+~~~
+
+The flags illustrate bitmask operations. Application authorization also needs to verify the user's identity and permission to act on the resource.
+
+### 2.6.7 Shift operators
+
+| Operator | Meaning |
+| --- | --- |
+| `<<` | Left shift |
+| `>>` | Signed right shift |
+| `>>>` | Unsigned right shift |
+
+~~~java
+System.out.println(5 << 1); // 10
+System.out.println(8 >> 1); // 4
+~~~
+
+<figure className="diagram">
+  <Flow steps={['Before · 00000101 · 5', 'Shift left one place', 'After · 00001010 · 10']} />
+  <figcaption>The lowest eight bits are shown. Each 1 moves one place toward the higher end, and a 0 enters from the right.</figcaption>
+</figure>
+
+Left shift by one has the same effect as multiplying by two when the result fits. Signed right shift fills vacated upper bits with the sign bit. Unsigned right shift fills them with zero. For `int`, Java uses only the lowest five bits of the shift distance, and for `long` it uses the lowest six. Thus an `int` shift distance of 32 is equivalent to zero.
+
+~~~java
+System.out.println(1 << 32); // 1
+~~~
+
+<JavaFundamentals id="shift" />
+
+[Java 17 Language Specification `15.19](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.19)
+
+### 2.6.8 Ternary operator
+
+The conditional operator chooses between two values. The conditional expression evaluates one selected value expression.
+
+~~~java
+condition ? valueIfTrue : valueIfFalse
+~~~
+
+~~~java
+int age = 20;
+String result = age >= 18 ? "Adult" : "Minor";
+System.out.println(result);
+~~~
+
+~~~text
+Adult
+~~~
+
+The equivalent `if` and `else` assign the result in separate branches.
+
+~~~java
+String result;
+if (age >= 18) {
+    result = "Adult";
+} else {
+    result = "Minor";
+}
+~~~
+
+Use the ternary form for simple value selection. Deeply nested ternaries are harder to read.
+
+### 2.6.9 Operator precedence and associativity
+
+Precedence determines which subexpressions group together in the absence of parentheses. When adjacent operators have the same precedence, associativity determines their grouping. For example, subtraction groups left to right and chained assignments group right to left.
+
+| Priority, high to low | Operators |
+| --- | --- |
+| Postfix | `x++`, `x--` |
+| Unary and casts | `++x`, `--x`, `+`, `-`, `!`, `~`, casts |
+| Multiplicative | `*`, `/`, `%` |
+| Additive | `+`, `-` |
+| Shift | `<<`, `>>`, `>>>` |
+| Relational | `<`, `>`, `<=`, `>=`, `instanceof` |
+| Equality | `==`, `!=` |
+| Bitwise AND | `&` |
+| Bitwise XOR | `^` |
+| Bitwise OR | `\|` |
+| Conditional AND | `&&` |
+| Conditional OR | `\|\|` |
+| Conditional | `?:` |
+| Assignment | `=`, `+=`, `-=` and the other compound assignments |
+
+~~~java
+int result = 10 + 5 * 2;
+~~~
+
+Multiplication binds first. The expression groups as 10 + (5 × 2) = 20.
+
+~~~java
+int result = (10 + 5) * 2;
+~~~
+
+With parentheses it groups as (10 + 5) × 2 = 30. Java evaluates a binary operator's left operand before its right operand. Grouping and operand evaluation order answer different questions. Parentheses can clarify the intended grouping. [Java 17 Language Specification `15.7](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.7)
+
+#### String concatenation
+
+~~~java
+System.out.println(10 + 20 + "Java");
+System.out.println("Java" + 10 + 20);
+System.out.println("Java" + (10 + 20));
+~~~
+
+~~~text
+30Java
+Java1020
+Java30
+~~~
+
+`+` adds numeric operands and concatenates eligible operands when either operand is a `String`. Without parentheses the additions group left to right. In the first case the numeric sum is computed first. In the second case concatenation starts immediately. In the third case parentheses make `10 + 20` a separate numeric expression.

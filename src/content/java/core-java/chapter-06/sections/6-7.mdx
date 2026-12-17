@@ -1,0 +1,188 @@
+What is finally?
+
+The finally block provides logic that should execute when control leaves an associated try or catch block under ordinary Java execution.
+
+```java
+
+ try {
+ // Main operation
+ } catch (Exception e) {
+ // Handle failure
+ } finally {
+ // Cleanup
+ }
+
+```
+
+Complete example
+
+```java
+
+ public class FinallyDemo {
+ static void test(int divisor) {
+ try {
+ System.out.println(
+
+```
+
+10 / divisor
+
+```java
+
+ );
+ } catch (ArithmeticException e) {
+ System.out.println("Invalid divisor");
+ } finally {
+ System.out.println("Cleanup");
+ }
+ System.out.println("Finished");
+ }
+ public static void main(String[] args) {
+ test(2);
+ test(0);
+ }
+ }
+
+```
+
+**Output:**
+
+5 Cleanup Finished Invalid divisor Cleanup Finished
+
+#### 6.7.1 Does finally always execute?
+
+
+
+Usually, but not unconditionally. Situation Does finally execute?
+
+Try completes normally Yes
+
+Matching catch executes Yes
+
+Exception propagates out of try Yes, during ordinary unwinding
+
+Return from try Yes
+
+Return from catch Yes
+
+JVM forcibly terminated Not guaranteed
+
+```java
+
+System.exit() terminates the JVM from inside try
+
+```
+
+No ordinary finally execution
+
+Execution never leaves the try block Not yet
+
+The correct rule is that finally participates in normal and abrupt completion of the associated try statement, not that it is guaranteed to run under every possible system failure.
+
+#### 6.7.2 Return statements and finally
+
+
+
+Consider:
+
+```java
+
+ public class ReturnFinallyDemo {
+ static int calculate() {
+ int x = 10;
+ try {
+ return x;
+ } finally {
+ x = 20;
+ }
+ }
+ public static void main(String[] args) {
+ System.out.println(calculate());
+ }
+ }
+
+```
+
+**Output:**
+
+10
+
+The return expression is evaluated before finally runs. Changing the local variable afterwards does not change the already evaluated primitive return value.
+
+#### 6.7.3 Returning from finally — a dangerous pattern
+
+
+
+```java
+
+ static int calculate() {
+ try {
+ return 10;
+ } finally {
+ return 20;
+ }
+ }
+
+```
+
+**Output:**
+
+20
+
+A return from finally can override an earlier return.
+
+It can also hide an exception that should have propagated.
+
+```java
+
+ static int calculate() {
+ try {
+ throw new IllegalStateException("Failure");
+ } finally {
+ return 20;
+ }
+ }
+
+```
+
+The exception is discarded and 20 is returned.
+
+Avoid return, break or continue statements that cause a finally block to complete abruptly. Also avoid throwing an unrelated cleanup exception that masks the primary failure.
+
+These behaviors follow Java's rules for normal and abrupt completion. [Chapter 14. Blocks, Statements, and Patterns]
+
+#### 6.7.4 Valid try statement combinations
+
+
+
+Structure Valid?
+
+try followed by catch Yes
+
+try followed by finally Yes
+
+try-catch-finally Yes
+
+try alone No
+
+Try-with-resources without catch or finally Yes, subject to exception-checking rules
+
+Important distinction: final, finally and finalize()
+
+Keyword or method Purpose
+
+final Restricts reassignment, overriding or inheritance
+
+finally Executes applicable cleanup or completion logic
+
+```java
+
+finalize()
+
+```
+
+Deprecated legacy object-finalization method
+
+Your original notes already identify that finalize() is unreliable. That is correct.
+
+Do not use finalization for closing files or database connections. We will instead use explicit close() operations and try-with-resources.

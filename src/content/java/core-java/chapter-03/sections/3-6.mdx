@@ -1,0 +1,270 @@
+Constructor chaining means delegating initialization from one constructor to another constructor in the same class or to a constructor of its superclass.
+
+There are two forms:
+
+| Syntax | Purpose |
+| --- | --- |
+| `this(...)` | Invoke another constructor of the same class |
+| `super(...)` | Invoke a superclass constructor |
+
+#### 3.6.1 Chaining within the same class
+
+Earlier, our overloaded Student constructors contained repeated assignments.
+
+We can simplify them.
+
+~~~java filename=ChainDemo.java
+class Student {
+
+    int rollNumber;
+    String name;
+
+    Student() {
+
+        this(0, "Unknown");
+
+        System.out.println("No-argument constructor");
+    }
+
+    Student(int rollNumber) {
+        this(rollNumber, "Unknown");
+
+        System.out.println("One-argument constructor");
+    }
+
+    Student(int rollNumber, String name) {
+
+        this.rollNumber = rollNumber;
+        this.name = name;
+
+        System.out.println("Two-argument constructor");
+    }
+}
+
+public class ChainDemo {
+
+    public static void main(String[] args) {
+
+        Student s = new Student(101);
+    }
+}
+~~~
+
+<Download id="chain-demo" />
+
+Output:
+
+~~~text
+Two-argument constructor
+One-argument constructor
+~~~
+
+<OopFigure id="chaining" />
+
+This allows us to centralize initialization logic instead of duplicating it.
+
+#### 3.6.2 Constructor chaining through inheritance
+
+~~~java filename=ParentChildDemo.java
+class Parent {
+
+    Parent() {
+
+        System.out.println("Parent constructor");
+    }
+}
+
+class Child extends Parent {
+
+    Child() {
+
+        super();
+
+        System.out.println("Child constructor");
+    }
+}
+
+public class ParentChildDemo {
+    public static void main(String[] args) {
+
+        Child c = new Child();
+    }
+}
+~~~
+
+<Download id="parent-child-demo" />
+
+Output:
+
+~~~text
+Parent constructor
+Child constructor
+~~~
+
+### Your original doubt: Does the child constructor run first?
+
+There is an important distinction.
+
+`new Child()` selects and enters the Child constructor initialization process. It invokes the superclass constructor before the ordinary Child constructor body continues.
+
+For our Java 17 baseline, the order of ordinary constructor body execution is:
+
+Superclass constructor body → Subclass constructor body.
+
+The arguments for an explicit superclass constructor invocation are evaluated before invoking that constructor.
+
+This is more precise than simply saying the Child constructor is never entered first.
+
+#### 3.6.3 Implicit super()
+
+~~~java
+class Parent {
+
+    Parent() {
+        System.out.println("Parent");
+    }
+}
+
+class Child extends Parent {
+
+    Child() {
+        System.out.println("Child");
+    }
+}
+~~~
+
+For this Java 17 example, the Child constructor implicitly invokes `super()` before executing its remaining body.
+
+However:
+
+~~~java
+class Parent {
+
+    Parent(int number) {
+        System.out.println(number);
+    }
+}
+
+class Child extends Parent {
+
+    Child() {
+        // Compilation error
+    }
+}
+~~~
+
+The Parent class has no accessible no-argument constructor. We must explicitly call an applicable constructor.
+
+~~~java
+class Child extends Parent {
+
+    Child() {
+
+        super(100);
+    }
+}
+~~~
+
+### Constructor chaining rules
+
+In Java 17:
+
+An explicit `this(...)` or `super(...)` invocation must be the first statement of the constructor body.
+
+They cannot both appear as explicit invocations in the same constructor. A chain of `this(...)` invocations must eventually reach superclass initialization.
+
+Recursive constructor invocation is rejected.
+
+Java 25 finalized flexible constructor bodies. It permits a restricted prologue before an explicit constructor invocation, for example to validate constructor arguments. The examples here use Java 17 rules. [OpenJDK JEP 513](https://openjdk.org/jeps/513)
+
+#### 3.6.4 Complete initialization order
+
+This includes static fields, static blocks, instance fields, instance initializer blocks and constructors.
+
+InitializationDemo.java
+
+~~~java filename=InitializationDemo.java
+class Parent {
+
+    static {
+        System.out.println("1. Parent static block");
+    }
+
+    int number = 10;
+
+    {
+        System.out.println(
+            "3. Parent instance block: " + number
+        );
+    }
+
+    Parent() {
+        System.out.println("4. Parent constructor");
+    }
+}
+
+class Child extends Parent {
+
+    static {
+        System.out.println("2. Child static block");
+    }
+
+    int value = 20;
+
+    {
+        System.out.println(
+            "5. Child instance block: " + value
+        );
+    }
+
+    Child() {
+        System.out.println("6. Child constructor");
+    }
+}
+
+public class InitializationDemo {
+
+    public static void main(String[] args) {
+
+        new Child();
+
+        System.out.println("--- Second object ---");
+
+        new Child();
+    }
+}
+~~~
+
+<Download id="initialization-demo" />
+
+Expected output:
+
+~~~text
+1. Parent static block
+2. Child static block
+3. Parent instance block: 10
+4. Parent constructor
+5. Child instance block: 20
+6. Child constructor
+--- Second object ---
+3. Parent instance block: 10
+4. Parent constructor
+5. Child instance block: 20
+6. Child constructor
+~~~
+
+For each class, instance field initializers and instance initializer blocks execute in their textual order at the applicable point during construction. Class initialization is separate and ordinarily occurs only once successfully per class definition.
+
+<JavaOop id="initialization-order" />
+
+<Callout kind="doubt" title="Does creating Child also create a separate Parent object?">
+
+An ordinary `new Child()` creates one Child instance containing state declared by its superclass and subclass.
+
+The Parent constructor initializes the superclass portion of that same object.
+
+<OopFigure id="child-state" />
+
+This diagram represents logical object state, not the exact physical JVM object layout.
+
+</Callout>

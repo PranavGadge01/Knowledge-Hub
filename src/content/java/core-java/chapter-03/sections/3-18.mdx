@@ -1,0 +1,763 @@
+Major expansion of the unfinished interface section in your original notes.
+
+Interfaces are especially important for the Spring Framework. Understanding them properly will make Dependency Injection, repositories, services and implementations much easier to understand.
+
+#### 3.18.1 What problem does an interface solve?
+
+Suppose we are building an online shopping application that supports different payment methods. We initially write:
+
+~~~java
+class UPIPayment {
+
+    void pay(int amount) {
+
+        System.out.println("UPI payment: " + amount);
+    }
+}
+~~~
+
+Then we create:
+
+~~~java
+class Checkout {
+
+    UPIPayment payment = new UPIPayment();
+
+    void completeOrder(int amount) {
+
+        payment.pay(amount);
+    }
+}
+~~~
+
+The problem is that Checkout directly depends on UPIPayment.
+
+If we want to support a card payment, we may need to modify the Checkout class.
+
+Instead, we can create a common interface.
+
+~~~java
+interface Payment {
+
+    void pay(int amount);
+}
+~~~
+
+Different payment classes implement that contract.
+
+<OopFigure id="payment-contract" />
+
+Now Checkout can work with any compatible Payment implementation.
+
+### Technical definition
+
+An interface is a reference type that defines a contract which implementing classes can satisfy.
+
+Modern Java interfaces can declare abstract methods, default methods, static methods, private helper methods, constants and nested types.
+
+#### 3.18.2 Basic interface syntax
+
+~~~java
+interface Payment {
+
+    void pay(int amount);
+}
+~~~
+
+The method is implicitly public and abstract.
+
+It can also be written as:
+
+~~~java
+interface Payment {
+    public abstract void pay(int amount);
+}
+~~~
+
+An implementing class uses `implements`.
+
+~~~java
+class UPIPayment implements Payment {
+
+    @Override
+    public void pay(int amount) {
+
+        System.out.println("Paid through UPI");
+    }
+}
+~~~
+
+Notice the `public` modifier.
+
+Since the interface method is public, its implementing method cannot have weaker access.
+
+### Complete interface program
+
+PaymentDemo.java
+
+~~~java filename=PaymentDemo.java
+interface Payment {
+
+    void pay(int amount);
+}
+
+class UPIPayment implements Payment {
+
+    @Override
+    public void pay(int amount) {
+
+        System.out.println(
+            "UPI payment: Rs. " + amount
+        );
+    }
+}
+
+class CardPayment implements Payment {
+
+    @Override
+    public void pay(int amount) {
+
+        System.out.println(
+            "Card payment: Rs. " + amount
+        );
+    }
+}
+
+class CashPayment implements Payment {
+
+    @Override
+    public void pay(int amount) {
+
+        System.out.println(
+            "Cash payment: Rs. " + amount
+        );
+    }
+}
+
+class Checkout {
+
+    private final Payment payment;
+
+    Checkout(Payment payment) {
+
+        this.payment = payment;
+    }
+
+    void completeOrder(int amount) {
+
+        if (amount <= 0) {
+
+            throw new IllegalArgumentException(
+                "Invalid amount"
+            );
+        }
+
+        payment.pay(amount);
+    }
+}
+public class PaymentDemo {
+
+    public static void main(String[] args) {
+
+        Checkout checkout1 =
+            new Checkout(new UPIPayment());
+
+        checkout1.completeOrder(500);
+
+        Checkout checkout2 =
+            new Checkout(new CardPayment());
+
+        checkout2.completeOrder(1000);
+    }
+}
+~~~
+
+<Download id="payment-demo" />
+
+Expected output:
+
+~~~text
+UPI payment: Rs. 500
+Card payment: Rs. 1000
+~~~
+
+This program only simulates payment behavior; it does not communicate with a payment provider.
+
+<JavaOop id="payment-implementations" />
+
+You have just seen a basic implementation of manual constructor Dependency Injection.
+
+Later, Spring will manage the creation of these objects and inject the appropriate implementation automatically.
+
+#### 3.18.3 Interface fields
+
+Fields declared inside interfaces are implicitly public, static and final.
+
+~~~java
+interface PaymentConfig {
+    int MAX_RETRIES = 3;
+}
+~~~
+
+This is equivalent to:
+
+~~~java
+interface PaymentConfig {
+
+    public static final int MAX_RETRIES = 3;
+}
+~~~
+
+Access:
+
+~~~java
+System.out.println(PaymentConfig.MAX_RETRIES);
+~~~
+
+Output:
+
+~~~text
+3
+~~~
+
+The interface does not define separate mutable instance fields for every implementing object.
+
+Remember that a final reference field may still refer to a mutable object. Avoid exposing mutable objects as interface constants.
+
+#### 3.18.4 Evolution of interfaces
+
+Older Java learning materials often state that interfaces contain only abstract methods.
+
+That is no longer correct.
+
+| Java version | Interface capability |
+| --- | --- |
+| Before Java 8 | Interfaces primarily defined abstract instance method contracts and constants. |
+| Java 8 | Default methods, static methods and functional-interface support became central to modern Java programming. |
+| Java 9 | Private interface methods allow internal implementation reuse. |
+| Java 17 | Sealed interfaces became a standard feature and can restrict direct subtypes. |
+
+### Default methods
+
+A default method is an interface instance method that provides an implementation.
+
+~~~java filename=DefaultMethodDemo.java
+interface Vehicle {
+
+    void start();
+
+    default void stop() {
+
+        System.out.println("Vehicle stopped");
+    }
+}
+
+class Car implements Vehicle {
+
+    @Override
+    public void start() {
+
+        System.out.println("Car started");
+    }
+}
+
+public class DefaultMethodDemo {
+
+    public static void main(String[] args) {
+
+        Vehicle vehicle = new Car();
+
+        vehicle.start();
+
+        vehicle.stop();
+    }
+}
+~~~
+
+<Download id="default-method-demo" />
+
+Output:
+
+~~~text
+Car started
+Vehicle stopped
+~~~
+
+Car receives the applicable default `stop()` implementation without explicitly declaring it.
+
+A default method can also be overridden.
+
+### Why were default methods introduced?
+
+One important purpose was to allow interfaces to evolve while reducing the need to modify every existing implementation.
+
+For example, adding a default operation to an existing library interface may allow many older implementing classes to continue working unchanged.
+
+This is especially useful for large Java APIs.
+
+### Static methods in interfaces
+
+~~~java
+interface MathOperations {
+
+    static int square(int number) {
+
+        return number * number;
+    }
+}
+~~~
+
+Usage:
+
+~~~java
+System.out.println(MathOperations.square(5));
+~~~
+
+Output:
+
+~~~text
+25
+~~~
+
+Unlike eligible static class methods, interface static methods are not inherited by implementing classes or extending interfaces.
+
+Call them through the interface that declares them.
+
+### Private methods in interfaces
+
+Private interface methods can help reuse implementation logic among other methods defined in that interface.
+
+~~~java filename=LoggerDemo.java
+interface Logger {
+
+    default void info(String message) {
+
+        print("INFO", message);
+    }
+
+    default void error(String message) {
+
+        print("ERROR", message);
+    }
+
+    private void print(String level, String message) {
+
+        System.out.println(
+            "[" + level + "] " + message
+        );
+    }
+}
+
+class ApplicationLogger implements Logger {
+
+}
+
+public class LoggerDemo {
+
+    public static void main(String[] args) {
+
+        Logger logger = new ApplicationLogger();
+
+        logger.info("Application started");
+        logger.error("Invalid request");
+    }
+}
+~~~
+
+<Download id="logger-demo" />
+
+Output:
+
+~~~text
+[INFO] Application started
+[ERROR] Invalid request
+~~~
+
+The private method is an internal implementation detail of Logger.
+
+The caller cannot directly invoke `print()`.
+
+### Interface method summary
+
+| Method type | Has body? | Inherited by implementing class? | Can be overridden? |
+| --- | --- | --- | --- |
+| Abstract | No | As an applicable contract | Implemented or overridden |
+| Default | Yes | Where applicable | Yes |
+| Static | Yes | No | No |
+| Private | Yes | No | No |
+| Private static | Yes | No | No |
+
+These capabilities are supported by our Java 17 baseline. [Chapter 9. Interfaces](https://docs.oracle.com/javase/specs/jls/se17/html/jls-9.html)
+
+#### 3.18.5 Multiple inheritance using interfaces
+
+Java does not permit a class to extend multiple classes.
+
+However, a class can implement multiple interfaces.
+
+~~~java
+interface Camera {
+
+    void takePhoto();
+}
+
+interface MusicPlayer {
+
+    void playMusic();
+}
+interface Phone {
+
+    void makeCall();
+}
+
+class Smartphone
+        implements Camera, MusicPlayer, Phone {
+
+    @Override
+    public void takePhoto() {
+
+        System.out.println("Taking photo");
+    }
+
+    @Override
+    public void playMusic() {
+
+        System.out.println("Playing music");
+    }
+
+    @Override
+    public void makeCall() {
+
+        System.out.println("Making call");
+    }
+}
+~~~
+
+<OopFigure id="smartphone" />
+
+A Smartphone object can be used through any of its supported interface types.
+
+~~~java
+Camera camera = new Smartphone();
+
+camera.takePhoto();
+~~~
+
+Or:
+
+~~~java
+Phone phone = new Smartphone();
+
+phone.makeCall();
+~~~
+
+This allows different parts of an application to depend only on the operations they actually need.
+
+#### 3.18.6 Interfaces extending interfaces
+
+An interface can extend one or more interfaces.
+
+~~~java
+interface Camera {
+
+    void takePhoto();
+}
+
+interface GPS {
+
+    void getLocation();
+}
+
+interface SmartDevice extends Camera, GPS {
+
+    void connectToInternet();
+}
+~~~
+
+An implementing concrete class must satisfy the outstanding abstract operations from the combined contract.
+
+~~~java
+class Mobile implements SmartDevice {
+
+    public void takePhoto() {
+    }
+    public void getLocation() {
+    }
+
+    public void connectToInternet() {
+    }
+}
+~~~
+
+### extends vs implements
+
+| Relationship | Keyword |
+| --- | --- |
+| Class to class | extends |
+| Class to interface | implements |
+| Interface to interface | extends |
+| Interface to class | Not allowed |
+
+A class can combine both:
+
+~~~java
+class Smartphone
+    extends ElectronicDevice
+    implements Camera, GPS {
+
+}
+~~~
+
+#### 3.18.7 Diamond problem with default methods
+
+Your notes explain that interfaces avoid the diamond problem because their methods are abstract.
+
+That explanation applies to the simple abstract-method example in your PDF, but modern default methods can introduce implementation conflicts.
+
+Consider:
+
+~~~java
+interface A {
+
+    default void show() {
+        System.out.println("A");
+    }
+}
+
+interface B {
+
+    default void show() {
+
+        System.out.println("B");
+    }
+}
+~~~
+
+Now:
+
+~~~java
+class C implements A, B {
+
+}
+~~~
+
+This fails because C receives two conflicting unrelated default implementations of
+
+`show()`.
+
+### How can we resolve it?
+
+Provide an explicit override.
+
+~~~java
+class C implements A, B {
+
+    @Override
+    public void show() {
+
+        System.out.println("C");
+    }
+}
+~~~
+
+Or explicitly invoke one interface's default implementation.
+
+~~~java
+class C implements A, B {
+
+    @Override
+    public void show() {
+        A.super.show();
+    }
+}
+~~~
+
+We can even combine both:
+
+~~~java
+class C implements A, B {
+
+    @Override
+    public void show() {
+
+        A.super.show();
+
+        B.super.show();
+    }
+}
+~~~
+
+<JavaOop id="default-method-conflict" />
+
+### Default-method resolution rules
+
+A useful mental model for common cases is:
+
+1. An applicable concrete superclass implementation takes precedence over an interface default.
+
+2. A more specific interface implementation can take precedence over a less specific one.
+
+3. Conflicting unrelated defaults require explicit resolution.
+
+4. An abstract superclass method can require implementation rather than being automatically satisfied by an interface default.
+
+These rules allow multiple interface inheritance while resolving ambiguities explicitly.
+
+#### 3.18.8 Functional interfaces
+
+A functional interface has one effective abstract method under Java's functional- interface rules.
+
+~~~java
+@FunctionalInterface
+interface Calculator {
+
+    int calculate(int a, int b);
+}
+~~~
+
+Traditional implementation:
+
+~~~java
+class Addition implements Calculator {
+
+    @Override
+    public int calculate(int a, int b) {
+
+        return a + b;
+    }
+}
+~~~
+
+Java 8 lambda implementation:
+
+~~~java
+Calculator addition = (a, b) -> a + b;
+
+System.out.println(addition.calculate(10, 20));
+~~~
+
+Output:
+
+~~~text
+30
+~~~
+
+Default, static and private methods do not necessarily prevent an interface from being functional.
+
+We will study lambdas, method references and built-in functional interfaces in Chapter 8.
+
+#### 3.18.9 Marker interfaces
+
+A marker interface traditionally declares no methods and is used to indicate a capability or classification.
+
+Examples include:
+
+~~~java
+java.io.Serializable
+~~~
+
+and:
+
+~~~java
+java.lang.Cloneable
+~~~
+
+They convey information that may be interpreted by the runtime or library APIs.
+
+#### 3.18.10 Can interfaces have constructors?
+
+No.
+
+Interfaces do not define the ordinary instance-construction process of classes.
+
+~~~java
+interface Demo {
+    // Demo() {} // Invalid
+}
+~~~
+
+However, we can declare an interface reference:
+
+~~~java
+Payment payment = new UPIPayment();
+~~~
+
+The object is created through the implementing class's constructor.
+
+An anonymous implementing class can also be created:
+
+~~~java
+Payment payment = new Payment() {
+
+    @Override
+    public void pay(int amount) {
+
+        System.out.println("Custom payment");
+    }
+};
+~~~
+
+This creates an instance of an anonymous class implementing Payment, not an instance of the interface itself.
+
+#### 3.18.11 Abstract class vs interface
+
+This is one of the most frequently asked Java interview questions.
+
+| Feature | Abstract class | Interface |
+| --- | --- | --- |
+| Keyword | abstract class | interface |
+| Direct instantiation | Not allowed | Not allowed |
+| Constructors | Yes | No |
+| Instance fields | Yes | No ordinary instance fields |
+| Mutable instance state | Supported | Not directly declared |
+| Constants | Supported | Fields are public static final |
+| Abstract methods | Supported | Supported |
+| Concrete methods | Supported | Default, static and private methods |
+| Method visibility | Applicable class visibility levels | Public contract methods; private helpers supported |
+| Inheritance | One direct superclass | Multiple superinterfaces |
+| Main purpose | Shared base structure and implementation | Common behavioral contract |
+
+### When should you use each?
+
+<OopFigure id="abstract-or-interface" />
+
+You can also use both together.
+
+~~~java
+interface Payment {
+
+    void pay(int amount);
+}
+
+abstract class BasePayment implements Payment {
+
+    protected void validate(int amount) {
+
+        if (amount <= 0) {
+
+            throw new IllegalArgumentException();
+        }
+    }
+}
+
+class UPIPayment extends BasePayment {
+
+    @Override
+    public void pay(int amount) {
+
+        validate(amount);
+
+        System.out.println("UPI payment");
+    }
+}
+~~~
+
+Here:
+
+Payment establishes the contract.
+
+BasePayment provides common validation.
+
+UPIPayment provides the specialized implementation.
+
+This combination is common in framework and library design.

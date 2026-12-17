@@ -1,0 +1,43 @@
+These terms are related but not identical.
+
+#### 9.2.1 Concurrency
+
+Concurrency means that multiple tasks can make progress during overlapping periods.
+
+Even a computer with one CPU core can support concurrent execution by switching between tasks.
+
+Imagine a print-shop employee handling two customers:
+
+The employee accepts a file from Customer A, starts its download, helps Customer B while the download progresses, and then returns to Customer A.
+
+The employee does not need to perform two CPU-like activities at exactly the same instant for the overall tasks to overlap.
+
+#### 9.2.2 Parallelism
+
+Parallelism means that multiple operations actually execute simultaneously.
+
+Two CPU cores may independently execute two computation tasks at the same time.
+
+| Scenario | Illustrative execution | What it shows |
+| --- | --- | --- |
+| Concurrency on one core | Core 1: A → B → A → B → A → B | Tasks make overlapping progress by taking turns. |
+| Parallelism on two cores | Core 1: A → A → A; Core 2: B → B → B | Tasks execute simultaneously across cores. |
+
+The comparison assumes equal-sized CPU-work slices. The working scheduling lab below uses a predefined teaching schedule; real CPU scheduling is more complex and includes overhead.
+
+#### 9.2.3 Why use concurrency?
+
+| Benefit | Example |
+| --- | --- |
+| Responsiveness | A graphical interface remains responsive during file downloads. |
+| Throughput | A server handles multiple requests during overlapping periods. |
+| Resource utilization | Other work proceeds while one task waits for I/O. |
+| Parallel computation | CPU-intensive work is divided among available cores. |
+
+However, excessive concurrency can increase memory usage, context switching, lock contention and application complexity.
+
+More threads do not automatically mean more performance.
+
+## Interactive experiment
+
+<JavaNextLab chapter={9} id="cpu-scheduling" />

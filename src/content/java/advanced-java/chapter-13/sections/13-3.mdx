@@ -1,0 +1,58 @@
+### Turn an ordinary class into a mapped entity
+
+Our first Student has an ID and a name. An **entity** is an object whose persistent identity matters: two references can represent Student 101 even if the student’s name changes. The ID identifies the student; the name is mutable information about that student.
+
+```java
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "students")
+public class Student {
+    @Id
+    private Long id;
+
+    @Column(nullable = false, length = 100)
+    private String name;
+
+    protected Student() {}
+
+    public Student(Long id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+
+    public Long getId() { return id; }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+}
+```
+
+The source uses a singular `student` table and a manually assigned `int` ID. That mapping is valid. Our evolving application uses the existing plural `students` table and `Long` keys. This is a documented adaptation, not a claim that the source had these exact names.
+
+`@Entity` registers the class as a persistent type when the bootstrap includes it. `@Table` chooses its table. `@Id` identifies its key. `@Column` supplies column mapping information. A Java `new Student(...)` still creates only a Java object; annotations alone do not execute SQL.
+
+The protected no-argument constructor allows the provider to instantiate the entity. Keep entities suitable for the provider’s loading mechanism; final entity classes and final accessors can restrict proxy-based lazy loading. Use a normal class here rather than treating a record as a standard mutable entity.
+
+### Field access and property access
+
+Because `@Id` is on the field, this example uses **field access**: Hibernate reads and writes persistent fields. It does not need to call our setter for every load. If `@Id` is on `getId()`, the default is property access through getters/setters. Mixing placements without an explicit `@Access` strategy is confusing and can produce incorrect mappings.
+
+```sql
+CREATE TABLE students (
+    id BIGINT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL
+);
+```
+
+This table is the relational equivalent of the first class. A constraint annotation helps schema generation and metadata; it is not a substitute for validating a submitted name. The service should reject a blank name before database work, and the database constraint remains the final shared-data guard.
+
+<JavaAdvancedLab chapter={13} id="mapping" />
+
+### Values that should stay in memory
+
+`@Transient` excludes a field/property from persistence. A derived display label might combine a student’s ID and name and should be recalculated rather than stored. This annotation differs from Java’s `transient` keyword, whose serialization meaning was taught in Chapter 6. Both can affect persistence defaults, but their purposes differ. Choose explicit mapping when the intent matters.
+
+**Exercise:** explain why changing `@Table` cannot rename an existing production table by itself when automatic schema mutation is disabled. Mapping tells Hibernate what to expect; migrations change the actual schema.

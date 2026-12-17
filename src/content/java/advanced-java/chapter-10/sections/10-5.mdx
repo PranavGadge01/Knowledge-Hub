@@ -1,0 +1,98 @@
+## 10.5 · Result sets, mapping and CRUD
+
+### A ResultSet is a cursor over query results
+
+executeQuery returns a ResultSet. Picture a pointer just before the first row. Calling next() moves it to a row and returns true; when no row remains, it returns false. A normal forward-only ResultSet is read in order, one row at a time. Read a column only while the cursor is on a row.
+
+~~~java
+try (PreparedStatement statement = connection.prepareStatement(
+        "SELECT id, name, email FROM students ORDER BY id");
+     ResultSet rows = statement.executeQuery()) {
+    while (rows.next()) {
+        long id = rows.getLong("id");
+        String name = rows.getString("name");
+        String email = rows.getString("email");
+        System.out.println(id + " · " + name + " · " + email);
+    }
+}
+~~~
+
+Prefer column names in learning examples because they are readable. Column indexes start at 1 and can be slightly faster in some drivers, but column order can change and make numeric positions harder to review. Select the columns you need rather than relying on SELECT * in application code.
+
+<JavaAdvancedLab chapter={10} id="resultset-cursor" />
+
+### SQL NULL is not Java zero
+
+SQL NULL means “no value is recorded”; it is different from the number 0 and from an empty string. getInt returns primitive int, which cannot represent absence. If the database column was SQL NULL, getInt returns 0, so call wasNull() immediately after that getter when the distinction matters. A wrapper such as Integer is often useful in a mapper because it can represent both a number and absence.
+
+~~~java
+int year = rows.getInt("graduation_year");
+Integer graduationYear = rows.wasNull() ? null : year;
+~~~
+
+If the target is an object field, getObject(column, Integer.class) can express a nullable value with a driver/JDBC-version-aware conversion. Check driver support for the SQL type and desired Java type. When writing a nullable value, use setNull(index, Types.INTEGER) or setObject with an appropriate SQL type; do not assume every database infers a null parameter the same way.
+
+<JavaAdvancedLab chapter={10} id="sql-null" />
+
+### Map one row to one object
+
+The mapping is ordinary Java code. JDBC does not automatically create a Student object for a row.
+
+~~~java
+Student student = new Student(
+    rows.getLong("id"),
+    rows.getString("name"),
+    rows.getString("email"),
+    rows.getLong("department_id"));
+~~~
+
+Now the roles are visible: the database applies the query, ResultSet exposes typed column values, and our code calls a constructor. Mapping errors can come from a wrong column label, incompatible value, null handling, timezone conversion or an unexpected schema change.
+
+### CRUD in small steps
+
+For INSERT, leave the auto-generated identifier out of the SQL and ask for the generated key:
+
+~~~java
+String insert = "INSERT INTO students (name, email, department_id) VALUES (?, ?, ?)";
+try (PreparedStatement statement = connection.prepareStatement(
+        insert, Statement.RETURN_GENERATED_KEYS)) {
+    statement.setString(1, name);
+    statement.setString(2, email);
+    statement.setLong(3, departmentId);
+    int inserted = statement.executeUpdate();
+    if (inserted != 1) throw new SQLException("Expected one inserted student");
+    try (ResultSet keys = statement.getGeneratedKeys()) {
+        if (!keys.next()) throw new SQLException("Database did not return an ID");
+        long newId = keys.getLong(1);
+    }
+}
+~~~
+
+For SELECT by key, bind the ID and map the returned row. For UPDATE and DELETE, inspect the affected-row count: 1 usually means the intended student changed; 0 may mean the ID did not exist; more than 1 means a supposedly unique condition was not unique or the schema differs from what we expected.
+
+~~~java
+String update = "UPDATE students SET name = ?, email = ?, department_id = ? WHERE id = ?";
+String delete = "DELETE FROM students WHERE id = ?";
+~~~
+
+Do not treat a count of zero as automatically an error. For an idempotent delete it may be acceptable; for a profile update it may mean the student was removed by another operation. Let the service rule decide.
+
+### Metadata and large result sets
+
+ResultSetMetaData describes the columns in a result: labels, JDBC types, precision and whether a column may be nullable. DatabaseMetaData describes capabilities and schema information for the database connection. These are useful for tools, diagnostics and generic import/export code; ordinary business code should usually know its expected result shape instead of discovering it at runtime.
+
+For large result sets, do not collect an unbounded result into a List unless memory use is acceptable. Paginate with a stable order, fetch only needed columns, and close the result promptly. Driver-specific fetch size and streaming behavior need to be checked for the exact Connector/J version and URL options; a call to setFetchSize alone is not a universal guarantee that the driver streams rows without buffering.
+
+<JavaAdvancedLab chapter={10} id="sql-crud" />
+
+### Original source walkthrough and technical fixes
+
+Page 2 of the source runs an INSERT with Statement.executeUpdate, then executes SELECT * and prints the id from each row. Page 3 contains the final braces, so the original program spans physical pages 2 and 3. Its useful teaching sequence is still correct: obtain a connection, create a statement, execute SQL, read rows and close resources.
+
+<Download id="source-original" />
+
+The downloadable `source-original` folder is a faithful transcription for comparison. It preserves the fixed `JDBC` URL, `root`/`root` example values, `employees` INSERT, `SELECT *`, ID-only output, manual close calls and the explicit `Class.forName` line. The source does not include a schema, dependency version or terminal output. Its README documents the small inferred table needed to run it and labels that table as a reconstruction rather than recovered source content.
+
+We improve it in the project by using PreparedStatement for values, selecting explicit columns, mapping whole rows, asking for generated keys, validating update counts, and wrapping Connection, Statement and ResultSet in try-with-resources. We also replace manual root credentials with environment configuration and replace System.out stack traces with a controlled error boundary.
+
+Official references: [ResultSet](https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/ResultSet.html), [ResultSetMetaData](https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/ResultSetMetaData.html), and [Statement generated keys](https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/Statement.html).

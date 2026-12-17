@@ -1,0 +1,50 @@
+### Follow one Student, one operation at a time
+
+```java
+Student student = new Student(101L, "Pranav");
+```
+
+The object is **transient**: it exists in Java memory and is not managed by a persistence context. “Transient” here describes its persistence relationship, not the Java serialization keyword.
+
+```java
+session.persist(student);
+```
+
+It becomes **managed** (also called persistent). Hibernate now knows this object’s identity and tracks its changes. With our assigned ID, an INSERT may wait for flush. With generated identity keys, obtaining the ID can require earlier SQL. Do not equate managed with already committed.
+
+```java
+Student existing = session.find(Student.class, 101L);
+if (existing != null) existing.setName("Updated");
+```
+
+`find` returns the managed object for that identity or loads one from a visible row; it returns `null` if absent. A managed field change normally needs no explicit update call. Hibernate observes it during dirty checking. Hibernate native `get()` is familiar in the original notes; modern examples prefer `find()`. An uninitialized reference obtained through `getReference()` can defer loading and can fail later when missing data is accessed. It is not a guaranteed existence check.
+
+### Detached objects and merge
+
+Closing the session, calling `detach(student)` or clearing the context stops tracking those objects. They are **detached**. They still contain ordinary Java field values; editing them does not automatically schedule SQL.
+
+```java
+Student managedCopy = session.merge(detachedStudent);
+managedCopy.setName("This edit is tracked");
+```
+
+`merge` copies state into a managed instance and returns that instance. The argument does not thereby become managed. If it was a detached A, the result may be a different Java object B. A careless “merge every submitted object” approach can also overwrite fields that the form was not allowed to change. Prefer loading the row and copying validated, authorized editable fields.
+
+```java
+Student student = session.find(Student.class, id);
+if (student != null) session.remove(student);
+```
+
+`remove` marks a managed entity for deletion. The DELETE may execute at flush; successful commit makes that transaction’s removal durable. `refresh` reloads a managed object from database state, replacing local changes. `clear` detaches every managed entity, which matters after bulk operations and during large imports.
+
+| Source API wording | Modern lesson equivalent | Meaning |
+| --- | --- | --- |
+| `save(student)` | `persist(student)` | Make a new object persistent; return/ID semantics differ |
+| `get(Student.class, id)` | `find(Student.class, id)` | Identity lookup, possibly no row |
+| `delete(student)` | `remove(managedStudent)` | Mark entity for removal |
+
+These are versioned migrations, not textual replacements valid in every old program. The source’s `save/delete` examples are historical Hibernate APIs. The pinned modern project uses `persist/find/merge/remove`.
+
+<JavaAdvancedLab chapter={13} id="persist-merge" />
+
+Commit an initial row, detach A, modify A, begin a transaction, merge A into B and modify A again. Only the earlier copied state reaches B. This is why the returned reference matters.

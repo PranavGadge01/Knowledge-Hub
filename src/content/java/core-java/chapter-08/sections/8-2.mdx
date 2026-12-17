@@ -1,0 +1,176 @@
+#### 8.2.1 Why lambdas were introduced
+
+A lambda expression supplies the abstract behavior required by a compatible functional interface. Java 8 made it possible to pass a small piece of behavior without writing an entire anonymous class body.
+
+| Before Java 8 | Java 8 lambda |
+| --- | --- |
+| Create an anonymous implementation of an interface | Supply the behavior directly |
+| Write the method declaration and its body | Let the target interface supply the method contract |
+
+Both examples print <code>Task running</code> when <code>task.run()</code> is called:
+
+~~~java
+// Anonymous class
+Runnable task = new Runnable() {
+    @Override
+    public void run() {
+        System.out.println("Task running");
+    }
+};
+task.run();
+~~~
+
+~~~java
+// Lambda with a block body
+Runnable task = () -> {
+    System.out.println("Task running");
+};
+task.run();
+~~~
+
+The expression-body form is shorter:
+
+~~~java
+Runnable task = () -> System.out.println("Task running");
+~~~
+
+#### 8.2.2 Read the syntax
+
+<Flow steps={['(a, b): input parameters', '→: separates inputs from behavior', 'a + b: expression returned by the body']} />
+
+In Java source, the arrow is written <code>-&gt;</code>.
+
+| Form | Lambda expression |
+| --- | --- |
+| No parameters | <code>() -&gt; 100</code> |
+| One implicitly typed parameter | <code>x -&gt; x * x</code> |
+| Multiple parameters | <code>(a, b) -&gt; a + b</code> |
+| Explicit parameter types | <code>(int a, int b) -&gt; a + b</code> |
+| Expression body | <code>x -&gt; x + 1</code> |
+| Block body | <code>(a, b) -&gt; &#123; return a + b; &#125;</code> |
+| Void-compatible body | <code>x -&gt; System.out.println(x)</code> |
+
+Parentheses are optional for one implicitly typed parameter. A block body that must produce a result needs an appropriate <code>return</code> statement. Each expression above needs a compatible target type before it can be used.
+
+#### 8.2.3 Complete runnable example
+
+Save this complete program as <code>LambdaDemo.java</code>. The interface defines two <code>int</code> inputs and an <code>int</code> result; each lambda supplies a different operation.
+
+~~~java
+@FunctionalInterface
+interface Calculator {
+    int calculate(int a, int b);
+}
+
+public class LambdaDemo {
+    public static void main(String[] args) {
+        Calculator addition = (a, b) -> a + b;
+        Calculator subtraction = (a, b) -> a - b;
+        Calculator multiplication = (a, b) -> a * b;
+
+        System.out.println(addition.calculate(10, 5));
+        System.out.println(subtraction.calculate(10, 5));
+        System.out.println(multiplication.calculate(10, 5));
+    }
+}
+~~~
+
+~~~text
+15
+5
+50
+~~~
+
+<JavaNextLab chapter={8} id="lambda-calculator" />
+
+The lab uses the built-in <code>IntBinaryOperator</code>, whose <code>applyAsInt(int, int)</code> method provides the same two-int-to-int shape as this example's <code>Calculator.calculate(int, int)</code>. Its browser model uses integer division: <code>10 / 3</code> produces <code>3</code>, and division by zero represents <code>ArithmeticException</code>.
+
+#### 8.2.4 Target typing
+
+The target type tells the compiler which method contract the lambda must match:
+
+<Flow steps={['Calculator: target interface', 'calculate(int a, int b): required method', '(a, b) → a + b: compatible behavior', 'operation.calculate(10, 5): invokes that behavior']} />
+
+~~~java
+Calculator operation = (a, b) -> a + b;
+~~~
+
+Because <code>calculate</code> accepts two <code>int</code> values and returns an <code>int</code>, the compiler can infer the lambda parameter types. The same general lambda form can match different interfaces when the surrounding type context supplies a compatible contract.
+
+| Local declaration | Result |
+| --- | --- |
+| <code>Calculator operation = (a, b) -&gt; a + b;</code> | Valid: the declaration supplies the target type |
+| <code>var operation = (a, b) -&gt; a + b;</code> | Invalid: a standalone lambda does not establish its target interface through <code>var</code> inference |
+| <code>var operation = (Calculator) ((a, b) -&gt; a + b);</code> | Valid on Java 10+: the cast supplies the target type |
+
+<code>var</code> local-variable inference arrived in Java 10; it is not a Java 8 feature.
+
+#### 8.2.5 Internal working: a typical javac translation
+
+Lambdas are not required to be translated into traditional anonymous inner classes. A common javac/JVM strategy uses <code>invokedynamic</code> and runtime linkage through <code>LambdaMetafactory</code>:
+
+<Flow steps={['Source: lambda and target interface', 'javac: implementation method and invokedynamic site', 'Class file: bootstrap and implementation references', 'Runtime: link call site using LambdaMetafactory', 'Functional-interface instance: call calculate()']} />
+
+This is a typical implementation strategy, not a requirement that every Java compiler produce the same translation.
+
+Compile and inspect the complete example with a JDK that supports <code>--release</code>:
+
+~~~sh
+javac --release 8 LambdaDemo.java
+javap -c -p LambdaDemo
+javap -v LambdaDemo
+~~~
+
+<code>-c</code> shows bytecode, <code>-p</code> includes private methods such as applicable compiler-generated lambda implementation methods, and <code>-v</code> shows verbose information including bootstrap entries.
+
+Do not depend on lambda object identity. A runtime may reuse a non-capturing lambda instance or create an instance when needed; repeated evaluation promises neither a new object every time nor the same object every time.
+
+#### 8.2.6 Capturing local variables
+
+A lambda may use a local variable declared outside it when that variable is final or effectively final. “Effectively final” means it satisfies Java's non-reassignment rules even without an explicit <code>final</code> modifier.
+
+~~~java
+int passingMarks = 40;
+java.util.function.Predicate<Integer> passed =
+        marks -> marks >= passingMarks;
+~~~
+
+The lambda captures the local variable's value. Reassigning that local makes the capture invalid:
+
+~~~java
+int passingMarks = 40;
+java.util.function.Predicate<Integer> passed =
+        marks -> marks >= passingMarks;
+passingMarks = 50; // Does not compile: passingMarks is not effectively final.
+~~~
+
+An unchanged reference can still point to a mutable object:
+
+~~~java
+List<String> names = new ArrayList<>();
+Runnable task = () -> names.add("Amit");
+task.run();
+System.out.println(names);
+~~~
+
+~~~text
+[Amit]
+~~~
+
+<div className="diagram-grid" role="group" aria-label="Captured reference and mutable list">
+  <div className="diagram-card"><strong>Local reference: names</strong><span>Not reassigned; still identifies the same list.</span></div>
+  <div className="diagram-card"><strong>Referenced object: list</strong><span>Its contents change from empty to [Amit].</span></div>
+</div>
+
+Capturing a variable does not make the operation pure or thread-safe.
+
+#### 8.2.7 Lambda and anonymous class comparison
+
+| Aspect | Lambda | Anonymous inner class |
+| --- | --- | --- |
+| Target | Requires a compatible functional interface | Can implement an interface or extend a class |
+| Source structure | Concise implementation of behavior | Defines an anonymous class body |
+| Meaning of <code>this</code> | The enclosing instance, where available | The anonymous class instance |
+| Additional members | No ordinary class member declarations directly in the lambda body | Can declare additional fields and methods |
+| Typical compilation | Uses <code>invokedynamic</code> linkage | Generates a separate class file |
+| Captured local variables | Must be final or effectively final | Same capture restriction |

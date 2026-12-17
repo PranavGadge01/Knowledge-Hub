@@ -1,0 +1,131 @@
+Java's generic Stream type works with reference values.
+
+For example:
+
+Stream&lt;Integer&gt;
+
+Numeric processing through this type can involve boxing and unboxing between Integer and int.
+
+Java 8 introduced specialized stream types for common primitive values:
+
+| Stream type | Element type |
+| --- | --- |
+| Stream&lt;Integer&gt; | Integer references; numeric work may box and unbox |
+| IntStream | int |
+| LongStream | long |
+| DoubleStream | double |
+
+There is no separate ByteStream, ShortStream, CharStream or FloatStream.
+
+#### 8.12.1 Creating numeric streams
+
+
+
+```java
+
+ IntStream.of(10, 20, 30);
+ IntStream.range(1, 5);
+ IntStream.rangeClosed(1, 5);
+
+```
+
+Difference:
+
+```java
+
+ range(1, 5)       → 1, 2, 3, 4
+ rangeClosed(1, 5) → 1, 2, 3, 4, 5
+
+```
+
+#### 8.12.2 Converting between object and primitive streams
+
+
+
+```java
+List<Integer> numbers = Arrays.asList(10, 20, 30);
+IntStream primitive = numbers.stream().mapToInt(Integer::intValue);
+```
+
+Going back to reference values:
+
+List&lt;Integer&gt; numbers =
+
+```java
+
+ IntStream.rangeClosed(1, 5)
+ .boxed()
+ .collect(Collectors.toList());
+
+```
+
+Stream&lt;Integer&gt;
+
+Wrapper references
+
+mapToInt() boxed()
+
+IntStream
+
+Primitive int processing
+
+Using primitive streams can reduce boxing overhead, but the exact performance benefit depends on the workload and JVM optimizations.
+
+#### 8.12.3 Numeric terminal operations
+
+
+
+```java
+
+ int sum = IntStream.rangeClosed(1, 100)
+ .sum();
+
+```
+
+**Result:**
+
+5050
+
+Average, minimum and maximum:
+
+```java
+OptionalDouble average = IntStream.of(10, 20, 30).average();
+OptionalInt min = IntStream.of(10, 20, 30).min();
+OptionalInt max = IntStream.of(10, 20, 30).max();
+```
+
+Complete primitive-stream statistics program
+
+```java
+import java.util.IntSummaryStatistics;
+import java.util.stream.IntStream;
+
+public class PrimitiveStreamDemo {
+    public static void main(String[] args) {
+        IntSummaryStatistics stats = IntStream.of(85, 90, 76, 92, 88).summaryStatistics();
+        System.out.println("Count: " + stats.getCount());
+        System.out.println("Sum: " + stats.getSum());
+        System.out.println("Minimum: " + stats.getMin());
+        System.out.println("Maximum: " + stats.getMax());
+        System.out.println("Average: " + stats.getAverage());
+    }
+}
+```
+
+**Expected output:**
+
+Count: 5 Sum: 431 Minimum: 76 Maximum: 92 Average: 86.2
+
+IntSummaryStatistics uses a long sum and count, which can accommodate larger totals than a normal int sum.
+
+An empty statistics result has count and sum zero, average zero, and sentinel minimum and maximum values. Check getCount() before interpreting those extrema.
+
+Numeric overflow warning
+
+```java
+int sum = IntStream.of(Integer.MAX_VALUE, 1).sum();
+```
+
+The result wraps according to Java int arithmetic.
+
+Use an appropriate wider type or checked arithmetic when overflow must be detected.

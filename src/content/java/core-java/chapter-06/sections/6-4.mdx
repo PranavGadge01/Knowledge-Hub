@@ -1,0 +1,39 @@
+Errors represent conditions that ordinary application code is generally not expected to recover from locally.
+
+#### 6.4.1 Common Error subclasses
+
+
+
+| Error type | Meaning |
+| --- | --- |
+| OutOfMemoryError | The JVM cannot satisfy an applicable memory allocation. |
+| StackOverflowError | A thread's stack space is exhausted. |
+| NoClassDefFoundError | A required class definition is unavailable or could not be initialized. |
+| ExceptionInInitializerError | Class initialization failed with an applicable exception. |
+| AssertionError | An enabled assertion failed. |
+| LinkageError | A class linkage or binary compatibility problem occurred. |
+
+We studied StackOverflowError and OutOfMemoryError in Chapter 4.
+
+Can an Error be caught?
+
+Yes, technically.
+
+```java
+
+ try {
+ // Operation
+ } catch (Error e) {
+ // Error-specific response
+ }
+
+```
+
+But catching an Error does not make the application healthy again.
+
+For example, an application experiencing heap exhaustion may not have enough memory to safely continue allocating objects.
+
+Avoid broadly catching Throwable or Error simply to keep execution going.
+
+Appropriate infrastructure-level cleanup, diagnostics or termination policies are different from ordinary business-level recovery.
+

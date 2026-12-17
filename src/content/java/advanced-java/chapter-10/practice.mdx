@@ -1,0 +1,16 @@
+## Chapter 10 experiments
+
+The interactive labs use synthetic state in this browser. They model database concepts without opening a network connection or persisting personal data. Reset a lab to return its initial sample state.
+
+Recommended order:
+
+1. Explore tables, keys, SQL CRUD and joins.
+2. Inspect how a JDBC call moves through the driver pipeline.
+3. Compare Statement with PreparedStatement and bind hostile-looking text safely.
+4. Advance a ResultSet cursor and inspect SQL NULL behavior.
+5. Queue a batch and compare independent auto-commit statements with one transaction.
+6. Create a savepoint, simulate concurrent reads and inspect a lost update.
+7. Change pool capacity and observe available, borrowed, queued and completed requests.
+8. Use the integrated Student dashboard to combine create, search, update and delete.
+
+For each lab, predict the outcome first. Then change one input and explain which state changed, what remained unchanged, and which guarantee belongs to JDBC versus the simulated database model.

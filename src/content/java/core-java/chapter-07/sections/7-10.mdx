@@ -1,0 +1,272 @@
+TreeSet stores unique elements in sorted order.
+
+```java
+
+ Set<Integer> numbers = new TreeSet<>();
+ numbers.add(30);
+ numbers.add(10);
+ numbers.add(20);
+ numbers.add(10);
+ System.out.println(numbers);
+
+```
+
+**Output:**
+
+[10, 20, 30]
+
+#### 7.10.1 How TreeSet maintains sorting
+
+
+
+TreeSet uses a TreeMap internally.
+
+TreeMap is implemented using a red-black tree, a self-balancing binary search tree.
+
+Elements are arranged using either their natural ordering or a supplied Comparator.
+
+A binary search tree follows the applicable ordering relationship:
+
+Smaller keys belong on the left.
+
+Larger keys belong on the right.
+
+Comparison-equivalent keys occupy the same logical position.
+
+#### 7.10.2 Why balancing is necessary
+
+
+
+An ordinary binary search tree can become badly unbalanced.
+
+Suppose we insert: 10, 20, 30, 40, 50
+
+Without balancing, every new element might become the right child of the previous one.
+
+Unbalanced BST
+
+10
+
+20
+
+30
+
+40
+
+50
+
+```java
+
+ Worst-case search can require O(n) steps.
+
+```
+
+Balanced search tree
+
+30
+
+20 50
+
+10 40
+
+Balancing keeps tree height logarithmic.
+
+#### 7.10.3 Red-black tree rules
+
+
+
+A red-black tree maintains extra color information for each node.
+
+Its standard balancing invariants are:
+
+1. Each node is red or black.
+
+2. The root is black.
+
+3. Missing-child sentinel leaves are considered black.
+
+4. A red node cannot have a red child.
+
+5. Every path from a node to its descendant sentinel leaves contains the same number of black nodes. These constraints limit how badly the tree can become unbalanced.
+
+The tree may use rotations and recoloring after insertions or deletions.
+
+A red-black tree is not necessarily perfectly balanced. Its height remains O(log n).
+
+Interactive red-black insertion demonstration
+
+Insert 10, 20, 30 1/4
+
+10
+
+Insert 10. The root is black.
+
+Reset Back Next step
+
+Illustrates one specific red-black insertion case. Missing black sentinel leaves are omitted. Other insertion and deletion cases require different rotations or recoloring.
+
+#### 7.10.4 NavigableSet methods
+
+
+
+TreeSet implements NavigableSet, providing powerful nearest-element and range operations.
+
+```java
+
+ import java.util.*;
+ public class NavigableSetDemo {
+ public static void main(String[] args) {
+
+```
+
+NavigableSet&lt;Integer&gt; marks =
+
+```java
+
+ new TreeSet<>(
+ List.of(40, 60, 80, 100)
+ );
+ System.out.println(marks.first());
+ System.out.println(marks.last());
+ System.out.println(marks.lower(80));
+ System.out.println(marks.floor(80));
+ System.out.println(marks.ceiling(70));
+ System.out.println(marks.higher(80));
+ System.out.println(
+ marks.subSet(40, true, 80, true)
+ );
+ }
+ }
+
+```
+
+**Output:**
+
+40 100 60 80 80 100 [40, 60, 80]
+
+Interactive navigation explorer
+
+Search value 70
+
+70 20 40 60 80 100 70
+
+```java
+
+  lower(x)
+
+```
+
+60
+
+Strictly smaller
+
+```java
+
+            floor(x)
+
+```
+
+60
+
+Smaller or equal
+
+```java
+
+  ceiling(x)
+
+```
+
+80
+
+Greater or equal
+
+```java
+
+            higher(x)
+
+```
+
+80
+
+Strictly greater
+
+#### 7.10.5 TreeSet equality trap
+
+
+
+TreeSet determines whether an element is already present using its ordering comparison.
+
+If compareTo() or compare() returns zero, the element is treated as already present.
+
+```java
+
+ Set<String> words = new TreeSet<>(
+ Comparator.comparingInt(String::length)
+ );
+ words.add("Java");
+ words.add("Core");
+ words.add("Spring");
+ System.out.println(words);
+
+```
+
+**Output:**
+
+[Java, Spring]
+
+Java and Core have equal lengths, so the comparator considers them equivalent. If you want to retain both, add a tie-breaker:
+
+Comparator&lt;String&gt; order =
+
+```java
+
+ Comparator.comparingInt(String::length)
+ .thenComparing(
+ Comparator.naturalOrder()
+ );
+
+```
+
+For TreeSet to obey the general Set equality contract, its ordering should be consistent with equals().
+
+Set comparison
+
+Property HashSet LinkedHashSet TreeSet
+
+Duplicate elements No No No
+
+Order Unspecifie d Insertion Sorted
+
+Basic add/contains/remo ve Expected
+
+```java
+
+            O(1)
+            Expected O(1)
+            O(log n)
+
+```
+
+Null element One allowed One allowed
+
+```java
+
+            Natural ordering rejects; comparator-
+
+```
+
+dependent otherwise
+
+Internal structure Hash table Hash table with linked order Balanced tree
+
+Range queries No No Yes
+
+TreeSet's logarithmic basic-operation guarantee is part of its documented behavior. [TreeSet (Java SE 17 &amp; JDK 17)]
+
+PART IV — QUEUE AND DEQUE
+
+## Interactive experiment
+
+<JavaNextLab chapter={7} id="red-black-insertion" />
+
+<JavaNextLab chapter={7} id="navigable-set" />

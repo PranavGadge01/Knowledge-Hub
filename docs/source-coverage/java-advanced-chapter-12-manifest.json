@@ -1,0 +1,312 @@
+[
+  {
+    "file": "4(2).pdf",
+    "page": 1,
+    "description": "Other Volume 02 source, Chapter 11 request/response setup",
+    "contentTypes": "html,code",
+    "destination": "Chapter 11",
+    "treatment": "excluded from Chapter 12 content; cross-audited",
+    "verification": "Rendered page and extracted text inventoried; Chapter 11 route handles content.",
+    "notes": "HTTP/static-form background and code; Chapter 11 audit owns this range."
+  },
+  {
+    "file": "4(2).pdf",
+    "page": 2,
+    "description": "Other Volume 02 source, Chapter 11 request/response setup",
+    "contentTypes": "html,code",
+    "destination": "Chapter 11",
+    "treatment": "excluded from Chapter 12 content; cross-audited",
+    "verification": "Rendered page and extracted text inventoried; Chapter 11 route handles content.",
+    "notes": "HTTP/static-form background and code; Chapter 11 audit owns this range."
+  },
+  {
+    "file": "4(2).pdf",
+    "page": 3,
+    "description": "Other Volume 02 source, Chapter 11 request/response setup",
+    "contentTypes": "html,code",
+    "destination": "Chapter 11",
+    "treatment": "excluded from Chapter 12 content; cross-audited",
+    "verification": "Rendered page and extracted text inventoried; Chapter 11 route handles content.",
+    "notes": "HTTP/static-form background and code; Chapter 11 audit owns this range."
+  },
+  {
+    "file": "4(2).pdf",
+    "page": 4,
+    "description": "Other Volume 02 source, Chapter 11 request/response setup",
+    "contentTypes": "html,code",
+    "destination": "Chapter 11",
+    "treatment": "excluded from Chapter 12 content; cross-audited",
+    "verification": "Rendered page and extracted text inventoried; Chapter 11 route handles content.",
+    "notes": "HTTP/static-form background and code; Chapter 11 audit owns this range."
+  },
+  {
+    "file": "4(2).pdf",
+    "page": 5,
+    "description": "Other Volume 02 source, Chapter 11 servlet lifecycle",
+    "contentTypes": "diagram,code,output",
+    "destination": "Chapter 11",
+    "treatment": "excluded from Chapter 12 content; cross-audited",
+    "verification": "Rendered page and extracted text inventoried; Chapter 11 route handles content.",
+    "notes": "Servlet hierarchy and lifecycle callbacks; Chapter 11 audit owns this range."
+  },
+  {
+    "file": "4(2).pdf",
+    "page": 6,
+    "description": "Other Volume 02 source, Chapter 11 servlet lifecycle",
+    "contentTypes": "code,console",
+    "destination": "Chapter 11",
+    "treatment": "excluded from Chapter 12 content; cross-audited",
+    "verification": "Rendered page and extracted text inventoried; Chapter 11 route handles content.",
+    "notes": "init/doGet/destroy example and server console; Chapter 11 audit owns this range."
+  },
+  {
+    "file": "4(2).pdf",
+    "page": 7,
+    "description": "Other Volume 02 source, Chapter 11 servlet lifecycle",
+    "contentTypes": "console,screenshot",
+    "destination": "Chapter 11",
+    "treatment": "excluded from Chapter 12 content; cross-audited",
+    "verification": "Rendered page and extracted text inventoried; Chapter 11 route handles content.",
+    "notes": "Repeated request output and lifecycle observations; Chapter 11 audit owns this range."
+  },
+  {
+    "file": "4(2).pdf",
+    "page": 8,
+    "description": "Other Volume 02 source, Chapter 11 Tomcat",
+    "contentTypes": "table,diagram",
+    "destination": "Chapter 11",
+    "treatment": "excluded from Chapter 12 content; cross-audited",
+    "verification": "Rendered page and extracted text inventoried; Chapter 11 route handles content.",
+    "notes": "Tomcat definition and architecture; Chapter 11 audit owns this range."
+  },
+  {
+    "file": "4(2).pdf",
+    "page": 9,
+    "description": "Other Volume 02 source, Chapter 11 Tomcat",
+    "contentTypes": "diagram,code",
+    "destination": "Chapter 11",
+    "treatment": "excluded from Chapter 12 content; cross-audited",
+    "verification": "Rendered page and extracted text inventoried; Chapter 11 route handles content.",
+    "notes": "Tomcat architecture continuation; Chapter 11 audit owns this range."
+  },
+  {
+    "file": "4(2).pdf",
+    "page": 10,
+    "description": "Other Volume 02 source, Chapter 11 mappings",
+    "contentTypes": "code,table",
+    "destination": "Chapter 11",
+    "treatment": "excluded from Chapter 12 content; cross-audited",
+    "verification": "Rendered page and extracted text inventoried; Chapter 11 route handles content.",
+    "notes": "URL mappings and deployment setup; Chapter 11 audit owns this range."
+  },
+  {
+    "file": "4(2).pdf",
+    "page": 11,
+    "description": "Other Volume 02 source, Chapter 11 mappings",
+    "contentTypes": "code,diagram",
+    "destination": "Chapter 11",
+    "treatment": "excluded from Chapter 12 content; cross-audited",
+    "verification": "Rendered page and extracted text inventoried; Chapter 11 route handles content.",
+    "notes": "Mapping/configuration continuation; Chapter 11 audit owns this range."
+  },
+  {
+    "file": "4(2).pdf",
+    "page": 12,
+    "description": "Other Volume 02 source, Chapter 11 forms",
+    "contentTypes": "code,diagram",
+    "destination": "Chapter 11",
+    "treatment": "excluded from Chapter 12 content; cross-audited",
+    "verification": "Rendered page and extracted text inventoried; Chapter 11 route handles content.",
+    "notes": "Form input and request handling; Chapter 11 audit owns this range."
+  },
+  {
+    "file": "4(2).pdf",
+    "page": 13,
+    "description": "Other Volume 02 source, Chapter 11 HTTP forms",
+    "contentTypes": "code,output",
+    "destination": "Chapter 11",
+    "treatment": "excluded from Chapter 12 content; cross-audited",
+    "verification": "Rendered page and extracted text inventoried; Chapter 11 route handles content.",
+    "notes": "Request/response example; Chapter 11 audit owns this range."
+  },
+  {
+    "file": "4(2).pdf",
+    "page": 14,
+    "description": "RequestDispatcher demo landing page",
+    "contentTypes": "html,screenshot,code",
+    "destination": "Chapter 12 intro and 12.1 dispatch-flow",
+    "treatment": "preserved,reconstructed",
+    "verification": "Page render/text compared; route and target output visibly followed.",
+    "notes": "HTML/form starts a browser request to the first servlet; output shows browser teaching interface."
+  },
+  {
+    "file": "4(2).pdf",
+    "page": 15,
+    "description": "RequestDispatcher demo HTML/CSS",
+    "contentTypes": "html,css",
+    "destination": "12.1 dispatch-flow",
+    "treatment": "preserved,consolidated",
+    "verification": "Page rendered; reconstructed in simpler accessible lab.",
+    "notes": "Launcher page styles and numbered explanation; styling is illustrative, not dispatch behavior."
+  },
+  {
+    "file": "4(2).pdf",
+    "page": 16,
+    "description": "Servlet1 walkthrough entry",
+    "contentTypes": "screenshot,code",
+    "destination": "12.1 forward lesson",
+    "treatment": "preserved,reconstructed",
+    "verification": "Page render/text compared; URL observation retained.",
+    "notes": "Browser image stays at /servlet1 while Servlet1 receives request; Servlet1 code begins."
+  },
+  {
+    "file": "4(2).pdf",
+    "page": 17,
+    "description": "Servlet1 screenshot code",
+    "contentTypes": "embedded image,code,annotation",
+    "destination": "12.1 forward lesson",
+    "treatment": "preserved,corrected,reconstructed",
+    "verification": "Image inspected full-size and compared to OCR; “authentication” claim corrected since parameter read does not verify identity.",
+    "notes": "Username parameter defaults to Guest; attributes username/fromServlet/timestamp; dispatcher and forward; caller cleanup/logging."
+  },
+  {
+    "file": "4(2).pdf",
+    "page": 18,
+    "description": "Servlet2 code",
+    "contentTypes": "code,console",
+    "destination": "12.1 forward lesson",
+    "treatment": "preserved,reconstructed",
+    "verification": "Text and page render checked; all three attributes retained.",
+    "notes": "Target reads request attributes, prints diagnostics, starts dynamic response."
+  },
+  {
+    "file": "4(2).pdf",
+    "page": 19,
+    "description": "Servlet2 output continuation",
+    "contentTypes": "code,html",
+    "destination": "12.1 forward lesson",
+    "treatment": "preserved,reconstructed",
+    "verification": "Page render/text checked; integrated in forward walkthrough.",
+    "notes": "HTML generation and response content continue."
+  },
+  {
+    "file": "4(2).pdf",
+    "page": 20,
+    "description": "Servlet2 response continuation",
+    "contentTypes": "code,html",
+    "destination": "12.1 forward lesson",
+    "treatment": "preserved,reconstructed",
+    "verification": "Page render/text checked; output ownership explanation corrected.",
+    "notes": "Closing markup and resulting target response."
+  },
+  {
+    "file": "4(2).pdf",
+    "page": 21,
+    "description": "Forward console/browser output",
+    "contentTypes": "screenshot,console",
+    "destination": "12.1 forward lesson",
+    "treatment": "preserved,corrected",
+    "verification": "Visual flow checked; represented in deterministic request timeline.",
+    "notes": "Forward trace and browser output; address remains /servlet1."
+  },
+  {
+    "file": "4(2).pdf",
+    "page": 22,
+    "description": "Response commitment explanation",
+    "contentTypes": "explanation,diagram,code",
+    "destination": "12.1 response commitment",
+    "treatment": "preserved,corrected",
+    "verification": "Compared with Servlet API; caller may do non-response cleanup but should return.",
+    "notes": "Target writes/commits response; caller must not write or redirect after successful forward."
+  },
+  {
+    "file": "4(2).pdf",
+    "page": 23,
+    "description": "Commitment comparison/include transition",
+    "contentTypes": "diagram,comparison",
+    "destination": "12.1 forward and include",
+    "treatment": "preserved,corrected",
+    "verification": "Page rendered; precise ownership and header/status restrictions included.",
+    "notes": "Forward/include visuals and include section starts."
+  },
+  {
+    "file": "4(2).pdf",
+    "page": 24,
+    "description": "Include caller/header invocation",
+    "contentTypes": "code",
+    "destination": "12.1 include",
+    "treatment": "preserved,reconstructed",
+    "verification": "Method sequence checked and modeled.",
+    "notes": "Main output surrounds included header and footer resources."
+  },
+  {
+    "file": "4(2).pdf",
+    "page": 25,
+    "description": "Include code and console",
+    "contentTypes": "code,console",
+    "destination": "12.1 include",
+    "treatment": "preserved,reconstructed",
+    "verification": "Console sequence represented in prose and component.",
+    "notes": "Caller main content and include execution order."
+  },
+  {
+    "file": "4(2).pdf",
+    "page": 26,
+    "description": "Header/footer resource output",
+    "contentTypes": "code,html",
+    "destination": "12.1 include",
+    "treatment": "preserved,consolidated",
+    "verification": "Resources and response-owner behavior represented.",
+    "notes": "Header/footer content, generated date and output fragment."
+  },
+  {
+    "file": "4(2).pdf",
+    "page": 27,
+    "description": "Include browser output and comparison matrix",
+    "contentTypes": "screenshot,table",
+    "destination": "12.1 include; 12.2 navigation",
+    "treatment": "preserved,corrected",
+    "verification": "Comparison retained; default redirect status and PRG corrected.",
+    "notes": "Rendered page plus forward/include/redirect table begins."
+  },
+  {
+    "file": "4(2).pdf",
+    "page": 28,
+    "description": "Comparison matrix and hardcoded login",
+    "contentTypes": "table,code",
+    "destination": "12.2 redirect, attributes and PRG",
+    "treatment": "preserved,corrected",
+    "verification": "Matrix and useful branch retained; credentials labeled demo-only; redirect does not always mean 307.",
+    "notes": "Forward/include/redirect comparison and admin/pass123 redirect/error forward branches."
+  },
+  {
+    "file": "4(2).pdf",
+    "page": 29,
+    "description": "Login example concludes and request/session/application scopes begin",
+    "contentTypes": "code,table",
+    "destination": "12.2 login; 12.4 session; 12.5 scopes",
+    "treatment": "preserved,corrected",
+    "verification": "Scope sharing and lifetime clarified.",
+    "notes": "Login example ends; request/session/application lifetime table and example begin."
+  },
+  {
+    "file": "4(2).pdf",
+    "page": 30,
+    "description": "Scope example continues; filter and web.xml error-page examples; best practices and interview questions begin/continue",
+    "contentTypes": "code,table,configuration",
+    "destination": "12.5 scopes; 12.6 filters/errors; 12.9 and assessment",
+    "treatment": "preserved,corrected",
+    "verification": "Final printed page visually inspected; text and diagram boundaries accounted for; question topics retained in assessment.",
+    "notes": "Scope example and counter, filter code, web.xml error pages and best-practice list begins."
+  },
+  {
+    "file": "5(2).pdf",
+    "page": 1,
+    "description": "Handwritten browser/server sketch sends a name in URL to Servlet.",
+    "contentTypes": "handwritten diagram,URL example",
+    "destination": "Chapter 12 section 12.3 and tracking-methods lab",
+    "treatment": "preserved,reconstructed,clarified",
+    "verification": "embedded image opened full-size; page compared with text extraction",
+    "notes": "Explained as query parameter, not session tracking or authenticated identity."
+  }
+]

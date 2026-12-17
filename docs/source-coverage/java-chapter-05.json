@@ -1,0 +1,3891 @@
+{
+  "schemaVersion": 1,
+  "chapter": 5,
+  "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261203-1940(1).pdf",
+  "sourcePath": "sources/ChatGPT-Structure Java Notes Plan-20261203-1940(1).pdf",
+  "sha256": "f223e1b079c5bacb80ccc80c50ffbaa9b8a967cb2fd99547683a84dc65dde7c5",
+  "pdfPageCount": 316,
+  "sourceRange": [
+    154,
+    316
+  ],
+  "coveragePages": 163,
+  "pages": [
+    {
+      "page": 154,
+      "chapter": 5,
+      "description": "Conversation prompt and export activity",
+      "sections": [],
+      "destinations": [],
+      "contentTypes": [
+        "Export metadata"
+      ],
+      "treatment": [
+        "Excluded cover or conversation prompt and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 155,
+      "chapter": 5,
+      "description": "Tested generic score repository integration",
+      "sections": [],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics"
+      ],
+      "contentTypes": [
+        "Source graphics: page-155-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 156,
+      "chapter": 5,
+      "description": "String message = \"Marks: \" + marks.get(0);",
+      "sections": [],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 157,
+      "chapter": 5,
+      "description": "Expanded into numeric limits and overflow",
+      "sections": [],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 158,
+      "chapter": 5,
+      "description": "5.1 Introduction to strings",
+      "sections": [
+        "5.1"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics",
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-1"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 159,
+      "chapter": 5,
+      "description": "5.1.1 Why do we need strings?",
+      "sections": [
+        "5.1"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-1"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 160,
+      "chapter": 5,
+      "description": "5.1.2 Is String a primitive type?",
+      "sections": [
+        "5.1",
+        "5.2"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-1",
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-2"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 161,
+      "chapter": 5,
+      "description": "String b = new String(\"Java\");",
+      "sections": [
+        "5.2"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-2"
+      ],
+      "contentTypes": [
+        "Complete Java programs: StringCreationDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 162,
+      "chapter": 5,
+      "description": "5.2.2 Internal structure of String",
+      "sections": [
+        "5.2"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-2"
+      ],
+      "contentTypes": [
+        "Complete Java programs: StringCreationDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 163,
+      "chapter": 5,
+      "description": "The internal implementation changed significantly between Java 8 and Java 9.",
+      "sections": [
+        "5.2"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-2"
+      ],
+      "contentTypes": [
+        "Source graphics: page-163-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 164,
+      "chapter": 5,
+      "description": "5.3 String immutability",
+      "sections": [
+        "5.2",
+        "5.3"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-2",
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-3"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 165,
+      "chapter": 5,
+      "description": "5.3.1 Internal memory working",
+      "sections": [
+        "5.3"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-3"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 166,
+      "chapter": 5,
+      "description": "The original object may remain reachable through other references or the intern pool.",
+      "sections": [
+        "5.3"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-3"
+      ],
+      "contentTypes": [
+        "Source graphics: page-166-figure-1, page-166-figure-2",
+        "Interactive immutability"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "immutability"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 167,
+      "chapter": 5,
+      "description": "5.3.2 Why is String immutable?",
+      "sections": [
+        "5.3"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-3"
+      ],
+      "contentTypes": [
+        "Interactive immutability"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "immutability"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 168,
+      "chapter": 5,
+      "description": "5.4 String pool and intern()",
+      "sections": [
+        "5.3",
+        "5.4"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-3",
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-4"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 169,
+      "chapter": 5,
+      "description": "5.4.1 String literals vs new String()",
+      "sections": [
+        "5.4"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-4"
+      ],
+      "contentTypes": [
+        "Source graphics: page-169-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 170,
+      "chapter": 5,
+      "description": "5.4.2 How many objects does new String(\"Java\") create?",
+      "sections": [
+        "5.4"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-4"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 171,
+      "chapter": 5,
+      "description": "5.4.4 The intern() method",
+      "sections": [
+        "5.4"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-4"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 172,
+      "chapter": 5,
+      "description": "final String constant = \"Ja\";",
+      "sections": [
+        "5.4"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-4"
+      ],
+      "contentTypes": [
+        "Interactive string-identity"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "string-identity"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 173,
+      "chapter": 5,
+      "description": "5.5 String equality and comparison",
+      "sections": [
+        "5.5"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-5"
+      ],
+      "contentTypes": [
+        "Interactive string-identity"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "string-identity"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 174,
+      "chapter": 5,
+      "description": "5.5.3 Practical login example",
+      "sections": [
+        "5.5"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-5"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 175,
+      "chapter": 5,
+      "description": "5.5.5 equalsIgnoreCase()",
+      "sections": [
+        "5.5"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-5"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 176,
+      "chapter": 5,
+      "description": "5.5.7 String hashCode()",
+      "sections": [
+        "5.5"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-5"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 177,
+      "chapter": 5,
+      "description": "5.6 Important String methods",
+      "sections": [
+        "5.5",
+        "5.6"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-5",
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-6"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 178,
+      "chapter": 5,
+      "description": "5.6.2 Extracting text",
+      "sections": [
+        "5.6"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-6"
+      ],
+      "contentTypes": [
+        "Source graphics: page-178-figure-1",
+        "Interactive substring"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "substring"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 179,
+      "chapter": 5,
+      "description": "5.6.3 Searching within strings",
+      "sections": [
+        "5.6"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-6"
+      ],
+      "contentTypes": [
+        "Interactive substring"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "substring"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 180,
+      "chapter": 5,
+      "description": "5.6.4 Transforming strings",
+      "sections": [
+        "5.6"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-6"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 181,
+      "chapter": 5,
+      "description": "trim() removes leading and trailing characters whose code-unit value is at most",
+      "sections": [
+        "5.6"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-6"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 182,
+      "chapter": 5,
+      "description": "5.6.5 Case conversion and Locale",
+      "sections": [
+        "5.6"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-6"
+      ],
+      "contentTypes": [
+        "Source graphics: page-182-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 183,
+      "chapter": 5,
+      "description": "5.6.7 Joining strings",
+      "sections": [
+        "5.6"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-6"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 184,
+      "chapter": 5,
+      "description": "List.of(\"Amit\", \"Neha\", \"Rahul\");",
+      "sections": [
+        "5.6"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-6"
+      ],
+      "contentTypes": [
+        "Complete Java programs: StringMethodsDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 185,
+      "chapter": 5,
+      "description": "5.7 String concatenation and performance",
+      "sections": [
+        "5.6",
+        "5.7"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-6",
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-7"
+      ],
+      "contentTypes": [
+        "Complete Java programs: StringMethodsDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 186,
+      "chapter": 5,
+      "description": "5.7.2 How does the compiler implement concatenation?",
+      "sections": [
+        "5.7"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-7"
+      ],
+      "contentTypes": [
+        "Complete Java programs: ConcatDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 187,
+      "chapter": 5,
+      "description": "5.7.3 The problem with repeated concatenation",
+      "sections": [
+        "5.7"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-7"
+      ],
+      "contentTypes": [
+        "Source graphics: page-187-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 188,
+      "chapter": 5,
+      "description": "5.8 StringBuilder",
+      "sections": [
+        "5.7",
+        "5.8"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-7",
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-8"
+      ],
+      "contentTypes": [
+        "Interactive concatenation"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "concatenation"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 189,
+      "chapter": 5,
+      "description": "5.8.1 Internal working",
+      "sections": [
+        "5.8"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-8"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 190,
+      "chapter": 5,
+      "description": "5.8.2 Interactive StringBuilder laboratory",
+      "sections": [
+        "5.8"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-8"
+      ],
+      "contentTypes": [
+        "Source graphics: page-190-figure-1",
+        "Interactive builder"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "builder"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 191,
+      "chapter": 5,
+      "description": "5.8.3 Important StringBuilder methods",
+      "sections": [
+        "5.8"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-8"
+      ],
+      "contentTypes": [
+        "Complete Java programs: BuilderDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 192,
+      "chapter": 5,
+      "description": "5.8.4 StringBuilder equality trap",
+      "sections": [
+        "5.8"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-8"
+      ],
+      "contentTypes": [
+        "Complete Java programs: BuilderDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 193,
+      "chapter": 5,
+      "description": "5.9 StringBuffer and thread safety",
+      "sections": [
+        "5.8",
+        "5.9"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-8",
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-9"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 194,
+      "chapter": 5,
+      "description": "5.10 Unicode, UTF-16 and UTF-8",
+      "sections": [
+        "5.9",
+        "5.10"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-9",
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-10"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 195,
+      "chapter": 5,
+      "description": "5.10.2 Character vs code point vs code unit",
+      "sections": [
+        "5.10"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-10"
+      ],
+      "contentTypes": [
+        "Source graphics: page-195-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 196,
+      "chapter": 5,
+      "description": "System.out.println(text.length());",
+      "sections": [
+        "5.10"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-10"
+      ],
+      "contentTypes": [
+        "Interactive unicode"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "unicode"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 197,
+      "chapter": 5,
+      "description": "5.10.4 UTF-8 vs UTF-16",
+      "sections": [
+        "5.10"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-10"
+      ],
+      "contentTypes": [
+        "Complete Java programs: UnicodeDemo.java",
+        "Interactive unicode"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "unicode"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 198,
+      "chapter": 5,
+      "description": "text.getBytes(StandardCharsets.UTF_8);",
+      "sections": [
+        "5.10"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-10"
+      ],
+      "contentTypes": [
+        "Complete Java programs: UnicodeDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 199,
+      "chapter": 5,
+      "description": "5.10.5 Iterating over Unicode text correctly",
+      "sections": [
+        "5.10"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-10"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 200,
+      "chapter": 5,
+      "description": "5.11 Regular expressions and text formatting",
+      "sections": [
+        "5.10",
+        "5.11"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-10",
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-11"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 201,
+      "chapter": 5,
+      "description": "Digit, with Unicode behavior depending on flags",
+      "sections": [
+        "5.11"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-11"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 202,
+      "chapter": 5,
+      "description": "5.11.2 matches() vs find()",
+      "sections": [
+        "5.11"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-11"
+      ],
+      "contentTypes": [
+        "Complete Java programs: RegexDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 203,
+      "chapter": 5,
+      "description": "5.11.3 replace() vs replaceAll()",
+      "sections": [
+        "5.11"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-11"
+      ],
+      "contentTypes": [
+        "Interactive validation"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "validation"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 204,
+      "chapter": 5,
+      "description": "5.11.5 Text blocks",
+      "sections": [
+        "5.11"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-11"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 205,
+      "chapter": 5,
+      "description": "5.12 Primitives and wrapper classes",
+      "sections": [
+        "5.11",
+        "5.12"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-11",
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-12"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 206,
+      "chapter": 5,
+      "description": "5.12.2 Is Java a purely object-oriented language?",
+      "sections": [
+        "5.12"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-12"
+      ],
+      "contentTypes": [
+        "Source graphics: page-206-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 207,
+      "chapter": 5,
+      "description": "5.12.3 Why wrapper classes exist",
+      "sections": [
+        "5.12"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-12"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 208,
+      "chapter": 5,
+      "description": "5.12.4 Primitive vs wrapper comparison",
+      "sections": [
+        "5.12"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-12"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 209,
+      "chapter": 5,
+      "description": "5.13 All eight wrapper classes",
+      "sections": [
+        "5.12",
+        "5.13"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-12",
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-13"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 210,
+      "chapter": 5,
+      "description": "5.13.1 Wrapper hierarchy",
+      "sections": [
+        "5.13"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-13"
+      ],
+      "contentTypes": [
+        "Source graphics: page-210-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 211,
+      "chapter": 5,
+      "description": "5.13.2 Complete program using all wrappers",
+      "sections": [
+        "5.13"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-13"
+      ],
+      "contentTypes": [
+        "Complete Java programs: WrapperDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 212,
+      "chapter": 5,
+      "description": "5.13.3 Wrapper classes are immutable",
+      "sections": [
+        "5.13"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-13"
+      ],
+      "contentTypes": [
+        "Complete Java programs: WrapperDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 213,
+      "chapter": 5,
+      "description": "5.14 Parsing and numeric conversion",
+      "sections": [
+        "5.13",
+        "5.14"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-13",
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-14"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 214,
+      "chapter": 5,
+      "description": "5.14.2 parseInt() vs valueOf() vs toString()",
+      "sections": [
+        "5.14"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-14"
+      ],
+      "contentTypes": [
+        "Source graphics: page-214-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 215,
+      "chapter": 5,
+      "description": "5.14.3 Parsing different number systems",
+      "sections": [
+        "5.14"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-14"
+      ],
+      "contentTypes": [
+        "Complete Java programs: ConversionDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 216,
+      "chapter": 5,
+      "description": "Converting in the other direction:",
+      "sections": [
+        "5.14"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-14"
+      ],
+      "contentTypes": [
+        "Interactive parse-int"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "parse-int"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 217,
+      "chapter": 5,
+      "description": "5.14.4 Numeric limits and overflow",
+      "sections": [
+        "5.14"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-14"
+      ],
+      "contentTypes": [
+        "Interactive parse-int"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "parse-int"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 218,
+      "chapter": 5,
+      "description": "5.14.5 Other numeric conversions",
+      "sections": [
+        "5.14"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-14"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 219,
+      "chapter": 5,
+      "description": "5.14.7 Floating-point special values",
+      "sections": [
+        "5.14"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-14"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 220,
+      "chapter": 5,
+      "description": "5.15 Autoboxing and unboxing",
+      "sections": [
+        "5.14",
+        "5.15"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-14",
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-15"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 221,
+      "chapter": 5,
+      "description": "5.15.2 Unboxing",
+      "sections": [
+        "5.15"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-15"
+      ],
+      "contentTypes": [
+        "Source graphics: page-221-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 222,
+      "chapter": 5,
+      "description": "5.15.4 Boxing inside collections",
+      "sections": [
+        "5.15"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-15"
+      ],
+      "contentTypes": [
+        "Complete Java programs: BoxingCollectionDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 223,
+      "chapter": 5,
+      "description": "5.15.5 Boxing and arithmetic",
+      "sections": [
+        "5.15"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-15"
+      ],
+      "contentTypes": [
+        "Complete Java programs: BoxingCollectionDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 224,
+      "chapter": 5,
+      "description": "5.15.6 Widening and boxing rules",
+      "sections": [
+        "5.15",
+        "5.16"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-15",
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-16"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 225,
+      "chapter": 5,
+      "description": "5.16.1 Integer cache",
+      "sections": [
+        "5.16"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-16"
+      ],
+      "contentTypes": [
+        "Source graphics: page-225-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 226,
+      "chapter": 5,
+      "description": "5.16.2 Interactive Integer cache visualizer",
+      "sections": [
+        "5.16"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-16"
+      ],
+      "contentTypes": [
+        "Interactive integer-cache"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "integer-cache"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 227,
+      "chapter": 5,
+      "description": "5.16.4 Comparing wrappers and primitives",
+      "sections": [
+        "5.16"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-16"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 228,
+      "chapter": 5,
+      "description": "5.17 Null unboxing and common wrapper traps",
+      "sections": [
+        "5.16",
+        "5.17"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-16",
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-17"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 229,
+      "chapter": 5,
+      "description": "5.17.2 Nullable Boolean trap",
+      "sections": [
+        "5.17"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-17"
+      ],
+      "contentTypes": [
+        "Source graphics: page-229-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 230,
+      "chapter": 5,
+      "description": "5.17.3 Ternary operator trap",
+      "sections": [
+        "5.17"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-17"
+      ],
+      "contentTypes": [
+        "Interactive nullable"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "nullable"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 231,
+      "chapter": 5,
+      "description": "for (long i = 0; i < 1_000_000; i++) {",
+      "sections": [
+        "5.17"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-17"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [
+        "Original-notes correction table retained in the chapter"
+      ],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 232,
+      "chapter": 5,
+      "description": "5.18 Why generics exist",
+      "sections": [
+        "5.17",
+        "5.18"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-17",
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-18"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [
+        "Original-notes correction table retained in the chapter"
+      ],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 233,
+      "chapter": 5,
+      "description": "5.18.2 Solution: Generic types",
+      "sections": [
+        "5.18"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-18"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 234,
+      "chapter": 5,
+      "description": "Box<String> box = new Box<>();",
+      "sections": [
+        "5.18"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-18"
+      ],
+      "contentTypes": [
+        "Source graphics: page-234-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 235,
+      "chapter": 5,
+      "description": "5.18.3 Generic terminology",
+      "sections": [
+        "5.18",
+        "5.19"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-18",
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-19"
+      ],
+      "contentTypes": [
+        "Complete Java programs: GenericBoxDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 236,
+      "chapter": 5,
+      "description": "public class GenericBoxDemo {",
+      "sections": [
+        "5.19"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-19"
+      ],
+      "contentTypes": [
+        "Complete Java programs: GenericBoxDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 237,
+      "chapter": 5,
+      "description": "5.19.2 Multiple type parameters",
+      "sections": [
+        "5.19"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-19"
+      ],
+      "contentTypes": [
+        "Interactive generic-box"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "generic-box"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 238,
+      "chapter": 5,
+      "description": "Pair<Integer, String> student =",
+      "sections": [
+        "5.19"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-19"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 239,
+      "chapter": 5,
+      "description": "5.19.3 Generic interfaces",
+      "sections": [
+        "5.19"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-19"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 240,
+      "chapter": 5,
+      "description": "5.20 Generic methods and type inference",
+      "sections": [
+        "5.19",
+        "5.20"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-19",
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-20"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 241,
+      "chapter": 5,
+      "description": "public class GenericMethodDemo {",
+      "sections": [
+        "5.20"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-20"
+      ],
+      "contentTypes": [
+        "Complete Java programs: GenericMethodDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 242,
+      "chapter": 5,
+      "description": "5.20.2 Type inference",
+      "sections": [
+        "5.20"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-20"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 243,
+      "chapter": 5,
+      "description": "5.20.4 Generic class vs generic method",
+      "sections": [
+        "5.20"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-20"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 244,
+      "chapter": 5,
+      "description": "5.20.5 Generic constructors",
+      "sections": [
+        "5.20",
+        "5.21"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-20",
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-21"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 245,
+      "chapter": 5,
+      "description": "5.21.2 Upper-bounded type parameters",
+      "sections": [
+        "5.21"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-21"
+      ],
+      "contentTypes": [
+        "Source graphics: page-245-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 246,
+      "chapter": 5,
+      "description": "Complete bounded generic class program",
+      "sections": [
+        "5.21"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-21"
+      ],
+      "contentTypes": [
+        "Complete Java programs: BoundedDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 247,
+      "chapter": 5,
+      "description": "5.21.3 Multiple bounds",
+      "sections": [
+        "5.21"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-21"
+      ],
+      "contentTypes": [
+        "Complete Java programs: MaximumDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 248,
+      "chapter": 5,
+      "description": "5.22 Generic inheritance and invariance",
+      "sections": [
+        "5.21",
+        "5.22"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-21",
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-22"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 249,
+      "chapter": 5,
+      "description": "5.22.2 Why does Java impose this restriction?",
+      "sections": [
+        "5.22"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-22"
+      ],
+      "contentTypes": [
+        "Source graphics: page-249-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 250,
+      "chapter": 5,
+      "description": "5.22.3 Arrays behave differently",
+      "sections": [
+        "5.22"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-22"
+      ],
+      "contentTypes": [
+        "Source graphics: page-250-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 251,
+      "chapter": 5,
+      "description": "5.22.4 What generic inheritance is allowed?",
+      "sections": [
+        "5.22"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-22"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 252,
+      "chapter": 5,
+      "description": "5.23 Wildcards in Java generics",
+      "sections": [
+        "5.23"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-23"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 253,
+      "chapter": 5,
+      "description": "5.23.2 Upper-bounded wildcard — <? extends T>",
+      "sections": [
+        "5.23"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-23"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 254,
+      "chapter": 5,
+      "description": "static double sum(List<? extends Number> numbers) {",
+      "sections": [
+        "5.23"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-23"
+      ],
+      "contentTypes": [
+        "Complete Java programs: SumDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 255,
+      "chapter": 5,
+      "description": "5.23.3 Lower-bounded wildcard — <? super T>",
+      "sections": [
+        "5.23"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-23"
+      ],
+      "contentTypes": [
+        "Complete Java programs: SumDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 256,
+      "chapter": 5,
+      "description": "Use a lower-bounded wildcard.",
+      "sections": [
+        "5.23"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-23"
+      ],
+      "contentTypes": [
+        "Complete Java programs: LowerBoundDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 257,
+      "chapter": 5,
+      "description": "5.23.4 Interactive wildcard type checker",
+      "sections": [
+        "5.23"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-23"
+      ],
+      "contentTypes": [
+        "Complete Java programs: LowerBoundDemo.java",
+        "Interactive wildcards"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "wildcards"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 258,
+      "chapter": 5,
+      "description": "5.24 PECS principle and wildcard capture",
+      "sections": [
+        "5.23",
+        "5.24"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-23",
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-24"
+      ],
+      "contentTypes": [
+        "Interactive wildcards"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "wildcards"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 259,
+      "chapter": 5,
+      "description": "5.24.1 Producer Extends",
+      "sections": [
+        "5.24"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-24"
+      ],
+      "contentTypes": [
+        "Source graphics: page-259-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 260,
+      "chapter": 5,
+      "description": "5.24.3 Complete PECS copy method",
+      "sections": [
+        "5.24"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-24"
+      ],
+      "contentTypes": [
+        "Complete Java programs: PECSDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 261,
+      "chapter": 5,
+      "description": "5.24.4 Type parameter vs wildcard",
+      "sections": [
+        "5.24"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-24"
+      ],
+      "contentTypes": [
+        "Interactive pecs"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "pecs"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 262,
+      "chapter": 5,
+      "description": "5.24.5 Wildcard capture",
+      "sections": [
+        "5.24"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-24"
+      ],
+      "contentTypes": [
+        "Complete Java programs: CaptureDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 263,
+      "chapter": 5,
+      "description": "5.25 Type erasure and bridge methods",
+      "sections": [
+        "5.24",
+        "5.25"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-24",
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-25"
+      ],
+      "contentTypes": [
+        "Complete Java programs: CaptureDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 264,
+      "chapter": 5,
+      "description": "For ordinary unbounded type parameters, the erased type is Object.",
+      "sections": [
+        "5.25"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-25"
+      ],
+      "contentTypes": [
+        "Interactive erasure"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "erasure"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 265,
+      "chapter": 5,
+      "description": "5.25.2 Compiler-inserted casts",
+      "sections": [
+        "5.25"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-25"
+      ],
+      "contentTypes": [
+        "Interactive erasure"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "erasure"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 266,
+      "chapter": 5,
+      "description": "5.25.3 Are Box of String and Box of Integer different classes?",
+      "sections": [
+        "5.25"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-25"
+      ],
+      "contentTypes": [
+        "Complete Java programs: ErasureDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 267,
+      "chapter": 5,
+      "description": "5.25.4 Does Java erase all generic information?",
+      "sections": [
+        "5.25"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-25"
+      ],
+      "contentTypes": [
+        "Complete Java programs: ReflectionDemo.java",
+        "Source graphics: page-267-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 268,
+      "chapter": 5,
+      "description": "5.25.5 Bridge methods",
+      "sections": [
+        "5.25"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-25"
+      ],
+      "contentTypes": [
+        "Complete Java programs: ReflectionDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 269,
+      "chapter": 5,
+      "description": "Before erasure, the overriding relationship is valid.",
+      "sections": [
+        "5.25"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-25"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 270,
+      "chapter": 5,
+      "description": "set(Object) — generated by compiler",
+      "sections": [
+        "5.25"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-25"
+      ],
+      "contentTypes": [
+        "Source graphics: page-270-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 271,
+      "chapter": 5,
+      "description": "5.26 Generic restrictions and heap pollution",
+      "sections": [
+        "5.26"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-26"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 272,
+      "chapter": 5,
+      "description": "The erased runtime representation also does not provide sufficient information to",
+      "sections": [
+        "5.26"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-26"
+      ],
+      "contentTypes": [
+        "Complete Java programs: FactoryDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 273,
+      "chapter": 5,
+      "description": "5.26.3 Cannot use a class type parameter directly in static",
+      "sections": [
+        "5.26"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-26"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 274,
+      "chapter": 5,
+      "description": "5.26.5 instanceof and generic types",
+      "sections": [
+        "5.26"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-26"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 275,
+      "chapter": 5,
+      "description": "5.26.6 Erasure can cause method signature clashes",
+      "sections": [
+        "5.26"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-26"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 276,
+      "chapter": 5,
+      "description": "5.26.7 Generic exceptions",
+      "sections": [
+        "5.26"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-26"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 277,
+      "chapter": 5,
+      "description": "5.26.9 Heap pollution",
+      "sections": [
+        "5.26"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-26"
+      ],
+      "contentTypes": [
+        "Complete Java programs: PollutionDemo.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 278,
+      "chapter": 5,
+      "description": "5.26.10 Generic varargs and @SafeVarargs",
+      "sections": [
+        "5.26"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-26"
+      ],
+      "contentTypes": [
+        "Source graphics: page-278-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 279,
+      "chapter": 5,
+      "description": "This is a programmer assertion about the method's behavior, not a mechanism that",
+      "sections": [
+        "5.26"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-26"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 280,
+      "chapter": 5,
+      "description": "5.27 Generics in Spring Boot and Hibernate",
+      "sections": [
+        "5.27"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-27"
+      ],
+      "contentTypes": [
+        "Source graphics: page-280-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 281,
+      "chapter": 5,
+      "description": "The same response structure can be reused:",
+      "sections": [
+        "5.27"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-27"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 282,
+      "chapter": 5,
+      "description": "5.27.3 Wrapper classes in database entities",
+      "sections": [
+        "5.27"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-27"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 283,
+      "chapter": 5,
+      "description": "5.28 Integrated practical project — Student Score",
+      "sections": [
+        "5.27",
+        "5.28"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-27",
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-28"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 284,
+      "chapter": 5,
+      "description": "5.28.1 Complete runnable implementation",
+      "sections": [
+        "5.28"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-28"
+      ],
+      "contentTypes": [
+        "Complete Java programs: ScoreApp.java",
+        "Source graphics: page-284-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 285,
+      "chapter": 5,
+      "description": "record StudentScore(String name, Integer marks) {",
+      "sections": [
+        "5.28"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-28"
+      ],
+      "contentTypes": [
+        "Complete Java programs: ScoreApp.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 286,
+      "chapter": 5,
+      "description": "// 3. Convert text into a typed object",
+      "sections": [
+        "5.28"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-28"
+      ],
+      "contentTypes": [
+        "Complete Java programs: ScoreApp.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 287,
+      "chapter": 5,
+      "description": "throw new IllegalArgumentException(",
+      "sections": [
+        "5.28"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-28"
+      ],
+      "contentTypes": [
+        "Complete Java programs: ScoreApp.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 288,
+      "chapter": 5,
+      "description": "// 7. Application entry point",
+      "sections": [
+        "5.28"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-28"
+      ],
+      "contentTypes": [
+        "Complete Java programs: ScoreApp.java"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 289,
+      "chapter": 5,
+      "description": "5.28.2 Detailed code walkthrough",
+      "sections": [
+        "5.28"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-28"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 290,
+      "chapter": 5,
+      "description": "The negative split limit ensures an empty final field is not silently discarded.",
+      "sections": [
+        "5.28"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-28"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 291,
+      "chapter": 5,
+      "description": "5.28.3 Interactive student score processor",
+      "sections": [
+        "5.28"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-28"
+      ],
+      "contentTypes": [
+        "Interactive score-app"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "score-app"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [
+        "ScoreApp per-row pipeline inspector"
+      ],
+      "unavailable": [
+        "Collapsed answers and internal control states",
+        "Textarea contents were not embedded in the export; default records reconstructed from the visible valid and rejected rows and console program."
+      ]
+    },
+    {
+      "page": 292,
+      "chapter": 5,
+      "description": "5.28.4 Concepts applied",
+      "sections": [
+        "5.28"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-28"
+      ],
+      "contentTypes": [
+        "Interactive score-app"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Rebuilt static controls as a browser model"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "score-app"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 293,
+      "chapter": 5,
+      "description": "5.29 Chapter revision and assessment",
+      "sections": [
+        "5.28",
+        "5.29"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-28",
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-29"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 294,
+      "chapter": 5,
+      "description": "Creation · Immutability · String pool",
+      "sections": [
+        "5.29"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-29"
+      ],
+      "contentTypes": [
+        "Source graphics: page-294-figure-1"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Recovered local educational graphics"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 295,
+      "chapter": 5,
+      "description": "Returns canonical String reference",
+      "sections": [
+        "5.29"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-29"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 296,
+      "chapter": 5,
+      "description": "Subtype relationships do not automatically transfer to parameterized types",
+      "sections": [
+        "5.29"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-29",
+        "/library/java/core-java/strings-wrappers-and-generics?mode=practice#interview"
+      ],
+      "contentTypes": [
+        "Assessment: interview"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Preserved visible assessment material"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "interview answers"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 297,
+      "chapter": 5,
+      "description": "10. What is the difference between StringBuilder and StringBuffer?",
+      "sections": [
+        "5.29"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-29",
+        "/library/java/core-java/strings-wrappers-and-generics?mode=practice#interview"
+      ],
+      "contentTypes": [
+        "Assessment: interview"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Preserved visible assessment material"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "interview answers"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 298,
+      "chapter": 5,
+      "description": "29. Can a generic type argument be int?",
+      "sections": [
+        "5.29"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-29",
+        "/library/java/core-java/strings-wrappers-and-generics?mode=practice#interview"
+      ],
+      "contentTypes": [
+        "Assessment: interview"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Preserved visible assessment material"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "interview answers"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 299,
+      "chapter": 5,
+      "description": "Section continuation",
+      "sections": [
+        "5.29"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-29",
+        "/library/java/core-java/strings-wrappers-and-generics?mode=practice#challenges"
+      ],
+      "contentTypes": [
+        "Assessment: challenges"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Preserved visible assessment material"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "challenges answers"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 300,
+      "chapter": 5,
+      "description": "String b = new String(\"Java\");",
+      "sections": [
+        "5.29"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-29",
+        "/library/java/core-java/strings-wrappers-and-generics?mode=practice#challenges"
+      ],
+      "contentTypes": [
+        "Assessment: challenges"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Preserved visible assessment material"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "challenges answers"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 301,
+      "chapter": 5,
+      "description": "StringBuilder a = new StringBuilder(\"Java\");",
+      "sections": [
+        "5.29"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-29",
+        "/library/java/core-java/strings-wrappers-and-generics?mode=practice#challenges"
+      ],
+      "contentTypes": [
+        "Assessment: challenges"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Preserved visible assessment material"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "challenges answers"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 302,
+      "chapter": 5,
+      "description": "Wrapper and primitive comparison",
+      "sections": [
+        "5.29"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-29",
+        "/library/java/core-java/strings-wrappers-and-generics?mode=practice#challenges"
+      ],
+      "contentTypes": [
+        "Assessment: challenges"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Preserved visible assessment material"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "challenges answers"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 303,
+      "chapter": 5,
+      "description": "List<Integer> ints = new ArrayList<>();",
+      "sections": [
+        "5.29"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-29",
+        "/library/java/core-java/strings-wrappers-and-generics?mode=practice#challenges"
+      ],
+      "contentTypes": [
+        "Assessment: challenges"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Preserved visible assessment material"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "challenges answers"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 304,
+      "chapter": 5,
+      "description": "List<String> a = new ArrayList<>();",
+      "sections": [
+        "5.29"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-29",
+        "/library/java/core-java/strings-wrappers-and-generics?mode=practice#challenges",
+        "/library/java/core-java/strings-wrappers-and-generics?mode=practice#quiz"
+      ],
+      "contentTypes": [
+        "Assessment: challenges, quiz"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Preserved visible assessment material"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "challenges answers",
+        "quiz answers"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 305,
+      "chapter": 5,
+      "description": "It is an immutable reference type",
+      "sections": [
+        "5.29"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-29",
+        "/library/java/core-java/strings-wrappers-and-generics?mode=practice#quiz"
+      ],
+      "contentTypes": [
+        "Assessment: quiz"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Preserved visible assessment material"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "quiz answers"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 306,
+      "chapter": 5,
+      "description": "7. What does Java String.length() count?",
+      "sections": [
+        "5.29"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-29",
+        "/library/java/core-java/strings-wrappers-and-generics?mode=practice#quiz"
+      ],
+      "contentTypes": [
+        "Assessment: quiz"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Preserved visible assessment material"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "quiz answers"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 307,
+      "chapter": 5,
+      "description": "12. What is automatic primitive-to-wrapper conversion called?",
+      "sections": [
+        "5.29"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-29",
+        "/library/java/core-java/strings-wrappers-and-generics?mode=practice#quiz"
+      ],
+      "contentTypes": [
+        "Assessment: quiz"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Preserved visible assessment material"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "quiz answers"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 308,
+      "chapter": 5,
+      "description": "17. Can List<Integer> be directly assigned to List<Number>?",
+      "sections": [
+        "5.29"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-29",
+        "/library/java/core-java/strings-wrappers-and-generics?mode=practice#quiz"
+      ],
+      "contentTypes": [
+        "Assessment: quiz"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Preserved visible assessment material"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "quiz answers"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 309,
+      "chapter": 5,
+      "description": "22. Why are bridge methods generated?",
+      "sections": [
+        "5.29"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-29",
+        "/library/java/core-java/strings-wrappers-and-generics?mode=practice#quiz"
+      ],
+      "contentTypes": [
+        "Assessment: quiz"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Preserved visible assessment material"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [
+        "quiz answers"
+      ],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": [
+        "Collapsed answers and internal control states"
+      ]
+    },
+    {
+      "page": 310,
+      "chapter": 5,
+      "description": "Complete these exercises to strengthen your coding skills rather than relying only on",
+      "sections": [
+        "5.29"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-29",
+        "/library/java/core-java/strings-wrappers-and-generics?mode=practice#assignments"
+      ],
+      "contentTypes": [
+        "Assessment: assignments"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Preserved visible assessment material"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 311,
+      "chapter": 5,
+      "description": "Read a String and report invalid input or overflow without crashing.",
+      "sections": [
+        "5.29"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-29",
+        "/library/java/core-java/strings-wrappers-and-generics?mode=practice#assignments"
+      ],
+      "contentTypes": [
+        "Assessment: assignments"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Preserved visible assessment material"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 312,
+      "chapter": 5,
+      "description": "Compile a generic superclass and specialized subclass, then inspect the generated bridge",
+      "sections": [
+        "5.29"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-29",
+        "/library/java/core-java/strings-wrappers-and-generics?mode=practice#assignments"
+      ],
+      "contentTypes": [
+        "Assessment: assignments"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Preserved visible assessment material"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 313,
+      "chapter": 5,
+      "description": "Preserved with bytecode inspection",
+      "sections": [
+        "5.29"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-29"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 314,
+      "chapter": 5,
+      "description": "StringBuilder capacity growth from 16 to 34",
+      "sections": [
+        "5.29"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-29"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 315,
+      "chapter": 5,
+      "description": "Modern concatenation bytecode",
+      "sections": [
+        "5.29"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-29",
+        "/library/java/roadmap#chapter-6"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Consolidated availability and next-chapter preview into shared navigation"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    },
+    {
+      "page": 316,
+      "chapter": 5,
+      "description": "Chapter 6 will explain how to build Java applications that handle unexpected",
+      "sections": [
+        "5.29"
+      ],
+      "destinations": [
+        "/library/java/core-java/strings-wrappers-and-generics#section-5-29",
+        "/library/java/roadmap#chapter-6"
+      ],
+      "contentTypes": [
+        "Educational explanation and examples"
+      ],
+      "treatment": [
+        "Preserved educational material and omitted PDF exporter footers and activity metadata",
+        "Consolidated availability and next-chapter preview into shared navigation"
+      ],
+      "verification": "Source rendering and text extraction reviewed. Runtime and Java verification are recorded separately.",
+      "reconstructed": [],
+      "technicalCorrections": [],
+      "supplementaryEnhancements": [],
+      "unavailable": []
+    }
+  ]
+}

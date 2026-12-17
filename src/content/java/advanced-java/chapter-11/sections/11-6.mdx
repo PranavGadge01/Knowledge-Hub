@@ -1,0 +1,30 @@
+## A Java program that the container calls
+
+A servlet is a Java component managed by a servlet container. Its lifecycle contract lets the container initialize it, pass requests to it and destroy it. HTTP servlets specialize this contract for HTTP requests and responses. They often generate dynamic content, but they can also delegate, stream a file or return no content.
+
+Our ordinary main method is not automatically an HTTP listener. Someone must accept connections, parse messages, map URLs and call our code. Tomcat provides that infrastructure, so the servlet does not need to start its own listener or define main(). Tomcat itself is a running Java application with its own startup machinery.
+
+~~~text
+Servlet interface
+  init(ServletConfig), service(ServletRequest, ServletResponse), destroy(), ...
+       implemented by
+GenericServlet (abstract; protocol-independent)
+       extended by
+HttpServlet (abstract; HTTP method dispatch)
+       extended by
+StudentServlet (our application)
+~~~
+
+GenericServlet also implements configuration-related behavior and convenience methods. HttpServlet implements service dispatch: it examines the HTTP method and invokes doGet, doPost or another supported callback. We usually override callbacks rather than replace service() and accidentally bypass method behavior.
+
+The source hierarchy uses javax.servlet. Modern Jakarta Servlet uses jakarta.servlet. The package names changed at Jakarta EE 9. They are not interchangeable imports for one runtime. Tomcat 9 belongs to the historical javax era; this volume uses Tomcat 11 and Servlet 6.1 with Java 17.
+
+## Web server, servlet container, application server
+
+A web server accepts HTTP and serves resources. A servlet container implements the Servlet contract, including lifecycle, routing and request/response objects. An application server may supply a wider collection of Jakarta EE services. Tomcat is a web server and servlet container; it is not a full Jakarta EE Platform implementation merely because it runs Servlets and JSP. Jetty and GlassFish appear in the source as other environments, but their capabilities and versions must be checked for a real deployment.
+
+Tomcat can provide TLS connectors, sessions, configured authentication realms, thread management and optional resource pools. It does not automatically secure application logic, create a database schema, make servlet fields thread-safe or close every resource a programmer leaks.
+
+**Who creates the request objects?** The container supplies HttpServletRequest and HttpServletResponse implementations for the interaction. Your code uses their interfaces. This is the same interface/implementation separation we saw when a JDBC driver supplied a Connection implementation.
+
+**Interview corner:** why no main()? The container already owns execution and calls the servlet through lifecycle and request callbacks. This callback architecture is an early example of inversion of control.

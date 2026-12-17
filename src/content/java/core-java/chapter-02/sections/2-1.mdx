@@ -1,0 +1,100 @@
+Java programs are built from small units that the compiler can recognize. The following line is one statement to the reader. The compiler sees five tokens.
+
+~~~java
+int marks = 85;
+~~~
+
+### What are tokens?
+
+A token is a meaningful lexical unit. During **lexical analysis**, the compiler identifies tokens in the source. The grammar then determines whether those tokens form a valid declaration, expression, or other construct. Select a token to see its role in the declaration.
+
+<JavaFundamentals id="tokens" />
+
+| Token type | Examples |
+| --- | --- |
+| Keywords | `int`, `class`, `public`, `return` |
+| Identifiers | `marks`, `Student`, `calculateTotal` |
+| Literals | `85`, `3.14`, `"Java"`, `true` |
+| Operators | `+`, `-`, `=`, `==`, `&&` |
+| Separators | `;`, `,`, `.`, parentheses `()`, braces `{}`, brackets `[]` |
+
+### Keywords
+
+Reserved keywords have a designated meaning in the language. Examples include `int`, `double`, `class`, `public`, `private`, `static`, `final`, `if`, `else`, `for`, `while`, `return` and `new`. They cannot name a method or variable.
+
+~~~java
+int class = 10; // Compilation error
+~~~
+
+A contextual keyword such as `var` is recognized in designated grammar contexts. Java 17 also restricts some identifiers in particular positions. For instance, `var` can be a variable name but cannot be a type identifier. [Java 17 Language Specification `3.8–3.9](https://docs.oracle.com/javase/specs/jls/se17/html/jls-3.html#jls-3.8)
+
+### Identifiers
+
+Identifiers name classes, variables, methods, packages and other program elements. The identifiers below are `studentAge` and `totalAmount`.
+
+~~~java
+int studentAge = 21;
+double totalAmount = 1500.50;
+~~~
+
+The first code point must qualify as a Java letter. Later code points may also be Java letter-or-digit characters. Java is case-sensitive, so `studentName` and `StudentName` are different identifiers.
+
+| Candidate | Valid? | Reason |
+| --- | --- | --- |
+| `studentName` | Yes | Consists of allowed letters. |
+| `student1` | Yes | A digit is allowed after the first character. |
+| `_value` | Yes | An underscore can start a longer identifier. |
+| `$price` | Yes | A dollar sign is allowed by the language. |
+| `1student` | No | An identifier cannot start with a digit. |
+| `student-name` | No | A hyphen separates tokens. |
+| `student name` | No | A space separates tokens. |
+| `int` | No | It is a reserved keyword. |
+| `_` | No | The single underscore has been a keyword since Java 9. |
+
+Java supports Unicode identifiers, for example `café`. The source recommends ordinary English names where that improves maintainability.
+
+### Java naming conventions
+
+The original notes observe that familiar class names start with capital letters and methods use camelCase. These are widely followed naming conventions. An otherwise valid identifier need not follow the corresponding convention to compile.
+
+| Element | Convention | Example |
+| --- | --- | --- |
+| Class | PascalCase | `StudentService` |
+| Interface | PascalCase | `PaymentGateway` |
+| Variable | camelCase | `studentName` |
+| Method | camelCase | `calculateTotal()` |
+| Constant | UPPER_SNAKE_CASE | `MAX_ATTEMPTS` |
+| Package | Lowercase | `com.example.student` |
+
+### Comments in Java
+
+Comments provide information to developers and produce no executable instructions. Use a documentation comment for material processed by the `javadoc` tool.
+
+~~~java
+// Single-line comment
+
+/*
+   Multi-line comment.
+   Useful for larger explanations.
+*/
+
+/**
+ * Documentation comment.
+ * Used by the javadoc tool.
+ */
+~~~
+
+~~~java
+/**
+ * Calculates the total of two integers.
+ *
+ * @param a first integer
+ * @param b second integer
+ * @return sum of a and b
+ */
+static int add(int a, int b) {
+    return a + b;
+}
+~~~
+
+Good comments explain why a choice was made or document a method's contract. A comment that repeats an obvious instruction adds little for the reader.

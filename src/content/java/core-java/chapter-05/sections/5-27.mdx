@@ -1,0 +1,113 @@
+We have now covered enough Core Java to understand the signatures of several important framework APIs.
+
+These are previews of later chapters, not instructions to install or configure Spring yet.
+
+#### 5.27.1 Spring Data repositories
+
+Consider a future repository declaration:
+
+~~~java
+public interface StudentRepository
+        extends JpaRepository<Student, Long> {
+}
+~~~
+
+The generic parameters identify:
+
+<SourceFigure src="/assets/java/memory-and-types/page-280-figure-1.webp" description={"JpaRepository<Student, Long>; Student; Long; Identifier type; Entity type"} width={951} height={363} />
+
+Using the type information, the repository API can provide appropriately typed operations for saving Student entities and retrieving them by identifiers.
+
+Without generics, these operations would require more casting and provide weaker compile-time guarantees.
+
+#### 5.27.2 Generic REST API responses
+
+Suppose different endpoints return different kinds of data.
+
+~~~java
+class ApiResponse<T> {
+
+    private final boolean success;
+
+    private final String message;
+    private final T data;
+
+    ApiResponse(
+            boolean success,
+            String message,
+            T data) {
+
+        this.success = success;
+        this.message = message;
+        this.data = data;
+    }
+
+    public boolean isSuccess() {
+        return success;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+
+    public T getData() {
+        return data;
+    }
+}
+~~~
+
+The same response structure can be reused:
+
+~~~java
+ApiResponse<String> response =
+    new ApiResponse<>(
+        true,
+        "Request successful",
+        "Welcome"
+    );
+~~~
+
+It can also represent a list of students:
+
+~~~java
+ApiResponse<List<Student>> response;
+~~~
+
+This is an example of nested parameterized types. A suitable JSON serializer can represent the data in a structured response, depending on its configuration.
+
+#### 5.27.3 Wrapper classes in database entities
+
+Consider:
+
+~~~java
+class Student {
+
+    private Long id;
+
+    private Integer marks;
+
+    private Boolean active;
+}
+~~~
+
+These types can represent missing values.
+
+For example, an entity's generated identifier might be null before persistence. Marks may be null before the teacher enters the result.
+
+However, not every entity field should be a wrapper. Choose primitive or reference semantics according to the database constraints and business requirements.
+
+#### 5.27.4 Framework connection summary
+
+| Core Java concept | Future backend application |
+| --- | --- |
+| String immutability | API identifiers and textual data |
+| StringBuilder | Local text and report construction |
+| Unicode | International names and messages |
+| Parsing | Request parameters and configuration |
+| Wrapper classes | DTOs, entity fields and generic collections |
+| Generic interfaces | Spring Data repositories |
+| Generic return types | REST response models |
+| Bounded types | Reusable business utilities |
+| Wildcards | Flexible collection and transformation APIs |
+| Generic signature metadata | Framework reflection and serialization |
+| Type erasure | Understanding runtime generic limitations |

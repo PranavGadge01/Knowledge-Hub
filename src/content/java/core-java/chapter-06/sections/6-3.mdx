@@ -1,0 +1,128 @@
+One of Java's most distinctive features is compile-time checking of certain exception types.
+
+#### 6.3.1 Checked exceptions
+
+
+
+A checked exception is subject to Java's compile-time exception-checking rules.
+
+If an operation can throw a checked exception, the surrounding code must generally either handle it or declare it as part of its exception contract.
+
+**Example that does not compile:**
+
+```java
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class CheckedDemo {
+    public static void main(String[] args) {
+        String text = Files.readString(Path.of("notes.txt"));
+        System.out.println(text);
+    }
+}
+```
+
+`Files.readString()` declares `IOException`. This version of `main` neither catches nor declares it. The compiler may report:
+
+```text
+unreported exception IOException; must be caught or declared to be thrown
+```
+
+**Solution 1 — catch the exception:** handle the failure in this method.
+
+```java
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class CheckedDemo {
+    public static void main(String[] args) {
+        try {
+            String text = Files.readString(Path.of("notes.txt"));
+            System.out.println(text);
+        } catch (IOException e) {
+            System.out.println("Unable to read notes.txt");
+        }
+    }
+}
+```
+
+**Solution 2 — declare the exception:** make the failure part of the method's contract.
+
+```java
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class CheckedDemo {
+    public static void main(String[] args) throws IOException {
+        String text = Files.readString(Path.of("notes.txt"));
+        System.out.println(text);
+    }
+}
+```
+
+The second solution compiles. If an `IOException` occurs and is not handled elsewhere, it can terminate the main thread. Declaring an exception is not the same as handling it.
+
+#### 6.3.2 Unchecked exceptions
+
+
+
+RuntimeException and its subclasses, together with Error and its subclasses, are unchecked.
+
+The compiler does not normally require them to be caught or declared.
+
+```java
+
+ int number = Integer.parseInt("Java");
+
+```
+
+The statement compiles but throws NumberFormatException at runtime.
+
+#### Checked vs unchecked
+
+| Property | Checked | Unchecked |
+| --- | --- | --- |
+| Compile-time catch-or-declare requirement | Yes | No |
+| When thrown | During runtime execution | During runtime execution |
+| Example | `IOException` | `NullPointerException` |
+| Typical handling | Recover, translate or propagate | Fix programming defects or handle expected invalid input |
+| Can be caught? | Yes | Yes |
+| Can be declared with `throws`? | Yes | Yes |
+
+A common incorrect interview answer is:
+
+Checked exceptions occur at compile time, while unchecked exceptions occur at runtime.
+
+Both are thrown during runtime execution. The distinction is whether Java applies compile-time exception-checking requirements. [Chapter 11. Exceptions]
+
+#### 6.3.3 Common exception types
+
+| Exception | Category | Common cause |
+| --- | --- | --- |
+| `IOException` | Checked | I/O failure |
+| `FileNotFoundException` | Checked | File cannot be opened by applicable legacy APIs |
+| `NoSuchFileException` | Checked | Requested filesystem entry is missing |
+| `SQLException` | Checked | Database operation failure |
+| `ClassNotFoundException` | Checked | Requested class cannot be located |
+| `InterruptedException` | Checked | Applicable blocking operation was interrupted |
+| `ArithmeticException` | Unchecked | Invalid integer arithmetic operation |
+| `NullPointerException` | Unchecked | Operation requires a non-null object |
+| `NumberFormatException` | Unchecked | Invalid numeric text |
+| `ArrayIndexOutOfBoundsException` | Unchecked | Invalid array index |
+| `ClassCastException` | Unchecked | Incompatible runtime cast |
+| `IllegalArgumentException` | Unchecked | Invalid argument |
+| `IllegalStateException` | Unchecked | Operation is invalid in the object's current state |
+
+**Example:**
+
+```java
+int x = 10 / 0;
+```
+
+Integer division by zero throws `ArithmeticException` during execution. Because this is unchecked, the compiler does not require a catch or `throws` declaration. The interactive classifier below lets you choose other failure scenarios and inspect their type and hierarchy.
+
+## Interactive experiment
+
+<JavaNextLab chapter={6} id="exception-classifier" />

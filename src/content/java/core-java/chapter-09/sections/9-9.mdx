@@ -1,0 +1,122 @@
+ADVANCED CORE JAVA · HIGH-PRIORITY INTERVIEW TOPIC Understanding locks is not enough to understand concurrent Java programs.
+
+We must also understand when changes made by one thread become observable to another thread.
+
+This is where the Java Memory Model becomes important.
+
+#### 9.9.1 JVM memory areas vs Java Memory Model
+
+These concepts are often confused.
+
+| JVM memory areas — Chapter 4 | Java Memory Model — Chapter 9 |
+| --- | --- |
+| Describes runtime storage areas | Defines shared-memory behavior |
+| Heap, stacks, method area and PC registers | Visibility, ordering and synchronization |
+| Concerns where runtime data is represented | Concerns which writes a thread may observe |
+| Closely related to runtime architecture | Defined through Java language semantics |
+
+The Java Memory Model is not simply a diagram of stack and heap memory.
+
+It specifies the rules governing reads, writes and synchronization between threads.
+
+#### 9.9.2 Why is a memory model necessary?
+
+Modern execution involves multiple optimization layers:
+
+Compiler optimizations.
+
+JIT compilation.
+
+CPU registers.
+
+Processor caches.
+
+Hardware memory ordering.
+
+Multiple processor cores.
+
+These mechanisms can change how operations are physically performed, provided the execution respects the language's required observable behavior.
+
+Without proper synchronization, one thread is not necessarily guaranteed to observe another thread's updates as the programmer intuitively expects. Thread A / Core A
+
+Registers / cache
+
+May retain old value Thread B / Core B
+
+Registers / cache
+
+Updates value
+
+Shared memory
+
+Synchronization establishes ordering guarantees.
+
+Hardware illustration, not a literal specification of the JMM.
+
+Do not interpret this diagram to mean that Java maintains a separately specified software copy of every variable for every thread.
+
+It is an illustration of why memory visibility and optimization rules matter.
+
+#### 9.9.3 The three pillars of concurrent correctness
+
+| Property | What it protects | Example or limit |
+| --- | --- | --- |
+| Atomicity | An operation behaves indivisibly with respect to competing operations. | Ordinary count++ is not atomic; a complete update can suffer interference. |
+| Visibility | A thread observes another thread's changes under the required memory-ordering guarantees. | A shared flag needs an appropriate visibility mechanism. |
+| Ordering | Actions respect the execution and observation relationships required by Java. | Instructions may be optimized or physically reordered when Java's semantics allow it. |
+
+Correct synchronization establishes the constraints that prevent observers from seeing impermissible results.
+
+#### 9.9.4 Happens-before relationship
+
+Happens-before is a fundamental ordering relationship defined by the Java Memory Model.
+
+When an action happens-before another action, the latter is constrained to observe memory effects consistently with that ordering.
+
+It is a formal relationship, not merely a comparison of wall-clock execution times.
+
+Essential happens-before rules:
+
+| Rule | Meaning |
+| --- | --- |
+| Program order | Earlier actions in a thread are ordered before later actions in that thread's program order. |
+| Monitor | Unlocking a monitor is ordered before a subsequent acquisition of that monitor. |
+| Volatile | A write to a volatile field is ordered before a subsequent read of that same field. |
+| Thread start | Actions before start() are ordered before actions in the started thread. |
+| Thread termination | A thread's actions are ordered before another thread successfully detects its termination through join(). |
+| Transitivity | If A happens-before B, and B happens-before C, then A happens-before C. |
+
+These relationships come from the Java Language Specification. [Chapter 17. Threads and Locks]
+
+#### 9.9.5 Happens-before using join()
+
+**Expected output:**
+
+Why does this work even though result is not volatile?
+
+The worker's write happens-before the main thread continues after successfully joining the terminated worker.
+
+<Flow steps={['Main calls worker.start()', 'Worker writes result = 42', 'Worker terminates', 'Main returns from join()', 'Main reads result = 42']} />
+
+The happens-before edge runs from the worker's actions before termination to the main thread's actions after a successful join().
+
+There is no requirement to make every shared variable volatile when another suitable synchronization mechanism already establishes the necessary ordering.
+
+#### 9.9.6 Unsafe publication
+
+Consider:
+
+If one thread creates a Configuration and publishes its reference to another thread without appropriate synchronization, the receiving thread may not have the required visibility guarantees for the object's initialized state.
+
+Common safe-publication techniques include:
+
+- Publishing through a volatile reference.
+- Accessing the reference under the same lock.
+- Publishing during class initialization.
+- Using appropriate concurrent collections.
+- Passing initialized data to a newly started thread.
+- Properly constructing immutable objects with final fields and avoiding constructor escape.
+
+Do not allow this to escape from a constructor into another thread before initialization is complete.
+
+For example, starting a worker from a constructor that immediately accesses partially initialized fields can create subtle bugs.

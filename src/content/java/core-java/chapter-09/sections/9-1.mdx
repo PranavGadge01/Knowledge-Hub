@@ -1,0 +1,61 @@
+#### 9.1.1 What is a program?
+
+A program is a set of instructions stored in a file or another executable representation.
+
+For example:
+
+Before execution, Main.java is source code and Main.class is compiled bytecode.
+
+Neither is itself a running process.
+
+When we execute:
+
+the operating system starts a process running a JVM.
+
+#### 9.1.2 What is a process?
+
+A process is an executing instance of a program, together with its allocated resources.
+
+A process normally has its own virtual address space, operating-system identity, resource handles and execution context.
+
+Examples of separate processes include a browser, an IDE, a database server and a running Java application.
+
+#### 9.1.3 What is a thread?
+
+A thread is an independently schedulable execution path within a process.
+
+Every ordinary Java application begins executing its main() method on a thread commonly named main .
+
+Additional threads can execute other tasks within the same JVM process.
+
+| Scope | Private resources | Shared within that scope |
+| --- | --- | --- |
+| Browser process A | Its own address space | Its threads share its heap and process resources. |
+| Java process B | A separate address space | Its threads share its heap and process resources. |
+| One thread | Its stack and execution state | It can access objects shared with other threads in its process. |
+
+Processes communicate through explicit inter-process communication (IPC) mechanisms.
+
+| Property | Process | Thread |
+| --- | --- | --- |
+| Meaning | Running program instance | Execution path inside a process |
+| Address space | Usually isolated | Shared with threads in the same process |
+| Memory | Own process resources | Own stack and execution state; potentially shared objects |
+| Creation overhead | Generally higher | Generally lower |
+| Communication | IPC, sockets, pipes or shared memory | Shared objects and concurrency APIs |
+| Failure isolation | Generally stronger | Threads share process resources |
+| Scheduling | Managed by the runtime and OS as applicable | Platform threads are scheduled by the OS |
+
+A thread's stack is logically private to that thread, but local references on its stack may point to objects that other threads can also access.
+
+#### 9.1.4 Multitasking vs multiprocessing vs multithreading
+
+| Concept | Meaning |
+| --- | --- |
+| Multitasking | Managing progress across multiple tasks |
+| Multiprocessing | Using multiple processes or, in another common usage, multiple processors |
+| Multithreading | Multiple threads executing within a process |
+| Concurrency | Multiple tasks making overlapping progress |
+| Parallelism | Multiple tasks actually executing simultaneously |
+
+These concepts overlap. Multithreading is not exclusive to Java, and multitasking is not restricted to entirely separate programs.

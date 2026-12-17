@@ -1,0 +1,125 @@
+#### 8.8.1 What is lazy evaluation?
+
+
+
+Intermediate operations do not ordinarily begin processing the source elements merely because the pipeline has been constructed. Consider:
+
+<Flow steps={['Construct the source and intermediate stages', 'No source elements are processed yet', 'A terminal operation starts traversal', 'Elements pass through the stages as needed']} />
+
+```java
+import java.util.Arrays;
+import java.util.stream.Stream;
+
+public class LazyStreamDemo {
+    public static void main(String[] args) {
+        Stream<Integer> pipeline = Arrays.asList(1, 2, 3, 4)
+            .stream()
+            .filter(n -> {
+                System.out.println("Checking " + n);
+                return n % 2 == 0;
+            });
+
+        System.out.println("Pipeline created");
+        pipeline.forEach(System.out::println);
+    }
+}
+```
+
+Creating the pipeline and printing the message does not invoke the filter. The terminal `forEach` call starts traversal, producing this sequential output:
+
+```text
+Pipeline created
+Checking 1
+Checking 2
+2
+Checking 3
+Checking 4
+4
+```
+
+The terminal operation initiates traversal.
+
+#### 8.8.2 Internal execution — operation fusion
+
+
+
+A common misunderstanding is that every intermediate operation necessarily creates a new complete temporary collection. Consider:
+
+```java
+Arrays.asList(1, 2, 3, 4).stream()
+    .filter(n -> n % 2 == 0)
+    .map(n -> n * 10)
+    .findFirst();
+```
+
+With a sequential ordered source containing 1, 2, 3 and 4, the first element can be checked and discarded immediately.
+
+The second element passes the filter, is transformed into 20, and satisfies findFirst().
+
+There is no need to process the remaining elements in this example.
+
+| Source element | filter(even) | map(x * 10) | findFirst() |
+| --- | --- | --- | --- |
+| 1 | Rejected | Not reached | Keep searching |
+| 2 | Accepted | Produces 20 | Returns 20 and stops |
+| 3 | Not processed | Not processed | Already completed |
+| 4 | Not processed | Not processed | Already completed |
+
+Sequential short-circuit execution for an ordered source. The intermediate columns describe the logical element trace; they are not claims that Java materializes temporary collections.
+
+This is one reason stream pipelines can be efficient without requiring a separate collection for every transformation.
+
+However, stateful operations such as sorted() can require buffering significant amounts of data.
+
+#### 8.8.3 How streams work in OpenJDK
+
+<details className="technical-details">
+<summary>Inspect the pipeline stages</summary>
+
+A simplified implementation model contains the following components:
+
+| Component | Responsibility |
+| --- | --- |
+| Source Spliterator | Traverses and potentially partitions source elements |
+| Pipeline stages | Represent the intermediate operation chain |
+| Operation flags | Track properties such as ordering, known size and distinctness |
+| Sink chain | Passes elements through applicable transformations |
+| Terminal operation | Drives evaluation and produces the result |
+| Parallel tasks | Partition and combine work when parallel execution is used |
+
+OpenJDK implementations commonly use internal classes such as AbstractPipeline and ReferencePipeline.
+
+Conceptually, filter() wraps the downstream operation with a predicate check. map() wraps it with a transformation. The terminal operation causes applicable source traversal.
+
+The Stream API specifies observable behavior rather than requiring every implementation to use these internal class names.
+
+</details>
+
+#### 8.8.4 Lazy evaluation does not guarantee every lambda executes
+
+This is an advanced but important distinction.
+
+```java
+
+ long size = Arrays.asList(1, 2, 3)
+ .stream()
+ .peek(System.out::println)
+ .count();
+
+```
+
+The runtime may determine the exact count directly from the source without traversing every element.
+
+Consequently, the peek() action may not execute.
+
+Do not depend on intermediate-operation side effects for essential application behavior.
+
+Java's stream contracts permit suitable optimizations, including eliminating processing stages that cannot affect the required result. [java.util.stream (Java SE 17 &amp; JDK 17); Stream (Java SE 17 &amp; JDK 17)]
+
+#### 8.8.5 Step through the pipeline
+
+Select a terminal operation, then use Next step to follow the current Java line, source element and terminal result together. The findFirst case stops after the first accepted value; collect continues through this finite source.
+
+<JavaNextLab chapter={8} id="stream-execution" />
+
+The trace is a predefined sequential teaching model. Actual implementation optimizations and parallel evaluation can change internal execution. No arbitrary Java runs in the browser.

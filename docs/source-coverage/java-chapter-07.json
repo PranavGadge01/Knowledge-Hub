@@ -1,0 +1,2198 @@
+{
+  "source": "ChatGPT-Structure Java Notes Plan-20261203-2107.pdf",
+  "sha256": "7b924e4982091f4cfb19c60f1060cbba300218a81304a589b7b6b959605fdc9d",
+  "pages": [
+    {
+      "sourcePage": 147,
+      "sections": [],
+      "destination": "source coverage report (chapter front matter or transition)",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 148,
+      "sections": [],
+      "destination": "source coverage report (chapter front matter or transition)",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 149,
+      "sections": [],
+      "destination": "source coverage report (chapter front matter or transition)",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 150,
+      "sections": [],
+      "destination": "source coverage report (chapter front matter or transition)",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 151,
+      "sections": [
+        {
+          "section": "7.1",
+          "destination": "chapter-07/sections/7-1.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-1.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 152,
+      "sections": [
+        {
+          "section": "7.1",
+          "destination": "chapter-07/sections/7-1.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-1.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 153,
+      "sections": [
+        {
+          "section": "7.1",
+          "destination": "chapter-07/sections/7-1.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-1.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 154,
+      "sections": [
+        {
+          "section": "7.2",
+          "destination": "chapter-07/sections/7-2.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-2.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 155,
+      "sections": [
+        {
+          "section": "7.2",
+          "destination": "chapter-07/sections/7-2.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-2.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 156,
+      "sections": [
+        {
+          "section": "7.2",
+          "destination": "chapter-07/sections/7-2.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-2.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 157,
+      "sections": [
+        {
+          "section": "7.2",
+          "destination": "chapter-07/sections/7-2.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-2.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 158,
+      "sections": [
+        {
+          "section": "7.3",
+          "destination": "chapter-07/sections/7-3.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-3.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 159,
+      "sections": [
+        {
+          "section": "7.3",
+          "destination": "chapter-07/sections/7-3.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-3.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 160,
+      "sections": [
+        {
+          "section": "7.4",
+          "destination": "chapter-07/sections/7-4.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-4.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 161,
+      "sections": [
+        {
+          "section": "7.4",
+          "destination": "chapter-07/sections/7-4.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-4.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 162,
+      "sections": [
+        {
+          "section": "7.5",
+          "destination": "chapter-07/sections/7-5.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-5.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 163,
+      "sections": [
+        {
+          "section": "7.5",
+          "destination": "chapter-07/sections/7-5.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-5.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 164,
+      "sections": [
+        {
+          "section": "7.5",
+          "destination": "chapter-07/sections/7-5.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-5.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 165,
+      "sections": [
+        {
+          "section": "7.5",
+          "destination": "chapter-07/sections/7-5.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-5.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 166,
+      "sections": [
+        {
+          "section": "7.5",
+          "destination": "chapter-07/sections/7-5.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-5.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 167,
+      "sections": [
+        {
+          "section": "7.5",
+          "destination": "chapter-07/sections/7-5.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-5.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 168,
+      "sections": [
+        {
+          "section": "7.5",
+          "destination": "chapter-07/sections/7-5.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-5.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 169,
+      "sections": [
+        {
+          "section": "7.6",
+          "destination": "chapter-07/sections/7-6.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-6.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 170,
+      "sections": [
+        {
+          "section": "7.6",
+          "destination": "chapter-07/sections/7-6.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-6.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 171,
+      "sections": [
+        {
+          "section": "7.6",
+          "destination": "chapter-07/sections/7-6.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-6.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 172,
+      "sections": [
+        {
+          "section": "7.6",
+          "destination": "chapter-07/sections/7-6.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-6.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 173,
+      "sections": [
+        {
+          "section": "7.7",
+          "destination": "chapter-07/sections/7-7.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-7.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 174,
+      "sections": [
+        {
+          "section": "7.7",
+          "destination": "chapter-07/sections/7-7.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-7.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 175,
+      "sections": [
+        {
+          "section": "7.7",
+          "destination": "chapter-07/sections/7-7.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-7.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 176,
+      "sections": [
+        {
+          "section": "7.8",
+          "destination": "chapter-07/sections/7-8.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-8.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 177,
+      "sections": [
+        {
+          "section": "7.8",
+          "destination": "chapter-07/sections/7-8.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-8.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 178,
+      "sections": [
+        {
+          "section": "7.8",
+          "destination": "chapter-07/sections/7-8.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-8.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 179,
+      "sections": [
+        {
+          "section": "7.8",
+          "destination": "chapter-07/sections/7-8.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-8.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 180,
+      "sections": [
+        {
+          "section": "7.8",
+          "destination": "chapter-07/sections/7-8.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-8.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 181,
+      "sections": [
+        {
+          "section": "7.9",
+          "destination": "chapter-07/sections/7-9.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-9.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 182,
+      "sections": [
+        {
+          "section": "7.9",
+          "destination": "chapter-07/sections/7-9.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-9.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 183,
+      "sections": [
+        {
+          "section": "7.10",
+          "destination": "chapter-07/sections/7-10.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-10.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 184,
+      "sections": [
+        {
+          "section": "7.10",
+          "destination": "chapter-07/sections/7-10.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-10.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 185,
+      "sections": [
+        {
+          "section": "7.10",
+          "destination": "chapter-07/sections/7-10.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-10.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 186,
+      "sections": [
+        {
+          "section": "7.10",
+          "destination": "chapter-07/sections/7-10.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-10.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 187,
+      "sections": [
+        {
+          "section": "7.10",
+          "destination": "chapter-07/sections/7-10.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-10.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 188,
+      "sections": [
+        {
+          "section": "7.11",
+          "destination": "chapter-07/sections/7-11.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-11.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 189,
+      "sections": [
+        {
+          "section": "7.11",
+          "destination": "chapter-07/sections/7-11.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-11.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 190,
+      "sections": [
+        {
+          "section": "7.12",
+          "destination": "chapter-07/sections/7-12.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-12.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 191,
+      "sections": [
+        {
+          "section": "7.12",
+          "destination": "chapter-07/sections/7-12.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-12.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 192,
+      "sections": [
+        {
+          "section": "7.12",
+          "destination": "chapter-07/sections/7-12.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-12.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 193,
+      "sections": [
+        {
+          "section": "7.12",
+          "destination": "chapter-07/sections/7-12.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-12.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 194,
+      "sections": [
+        {
+          "section": "7.13",
+          "destination": "chapter-07/sections/7-13.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-13.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 195,
+      "sections": [
+        {
+          "section": "7.13",
+          "destination": "chapter-07/sections/7-13.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-13.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 196,
+      "sections": [
+        {
+          "section": "7.13",
+          "destination": "chapter-07/sections/7-13.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-13.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 197,
+      "sections": [
+        {
+          "section": "7.13",
+          "destination": "chapter-07/sections/7-13.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-13.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 198,
+      "sections": [
+        {
+          "section": "7.13",
+          "destination": "chapter-07/sections/7-13.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-13.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 199,
+      "sections": [
+        {
+          "section": "7.13",
+          "destination": "chapter-07/sections/7-13.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-13.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 200,
+      "sections": [
+        {
+          "section": "7.14",
+          "destination": "chapter-07/sections/7-14.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-14.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 201,
+      "sections": [
+        {
+          "section": "7.14",
+          "destination": "chapter-07/sections/7-14.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-14.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 202,
+      "sections": [
+        {
+          "section": "7.14",
+          "destination": "chapter-07/sections/7-14.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-14.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 203,
+      "sections": [
+        {
+          "section": "7.14",
+          "destination": "chapter-07/sections/7-14.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-14.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 204,
+      "sections": [
+        {
+          "section": "7.14",
+          "destination": "chapter-07/sections/7-14.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-14.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 205,
+      "sections": [
+        {
+          "section": "7.15",
+          "destination": "chapter-07/sections/7-15.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-15.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 206,
+      "sections": [
+        {
+          "section": "7.15",
+          "destination": "chapter-07/sections/7-15.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-15.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 207,
+      "sections": [
+        {
+          "section": "7.15",
+          "destination": "chapter-07/sections/7-15.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-15.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 208,
+      "sections": [
+        {
+          "section": "7.15",
+          "destination": "chapter-07/sections/7-15.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-15.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 209,
+      "sections": [
+        {
+          "section": "7.15",
+          "destination": "chapter-07/sections/7-15.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-15.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 210,
+      "sections": [
+        {
+          "section": "7.15",
+          "destination": "chapter-07/sections/7-15.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-15.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 211,
+      "sections": [
+        {
+          "section": "7.15",
+          "destination": "chapter-07/sections/7-15.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-15.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 212,
+      "sections": [
+        {
+          "section": "7.15",
+          "destination": "chapter-07/sections/7-15.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-15.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 213,
+      "sections": [
+        {
+          "section": "7.15",
+          "destination": "chapter-07/sections/7-15.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-15.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 214,
+      "sections": [
+        {
+          "section": "7.15",
+          "destination": "chapter-07/sections/7-15.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-15.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 215,
+      "sections": [
+        {
+          "section": "7.15",
+          "destination": "chapter-07/sections/7-15.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-15.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 216,
+      "sections": [
+        {
+          "section": "7.16",
+          "destination": "chapter-07/sections/7-16.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-16.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 217,
+      "sections": [
+        {
+          "section": "7.16",
+          "destination": "chapter-07/sections/7-16.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-16.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 218,
+      "sections": [
+        {
+          "section": "7.16",
+          "destination": "chapter-07/sections/7-16.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-16.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 219,
+      "sections": [
+        {
+          "section": "7.16",
+          "destination": "chapter-07/sections/7-16.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-16.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 220,
+      "sections": [
+        {
+          "section": "7.16",
+          "destination": "chapter-07/sections/7-16.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-16.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 221,
+      "sections": [
+        {
+          "section": "7.16",
+          "destination": "chapter-07/sections/7-16.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-16.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 222,
+      "sections": [
+        {
+          "section": "7.16",
+          "destination": "chapter-07/sections/7-16.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-16.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 223,
+      "sections": [
+        {
+          "section": "7.17",
+          "destination": "chapter-07/sections/7-17.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-17.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 224,
+      "sections": [
+        {
+          "section": "7.17",
+          "destination": "chapter-07/sections/7-17.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-17.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 225,
+      "sections": [
+        {
+          "section": "7.17",
+          "destination": "chapter-07/sections/7-17.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-17.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 226,
+      "sections": [
+        {
+          "section": "7.17",
+          "destination": "chapter-07/sections/7-17.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-17.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 227,
+      "sections": [
+        {
+          "section": "7.18",
+          "destination": "chapter-07/sections/7-18.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-18.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 228,
+      "sections": [
+        {
+          "section": "7.18",
+          "destination": "chapter-07/sections/7-18.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-18.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 229,
+      "sections": [
+        {
+          "section": "7.18",
+          "destination": "chapter-07/sections/7-18.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-18.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 230,
+      "sections": [
+        {
+          "section": "7.19",
+          "destination": "chapter-07/sections/7-19.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-19.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 231,
+      "sections": [
+        {
+          "section": "7.19",
+          "destination": "chapter-07/sections/7-19.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-19.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 232,
+      "sections": [
+        {
+          "section": "7.19",
+          "destination": "chapter-07/sections/7-19.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-19.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 233,
+      "sections": [
+        {
+          "section": "7.20",
+          "destination": "chapter-07/sections/7-20.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-20.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 234,
+      "sections": [
+        {
+          "section": "7.20",
+          "destination": "chapter-07/sections/7-20.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-20.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 235,
+      "sections": [
+        {
+          "section": "7.21",
+          "destination": "chapter-07/sections/7-21.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-21.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 236,
+      "sections": [
+        {
+          "section": "7.21",
+          "destination": "chapter-07/sections/7-21.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-21.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 237,
+      "sections": [
+        {
+          "section": "7.21",
+          "destination": "chapter-07/sections/7-21.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-21.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 238,
+      "sections": [
+        {
+          "section": "7.21",
+          "destination": "chapter-07/sections/7-21.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-21.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 239,
+      "sections": [
+        {
+          "section": "7.21",
+          "destination": "chapter-07/sections/7-21.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-21.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 240,
+      "sections": [
+        {
+          "section": "7.21",
+          "destination": "chapter-07/sections/7-21.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-21.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 241,
+      "sections": [
+        {
+          "section": "7.21",
+          "destination": "chapter-07/sections/7-21.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-21.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 242,
+      "sections": [
+        {
+          "section": "7.22",
+          "destination": "chapter-07/sections/7-22.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-22.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 243,
+      "sections": [
+        {
+          "section": "7.22",
+          "destination": "chapter-07/sections/7-22.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-22.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 244,
+      "sections": [
+        {
+          "section": "7.22",
+          "destination": "chapter-07/sections/7-22.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-22.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 245,
+      "sections": [
+        {
+          "section": "7.22",
+          "destination": "chapter-07/sections/7-22.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-22.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 246,
+      "sections": [
+        {
+          "section": "7.22",
+          "destination": "chapter-07/sections/7-22.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-22.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 247,
+      "sections": [
+        {
+          "section": "7.22",
+          "destination": "chapter-07/sections/7-22.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-22.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 248,
+      "sections": [
+        {
+          "section": "7.23",
+          "destination": "chapter-07/sections/7-23.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-23.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 249,
+      "sections": [
+        {
+          "section": "7.23",
+          "destination": "chapter-07/sections/7-23.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-23.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 250,
+      "sections": [
+        {
+          "section": "7.23",
+          "destination": "chapter-07/sections/7-23.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-23.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 251,
+      "sections": [
+        {
+          "section": "7.23",
+          "destination": "chapter-07/sections/7-23.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-23.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 252,
+      "sections": [
+        {
+          "section": "7.24",
+          "destination": "chapter-07/sections/7-24.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-24.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 253,
+      "sections": [
+        {
+          "section": "7.24",
+          "destination": "chapter-07/sections/7-24.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-24.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 254,
+      "sections": [
+        {
+          "section": "7.24",
+          "destination": "chapter-07/sections/7-24.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-24.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 255,
+      "sections": [
+        {
+          "section": "7.24",
+          "destination": "chapter-07/sections/7-24.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-24.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 256,
+      "sections": [
+        {
+          "section": "7.24",
+          "destination": "chapter-07/sections/7-24.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-24.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 257,
+      "sections": [
+        {
+          "section": "7.25",
+          "destination": "chapter-07/sections/7-25.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-25.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 258,
+      "sections": [
+        {
+          "section": "7.25",
+          "destination": "chapter-07/sections/7-25.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-25.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 259,
+      "sections": [
+        {
+          "section": "7.25",
+          "destination": "chapter-07/sections/7-25.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-25.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 260,
+      "sections": [
+        {
+          "section": "7.25",
+          "destination": "chapter-07/sections/7-25.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-25.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 261,
+      "sections": [
+        {
+          "section": "7.25",
+          "destination": "chapter-07/sections/7-25.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-25.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 262,
+      "sections": [
+        {
+          "section": "7.25",
+          "destination": "chapter-07/sections/7-25.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-25.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 263,
+      "sections": [
+        {
+          "section": "7.26",
+          "destination": "chapter-07/sections/7-26.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-26.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 264,
+      "sections": [
+        {
+          "section": "7.26",
+          "destination": "chapter-07/sections/7-26.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-26.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 265,
+      "sections": [
+        {
+          "section": "7.26",
+          "destination": "chapter-07/sections/7-26.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-26.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 266,
+      "sections": [
+        {
+          "section": "7.26",
+          "destination": "chapter-07/sections/7-26.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-26.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 267,
+      "sections": [
+        {
+          "section": "7.26",
+          "destination": "chapter-07/sections/7-26.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-26.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 268,
+      "sections": [
+        {
+          "section": "7.27",
+          "destination": "chapter-07/sections/7-27.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-27.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 269,
+      "sections": [
+        {
+          "section": "7.27",
+          "destination": "chapter-07/sections/7-27.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-27.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 270,
+      "sections": [
+        {
+          "section": "7.27",
+          "destination": "chapter-07/sections/7-27.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-27.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 271,
+      "sections": [
+        {
+          "section": "7.27",
+          "destination": "chapter-07/sections/7-27.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-27.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 272,
+      "sections": [
+        {
+          "section": "7.27",
+          "destination": "chapter-07/sections/7-27.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-27.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 273,
+      "sections": [
+        {
+          "section": "7.27",
+          "destination": "chapter-07/sections/7-27.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-27.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 274,
+      "sections": [
+        {
+          "section": "7.27",
+          "destination": "chapter-07/sections/7-27.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-27.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 275,
+      "sections": [
+        {
+          "section": "7.27",
+          "destination": "chapter-07/sections/7-27.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-27.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 276,
+      "sections": [
+        {
+          "section": "7.27",
+          "destination": "chapter-07/sections/7-27.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-27.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 277,
+      "sections": [
+        {
+          "section": "7.27",
+          "destination": "chapter-07/sections/7-27.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-27.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 278,
+      "sections": [
+        {
+          "section": "7.28",
+          "destination": "chapter-07/sections/7-28.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-28.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 279,
+      "sections": [
+        {
+          "section": "7.28",
+          "destination": "chapter-07/sections/7-28.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-28.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 280,
+      "sections": [
+        {
+          "section": "7.28",
+          "destination": "chapter-07/sections/7-28.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-28.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 281,
+      "sections": [
+        {
+          "section": "7.28",
+          "destination": "chapter-07/sections/7-28.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-28.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 282,
+      "sections": [
+        {
+          "section": "7.28",
+          "destination": "chapter-07/sections/7-28.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-28.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 283,
+      "sections": [
+        {
+          "section": "7.28",
+          "destination": "chapter-07/sections/7-28.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-28.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 284,
+      "sections": [
+        {
+          "section": "7.29",
+          "destination": "chapter-07/sections/7-29.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-29.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 285,
+      "sections": [
+        {
+          "section": "7.29",
+          "destination": "chapter-07/sections/7-29.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-29.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 286,
+      "sections": [
+        {
+          "section": "7.29",
+          "destination": "chapter-07/sections/7-29.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-29.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 287,
+      "sections": [
+        {
+          "section": "7.29",
+          "destination": "chapter-07/sections/7-29.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-29.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 288,
+      "sections": [
+        {
+          "section": "7.29",
+          "destination": "chapter-07/sections/7-29.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-29.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 289,
+      "sections": [
+        {
+          "section": "7.29",
+          "destination": "chapter-07/sections/7-29.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-29.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 290,
+      "sections": [
+        {
+          "section": "7.29",
+          "destination": "chapter-07/sections/7-29.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-29.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 291,
+      "sections": [
+        {
+          "section": "7.29",
+          "destination": "chapter-07/sections/7-29.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-29.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 292,
+      "sections": [
+        {
+          "section": "7.29",
+          "destination": "chapter-07/sections/7-29.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-29.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 293,
+      "sections": [
+        {
+          "section": "7.29",
+          "destination": "chapter-07/sections/7-29.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-29.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 294,
+      "sections": [
+        {
+          "section": "7.29",
+          "destination": "chapter-07/sections/7-29.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-29.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 295,
+      "sections": [
+        {
+          "section": "7.29",
+          "destination": "chapter-07/sections/7-29.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-29.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 296,
+      "sections": [
+        {
+          "section": "7.29",
+          "destination": "chapter-07/sections/7-29.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-29.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 297,
+      "sections": [
+        {
+          "section": "7.30",
+          "destination": "chapter-07/sections/7-30.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-30.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 298,
+      "sections": [
+        {
+          "section": "7.30",
+          "destination": "chapter-07/sections/7-30.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-30.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 299,
+      "sections": [
+        {
+          "section": "7.30",
+          "destination": "chapter-07/sections/7-30.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-30.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 300,
+      "sections": [
+        {
+          "section": "7.30",
+          "destination": "chapter-07/sections/7-30.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-30.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 301,
+      "sections": [
+        {
+          "section": "7.30",
+          "destination": "chapter-07/sections/7-30.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-30.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 302,
+      "sections": [
+        {
+          "section": "7.30",
+          "destination": "chapter-07/sections/7-30.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-30.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 303,
+      "sections": [
+        {
+          "section": "7.30",
+          "destination": "chapter-07/sections/7-30.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-30.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    },
+    {
+      "sourcePage": 304,
+      "sections": [
+        {
+          "section": "7.30",
+          "destination": "chapter-07/sections/7-30.mdx"
+        }
+      ],
+      "destination": "chapter-07/sections/7-30.mdx",
+      "classification": "Preserved from visible source",
+      "preservedContent": "Text, code, labels or exporter/page context recorded in extraction",
+      "visual": "Rendered page PNG and JSON layout preserved in tmp/pdfs/java-chapters-06-09",
+      "verification": "Selectable text and render generated; audit review recorded in visual inventory"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+A **functional interface** defines one logical abstract method contract. It is often called a **SAM interface**, for Single Abstract Method. That contract gives a lambda its input and result types.
+
+<Flow steps={['Greeting: functional interface', 'greet(String name): one abstract contract', 'name → print greeting: lambda behavior', 'greeting.greet("Amit"): invoke the behavior']} />
+
+~~~java
+@FunctionalInterface
+interface Greeting {
+    void greet(String name);
+}
+
+public class GreetingDemo {
+    public static void main(String[] args) {
+        Greeting greeting = name -> System.out.println("Hello " + name);
+        greeting.greet("Amit");
+    }
+}
+~~~
+
+~~~text
+Hello Amit
+~~~
+
+#### 8.3.1 Ask the compiler to check the contract
+
+The optional <code>@FunctionalInterface</code> annotation asks the compiler to verify that the interface meets the functional-interface rules. An interface can be functional without the annotation.
+
+~~~java
+@FunctionalInterface
+interface Invalid {
+    void methodA();
+    void methodB();
+}
+~~~
+
+This example fails to compile: <code>methodA()</code> and <code>methodB()</code> create two independent abstract method contracts.
+
+#### 8.3.2 Which methods count?
+
+Count the logical abstract contract, not every method declaration in the interface.
+
+| Method category | Effect on the functional-interface check |
+| --- | --- |
+| One abstract instance method contract | The behavior the lambda must implement |
+| Default method | Already has an implementation; adds no abstract requirement |
+| Static method | Belongs to the interface; adds no abstract requirement |
+| Applicable public <code>Object</code> method signature, such as <code>equals(Object)</code> | Does not independently count toward the abstract-method requirement |
+| Inherited abstract methods | Can represent one logical contract when their signatures satisfy Java's compatibility rules |
+| Two independent abstract contracts | The interface is not functional |
+
+Compatible declarations inherited from two parent interfaces can contribute the same logical operation:
+
+~~~java
+interface Left {
+    void run();
+}
+
+interface Right {
+    void run();
+}
+
+@FunctionalInterface
+interface Combined extends Left, Right {
+}
+~~~
+
+<code>Combined</code> has one logical <code>run()</code> contract. Incompatible inherited abstract method signatures still have to satisfy Java's method-compatibility rules.
+
+For example, <code>Payment</code> remains functional because only <code>pay(int)</code> requires an implementation:
+
+~~~java
+@FunctionalInterface
+interface Payment {
+    void pay(int amount);
+
+    default void printReceipt() {
+        System.out.println("Receipt generated");
+    }
+
+    static void information() {
+        System.out.println("Payment interface");
+    }
+}
+~~~
+
+#### 8.3.3 Built-in functional interfaces
+
+Read each row as an input-to-output contract. The first nine interfaces are in <code>java.util.function</code> and were introduced in Java 8.
+
+| Interface | Input | Output | Abstract method |
+| --- | --- | --- | --- |
+| <code>Predicate&lt;T&gt;</code> | T | boolean | <code>test(T)</code> |
+| <code>Function&lt;T,R&gt;</code> | T | R | <code>apply(T)</code> |
+| <code>Consumer&lt;T&gt;</code> | T | void | <code>accept(T)</code> |
+| <code>Supplier&lt;T&gt;</code> | None | T | <code>get()</code> |
+| <code>BiFunction&lt;T,U,R&gt;</code> | T, U | R | <code>apply(T,U)</code> |
+| <code>UnaryOperator&lt;T&gt;</code> | T | T | <code>apply(T)</code> |
+| <code>BinaryOperator&lt;T&gt;</code> | T, T | T | <code>apply(T,T)</code> |
+| <code>BiPredicate&lt;T,U&gt;</code> | T, U | boolean | <code>test(T,U)</code> |
+| <code>BiConsumer&lt;T,U&gt;</code> | T, U | void | <code>accept(T,U)</code> |
+| <code>Runnable</code> | None | void | <code>run()</code> |
+| <code>Callable&lt;V&gt;</code> | None | V | <code>call() throws Exception</code> |
+
+<code>Runnable</code> is in <code>java.lang</code> and has existed since Java 1.0. <code>Callable</code> is in <code>java.util.concurrent</code> and has existed since Java 5. Both predate lambdas and can serve as compatible lambda targets from Java 8 onward. <code>Runnable.run()</code> has no return value; <code>Callable.call()</code> returns a value and may throw a checked exception. See the Java SE 17 API references for <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Runnable.html">Runnable</a> and <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/Callable.html">Callable</a>.
+
+The [java.util.function package reference](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/package-summary.html) describes the Java 8 functional-interface families. Section 8.4 explores their behavior and composition in detail.

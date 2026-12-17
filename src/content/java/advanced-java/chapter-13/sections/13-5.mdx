@@ -1,0 +1,51 @@
+### Prepare Hibernate once, then use it many times
+
+Before reading a Student, Hibernate needs a JDBC connection source and the Student mapping. Preparing those services is called **bootstrapping**. The source’s six-line sequence is retained below with modern resource cleanup:
+
+```java
+Configuration configuration = new Configuration();
+configuration.configure("hibernate.cfg.xml");
+configuration.addAnnotatedClass(Student.class);
+try (SessionFactory factory = configuration.buildSessionFactory()) {
+    try (Session session = factory.openSession()) {
+        Transaction transaction = session.beginTransaction();
+        // Work goes here; commit or roll back explicitly.
+    }
+}
+```
+
+`new Configuration()` creates a mutable setup object. `configure` reads the named classpath XML resource; it does not contain a magical fixed database connection. `addAnnotatedClass` registers a class whose annotations describe its storage. `buildSessionFactory` prepares the mapping model and services; invalid mappings or inaccessible schema can fail here.
+
+The factory is comparatively expensive and thread-safe. A web application normally creates one per persistence unit at startup and closes it during shutdown. Creating a factory inside each servlet method repeats setup and can leak pools and background services.
+
+A session is smaller and is **not thread-safe**. Open one for a defined service unit of work, finish the transaction and close it. “One session per request” is a pattern, not a law. Our project uses service/store operations with clear boundaries and supplies detached view data before JSP renders.
+
+### Dependencies and settings
+
+```xml
+<dependency>
+  <groupId>org.hibernate.orm</groupId>
+  <artifactId>hibernate-core</artifactId>
+  <version>7.4.18.Final</version>
+</dependency>
+```
+
+The downloadable project also pins the MySQL JDBC driver, a connection pool, Servlet/JSP dependencies and test tools. Hibernate’s Jakarta Persistence 3.2 annotations use `jakarta.persistence`. The complete POM is authoritative for the runnable project; snippets omit unrelated dependencies to teach one decision at a time.
+
+Database URL, account and password come from environment variables. Never put a real password in a repository or in the browser. A local development URL might identify `student_app` at `localhost:3306`; deployment uses its own configuration.
+
+The **dialect** adapts generated SQL to database capabilities: pagination, identity retrieval, data types and more. Supported modern databases are usually detected from JDBC metadata. Explicitly selecting a dialect may be needed for a special configuration; it should match the actual database. The source’s MySQL LIMIT / Oracle ROWNUM / PostgreSQL OFFSET table is a historical illustration, not a complete modern syntax comparison. Oracle also supports modern row-limiting syntax in supported versions.
+
+<Callout kind="clarification" title="A factory does not guarantee a production pool">
+Hibernate can obtain connections through a configured DataSource or pool integration. Its small built-in development pool is not the recommended production setup. The project provides a HikariCP DataSource and owns its shutdown. Factory preparation does not imply that every cache or every optional integration is enabled.
+</Callout>
+
+<figure className="diagram">
+  <h4>Bootstrap and unit-of-work flow</h4>
+  <Flow steps={['Application startup: settings + entity mappings', 'Build one SessionFactory', 'For each unit of work: open a Session', 'Begin a transaction and perform work', 'Commit or roll back; close the Session', 'Application shutdown: close the SessionFactory']} />
+  <p><strong>Database path during work</strong></p>
+  <Flow steps={['Session operation', 'Hibernate mapping + dialect', 'Configured JDBC DataSource or pool', 'Database']} />
+  <figcaption>The factory is shared across work units; each Session belongs to one short unit of work. A configured DataSource supplies connections when the work needs them.</figcaption>
+</figure>
+
+Reference: [Hibernate 7.4 configuration and bootstrap](https://docs.hibernate.org/orm/7.4/userguide/html_single/Hibernate_User_Guide.html#bootstrap).

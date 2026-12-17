@@ -1,0 +1,136 @@
+The `super` keyword provides special access to superclass constructors or superclass member implementations.
+
+It does not refer to a separately created Parent object.
+
+#### 3.12.1 Accessing a hidden parent field
+
+This example is retained from your original notes.
+
+~~~java filename=SuperFieldDemo.java
+class Parent {
+
+    int x = 10;
+}
+
+class Child extends Parent {
+
+    int x = 20;
+
+    void display() {
+
+        System.out.println(x);
+
+        System.out.println(this.x);
+
+        System.out.println(super.x);
+    }
+}
+
+public class SuperFieldDemo {
+
+    public static void main(String[] args) {
+
+        Child c = new Child();
+
+        c.display();
+    }
+}
+~~~
+
+<Download id="super-field-demo" />
+
+Output:
+
+~~~text
+20
+20
+10
+~~~
+
+<OopFigure id="super-fields" />
+
+There are two separate fields named `x` in the object's logical state.
+
+`this.x` selects the Child field, while `super.x` selects the Parent field.
+
+#### 3.12.2 Calling a superclass method
+
+~~~java filename=SuperMethodDemo.java
+class Parent {
+
+    void show() {
+
+        System.out.println("Parent implementation");
+    }
+}
+
+class Child extends Parent {
+
+    @Override
+    void show() {
+
+        super.show();
+
+        System.out.println("Child implementation");
+    }
+}
+
+public class SuperMethodDemo {
+
+    public static void main(String[] args) {
+
+        new Child().show();
+    }
+}
+~~~
+
+<Download id="super-method-demo" />
+
+Output:
+
+~~~text
+Parent implementation
+Child implementation
+~~~
+
+The Child method extends the existing behavior rather than completely discarding it.
+
+#### 3.12.3 Calling a superclass constructor
+
+~~~java
+class Person {
+
+    String name;
+
+    Person(String name) {
+
+        this.name = name;
+    }
+}
+
+class Student extends Person {
+
+    int rollNumber;
+
+    Student(String name, int rollNumber) {
+
+        super(name);
+
+        this.rollNumber = rollNumber;
+    }
+}
+~~~
+
+Person initializes the common state. Student initializes the additional student-specific state.
+
+### this vs super
+
+| this | super |
+| --- | --- |
+| Refers to the current object | Provides special superclass access |
+| `this.field` accesses an applicable current-object field | `super.field` selects a superclass field |
+| `this.method()` invokes an applicable method | `super.method()` explicitly invokes applicable superclass behavior |
+| `this(...)` invokes a constructor in the same class | `super(...)` invokes a superclass constructor |
+| Not available as a current-object reference in a static context | Ordinary superclass instance access is not available in a static context |
+
+Both ultimately operate in relation to the same object during normal instance execution.

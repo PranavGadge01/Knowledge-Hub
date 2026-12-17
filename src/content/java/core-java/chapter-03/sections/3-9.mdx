@@ -1,0 +1,103 @@
+The `final` keyword restricts certain forms of modification or extension.
+
+<OopFigure id="final" />
+
+#### 3.9.1 Final variables
+
+~~~java
+final int MAX_MARKS = 100;
+
+// MAX_MARKS = 200; // Compilation error
+~~~
+
+A final field may also be initialized through a constructor.
+
+~~~java
+class Student {
+
+    private final int rollNumber;
+
+    Student(int rollNumber) {
+        this.rollNumber = rollNumber;
+    }
+}
+~~~
+
+The roll number can differ between Student objects, but cannot be reassigned after its initialization.
+
+A final variable declared without an initializer is sometimes called a blank final variable. Java enforces the applicable definite-assignment rules.
+
+#### 3.9.2 Static final constants
+
+~~~java
+class CollegeRules {
+
+    static final int PASSING_MARKS = 40;
+
+    static final double MIN_ATTENDANCE = 75.0;
+}
+~~~
+
+`static` makes these values class-associated. `final` prevents reassignment.
+
+Not every `static final` field is a compile-time constant. For example, one initialized using a method call may be determined at runtime.
+
+#### 3.9.3 Final methods
+
+~~~java
+class BankAccount {
+
+    final void verifyIdentity() {
+
+        System.out.println("Identity verified");
+    }
+}
+
+class SavingsAccount extends BankAccount {
+
+    // Cannot override verifyIdentity()
+}
+~~~
+
+A final method allows a base class to protect an operation from being replaced by subclasses.
+
+#### 3.9.4 Final classes
+
+~~~java
+final class SecurityToken {
+
+}
+~~~
+
+The following is invalid:
+
+~~~java
+class CustomToken extends SecurityToken {
+}
+~~~
+
+Java's String class is a familiar example of a final class.
+
+#### 3.9.5 Does final mean immutable?
+
+No.
+
+~~~java
+final int[] numbers = {10, 20, 30};
+
+numbers[0] = 99; // Valid
+
+// numbers = new int[]{1, 2, 3}; // Invalid
+~~~
+
+A final reference cannot be reassigned, but the referenced object may still be mutable.
+
+This distinction becomes extremely important when implementing immutable classes and sharing objects between threads.
+
+| Example | What Java restricts | What can still change |
+| --- | --- | --- |
+| `final int count = 3` | Reassigning the local variable | Other variables and object state |
+| `final int[] numbers` | Reassigning the array reference after initialization | The elements of the same array |
+| An immutable value that owns its data | Its design prevents changes to observable state after construction | Other references can point to new values |
+
+An immutable class protects mutable inputs and outputs with measures such as defensive copying. A `final` reference alone does not make shared changes to the referenced object thread-safe.

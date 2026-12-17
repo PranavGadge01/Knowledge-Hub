@@ -1,0 +1,99 @@
+The JVM consists of several logical subsystems. Understanding their responsibilities helps explain object allocation, memory management, Hibernate persistence, Spring bean creation and multithreading.
+
+<Diagram id="jvm" />
+
+The architecture depicts logical JVM areas and familiar HotSpot execution mechanisms. Specific implementations decide how to realize these responsibilities. [.class loading and runtime areas in the JVM specification](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html)
+
+### 1. Class loader subsystem
+
+The class loader subsystem makes class definitions available to the runtime. The lifecycle includes **loading**, **linking** and **initialization**, which Section 1.9 covers in detail.
+
+### 2. Runtime data areas
+
+Some runtime areas are shared by all JVM threads. Others belong to a particular thread and track that thread's execution state.
+
+#### A. Heap
+
+The heap is the logical area for objects and arrays. It is shared by JVM threads.
+
+```java
+Student s = new Student();
+```
+
+Conceptually, `new Student()` creates an object in the heap and the local variable `s` holds a reference to it. A different reference can point to the same object.
+
+#### B. JVM stack
+
+Every JVM thread has its own JVM stack. Calling a method creates a frame for that invocation. A frame includes local variables, an operand stack and the context required to return or link to other code. Returning from the method removes that frame. Unbounded recursion can exhaust the thread's stack and produce `StackOverflowError`.
+
+```java filename=Demo.java
+public class Demo {
+    static int add(int a, int b) {
+        int result = a + b;
+        return result;
+    }
+
+    public static void main(String[] args) {
+        int answer = add(10, 20);
+        System.out.println(answer);
+    }
+}
+```
+
+<Download id="stack-demo" />
+
+`main()` starts with `args`. It invokes `add(10, 20)` before `answer` receives a value. `add()` runs in a separate frame with `a = 10`, `b = 20` and `result = 30`. When `add()` returns, its frame is removed and `main()` assigns the returned value `30` to `answer`.
+
+```text
+30
+```
+
+<Simulation id="stack-frame" />
+
+#### C. Method area
+
+The method area is a shared logical area for class-related structures, including class metadata, field and method descriptions, runtime constant pools and method code. HotSpot stores much of its class metadata in **Metaspace**, a native-memory region. The specification's method area describes a logical role, while HotSpot Metaspace describes a particular part of an implementation.
+
+#### D. Program counter (PC) register
+
+Each JVM thread has a PC register. During non-native method execution, it identifies the current JVM instruction. Its value is undefined while the thread executes a native method. Separate PC registers let threads advance independently through their own instructions.
+
+#### E. Native method stack
+
+Some applications invoke methods implemented in languages such as C or C++. A JVM may provide native method stacks to support that execution.
+
+### Object reachability and JVM memory
+
+The source experiment shows `Student s` holding Reference A to a heap object named `Amit` with `rollNo = 1`. Create an alias `t` and then clear `s`. The alias still reaches the object. Once the last model reference is cleared, the object becomes **eligible** for collection. Eligibility and memory reclamation occur separately. This explains the original doubt about whether assigning `null` deletes an object.
+
+<Simulation id="reachability" />
+
+This is a simplified model. A real collector traces from GC roots and through other reachable objects. Additional references elsewhere can keep the object reachable, and a real JVM chooses when to collect eligible objects.
+
+### Runtime memory summary
+
+| Memory area | Shared? | Responsibility |
+| --- | --- | --- |
+| Heap | Yes | Objects and arrays |
+| Method area | Yes | Class-related structures |
+| JVM stack | No | Method invocation frames |
+| PC register | No | Thread's current JVM instruction position |
+| Native method stack | No, when provided per thread | Supports native method execution |
+
+### 3. Execution engine
+
+The execution engine processes JVM instructions. Common mechanisms include interpretation and JIT compilation, discussed in Section 1.10.
+
+### 4. Garbage collector
+
+The garbage collector reclaims memory occupied by unreachable objects. Modern HotSpot implementations provide collectors such as G1, ZGC, Parallel GC and Serial GC. Collector availability depends on the JVM, build and runtime configuration.
+
+### 5. JNI · Java Native Interface
+
+JNI enables Java code to interact with native code such as C or C++. A Java native method is declared using `native` and needs a corresponding native implementation or runtime-provided support.
+
+```java
+public native void executeNativeOperation();
+```
+
+JNI can connect Java to hardware, existing native libraries or low-level operations. Those native dependencies may require a binary built for the host operating system and architecture.

@@ -1,0 +1,386 @@
+Java's generic type system has several limitations that follow from its design and implementation.
+
+Understanding these restrictions is more useful than memorizing isolated compilation errors.
+
+#### 5.26.1 Cannot use primitive type arguments
+
+~~~java
+Box<int> box; // Invalid
+
+Box<double> price; // Invalid
+~~~
+
+Correct:
+
+~~~java
+Box<Integer> box;
+
+Box<Double> price;
+~~~
+
+This directly connects to the wrapper-class example in your original notes.
+
+Arrays of primitive values are themselves reference types, so this is valid:
+
+~~~java
+Box<int[]> box = new Box<>(
+    new int[]{10, 20}
+);
+~~~
+
+#### 5.26.2 Cannot directly instantiate a type parameter
+
+~~~java
+class Factory<T> {
+
+    T create() {
+
+        return new T(); // Compilation error
+    }
+}
+~~~
+
+Java does not know that T has a suitable accessible no-argument constructor. The erased runtime representation also does not provide sufficient information to instantiate the desired concrete type automatically.
+
+### Solution: Supply an object factory
+
+<Download id="factory-demo" />
+
+~~~java filename=FactoryDemo.java
+import java.util.function.Supplier;
+
+class Factory<T> {
+
+    private final Supplier<T> supplier;
+
+    Factory(Supplier<T> supplier) {
+
+        this.supplier = supplier;
+    }
+
+    T create() {
+
+        return supplier.get();
+    }
+}
+
+public class FactoryDemo {
+
+    public static void main(String[] args) {
+
+        Factory<StringBuilder> factory =
+            new Factory<>(StringBuilder::new);
+
+        StringBuilder builder =
+            factory.create();
+
+        builder.append("Java");
+
+        System.out.println(builder);
+    }
+}
+~~~
+
+Output:
+
+~~~text
+Java
+~~~
+
+`Supplier<T>` is a functional interface that supplies a value. The method reference
+
+`StringBuilder::new` describes how to create the required object.
+
+We will study method references and functional interfaces more thoroughly in Chapter 8.
+
+#### 5.26.3 Cannot use a class type parameter directly in static
+
+fields
+
+~~~java
+class Box<T> {
+
+    static T shared; // Compilation error
+}
+~~~
+
+Why?
+
+The static field belongs to the runtime Box class rather than one particular parameterized instance.
+
+There is no independent Box class containing a static String field and another independent Box class containing a static Integer field.
+
+This is valid:
+
+~~~java
+class Box<T> {
+
+    private T value;
+
+    static int count;
+}
+~~~
+
+The instance field uses T, while the static counter has its own non-generic type.
+
+#### 5.26.4 Generic arrays
+
+This is invalid:
+
+~~~java
+T[] items = new T[10];
+~~~
+
+This is also invalid:
+
+~~~java
+List<String>[] lists =
+    new List<String>[10];
+~~~
+
+Arrays retain runtime component-type information, while ordinary parameterized types are not fully reifiable at runtime.
+
+Creating arrays directly with such component types would undermine the interaction between array store checks and generic type safety.
+
+Prefer:
+
+~~~java
+List<T> items = new ArrayList<>();
+~~~
+
+If a runtime component Class is available, reflective array creation using
+
+`Array.newInstance()` is another possibility, though it requires appropriate type
+
+handling.
+
+An array whose component type uses only unbounded wildcards can be created:
+
+~~~java
+List<?>[] lists = new List<?>[10];
+~~~
+
+#### 5.26.5 instanceof and generic types
+
+Consider:
+
+~~~java
+Object value = new ArrayList<String>();
+~~~
+
+This is valid:
+
+~~~java
+if (value instanceof List<?>) {
+
+    System.out.println("It is a List");
+}
+~~~
+
+This is not:
+
+~~~java
+if (value instanceof List<String>) {
+    // Compilation error
+}
+~~~
+
+The JVM cannot establish from an arbitrary Object that every element satisfies the List of String type contract.
+
+### Java 16+ refinement
+
+Many older tutorials say that parameterized types can never appear in an instanceof expression.
+
+That rule is too broad for Java 17.
+
+Given sufficient compile-time type information, a more refined parameterized type can sometimes be tested.
+
+~~~java
+List<Integer> values = new ArrayList<>();
+
+boolean result =
+    values instanceof ArrayList<Integer>;
+~~~
+
+This can compile under Java 17 because the cast compatibility does not require an unchecked verification of the Integer type argument.
+
+It still does not mean that instanceof can inspect arbitrary generic element types at runtime.
+
+#### 5.26.6 Erasure can cause method signature clashes
+
+Consider:
+
+~~~java
+void process(List<String> names) {
+}
+
+void process(List<Integer> numbers) {
+}
+~~~
+
+This fails to compile because both method parameter types erase to List.
+
+The erased signatures would collide:
+
+~~~java
+void process(List names) {
+}
+void process(List numbers) {
+}
+~~~
+
+Use distinct method names or design a suitable shared generic method.
+
+#### 5.26.7 Generic exceptions
+
+A generic class cannot directly or indirectly extend Throwable.
+
+Invalid:
+
+~~~java
+class CustomException<T>
+        extends Exception {
+}
+~~~
+
+A type parameter can, however, appear in a suitable throws declaration:
+
+~~~java
+static <E extends Exception>
+void throwError(E error) throws E {
+
+    throw error;
+}
+~~~
+
+The second example is valid.
+
+#### 5.26.8 Raw types
+
+A raw type is a generic class or interface used without its type arguments.
+
+~~~java
+List list = new ArrayList();
+~~~
+
+Raw types exist largely for compatibility with older Java code written before generics.
+
+They can weaken type checking.
+
+~~~java
+list.add("Java");
+
+list.add(100);
+~~~
+
+The compiler may report unchecked-operation warnings rather than rejecting every incompatible insertion.
+
+Prefer:
+
+~~~java
+List<String> names = new ArrayList<>();
+~~~
+
+If the element type is genuinely unknown, prefer:
+
+~~~java
+List<?> items = ...;
+~~~
+
+A raw List and a List of unknown type are not equivalent from a type-safety perspective.
+
+#### 5.26.9 Heap pollution
+
+Heap pollution occurs when a variable of a parameterized type refers to an object that does not satisfy the expected generic type contract.
+
+Complete demonstration:
+
+<Download id="pollution-demo" />
+
+~~~java filename=PollutionDemo.java
+import java.util.ArrayList;
+import java.util.List;
+
+public class PollutionDemo {
+
+    public static void main(String[] args) {
+
+        List<String> names =
+            new ArrayList<>();
+
+        List raw = names;
+
+        raw.add(100);
+
+        String name = names.get(0);
+
+        System.out.println(name);
+    }
+}
+~~~
+
+Compile with warnings enabled:
+
+~~~bash
+javac -Xlint:unchecked -Xlint:rawtypes PollutionDemo.java
+~~~
+
+The compiler reports problems related to raw types and unchecked operations. Running the program produces a ClassCastException when the Integer is retrieved through the List of String reference.
+
+<SourceFigure src="/assets/java/memory-and-types/page-278-figure-1.webp" description={"A List<String> reference and a raw List alias the same list. A raw insertion of Integer 100 breaks the generic contract and a later String cast fails."} width={951} height={503} />
+
+ClassCastException
+
+When the compiler-inserted String cast executes
+
+#### 5.26.10 Generic varargs and @SafeVarargs
+
+Generic varargs methods can involve arrays whose generic element information is erased.
+
+~~~java
+static <T> void printAll(T... values) {
+
+    for (T value : values) {
+
+        System.out.println(value);
+    }
+}
+~~~
+
+Compilation may produce an unchecked warning concerning the generic varargs array.
+
+If the method is genuinely safe with respect to its varargs parameter, an applicable declaration can use:
+
+~~~java
+@SafeVarargs
+static <T> void printAll(T... values) {
+
+    for (T value : values) {
+        System.out.println(value);
+    }
+}
+~~~
+
+This is a programmer assertion about the method's behavior, not a mechanism that automatically repairs unsafe code.
+
+Avoid inserting incompatible values into such arrays, exposing them in unsafe ways or suppressing unchecked warnings without understanding them.
+
+### Generic restrictions cheat sheet
+
+| Operation | Supported? |
+| --- | --- |
+| `List<Integer>` | Yes |
+| `List<int>` | No |
+| `List<int[]>` | Yes |
+| `new T()` | No |
+| `static T value` using class T | No |
+| Independent static generic method | Yes |
+| `new T[10]` | No |
+| `new List<String>[10]` | No |
+| `new List<?>[10]` | Yes |
+| `Object` tested against `List<?>` | Yes |
+| Arbitrary Object tested against `List<String>` | No |
+| Generic subclasses of Throwable | No |
+| Overloads with colliding erased signatures | No |
+
+These restrictions and the underlying type-erasure rules are described in the Java Language Specification and generics documentation. \[Chapter 4. Types, Values, and Variables; Restrictions on Generics (The Java™ Tutorials \> Learning the Java Language \> Generics (Updated))\]

@@ -1,0 +1,259 @@
+Your original notes contain an important understanding:
+
+Static means belonging to the class rather than an individual object.
+
+Let's build on that idea.
+
+#### 3.8.1 Why do we need static?
+
+Suppose every student in our application belongs to the same college.
+
+~~~java
+class Student {
+
+    String name;
+
+    String college = "SPIT";
+}
+~~~
+
+Every Student instance now has its own college reference field, even though the intended value is shared.
+
+Instead:
+
+~~~java
+class Student {
+
+    String name;
+
+    static String college = "SPIT";
+}
+~~~
+
+Now the field is associated with the loaded Student class rather than each individual Student instance.
+
+#### 3.8.2 Static variables
+
+Static variables are useful for shared configuration, counters and class-level data.
+
+### Complete program: Count created objects
+
+~~~java filename=StaticDemo.java
+class Student {
+
+    static int count = 0;
+
+    String name;
+
+    Student(String name) {
+
+        this.name = name;
+
+        count++;
+    }
+}
+
+public class StaticDemo {
+
+    public static void main(String[] args) {
+
+        new Student("Amit");
+
+        new Student("Neha");
+
+        new Student("Rahul");
+
+        System.out.println(Student.count);
+    }
+}
+~~~
+
+<Download id="static-demo" />
+
+Output:
+
+~~~text
+3
+~~~
+
+The counter belongs to Student, not to any specific Student object.
+
+<JavaOop id="static-counter" />
+
+In a multithreaded application, `count++` is not atomic. We will learn thread-safe counters in Chapter 9.
+
+#### 3.8.3 Static methods
+
+Static methods can be invoked without creating an instance.
+
+~~~java
+class Calculator {
+
+    static int square(int number) {
+
+        return number * number;
+    }
+}
+~~~
+
+Usage:
+
+~~~java
+int result = Calculator.square(5);
+~~~
+
+The most familiar example is Java's Math class:
+
+~~~java
+Math.sqrt(25);
+
+Math.max(10, 20);
+
+Math.pow(2, 3);
+~~~
+
+You do not need to create a Math object.
+
+#### 3.8.4 Static initialization blocks
+
+A static initialization block executes during the initialization of a class.
+
+~~~java filename=StaticBlockDemo.java
+public class StaticBlockDemo {
+
+    static int number;
+
+    static {
+
+        number = 100;
+
+        System.out.println("Static block executed");
+    }
+
+    public static void main(String[] args) {
+
+        System.out.println(number);
+    }
+}
+~~~
+
+<Download id="static-block-demo" />
+
+Output:
+
+~~~text
+Static block executed
+100
+~~~
+
+Static initialization blocks can be useful when class-level initialization requires multiple statements.
+
+Avoid heavy database calls, network requests and complex initialization inside static blocks. They can make failures and testing harder to manage.
+
+#### 3.8.5 Static nested classes
+
+Your page 8 example contains a nested class called `temp` with a static method. Here is a clearer reconstruction of that example.
+
+~~~java filename=NestedDemo.java
+public class NestedDemo {
+
+    static void fun1() {
+        System.out.println("a");
+    }
+
+    static class Temp {
+
+        static void fun1() {
+
+            System.out.println("b");
+        }
+    }
+
+    public static void main(String[] args) {
+
+        fun1();
+
+        Temp.fun1();
+
+        System.out.println(Jav.var);
+    }
+}
+
+class Jav {
+
+    static int var = 10;
+}
+~~~
+
+<Download id="nested-demo" />
+
+Output:
+
+~~~text
+a
+b
+10
+~~~
+
+In your original example, `temp` was a non-static inner class declaring a static method. That is permitted in Java 16 and later, including Java 17, although older Java versions imposed tighter restrictions on static declarations inside inner classes.
+
+Here, we deliberately use a static nested class because no enclosing object is required.
+
+#### 3.8.6 Are static members inherited?
+
+This is one of the unresolved doubts explicitly written in your original notes.
+
+The answer is yes, eligible static class members can be inherited. Static methods, however, cannot be overridden.
+
+~~~java filename=StaticInheritanceDemo.java
+class Parent {
+
+    static int number = 100;
+
+    static void show() {
+
+        System.out.println("Parent static method");
+    }
+}
+
+class Child extends Parent {
+}
+
+public class StaticInheritanceDemo {
+
+    public static void main(String[] args) {
+
+        System.out.println(Child.number);
+
+        Child.show();
+
+        Child.number = 200;
+
+        System.out.println(Parent.number);
+    }
+}
+~~~
+
+<Download id="static-inheritance-demo" />
+
+Output:
+
+~~~text
+100
+Parent static method
+200
+~~~
+
+There is only one `number` field declared by Parent in this example. Accessing it through Child does not create another copy. If Child declares its own static field or static method with an applicable matching name or signature, hiding can occur.
+
+We will examine this distinction in Section 3.14.
+
+### Where are static variables stored?
+
+Your notes place static variables in Metaspace and explicitly exclude the heap.
+
+That is not a reliable general rule.
+
+The Java language defines static fields as class-associated storage. The JVM implementation determines its physical representation. In modern HotSpot implementations, static field values are associated with class mirror objects on the heap, while substantial class metadata is stored in Metaspace.
+
+Remember the ownership distinction rather than memorizing an oversimplified physical memory address.

@@ -1,0 +1,116 @@
+#### 9.10.1 What is volatile?
+
+The volatile keyword provides special memory-ordering semantics for reads and writes of a field.
+
+It is especially useful for simple shared status flags or publishing an independently updated reference.
+
+A worker can check this flag:
+
+Another thread can request termination:
+
+Appropriate volatile reads observe the published update according to Java's memory model.
+
+This does not guarantee that a worker responds immediately if it is blocked elsewhere or not receiving CPU time.
+
+#### 9.10.2 Complete volatile publication example
+
+**Expected output:**
+
+The ordinary write to data occurs before the volatile write to ready.
+
+When the main thread observes ready as true, the ordering relationship also establishes visibility of the earlier data write, assuming no competing modifications.
+
+<Flow steps={['Producer writes ordinary data = 42', 'Producer writes volatile ready = true', 'Consumer observes ready == true', 'Consumer reads data == 42, assuming no competing modification']} />
+
+The volatile write/read connects the two execution paths.
+
+The example deliberately uses a short spin loop to illustrate visibility. In ordinary application code, prefer blocking coordination such as CountDownLatch when a thread must wait for another task to complete.
+
+Thread.onSpinWait(), introduced in Java 9, is only a runtime hint. It does not establish memory visibility by itself.
+
+#### 9.10.3 Does volatile make increment atomic?
+
+No.
+
+The operation: is still a read-modify-write sequence.
+
+Two threads may read the same value and overwrite each other's updates.
+
+Volatile provides visibility and ordering guarantees, not automatic mutual exclusion for compound operations.
+
+#### 9.10.4 AtomicInteger
+
+Java provides atomic variable classes under:
+
+AtomicInteger supports indivisible updates such as:
+
+Complete atomic counter program
+
+**Expected output:**
+
+I verified both the synchronized and AtomicInteger counter approaches with two concurrent workers performing 100,000 increments each.
+
+#### 9.10.5 Compare-and-set — CAS
+
+CAS is an atomic operation that conditionally updates a value only when it still matches an expected value.
+
+**Result:**
+
+Another operation: returns false because the current value is now 20.
+
+This enables concurrent update algorithms that retry when another thread has changed the state.
+
+Conceptual increment:
+
+AtomicInteger's actual implementation can use different JVM intrinsics and processor- level atomic operations. The loop illustrates the algorithm rather than reproducing its exact source.
+
+In the working CAS lab, compare the expected value with the current shared value, then attempt the update. Change the current value first to observe a failed CAS: a stale expected value does not overwrite the newer value. Refresh the expected value before retrying.
+
+#### 9.10.6 Important atomic classes
+
+| Class | Purpose |
+| --- | --- |
+| AtomicInteger | Atomic int operations |
+| AtomicLong | Atomic long operations |
+| AtomicBoolean | Atomic boolean updates |
+| AtomicReference | Atomic reference updates |
+| AtomicIntegerArray | Atomic operations on individual array positions |
+| AtomicStampedReference | Reference plus version stamp |
+| LongAdder | High-contention additive statistics |
+| LongAccumulator | Concurrent accumulation using a supplied operation |
+
+Atomic variables are particularly useful when the required invariant concerns a single independently updated value. [java.util.concurrent.atomic (Java SE 17 &amp; JDK 17)]
+
+The ABA problem
+
+Suppose a CAS operation expects reference A.
+
+Another thread changes it from A to B and then back to A.
+
+The original CAS might succeed because it sees A again, even though an intervening change occurred.
+
+For algorithms where this history matters, AtomicStampedReference can associate a version stamp with the reference.
+
+LongAdder vs AtomicLong
+
+LongAdder can distribute updates across multiple internal accumulation cells under contention.
+
+It is useful for high-throughput statistical counters.
+
+However, sum() is not an atomic snapshot relative to concurrent updates.
+
+Use AtomicLong when an exact atomic sequence operation or compare-and-set behavior is required.
+
+| Property | synchronized | volatile | AtomicInteger |
+| --- | --- | --- | --- |
+| Visibility/order guarantees | Yes | Yes | Yes for applicable operations |
+| Mutual exclusion | Yes, for the same monitor | No | No general critical-section lock |
+| Atomic increment | Yes, inside the same lock | No | Yes |
+| Protect multiple related fields | Yes | Not by itself | Not by itself |
+| Typical use | Shared-state invariants | Flags and reference publication | Independent counters |
+
+Do not replace a lock protecting multiple related variables with separate atomic variables without considering the combined invariant.
+
+## Interactive experiment
+
+<JavaNextLab chapter={9} id="compare-and-set" />

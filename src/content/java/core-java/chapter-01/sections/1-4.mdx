@@ -1,0 +1,68 @@
+The Java Development Kit (JDK), Java Runtime Environment (JRE), and Java Virtual Machine (JVM) describe different jobs. Select a layer below to see what it provides. The diagram shows conceptual containment.
+
+<Diagram id="jdk" />
+
+### 1. JVM (Java Virtual Machine)
+
+The JVM is an abstract computing machine responsible for executing Java bytecode. It loads classes, verifies bytecode, manages runtime memory, executes instructions, supports garbage collection, and manages method execution and runtime threads. The JVM specification describes what compatible bytecode does. Implementations such as **HotSpot** and **Eclipse OpenJ9** provide the software that performs that execution.
+
+<Callout kind="doubt" title="Is the JVM an actual machine?">
+  The JVM is a virtual computing environment implemented in software. It runs on a physical machine using a build made for that environment.
+</Callout>
+
+### 2. JRE (Java Runtime Environment)
+
+A runtime consists of the JVM, runtime libraries, and supporting components needed by the program. For example, to execute a compiled application, the environment needs both the JVM to execute bytecode and the Java libraries the program calls.
+
+~~~text
+JRE = JVM + Runtime libraries + Supporting components
+~~~
+
+<Callout kind="clarification" title="The JRE concept and modern distributions">
+  Vendors historically shipped separate JRE installs. Oracle stopped offering standalone JRE and Server JRE downloads for JDK 11. A modern application can use a JDK, a runtime supplied by a vendor, or a custom runtime image. The nested diagram describes capabilities. A modern JDK can provide them without a separate `jre/` folder. [Oracle JDK 11 Migration Guide](https://docs.oracle.com/en/java/javase/11/migrate/) · [Significant changes in JDK 11](https://docs.oracle.com/en/java/javase/24/migrate/significant-changes-jdk-11.html)
+</Callout>
+
+### 3. JDK (Java Development Kit)
+
+The JDK is the toolkit for developing, compiling, debugging, packaging, and running Java applications.
+
+~~~text
+JDK = Runtime environment + Development tools
+~~~
+
+The following tool purposes are documented in the [Java Development Kit 17 Tool Specifications](https://docs.oracle.com/en/java/javase/17/docs/specs/man/index.html).
+
+| Tool | Responsibility |
+| --- | --- |
+| `java` | Launches Java applications. |
+| `javac` | Compiles Java source code. |
+| `javap` | Displays class-file information and bytecode. |
+| `jar` | Creates and manages JAR archives. |
+| `javadoc` | Generates API documentation. |
+| `jdb` | Helps debug Java applications. |
+| `jshell` | Provides an interactive Java environment. |
+| `jps` | Lists instrumented JVM processes. |
+| `jstack` | Examines JVM thread stacks. |
+| `jcmd` | Sends diagnostic commands to a JVM. |
+| `jlink` | Creates custom runtime images. |
+
+### Comparing JDK, JRE, and JVM
+
+| Property | JDK | JRE | JVM |
+| --- | --- | --- | --- |
+| Full name | Java Development Kit | Java Runtime Environment | Java Virtual Machine |
+| Main purpose | Develop and run applications | Run applications | Execute bytecode |
+| `javac` compiler | Included | Outside the runtime’s role | Outside the virtual machine’s role |
+| Runtime libraries | Included | Included | Supplied by the surrounding runtime |
+| JVM implementation | Included | Included | Provides the execution engine |
+| Used by | Developers | Application users | Java runtime |
+| Distribution depends on OS/architecture | Yes | Yes, if packaged separately | Yes, for a specific implementation build |
+
+<Callout kind="analogy" title="A restaurant kitchen">
+  The JDK is the whole kitchen, including preparation tools, equipment, and cooking facilities. The JRE is the working environment and equipment needed to cook. The JVM is the mechanism that executes the recipe. The analogy distinguishes preparing an application from running it.
+</Callout>
+
+<figure>
+  <img src="/assets/java/restaurant-kitchen.webp" width="360" height="246" loading="lazy" alt="A restaurant kitchen with preparation counters and equipment, illustrating the difference between preparation and cooking." />
+  <figcaption>The restaurant kitchen illustrates the three responsibilities.</figcaption>
+</figure>

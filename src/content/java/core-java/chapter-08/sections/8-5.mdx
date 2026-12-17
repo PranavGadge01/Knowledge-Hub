@@ -1,0 +1,118 @@
+Method references provide a shorter way to express lambdas whose main purpose is invoking an existing method or constructor.
+
+~~~java
+Consumer<String> printer = text -> System.out.println(text);
+~~~
+
+Equivalent method reference:
+
+~~~java
+Consumer<String> printer = System.out::println;
+~~~
+
+The :: operator identifies the referenced method. It does not immediately execute the method. The invocation occurs when the functional interface's abstract method is called.
+
+#### 8.5.1 Four categories of method references
+
+| Category | Lambda equivalent | Method reference |
+| --- | --- | --- |
+| Static method | s -> Integer.parseInt(s) | Integer::parseInt |
+| Bound instance method | s -> printer.print(s) | printer::print |
+| Unbound instance method | s -> s.toUpperCase() | String::toUpperCase |
+| Constructor | `() -> new ArrayList<>()` | `ArrayList::new` |
+
+**Type 1 — Static method reference**
+
+~~~java
+Function<String, Integer> parser = Integer::parseInt;
+System.out.println(parser.apply("123"));
+~~~
+
+**Output:** <code>123</code>
+
+**Type 2 — Bound instance method reference**
+
+~~~java
+String prefix = "Java";
+Predicate<String> equalsJava = prefix::equals;
+System.out.println(equalsJava.test("Java"));
+~~~
+
+**Output:** <code>true</code>
+
+The receiver object is already specified by the reference.
+
+**Type 3 — Unbound instance method reference**
+
+~~~java
+Function<String, Integer> length = String::length;
+System.out.println(length.apply("Spring"));
+~~~
+
+**Output:** <code>6</code>
+
+The String supplied to apply() becomes the receiver of length().
+
+**Type 4 — Constructor reference**
+
+~~~java
+Supplier<ArrayList<String>> factory = ArrayList::new;
+ArrayList<String> names = factory.get();
+~~~
+
+Constructor references can also accept arguments when the target interface provides the required parameter types. The integer selects ArrayList's initial-capacity constructor:
+
+~~~java
+Function<Integer, ArrayList<String>> factory = ArrayList::new;
+ArrayList<String> names = factory.apply(100);
+~~~
+
+#### 8.5.2 Complete method-reference program
+
+~~~java
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.Collectors;
+
+public class MethodReferenceDemo {
+    public static void main(String[] args) {
+        List<String> values = Arrays.asList("10", "20", "30");
+        List<Integer> numbers = values.stream()
+                .map(Integer::parseInt)
+                .collect(Collectors.toList());
+        numbers.forEach(System.out::println);
+
+        Supplier<List<String>> factory = ArrayList::new;
+        List<String> names = factory.get();
+        names.add("Java");
+
+        Function<String, Integer> length = String::length;
+        System.out.println(length.apply(names.get(0)));
+    }
+}
+~~~
+
+**Expected output:**
+
+~~~text
+10
+20
+30
+4
+~~~
+
+#### 8.5.3 Method references vs lambdas
+
+Use a method reference when the existing method already describes the intended behavior clearly:
+
+~~~java
+.map(Student::getName)
+~~~
+
+Use a lambda when additional logic or contextual arguments are needed:
+
+~~~java
+.map(student -> student.getName() + ": " + student.getMarks())
+~~~
+
+Neither form is universally faster. Choose the clearer representation. Both commonly use the runtime linkage mechanism involving invokedynamic discussed earlier. [LambdaMetafactory (Java SE 17 & JDK 17)]

@@ -1,0 +1,76 @@
+Objects in an inheritance hierarchy can be referred to using compatible reference types.
+
+#### 3.16.1 Upcasting
+
+Upcasting converts a reference to a more general compatible type.
+
+~~~java
+Dog dog = new Dog();
+
+Animal animal = dog;
+~~~
+
+No explicit cast is required.
+
+<OopFigure id="upcasting" />
+
+Upcasting is commonly used when accepting different implementations through a common base type.
+
+#### 3.16.2 Downcasting
+
+Downcasting converts a reference to a more specific compatible type, subject to runtime checks.
+
+~~~java
+Animal animal = new Dog();
+
+Dog dog = (Dog) animal;
+
+dog.fetch();
+~~~
+
+The actual object must be compatible with the requested type.
+
+### Unsafe downcasting
+
+~~~java
+Animal animal = new Cat();
+Dog dog = (Dog) animal;
+~~~
+
+This cast can compile when the types permit the conversion, but fails at runtime with
+
+`ClassCastException`.
+
+The object is a Cat, not a Dog.
+
+#### 3.16.3 instanceof operator
+
+The `instanceof` operator checks whether a non-null reference refers to an object compatible with the specified type.
+
+~~~java
+if (animal instanceof Dog) {
+
+    Dog dog = (Dog) animal;
+
+    dog.fetch();
+}
+~~~
+
+### Pattern matching for instanceof
+
+Java 17 supports the cleaner pattern-matching syntax:
+
+~~~java
+if (animal instanceof Dog dog) {
+
+    dog.fetch();
+}
+~~~
+
+Here, the variable `dog` becomes available where the successful match is established.
+
+<JavaOop id="reference-casting" />
+
+### Important design advice
+
+Occasional downcasting is valid, but if code repeatedly uses `instanceof` to identify every possible subclass, consider whether polymorphism could express the required behavior more clearly.

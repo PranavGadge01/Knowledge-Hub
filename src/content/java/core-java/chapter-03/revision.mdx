@@ -1,0 +1,58 @@
+### Complete OOP mental model
+
+<OopFigure id="mental-model" />
+
+### Quick revision cheat sheet
+
+| Concept | Remember this |
+| --- | --- |
+| [Class](/library/java/core-java/object-oriented-programming#section-3-2) | Defines a reference type and its structure |
+| [Object](/library/java/core-java/object-oriented-programming#section-3-2) | Instance with identity and state |
+| [Reference](/library/java/core-java/object-oriented-programming#section-3-3) | Refers to an object or holds null |
+| [Constructor](/library/java/core-java/object-oriented-programming#section-3-4) | Initializes a new instance |
+| [Default constructor](/library/java/core-java/object-oriented-programming#section-3-4) | Implicitly declared when no constructor is explicitly declared |
+| [this](/library/java/core-java/object-oriented-programming#section-3-5) | Current object |
+| [this()](/library/java/core-java/object-oriented-programming#section-3-6) | Same-class constructor invocation |
+| [super](/library/java/core-java/object-oriented-programming#section-3-12) | Special superclass access |
+| [super()](/library/java/core-java/object-oriented-programming#section-3-6) | Superclass constructor invocation |
+| [Copy constructor](/library/java/core-java/object-oriented-programming#section-3-7) | User-defined object-copying constructor |
+| [static](/library/java/core-java/object-oriented-programming#section-3-8) | Class-associated member |
+| [final](/library/java/core-java/object-oriented-programming#section-3-9) | Restricts reassignment, overriding or subclassing, depending on the declaration |
+| [Encapsulation](/library/java/core-java/object-oriented-programming#section-3-10) | Controlled state and behavior |
+| [Inheritance](/library/java/core-java/object-oriented-programming#section-3-11) | Subtype relationship |
+| [Overloading](/library/java/core-java/object-oriented-programming#section-3-13) | Same method name, distinct signatures |
+| [Overriding](/library/java/core-java/object-oriented-programming#section-3-14) | Specialized inherited instance behavior |
+| [Method hiding](/library/java/core-java/object-oriented-programming#section-3-14) | Subtype declaration hides a matching inherited static method |
+| [Dynamic dispatch](/library/java/core-java/object-oriented-programming#section-3-15) | Runtime selection of an eligible instance method implementation |
+| [Upcasting](/library/java/core-java/object-oriented-programming#section-3-16) | Reference conversion to a general type |
+| [Downcasting](/library/java/core-java/object-oriented-programming#section-3-16) | Conversion to a specific type with applicable checks |
+| [instanceof](/library/java/core-java/object-oriented-programming#section-3-16) | Runtime compatibility test |
+| [Abstract class](/library/java/core-java/object-oriented-programming#section-3-17) | Base class that cannot be instantiated directly |
+| [Interface](/library/java/core-java/object-oriented-programming#section-3-18) | Behavioral or type contract |
+| [Aggregation](/library/java/core-java/object-oriented-programming#section-3-19) | Independently existing parts |
+| [Composition](/library/java/core-java/object-oriented-programming#section-3-19) | Strong ownership relationship |
+| [equals()](/library/java/core-java/object-oriented-programming#section-3-20) | Logical equality as implemented |
+| [hashCode()](/library/java/core-java/object-oriented-programming#section-3-20) | Hash value consistent with equality |
+| [SOLID](/library/java/core-java/object-oriented-programming#section-3-22) | Five object-oriented design principles |
+
+### Corrections to the original notes
+
+The source consolidated 15 technical refinements to the handwritten and typed notes on pages 158–159.
+
+| Original understanding | Corrected understanding |
+| --- | --- |
+| Static functions are not inherited | Eligible static class methods can be inherited. A matching subtype declaration [hides the method](/library/java/core-java/object-oriented-programming#section-3-8). |
+| Only public and protected members are inherited | Package-private members can also be inherited under [applicable rules](/library/java/core-java/object-oriented-programming#section-3-11). |
+| Static variables are always stored in Metaspace | Static fields are class-associated. Their [physical storage](/library/java/core-java/object-oriented-programming#section-3-8) depends on the JVM implementation. |
+| A constructor is a special method | A [constructor](/library/java/core-java/object-oriented-programming#section-3-4) is a distinct Java declaration used for initialization. |
+| Default constructor means every no-argument constructor | A [default constructor](/library/java/core-java/object-oriented-programming#section-3-4) is compiler-provided. |
+| Child constructor body executes before parent | For Java 17, [superclass initialization](/library/java/core-java/object-oriented-programming#section-3-6) occurs before the ordinary subclass constructor body continues. |
+| Overloading happens in different inherited classes | [Overloading](/library/java/core-java/object-oriented-programming#section-3-13) can happen within the same class or across an inheritance hierarchy. |
+| Overriding happens within the same class | [Overriding](/library/java/core-java/object-oriented-programming#section-3-14) occurs through an applicable subtype relationship. |
+| Every abstract subclass must implement abstract methods | [Abstract subclasses](/library/java/core-java/object-oriented-programming#section-3-17) may defer implementation. |
+| Abstract classes cannot have constructors | [Abstract class constructors](/library/java/core-java/object-oriented-programming#section-3-17) can initialize superclass state during concrete object construction. |
+| Interfaces contain only abstract methods | [Modern interfaces](/library/java/core-java/object-oriented-programming#section-3-18) also support default, static and private methods. |
+| Interfaces cannot have diamond conflicts | Conflicting [default methods](/library/java/core-java/object-oriented-programming#section-3-18) may require explicit resolution. |
+| Setting an object reference to null deletes it | Assigning null removes that reference. If the object becomes unreachable, it becomes eligible for [garbage collection](/library/java/core-java/object-oriented-programming#section-3-21). |
+| finalize() behaves like a destructor | Finalization is deprecated and unreliable for [deterministic cleanup](/library/java/core-java/object-oriented-programming#section-3-21). |
+| Every predefined class name must start with a capital letter | Capitalization is a [naming convention](/library/java/core-java/object-oriented-programming#section-3-2). Java class names follow the compiler's identifier rules. |

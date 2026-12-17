@@ -1,0 +1,23 @@
+## An error should tell the right person the right thing
+
+A missing student is a normal 404 outcome. A malformed ID is a 400 input problem. A database outage is an unexpected service failure. Returning the same generic success page for all three makes debugging and client behavior unreliable.
+
+Validate early. Convert text to a positive long with a clear error branch. Check name and email before invoking the DAO. A unique database constraint still protects races between concurrent requests; application validation alone cannot replace it.
+
+<JavaAdvancedLab chapter={11} id="error-diagnosis" />
+
+For an unexpected failure, log the exception on the server with useful context and return a neutral message. Never write a JDBC URL containing secrets, a password, SQL details or a stack trace into the public page. sendError asks the container to produce an error response and must be used before commitment. The complete project centralizes safe error rendering and stops further output after an error.
+
+## Keep HTTP, rules and SQL separate
+
+<Flow steps={['StudentServlet: HTTP input/output', 'StudentService: validation and operation', 'StudentDao: SQL and mapping', 'DataSource: borrowed connection', 'MySQL: rows and constraints']} />
+
+The servlet understands request parameters, status codes and content types. The service understands student operations and transaction boundaries. The DAO understands PreparedStatement and ResultSet. A simple model/record carries data. This is a small layered architecture, not a reason to create dozens of empty interfaces.
+
+The source ProductServlet deliberately leaves database operations as comments. We retain the method-dispatch lesson while replacing those placeholders in the evolving Student Management project. A complete runnable program must be distinguishable from a snippet that illustrates only one API call.
+
+**What happens if the DAO throws after a response header is written?** If uncommitted, an error response may still replace the buffer. If committed, a new clean response cannot be sent. Obtain required results before rendering the final page when practical. For streaming operations, plan partial-transfer failures deliberately.
+
+## Diagnose in layers
+
+Connection refused: inspect process/port and network reachability. 404: inspect context, mapping and deployment. 405: inspect HTTP method callbacks. 400: inspect names, encoding and validation. 500: inspect the root cause in application logs, then database configuration and SQL. This sequence prevents random changes across unrelated layers.

@@ -1,0 +1,948 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-16",
+  "scope": {
+    "chapters": [
+      "java-core-8"
+    ],
+    "sectionCount": 28,
+    "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261203-2107.pdf",
+    "sourcePages": {
+      "java-core-8": [
+        305,
+        474
+      ]
+    }
+  },
+  "method": "Reviewed all 28 registered lesson sections, their stable IDs, source-page ranges, MDX structure and source-page visual inventory. Checked complete code, comparison tables, interactive lab placement, source-page overlap and the section-level visual-learning checklist. The source PDF page renders were previously reviewed in recorded contact sheets; this resumed pass did not claim fresh site screenshots.",
+  "verification": {
+    "content": "All 28 sections reviewed and recorded. Source boundary on physical page 322 is shared between 8.3 and 8.4. Section 8.25 was recovered and checked against the page-level source inventory for pages 430–442, including the complete lesson, sample data, expected output and dashboard.",
+    "rendered": "Pass in the coordinated Chromium site review. See the site record for coverage and limits.",
+    "behavior": "The site record documents selected browser controls and the limits of behavioral coverage.",
+    "siteRecord": "docs/implementation/visual-learning-verification.md"
+  },
+  "sections": [
+    {
+      "id": "java-core-8:8-1",
+      "number": "8.1",
+      "title": "Introduction to functional programming",
+      "article": "src/content/java/core-java/chapter-08/sections/8-1.mdx",
+      "sourcePages": [
+        309,
+        312
+      ],
+      "originalConcepts": [
+        "8.1.1 Two ways to filter the same marks",
+        "8.1.2 Functional ideas in Java",
+        "8.1.3 Pure calculation and changing state"
+      ],
+      "representationDecision": "Keep comparison and decision material in semantic tables, with runnable code and explanatory prose where the distinction needs context.",
+      "transformation": "Reviewed the section against its source-page extraction; checked its headings, examples, comparisons and stable identifiers. Rebuilt flattened comparisons into semantic Markdown tables. No embedded lab ID in this section.",
+      "visualization": "Markdown comparison tables",
+      "preservedTechnicalDetails": [
+        "Preserved source concepts represented by the section headings: 8.1.1 Two ways to filter the same marks; 8.1.2 Functional ideas in Java; 8.1.3 Pure calculation and changing state. "
+      ],
+      "redundancyRemoved": "Removed only repeated labels, duplicate headings or fragmented export scaffolding where replaced with a clearer equivalent; no instructional caveat or example was intentionally dropped.",
+      "verification": {
+        "content": "Reviewed against the source-page inventory and the current section MDX; build validation is coordinated after all edits.",
+        "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+        "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+        "siteRender": "passed",
+        "siteRecord": "docs/implementation/visual-learning-verification.md"
+      },
+      "status": "content-reviewed"
+    },
+    {
+      "id": "java-core-8:8-2",
+      "number": "8.2",
+      "title": "Lambda expressions",
+      "article": "src/content/java/core-java/chapter-08/sections/8-2.mdx",
+      "sourcePages": [
+        313,
+        319
+      ],
+      "originalConcepts": [
+        "8.2.1 Why lambdas were introduced",
+        "8.2.2 Read the syntax",
+        "8.2.3 Complete runnable example",
+        "8.2.4 Target typing",
+        "8.2.5 Internal working: a typical javac translation",
+        "8.2.6 Capturing local variables",
+        "8.2.7 Lambda and anonymous class comparison"
+      ],
+      "representationDecision": "Keep comparison and decision material in semantic tables, with runnable code and explanatory prose where the distinction needs context. Retain the existing interactive experiment as a companion, not a substitute for the lesson.",
+      "transformation": "Reviewed the section against its source-page extraction; checked its headings, examples, comparisons and stable identifiers. Rebuilt flattened comparisons into semantic Markdown tables. Preserved embedded lab ID(s): lambda-calculator.",
+      "visualization": "Markdown comparison tables; interactive lab lambda-calculator",
+      "preservedTechnicalDetails": [
+        "Preserved source concepts represented by the section headings: 8.2.1 Why lambdas were introduced; 8.2.2 Read the syntax; 8.2.3 Complete runnable example; 8.2.4 Target typing; 8.2.5 Internal working: a typical javac translation; 8.2.6 Capturing local variables; 8.2.7 Lambda and anonymous class comparison. Stable lab: lambda-calculator."
+      ],
+      "redundancyRemoved": "Removed only repeated labels, duplicate headings or fragmented export scaffolding where replaced with a clearer equivalent; no instructional caveat or example was intentionally dropped.",
+      "verification": {
+        "content": "Reviewed against the source-page inventory and the current section MDX; build validation is coordinated after all edits.",
+        "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+        "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+        "siteRender": "passed",
+        "siteRecord": "docs/implementation/visual-learning-verification.md"
+      },
+      "status": "content-reviewed"
+    },
+    {
+      "id": "java-core-8:8-3",
+      "number": "8.3",
+      "title": "Functional interfaces",
+      "article": "src/content/java/core-java/chapter-08/sections/8-3.mdx",
+      "sourcePages": [
+        320,
+        322
+      ],
+      "originalConcepts": [
+        "8.3.1 Ask the compiler to check the contract",
+        "8.3.2 Which methods count?",
+        "8.3.3 Built-in functional interfaces"
+      ],
+      "representationDecision": "Use the SAM method-counting rules and built-in interface contracts as tables, paired with the complete greeting example.",
+      "transformation": "Reviewed the section against its source-page extraction; checked its headings, examples, comparisons and stable identifiers. Rebuilt flattened comparisons into semantic Markdown tables. No embedded lab ID in this section. Reconciled the source boundary so page 322 is also assigned to this lesson.",
+      "visualization": "Markdown comparison tables",
+      "preservedTechnicalDetails": [
+        "Preserved source concepts represented by the section headings: 8.3.1 Ask the compiler to check the contract; 8.3.2 Which methods count?; 8.3.3 Built-in functional interfaces. "
+      ],
+      "redundancyRemoved": "Removed only repeated labels, duplicate headings or fragmented export scaffolding where replaced with a clearer equivalent; no instructional caveat or example was intentionally dropped.",
+      "verification": {
+        "content": "Reviewed against the source-page inventory and the current section MDX; build validation is coordinated after all edits.",
+        "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+        "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+        "siteRender": "passed",
+        "siteRecord": "docs/implementation/visual-learning-verification.md"
+      },
+      "status": "content-reviewed"
+    },
+    {
+      "id": "java-core-8:8-4",
+      "number": "8.4",
+      "title": "Built-in functional interfaces in detail",
+      "article": "src/content/java/core-java/chapter-08/sections/8-4.mdx",
+      "sourcePages": [
+        322,
+        329
+      ],
+      "originalConcepts": [
+        "8.4.1 Predicate — test a condition",
+        "8.4.2 Function — transform a value",
+        "8.4.3 Consumer — perform an action",
+        "8.4.4 Supplier — provide a value",
+        "8.4.5 BiFunction — accept two inputs",
+        "8.4.6 UnaryOperator and BinaryOperator",
+        "8.4.7 Complete runnable program",
+        "Interactive experiment"
+      ],
+      "representationDecision": "Keep comparison and decision material in semantic tables, with runnable code and explanatory prose where the distinction needs context. Retain the existing interactive experiment as a companion, not a substitute for the lesson.",
+      "transformation": "Reviewed the section against its source-page extraction; checked its headings, examples, comparisons and stable identifiers. Rebuilt flattened comparisons into semantic Markdown tables. Preserved embedded lab ID(s): predicate-lab. Page 322 is shared with the final built-in-interface table in section 8.3.",
+      "visualization": "Markdown comparison tables; interactive lab predicate-lab",
+      "preservedTechnicalDetails": [
+        "Preserved source concepts represented by the section headings: 8.4.1 Predicate — test a condition; 8.4.2 Function — transform a value; 8.4.3 Consumer — perform an action; 8.4.4 Supplier — provide a value; 8.4.5 BiFunction — accept two inputs; 8.4.6 UnaryOperator and BinaryOperator; 8.4.7 Complete runnable program; Interactive experiment. Stable lab: predicate-lab."
+      ],
+      "redundancyRemoved": "Removed only repeated labels, duplicate headings or fragmented export scaffolding where replaced with a clearer equivalent; no instructional caveat or example was intentionally dropped.",
+      "verification": {
+        "content": "Reviewed against the source-page inventory and the current section MDX; build validation is coordinated after all edits.",
+        "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+        "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+        "siteRender": "passed",
+        "siteRecord": "docs/implementation/visual-learning-verification.md"
+      },
+      "status": "content-reviewed"
+    },
+    {
+      "id": "java-core-8:8-5",
+      "number": "8.5",
+      "title": "Method references",
+      "article": "src/content/java/core-java/chapter-08/sections/8-5.mdx",
+      "sourcePages": [
+        330,
+        332
+      ],
+      "originalConcepts": [
+        "8.5.1 Four categories of method references",
+        "8.5.2 Complete method-reference program",
+        "8.5.3 Method references vs lambdas"
+      ],
+      "representationDecision": "Keep comparison and decision material in semantic tables, with runnable code and explanatory prose where the distinction needs context.",
+      "transformation": "Reviewed the section against its source-page extraction; checked its headings, examples, comparisons and stable identifiers. Rebuilt flattened comparisons into semantic Markdown tables. No embedded lab ID in this section.",
+      "visualization": "Markdown comparison tables",
+      "preservedTechnicalDetails": [
+        "Preserved source concepts represented by the section headings: 8.5.1 Four categories of method references; 8.5.2 Complete method-reference program; 8.5.3 Method references vs lambdas. "
+      ],
+      "redundancyRemoved": "Removed only repeated labels, duplicate headings or fragmented export scaffolding where replaced with a clearer equivalent; no instructional caveat or example was intentionally dropped.",
+      "verification": {
+        "content": "Reviewed against the source-page inventory and the current section MDX; build validation is coordinated after all edits.",
+        "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+        "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+        "siteRender": "passed",
+        "siteRecord": "docs/implementation/visual-learning-verification.md"
+      },
+      "status": "content-reviewed"
+    },
+    {
+      "id": "java-core-8:8-6",
+      "number": "8.6",
+      "title": "Default and static interface methods",
+      "article": "src/content/java/core-java/chapter-08/sections/8-6.mdx",
+      "sourcePages": [
+        333,
+        338
+      ],
+      "originalConcepts": [
+        "8.6.1 Your original multiple-inheritance example",
+        "8.6.2 Why default methods were introduced",
+        "8.6.3 Default method conflict — the modern diamond problem",
+        "8.6.4 Default method resolution rules",
+        "8.6.5 Static methods in interfaces",
+        "8.6.6 Private interface methods — Java 9"
+      ],
+      "representationDecision": "Keep comparison and decision material in semantic tables, with runnable code and explanatory prose where the distinction needs context.",
+      "transformation": "Reviewed the section against its source-page extraction; checked its headings, examples, comparisons and stable identifiers. Rebuilt flattened comparisons into semantic Markdown tables. No embedded lab ID in this section.",
+      "visualization": "Markdown comparison tables",
+      "preservedTechnicalDetails": [
+        "Preserved source concepts represented by the section headings: 8.6.1 Your original multiple-inheritance example; 8.6.2 Why default methods were introduced; 8.6.3 Default method conflict — the modern diamond problem; 8.6.4 Default method resolution rules; 8.6.5 Static methods in interfaces; 8.6.6 Private interface methods — Java 9. "
+      ],
+      "redundancyRemoved": "Removed only repeated labels, duplicate headings or fragmented export scaffolding where replaced with a clearer equivalent; no instructional caveat or example was intentionally dropped.",
+      "verification": {
+        "content": "Reviewed against the source-page inventory and the current section MDX; build validation is coordinated after all edits.",
+        "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+        "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+        "siteRender": "passed",
+        "siteRecord": "docs/implementation/visual-learning-verification.md"
+      },
+      "status": "content-reviewed"
+    },
+    {
+      "id": "java-core-8:8-7",
+      "number": "8.7",
+      "title": "Introduction to the Stream API",
+      "article": "src/content/java/core-java/chapter-08/sections/8-7.mdx",
+      "sourcePages": [
+        339,
+        342
+      ],
+      "originalConcepts": [
+        "8.7.1 Collection vs Stream",
+        "8.7.2 Stream pipeline structure",
+        "8.7.3 Different ways to create streams",
+        "8.7.4 Intermediate vs terminal operations"
+      ],
+      "representationDecision": "Keep comparison and decision material in semantic tables, with runnable code and explanatory prose where the distinction needs context.",
+      "transformation": "Reviewed the section against its source-page extraction; checked its headings, examples, comparisons and stable identifiers. Rebuilt flattened comparisons into semantic Markdown tables. No embedded lab ID in this section.",
+      "visualization": "Markdown comparison tables",
+      "preservedTechnicalDetails": [
+        "Preserved source concepts represented by the section headings: 8.7.1 Collection vs Stream; 8.7.2 Stream pipeline structure; 8.7.3 Different ways to create streams; 8.7.4 Intermediate vs terminal operations. "
+      ],
+      "redundancyRemoved": "Removed only repeated labels, duplicate headings or fragmented export scaffolding where replaced with a clearer equivalent; no instructional caveat or example was intentionally dropped.",
+      "verification": {
+        "content": "Reviewed against the source-page inventory and the current section MDX; build validation is coordinated after all edits.",
+        "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+        "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+        "siteRender": "passed",
+        "siteRecord": "docs/implementation/visual-learning-verification.md"
+      },
+      "status": "content-reviewed"
+    },
+    {
+      "id": "java-core-8:8-8",
+      "number": "8.8",
+      "title": "Stream internals and lazy evaluation",
+      "article": "src/content/java/core-java/chapter-08/sections/8-8.mdx",
+      "sourcePages": [
+        343,
+        346
+      ],
+      "originalConcepts": [
+        "8.8.1 What is lazy evaluation?",
+        "8.8.2 Internal execution — operation fusion",
+        "8.8.3 How streams work in OpenJDK",
+        "8.8.4 Lazy evaluation does not guarantee every lambda executes",
+        "8.8.5 Step through the pipeline"
+      ],
+      "representationDecision": "Keep comparison and decision material in semantic tables, with runnable code and explanatory prose where the distinction needs context. Retain the existing interactive experiment as a companion, not a substitute for the lesson.",
+      "transformation": "Reviewed the section against its source-page extraction; checked its headings, examples, comparisons and stable identifiers. Rebuilt flattened comparisons into semantic Markdown tables. Preserved embedded lab ID(s): stream-execution. OpenJDK pipeline internals are available in an expandable detail block, with the stream trace still in the lesson.",
+      "visualization": "Markdown comparison tables; interactive lab stream-execution",
+      "preservedTechnicalDetails": [
+        "Preserved source concepts represented by the section headings: 8.8.1 What is lazy evaluation?; 8.8.2 Internal execution — operation fusion; 8.8.3 How streams work in OpenJDK; 8.8.4 Lazy evaluation does not guarantee every lambda executes; 8.8.5 Step through the pipeline. Stable lab: stream-execution."
+      ],
+      "redundancyRemoved": "Removed only repeated labels, duplicate headings or fragmented export scaffolding where replaced with a clearer equivalent; no instructional caveat or example was intentionally dropped.",
+      "verification": {
+        "content": "Reviewed against the source-page inventory and the current section MDX; build validation is coordinated after all edits.",
+        "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+        "behavior": "The coordinated browser suite checked expansion, step navigation, selecting a terminal operation and reset.",
+        "siteRender": "passed",
+        "siteRecord": "docs/implementation/visual-learning-verification.md"
+      },
+      "status": "content-reviewed"
+    },
+    {
+      "id": "java-core-8:8-9",
+      "number": "8.9",
+      "title": "Intermediate stream operations",
+      "article": "src/content/java/core-java/chapter-08/sections/8-9.mdx",
+      "sourcePages": [
+        347,
+        356
+      ],
+      "originalConcepts": [
+        "8.9.1 filter() — select elements",
+        "8.9.2 map() — transform elements",
+        "8.9.3 flatMap() — transform and flatten",
+        "8.9.4 distinct() — remove duplicate elements",
+        "8.9.5 sorted() — arrange elements",
+        "8.9.6 limit() and skip()",
+        "8.9.7 peek() — inspect elements",
+        "8.9.8 takeWhile() and dropWhile() — Java 9",
+        "8.9.9 Interactive stream pipeline builder",
+        "8.9.10 Intermediate operations at a glance"
+      ],
+      "representationDecision": "Keep comparison and decision material in semantic tables, with runnable code and explanatory prose where the distinction needs context. Retain the existing interactive experiment as a companion, not a substitute for the lesson.",
+      "transformation": "Reviewed the section against its source-page extraction; checked its headings, examples, comparisons and stable identifiers. Rebuilt flattened comparisons into semantic Markdown tables. Preserved embedded lab ID(s): map-flatmap, stream-pipeline-builder. The pipeline builder synchronizes Java operations with the result count and sum.",
+      "visualization": "Markdown comparison tables; interactive lab map-flatmap, stream-pipeline-builder",
+      "preservedTechnicalDetails": [
+        "Preserved source concepts represented by the section headings: 8.9.1 filter() — select elements; 8.9.2 map() — transform elements; 8.9.3 flatMap() — transform and flatten; 8.9.4 distinct() — remove duplicate elements; 8.9.5 sorted() — arrange elements; 8.9.6 limit() and skip(); 8.9.7 peek() — inspect elements; 8.9.8 takeWhile() and dropWhile() — Java 9; 8.9.9 Interactive stream pipeline builder; 8.9.10 Intermediate operations at a glance. Stable lab: map-flatmap, stream-pipeline-builder."
+      ],
+      "redundancyRemoved": "Removed only repeated labels, duplicate headings or fragmented export scaffolding where replaced with a clearer equivalent; no instructional caveat or example was intentionally dropped.",
+      "verification": {
+        "content": "Reviewed against the source-page inventory and the current section MDX; build validation is coordinated after all edits.",
+        "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+        "behavior": "The coordinated browser suite changed the source, filter, mapping, order and limit, then verified output, code and reset.",
+        "siteRender": "passed",
+        "siteRecord": "docs/implementation/visual-learning-verification.md"
+      },
+      "status": "content-reviewed"
+    },
+    {
+      "id": "java-core-8:8-10",
+      "number": "8.10",
+      "title": "Terminal operations and reduction",
+      "article": "src/content/java/core-java/chapter-08/sections/8-10.mdx",
+      "sourcePages": [
+        357,
+        363
+      ],
+      "originalConcepts": [
+        "8.10.1 forEach() and forEachOrdered()",
+        "8.10.2 count(), min() and max()",
+        "8.10.3 anyMatch(), allMatch() and noneMatch()",
+        "8.10.4 findFirst() vs findAny()",
+        "8.10.5 reduce() — combine elements into one result",
+        "8.10.6 Three forms of reduce()",
+        "8.10.7 The associativity requirement",
+        "8.10.8 reduce() vs collect()",
+        "Interactive experiment"
+      ],
+      "representationDecision": "Keep comparison and decision material in semantic tables, with runnable code and explanatory prose where the distinction needs context. Retain the existing interactive experiment as a companion, not a substitute for the lesson.",
+      "transformation": "Reviewed the section against its source-page extraction; checked its headings, examples, comparisons and stable identifiers. Rebuilt flattened comparisons into semantic Markdown tables. Preserved embedded lab ID(s): reduction.",
+      "visualization": "Markdown comparison tables; interactive lab reduction",
+      "preservedTechnicalDetails": [
+        "Preserved source concepts represented by the section headings: 8.10.1 forEach() and forEachOrdered(); 8.10.2 count(), min() and max(); 8.10.3 anyMatch(), allMatch() and noneMatch(); 8.10.4 findFirst() vs findAny(); 8.10.5 reduce() — combine elements into one result; 8.10.6 Three forms of reduce(); 8.10.7 The associativity requirement; 8.10.8 reduce() vs collect(); Interactive experiment. Stable lab: reduction."
+      ],
+      "redundancyRemoved": "Removed only repeated labels, duplicate headings or fragmented export scaffolding where replaced with a clearer equivalent; no instructional caveat or example was intentionally dropped.",
+      "verification": {
+        "content": "Reviewed against the source-page inventory and the current section MDX; build validation is coordinated after all edits.",
+        "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+        "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+        "siteRender": "passed",
+        "siteRecord": "docs/implementation/visual-learning-verification.md"
+      },
+      "status": "content-reviewed"
+    },
+    {
+      "id": "java-core-8:8-11",
+      "number": "8.11",
+      "title": "Collectors — collecting and grouping stream data",
+      "article": "src/content/java/core-java/chapter-08/sections/8-11.mdx",
+      "sourcePages": [
+        364,
+        375
+      ],
+      "originalConcepts": [
+        "8.11.1 Collectors.toList()",
+        "8.11.2 Collectors.toSet()",
+        "8.11.3 Collectors.joining()",
+        "8.11.4 Collectors.toMap()",
+        "8.11.5 groupingBy() — group records by a property",
+        "8.11.6 partitioningBy() — divide into two groups",
+        "8.11.7 Other important collectors",
+        "8.11.8 Complete runnable grouping program",
+        "8.11.9 How a Collector works internally",
+        "Interactive experiment"
+      ],
+      "representationDecision": "Keep comparison and decision material in semantic tables, with runnable code and explanatory prose where the distinction needs context. Retain the existing interactive experiment as a companion, not a substitute for the lesson.",
+      "transformation": "Reviewed the section against its source-page extraction; checked its headings, examples, comparisons and stable identifiers. Rebuilt flattened comparisons into semantic Markdown tables. Preserved embedded lab ID(s): grouping-partitioning. Escaped the literal map result so MDX renders the Java output instead of interpreting the map braces as an expression. The collector lab uses the runnable example’s five students. The classifier, downstream result and generated Java stay synchronized.",
+      "visualization": "Markdown comparison tables; interactive lab grouping-partitioning",
+      "preservedTechnicalDetails": [
+        "Preserved source concepts represented by the section headings: 8.11.1 Collectors.toList(); 8.11.2 Collectors.toSet(); 8.11.3 Collectors.joining(); 8.11.4 Collectors.toMap(); 8.11.5 groupingBy() — group records by a property; 8.11.6 partitioningBy() — divide into two groups; 8.11.7 Other important collectors; 8.11.8 Complete runnable grouping program; 8.11.9 How a Collector works internally; Interactive experiment. Stable lab: grouping-partitioning."
+      ],
+      "redundancyRemoved": "Removed only repeated labels, duplicate headings or fragmented export scaffolding where replaced with a clearer equivalent; no instructional caveat or example was intentionally dropped.",
+      "verification": {
+        "content": "Reviewed against the source-page inventory and the current section MDX; build validation is coordinated after all edits.",
+        "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+        "behavior": "The coordinated browser suite checked department names, threshold changes, an empty partition, averages and reset.",
+        "siteRender": "passed",
+        "siteRecord": "docs/implementation/visual-learning-verification.md"
+      },
+      "status": "content-reviewed"
+    },
+    {
+      "id": "java-core-8:8-12",
+      "number": "8.12",
+      "title": "Primitive streams",
+      "article": "src/content/java/core-java/chapter-08/sections/8-12.mdx",
+      "sourcePages": [
+        376,
+        378
+      ],
+      "originalConcepts": [
+        "8.12.1 Creating numeric streams",
+        "8.12.2 Converting between object and primitive streams",
+        "8.12.3 Numeric terminal operations"
+      ],
+      "representationDecision": "Keep comparison and decision material in semantic tables, with runnable code and explanatory prose where the distinction needs context.",
+      "transformation": "Reviewed the section against its source-page extraction; checked its headings, examples, comparisons and stable identifiers. Rebuilt flattened comparisons into semantic Markdown tables. No embedded lab ID in this section.",
+      "visualization": "Markdown comparison tables",
+      "preservedTechnicalDetails": [
+        "Preserved source concepts represented by the section headings: 8.12.1 Creating numeric streams; 8.12.2 Converting between object and primitive streams; 8.12.3 Numeric terminal operations. "
+      ],
+      "redundancyRemoved": "Removed only repeated labels, duplicate headings or fragmented export scaffolding where replaced with a clearer equivalent; no instructional caveat or example was intentionally dropped.",
+      "verification": {
+        "content": "Reviewed against the source-page inventory and the current section MDX; build validation is coordinated after all edits.",
+        "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+        "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+        "siteRender": "passed",
+        "siteRecord": "docs/implementation/visual-learning-verification.md"
+      },
+      "status": "content-reviewed"
+    },
+    {
+      "id": "java-core-8:8-13",
+      "number": "8.13",
+      "title": "Parallel streams and performance",
+      "article": "src/content/java/core-java/chapter-08/sections/8-13.mdx",
+      "sourcePages": [
+        379,
+        383
+      ],
+      "originalConcepts": [
+        "8.13.1 Sequential stream",
+        "8.13.2 Parallel stream",
+        "8.13.3 Internal parallel execution",
+        "8.13.4 Complete runnable parallel-stream example",
+        "8.13.5 The shared mutable state problem",
+        "8.13.6 When should we use parallel streams?",
+        "Interactive experiment"
+      ],
+      "representationDecision": "Keep comparison and decision material in semantic tables, with runnable code and explanatory prose where the distinction needs context. Retain the existing interactive experiment as a companion, not a substitute for the lesson.",
+      "transformation": "Reviewed the section against its source-page extraction; checked its headings, examples, comparisons and stable identifiers. Rebuilt flattened comparisons into semantic Markdown tables. Preserved embedded lab ID(s): parallel-performance.",
+      "visualization": "Markdown comparison tables; interactive lab parallel-performance",
+      "preservedTechnicalDetails": [
+        "Preserved source concepts represented by the section headings: 8.13.1 Sequential stream; 8.13.2 Parallel stream; 8.13.3 Internal parallel execution; 8.13.4 Complete runnable parallel-stream example; 8.13.5 The shared mutable state problem; 8.13.6 When should we use parallel streams?; Interactive experiment. Stable lab: parallel-performance."
+      ],
+      "redundancyRemoved": "Removed only repeated labels, duplicate headings or fragmented export scaffolding where replaced with a clearer equivalent; no instructional caveat or example was intentionally dropped.",
+      "verification": {
+        "content": "Reviewed against the source-page inventory and the current section MDX; build validation is coordinated after all edits.",
+        "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+        "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+        "siteRender": "passed",
+        "siteRecord": "docs/implementation/visual-learning-verification.md"
+      },
+      "status": "content-reviewed"
+    },
+    {
+      "id": "java-core-8:8-14",
+      "number": "8.14",
+      "title": "Stream pitfalls and resource management",
+      "article": "src/content/java/core-java/chapter-08/sections/8-14.mdx",
+      "sourcePages": [
+        384,
+        386
+      ],
+      "originalConcepts": [
+        "8.14.1 A stream cannot be reused",
+        "8.14.2 Non-interference",
+        "8.14.3 Avoid stateful behavioral parameters",
+        "8.14.4 Closing I/O-backed streams",
+        "8.14.5 Handling checked exceptions inside lambdas",
+        "8.14.6 When an ordinary loop is better"
+      ],
+      "representationDecision": "Use a concise process flow or ordered explanation with complete code examples; preserve caveats in prose.",
+      "transformation": "Reviewed the section against its source-page extraction; checked its headings, examples, comparisons and stable identifiers. No embedded lab ID in this section.",
+      "visualization": "Complete code examples and prose",
+      "preservedTechnicalDetails": [
+        "Preserved source concepts represented by the section headings: 8.14.1 A stream cannot be reused; 8.14.2 Non-interference; 8.14.3 Avoid stateful behavioral parameters; 8.14.4 Closing I/O-backed streams; 8.14.5 Handling checked exceptions inside lambdas; 8.14.6 When an ordinary loop is better. "
+      ],
+      "redundancyRemoved": "Removed only repeated labels, duplicate headings or fragmented export scaffolding where replaced with a clearer equivalent; no instructional caveat or example was intentionally dropped.",
+      "verification": {
+        "content": "Reviewed against the source-page inventory and the current section MDX; build validation is coordinated after all edits.",
+        "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+        "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+        "siteRender": "passed",
+        "siteRecord": "docs/implementation/visual-learning-verification.md"
+      },
+      "status": "content-reviewed"
+    },
+    {
+      "id": "java-core-8:8-15",
+      "number": "8.15",
+      "title": "Optional — handling potentially missing values",
+      "article": "src/content/java/core-java/chapter-08/sections/8-15.mdx",
+      "sourcePages": [
+        387,
+        394
+      ],
+      "originalConcepts": [
+        "8.15.1 The traditional null problem",
+        "8.15.2 Optional internal concept",
+        "8.15.3 Creating Optional objects",
+        "8.15.4 Why get() should be used carefully",
+        "8.15.5 orElse() vs orElseGet()",
+        "8.15.6 Optional.map() and flatMap()",
+        "8.15.7 Optional in Spring Boot and database repositories",
+        "8.15.8 Complete practical Optional program",
+        "Interactive experiment"
+      ],
+      "representationDecision": "Keep comparison and decision material in semantic tables, with runnable code and explanatory prose where the distinction needs context. Retain the existing interactive experiment as a companion, not a substitute for the lesson.",
+      "transformation": "Reviewed the section against its source-page extraction; checked its headings, examples, comparisons and stable identifiers. Rebuilt flattened comparisons into semantic Markdown tables. Preserved embedded lab ID(s): optional-fallback. Fallback controls report evaluation separately for each Optional retrieval method.",
+      "visualization": "Markdown comparison tables; interactive lab optional-fallback",
+      "preservedTechnicalDetails": [
+        "Preserved source concepts represented by the section headings: 8.15.1 The traditional null problem; 8.15.2 Optional internal concept; 8.15.3 Creating Optional objects; 8.15.4 Why get() should be used carefully; 8.15.5 orElse() vs orElseGet(); 8.15.6 Optional.map() and flatMap(); 8.15.7 Optional in Spring Boot and database repositories; 8.15.8 Complete practical Optional program; Interactive experiment. Stable lab: optional-fallback."
+      ],
+      "redundancyRemoved": "Removed only repeated labels, duplicate headings or fragmented export scaffolding where replaced with a clearer equivalent; no instructional caveat or example was intentionally dropped.",
+      "verification": {
+        "content": "Reviewed against the source-page inventory and the current section MDX; build validation is coordinated after all edits.",
+        "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+        "behavior": "The coordinated browser suite verified eager and lazy use of a fallback with values present and absent.",
+        "siteRender": "passed",
+        "siteRecord": "docs/implementation/visual-learning-verification.md"
+      },
+      "status": "content-reviewed"
+    },
+    {
+      "id": "java-core-8:8-16",
+      "number": "8.16",
+      "title": "Java Date and Time API",
+      "article": "src/content/java/core-java/chapter-08/sections/8-16.mdx",
+      "sourcePages": [
+        395,
+        403
+      ],
+      "originalConcepts": [
+        "8.16.1 Choosing the correct date/time type",
+        "8.16.2 LocalDate",
+        "8.16.3 LocalTime and LocalDateTime",
+        "8.16.4 Instant, ZoneId and ZonedDateTime",
+        "8.16.5 Period vs Duration",
+        "8.16.6 Formatting and parsing",
+        "8.16.7 Complete runnable Date and Time program",
+        "8.16.8 Modern date/time in backend development",
+        "Interactive experiment"
+      ],
+      "representationDecision": "Keep comparison and decision material in semantic tables, with runnable code and explanatory prose where the distinction needs context. Retain the existing interactive experiment as a companion, not a substitute for the lesson.",
+      "transformation": "Reviewed the section against its source-page extraction; checked its headings, examples, comparisons and stable identifiers. Rebuilt flattened comparisons into semantic Markdown tables. Preserved embedded lab ID(s): date-handling.",
+      "visualization": "Markdown comparison tables; interactive lab date-handling",
+      "preservedTechnicalDetails": [
+        "Preserved source concepts represented by the section headings: 8.16.1 Choosing the correct date/time type; 8.16.2 LocalDate; 8.16.3 LocalTime and LocalDateTime; 8.16.4 Instant, ZoneId and ZonedDateTime; 8.16.5 Period vs Duration; 8.16.6 Formatting and parsing; 8.16.7 Complete runnable Date and Time program; 8.16.8 Modern date/time in backend development; Interactive experiment. Stable lab: date-handling."
+      ],
+      "redundancyRemoved": "Removed only repeated labels, duplicate headings or fragmented export scaffolding where replaced with a clearer equivalent; no instructional caveat or example was intentionally dropped.",
+      "verification": {
+        "content": "Reviewed against the source-page inventory and the current section MDX; build validation is coordinated after all edits.",
+        "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+        "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+        "siteRender": "passed",
+        "siteRecord": "docs/implementation/visual-learning-verification.md"
+      },
+      "status": "content-reviewed"
+    },
+    {
+      "id": "java-core-8:8-17",
+      "number": "8.17",
+      "title": "Additional Java 8 API improvements",
+      "article": "src/content/java/core-java/chapter-08/sections/8-17.mdx",
+      "sourcePages": [
+        404,
+        405
+      ],
+      "originalConcepts": [
+        "8.17.1 Collection.forEach()",
+        "8.17.2 Collection.removeIf()",
+        "8.17.3 List.replaceAll()",
+        "8.17.4 Map.computeIfAbsent()",
+        "8.17.5 Map.merge()",
+        "8.17.6 Other Java 8 additions"
+      ],
+      "representationDecision": "Keep comparison and decision material in semantic tables, with runnable code and explanatory prose where the distinction needs context.",
+      "transformation": "Reviewed the section against its source-page extraction; checked its headings, examples, comparisons and stable identifiers. Rebuilt flattened comparisons into semantic Markdown tables. No embedded lab ID in this section.",
+      "visualization": "Markdown comparison tables",
+      "preservedTechnicalDetails": [
+        "Preserved source concepts represented by the section headings: 8.17.1 Collection.forEach(); 8.17.2 Collection.removeIf(); 8.17.3 List.replaceAll(); 8.17.4 Map.computeIfAbsent(); 8.17.5 Map.merge(); 8.17.6 Other Java 8 additions. "
+      ],
+      "redundancyRemoved": "Removed only repeated labels, duplicate headings or fragmented export scaffolding where replaced with a clearer equivalent; no instructional caveat or example was intentionally dropped.",
+      "verification": {
+        "content": "Reviewed against the source-page inventory and the current section MDX; build validation is coordinated after all edits.",
+        "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+        "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+        "siteRender": "passed",
+        "siteRecord": "docs/implementation/visual-learning-verification.md"
+      },
+      "status": "content-reviewed"
+    },
+    {
+      "id": "java-core-8:8-18",
+      "number": "8.18",
+      "title": "Java feature timeline",
+      "article": "src/content/java/core-java/chapter-08/sections/8-18.mdx",
+      "sourcePages": [
+        406,
+        407
+      ],
+      "originalConcepts": [
+        "8.18.1 Checking feature compatibility",
+        "Target Java 8 using a compatible modern JDK",
+        "Or target Java 17"
+      ],
+      "representationDecision": "Keep comparison and decision material in semantic tables, with runnable code and explanatory prose where the distinction needs context.",
+      "transformation": "Reviewed the section against its source-page extraction; checked its headings, examples, comparisons and stable identifiers. Rebuilt flattened comparisons into semantic Markdown tables. No embedded lab ID in this section.",
+      "visualization": "Markdown comparison tables",
+      "preservedTechnicalDetails": [
+        "Preserved source concepts represented by the section headings: 8.18.1 Checking feature compatibility; Target Java 8 using a compatible modern JDK; Or target Java 17. "
+      ],
+      "redundancyRemoved": "Removed only repeated labels, duplicate headings or fragmented export scaffolding where replaced with a clearer equivalent; no instructional caveat or example was intentionally dropped.",
+      "verification": {
+        "content": "Reviewed against the source-page inventory and the current section MDX; build validation is coordinated after all edits.",
+        "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+        "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+        "siteRender": "passed",
+        "siteRecord": "docs/implementation/visual-learning-verification.md"
+      },
+      "status": "content-reviewed"
+    },
+    {
+      "id": "java-core-8:8-19",
+      "number": "8.19",
+      "title": "Local variable type inference — var",
+      "article": "src/content/java/core-java/chapter-08/sections/8-19.mdx",
+      "sourcePages": [
+        408,
+        410
+      ],
+      "originalConcepts": [
+        "8.19.1 Does var make Java dynamically typed?",
+        "8.19.2 Valid and invalid declarations",
+        "8.19.3 The generic type inference trap",
+        "8.19.4 var in lambda parameters — Java 11"
+      ],
+      "representationDecision": "Keep comparison and decision material in semantic tables, with runnable code and explanatory prose where the distinction needs context.",
+      "transformation": "Reviewed the section against its source-page extraction; checked its headings, examples, comparisons and stable identifiers. Rebuilt flattened comparisons into semantic Markdown tables. No embedded lab ID in this section. Escaped generic angle brackets in the table so they render as Java type text.",
+      "visualization": "Markdown comparison tables",
+      "preservedTechnicalDetails": [
+        "Preserved source concepts represented by the section headings: 8.19.1 Does var make Java dynamically typed?; 8.19.2 Valid and invalid declarations; 8.19.3 The generic type inference trap; 8.19.4 var in lambda parameters — Java 11. "
+      ],
+      "redundancyRemoved": "Removed only repeated labels, duplicate headings or fragmented export scaffolding where replaced with a clearer equivalent; no instructional caveat or example was intentionally dropped.",
+      "verification": {
+        "content": "Reviewed against the source-page inventory and the current section MDX; build validation is coordinated after all edits.",
+        "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+        "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+        "siteRender": "passed",
+        "siteRecord": "docs/implementation/visual-learning-verification.md"
+      },
+      "status": "content-reviewed"
+    },
+    {
+      "id": "java-core-8:8-20",
+      "number": "8.20",
+      "title": "Switch expressions",
+      "article": "src/content/java/core-java/chapter-08/sections/8-20.mdx",
+      "sourcePages": [
+        411,
+        413
+      ],
+      "originalConcepts": [
+        "8.20.1 Traditional switch statement",
+        "8.20.2 Modern switch expression",
+        "8.20.3 Using yield",
+        "8.20.4 Exhaustiveness",
+        "8.20.5 Switch expressions vs pattern matching for switch",
+        "Interactive experiment"
+      ],
+      "representationDecision": "Keep comparison and decision material in semantic tables, with runnable code and explanatory prose where the distinction needs context. Retain the existing interactive experiment as a companion, not a substitute for the lesson.",
+      "transformation": "Reviewed the section against its source-page extraction; checked its headings, examples, comparisons and stable identifiers. Rebuilt flattened comparisons into semantic Markdown tables. Preserved embedded lab ID(s): switch-expression.",
+      "visualization": "Markdown comparison tables; interactive lab switch-expression",
+      "preservedTechnicalDetails": [
+        "Preserved source concepts represented by the section headings: 8.20.1 Traditional switch statement; 8.20.2 Modern switch expression; 8.20.3 Using yield; 8.20.4 Exhaustiveness; 8.20.5 Switch expressions vs pattern matching for switch; Interactive experiment. Stable lab: switch-expression."
+      ],
+      "redundancyRemoved": "Removed only repeated labels, duplicate headings or fragmented export scaffolding where replaced with a clearer equivalent; no instructional caveat or example was intentionally dropped.",
+      "verification": {
+        "content": "Reviewed against the source-page inventory and the current section MDX; build validation is coordinated after all edits.",
+        "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+        "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+        "siteRender": "passed",
+        "siteRecord": "docs/implementation/visual-learning-verification.md"
+      },
+      "status": "content-reviewed"
+    },
+    {
+      "id": "java-core-8:8-21",
+      "number": "8.21",
+      "title": "Text blocks",
+      "article": "src/content/java/core-java/chapter-08/sections/8-21.mdx",
+      "sourcePages": [
+        414,
+        415
+      ],
+      "originalConcepts": [
+        "8.21.1 Traditional multiline String",
+        "8.21.2 Using text blocks",
+        "8.21.3 SQL example",
+        "8.21.4 String formatting",
+        "8.21.5 Whitespace behavior"
+      ],
+      "representationDecision": "Use a concise process flow or ordered explanation with complete code examples; preserve caveats in prose.",
+      "transformation": "Reviewed the section against its source-page extraction; checked its headings, examples, comparisons and stable identifiers. No embedded lab ID in this section.",
+      "visualization": "Complete code examples and prose",
+      "preservedTechnicalDetails": [
+        "Preserved source concepts represented by the section headings: 8.21.1 Traditional multiline String; 8.21.2 Using text blocks; 8.21.3 SQL example; 8.21.4 String formatting; 8.21.5 Whitespace behavior. "
+      ],
+      "redundancyRemoved": "Removed only repeated labels, duplicate headings or fragmented export scaffolding where replaced with a clearer equivalent; no instructional caveat or example was intentionally dropped.",
+      "verification": {
+        "content": "Reviewed against the source-page inventory and the current section MDX; build validation is coordinated after all edits.",
+        "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+        "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+        "siteRender": "passed",
+        "siteRecord": "docs/implementation/visual-learning-verification.md"
+      },
+      "status": "content-reviewed"
+    },
+    {
+      "id": "java-core-8:8-22",
+      "number": "8.22",
+      "title": "Records",
+      "article": "src/content/java/core-java/chapter-08/sections/8-22.mdx",
+      "sourcePages": [
+        416,
+        421
+      ],
+      "originalConcepts": [
+        "8.22.1 Traditional class",
+        "8.22.2 Record declaration",
+        "8.22.3 Record accessors and equality",
+        "8.22.4 Compact canonical constructor",
+        "8.22.5 Records are shallowly immutable",
+        "8.22.6 Records vs traditional classes"
+      ],
+      "representationDecision": "Keep comparison and decision material in semantic tables, with runnable code and explanatory prose where the distinction needs context.",
+      "transformation": "Reviewed the section against its source-page extraction; checked its headings, examples, comparisons and stable identifiers. Rebuilt flattened comparisons into semantic Markdown tables. No embedded lab ID in this section.",
+      "visualization": "Markdown comparison tables",
+      "preservedTechnicalDetails": [
+        "Preserved source concepts represented by the section headings: 8.22.1 Traditional class; 8.22.2 Record declaration; 8.22.3 Record accessors and equality; 8.22.4 Compact canonical constructor; 8.22.5 Records are shallowly immutable; 8.22.6 Records vs traditional classes. "
+      ],
+      "redundancyRemoved": "Removed only repeated labels, duplicate headings or fragmented export scaffolding where replaced with a clearer equivalent; no instructional caveat or example was intentionally dropped.",
+      "verification": {
+        "content": "Reviewed against the source-page inventory and the current section MDX; build validation is coordinated after all edits.",
+        "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+        "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+        "siteRender": "passed",
+        "siteRecord": "docs/implementation/visual-learning-verification.md"
+      },
+      "status": "content-reviewed"
+    },
+    {
+      "id": "java-core-8:8-23",
+      "number": "8.23",
+      "title": "Pattern matching for instanceof",
+      "article": "src/content/java/core-java/chapter-08/sections/8-23.mdx",
+      "sourcePages": [
+        422,
+        423
+      ],
+      "originalConcepts": [
+        "8.23.1 Pattern-variable scope",
+        "8.23.2 Guard clause example",
+        "8.23.3 Null behavior"
+      ],
+      "representationDecision": "Use a concise process flow or ordered explanation with complete code examples; preserve caveats in prose.",
+      "transformation": "Reviewed the section against its source-page extraction; checked its headings, examples, comparisons and stable identifiers. No embedded lab ID in this section.",
+      "visualization": "Complete code examples and prose",
+      "preservedTechnicalDetails": [
+        "Preserved source concepts represented by the section headings: 8.23.1 Pattern-variable scope; 8.23.2 Guard clause example; 8.23.3 Null behavior. "
+      ],
+      "redundancyRemoved": "Removed only repeated labels, duplicate headings or fragmented export scaffolding where replaced with a clearer equivalent; no instructional caveat or example was intentionally dropped.",
+      "verification": {
+        "content": "Reviewed against the source-page inventory and the current section MDX; build validation is coordinated after all edits.",
+        "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+        "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+        "siteRender": "passed",
+        "siteRecord": "docs/implementation/visual-learning-verification.md"
+      },
+      "status": "content-reviewed"
+    },
+    {
+      "id": "java-core-8:8-24",
+      "number": "8.24",
+      "title": "Sealed classes and interfaces",
+      "article": "src/content/java/core-java/chapter-08/sections/8-24.mdx",
+      "sourcePages": [
+        424,
+        429
+      ],
+      "originalConcepts": [
+        "8.24.1 The sealed hierarchy",
+        "8.24.2 final, sealed and non-sealed",
+        "8.24.3 Complete program combining modern Java features",
+        "Interactive experiment"
+      ],
+      "representationDecision": "Keep comparison and decision material in semantic tables, with runnable code and explanatory prose where the distinction needs context. Retain the existing interactive experiment as a companion, not a substitute for the lesson.",
+      "transformation": "Reviewed the section against its source-page extraction; checked its headings, examples, comparisons and stable identifiers. Rebuilt flattened comparisons into semantic Markdown tables. Preserved embedded lab ID(s): modern-shapes.",
+      "visualization": "Markdown comparison tables; interactive lab modern-shapes",
+      "preservedTechnicalDetails": [
+        "Preserved source concepts represented by the section headings: 8.24.1 The sealed hierarchy; 8.24.2 final, sealed and non-sealed; 8.24.3 Complete program combining modern Java features; Interactive experiment. Stable lab: modern-shapes."
+      ],
+      "redundancyRemoved": "Removed only repeated labels, duplicate headings or fragmented export scaffolding where replaced with a clearer equivalent; no instructional caveat or example was intentionally dropped.",
+      "verification": {
+        "content": "Reviewed against the source-page inventory and the current section MDX; build validation is coordinated after all edits.",
+        "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+        "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+        "siteRender": "passed",
+        "siteRecord": "docs/implementation/visual-learning-verification.md"
+      },
+      "status": "content-reviewed"
+    },
+    {
+      "id": "java-core-8:8-25",
+      "number": "8.25",
+      "title": "Integrated mini-project — Order Analytics Engine",
+      "article": "src/content/java/core-java/chapter-08/sections/8-25.mdx",
+      "sourcePages": [
+        430,
+        442
+      ],
+      "originalConcepts": [
+        "8.25.1 Project requirements",
+        "8.25.2 Application architecture",
+        "8.25.3 Complete runnable implementation",
+        "8.25.4 Detailed code walkthrough",
+        "8.25.5 Interactive Order Analytics dashboard",
+        "Interactive experiment"
+      ],
+      "representationDecision": "Keep comparison and decision material in semantic tables, with runnable code and explanatory prose where the distinction needs context. Retain the existing interactive experiment as a companion, not a substitute for the lesson.",
+      "transformation": "Reviewed the section against its source-page extraction; checked its headings, examples, comparisons and stable identifiers. Rebuilt flattened comparisons into semantic Markdown tables. Preserved embedded lab ID(s): order-analytics. The downloadable Java file was aligned with the lesson source and run instructions after an independent audit found that it previously contained different sample data and analytics. The dashboard uses the complete program’s five INR orders and its customer grouping, integer paise arithmetic and largest-order comparator. The lesson links the matching Java source.",
+      "visualization": "Markdown comparison tables; interactive lab order-analytics",
+      "preservedTechnicalDetails": [
+        "Preserved source concepts represented by the section headings: 8.25.1 Project requirements; 8.25.2 Application architecture; 8.25.3 Complete runnable implementation; 8.25.4 Detailed code walkthrough; 8.25.5 Interactive Order Analytics dashboard; Interactive experiment. Stable lab: order-analytics."
+      ],
+      "redundancyRemoved": "Removed only repeated labels, duplicate headings or fragmented export scaffolding where replaced with a clearer equivalent; no instructional caveat or example was intentionally dropped.",
+      "verification": {
+        "content": "Reviewed against source pages 430–442. The embedded program and downloadable Java file now match; both were compiled with javac --release 17 -Xlint:all on Java 24.0.2 and printed the documented output.",
+        "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+        "behavior": "The coordinated browser suite checked source download, status filters, exact totals, tie-breaking, edited orders, an empty paid result and reset.",
+        "siteRender": "passed",
+        "siteRecord": "docs/implementation/visual-learning-verification.md"
+      },
+      "status": "content-reviewed"
+    },
+    {
+      "id": "java-core-8:8-26",
+      "number": "8.26",
+      "title": "Chapter revision and interview preparation",
+      "article": "src/content/java/core-java/chapter-08/sections/8-26.mdx",
+      "sourcePages": [
+        443,
+        449
+      ],
+      "originalConcepts": [
+        "Complete Chapter 8 mental model",
+        "Quick revision cheat sheet",
+        "Important interview questions"
+      ],
+      "representationDecision": "Keep comparison and decision material in semantic tables, with runnable code and explanatory prose where the distinction needs context.",
+      "transformation": "Reviewed the section against its source-page extraction; checked its headings, examples, comparisons and stable identifiers. Rebuilt flattened comparisons into semantic Markdown tables. No embedded lab ID in this section.",
+      "visualization": "Markdown comparison tables",
+      "preservedTechnicalDetails": [
+        "Preserved source concepts represented by the section headings: Complete Chapter 8 mental model; Quick revision cheat sheet; Important interview questions. "
+      ],
+      "redundancyRemoved": "Removed only repeated labels, duplicate headings or fragmented export scaffolding where replaced with a clearer equivalent; no instructional caveat or example was intentionally dropped.",
+      "verification": {
+        "content": "Reviewed against the source-page inventory and the current section MDX; build validation is coordinated after all edits.",
+        "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+        "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+        "siteRender": "passed",
+        "siteRecord": "docs/implementation/visual-learning-verification.md"
+      },
+      "status": "content-reviewed"
+    },
+    {
+      "id": "java-core-8:8-27",
+      "number": "8.27",
+      "title": "Predict-the-output challenges and MCQs",
+      "article": "src/content/java/core-java/chapter-08/sections/8-27.mdx",
+      "sourcePages": [
+        450,
+        463
+      ],
+      "originalConcepts": [
+        "Predict-the-output challenges and MCQs"
+      ],
+      "representationDecision": "Use a concise process flow or ordered explanation with complete code examples; preserve caveats in prose.",
+      "transformation": "Reviewed the section against its source-page extraction; checked its headings, examples, comparisons and stable identifiers. No embedded lab ID in this section.",
+      "visualization": "Complete code examples and prose",
+      "preservedTechnicalDetails": [
+        "Preserved source concepts represented by the section headings: Predict-the-output challenges and MCQs. "
+      ],
+      "redundancyRemoved": "Removed only repeated labels, duplicate headings or fragmented export scaffolding where replaced with a clearer equivalent; no instructional caveat or example was intentionally dropped.",
+      "verification": {
+        "content": "Reviewed against the source-page inventory and the current section MDX; build validation is coordinated after all edits.",
+        "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+        "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+        "siteRender": "passed",
+        "siteRecord": "docs/implementation/visual-learning-verification.md"
+      },
+      "status": "content-reviewed"
+    },
+    {
+      "id": "java-core-8:8-28",
+      "number": "8.28",
+      "title": "Practical coding assignments",
+      "article": "src/content/java/core-java/chapter-08/sections/8-28.mdx",
+      "sourcePages": [
+        464,
+        474
+      ],
+      "originalConcepts": [
+        "Chapter 8 practical assignments",
+        "Level 1 — Lambda expressions and functional interfaces",
+        "Level 2 — Basic Stream API",
+        "Level 3 — Reduction and collectors",
+        "Level 4 — Optional, date and time",
+        "Level 5 — Modern Java 9–17",
+        "Level 6 — Integrated backend-style projects",
+        "Chapter 8 coverage and quality review",
+        "Original notes integration",
+        "Important misconceptions corrected",
+        "Technical verification recorded in the source",
+        "Recorded checks",
+        "Source scope and limitations",
+        "Official reference material",
+        "Source volume handoff",
+        "Volume 01 snapshot",
+        "Continue with Chapter 9"
+      ],
+      "representationDecision": "Keep comparison and decision material in semantic tables, with runnable code and explanatory prose where the distinction needs context.",
+      "transformation": "Reviewed the section against its source-page extraction; checked its headings, examples, comparisons and stable identifiers. Rebuilt flattened comparisons into semantic Markdown tables. No embedded lab ID in this section.",
+      "visualization": "Markdown comparison tables",
+      "preservedTechnicalDetails": [
+        "Preserved source concepts represented by the section headings: Chapter 8 practical assignments; Level 1 — Lambda expressions and functional interfaces; Level 2 — Basic Stream API; Level 3 — Reduction and collectors; Level 4 — Optional, date and time; Level 5 — Modern Java 9–17; Level 6 — Integrated backend-style projects; Chapter 8 coverage and quality review; Original notes integration; Important misconceptions corrected; Technical verification recorded in the source; Recorded checks; Source scope and limitations; Official reference material; Source volume handoff; Volume 01 snapshot; Continue with Chapter 9. "
+      ],
+      "redundancyRemoved": "Removed only repeated labels, duplicate headings or fragmented export scaffolding where replaced with a clearer equivalent; no instructional caveat or example was intentionally dropped.",
+      "verification": {
+        "content": "Reviewed against the source-page inventory and the current section MDX; build validation is coordinated after all edits.",
+        "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+        "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+        "siteRender": "passed",
+        "siteRecord": "docs/implementation/visual-learning-verification.md"
+      },
+      "status": "content-reviewed"
+    }
+  ]
+}

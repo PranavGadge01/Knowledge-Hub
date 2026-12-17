@@ -1,0 +1,416 @@
+SOURCE EXTRACT — 3(2).pdf
+Original wording/code retained for comparison, not a runnable or corrected program.
+PDF extraction can reflow indentation. Compare the original PDF for diagrams.
+Corrections: docs/source-coverage/java-chapter-11-corrections.md and lesson text.
+
+===== Physical PDF page 1 =====
+1. Internet and Web Application
+Internet is required to access the server
+→ A web application works using the internet or network connection.
+•
+A Web Application runs on a server computer and is accessed using a browser (Chrome, Edge, etc.) 
+from a client computer.
+•
+So,
+Web App = Client + Server + Internet
+2. Client and Server
+✅Client
+Client is the place where browser is present
+•
+Example: Laptop, mobile, PC with Chrome/Firefox
+•
+Client sends request to the server
+•
+Example request:
+Open a website
+○
+Submit a form
+○
+Login
+○
+•
+✅Server
+Server is a powerful computer that stores:
+Web application
+○
+Database
+○
+Programs (Servlets)
+○
+•
+Server responds to client requests
+•
+ Flow:
+Client (Browser)  ----request---->  Server
+Client (Browser)  <---response----  Server
+3. Request–Response Cycle
+Client sends HTTP Request
+Example: open login.html
+○
+1.
+Server processes the request
+2.
+Server sends HTTP Response
+Example: HTML page, result message, data
+○
+3.
+This is called Client–Server Architecture.
+4. Static Response
+ What is Static Response?
+Response that never changes
+•
+Same output for every user
+•
+Stored as file on server
+•
+ Examples:
+index.html
+•
+about.html
+•
+image.jpg
+•
+Servlet
+Monday, February 2, 2026
+9:37 PM
+   
+Quick Notes Page 1
+   
+
+===== Physical PDF page 2 =====
+ Features:
+No logic
+•
+No database
+•
+Fast
+•
+Cannot change based on user
+•
+ Example:
+If 100 users open about.html → all see same content
+5. Dynamic Response
+ What is Dynamic Response?
+Response that changes based on:
+User input
+○
+Time
+○
+Database
+○
+Logic
+○
+•
+ Examples:
+Login result
+•
+Student marks
+•
+Welcome message
+•
+Bank balance
+•
+ Example:
+User enters roll number → server shows his marks only
+6. Why We Need Servlet?
+Static pages ❌cannot:
+Read form data
+•
+Connect database
+•
+Perform logic
+•
+Generate different output
+•
+So we need Servlet for:
+✔Handling user input
+✔Processing data
+✔Generating dynamic response
+ Therefore:
+Servlet is needed to generate dynamic responses.
+7. What is Servlet?
+ Definition:
+Servlet is a Java program which runs on a server and handles client requests and produces dynamic 
+responses.
+8. Characteristics of Servlet
+Servlet is:
+✔Java Program
+✔Runs on server
+✔Handles HTTP requests
+✔Produces dynamic output
+•
+It can:
+Accept request from browser
+○
+Process data
+○
+Send response back
+○
+•
+   
+Quick Notes Page 2
+   
+
+===== Physical PDF page 3 =====
+9. Servlet Container
+Servlet does not run directly.
+It runs inside a Servlet Container (Web Server).
+Examples:
+Apache Tomcat
+•
+GlassFish
+•
+Jetty
+•
+Servlet Container does:
+Load servlet
+•
+Create object
+•
+Call methods
+•
+Manage life cycle
+•
+Handle multithreading
+•
+10. Why Servlet Does NOT Need main() Method?
+Normally Java program needs main() to start.
+But Servlet does not need main() because:
+Servlet is not started by user
+•
+It is started by Servlet Container
+•
+Container calls special methods:
+init()
+○
+service()
+○
+doGet()
+○
+doPost()
+○
+destroy()
+○
+•
+So:
+Servlet has capability and doesn’t need main method because server container executes the 
+servlet.
+11. Working of Servlet (Step by Step)
+Client sends request using browser
+1.
+Request goes to server
+2.
+Servlet container receives request
+3.
+Container calls servlet method
+4.
+Servlet generates dynamic response
+5.
+Response is sent back to client
+6.
+✅What is Apache Tomcat?
+Apache Tomcat is a web server and servlet container used to run Java web applications.
+ In short:
+Apache Tomcat = software that runs Servlets and JSP on a server
+ Why do we need Apache Tomcat?
+Normal Java program runs like this:
+java MyProgram
+But Servlet cannot run like normal Java program because:
+It has no main() method
+•
+It must handle HTTP requests from browser
+•
+So we need Tomcat to:
+   
+Quick Notes Page 3
+   
+
+===== Physical PDF page 4 =====
+✔Start servlet
+✔Manage its life cycle
+✔Receive browser requests
+✔Send responses back
+ Definition (Exam Ready)
+Apache Tomcat is an open-source web server and servlet container that executes Java 
+Servlets and JSP pages and provides dynamic web responses to clients.
+client
+Servelet 1
+Servlet 2
+import jakarta.servlet.RequestDispatcher;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+@WebServlet("/servlet1")
+public class servlet1 extends HttpServlet {
+private static final long serialVersionUID = 1L;
+       
+public void service(HttpServletRequest request, HttpServletResponse response) throws 
+ServletException, IOException {
+System.out.println("In The First SERVLET");
+RequestDispatcher requestDispatcher = request.getRequestDispatcher("/servlet2");
+requestDispatcher.forward(request, response);
+   
+Quick Notes Page 4
+   
+
+===== Physical PDF page 5 =====
+System.out.println("In The First SERVLET after work done in Second servlet");
+}
+}
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+@WebServlet("/servlet2")
+public class servlet2 extends HttpServlet {
+private static final long serialVersionUID = 1L;
+       
+public void service(HttpServletRequest request, HttpServletResponse response) throws 
+ServletException, IOException {
+System.out.println("In The Second SERVLET");
+}
+}
+However after the respomnse is forwareded to the servlet 2 servlet 1 cant touch the response now only 
+method excecution wil takew placwe nn servlet 2
+ervlet1
+System.out.println("In The First SERVLET");
+RequestDispatcher requestDispatcher = request.getRequestDispatcher("/servlet2");
+requestDispatcher.forward(request, response);
+System.out.println("In The First SERVLET after work done in Second servlet");
+response.getWriter().println("End of Servlet1");
+servlet2
+System.out.println("In The Second SERVLET");
+response.getWriter().println("End of Servlet2");
+ Step-by-step: What EXACTLY happens
+   
+Quick Notes Page 5
+   
+
+===== Physical PDF page 6 =====
+Assume you open:
+http://localhost:8080/YourApp/servlet1
+✅Step 1: Request reaches servlet1
+Tomcat creates:
+HttpServletRequest
+•
+HttpServletResponse
+•
+Then calls:
+servlet1.service(request, response);
+So this runs:
+System.out.println("In The First SERVLET");
+ Console:
+In The First SERVLET
+✅Step 2: Forward is called
+requestDispatcher.forward(request, response);
+Meaning:
+“Tomcat, stop giving response control to servlet1.
+Give the SAME request & response to servlet2.”
+✔Same request
+✔Same response
+✔Browser doesn’t know
+✔URL does not change
+✅Step 3: Tomcat runs servlet2
+Tomcat now internally calls:
+servlet2.service(request, response);
+Inside servlet2:
+System.out.println("In The Second SERVLET");
+response.getWriter().println("End of Servlet2");
+ Console now:
+In The Second SERVLET
+ Browser gets (so far):
+End of Servlet2
+ Response is now committed by servlet2.
+✅Step 4: Control returns to servlet1 (Java flow)
+Now servlet2 finishes, and control goes back to servlet1, so this line runs:
+System.out.println("In The First SERVLET after work done in Second servlet");
+ Console:
+In The First SERVLET after work done in Second servlet
+So Java execution path is:
+   
+Quick Notes Page 6
+   
+
+===== Physical PDF page 7 =====
+servlet1 → servlet2 → servlet1
+❌Step 5: This line is WRONG after forward
+response.getWriter().println("End of Servlet1");
+Why ❌?
+Because:
+Response was already written & committed by servlet2
+•
+servlet1 is no longer the owner of response
+•
+So this may:
+Not appear in browser
+OR
+•
+Throw exception like:
+•
+IllegalStateException: Cannot call sendRedirect() after the response has been committed
+So browser will most likely show:
+End of Servlet2
+NOT:
+End of Servlet1
+ Final Output
+ Console:
+In The First SERVLET
+In The Second SERVLET
+In The First SERVLET after work done in Second servlet
+ Browser:
+End of Servlet2
+(End of Servlet1 is unsafe and may not show)
+ The real rule (important for exams)
+forward() means:
+Transfer the responsibility of generating the response to another resource.
+Not:
+Jump and never return.
+✅Correct safe version of servlet1
+requestDispatcher.forward(request, response);
+return; // stop further processing
+ One-line summary
+Java flow:
+servlet1 → servlet2 → servlet1
+Response flow:
+   
+Quick Notes Page 7
+   
+
+===== Physical PDF page 8 =====
+client ← servlet2
+✅Why forward() cannot use response (after call)
+Because forward() transfers the responsibility of generating the response to the target resource 
+(servlet/JSP).
+So after forward():
+Response is already committed
+•
+First servlet is no longer the response owner
+•
+Writing again can break the HTTP response
+•
+ That’s why servlet1 should NOT use response after forward().
+✅Why include() can use response
+Because include() does NOT transfer response ownership.
+It only temporarily calls another resource and inserts its output into the current response.
+So:
+Response is still controlled by first servlet
+•
+Second servlet just adds content
+•
+First servlet continues safely
+•
+   
+Quick Notes Page 8
+   
+
+===== Physical PDF page 9 =====
+Servelet 1
+Servlet 2
+   
+Quick Notes Page 9
+   

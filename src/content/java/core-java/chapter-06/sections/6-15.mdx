@@ -1,0 +1,115 @@
+Why do we need file handling?
+
+Until now, our programs have mainly stored information in memory.
+
+```java
+
+ Student student = new Student();
+
+```
+
+When the application terminates, its ordinary in-memory data is lost.
+
+Files provide a way to store information beyond the lifetime of a program and exchange data with other applications.
+
+Common uses include configuration files, logs, reports, uploaded documents, backups, images and exported records.
+
+#### 6.15.1 Volatile vs persistent storage
+
+
+
+RAM — Volatile storage
+
+Ordinary application objects and temporary calculations.
+
+Data is generally lost when the process or machine stops. SSD / Disk — Persistent storage
+
+Files, directories and saved application data.
+
+Data can remain available across application restarts.
+
+Files are not the only form of persistence. Databases, object storage and other systems also provide persistent data-management capabilities.
+
+#### 6.15.2 What is I/O?
+
+
+
+I/O stands for Input/Output.
+
+Input means reading data into an application. Output means sending data out of an application. Data source
+
+File / Network Java program
+
+Process data Destination
+
+File / Console Input Output
+
+Reading → Processing → Writing
+
+#### 6.15.3 What is an I/O stream?
+
+
+
+An I/O stream is an abstraction representing a sequence of data being read from a source or written to a destination.
+
+Think of a pipe transporting data.
+
+You do not necessarily need to load an entire 1 GB video into RAM to copy it. You can read and write smaller pieces sequentially.
+
+Java has two major traditional stream categories:
+
+Byte streams Character streams
+
+Operate on binary data Operate on text represented as character units
+
+InputStream and OutputStream Reader and Writer
+
+Suitable for images, PDFs, audio and arbitrary bytes Suitable for text and logs
+
+Do not inherently decode text Apply or operate with character representations
+
+Java I/O family tree InputStream
+
+FileInputStream
+
+BufferedInputStream
+
+DataInputStream
+
+ObjectInputStream OutputStream
+
+FileOutputStream
+
+BufferedOutputStream
+
+DataOutputStream
+
+ObjectOutputStream
+
+Reader
+
+InputStreamReader
+
+FileReader
+
+BufferedReader
+
+StringReader Writer
+
+OutputStreamWriter
+
+FileWriter
+
+BufferedWriter
+
+PrintWriter
+
+Selected classes grouped by their abstract base types, not a complete direct-inheritance diagram.
+
+Important terminology: I/O streams vs Stream API
+
+java.io.InputStream and java.io.OutputStream deal with data transfer.
+
+java.util.stream.Stream&lt;T&gt; deals with processing sequences of elements using functional-style operations.
+
+They are different abstractions. We will study the Stream API in Chapter 8.

@@ -1,0 +1,81 @@
+### What is memory management?
+
+Memory management is the process of allocating, tracking, using and reclaiming memory required by a running program.
+
+Whenever an application creates an object, declares a variable, invokes a method or loads a class, some form of runtime storage may be required.
+
+Without effective memory management, an application would eventually exhaust the available resources.
+
+#### 4.1.1 Manual vs automatic memory management
+
+In C, a programmer can explicitly allocate and release dynamically allocated memory.
+
+~~~c
+int *number = malloc(sizeof(int));
+
+if (number != NULL) {
+    *number = 100;
+
+    free(number);
+}
+~~~
+
+In Java, we usually create objects without explicitly freeing their memory.
+
+~~~java
+Student student = new Student();
+~~~
+
+The JVM manages ordinary object allocation and reclamation through its memory- management mechanisms and garbage collector.
+
+C — Manual memory management
+
+Java — Managed memory
+
+<SourceFigure src="/assets/java/memory-and-types/page-7-figure-1.webp" description={"malloc(); new Object(); Use allocated memory; Object becomes unreachable; free(); GC may reclaim memory"} width={951} height={542} />
+
+Programmer explicitly releases dynamically
+
+Garbage collection manages ordinary object
+
+allocated memory.
+
+reclamation.
+
+| Manual memory management | Java managed memory |
+| --- | --- |
+| Explicit allocation and deallocation | Ordinary object allocation and automatic reclamation |
+| Programmer controls release | JVM determines reclamation timing |
+| Incorrect deallocation can cause dangling pointers | Ordinary Java references avoid manual deallocation |
+| Greater direct control | Greater abstraction and safety |
+| Memory leaks are possible | Memory leaks are still possible |
+
+### Important correction from your original notes
+
+Your PDF states that preventing memory leaks is one of the JVM's responsibilities and that the programmer does nothing manually.
+
+This is only partially correct.
+
+The JVM handles ordinary object memory reclamation, but it cannot automatically determine whether an object that remains reachable is still useful to your business logic. For example:
+
+~~~java
+static List<byte[]> cache = new ArrayList<>();
+~~~
+
+If an application keeps adding data to this list indefinitely, the objects may remain reachable forever.
+
+The garbage collector cannot safely remove those objects merely because the programmer no longer needs them.
+
+Automatic memory management does not mean automatic memory-leak prevention.
+
+Developers must still manage:
+
+Unnecessary object references.
+
+Cache size and expiration.
+
+Collection growth.
+
+Thread and listener lifecycles.
+
+Database connections, files and network resources.

@@ -1,0 +1,88 @@
+INTRODUCED IN JAVA 10
+
+Before Java 10, constructor type arguments could be written explicitly:
+
+```java
+ArrayList<String> names = new ArrayList<String>();
+```
+
+Java 7 simplified constructor type arguments using the diamond operator:
+
+```java
+ArrayList<String> names = new ArrayList<>();
+```
+
+Java 10 introduced local variable type inference:
+
+```java
+var names = new ArrayList<String>();
+```
+
+The compiler determines the local variable's type from the initializer.
+
+#### 8.19.1 Does var make Java dynamically typed?
+
+
+No. The type is determined at compile time and remains fixed.
+
+```java
+var number = 10;
+number = 20;       // valid: number has type int
+number = "Java";   // invalid: String cannot be assigned to int
+```
+
+The compiler infers primitive `int`; `var number = 10` is equivalent to declaring a local `int number`.
+
+#### 8.19.2 Valid and invalid declarations
+
+
+| Declaration | Valid? | Explanation |
+| --- | --- | --- |
+| `var x = 10;` | Yes | Inferred type is int |
+| `var text = "Java";` | Yes | Inferred type is String |
+| `var list = new ArrayList&lt;String&gt;();` | Yes | Inferred type is ArrayList&lt;String&gt; |
+| `var x;` | No | A local variable declaration using var needs an initializer |
+| `var x = null;` | No | The compiler cannot infer a suitable type from null alone |
+| `var a = {1, 2, 3};` | No | An array initializer needs an appropriate target type |
+| `var a = new int[]{1, 2, 3};` | Yes | Inferred type is int[] |
+| `var field = 10;` as a class field | No | Ordinary field declarations require an explicit type |
+| `var getValue()` as a method return type | No | Method return types cannot use var |
+
+var can also be used in enhanced for-loops and applicable try-with-resources declarations.
+
+#### 8.19.3 The generic type inference trap
+
+
+```java
+var names = new ArrayList<>();
+```
+
+The compiler has no declared element type from the variable's left-hand side. For this expression, it infers `ArrayList<Object>`, so both of these additions are permitted:
+
+```java
+names.add("Java");
+names.add(100);
+```
+
+If we intended a collection restricted to Strings, specify its element type:
+
+```java
+var names = new ArrayList<String>();
+```
+
+Or declare the interface type explicitly:
+
+```java
+List<String> names = new ArrayList<>();
+```
+
+When programming to an interface is important, the explicitly declared interface type can communicate the intended abstraction better.
+
+#### 8.19.4 var in lambda parameters — Java 11
+
+
+```java
+BiFunction<Integer, Integer, Integer> add = (var a, var b) -> a + b;
+```
+
+Java 11 allows var in implicitly typed lambda parameter declarations. You cannot arbitrarily mix var, explicitly declared parameter types and ordinary inferred parameter syntax in the same lambda parameter list. Its main practical benefit is allowing annotations and modifiers in a consistent inferred parameter declaration.

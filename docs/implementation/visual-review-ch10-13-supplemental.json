@@ -1,0 +1,515 @@
+{
+  "reviewedAt": "2026-12-16",
+  "scope": "Source-level and browser review of 16 supplemental articles in Chapters 10–13.",
+  "supplementalArticles": [
+    {
+      "chapterId": "java-advanced-10",
+      "kind": "intro",
+      "article": "src/content/java/advanced-java/chapter-10/sections/intro.mdx",
+      "review": {
+        "originalConcepts": [
+          "In-memory Student versus durable relational row",
+          "Java/JDBC/driver/MySQL result flow",
+          "JDBC role and runnable-project baseline"
+        ],
+        "representationDecision": "Keep the motivating object/row comparison, architecture flow and table explorer before the source and baseline notes.",
+        "transformation": "Retain every source attribution, practice prompt and technical boundary while using the listed sequence, comparison or flow for quick review.",
+        "visualization": "Student object → JDBC → driver → MySQL → rows returned flow plus synthetic table explorer.",
+        "preservedTechnicalDetails": [
+          "JDBC is an API and does not store data itself",
+          "Java maps returned columns to object fields",
+          "Browser experiment is synthetic; separate Java project can connect to local MySQL",
+          "Java 17 and pinned project baseline"
+        ],
+        "redundancyRemoved": "No substantive source detail or learner prompt removed; supplement stays focused on its introductory, retrieval, practice or challenge role.",
+        "verification": {
+          "content": "reviewed against current MDX",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "chapterId": "java-advanced-10",
+      "kind": "revision",
+      "article": "src/content/java/advanced-java/chapter-10/revision.mdx",
+      "review": {
+        "originalConcepts": [
+          "Persistence and relational-design recall",
+          "JDBC API purpose map",
+          "Query text, statement, cursor, object and committed row are distinct"
+        ],
+        "representationDecision": "Keep ten ordered retrieval prompts and an API reference table; end with a contrast prompt about ownership and lifetime.",
+        "transformation": "Retain every source attribution, practice prompt and technical boundary while using the listed sequence, comparison or flow for quick review.",
+        "visualization": "Ten-step request-to-persistence recall path and compact JDBC method map.",
+        "preservedTechnicalDetails": [
+          "Parameter indexes are one-based",
+          "ResultSet.next positions a cursor",
+          "wasNull follows primitive getter",
+          "Rollback cannot undo commit",
+          "Borrowed pooled connection close differs from physical socket close"
+        ],
+        "redundancyRemoved": "No substantive source detail or learner prompt removed; supplement stays focused on its introductory, retrieval, practice or challenge role.",
+        "verification": {
+          "content": "reviewed against current MDX",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "behavior": "not-applicable: no embedded interactive lab in this supplement",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "chapterId": "java-advanced-10",
+      "kind": "practice",
+      "article": "src/content/java/advanced-java/chapter-10/practice.mdx",
+      "review": {
+        "originalConcepts": [
+          "Eight-step lab order from schema to integrated application",
+          "Prediction before observation",
+          "JDBC responsibility versus simulated database model"
+        ],
+        "representationDecision": "Retain a sequenced itinerary that links the chapter labs into one learning path.",
+        "transformation": "Retain every source attribution, practice prompt and technical boundary while using the listed sequence, comparison or flow for quick review.",
+        "visualization": "Eight ordered lab experiments with prediction and explanation prompts.",
+        "preservedTechnicalDetails": [
+          "Browser labs use synthetic state and do not connect to a database",
+          "Each step changes one input and explains changed/unchanged state",
+          "Distinguish JDBC contract from database-model assumptions"
+        ],
+        "redundancyRemoved": "No substantive source detail or learner prompt removed; supplement stays focused on its introductory, retrieval, practice or challenge role.",
+        "verification": {
+          "content": "reviewed against current MDX",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "behavior": "not-applicable: no embedded interactive lab in this supplement",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "chapterId": "java-advanced-10",
+      "kind": "challenges",
+      "article": "src/content/java/advanced-java/chapter-10/challenges.mdx",
+      "review": {
+        "originalConcepts": [
+          "ResultSet cursor and printed row count",
+          "Update affected rows",
+          "SQL NULL versus primitive int",
+          "Bound value versus SQL syntax",
+          "Rollback after transaction failure"
+        ],
+        "representationDecision": "Keep each small Java code question adjacent to its answer and caveat.",
+        "transformation": "Retain every source attribution, practice prompt and technical boundary while using the listed sequence, comparison or flow for quick review.",
+        "visualization": "Five code-and-answer cases with explicit questions.",
+        "preservedTechnicalDetails": [
+          "Two successful next calls produce two output lines",
+          "Zero affected rows means no match in the example",
+          "Check wasNull immediately after getInt",
+          "Parameters bind values but not SQL identifiers",
+          "Rollback can fail and connection disposal may be required"
+        ],
+        "redundancyRemoved": "No substantive source detail or learner prompt removed; supplement stays focused on its introductory, retrieval, practice or challenge role.",
+        "verification": {
+          "content": "reviewed against current MDX",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "behavior": "not-applicable: no embedded interactive lab in this supplement",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "chapterId": "java-advanced-11",
+      "kind": "intro",
+      "article": "src/content/java/advanced-java/chapter-11/sections/intro.mdx",
+      "review": {
+        "originalConcepts": [
+          "Terminal Java program grows a browser interface",
+          "Browser/HTTP/Tomcat/Servlet/service/DAO/database boundary",
+          "Servlet version and source-page context"
+        ],
+        "representationDecision": "Use one end-to-end request flow and integrated dashboard before describing source scope and version baseline.",
+        "transformation": "Retain every source attribution, practice prompt and technical boundary while using the listed sequence, comparison or flow for quick review.",
+        "visualization": "Browser → HTTP → Tomcat → Servlet → service/DAO → database → HTTP response flow.",
+        "preservedTechnicalDetails": [
+          "Baseline is Java 17, Jakarta Servlet 6.1 and Tomcat 11",
+          "Historical javax imports are identified",
+          "Synthetic lab has no live database calls",
+          "Handwritten source page boundary is accounted for"
+        ],
+        "redundancyRemoved": "No substantive source detail or learner prompt removed; supplement stays focused on its introductory, retrieval, practice or challenge role.",
+        "verification": {
+          "content": "reviewed against current MDX",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "chapterId": "java-advanced-11",
+      "kind": "revision",
+      "article": "src/content/java/advanced-java/chapter-11/revision.mdx",
+      "review": {
+        "originalConcepts": [
+          "URL and request journey",
+          "Network, deployment, input, persistence and response boundaries",
+          "Servlet APIs and project behavior"
+        ],
+        "representationDecision": "Keep the boundary-question matrix, API map and ten recall distinctions for active retrieval.",
+        "transformation": "Retain every source attribution, practice prompt and technical boundary while using the listed sequence, comparison or flow for quick review.",
+        "visualization": "Boundary-to-diagnostic-question table plus concise servlet API purpose map.",
+        "preservedTechnicalDetails": [
+          "URL fragment is client-side",
+          "POST is not encryption",
+          "Safe/idempotent refer to intended semantics",
+          "Forward retains the request; redirect creates another request",
+          "Container requests can be concurrent"
+        ],
+        "redundancyRemoved": "No substantive source detail or learner prompt removed; supplement stays focused on its introductory, retrieval, practice or challenge role.",
+        "verification": {
+          "content": "reviewed against current MDX",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "behavior": "not-applicable: no embedded interactive lab in this supplement",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "chapterId": "java-advanced-11",
+      "kind": "practice",
+      "article": "src/content/java/advanced-java/chapter-11/practice.mdx",
+      "review": {
+        "originalConcepts": [
+          "Eight synthetic HTTP/Servlet experiments",
+          "Real Student WAR observation checklist",
+          "Distinction between expected behavior and deployment evidence"
+        ],
+        "representationDecision": "Keep a numbered experiment progression followed by a separate real-project execution checklist.",
+        "transformation": "Retain every source attribution, practice prompt and technical boundary while using the listed sequence, comparison or flow for quick review.",
+        "visualization": "Eight lab prompts and project observations spanning routing, forms, response, concurrency, lifecycle and errors.",
+        "preservedTechnicalDetails": [
+          "Browser models do not execute Java or start Tomcat",
+          "Use Java 17/Tomcat 11 baseline",
+          "Build success does not prove MySQL or browser behavior",
+          "Observe malformed input, missing IDs, CSRF and stopped database"
+        ],
+        "redundancyRemoved": "No substantive source detail or learner prompt removed; supplement stays focused on its introductory, retrieval, practice or challenge role.",
+        "verification": {
+          "content": "reviewed against current MDX",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "behavior": "not-applicable: no embedded interactive lab in this supplement",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "chapterId": "java-advanced-11",
+      "kind": "challenges",
+      "article": "src/content/java/advanced-java/chapter-11/challenges.mdx",
+      "review": {
+        "originalConcepts": [
+          "Forward control flow versus browser output",
+          "Committed response and redirect",
+          "Servlet field concurrency",
+          "JSON body parsing",
+          "Idempotence and unequal responses"
+        ],
+        "representationDecision": "Retain boundary-focused short code/protocol examples with their scenario-specific explanations.",
+        "transformation": "Retain every source attribution, practice prompt and technical boundary while using the listed sequence, comparison or flow for quick review.",
+        "visualization": "Five Java/HTTP examples and one DELETE idempotence explanation.",
+        "preservedTechnicalDetails": [
+          "Forward can return Java control after synchronous response completion",
+          "flushBuffer commits before redirect",
+          "Servlet instances may serve concurrent requests",
+          "getParameter does not parse JSON bodies",
+          "Idempotence does not require equal responses"
+        ],
+        "redundancyRemoved": "No substantive source detail or learner prompt removed; supplement stays focused on its introductory, retrieval, practice or challenge role.",
+        "verification": {
+          "content": "reviewed against current MDX",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "behavior": "not-applicable: no embedded interactive lab in this supplement",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "chapterId": "java-advanced-12",
+      "kind": "intro",
+      "article": "src/content/java/advanced-java/chapter-12/sections/intro.mdx",
+      "review": {
+        "originalConcepts": [
+          "Dispatch, sessions, filters, JSP and MVC solve application needs",
+          "Request path through controller/service/DAO/view",
+          "Original source pages versus teaching additions"
+        ],
+        "representationDecision": "Make the architecture visible with a request flow while preserving the source attribution and platform baseline.",
+        "transformation": "Retain every source attribution, practice prompt and technical boundary while using the listed sequence, comparison or flow for quick review.",
+        "visualization": "Browser → filters → controller/service → DAO → view data → JSP → HTTP response.",
+        "preservedTechnicalDetails": [
+          "Original forward/include/login/scopes/filter/error coverage cited",
+          "JSP, security and MVC additions are labeled as supplements",
+          "Java 17/Tomcat 11/Servlet 6.1/Pages 4.0 baseline",
+          "Simulation and real MySQL project remain distinct"
+        ],
+        "redundancyRemoved": "No substantive source detail or learner prompt removed; supplement stays focused on its introductory, retrieval, practice or challenge role.",
+        "verification": {
+          "content": "reviewed against current MDX",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "behavior": "not-applicable: no embedded interactive lab in this supplement",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "chapterId": "java-advanced-12",
+      "kind": "revision",
+      "article": "src/content/java/advanced-java/chapter-12/revision.mdx",
+      "review": {
+        "originalConcepts": [
+          "Request ownership and security checklist",
+          "Parameter/attribute and cookie/session boundaries",
+          "Filter/listener, JSP/EL and identity/permission distinctions"
+        ],
+        "representationDecision": "Keep the ten-step checklist and convert term contrasts into a three-column comparison table.",
+        "transformation": "Retain every source attribution, practice prompt and technical boundary while using the listed sequence, comparison or flow for quick review.",
+        "visualization": "Ordered request-flow checklist with contrast/first-concept/second-concept table.",
+        "preservedTechnicalDetails": [
+          "Set encoding before reading parameters",
+          "Rotate/invalidate session at login/logout",
+          "Protect mutations with POST, CSRF and transaction",
+          "Use 303 after successful write",
+          "Return after forward/redirect/sendError"
+        ],
+        "redundancyRemoved": "No substantive source detail or learner prompt removed; supplement stays focused on its introductory, retrieval, practice or challenge role.",
+        "verification": {
+          "content": "reviewed against current MDX",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "behavior": "not-applicable: no embedded interactive lab in this supplement",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "chapterId": "java-advanced-12",
+      "kind": "practice",
+      "article": "src/content/java/advanced-java/chapter-12/practice.mdx",
+      "review": {
+        "originalConcepts": [
+          "Dispatch and response-ownership prompts",
+          "Session concurrency and authorization",
+          "Incremental project exercises"
+        ],
+        "representationDecision": "Keep concept prompts and build exercises separate so each has a clear expected learner action.",
+        "transformation": "Retain every source attribution, practice prompt and technical boundary while using the listed sequence, comparison or flow for quick review.",
+        "visualization": "Two numbered sequences: explain the concept, then implement a progressively integrated feature.",
+        "preservedTechnicalDetails": [
+          "Session updates may be concurrent",
+          "Hidden fields cannot authorize",
+          "Filter cleanup runs around downstream work even when it fails",
+          "Upload limits and server-generated names",
+          "Enrollment transaction covers capacity check and insertion"
+        ],
+        "redundancyRemoved": "No substantive source detail or learner prompt removed; supplement stays focused on its introductory, retrieval, practice or challenge role.",
+        "verification": {
+          "content": "reviewed against current MDX",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "behavior": "not-applicable: no embedded interactive lab in this supplement",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "chapterId": "java-advanced-12",
+      "kind": "challenges",
+      "article": "src/content/java/advanced-java/chapter-12/challenges.mdx",
+      "review": {
+        "originalConcepts": [
+          "Redirect loses request attributes",
+          "Forward transfers response ownership",
+          "JSP output escaping"
+        ],
+        "representationDecision": "Retain three concise source-code cases with explanations of the applicable request and encoding boundary.",
+        "transformation": "Retain every source attribution, practice prompt and technical boundary while using the listed sequence, comparison or flow for quick review.",
+        "visualization": "Java redirect/forward cases and JSP c:out sample with answer notes.",
+        "preservedTechnicalDetails": [
+          "Redirect starts a new request",
+          "Return after successful forward",
+          "Writer behavior depends on response commitment/container",
+          "c:out does not secure JavaScript or CSS contexts"
+        ],
+        "redundancyRemoved": "No substantive source detail or learner prompt removed; supplement stays focused on its introductory, retrieval, practice or challenge role.",
+        "verification": {
+          "content": "reviewed against current MDX",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "behavior": "not-applicable: no embedded interactive lab in this supplement",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "chapterId": "java-advanced-13",
+      "kind": "intro",
+      "article": "src/content/java/advanced-java/chapter-13/sections/intro.mdx",
+      "review": {
+        "originalConcepts": [
+          "Repeated JDBC row/object translation",
+          "Hibernate maps entities and tracks managed changes",
+          "Lifecycle from new object to committed row"
+        ],
+        "representationDecision": "Use the object-to-row architecture flow after the motivation and retain explicit runtime, transaction and source limitations.",
+        "transformation": "Retain every source attribution, practice prompt and technical boundary while using the listed sequence, comparison or flow for quick review.",
+        "visualization": "Student entity → Hibernate mapping/unit of work → JDBC/driver → database table row flow.",
+        "preservedTechnicalDetails": [
+          "Hibernate still uses JDBC and transactions",
+          "Original six-page PDF and additions are scoped",
+          "Project pins Java 17/Hibernate/Jakarta Persistence versions",
+          "Labs do not open database connections",
+          "Spring remains future roadmap"
+        ],
+        "redundancyRemoved": "No substantive source detail or learner prompt removed; supplement stays focused on its introductory, retrieval, practice or challenge role.",
+        "verification": {
+          "content": "reviewed against current MDX",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "behavior": "not-applicable: no embedded interactive lab in this supplement",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "chapterId": "java-advanced-13",
+      "kind": "revision",
+      "article": "src/content/java/advanced-java/chapter-13/revision.mdx",
+      "review": {
+        "originalConcepts": [
+          "Transient, managed, detached and merged object states",
+          "Flush versus commit",
+          "Relationship, cache, batching, fetching and schema tradeoffs"
+        ],
+        "representationDecision": "Keep the lifecycle visualization and the comparison table, distinguishing Java object state from database transaction state.",
+        "transformation": "Retain every source attribution, practice prompt and technical boundary while using the listed sequence, comparison or flow for quick review.",
+        "visualization": "Lifecycle flow from transient object through managed changes, flush and transaction completion, plus paired Hibernate concepts.",
+        "preservedTechnicalDetails": [
+          "find may return null",
+          "merge returns a managed copy and leaves its argument detached",
+          "Rollback can undo flushed but uncommitted work",
+          "IDENTITY can cause early insert; query can trigger flush",
+          "EAGER may cause secondary queries; N+1 is plan-specific"
+        ],
+        "redundancyRemoved": "No substantive source detail or learner prompt removed; supplement stays focused on its introductory, retrieval, practice or challenge role.",
+        "verification": {
+          "content": "reviewed against current MDX",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "chapterId": "java-advanced-13",
+      "kind": "practice",
+      "article": "src/content/java/advanced-java/chapter-13/practice.mdx",
+      "review": {
+        "originalConcepts": [
+          "Predict persist/edit/flush/rollback",
+          "Trace find/detach/edit/merge",
+          "Separate H2 evidence from live engine results"
+        ],
+        "representationDecision": "Keep learner-generated traces and define how to compare prediction with actual project evidence.",
+        "transformation": "Retain every source attribution, practice prompt and technical boundary while using the listed sequence, comparison or flow for quick review.",
+        "visualization": "Two lifecycle traces plus database/environment evidence caveat.",
+        "preservedTechnicalDetails": [
+          "Detached and managed references are separate",
+          "Keep expected result separate from actual build output",
+          "H2 tests do not prove MySQL locking or Tomcat deployment"
+        ],
+        "redundancyRemoved": "No substantive source detail or learner prompt removed; supplement stays focused on its introductory, retrieval, practice or challenge role.",
+        "verification": {
+          "content": "reviewed against current MDX",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "behavior": "not-applicable: no embedded interactive lab in this supplement",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "chapterId": "java-advanced-13",
+      "kind": "challenges",
+      "article": "src/content/java/advanced-java/chapter-13/challenges.mdx",
+      "review": {
+        "originalConcepts": [
+          "Review static Session and unsafe auto-DDL",
+          "Detect stale browser edits with version",
+          "Add enrollment atomically using existing architecture"
+        ],
+        "representationDecision": "Keep design scenarios with explicit failure cases and observable recovery expectations.",
+        "transformation": "Retain every source attribution, practice prompt and technical boundary while using the listed sequence, comparison or flow for quick review.",
+        "visualization": "Persistence defect review, two-editor conflict exercise and atomic enrollment extension.",
+        "preservedTechnicalDetails": [
+          "Static Session is unsafe across requests",
+          "Automatic update schema is not a reviewed migration",
+          "N+1 and redirect-before-commit have distinct effects",
+          "Preserve original form version and offer conflict resolution",
+          "Enforce authorization/unique student-course pair and rollback on partial failure"
+        ],
+        "redundancyRemoved": "No substantive source detail or learner prompt removed; supplement stays focused on its introductory, retrieval, practice or challenge role.",
+        "verification": {
+          "content": "reviewed against current MDX",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "behavior": "not-applicable: no embedded interactive lab in this supplement",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    }
+  ],
+  "verification": {
+    "mdx": "All 71 current Chapter 10–13 MDX files compile with remark-gfm.",
+    "inlineBlockComponents": [],
+    "escapedCodeEntities": [
+      {
+        "file": "src/content/java/advanced-java/chapter-11/sections/11-12.mdx",
+        "line": 15,
+        "value": "static String escapeHtml(String value) {\n    return value.replace(\"&\", \"&amp;\")\n        .replace(\"<\"",
+        "assessment": "Intentional Java source strings used by escapeHtml to replace HTML-sensitive characters; not an MDX code-escaping defect."
+      }
+    ],
+    "rendered": "Pass in the coordinated Chromium site review. See the site record for coverage and limits.",
+    "behavior": "The site record documents selected browser controls and the limits of behavioral coverage.",
+    "siteRecord": "docs/implementation/visual-learning-verification.md"
+  },
+  "repairs": [
+    "Converted single-line Callout markup in Chapter 12 intro and sections 12.1, 12.8 and 12.9 to block MDX; teaching content unchanged."
+  ]
+}

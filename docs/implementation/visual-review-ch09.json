@@ -1,0 +1,981 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-16",
+  "scope": {
+    "chapters": [
+      "java-core-9"
+    ],
+    "sectionCount": 28,
+    "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261203-2107.pdf",
+    "sourcePages": {
+      "java-core-9": [
+        481,
+        611
+      ]
+    }
+  },
+  "method": "Reviewed the 28 registered Chapter 9 sections, their MDX content and embedded lab placement against the existing source coverage, visual inventory, corrections records and available reconstructed Java examples. Source omissions remain labeled. This content pass does not claim a new PDF render review or browser exercise.",
+  "verification": {
+    "content": "reviewed",
+    "mdx": "All 28 sections parse with @mdx-js/mdx and remark-gfm.",
+    "rendered": "Pass in the coordinated Chromium site review. See the site record for coverage and limits.",
+    "behavior": "The site record documents selected browser controls and the limits of behavioral coverage.",
+    "build": "Not run in this chapter-only pass; coordinated checks remain with the root task.",
+    "siteRecord": "docs/implementation/visual-learning-verification.md"
+  },
+  "sections": [
+    {
+      "id": "java-core-9:9-1",
+      "number": "9.1",
+      "title": "Processes and threads",
+      "article": "src/content/java/core-java/chapter-09/sections/9-1.mdx",
+      "sourcePages": [
+        481,
+        482
+      ],
+      "review": {
+        "originalConcepts": [
+          "Program, process and thread",
+          "Process resources and shared thread state",
+          "Multitasking, multiprocessing and multithreading"
+        ],
+        "representationDecision": "Use comparison tables for the related terms and for process versus thread resources; keep the launch command and concrete Java example as text.",
+        "transformation": "Retain the process/thread contrasts and the distinctions among the three forms of concurrent work.",
+        "visualization": "21 Markdown table rows",
+        "preservedTechnicalDetails": [
+          "A source file or class file is not itself a running process.",
+          "Threads in one process share process resources and objects while maintaining execution state of their own."
+        ],
+        "redundancyRemoved": "No substantive instructional material removed.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-core-9:9-2",
+      "number": "9.2",
+      "title": "Concurrency vs parallelism",
+      "article": "src/content/java/core-java/chapter-09/sections/9-2.mdx",
+      "sourcePages": [
+        483,
+        484
+      ],
+      "review": {
+        "originalConcepts": [
+          "Concurrency as overlapping progress",
+          "Parallelism as simultaneous execution",
+          "Scheduling, responsiveness and resource use"
+        ],
+        "representationDecision": "Use the concurrency/parallelism comparison and the CPU-scheduling lab to show overlapping versus simultaneous work.",
+        "transformation": "Retain the print-shop analogy, scheduling explanation and cpu-scheduling experiment.",
+        "visualization": "10 Markdown table rows; <JavaNextLab chapter={9} id=\"cpu-scheduling\" />",
+        "preservedTechnicalDetails": [
+          "A single core can support concurrency by switching among tasks.",
+          "Parallel execution requires execution resources that can operate simultaneously; concurrency alone does not imply speedup."
+        ],
+        "redundancyRemoved": "No substantive instructional material removed.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-core-9:9-3",
+      "number": "9.3",
+      "title": "Creating threads in Java",
+      "article": "src/content/java/core-java/chapter-09/sections/9-3.mdx",
+      "sourcePages": [
+        485,
+        487
+      ],
+      "review": {
+        "originalConcepts": [
+          "Extending Thread",
+          "Implementing Runnable and using lambdas",
+          "Three-worker example and start() versus run()"
+        ],
+        "representationDecision": "Keep API and approach comparisons alongside the reconstructed runnable download; distinguish missing exported source from a verbatim original program.",
+        "transformation": "Retain the reconstruction label, complete source download, thread/task distinction and start/run comparison.",
+        "visualization": "11 Markdown table rows; <Download id=\"reconstructed-concurrency\" />",
+        "preservedTechnicalDetails": [
+          "Calling run() directly runs on the caller.",
+          "Starting a Thread requests independent execution and a Thread cannot be started a second time.",
+          "The PDF omitted complete Java components; the available suite supplies a labeled reconstruction."
+        ],
+        "redundancyRemoved": "Repeated approach comparisons are represented together without removing the original distinctions.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-core-9:9-4",
+      "number": "9.4",
+      "title": "Thread lifecycle and scheduling",
+      "article": "src/content/java/core-java/chapter-09/sections/9-4.mdx",
+      "sourcePages": [
+        488,
+        492
+      ],
+      "review": {
+        "originalConcepts": [
+          "Six official Thread.State values",
+          "Lifecycle transitions",
+          "Scheduling and observing states"
+        ],
+        "representationDecision": "Use the official-state table and lifecycle diagram; qualify nondeterministic observations in prose.",
+        "transformation": "Retain the thread-lifecycle diagram and the distinction between Java RUNNABLE and operating-system scheduling states.",
+        "visualization": "8 Markdown table rows; <Diagram id=\"thread-lifecycle\" />",
+        "preservedTechnicalDetails": [
+          "Java exposes NEW, RUNNABLE, BLOCKED, WAITING, TIMED_WAITING and TERMINATED.",
+          "RUNNABLE includes eligible and currently executing threads.",
+          "Observed states and scheduling are timing-dependent."
+        ],
+        "redundancyRemoved": "No substantive instructional material removed.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-core-9:9-5",
+      "number": "9.5",
+      "title": "Important Thread methods",
+      "article": "src/content/java/core-java/chapter-09/sections/9-5.mdx",
+      "sourcePages": [
+        493,
+        496
+      ],
+      "review": {
+        "originalConcepts": [
+          "Thread methods and completion coordination",
+          "Cooperative interruption and flag inspection",
+          "Daemon workers and uncaught exceptions"
+        ],
+        "representationDecision": "Use the method comparison table for lookup and retain focused Java snippets for cancellation and completion.",
+        "transformation": "Retain sleep, join, interrupt, isInterrupted/interrupted, daemon and uncaught-exception explanations and examples.",
+        "visualization": "23 Markdown table rows",
+        "preservedTechnicalDetails": [
+          "sleep() does not release monitors held by the sleeping thread.",
+          "Interruption is cooperative; InterruptedException clears the interrupt status.",
+          "Thread.interrupted() checks and clears the current thread flag; isInterrupted() does not clear it."
+        ],
+        "redundancyRemoved": "No substantive instructional material removed.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-core-9:9-6",
+      "number": "9.6",
+      "title": "Race conditions and critical sections",
+      "article": "src/content/java/core-java/chapter-09/sections/9-6.mdx",
+      "sourcePages": [
+        497,
+        500
+      ],
+      "review": {
+        "originalConcepts": [
+          "Shared mutable state",
+          "Read-modify-write interleaving and lost updates",
+          "Race conditions, data races and critical sections"
+        ],
+        "representationDecision": "Use interleaving and stack/heap comparison tables plus the race-condition lab; retain the unsafe-counter source reconstruction.",
+        "transformation": "Retain the count++ read/modify/write breakdown and the downloadable demonstration.",
+        "visualization": "11 Markdown table rows; <Download id=\"reconstructed-concurrency\" />; <JavaNextLab chapter={9} id=\"race-condition\" />",
+        "preservedTechnicalDetails": [
+          "count++ is a compound operation, not an atomic update.",
+          "A data race is a memory-access ordering condition; race condition describes a correctness dependency on timing.",
+          "Different thread stacks can refer to the same mutable heap object."
+        ],
+        "redundancyRemoved": "No substantive instructional material removed.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-core-9:9-7",
+      "number": "9.7",
+      "title": "Synchronization and intrinsic locks",
+      "article": "src/content/java/core-java/chapter-09/sections/9-7.mdx",
+      "sourcePages": [
+        501,
+        504
+      ],
+      "review": {
+        "originalConcepts": [
+          "Synchronized methods and blocks",
+          "Monitor identity and static versus instance locking",
+          "Reentrancy and implementation boundaries"
+        ],
+        "representationDecision": "Use lock-identity comparisons and an explicit reentrant-acquisition flow; retain the Java synchronization snippets.",
+        "transformation": "Retain the monitor comparisons and nested-call flow so the shared-lock requirement is visible.",
+        "visualization": "7 Markdown table rows; <Flow steps={['outer() acquires the object monitor', 'outer() calls inner()', 'The owning thread reacquires the same monitor without blocking itself', 'inner() returns; outer() continues', 'Other threads can acquire the monitor after the applicable acquisitions are released']} />",
+        "preservedTechnicalDetails": [
+          "An instance synchronized method locks its receiver; a static synchronized method locks the Class object.",
+          "Two distinct monitor objects do not coordinate the same critical section.",
+          "Intrinsic locks are reentrant and their release establishes memory-ordering guarantees."
+        ],
+        "redundancyRemoved": "No substantive instructional material removed.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-core-9:9-8",
+      "number": "9.8",
+      "title": "Deadlock, livelock and starvation",
+      "article": "src/content/java/core-java/chapter-09/sections/9-8.mdx",
+      "sourcePages": [
+        505,
+        507
+      ],
+      "review": {
+        "originalConcepts": [
+          "Deadlock and four classical resource conditions",
+          "Consistent lock ordering and deadlock detection",
+          "Livelock and starvation"
+        ],
+        "representationDecision": "Use the deadlock cycle, interleaving table and interactive lab; compare the progress failures without implying they are equivalent.",
+        "transformation": "Retain the deadlock-cycle diagram, safe lock-ordering example, management API discussion and deadlock lab.",
+        "visualization": "18 Markdown table rows; <Diagram id=\"deadlock-cycle\" />; <JavaNextLab chapter={9} id=\"deadlock\" />",
+        "preservedTechnicalDetails": [
+          "Consistent lock ordering prevents a circular lock-acquisition dependency in the illustrated pattern.",
+          "Livelock permits activity without useful progress; starvation repeatedly denies a task needed resources.",
+          "Deadlock detection is distinct from preventing deadlock."
+        ],
+        "redundancyRemoved": "No substantive instructional material removed.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-core-9:9-9",
+      "number": "9.9",
+      "title": "Java Memory Model — JMM",
+      "article": "src/content/java/core-java/chapter-09/sections/9-9.mdx",
+      "sourcePages": [
+        508,
+        512
+      ],
+      "review": {
+        "originalConcepts": [
+          "JVM memory areas versus the JMM",
+          "Atomicity, visibility and ordering",
+          "Happens-before and publication"
+        ],
+        "representationDecision": "Use concept and happens-before tables plus a join publication flow; retain prose for unsafe-publication qualifications.",
+        "transformation": "Retain the JMM distinctions and the start/write/termination/join/read sequence.",
+        "visualization": "19 Markdown table rows; <Flow steps={['Main calls worker.start()', 'Worker writes result = 42', 'Worker terminates', 'Main returns from join()', 'Main reads result = 42']} />",
+        "preservedTechnicalDetails": [
+          "The JMM is a set of shared-memory visibility and ordering rules rather than a diagram of physical memory areas.",
+          "Successful join completion provides a happens-before relation for the terminated thread actions.",
+          "Visibility alone does not make a compound operation atomic."
+        ],
+        "redundancyRemoved": "No substantive instructional material removed.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-core-9:9-10",
+      "number": "9.10",
+      "title": "volatile and atomic variables",
+      "article": "src/content/java/core-java/chapter-09/sections/9-10.mdx",
+      "sourcePages": [
+        513,
+        517
+      ],
+      "review": {
+        "originalConcepts": [
+          "Volatile ordering and publication",
+          "Compound increments and atomic variables",
+          "Compare-and-set and retry loops"
+        ],
+        "representationDecision": "Use a volatile publication flow, atomic-operation comparisons and the compare-and-set lab.",
+        "transformation": "Retain volatile versus atomic explanations, publication assumptions and the CAS interaction.",
+        "visualization": "17 Markdown table rows; <Flow steps={['Producer writes ordinary data = 42', 'Producer writes volatile ready = true', 'Consumer observes ready == true', 'Consumer reads data == 42, assuming no competing modification']} />; <JavaNextLab chapter={9} id=\"compare-and-set\" />",
+        "preservedTechnicalDetails": [
+          "A volatile read observing the relevant write establishes ordering for the illustrated publication pattern.",
+          "volatile does not make count++ atomic.",
+          "A failed compareAndSet does not perform the requested update; retry logic must re-read state."
+        ],
+        "redundancyRemoved": "No substantive instructional material removed.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-core-9:9-11",
+      "number": "9.11",
+      "title": "ReentrantLock and explicit locking",
+      "article": "src/content/java/core-java/chapter-09/sections/9-11.mdx",
+      "sourcePages": [
+        518,
+        520
+      ],
+      "review": {
+        "originalConcepts": [
+          "Explicit lock acquisition and release",
+          "tryLock, timed and interruptible acquisition",
+          "Fairness and internal coordination"
+        ],
+        "representationDecision": "Keep the acquisition/release snippets and method comparisons; use prose for fairness and implementation qualifications.",
+        "transformation": "Retain the finally-based unlock pattern, timed acquisition and fairness caveats.",
+        "visualization": "19 Markdown table rows",
+        "preservedTechnicalDetails": [
+          "Release the lock in finally after successful acquisition.",
+          "Timed or interruptible acquisition can bound or cancel waiting according to the API contract.",
+          "A fair lock does not guarantee fair operating-system scheduling or the absence of all starvation."
+        ],
+        "redundancyRemoved": "No substantive instructional material removed.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-core-9:9-12",
+      "number": "9.12",
+      "title": "wait(), notify() and notifyAll()",
+      "article": "src/content/java/core-java/chapter-09/sections/9-12.mdx",
+      "sourcePages": [
+        521,
+        523
+      ],
+      "review": {
+        "originalConcepts": [
+          "Monitor ownership and wait sets",
+          "notify versus notifyAll and monitor reacquisition",
+          "Condition loops, sleep comparison and explicit Conditions"
+        ],
+        "representationDecision": "Use the wait/notify sequence flow and sleep/wait table; retain the condition-loop explanation.",
+        "transformation": "Retain ownership requirements, release/reacquire ordering and the while-versus-if rationale.",
+        "visualization": "8 Markdown table rows; 4 fenced code/output blocks; <Flow steps={['Consumer owns the monitor and checks the condition', 'Condition is false, so wait() releases this monitor and enters the wait set', 'Producer acquires the monitor, updates shared state and calls notifyAll()', 'Producer later releases the monitor', 'Consumer competes to reacquire the monitor', 'Consumer rechecks the condition before processing data']} />",
+        "preservedTechnicalDetails": [
+          "wait(), notify() and notifyAll() require ownership of the target monitor.",
+          "wait() releases that monitor; a notified waiter must reacquire it before continuing.",
+          "A condition must be checked in a loop because wakeup does not prove the condition is satisfied."
+        ],
+        "redundancyRemoved": "No substantive instructional material removed.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-core-9:9-13",
+      "number": "9.13",
+      "title": "Producer-consumer problem",
+      "article": "src/content/java/core-java/chapter-09/sections/9-13.mdx",
+      "sourcePages": [
+        524,
+        526
+      ],
+      "review": {
+        "originalConcepts": [
+          "Producer-consumer decoupling",
+          "Bounded buffers and condition coordination",
+          "BlockingQueue alternative"
+        ],
+        "representationDecision": "Use a producer/queue/consumer flow and bounded-buffer lab, with the complete reconstructed source available separately.",
+        "transformation": "Retain manual wait/notifyAll coordination, bounded-buffer invariants, BlockingQueue comparison and download.",
+        "visualization": "4 Markdown table rows; <Flow steps={['Producer generates jobs', 'Bounded FIFO queue stores Job A, Job B and Job C', 'Consumer removes and processes jobs']} />; <JavaNextLab chapter={9} id=\"bounded-buffer\" />; <Download id=\"reconstructed-concurrency\" />",
+        "preservedTechnicalDetails": [
+          "Producers wait while the bounded buffer is full and consumers wait while it is empty.",
+          "Condition checks and queue modifications share the required coordination.",
+          "BlockingQueue operations provide the illustrated handoff without manually reimplementing monitor waiting."
+        ],
+        "redundancyRemoved": "No substantive instructional material removed.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-core-9:9-14",
+      "number": "9.14",
+      "title": "Advanced thread coordination utilities",
+      "article": "src/content/java/core-java/chapter-09/sections/9-14.mdx",
+      "sourcePages": [
+        527,
+        529
+      ],
+      "review": {
+        "originalConcepts": [
+          "Semaphore permits",
+          "One-shot CountDownLatch",
+          "Reusable CyclicBarrier phases"
+        ],
+        "representationDecision": "Use utility comparisons and the semaphore and latch/barrier labs to expose different coordination roles.",
+        "transformation": "Retain permit limits, countdown completion and repeated barrier phase behavior.",
+        "visualization": "8 Markdown table rows; <JavaNextLab chapter={9} id=\"semaphore\" />; <JavaNextLab chapter={9} id=\"latch-barrier\" />",
+        "preservedTechnicalDetails": [
+          "Semaphore limits concurrent access through permits.",
+          "CountDownLatch is one-shot; CyclicBarrier supports repeated peer rendezvous under its contract.",
+          "Permit release belongs in cleanup after successful acquisition."
+        ],
+        "redundancyRemoved": "No substantive instructional material removed.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-core-9:9-15",
+      "number": "9.15",
+      "title": "ThreadLocal — separate state for each thread",
+      "article": "src/content/java/core-java/chapter-09/sections/9-15.mdx",
+      "sourcePages": [
+        530,
+        531
+      ],
+      "review": {
+        "originalConcepts": [
+          "Per-thread value association",
+          "Worker reuse and stale request state",
+          "ThreadLocal cleanup and limitations"
+        ],
+        "representationDecision": "Use the per-thread value table and cleanup sequence; retain qualifications about mutable values and reused executor workers.",
+        "transformation": "Retain the same-key/separate-association example and remove() cleanup guidance.",
+        "visualization": "4 Markdown table rows; 1 fenced code/output blocks",
+        "preservedTechnicalDetails": [
+          "ThreadLocal associates values with the current thread.",
+          "Worker reuse can expose stale task-specific state unless cleanup occurs.",
+          "Per-thread associations do not make a shared mutable value thread-safe."
+        ],
+        "redundancyRemoved": "No substantive instructional material removed.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-core-9:9-16",
+      "number": "9.16",
+      "title": "Executor framework",
+      "article": "src/content/java/core-java/chapter-09/sections/9-16.mdx",
+      "sourcePages": [
+        532,
+        535
+      ],
+      "review": {
+        "originalConcepts": [
+          "Separating task submission from execution",
+          "Executor and ExecutorService hierarchy",
+          "execute versus submit and executor shutdown"
+        ],
+        "representationDecision": "Use the executor hierarchy and method/lifecycle comparisons, keeping the runnable example and observed output adjacent.",
+        "transformation": "Flatten exported comparisons into tables, remove duplicate hierarchy wording, and retain the reconstructed ExecutorService source download.",
+        "visualization": "35 Markdown table rows; <Download id=\"reconstructed-concurrency\" />",
+        "preservedTechnicalDetails": [
+          "Executor defines execute; ExecutorService adds task submission and lifecycle facilities.",
+          "submit returns a Future and captures task failures in that result handle.",
+          "shutdown rejects new tasks while allowing accepted work to finish; shutdownNow requests interruption and returns queued work."
+        ],
+        "redundancyRemoved": "Removed repeated hierarchy and executor-operation wording while retaining all distinct lifecycle behavior.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-core-9:9-17",
+      "number": "9.17",
+      "title": "Thread pools and ThreadPoolExecutor",
+      "article": "src/content/java/core-java/chapter-09/sections/9-17.mdx",
+      "sourcePages": [
+        536,
+        542
+      ],
+      "review": {
+        "originalConcepts": [
+          "Pool reuse and factory methods",
+          "ThreadPoolExecutor admission and rejection",
+          "Sizing and scheduled execution"
+        ],
+        "representationDecision": "Use factory, constructor and rejection-policy tables with a numbered task-admission sequence and the pool labs.",
+        "transformation": "Flatten comparisons, keep admission order explicit, and retain thread-pool and pool-sizing experiments.",
+        "visualization": "40 Markdown table rows; <JavaNextLab chapter={9} id=\"thread-pool\" />; <JavaNextLab chapter={9} id=\"pool-sizing\" />",
+        "preservedTechnicalDetails": [
+          "ThreadPoolExecutor normally considers core workers, then queue admission, then growth up to the maximum before rejection.",
+          "An unbounded queue can prevent growth beyond corePoolSize under ordinary admission.",
+          "Sizing heuristics depend on workload and resource constraints; periodic fixed-rate and fixed-delay scheduling differ."
+        ],
+        "redundancyRemoved": "Removed repeated pool comparisons and repeated admission descriptions without removing policy or sizing caveats.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-core-9:9-18",
+      "number": "9.18",
+      "title": "Callable and Future",
+      "article": "src/content/java/core-java/chapter-09/sections/9-18.mdx",
+      "sourcePages": [
+        543,
+        545
+      ],
+      "review": {
+        "originalConcepts": [
+          "Runnable versus Callable",
+          "Future results, cancellation and exceptions",
+          "FutureTask and bulk task submission"
+        ],
+        "representationDecision": "Use contract and method tables while preserving snippets and the reconstructed result-producing tasks.",
+        "transformation": "Flatten Runnable/Callable and Future comparisons, retain exception distinctions and link the reconstruction with combined result 85.",
+        "visualization": "24 Markdown table rows; <Download id=\"reconstructed-concurrency\" />",
+        "preservedTechnicalDetails": [
+          "Callable can return a result and declare checked exceptions.",
+          "Future.get may block and reports task failure through ExecutionException; cancellation is a separate state.",
+          "invokeAll returns task handles after completion subject to timeout behavior; invokeAny returns a successful result under its contract."
+        ],
+        "redundancyRemoved": "Removed repeated Runnable/Callable and Future method descriptions while preserving blocking, cancellation and exception semantics.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-core-9:9-19",
+      "number": "9.19",
+      "title": "CompletableFuture — asynchronous programming",
+      "article": "src/content/java/core-java/chapter-09/sections/9-19.mdx",
+      "sourcePages": [
+        546,
+        552
+      ],
+      "review": {
+        "originalConcepts": [
+          "Asynchronous composition",
+          "Transforming, composing and combining results",
+          "Completion aggregation, failure recovery, continuations and timeouts"
+        ],
+        "representationDecision": "Use continuation/exception tables and the future-dependencies lab; retain the full labeled invoice reconstruction.",
+        "transformation": "Flatten repeated stage comparisons and preserve the distinction between dependent composition and independent result combination.",
+        "visualization": "20 Markdown table rows; 2 fenced code/output blocks; <JavaNextLab chapter={9} id=\"future-dependencies\" />; <Download id=\"reconstructed-concurrency\" />",
+        "preservedTechnicalDetails": [
+          "thenCompose flattens a dependent asynchronous stage; thenCombine joins two result stages.",
+          "allOf completes without collecting typed results into a list; anyOf reports a first completion under its contract.",
+          "Async and non-async continuations have different execution rules; get and join expose failure differently.",
+          "Timeout completion does not itself guarantee the underlying task has stopped."
+        ],
+        "redundancyRemoved": "Removed duplicate asynchronous-method descriptions while retaining the API distinctions, Java-version notes and failure behavior.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-core-9:9-20",
+      "number": "9.20",
+      "title": "Fork/Join framework",
+      "article": "src/content/java/core-java/chapter-09/sections/9-20.mdx",
+      "sourcePages": [
+        553,
+        555
+      ],
+      "review": {
+        "originalConcepts": [
+          "Divide-and-conquer decomposition",
+          "RecursiveTask, RecursiveAction and ForkJoinPool",
+          "Work stealing and result combination"
+        ],
+        "representationDecision": "Use decomposition and API comparisons with the complete reconstructed summation program.",
+        "transformation": "Retain the recursive decomposition example, work-stealing explanation and available source download.",
+        "visualization": "19 Markdown table rows; <Download id=\"reconstructed-concurrency\" />",
+        "preservedTechnicalDetails": [
+          "RecursiveTask produces a result and RecursiveAction does not.",
+          "Subtasks are combined after the relevant completion joins.",
+          "Fork/Join fits decomposable work; blocking workloads require separate consideration."
+        ],
+        "redundancyRemoved": "No substantive instructional material removed.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-core-9:9-21",
+      "number": "9.21",
+      "title": "Concurrent collections",
+      "article": "src/content/java/core-java/chapter-09/sections/9-21.mdx",
+      "sourcePages": [
+        556,
+        558
+      ],
+      "review": {
+        "originalConcepts": [
+          "Concurrent access to collection state",
+          "ConcurrentHashMap and atomic map operations",
+          "CopyOnWriteArrayList and collection choice"
+        ],
+        "representationDecision": "Use collection/operation comparison tables and explicit compound-operation examples.",
+        "transformation": "Retain atomic compound-operation cautions, concurrent-map internals qualifications and the source download.",
+        "visualization": "13 Markdown table rows; <Download id=\"reconstructed-concurrency\" />",
+        "preservedTechnicalDetails": [
+          "Thread-safe individual methods do not automatically make a multi-call check-then-act sequence atomic.",
+          "Use the relevant atomic map operation when its contract matches the required update.",
+          "Copy-on-write favors read-heavy use and snapshot-style iteration, with copying costs on updates."
+        ],
+        "redundancyRemoved": "No substantive instructional material removed.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-core-9:9-22",
+      "number": "9.22",
+      "title": "Thread-safety design and backend applications",
+      "article": "src/content/java/core-java/chapter-09/sections/9-22.mdx",
+      "sourcePages": [
+        559,
+        562
+      ],
+      "review": {
+        "originalConcepts": [
+          "Thread-safety strategies and confinement",
+          "Safe singleton initialization",
+          "Application-level races and executor starvation"
+        ],
+        "representationDecision": "Use the strategy table and collection-selector experiment; retain code-specific publication and deadlock qualifications.",
+        "transformation": "Retain architectural choices, application race examples and the concurrent-collection-selector lab.",
+        "visualization": "19 Markdown table rows; <JavaNextLab chapter={9} id=\"concurrent-collection-selector\" />",
+        "preservedTechnicalDetails": [
+          "Avoiding mutable shared state can simplify correctness.",
+          "Safe publication and compound operation design are separate concerns.",
+          "Blocking a bounded pool task on dependent work queued to the same saturated pool can prevent progress."
+        ],
+        "redundancyRemoved": "No substantive instructional material removed.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-core-9:9-23",
+      "number": "9.23",
+      "title": "Diagnostics, testing and performance",
+      "article": "src/content/java/core-java/chapter-09/sections/9-23.mdx",
+      "sourcePages": [
+        563,
+        565
+      ],
+      "review": {
+        "originalConcepts": [
+          "Thread dumps and JFR",
+          "Worker-system observability",
+          "Concurrent-code tests and mechanism selection"
+        ],
+        "representationDecision": "Keep diagnostic commands as executable text and use monitoring/testing/selection tables for comparison.",
+        "transformation": "Flatten diagnostic and mechanism comparisons and remove duplicated headings and selection text.",
+        "visualization": "22 Markdown table rows",
+        "preservedTechnicalDetails": [
+          "A thread dump is a snapshot and must be interpreted in workload context.",
+          "Repeated successful executions do not prove a concurrent program correct.",
+          "Monitor queue depth, active work, latency, failures and rejection behavior together."
+        ],
+        "redundancyRemoved": "Removed repeated diagnostic and mechanism-selection wording while preserving commands, observability signals and testing limitations.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-core-9:9-24",
+      "number": "9.24",
+      "title": "Virtual threads — Java 21 extension",
+      "article": "src/content/java/core-java/chapter-09/sections/9-24.mdx",
+      "sourcePages": [
+        566,
+        571
+      ],
+      "review": {
+        "originalConcepts": [
+          "Java 21 virtual threads and carrier scheduling",
+          "Virtual-thread-per-task creation and executor use",
+          "Pinning, resource limits and version boundaries"
+        ],
+        "representationDecision": "Use carrier-event and platform/virtual-thread comparisons with complete Java examples and the actual reconstruction output.",
+        "transformation": "Rebuild the lesson around VirtualThreadExamples.java, label the omitted original source, preserve the Java 17 baseline and Java 21 extension, and distinguish Java 21 pinning from later changes. The platform-thread and virtual-thread layouts are a semantic comparison keyed by scheduling relationship. The existing carrier timeline and Java-version conditions are preserved.",
+        "visualization": "16 Markdown table rows; 2 fenced code/output blocks; <Download id=\"reconstructed-concurrency\" />",
+        "preservedTechnicalDetails": [
+          "Virtual threads are a permanent Java 21 feature; this extension does not alter the volume Java 17 baseline.",
+          "The available reconstruction starts one virtual thread and submits three additional executor tasks.",
+          "Virtual-thread-per-task execution does not remove external resource limits or make CPU-bound work run faster automatically.",
+          "Java 21 synchronized/native pinning behavior requires version-specific explanation; later synchronized-pinning changes are identified separately."
+        ],
+        "redundancyRemoved": "Replaced repeated generic virtual-thread descriptions with the actual downloadable program, walkthrough and observed output.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "The scheduling timeline is a static visual. The Java 21 reconstruction is covered by its existing source verification.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-core-9:9-25",
+      "number": "9.25",
+      "title": "Integrated mini-project — ConcurrentPrintManager",
+      "article": "src/content/java/core-java/chapter-09/sections/9-25.mdx",
+      "sourcePages": [
+        572,
+        579
+      ],
+      "review": {
+        "originalConcepts": [
+          "ConcurrentPrintManager architecture and bounded admission",
+          "Duplicate reservation, permits and concurrent job state",
+          "Task handles, counters, shutdown and dashboard experiments"
+        ],
+        "representationDecision": "Use architecture, requirement and state tables with the dashboard; align the lesson to the available Java reconstruction and identify simulation differences.",
+        "transformation": "Rebuild around three workers, queue capacity ten, three semaphore permits, retained Future handles, AtomicInteger counters and the README observed output; explicitly label omitted PDF source.",
+        "visualization": "42 Markdown table rows; <JavaNextLab chapter={9} id=\"concurrent-print-manager\" />",
+        "preservedTechnicalDetails": [
+          "The available Java reconstruction uses three worker threads, a bounded queue of ten and three semaphore permits.",
+          "Duplicate reservation is atomic and rejected admission releases its reservation according to the reconstruction.",
+          "The Java example retains Future handles and counts completed jobs with AtomicInteger.",
+          "The dashboard can simulate failures and counts them in done; the Java example has no equivalent explicit FAILED state or separate failed-job counter."
+        ],
+        "redundancyRemoved": "Replaced conflicting or repeated generic project descriptions with one walkthrough that matches the available implementation.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-core-9:9-26",
+      "number": "9.26",
+      "title": "Chapter revision and interview preparation",
+      "article": "src/content/java/core-java/chapter-09/sections/9-26.mdx",
+      "sourcePages": [
+        580,
+        587
+      ],
+      "review": {
+        "originalConcepts": [
+          "Complete chapter mental model",
+          "Quick revision contracts and distinctions",
+          "Seventy-four interview questions"
+        ],
+        "representationDecision": "Use mental-model and cheat-sheet tables and a separately numbered interview-question list.",
+        "transformation": "Rebuild flattened revision text into readable tables and preserve all 74 questions, the assessment heading and the reveal instruction.",
+        "visualization": "62 Markdown table rows",
+        "preservedTechnicalDetails": [
+          "The revision covers thread execution, shared-state correctness, communication, executors, diagnostics and virtual threads.",
+          "All 74 interview prompts remain individually numbered.",
+          "The source assessment heading and reveal instruction are preserved."
+        ],
+        "redundancyRemoved": "Removed duplicated flattened presentation text while retaining every distinct revision entry and interview prompt.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-core-9:9-27",
+      "number": "9.27",
+      "title": "Predict-the-output challenges and MCQs",
+      "article": "src/content/java/core-java/chapter-09/sections/9-27.mdx",
+      "sourcePages": [
+        588,
+        604
+      ],
+      "review": {
+        "originalConcepts": [
+          "Twenty-four output prediction challenges",
+          "Deterministic guarantees versus possible interleavings",
+          "Multiple-choice concurrency assessment"
+        ],
+        "representationDecision": "Keep challenge source code, prompts and reveal instructions; preserve the distinction between guaranteed and merely possible output.",
+        "transformation": "Retain all 24 challenges and the MCQ material with their original assessment wording and source caveats.",
+        "visualization": "24 fenced code/output blocks",
+        "preservedTechnicalDetails": [
+          "Assume the stated required imports and enclosing declarations.",
+          "Concurrent output can be nondeterministic; possible output must not be represented as a guarantee.",
+          "Compilation errors and runtime problems are distinct answer categories."
+        ],
+        "redundancyRemoved": "No assessment prompt or distinct challenge removed.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-core-9:9-28",
+      "number": "9.28",
+      "title": "Practical coding assignments",
+      "article": "src/content/java/core-java/chapter-09/sections/9-28.mdx",
+      "sourcePages": [
+        605,
+        611
+      ],
+      "review": {
+        "originalConcepts": [
+          "Fifty-one practical concurrency assignments",
+          "Reproducing and repairing concurrency failures",
+          "Progressive thread, coordination, executor and design practice"
+        ],
+        "representationDecision": "Retain assignment requirements and progression rather than converting open-ended coding work into a simplified simulation.",
+        "transformation": "Retain the 51-assignment tracker text, difficulty levels, implementation requirements and validation expectations.",
+        "visualization": "9 fenced code/output blocks",
+        "preservedTechnicalDetails": [
+          "Assignments deliberately reproduce failures and then repair them.",
+          "The deadlock demonstration calls for an isolated process with an external timeout.",
+          "Practice includes thread fundamentals, shared state, coordination, executors, asynchronous work and application design."
+        ],
+        "redundancyRemoved": "No distinct assignment or required exercise removed.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    }
+  ]
+}

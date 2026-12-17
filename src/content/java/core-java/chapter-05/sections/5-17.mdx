@@ -1,0 +1,134 @@
+#### 5.17.1 NullPointerException during unboxing
+
+Consider:
+
+~~~java
+Integer marks = null;
+~~~
+
+~~~java
+int result = marks;
+~~~
+
+This compiles successfully.
+
+However, at runtime, the automatic unboxing requires an operation equivalent to:
+
+~~~java
+int result = marks.intValue();
+~~~
+
+Since marks is null, this throws NullPointerException.
+
+<SourceFigure src="/assets/java/memory-and-types/page-229-figure-1.webp" description={"Integer marks; intValue(); NPE; null; Unboxing; No receiver object; A wrapper may be null, but a primitive cannot."} width={951} height={255} />
+
+### Correct approaches
+
+Reject missing data if it is required:
+
+~~~java
+int result = java.util.Objects
+    .requireNonNull(marks, "Marks required");
+~~~
+
+Or supply a default when the business rules allow it:
+
+~~~java
+int result = marks == null ? 0 : marks;
+~~~
+
+Do not automatically convert every missing value to zero. In many applications, "not entered" and "zero" have different meanings.
+
+#### 5.17.2 Nullable Boolean trap
+
+~~~java
+Boolean active = null;
+~~~
+
+~~~java
+if (active) {
+
+    System.out.println("Active");
+}
+~~~
+
+The condition attempts to unbox active, producing NullPointerException.
+
+A null-safe test, when missing means not active:
+
+~~~java
+if (Boolean.TRUE.equals(active)) {
+~~~
+
+~~~java
+    System.out.println("Active");
+}
+~~~
+
+#### 5.17.3 Ternary operator trap
+
+~~~java
+Integer value = null;
+
+boolean useDefault = false;
+~~~
+
+~~~java
+Integer result = useDefault ? 0 : value;
+~~~
+
+This can throw NullPointerException because the combination of a primitive int branch and an Integer branch triggers numeric conditional-expression rules and unboxing.
+
+To preserve nullable reference semantics:
+
+~~~java
+Integer result =
+    useDefault ? Integer.valueOf(0) : value;
+~~~
+
+Both alternatives now have Integer type.
+
+<JavaCoreLab id="nullable" />
+
+#### 5.17.4 Performance trap: unnecessary boxing in loops
+
+~~~java
+Long total = 0L;
+
+for (long i = 0; i < 1_000_000; i++) {
+
+    total += i;
+}
+~~~
+
+Conceptually, each addition can involve unboxing and boxing.
+
+A primitive is preferable here:
+
+~~~java
+long total = 0L;
+
+for (long i = 0; i < 1_000_000; i++) {
+
+    total += i;
+}
+~~~
+
+The JIT may optimize some boxing allocations, but using a primitive avoids unnecessary reference semantics.
+
+### Corrections to your original wrapper notes
+
+| Original understanding | Refined understanding |
+| --- | --- |
+| `Integer a = 10` creates an object every time | Boxing may reuse a cached object |
+| `Student s` creates an object | It declares a reference variable only |
+| All references are stored in the stack | Storage depends on declaration context and optimization |
+| Static primitive values live only in Metaspace | Static values are class-associated; see Chapter 4's HotSpot correction |
+| JVM automatically performs boxing by itself | Java defines boxing conversions; javac generates corresponding bytecode |
+| Frameworks only work with objects | Frameworks can support both primitives and reference types |
+| Wrapper values are always slower | Cost depends on caching, allocations, optimization and workload |
+| Generics require objects | Java 17 generic type arguments are reference types |
+
+These refinements retain the central explanation and examples from pages 9–12 of your notes while making the underlying Java rules precise.
+
+### PART III — GENERICS IN JAVA

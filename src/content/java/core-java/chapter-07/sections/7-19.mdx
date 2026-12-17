@@ -1,0 +1,107 @@
+#### 7.19.1 Hashtable
+
+
+
+Hashtable is an older hash-table implementation with synchronized individual methods.
+
+Hashtable&lt;Integer, String&gt; table =
+
+```java
+
+ new Hashtable<>();
+ table.put(101, "Amit");
+ System.out.println(table.get(101));
+
+```
+
+Hashtable does not permit null keys or null values.
+
+Although its individual operations are synchronized, multiple operations together may still require external coordination.
+
+For new single-threaded code, use HashMap. For concurrent shared-map workloads, consider ConcurrentHashMap.
+
+#### 7.19.2 ConcurrentHashMap
+
+
+
+ConcurrentHashMap is part of java.util.concurrent .
+
+It is designed for safe access and updates by multiple threads.
+
+```java
+
+ import java.util.concurrent.ConcurrentHashMap;
+ public class ConcurrentMapDemo {
+ public static void main(String[] args)
+ throws InterruptedException {
+
+```
+
+ConcurrentHashMap&lt;String, Integer&gt; counts =
+
+```java
+
+ new ConcurrentHashMap<>();
+ Runnable task = () -> {
+ for (int i = 0; i < 1000; i++) {
+ counts.merge("Java", 1, Integer::sum);
+ }
+ };
+ Thread a = new Thread(task);
+ Thread b = new Thread(task);
+ a.start();
+ b.start();
+ a.join();
+ b.join();
+ System.out.println(counts.get("Java"));
+ }
+ }
+
+```
+
+**Expected output:**
+
+2000
+
+The merge operation performs the applicable per-key update atomically in ConcurrentHashMap.
+
+This avoids the classic non-atomic read-modify-write pattern:
+
+```java
+
+ counts.put(
+ "Java",
+ counts.getOrDefault("Java", 0) + 1
+ );
+
+```
+
+Even when get() and put() are individually thread-safe, another thread can intervene between them.
+
+#### 7.19.3 Modern ConcurrentHashMap internals
+
+
+
+Older explanations frequently describe ConcurrentHashMap as a collection of independently locked segments.
+
+That primarily describes earlier Java implementations.
+
+Modern OpenJDK implementations, including Java 17, use a combination of volatile access, atomic compare-and-set operations, synchronization around applicable occupied bins, cooperative resizing and tree bins.
+
+They do not use the old fixed segmented locking architecture as the primary implementation strategy.
+
+Ordinary retrievals generally do not require locking the entire map. Updates can proceed concurrently when the implementation's conditions allow. [ConcurrentHashMap (Java SE 17 &amp; JDK 17); jdk17u/src/java.base/share/classes/java/util/concurrent/ConcurrentHashMap.java at master · openjdk/jdk17u]
+
+Comparison
+
+| Feature | `HashMap` | `Hashtable` | `ConcurrentHashMap` |
+| --- | --- | --- | --- |
+| Thread-safe individual operations | No | Yes | Yes |
+| Null keys | Yes (one) | No | No |
+| Null values | Yes | No | No |
+| Ordinary iteration | Fail-fast, best effort | Fail-fast iterators; legacy `Enumeration` differs | Weakly consistent |
+| Typical purpose | Ordinary map | Legacy synchronized map | Concurrent shared data |
+
+ConcurrentHashMap does not guarantee that an iteration represents one instantaneous snapshot of all mappings.
+
+We will revisit its memory-consistency properties and atomic operations in Chapter 9.

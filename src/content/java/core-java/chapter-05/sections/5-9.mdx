@@ -1,0 +1,45 @@
+StringBuffer is another mutable sequence of characters.
+
+Its main distinguishing feature is that its applicable operations are synchronized to support safe concurrent use.
+
+~~~java
+StringBuffer buffer =
+    new StringBuffer("Java");
+
+buffer.append(" Programming");
+
+System.out.println(buffer);
+~~~
+
+Output:
+
+~~~text
+Java Programming
+~~~
+
+### String vs StringBuilder vs StringBuffer
+
+| Feature | String | StringBuilder | StringBuffer |
+| --- | --- | --- | --- |
+| Mutable content | No | Yes | Yes |
+| Synchroniza tion | Not needed for immutable contents | Not provided | Applicable operations synchronized |
+| Typical use | Ordinary text values | Local text construction | Shared mutable buffer |
+| Repeated append | May repeatedly copy accumulated text | Efficient mutable accumulation | Mutable accumulation with synchronization |
+| Content equals() | Yes | No | No |
+
+StringBuilder is usually the preferred choice for building text within a single thread or method. StringBuffer provides synchronization for its operations, but several operations together may still require additional coordination. \[StringBuilder (Java SE 17 & JDK 17); StringBuffer (Java SE 17 & JDK 17)\]
+
+For example:
+
+~~~java
+if (buffer.length() > 0) {
+
+    buffer.deleteCharAt(0);
+}
+~~~
+
+Another thread might modify the buffer between the check and deletion.
+
+Thread safety of individual methods does not automatically make this entire check- then-act sequence atomic.
+
+We will study these synchronization issues in Chapter 9.

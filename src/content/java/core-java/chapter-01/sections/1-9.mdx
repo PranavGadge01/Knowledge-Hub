@@ -1,0 +1,136 @@
+Before the JVM can create a `Student` object, it must have the class definition. The lifecycle begins with **loading**, followed by **linking**, then **initialization**. Linking includes verification, preparation and resolution, with some resolution deferred until needed.
+
+```java
+Student s = new Student();
+```
+
+<Diagram id="class-loading" />
+
+### Stage 1 · Loading
+
+The JVM obtains the binary representation and creates a runtime representation of the class. Sources can include `.class` files, JAR archives, Java platform modules or custom loading sources.
+
+### Stage 2 · Linking
+
+#### A. Verification
+
+The JVM verifies constraints on class-file structures, bytecode instruction usage, operand types and control flow. These checks support runtime integrity. Application logic still needs its own correctness and security checks.
+
+#### B. Preparation
+
+The JVM prepares class-level storage and gives ordinary static fields default values. Consider this field.
+
+```java
+class Demo {
+    static int count = 25;
+}
+```
+
+```text
+Preparation:     count = 0
+Initialization:  count = 25
+```
+
+Preparation supplies zero, the default for `int`. The explicit assignment takes effect during initialization.
+
+<Callout kind="clarification" title="Compile-time constant variables">
+  Eligible `static final` constants can have a `ConstantValue` attribute. The JVM applies those constants as part of initialization before the class initialization method runs, and references to a compile-time constant may be inlined. The `count` example is an ordinary mutable static field.
+</Callout>
+
+#### C. Resolution
+
+The JVM converts symbolic references into references to the relevant runtime definitions. The compiled form of `new Student()` contains symbolic information identifying `Student`. Resolution connects it to the class representation. Resolution may occur lazily, so many symbolic references can remain unresolved until needed. [Java Virtual Machine Specification, loading, linking and initializing](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-5.html)
+
+### Stage 3 · Initialization
+
+The JVM executes the relevant static field initializers and static initialization blocks. In this example, two uses of `Helper.greet()` make the first active use visible.
+
+```java filename=LoadDemo.java
+class Helper {
+    static {
+        System.out.println("Helper initialized");
+    }
+
+    static void greet() {
+        System.out.println("Hello from Helper");
+    }
+}
+
+public class LoadDemo {
+    public static void main(String[] args) {
+        System.out.println("Main started");
+        Helper.greet();
+        Helper.greet();
+    }
+}
+```
+
+<Download id="load-demo" />
+
+```bash
+javac LoadDemo.java
+java LoadDemo
+```
+
+```text
+Main started
+Helper initialized
+Hello from Helper
+Hello from Helper
+```
+
+`Helper initialized` appears once. The first active use triggers initialization if the class is still uninitialized. Once initialization succeeds for that class definition, subsequent calls use the initialized class. The JVM can load a class earlier and defer initialization until first active use.
+
+### Types of class loaders
+
+The hierarchy below follows a typical request from the application loader toward its parents. The parent gets an opportunity to return a class first.
+
+<Flow steps={['Application loader · application classes and dependencies', 'Platform loader · selected Java platform modules', 'Bootstrap loader · core Java platform classes']} />
+
+| Built-in loader | Responsibility |
+| --- | --- |
+| Bootstrap | Loads essential Java platform classes, including many classes in `java.lang`. Certain Java APIs represent it with `null`. |
+| Platform | Loads selected platform classes and modules beyond the bootstrap loader's responsibility. Java 9 introduced it in place of the historical extension loader. |
+| Application | Loads application classes and dependencies from the classpath or applicable module configuration. |
+
+Parent delegation helps keep core definitions consistent and reduces unnecessary duplicate loading. Custom class loaders can choose other strategies. The platform loader can also delegate outside the parent chain in some module configurations. [Java 17 ClassLoader API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/ClassLoader.html)
+
+```java filename=LoaderDemo.java
+public class LoaderDemo {
+    public static void main(String[] args) {
+        System.out.println(
+            String.class.getClassLoader()
+        );
+        System.out.println(
+            ClassLoader.getPlatformClassLoader()
+        );
+        System.out.println(
+            LoaderDemo.class.getClassLoader()
+        );
+    }
+}
+```
+
+<Download id="loader-demo" />
+
+Typical output on HotSpot follows. Exact implementation class names and the suffixes after `@` vary by environment and run.
+
+```text
+null
+jdk.internal.loader.ClassLoaders$PlatformClassLoader@...
+jdk.internal.loader.ClassLoaders$AppClassLoader@...
+```
+
+<Callout kind="doubt" title="Why does String.class.getClassLoader() return null?">
+  `String` is already loaded. Its defining loader is the bootstrap loader, and this Java API uses `null` to represent that built-in loader.
+</Callout>
+
+### Connection to Spring and Hibernate
+
+Spring component scanning and Hibernate entity inspection rely on the runtime's ability to locate classes, inspect definitions and create instances. Class loading, reflection and runtime metadata will recur when you use annotations such as these.
+
+```java
+@Component
+@Entity
+@Service
+```

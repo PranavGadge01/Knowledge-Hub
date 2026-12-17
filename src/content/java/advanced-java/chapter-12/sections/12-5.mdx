@@ -1,0 +1,33 @@
+## Put each value where its lifetime makes sense
+
+A validation error belongs to the current request. A signed-in identity must survive navigation, so it belongs in a session. A shared service can live in the web application. A JSP loop’s temporary value can stay on the page. These are **scopes**: named places that determine a value’s visibility and lifetime.
+
+| Scope | Java holder | Lifetime | Example | Sharing concern |
+| --- | --- | --- | --- | --- |
+| Page | JSP PageContext | This page execution | Temporary display value | Keep presentation local |
+| Request | ServletRequest | Current request, including forward/include | Search results/errors | Async/concurrent use still needs care |
+| Session | HttpSession | Until invalidation/timeout | User ID | Same user’s requests can overlap |
+| Application | ServletContext | Web application lifecycle | Stateless service, configuration | Shared by all users/threads |
+
+A browser tab does not automatically have its own session. Two tabs usually send the same matching cookies. ServletContext is per web application, not one universal map for every app on Tomcat. Redeployment can discard its values. Do not use it as durable storage. The original source’s application counter uses read → increment → write on an Integer; that loses updates under concurrency. An AtomicLong or a database-backed count is more appropriate depending on the required semantics.
+
+### ServletConfig versus ServletContext
+
+`ServletConfig` describes one configured servlet. Its initialization parameters are strings set in annotations or web.xml; use `getServletConfig().getInitParameter("pageSize")`. `ServletContext` describes the whole application. It has context initialization parameters and shared attributes. An **initialization parameter** is configuration supplied at deployment; an **attribute** is a runtime object stored by the application. They are not interchangeable.
+
+```java
+@WebServlet(urlPatterns = "/reports", initParams = {
+    @WebInitParam(name = "pageSize", value = "20")
+})
+public class ReportServlet extends HttpServlet {
+    private int pageSize; // initialized once; not request data
+    @Override public void init() throws ServletException {
+        pageSize = Integer.parseInt(getInitParameter("pageSize"));
+    }
+}
+```
+
+The servlet’s own configuration is available through GenericServlet convenience methods. Application setup can place a stateless service into `ServletContext` from a listener. The service must itself be safe to share. A long-lived JDBC Connection is neither a stateless service nor an appropriate shared field.
+
+<JavaAdvancedLab chapter={12} id="scopes" />
+<JavaAdvancedLab chapter={12} id="servlet-configuration" />

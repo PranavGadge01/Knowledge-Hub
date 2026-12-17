@@ -1,0 +1,17 @@
+# From individual servlets to a complete web application
+
+The previous chapter let a browser submit data to Java and let Java call a database. Now imagine the next requirements: a student signs in once, moves between pages, sees validation messages, and cannot open the administrator’s management screen. Meanwhile, the developer wants to change the page design without editing hundreds of `out.println()` statements.
+
+These are ordinary application problems. Request dispatching moves work between resources. Sessions connect requests into a visit. Filters provide common checkpoints. JSP makes HTML readable. MVC gives each file a clear responsibility. We will introduce each idea through the same Student Management System, then join the pieces in a complete Java 17 project.
+
+<Flow steps={['Browser request', 'Filters apply shared checks', 'Controller reads and validates input', 'Service and store complete the operation', 'JSP renders request attributes', 'HTTP response returns to the browser']} />
+
+Session state can connect separate requests in this path. A redirect asks the browser to start another request; a forward keeps the current request inside the application.
+
+<Callout kind="note" title="Source and teaching additions">
+
+The original two-servlet forward example, include walkthrough, comparison table, login example, scopes, filter, error pages, best practices and interview questions come from **4(2).pdf**, physical pages 14–30. The handwritten URL/name sketch comes from **5(2).pdf**, page 1. JSP, security improvements and the MVC project are teaching supplements required by the revised roadmap; they are not presented as recovered original pages.
+
+</Callout>
+
+The examples use Java 17, Tomcat 11, Jakarta Servlet 6.1 and Jakarta Pages 4.0. Older tutorials may import `javax.servlet`; modern Jakarta examples import `jakarta.servlet`. The Knowledge Hub’s simulations use synthetic browser-local state. The separate downloadable Java project uses a real local MySQL database.

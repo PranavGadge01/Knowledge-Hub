@@ -1,0 +1,127 @@
+### What is a literal?
+
+A **literal** represents a value directly in source code. The values on the right of the initializers below are integer, floating-point, character, string and boolean literals.
+
+~~~java
+int count = 100;
+double percentage = 89.5;
+char grade = 'A';
+String language = "Java";
+boolean active = true;
+~~~
+
+### Integer number systems
+
+Each of these integer literals has the decimal value 42.
+
+| Number system | Base | Java syntax | Decimal equivalent |
+| --- | --- | --- | --- |
+| Decimal | 10 | `42` | 42 |
+| Binary | 2 | `0b101010` | 42 |
+| Octal | 8 | `052` | 42 |
+| Hexadecimal | 16 | `0x2A` | 42 |
+
+~~~java filename=LiteralDemo.java
+public class LiteralDemo {
+    public static void main(String[] args) {
+        int decimal = 42;
+        int binary = 0b101010;
+        int octal = 052;
+        int hexadecimal = 0x2A;
+
+        System.out.println(decimal);
+        System.out.println(binary);
+        System.out.println(octal);
+        System.out.println(hexadecimal);
+    }
+}
+~~~
+
+~~~text
+42
+42
+42
+42
+~~~
+
+<Download id="literal-demo" />
+
+<Callout kind="warning" title="A leading zero can mean octal">
+  The ordinary integer literal `010` is octal and prints as the decimal value 8. [Java 17 Language Specification `3.10.1](https://docs.oracle.com/javase/specs/jls/se17/html/jls-3.html#jls-3.10.1)
+</Callout>
+
+~~~java
+int number = 010;
+System.out.println(number); // 8
+~~~
+
+### Escape sequences
+
+An escape sequence represents a character that is hard to type directly or that would otherwise have special meaning in the literal.
+
+| Escape sequence | Meaning |
+| --- | --- |
+| `\n` | Newline |
+| `\t` | Horizontal tab |
+| `\r` | Carriage return |
+| `\b` | Backspace |
+| `\\` | Backslash |
+| `\"` | Double quote |
+| `\'` | Single quote |
+
+~~~java
+System.out.println("Java\nSpring\nHibernate");
+System.out.println("Name\tMarks");
+System.out.println("He said \"Hello\"");
+System.out.println("C:\\Java\\Projects");
+~~~
+
+### Constants and the final keyword
+
+A `final` variable can be assigned once, subject to Java's rules for definite assignment and definite unassignment.
+
+~~~java
+final int MAX_MARKS = 100;
+MAX_MARKS = 200; // Compilation error
+~~~
+
+A class-level constant is conventionally declared with `static final`. `static` makes the field class-associated. `final` prevents a second assignment to the field.
+
+~~~java
+static final double PI = 3.141592653589793;
+~~~
+
+<Callout kind="doubt" title="Does final make an object immutable?">
+  A final reference always keeps the same reference value after assignment. The object reached through it can still change when the object's API or structure permits mutation. This example changes an element of the same array.
+</Callout>
+
+~~~java
+final int[] numbers = {10, 20, 30};
+numbers[0] = 99; // Allowed
+// numbers = new int[]{1, 2, 3}; // Error
+~~~
+
+### Local variable type inference with var
+
+Java 10 introduced `var` for local variable type inference. The compiler reads the initializer to determine a fixed static type for the local.
+
+~~~java
+var age = 21;           // int
+var price = 99.99;      // double
+var name = "Amit";      // String
+var marks = new int[5]; // int[]
+~~~
+
+~~~java
+var age = 21;
+age = "Twenty"; // Compilation error
+~~~
+
+`age` has already been inferred as an `int`. Ordinary local declarations with `var` require a suitable initializer, and a standalone `null` initializer does not establish a type.
+
+~~~java
+var x;           // Invalid: no initializer
+var y = null;    // Invalid: cannot infer a type
+~~~
+
+`var` cannot serve as an ordinary field type, method return type, or ordinary method parameter type. Use it where the inferred type is clear from the initializer. [Java 17 Language Specification `14.4](https://docs.oracle.com/javase/specs/jls/se17/html/jls-14.html#jls-14.4)

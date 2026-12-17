@@ -1,0 +1,43 @@
+## Recall the request journey
+
+Start with a URL. Identify scheme, host, port, context path, servlet path, query and client-only fragment. Explain name resolution and transport, then follow HTTP into Tomcat, the selected servlet, the service, the DAO and the response representation. A local request can stay on one computer; the same logical roles can be distributed across machines.
+
+| Boundary | Key question |
+| --- | --- |
+| Network | Is the listener reachable at this host and port? |
+| Deployment | Which application context and servlet mapping match? |
+| Request | What method, headers, parameters and body arrived? |
+| Application | Is input valid, does the record exist, is the operation allowed? |
+| Persistence | Was SQL parameterized, was the resource closed, did the transaction finish? |
+| Response | Which status, headers, encoding and representation will the client receive? |
+
+## Explain without memorizing slogans
+
+1. HTTP statelessness does not prevent an application from using sessions.
+2. POST does not encrypt data. HTTPS supplies transport protection.
+3. Safe and idempotent describe requested semantics, not identical response bytes.
+4. A dynamic response can be cached, and a static file can be updated.
+5. init runs once per instance; request methods can run concurrently.
+6. Request-local variables are useful, but a local reference can still point to a shared mutable object.
+7. getParameter does not parse arbitrary JSON.
+8. Setting a JSON Content-Type does not serialize Java values.
+9. A forward can return Java control after completing the synchronous response.
+10. A redirect starts a new client request; a forward retains the existing request.
+
+## Servlet API recall map
+
+| API | Purpose and boundary |
+| --- | --- |
+| HttpServlet.doGet / doPost | Handle dispatched HTTP methods. |
+| request.setCharacterEncoding | Choose body decoding before parameters are read. |
+| request.getParameter | Read parsed query/form parameter strings. |
+| response.setStatus / setContentType | Define response metadata before commitment. |
+| response.getWriter | Write character content using the selected encoding. |
+| response.flushBuffer | Send buffered response and commit it. |
+| RequestDispatcher.forward | Transfer server handling with the current request/response. |
+| RequestDispatcher.include | Add another resource’s body content. |
+| response.sendRedirect | Ask the client to make another request. |
+
+## Project checkpoint
+
+Build the Student WAR with Java release 17, deploy on Tomcat 11 and call /hello. Then explain each file involved in one form submission. Servlet reads and validates HTTP input, service validates application data, DAO binds SQL values, pooled connections are borrowed and closed, renderer encodes HTML, and a successful POST returns a 303 redirect. Public errors avoid SQL and credentials. JSP will replace the growing Java HTML strings in Chapter 12.

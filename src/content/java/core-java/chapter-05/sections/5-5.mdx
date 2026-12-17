@@ -1,0 +1,183 @@
+This is one of the most common sources of bugs in beginner Java applications.
+
+#### 5.5.1 The == operator
+
+When applied to two String references, `==` compares reference identity.
+
+~~~java
+String a = new String("Admin");
+
+String b = new String("Admin");
+
+System.out.println(a == b);
+~~~
+
+Output:
+
+~~~text
+false
+~~~
+
+The references identify separate objects.
+
+#### 5.5.2 The equals() method
+
+`String.equals()` checks whether another String has the same sequence of UTF-16
+
+code units.
+
+~~~java
+System.out.println(a.equals(b));
+~~~
+
+Output:
+
+~~~text
+true
+~~~
+
+For ordinary text-content comparisons, use equals(), not `==` .
+
+#### 5.5.3 Practical login example
+
+Incorrect:
+
+~~~java
+if (role == "ADMIN") {
+
+    System.out.println("Admin role");
+}
+~~~
+
+Depending on how `role` was created, this could fail even when its text is `"ADMIN"` .
+
+Correct content comparison:
+
+~~~java
+if ("ADMIN".equals(role)) {
+
+    System.out.println("Admin role");
+}
+~~~
+
+Writing the known non-null literal first also prevents a NullPointerException if role is null.
+
+This example illustrates text comparison, not a complete authorization system. Real authentication and authorization require trusted server-side security logic.
+
+#### 5.5.4 Null-safe equality
+
+Java provides `Objects.equals()` .
+
+~~~java
+import java.util.Objects;
+
+// Inside a method
+String a = null;
+
+String b = null;
+System.out.println(Objects.equals(a, b));
+
+System.out.println(Objects.equals(a, "Java"));
+~~~
+
+Output:
+
+~~~text
+true
+false
+~~~
+
+#### 5.5.5 equalsIgnoreCase()
+
+~~~java
+String a = "JAVA";
+
+String b = "java";
+
+System.out.println(a.equals(b));
+
+System.out.println(a.equalsIgnoreCase(b));
+~~~
+
+Output:
+
+~~~text
+false
+true
+~~~
+
+Case-insensitive comparison is useful for certain commands and identifiers. It is not a universal substitute for locale-sensitive text comparison.
+
+#### 5.5.6 compareTo()
+
+String implements `Comparable<String>` .
+
+~~~java
+System.out.println("Apple".compareTo("Banana"));
+
+System.out.println("Java".compareTo("Java"));
+
+System.out.println("Cat".compareTo("Bat"));
+~~~
+
+Output:
+
+~~~text
+-1
+0
+1
+~~~
+
+For ordinary String comparison, compareTo() compares the UTF-16 code units lexicographically.
+
+The meaning of the result is:
+
+| Return value | Meaning |
+| --- | --- |
+| Negative | First String sorts before the second |
+| Zero | Strings have equal content |
+| Positive | First String sorts after the second |
+
+Do not assume that every nonzero result is exactly -1 or 1.
+
+For example:
+
+~~~java
+System.out.println("A".compareTo("Z"));
+~~~
+
+Output:
+
+~~~text
+-25
+~~~
+
+For human-language alphabetical ordering, consider `java.text.Collator` with an appropriate locale.
+
+#### 5.5.7 String hashCode()
+
+String's hash code is calculated using its UTF-16 code units according to a defined polynomial:
+
+`h = s[0] × 31^(n−1) + s[1] × 31^(n−2) + … + s[n−1]`, where `n` is the length in UTF-16 units.
+
+The calculation uses Java int arithmetic, including normal integer overflow.
+
+For `"ABC"` :
+
+`65 × 31² + 66 × 31 + 67 = 64578`.
+
+~~~java
+System.out.println("ABC".hashCode());
+~~~
+
+Output:
+
+~~~text
+64578
+~~~
+
+Equal Strings have equal hash codes. Unequal Strings can still produce the same hash code.
+
+For example, `"FB"` and `"Ea"` both produce 2236.
+
+This is important when we study HashMap in Chapter 7.

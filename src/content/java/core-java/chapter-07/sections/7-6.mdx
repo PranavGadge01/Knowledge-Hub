@@ -1,0 +1,233 @@
+LinkedList is an implementation of both List and Deque.
+
+Unlike ArrayList, OpenJDK's LinkedList uses a doubly linked chain of nodes.
+
+#### 7.6.1 Internal node structure
+
+
+
+Conceptually:
+
+```java
+
+ class Node<E> {
+ E item;
+ Node<E> next;
+ Node<E> prev;
+ }
+
+```
+
+The LinkedList object maintains references to its first and last nodes, along with its size.
+
+LinkedList object first · last · size = 3
+
+prev 10 next
+
+Node 1 prev 20 next
+
+Node 2 prev 30 next
+
+Node 3
+
+null null
+
+Each node stores an item reference and neighboring links.
+
+The nodes need not occupy adjacent memory locations.
+
+Unlike ArrayList, accessing an arbitrary index involves following links rather than directly indexing a backing array.
+
+#### 7.6.2 Inserting a node
+
+
+
+Suppose we have:
+
+10 ↔ 30
+
+To insert 20 between them:
+
+10 ↔ 20 ↔ 30
+
+Conceptually, four neighboring references are updated:
+
+```java
+
+ newNode.prev = previous;
+ newNode.next = next;
+ previous.next = newNode;
+ next.prev = newNode;
+
+```
+
+Boundary cases, such as insertion at the first or last node, require additional handling.
+
+If the insertion location is already known, relinking is constant time.
+
+But finding the location using a numerical index may require O(n) traversal.
+
+This is why the statement "LinkedList insertion is always O(1)" is misleading.
+
+#### 7.6.3 Complete runnable program
+
+
+
+```java
+
+ import java.util.LinkedList;
+ public class LinkedListDemo {
+ public static void main(String[] args) {
+
+```
+
+LinkedList&lt;Integer&gt; list =
+
+```java
+
+ new LinkedList<>();
+ list.add(20);
+ list.addFirst(10);
+ list.addLast(30);
+ list.add(2, 25);
+ System.out.println(list);
+ System.out.println(list.getFirst());
+ System.out.println(list.getLast());
+ list.removeFirst();
+ list.removeLast();
+ System.out.println(list);
+ }
+ }
+
+```
+
+**Output:**
+
+[10, 20, 25, 30] 10 30 [20, 25]
+
+Interactive LinkedList traversal
+
+Target index for get(index)
+
+Index 4 — value 50
+
+10
+
+0 20
+
+1 30
+
+2 40
+
+3 50
+
+4 60
+
+5
+
+Traversal starts from the nearer end.
+
+Links followed 0 / 1
+
+Starting from the tail, follow the previous link.
+
+Reset Follow link
+
+#### 7.6.4 ArrayList vs LinkedList
+
+
+
+Operation or property ArrayList LinkedList
+
+Internal structure Resizable reference array Doubly linked nodes
+
+Indexed access
+
+```java
+
+            O(1)
+            O(n) worst case
+
+```
+
+Append
+
+```java
+
+            Amortized O(1)
+            O(1)
+
+```
+
+Operation or property ArrayList LinkedList
+
+Prepend
+
+```java
+
+            O(n)
+            O(1)
+
+```
+
+Insert at arbitrary index
+
+```java
+
+            O(n)
+            O(n) including lookup
+
+```
+
+Insert at known iterator location
+
+```java
+
+            May shift O(n)
+            O(1) relinking
+
+```
+
+Per-element overhead Usually lower Extra node and link references
+
+Cache locality Generally better Often poorer
+
+Supports Deque No Yes
+
+For most general-purpose list operations, start with ArrayList.
+
+For ordinary stack and queue operations, ArrayDeque is often preferable to LinkedList because it avoids allocating a separate linked node for every element.
+
+Choose LinkedList when its particular access and modification patterns offer a meaningful benefit.
+
+#### 7.6.5 Important performance mistake
+
+
+
+Avoid:
+
+```java
+
+ for (int i = 0; i < linkedList.size(); i++) {
+ System.out.println(linkedList.get(i));
+ }
+
+```
+
+Repeated index-based lookup can produce O(n²) total traversal.
+
+Prefer:
+
+```java
+
+ for (Integer number : linkedList) {
+ System.out.println(number);
+ }
+
+```
+
+An iterator follows the links sequentially, giving O(n) total traversal.
+
+## Interactive experiment
+
+<JavaNextLab chapter={7} id="linked-list-traversal" />

@@ -1,0 +1,92 @@
+### Why divide the heap into generations?
+
+Many Java applications create a large number of temporary objects.
+
+Consider an application receiving an HTTP request.
+
+It may create:
+
+Request-processing objects.
+
+Temporary Strings.
+
+DTOs.
+
+Validation results.
+
+Intermediate calculations.
+
+Response objects.
+
+Most of these objects may become unreachable shortly after completing the request.
+
+Other objects, such as application configuration and long-lived caches, survive much longer.
+
+Generational garbage collection takes advantage of this common behavior, often described as the generational hypothesis.
+
+#### 4.10.1 Traditional generational heap model
+
+<SourceFigure src="/assets/java/memory-and-types/page-46-figure-1.webp" description={"Traditional generational heap; Young generation; Eden; S0; S1; New allocations; Survivor; Survivor; Old generation; Longer-lived and promoted objects"} width={951} height={631} />
+
+Traditional conceptual organization used to explain generational collectors. G1 uses dynamically assigned heap regions; not every collector uses this exact structure.
+
+### Young generation
+
+Many new objects are allocated in the young generation.
+
+In the traditional model, it contains Eden and survivor spaces.
+
+### Eden
+
+A common initial allocation area for new ordinary objects.
+
+When a young collection occurs, unreachable objects may be discarded, while surviving objects are copied or otherwise retained according to the collector's design.
+
+### Survivor spaces
+
+Surviving objects can be moved through survivor spaces.
+
+In the traditional two-survivor-space copying model, the source and destination roles of those spaces alternate during collections.
+
+### Old generation
+
+Objects that survive sufficiently long or satisfy other promotion conditions can move into the old generation.
+
+Some allocation strategies may also place particular objects directly into old- generation or specially managed regions.
+
+<JavaCoreLab id="promotion" />
+
+#### 4.10.2 Minor, major, mixed and full GC
+
+These terms are not completely standardized across all collectors.
+
+| Term | Common meaning |
+| --- | --- |
+| Minor GC / Young GC | Collection focused on young-generation objects |
+| Major GC | Often refers to old-generation collection; usage varies |
+| Mixed GC | G1 collection involving young regions and selected old regions |
+| Full GC | Broader collection involving the entire heap, depending on collector |
+
+A Full GC is not simply another name for every old-generation collection.
+
+Always interpret the terminology according to the collector and the actual GC logs.
+
+#### 4.10.3 How does a young collection find references from old
+
+### objects?
+
+Imagine an old object refers to a newly created young object.
+
+~~~java
+oldObject.child = new Node();
+~~~
+
+If a young collector ignored references from the old generation, it might incorrectly reclaim the young Node.
+
+To avoid scanning the entire old generation for every young collection, generational collectors use mechanisms such as write barriers, card tables and remembered sets.
+
+<SourceFigure src="/assets/java/memory-and-types/page-48-figure-1.webp" description={"Old generation; Young generation; Old object; New Node; child reference; Remembered reference information; Tracks relevant cross-region references"} width={951} height={522} />
+
+A write barrier is JVM-generated bookkeeping associated with reference writes. It helps the collector maintain information necessary for correct and efficient tracing.
+
+The exact mechanism depends on the collector.

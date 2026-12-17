@@ -1,0 +1,28 @@
+## Predict and debug
+
+### 1. Attribute after redirect
+
+```java
+request.setAttribute("notice", "saved");
+response.sendRedirect("/done");
+```
+
+**Answer:** `/done` does not receive `notice`; the browser creates a new request. Use a safe query parameter for a non-secret message or a one-time flash value in session.
+
+### 2. Forward then write
+
+```java
+dispatcher.forward(request, response);
+response.getWriter().println("after");
+```
+
+**Answer:** return immediately after a successful forward. The caller must not continue response generation; whether a writer call throws depends on commitment/container timing, but the output is no longer yours to own.
+
+### 3. JSP output
+
+```jsp
+<c:out value="${param.name}"/>
+```
+
+**Answer:** the request parameter is untrusted and `c:out` escapes ordinary XML-sensitive characters. It does not make JavaScript or CSS contexts automatically safe.
+

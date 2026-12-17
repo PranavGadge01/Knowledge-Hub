@@ -1,0 +1,138 @@
+This is where generics become more interesting.
+
+In Chapter 3, we learned:
+
+~~~java
+Integer number = 10;
+
+Number value = number;
+~~~
+
+This works because Integer is a subtype of Number.
+
+Now consider:
+
+~~~java
+List<Integer> integers = new ArrayList<>();
+
+List<Number> numbers = integers;
+~~~
+
+Does this work?
+
+No.
+
+#### 5.22.1 Generic types are invariant
+
+Although Integer extends Number, `List<Integer>` is not a subtype of `List<Number>` .
+
+<SourceFigure src="/assets/java/memory-and-types/page-249-figure-1.webp" description={"Integer is a subtype of Number. List<Integer> is not a subtype of List<Number>."} width={951} height={479} />
+
+#### 5.22.2 Why does Java impose this restriction?
+
+Imagine Java allowed the following hypothetical code:
+
+~~~java
+List<Integer> integers = new ArrayList<>();
+
+// Assume this were legal
+List<Number> numbers = integers;
+~~~
+
+Through the Number list reference, we could write:
+
+~~~java
+numbers.add(3.14);
+~~~
+
+Double is a subtype of Number, so this operation would appear valid.
+
+However, both references would identify the same underlying list.
+
+Retrieving the element through the Integer reference:
+
+~~~java
+Integer value = integers.get(0);
+~~~
+
+would now encounter a Double instead of an Integer.
+
+Java prevents the unsafe assignment at compile time.
+
+<SourceFigure src="/assets/java/memory-and-types/page-250-figure-1.webp" description={"Original reference; Hypothetical alias; List<Integer>; List<Number>; 10; 20; 3.14; Type safety would be broken"} width={951} height={426} />
+
+Java rejects the alias assignment.
+
+This is the central reason for understanding generic invariance.
+
+#### 5.22.3 Arrays behave differently
+
+Java arrays are covariant.
+
+~~~java
+Integer[] integers = new Integer[3];
+
+Number[] numbers = integers;
+~~~
+
+This assignment compiles.
+
+But:
+
+~~~java
+numbers[0] = 3.14;
+~~~
+
+throws:
+
+~~~text
+java.lang.ArrayStoreException
+~~~
+
+The actual array retains its runtime component type, Integer.
+
+| Arrays | Generics |
+| --- | --- |
+| Covariant reference arrays | Ordinary parameterized types are invariant |
+| Component type checked at runtime | Extensive type-argument checking at compile time |
+| Can throw ArrayStoreException | Unsafe assignments are generally rejected earlier |
+| `Integer[]` is a subtype of `Number[]` | `List<Integer>` is not a subtype of `List<Number>` |
+
+#### 5.22.4 What generic inheritance is allowed?
+
+The following assignment is valid:
+
+~~~java
+ArrayList<Integer> arrayList =
+    new ArrayList<>();
+
+List<Integer> list = arrayList;
+~~~
+
+ArrayList implements List, and the type argument is preserved.
+
+The following custom generic inheritance is also valid:
+
+~~~java
+class Parent<T> {
+}
+
+class Child<T> extends Parent<T> {
+}
+~~~
+
+Usage:
+
+~~~java
+Parent<String> parent =
+    new Child<String>();
+~~~
+
+A subclass can also fix its inherited type argument:
+
+~~~java
+class IntegerChild extends Parent<Integer> {
+}
+~~~
+
+The issue is not that generics prohibit inheritance. The issue is that a relationship between type arguments does not automatically produce the corresponding subtype relationship between parameterized types.

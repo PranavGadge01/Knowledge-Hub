@@ -1,0 +1,70 @@
+## MVC keeps the request understandable
+
+A complete web request can cross many classes. MVC gives each class one primary responsibility:
+
+```text
+Browser
+  │ HTTP request
+  ▼
+Filter chain ── encoding, logging, authentication/authorization
+  │
+  ▼
+Controller ── parse and validate parameters
+  │
+  ▼
+Service ── business rules and transaction boundary
+  │
+  ▼
+DAO/Store ── SQL and row mapping
+  │
+  ▼
+Database
+  │ result
+  └── model/view model → controller → JSP/EL/JSTL → HTTP response
+```
+
+MVC is an organization choice, not a promise that every project has exactly three classes. A service may call several DAOs in one transaction. A controller may return JSON instead of a JSP. The boundary that matters is that the view does not own persistence and the browser cannot choose a table name or role.
+
+In the Student Management stage, `AuthController` handles registration/login/logout, `StudentController` handles dashboard and allowlisted resources, `StudentService` validates and coordinates, `Store` is the persistence port, and `JdbcStore` is one implementation. The Hibernate stage can replace the Store implementation without rewriting the controller contract.
+
+<JavaAdvancedLab chapter={12} id="mvc-flow" />
+
+### Authentication is not authorization
+
+**Authentication** asks “who is this?” A successful password check creates an authenticated session. **Authorization** asks “may this identity perform this action?” Every protected request needs an authorization decision based on server-side identity and current resource ownership/role.
+
+The downloadable project uses an `AccessFilter` for the broad authenticated boundary and a role check for admin management paths. The controller still validates the allowlist and record IDs. Defense in depth is deliberate: a link can be hidden for usability, but a direct request still receives 403. A student must not be able to alter a course by changing a form field from `STUDENT` to `ADMIN`; the role comes from the session that the server established.
+
+<JavaAdvancedLab chapter={12} id="access-control" />
+
+### The integrated project
+
+The project includes registration, login/logout, student and admin dashboards, student/course/department CRUD, search, pagination, validation, filters, error pages, session handling, PRG and secure output encoding. The schema migration keeps the Chapter 10 concepts: departments, courses with capacity and seats taken, students with an email and department, enrollments and user accounts. The application code demonstrates the web boundary; enrollment-seat transaction rules remain a natural extension for the next iteration.
+
+```text
+student-mvc/
+├── pom.xml                         Jakarta dependencies and Java 17 build
+├── schema.sql / migration-v12.sql  database setup and Chapter 10 migration
+├── src/main/java/...
+│   ├── config/AppListener.java     application-scope service
+│   ├── controller/                 AuthController, StudentController, Web
+│   ├── dao/                        Store port and JdbcStore adapter
+│   ├── filter/                     EncodingFilter, AccessFilter
+│   ├── model/                      User and Row view models
+│   └── service/                    password hashing and validation
+└── src/main/webapp/WEB-INF/         web.xml and protected JSP views
+```
+
+<Callout kind="note" title="Build and run">
+
+The project is separate from the Knowledge Hub runtime. Set `STUDENT_DB_URL`, `STUDENT_DB_USER` and `STUDENT_DB_PASSWORD`; run Maven with Java 17; deploy the WAR to Tomcat 11. The chapter audit records compile verification separately from live MySQL/Tomcat checks.
+
+</Callout>
+
+<JavaAdvancedLab chapter={12} id="student-mvc" />
+
+### Complete source project
+
+[Download the complete Servlet/JSP MVC Student Management project](/assets/java/advanced-java/chapter-12/student-mvc.zip)
+
+The ZIP contains every Java source, JSP view, configuration, schema, migration, Maven build and verification test. Start with the included README. This is a supplement built from the chapter’s concepts rather than an original PDF code listing.

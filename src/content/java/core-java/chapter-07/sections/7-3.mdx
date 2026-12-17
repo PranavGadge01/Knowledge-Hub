@@ -1,0 +1,161 @@
+Method Purpose
+
+```java
+
+add(e)
+
+```
+
+Adds an element if supported
+
+```java
+
+addAll(c)
+
+```
+
+Adds elements from another collection
+
+```java
+
+remove(o)
+
+```
+
+Removes a matching element
+
+```java
+
+removeAll(c)
+
+```
+
+Removes elements also present in another collection
+
+```java
+
+retainAll(c)
+
+```
+
+Keeps elements present in another collection
+
+```java
+
+contains(o)
+
+```
+
+Checks membership
+
+```java
+
+containsAll(c)
+
+```
+
+Checks whether all supplied elements are present
+
+```java
+
+size()
+
+```
+
+Number of elements
+
+```java
+
+isEmpty()
+
+```
+
+Checks whether collection is empty
+
+```java
+
+clear()
+
+```
+
+Removes all elements
+
+```java
+
+iterator()
+
+```
+
+Obtains an iterator
+
+```java
+
+toArray()
+
+```
+
+Converts elements to an array
+
+```java
+
+removeIf(p)
+
+```
+
+Removes elements matching a predicate
+
+Modification operations may be unsupported by particular collection implementations.
+
+Complete runnable program
+
+CollectionMethodsDemo.java
+
+```java
+
+ import java.util.*;
+ public class CollectionMethodsDemo {
+ public static void main(String[] args) {
+
+```
+
+Collection&lt;Integer&gt; numbers =
+
+```java
+
+ new ArrayList<>();
+ numbers.add(10);
+ numbers.addAll(List.of(20, 30, 40));
+ System.out.println(numbers);
+ System.out.println(numbers.contains(20));
+ numbers.remove(Integer.valueOf(20));
+ System.out.println(numbers);
+ numbers.retainAll(List.of(10, 30));
+ System.out.println(numbers);
+ numbers.clear();
+ System.out.println(numbers.isEmpty());
+ }
+ }
+
+```
+
+**Expected output:**
+
+[10, 20, 30, 40] true [10, 30, 40] [10, 30] true
+
+Interactive collection selector
+
+What does your application require?
+
+Fast access by index
+
+Suitable starting point
+
+ArrayList
+
+Fast indexed access and convenient append operations. Assumes ordinary single-threaded usage and mutable storage. Concurrent or specialized workloads may require different choices.
+
+PART II — LIST INTERFACE
+
+## Interactive experiment
+
+<JavaNextLab chapter={7} id="collection-selector" />

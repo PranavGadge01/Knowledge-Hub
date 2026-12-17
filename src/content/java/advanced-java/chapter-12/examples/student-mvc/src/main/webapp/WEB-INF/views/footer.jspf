@@ -1,0 +1,1 @@
+<c:if test="${not empty sessionScope.userId}"><form method="post" action="<c:url value='/logout'/>"><input type="hidden" name="csrf" value="<c:out value='${sessionScope.csrf}'/>"><button>Log out</button></form></c:if><p>Educational Servlet/JSP MVC application · Java 17</p></body></html>

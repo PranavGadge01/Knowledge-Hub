@@ -1,0 +1,124 @@
+#### 7.7.1 Vector
+
+
+
+Vector is an older resizable-array collection that provides synchronized individual operations.
+
+```java
+
+ import java.util.Vector;
+ public class VectorDemo {
+ public static void main(String[] args) {
+ Vector<Integer> vector = new Vector<>();
+ vector.add(10);
+ vector.add(20);
+ vector.add(30);
+ System.out.println(vector);
+ System.out.println(vector.capacity());
+ }
+ }
+
+```
+
+**Expected output:**
+
+[10, 20, 30] 10
+
+Ordinary Vector growth doubles capacity when no positive capacity increment is configured, subject to required capacity and implementation limits.
+
+Feature ArrayList Vector
+
+Introduced Java 1.2 Java 1.0
+
+Individual operation synchronization No Yes
+
+Typical ordinary growth About 1.5× About 2× by default
+
+Modern general-purpose usage Preferred Mainly legacy compatibility Synchronization of individual methods does not automatically make a sequence of operations atomic.
+
+#### 7.7.2 Stack
+
+
+
+Stack is a legacy class extending Vector.
+
+It models last-in, first-out behavior — LIFO.
+
+30
+
+20
+
+10 push pop
+
+Top
+
+```java
+
+ Stack<Integer> stack = new Stack<>();
+ stack.push(10);
+ stack.push(20);
+ stack.push(30);
+ System.out.println(stack.peek());
+ System.out.println(stack.pop());
+ System.out.println(stack);
+
+```
+
+**Output:**
+
+30 30 [10, 20] Method Purpose
+
+```java
+
+push()
+
+```
+
+Adds an element on top
+
+```java
+
+pop()
+
+```
+
+Removes and returns top element
+
+```java
+
+peek()
+
+```
+
+Returns top element without removing
+
+```java
+
+empty()
+
+```
+
+Checks whether stack is empty
+
+```java
+
+search()
+
+```
+
+Returns one-based distance from top, or -1
+
+For new code, prefer the Deque interface:
+
+```java
+
+ Deque<Integer> stack = new ArrayDeque<>();
+ stack.push(10);
+ stack.push(20);
+ System.out.println(stack.pop());
+
+```
+
+Stack's inheritance from Vector exposes unrelated indexed operations, while Deque provides a more appropriate modern stack abstraction.
+
+PART III — SET INTERFACE

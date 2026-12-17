@@ -1,0 +1,307 @@
+What is serialization?
+
+Serialization is the process of converting object state into a representation that can be stored or transmitted and later reconstructed.
+
+Deserialization is the reverse operation.
+
+Java provides a built-in object serialization mechanism using ObjectOutputStream, ObjectInputStream and Serializable.
+
+Student object
+
+name = Amit
+
+marks = 85 ObjectOutputStream
+
+writeObject()
+
+student.ser — binary object data
+
+ObjectInputStream readObject() Restored object Amit · 85
+
+#### 6.23.1 The Serializable interface
+
+
+
+```java
+
+ class Student implements Serializable {
+ String name;
+ int marks;
+ }
+
+```
+
+Serializable is a marker interface.
+
+It declares no ordinary methods that implementing classes must implement.
+
+It identifies classes whose instances are eligible for Java's built-in serialization mechanism, subject to its rules.
+
+#### 6.23.2 Complete serialization and deserialization program
+
+
+
+SerializationDemo.java
+
+```java
+
+ import java.io.*;
+ import java.nio.file.*;
+ public class SerializationDemo {
+ static class Student implements Serializable {
+ private static final long serialVersionUID = 1L;
+ String name;
+ int marks;
+ transient String sessionToken;
+ Student(
+
+```
+
+String name, int marks,
+
+```java
+
+ String token) {
+ this.name = name;
+ this.marks = marks;
+ this.sessionToken = token;
+ }
+ }
+ public static void main(String[] args)
+ throws IOException, ClassNotFoundException {
+ Path file = Path.of("student.ser");
+ // Serialize a local demonstration object
+ try (ObjectOutputStream out =
+ new ObjectOutputStream(
+ Files.newOutputStream(file)
+ )) {
+ out.writeObject(
+ new Student("Amit", 85, "demo-token")
+ );
+ }
+ // Deserialize our own demonstration file
+ try (ObjectInputStream in =
+ new ObjectInputStream(
+ Files.newInputStream(file)
+ )) {
+ in.setObjectInputFilter(
+ ObjectInputFilter.Config.createFilter(
+ "maxdepth=5;maxrefs=20;maxbytes=4096;"
+ + "SerializationDemo$Student;"
+ + "java.lang.String;!*"
+ )
+ );
+
+```
+
+Student student =
+
+```java
+
+ (Student) in.readObject();
+ System.out.println(
+
+```
+
+student.name + ": " + student.marks
+
+```java
+
+ );
+ System.out.println(
+ "Token: " + student.sessionToken
+ );
+ }
+ }
+ }
+
+```
+
+I compiled and executed this example, including its deserialization filter.
+
+Verified output:
+
+Amit: 85 Token: null
+
+The filter is intentionally limited to this small local example. It is not a general-purpose policy for deserializing arbitrary external files.
+
+#### 6.23.3 What does transient do?
+
+
+
+The transient keyword excludes an instance field from default serialization.
+
+```java
+
+ transient String sessionToken;
+
+```
+
+After ordinary default deserialization, the omitted field receives its default value.
+
+For reference fields, that value is null.
+
+Field Default serialization
+
+Ordinary String instance field Included
+
+Ordinary int instance field Included
+
+transient instance field Excluded
+
+```java
+
+static field
+
+```
+
+Excluded from instance state
+
+final ordinary instance field Can be included
+
+Transient does not encrypt data or guarantee that it can never appear in a serialized stream. Custom serialization methods or other reachable fields can still expose information.
+
+Interactive serialization field explorer
+
+Student object — default serialization
+
+Declare demo token transient
+
+Declare marks transient Field Serialized? Restored value
+
+name Yes Amit
+
+marks Yes 85
+
+token No null
+
+```java
+
+ static college
+
+```
+
+No Current class value
+
+Assumes an ordinary Serializable class using default serialization without custom hooks. Static state belongs to the class rather than the saved object.
+
+#### 6.23.4 What is serialVersionUID?
+
+
+
+```java
+
+ private static final long serialVersionUID = 1L;
+
+```
+
+This is a version identifier used by Java serialization to check compatibility between the serialized class descriptor and the class available during deserialization.
+
+A mismatch can cause:
+
+java.io.InvalidClassException
+
+If no explicit identifier is declared, Java can calculate a default value based on class details.
+
+Explicit version identifiers help manage intended serialization compatibility, but keeping the same identifier does not make every class modification compatible.
+
+#### 6.23.5 Object graphs and references
+
+
+
+Suppose Student references an Address object.
+
+```java
+
+ class Student implements Serializable {
+ String name;
+ Address address;
+ }
+
+```
+
+For default serialization to succeed, the referenced Address object must also be appropriately serializable unless it is excluded or handled specially.
+
+Otherwise, Java may throw:
+
+java.io.NotSerializableException
+
+ObjectOutputStream can preserve shared references and cycles within an object graph using stream handles.
+
+It does not simply copy the raw contents of Java heap memory.
+
+#### 6.23.6 Do constructors execute during deserialization?
+
+
+
+For ordinary Serializable classes, their ordinary constructors and instance field initializers generally do not execute in the usual object-construction manner during deserialization.
+
+The accessible no-argument constructor of the first non-serializable superclass is invoked.
+
+There are important special cases, including serializable records and Externalizable classes.
+
+This is another reason why validation and object invariants must not be assumed to work exactly as they do during normal construction.
+
+#### 6.23.7 Custom serialization hooks
+
+
+
+An ordinary Serializable class may define special methods such as:
+
+```java
+
+ private void writeObject(ObjectOutputStream out)
+ throws IOException {
+ out.defaultWriteObject();
+ }
+ private void readObject(ObjectInputStream in)
+ throws IOException, ClassNotFoundException {
+ in.defaultReadObject();
+ // Validate restored state
+ }
+
+```
+
+These mechanisms allow custom encoding and restoration behavior.
+
+They also increase complexity and security risk. Use them only when required and validate the object's invariants appropriately.
+
+#### 6.23.8 Serializable vs Externalizable
+
+
+
+Serializable Externalizable
+
+Marker interface Extends Serializable
+
+Supports default field serialization Application explicitly controls external representation
+
+Optional custom hooks
+
+```java
+
+            Requires writeExternal() and readExternal()
+
+```
+
+Ordinary Serializable construction rules Public no-argument constructor required for restoration
+
+Externalizable offers more control, but the programmer must manage representation compatibility and validation.
+
+#### 6.23.9 Why native Java deserialization requires caution
+
+
+
+Deserializing untrusted data can be dangerous. The deserialization mechanism can instantiate classes and invoke serialization-related behavior.
+
+Do not accept arbitrary uploaded .ser files and pass them directly to ObjectInputStream.
+
+For external APIs and long-term data interchange, prefer well-defined formats such as JSON or Protocol Buffers with appropriate validation.
+
+When native Java serialization is unavoidable, use trusted inputs, restrictive ObjectInputFilter policies, resource limits and invariant checks.
+
+Java's official documentation emphasizes the risks of untrusted deserialization and provides filtering APIs as a defensive mechanism. [ObjectInputStream (Java SE 17 &amp; JDK 17); ObjectInputFilter (Java SE 17 &amp; JDK 17); Serialization Filtering]
+
+## Interactive experiment
+
+<JavaNextLab chapter={6} id="serialization-fields" />

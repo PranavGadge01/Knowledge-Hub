@@ -1,0 +1,84 @@
+A Queue is designed to hold elements before they are processed.
+
+A common queue follows FIFO — first in, first out. Dequeue Enqueue
+
+A B C D
+
+Front Rear
+
+However, Queue does not universally require FIFO ordering. PriorityQueue is a major example with different ordering rules.
+
+#### 7.11.1 Queue method pairs
+
+
+
+Operation Exception-oriented method Special-value method
+
+Insert
+
+```java
+
+            add(e)
+            offer(e)
+
+```
+
+Remove head
+
+```java
+
+            remove()
+            poll()
+
+```
+
+Inspect head
+
+```java
+
+            element()
+            peek()
+
+```
+
+When a queue is empty:
+
+```java
+
+   remove() and element() throw NoSuchElementException.
+   poll() and peek() return null.
+
+```
+
+When a capacity-restricted queue cannot accept an element, add() can throw IllegalStateException while offer() can return false.
+
+Invalid elements may still produce exceptions with either insertion method.
+
+Complete runnable example
+
+```java
+
+ import java.util.*;
+ public class QueueDemo {
+ public static void main(String[] args) {
+ Queue<String> orders = new ArrayDeque<>();
+ orders.offer("Order A");
+ orders.offer("Order B");
+ orders.offer("Order C");
+ System.out.println(orders.peek());
+ System.out.println(orders.poll());
+ System.out.println(orders.poll());
+ System.out.println(orders.poll());
+ System.out.println(orders.poll());
+ }
+ }
+
+```
+
+**Output:**
+
+Order A Order A Order B Order C null
+
+Practical applications
+
+Ordinary queues are used in request processing, producer-consumer systems, breadth-first graph traversal and background task management.

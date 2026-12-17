@@ -1,0 +1,369 @@
+This section is particularly important from a professional backend development perspective.
+
+Knowing that a memory leak is possible is useful. Knowing how to identify the objects responsible for it in a running application is much more valuable.
+
+Java provides several diagnostic tools through the JDK and its ecosystem.
+
+#### 4.15.1 Understanding memory measurements
+
+Before using diagnostic tools, understand the difference between these values.
+
+| Measurement | Meaning |
+| --- | --- |
+| Used | Memory currently occupied |
+| Committed | Memory currently made available for JVM use |
+| Maximum | Configured or supported upper limit, where defined |
+| Reserved | Virtual address space reserved for possible use |
+| RSS | Physical memory currently resident for the process, as measured by the OS |
+
+For example, reserving 1 GiB of virtual address space does not necessarily mean that 1 GiB of physical RAM is already occupied.
+
+Likewise, a garbage collector reclaiming objects does not necessarily mean the process immediately returns that memory to the operating system.
+
+#### 4.15.2 Runtime memory information
+
+Java's Runtime class provides basic heap-memory measurements.
+
+MemoryInfo.java
+
+<Download id="memory-info" />
+
+~~~java filename=MemoryInfo.java
+public class MemoryInfo {
+
+    public static void main(String[] args) {
+
+        Runtime runtime = Runtime.getRuntime();
+
+        long total = runtime.totalMemory();
+
+        long free = runtime.freeMemory();
+
+        long used = total - free;
+
+        long max = runtime.maxMemory();
+
+        printMemory("Current total", total);
+        printMemory("Free", free);
+        printMemory("Used", used);
+        printMemory("Maximum", max);
+    }
+
+    static void printMemory(
+            String label,
+            long bytes) {
+        double mib = bytes / 1048576.0;
+
+        System.out.printf(
+            "%s: %.2f MiB%n",
+            label,
+            mib
+        );
+    }
+}
+~~~
+
+These measurements concern JVM heap memory rather than the entire operating- system process.
+
+They may also change between individual measurements because allocation and garbage collection can continue.
+
+#### 4.15.3 MemoryMXBean
+
+Java provides a management API for obtaining more structured JVM information.
+
+<Download id="mxbean-demo" />
+
+~~~java filename=MXBeanDemo.java
+import java.lang.management.ManagementFactory;
+import java.lang.management.MemoryMXBean;
+
+public class MXBeanDemo {
+
+    public static void main(String[] args) {
+
+        MemoryMXBean memory =
+            ManagementFactory.getMemoryMXBean();
+
+        System.out.println("Heap:");
+
+        System.out.println(
+            memory.getHeapMemoryUsage()
+        );
+
+        System.out.println("Non-heap:");
+
+        System.out.println(
+            memory.getNonHeapMemoryUsage()
+        );
+    }
+}
+~~~
+
+The returned memory usage information includes values such as used, committed, initial and maximum memory, where those values are defined.
+
+Non-heap memory reported through this API does not necessarily account for every native allocation made by the JVM process.
+
+#### 4.15.4 Choose a diagnostic path
+
+Start with the symptom, then collect the kind of evidence that can answer it.
+
+| Symptom | Diagnostic route |
+| --- | --- |
+| Need a quick heap sample from code | Use `Runtime` or `MemoryMXBean`; compare used, committed and maximum over repeated samples. These JVM measurements do not describe all process RAM. |
+| Need data from a running HotSpot JVM | Run `jcmd -l`; then choose `VM.flags`, `VM.command_line`, `GC.heap_info`, `GC.class_histogram` or `Thread.print`. |
+| Live-heap baseline rises across comparable GC cycles | Compare GC logs and class histograms under similar workloads; capture heap dumps if growing classes need closer inspection. |
+| A cache or collection may retain large payloads | Run `jcmd <pid> GC.heap_dump heap.hprof`; inspect with MAT or VisualVM, comparing shallow and retained size and paths to GC roots. |
+| Process RAM is high, but heap measurements look reasonable | Enable NMT at startup; compare `VM.native_memory` baseline and later summary. NMT does not account for all process or third-party native memory. |
+| Need JVM events and application performance over time | Record with JFR and inspect with JMC. Available events depend on recording settings; GC logs show collection events. |
+| Need a graphical overview | JConsole (`jconsole`) covers memory, threads, class loading and management beans. VisualVM adds profiling, thread analysis and heap-dump inspection. |
+
+[visualvm.github.io](https://visualvm.github.io/?utm_source=chatgpt.com) · [openjdk.org](https://openjdk.org/projects/jmc/?utm_source=chatgpt.com) · eclipse.dev
+
+<SourceFigure src="/assets/java/memory-and-types/page-75-tool-323.webp" description={"JConsole interface thumbnail from the source"} width={902} height={750} />
+
+<SourceFigure src="/assets/java/memory-and-types/page-75-tool-325.webp" description={"VisualVM interface thumbnail from the source"} width={1091} height={776} />
+
+<SourceFigure src="/assets/java/memory-and-types/page-75-tool-326.webp" description={"Eclipse Memory Analyzer (MAT) interface thumbnail from the source"} width={569} height={415} />
+
+<SourceFigure src="/assets/java/memory-and-types/page-75-tool-327.webp" description={"JDK Mission Control (JMC) interface thumbnail from the source"} width={1091} height={720} />
+
+VisualVM, MAT and JMC may require separate installation. They should not be assumed to be bundled with every JDK.
+
+#### 4.15.5 jcmd — Java diagnostic commands
+
+`jcmd` is one of the most useful command-line tools for interacting with a running
+
+HotSpot JVM.
+
+First, list accessible JVM processes:
+
+~~~bash
+jcmd -l
+~~~
+
+Example:
+
+~~~text
+12345 com.example.Application
+12346 jdk.jcmd/sun.tools.jcmd.JCmd
+~~~
+
+Here, 12345 is an illustrative process ID.
+
+Replace it with your actual Java application's PID when running the following commands.
+
+### Inspect JVM configuration
+
+~~~bash
+jcmd 12345 VM.flags
+
+jcmd 12345 VM.command_line
+~~~
+
+### Inspect heap memory
+
+~~~bash
+jcmd 12345 GC.heap_info
+~~~
+
+### Display object counts and shallow sizes
+
+~~~bash
+jcmd 12345 GC.class_histogram
+~~~
+
+### Generate a heap dump
+
+~~~bash
+jcmd 12345 GC.heap_dump heap.hprof
+~~~
+
+A heap dump contains information about heap objects and references at the time of collection.
+
+It can be opened using tools such as Eclipse MAT or VisualVM.
+
+### Inspect threads
+
+~~~bash
+jcmd 12345 Thread.print
+~~~
+
+### Discover supported commands
+
+~~~bash
+jcmd 12345 help
+
+jcmd 12345 help GC.heap_dump
+~~~
+
+Some commands, especially heap dumps and class histograms, can have significant runtime overhead or induce a garbage collection. Use them cautiously on production services. Heap dumps may contain customer information, passwords and tokens, so handle them as sensitive data.
+
+#### 4.15.6 Understanding a class histogram
+
+The PDF author reports running `jcmd GC.class_histogram` against the memory demonstration program used later in this chapter.
+
+An excerpt from the actual run:
+
+| Class | Instances | Total shallow bytes |
+| --- | --- | --- |
+| `[B` | 9,493 | 2,511,456 |
+| `java.lang.String` | 9,404 | 225,696 |
+| `java.lang.Class` | 1,611 | 198,592 |
+| `[Ljava.lang.Object;` | 1,554 | 159,256 |
+
+These values include JVM and library objects, not just objects created explicitly in our program.
+
+The histogram shows aggregate shallow object sizes. It does not directly tell us how much additional memory an object keeps alive through its references.
+
+### Understanding JVM array names
+
+| JVM notation | Java type |
+| --- | --- |
+| `[B` | `byte[]` |
+| `[I` | `int[]` |
+| `[C` | `char[]` |
+| `[J` | `long[]` |
+| `[Ljava.lang.String;` | `String[]` |
+| `[[I` | `int[][]` |
+
+#### 4.15.7 Shallow heap vs retained heap
+
+Suppose an ArrayList holds references to large byte arrays.
+
+The ArrayList object itself may be small, but the objects it indirectly keeps alive may occupy several megabytes.
+
+<SourceFigure src="/assets/java/memory-and-types/page-78-figure-1.webp" description={"GC root; Cache object; Small shallow size; byte[]; byte[]; byte[]; 10 MiB payload; 10 MiB payload; 10 MiB payload"} width={951} height={564} />
+
+Shallow size is the memory occupied by the object itself.
+
+Retained size is approximately the memory that could become reclaimable if that object were removed, given the other reachability paths in the heap.
+
+In this simplified graph, removing the Cache object would also release the three arrays, assuming there are no alternative paths to them. Heap-analysis tools use concepts such as dominator trees to investigate these relationships.
+
+### How to diagnose a heap leak
+
+1\. Observe memory usage under a reasonably stable workload.
+
+2\. Check whether the live heap baseline continues to increase across comparable
+
+GC cycles.
+
+3\. Compare class histograms or heap dumps from different points in time.
+
+4\. Identify growing object types and large retained-memory structures.
+
+5\. Inspect paths to GC roots to find what retains those objects.
+
+6\. Correct the ownership, expiration or lifecycle issue in the application.
+
+7\. Repeat the same workload and verify that retention stabilizes.
+
+#### 4.15.8 Native Memory Tracking — NMT
+
+When a Java process consumes substantial RAM but its heap usage appears reasonable, investigate native memory as well.
+
+Enable NMT when starting the application:
+
+~~~bash
+java -XX:NativeMemoryTracking=summary MyApp
+~~~
+
+Inspect native memory:
+
+~~~bash
+jcmd 12345 VM.native_memory summary
+~~~
+
+For a controlled comparison:
+
+~~~bash
+jcmd 12345 VM.native_memory baseline
+~~~
+
+After additional application activity:
+
+~~~bash
+jcmd 12345 VM.native_memory summary.diff
+~~~
+
+NMT must be enabled at JVM startup for the relevant tracking information. It tracks substantial HotSpot native allocations, but it is not a complete accounting of all operating-system process memory or arbitrary third-party native library allocations.
+
+#### 4.15.9 Java Flight Recorder — JFR
+
+JFR provides event recordings that can be used to investigate JVM and application behavior over time.
+
+Example:
+
+~~~bash
+jcmd 12345 JFR.start name=memoryLab settings=profile duration=60s
+filename=memory.jfr
+~~~
+
+The resulting recording can be inspected with JDK Mission Control.
+
+Potentially useful events include:
+
+Garbage collection and pause events.
+
+Allocation-related events.
+
+Thread activity.
+
+CPU usage.
+
+Lock contention.
+
+Class loading.
+
+The exact recorded events depend on the recording configuration.
+
+#### 4.15.10 Reading garbage collection logs
+
+Enable GC logging:
+
+~~~bash
+java -Xms128m -Xmx512m -XX:+UseG1GC -Xlog:gc* MyApp
+~~~
+
+Or write basic GC logs to a file:
+
+~~~bash
+java -Xlog:gc:file=gc.log:time,uptime,level,tags MyApp
+~~~
+
+Illustrative log entry:
+
+~~~text
+GC(3) Pause Young (Normal) (G1 Evacuation Pause)
+96M->25M(128M) 12.4ms
+~~~
+
+Before collection
+
+<SourceFigure src="/assets/java/memory-and-types/page-81-figure-1.webp" description={"One GC log event breaks down to 96 MiB before collection, 25 MiB after collection, 128 MiB heap capacity and a 12.4 ms pause."} width={951} height={235} />
+
+After collection
+
+96 MiB
+
+25 MiB
+
+Reported heap capacity
+
+Pause duration
+
+128 MiB
+
+12.4 ms
+
+This illustrative collection reduced reported heap usage by approximately 71 MiB.
+
+One GC log entry alone cannot establish whether the application has a leak or a performance problem.
+
+The diagnostic commands and options in this section are based on the Java 17 troubleshooting and HotSpot tooling documentation. \[Diagnostic Tools; The jcmd Command; The java Command\]
+
+### PART II — JAVA CLASS STRUCTURE
+
+We have completed the memory-management portion of the chapter.
+
+Now we will understand how Java organizes classes, files, packages and nested types, including how those structures influence object creation and memory retention.

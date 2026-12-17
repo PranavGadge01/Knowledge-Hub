@@ -1,0 +1,37 @@
+## Start with a response that proves the route works
+
+~~~java
+package com.example;
+
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+
+@WebServlet("/hello")
+public class HelloServlet extends HttpServlet {
+    @Override
+    protected void doGet(HttpServletRequest request,
+                         HttpServletResponse response) throws IOException {
+        response.setContentType("text/plain;charset=UTF-8");
+        response.getWriter().println("Hello from a Java servlet");
+    }
+}
+~~~
+
+The package is our namespace. The Jakarta imports describe the container API; IOException describes a possible output failure. @WebServlet registers a URL pattern. It does not open a socket by itself. Extending HttpServlet inherits dispatch and lifecycle defaults. @Override helps the compiler catch a wrong signature.
+
+request describes incoming metadata and content. response is the object through which we select status, headers, encoding and output. getWriter() returns a character writer. Set content type and charset before obtaining it so the encoding is selected correctly.
+
+Tomcat instantiates and initializes HelloServlet. A request to /student-app/hello is mapped to it; inherited service() calls doGet(). The container turns the response into HTTP bytes. The browser displays plain text. A different context or unregistered path can produce 404; POST is not handled by this doGet method.
+
+The container owns response completion. Avoid retaining request/response objects in servlet fields after the request; their lifetime and thread use are controlled by the container.
+
+## Run the right kind of program
+
+Do not run java HelloServlet and expect a browser endpoint. Compile it with the Servlet API and deploy it inside a web application. The next section explains the Maven WAR structure; the complete project includes HelloServlet so /hello can diagnose deployment before database work.
+
+**What happens if doGet is misspelled doGET?** Without @Override, it can become a different Java method that the container never calls. With @Override, compilation fails at the mistake.
+
+**What happens if a servlet defines main anyway?** A class can contain such a method, but Tomcat uses the Servlet contract. The method is not the request entry point.

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A personal technical library with detailed notes, interactive diagrams, and hands-on practice." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Knowledge Hub</title>
+    <script>
+      try {
+        const preference = JSON.parse(localStorage.getItem('knowledge-hub.progress') || '{}').theme;
+        document.documentElement.dataset.theme = preference === 'dark' || preference !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,115 @@
+This is one of the most important Java interview topics in this chapter.
+
+Consider:
+
+~~~java
+Integer a = 100;
+
+Integer b = 100;
+
+Integer c = 1000;
+
+Integer d = 1000;
+
+System.out.println(a == b);
+System.out.println(c == d);
+~~~
+
+Typical output using the default HotSpot Integer cache:
+
+~~~text
+true
+false
+~~~
+
+Why is there a difference?
+
+#### 5.16.1 Integer cache
+
+Integer.valueOf() is required to cache Integer values from -128 through 127. Implementations may cache additional values.
+
+The language specification also guarantees identity sharing for qualifying boxing conversions of certain constant values, including the small integer range.
+
+<SourceFigure src="/assets/java/memory-and-types/page-225-figure-1.webp" description={"Heap — illustrative Integer cache; -128; -127; …; 100; …; 126; 127; a; b; Both references reuse the cached value 100."} width={951} height={548} />
+
+The value-based equality operation remains correct regardless of whether the objects are cached.
+
+~~~java
+System.out.println(c.equals(d));
+~~~
+
+Output:
+
+~~~text
+true
+~~~
+
+<JavaCoreLab id="integer-cache" />
+
+#### 5.16.3 Which other wrappers can reuse objects?
+
+The Java language specifies identity-sharing guarantees for qualifying boxed constant expressions involving:
+
+| Primitive type | Guaranteed constant values |
+| --- | --- |
+| boolean | true and false |
+| byte | All byte values |
+| char | U+0000 through U+007F |
+| short | -128 through 127 |
+| int | -128 through 127 |
+| long | -128 through 127 |
+| float, double | No corresponding small-value boxing identity guarantee |
+
+Implementations may reuse additional instances.
+
+Do not rely on reference identity for wrapper value comparison.
+
+#### 5.16.4 Comparing wrappers and primitives
+
+~~~java
+Integer a = 1000;
+
+Integer b = 1000;
+
+int c = 1000;
+
+System.out.println(a == b);
+
+System.out.println(a == c);
+
+System.out.println(a.equals(b));
+~~~
+
+Typical default HotSpot output:
+
+~~~text
+false
+true
+true
+~~~
+
+| Expression | Comparison performed |
+| --- | --- |
+| `a == b` | Reference identity |
+| `a == c` | Numeric comparison after unboxing a |
+| `a.equals(b)` | Integer value equality |
+
+Another trap:
+
+~~~java
+Integer a = 10;
+
+Long b = 10L;
+
+System.out.println(a.equals(b));
+~~~
+
+Output:
+
+~~~text
+false
+~~~
+
+Integer.equals() requires the other object to be an Integer with the same value.
+
+Numerical similarity does not automatically imply cross-type object equality.

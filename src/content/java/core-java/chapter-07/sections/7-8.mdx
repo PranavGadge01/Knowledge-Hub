@@ -1,0 +1,205 @@
+A Set represents a collection that does not contain duplicate elements according to its applicable equality contract.
+
+#### 7.8.1 Why do we need Set?
+
+
+
+Imagine maintaining student roll numbers.
+
+List&lt;Integer&gt; rollNumbers =
+
+```java
+
+ new ArrayList<>();
+ rollNumbers.add(101);
+ rollNumbers.add(102);
+ rollNumbers.add(101);
+
+```
+
+A List accepts the duplicate.
+
+A Set prevents it:
+
+Set&lt;Integer&gt; rollNumbers =
+
+```java
+
+ new HashSet<>();
+ rollNumbers.add(101);
+ rollNumbers.add(102);
+ boolean added = rollNumbers.add(101);
+
+```
+
+The final add() returns false because 101 is already present.
+
+Interactive List vs Set experiment
+
+Enter comma-separated values
+
+10, 20, 10, 30, 20
+
+List — all values preserved
+
+10 20 10 30 20
+
+Set — unique values
+
+10 20 30
+
+List size
+
+5 Set size
+
+3 Duplicates excluded
+
+2
+
+Displays distinct text tokens in first-occurrence order, as LinkedHashSet would. HashSet itself does not guarantee iteration order.
+
+#### 7.8.2 HashSet internal working
+
+
+
+OpenJDK's HashSet is backed by a HashMap. It stores each set element as a key in the backing map.
+
+A shared placeholder object acts as the value.
+
+Simplified conceptual implementation:
+
+```java
+
+ class SimpleHashSet<E> {
+ private final HashMap<E, Object> map =
+ new HashMap<>();
+ private static final Object PRESENT =
+ new Object();
+ public boolean add(E element) {
+ return map.put(element, PRESENT) == null;
+ }
+ public boolean contains(Object element) {
+ return map.containsKey(element);
+ }
+ }
+
+```
+
+This explains why HashSet depends on hashing and equality.
+
+HashSet
+
+Amit
+
+Neha
+
+Rahul Backing HashMap
+
+Amit → PRESENT
+
+Neha → PRESENT
+
+Rahul → PRESENT
+
+We will examine HashMap's complete internal working in Section 7.15.
+
+#### 7.8.3 Complete HashSet program
+
+
+
+```java
+
+ import java.util.*;
+ public class HashSetDemo {
+ public static void main(String[] args) {
+ Set<String> emails = new HashSet<>();
+ System.out.println(
+ emails.add("amit@example.com")
+ );
+ System.out.println(
+ emails.add("neha@example.com")
+ );
+ System.out.println(
+ emails.add("amit@example.com")
+ );
+ System.out.println(emails.size());
+ System.out.println(
+ emails.contains("neha@example.com")
+ );
+ }
+ }
+
+```
+
+**Output:**
+
+true true false 2 true
+
+HashSet also supports a null element. Do not depend on its iteration order. It is unspecified and may change as the underlying table changes.
+
+#### 7.8.4 Mathematical set operations
+
+
+
+Set makes common mathematical operations easy.
+
+```java
+
+ Set<Integer> a = Set.of(1, 2, 3, 4);
+ Set<Integer> b = Set.of(3, 4, 5);
+
+```
+
+Union:
+
+```java
+
+ Set<Integer> union = new HashSet<>(a);
+ union.addAll(b);
+
+```
+
+Intersection:
+
+```java
+
+ Set<Integer> intersection = new HashSet<>(a);
+ intersection.retainAll(b);
+
+```
+
+Difference:
+
+```java
+
+ Set<Integer> difference = new HashSet<>(a);
+ difference.removeAll(b);
+
+```
+
+Interactive set operation explorer
+
+Union Intersect A − B Symmetric 1
+
+2 3
+
+4 5 A B
+
+Highlighted elements belong to the result.
+
+Result
+
+{ 3, 4 }
+
+```java
+
+   result = new HashSet<>(a);
+   result.retainAll(b);
+
+```
+
+## Interactive experiment
+
+<JavaNextLab chapter={7} id="list-vs-set" />
+
+<JavaNextLab chapter={7} id="set-operations" />

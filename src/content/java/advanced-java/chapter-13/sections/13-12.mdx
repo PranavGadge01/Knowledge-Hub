@@ -1,0 +1,36 @@
+### Do we need all the students right now?
+
+The department list screen shows department names. Loading every student in every department wastes work. **Lazy loading** means associated information can be loaded when needed under the chosen mapping and provider conditions. **Eager fetching** requires the association to be available as part of the fetch plan; it does not guarantee a single SQL query.
+
+Hibernate can represent an unloaded entity through a proxy and an unloaded collection through a persistent collection wrapper. Access may trigger database work while the object is associated with a usable context. Bytecode enhancement and mapping choices influence the mechanism. Do not assume every Java reference is always a proxy.
+
+```java
+Department department = session.find(Department.class, 1L);
+int count = department.getStudents().size();
+```
+
+The second line can initialize the collection. If the context has closed and the collection is still uninitialized, a `LazyInitializationException` may occur. Keeping a session open through every JSP render can hide these boundaries while producing unpredictable queries. Our project prepares the view data within the store/service operation instead.
+
+### Count the work
+
+One SELECT loads ten departments. A loop then accesses each department’s students collection, issuing one additional SELECT per department in this demonstrated plan. That is 1 + 10 = 11 queries: the **N+1 query problem**. Different cache contents, fetch plans and batching can change the count; N+1 is an observed access pattern, not an unconditional rule for every association.
+
+<JavaAdvancedLab chapter={13} id="n-plus-one" />
+
+Change the department count, then read each collection. Compare one-by-one loading, batches of four and a fetch join. Query counting makes the problem visible before we memorize a term.
+
+```java
+List<Department> departments = session.createQuery(
+    "select distinct d from Department d left join fetch d.students",
+    Department.class).getResultList();
+```
+
+A **fetch join** requests associated data with the query. A SQL result can repeat department columns once per student; the entity result is not the same thing as raw SQL row count. Fetching multiple large collections together can multiply rows dramatically. Fewer round trips may still transfer more data.
+
+Batch fetching groups selected lazy loads with keys in an IN clause. An entity graph declares which associations a particular operation needs; the provider chooses its SQL strategy. DTO projections are often ideal for a fixed screen. None is a universal replacement for measuring realistic data.
+
+### Pagination and boundaries
+
+Applying row limits to a collection fetch join risks limiting joined rows rather than complete parent collections; Hibernate may warn or need an in-memory strategy. For a large paged list, fetch the page’s parent IDs first, then fetch the required associations for those IDs, restoring the intended order.
+
+Do not fix every lazy-loading failure by making every association eager. Choose what the current use case needs, load it deliberately and return a DTO or fully prepared view data. Verify query count, result volume, memory and transaction duration together.

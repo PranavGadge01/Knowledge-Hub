@@ -1,0 +1,284 @@
+Functional data processing and modern Java domain models
+
+<Flow steps={['Records and enums define the order data model', 'Stream and Predicate filter orders', 'Primitive stream reduction calculates revenue', 'Collectors and Optional produce analytics']} />
+
+In Chapter 7, we built a print-job management system using multiple collections. Now we will build an analytics engine that processes customer orders, calculates revenue and generates business statistics using modern Java.
+
+The application deliberately avoids databases and external libraries so that we can focus on the language features.
+
+#### 8.25.1 Project requirements
+
+
+Each order contains a unique order ID, customer name, amount in Indian rupees represented internally in paise, order date and payment status. The system must filter paid orders, count paid and unpaid orders, calculate total paid-order revenue, group revenue by customer and identify the largest paid order.
+
+| ID | Customer | Amount | Status |
+| ---: | --- | ---: | --- |
+| 101 | Amit | ₹150 | Paid |
+| 102 | Neha | ₹80 | Pending |
+| 103 | Amit | ₹50 | Paid |
+| 104 | Rahul | ₹120 | Cancelled |
+| 105 | Neha | ₹200 | Paid |
+
+Only successfully paid orders contribute to the demonstration's revenue calculation.
+
+#### 8.25.2 Application architecture
+
+
+| Stage | Operation | Role |
+| --- | --- | --- |
+| Source data | `List<Order>` | Holds the order records |
+| Pipeline construction | `stream()` | Creates a processing pipeline |
+| Selection | `filter(status == PAID)` | Excludes pending and cancelled orders |
+| Revenue calculation | `mapToLong()` and reduction | Calculates total revenue |
+| Customer analytics | `groupingBy()` | Calculates totals by customer |
+| Largest order | `max()` and Optional | Selects the largest paid order, if one exists |
+| Report | Analytics output | Presents revenue, customer statistics and the largest order |
+
+Each analytics branch creates a fresh stream from the filtered list. It does not reuse one consumed Stream object.
+
+#### 8.25.3 Complete runnable implementation
+
+
+OrderAnalytics.java — Java 17
+
+<Download id="examples" />
+
+```java
+import java.time.LocalDate;
+import java.util.*;
+import java.util.stream.Collectors;
+
+public class OrderAnalytics {
+    // 1. Define supported order states.
+    enum Status { PENDING, PAID, CANCELLED }
+
+    // 2. Immutable order model.
+    record Order(int id, String customer, long amountPaise,
+                 LocalDate date, Status status) {
+        Order {
+            if (id <= 0 || amountPaise < 0 || customer == null
+                    || customer.isBlank()) {
+                throw new IllegalArgumentException("Invalid order");
+            }
+            Objects.requireNonNull(date);
+            Objects.requireNonNull(status);
+        }
+    }
+
+    // 3. Convert non-negative paise into formatted Indian currency text.
+    static String money(long paise) {
+        return String.format(Locale.ROOT, "INR %d.%02d",
+                paise / 100, paise % 100);
+    }
+
+    public static void main(String[] args) {
+        LocalDate day = LocalDate.of(2026, 1, 10);
+
+        // 4. Sample data.
+        var orders = List.of(
+                new Order(101, "Amit", 15000, day, Status.PAID),
+                new Order(102, "Neha", 8000, day, Status.PENDING),
+                new Order(103, "Amit", 5000, day, Status.PAID),
+                new Order(104, "Rahul", 12000, day, Status.CANCELLED),
+                new Order(105, "Neha", 20000, day, Status.PAID)
+        );
+
+        // 5. Filter paid orders.
+        var paid = orders.stream()
+                .filter(o -> o.status() == Status.PAID)
+                .toList();
+
+        // 6. Calculate revenue.
+        long revenue = paid.stream()
+                .mapToLong(Order::amountPaise)
+                .reduce(0L, Math::addExact);
+
+        // 7. Group revenue by customer.
+        Map<String, Long> totals = paid.stream().collect(
+                Collectors.groupingBy(
+                        Order::customer,
+                        TreeMap::new,
+                        Collectors.reducing(
+                                0L, Order::amountPaise, Math::addExact)));
+
+        // 8. Find largest paid order.
+        Optional<Order> largest = paid.stream().max(
+                Comparator.comparingLong(Order::amountPaise)
+                        .thenComparingInt(Order::id));
+
+        // 9. Partition all orders by paid status.
+        Map<Boolean, Long> counts = orders.stream().collect(
+                Collectors.partitioningBy(
+                        o -> o.status() == Status.PAID,
+                        Collectors.counting()));
+
+        // 10. Generate the report.
+        System.out.println("Paid orders: " + counts.get(true));
+        System.out.println("Other orders: " + counts.get(false));
+        System.out.println("Revenue: " + money(revenue));
+        totals.forEach((name, total) ->
+                System.out.println(name + ": " + money(total)));
+        System.out.println("Largest: " + largest.map(o ->
+                o.customer() + " / " + money(o.amountPaise()))
+                .orElse("None"));
+    }
+}
+```
+
+Compile and execute:
+
+```sh
+javac --release 17 -Xlint:all OrderAnalytics.java
+java OrderAnalytics
+```
+
+The original lesson records a run on OpenJDK 21.0.12.1. I independently recompiled the embedded program on OpenJDK 24.0.2 with `javac --release 17 -Xlint:all`; it compiled without warnings and produced the same output. **Verified console output:**
+
+```text
+Paid orders: 3
+Other orders: 2
+Revenue: INR 400.00
+Amit: INR 200.00
+Neha: INR 200.00
+Largest: Neha / INR 200.00
+```
+
+#### 8.25.4 Detailed code walkthrough
+
+
+**Stage 1 — Model orders using records**
+
+```java
+record Order(int id, String customer, long amountPaise,
+             LocalDate date, Status status) {}
+```
+
+The record represents the order's state. Its compact constructor validates the individual values before an Order instance is successfully constructed. The model uses immutable component types, so it avoids the mutable-component problem discussed earlier.
+
+**Stage 2 — Represent money accurately**
+
+Instead of storing ₹150 as a floating-point value:
+
+```java
+double amount = 150.00;
+```
+
+We store:
+
+```java
+long amountPaise = 15000;
+```
+
+This avoids binary floating-point rounding issues for currency amounts with two decimal places. The application also uses `Math.addExact()` to detect overflow during total calculations. For financial applications requiring more complicated decimal arithmetic, `BigDecimal` with an explicit scale and rounding policy is another appropriate choice.
+
+**Stage 3 — Filter the paid orders**
+
+```java
+var paid = orders.stream()
+        .filter(o -> o.status() == Status.PAID)
+        .toList();
+```
+
+The enum comparison checks whether each order has the required payment status. The resulting unmodifiable list contains three orders.
+
+**Stage 4 — Convert to a primitive stream**
+
+```java
+paid.stream().mapToLong(Order::amountPaise)
+```
+
+This transforms Order objects into long values: `15000, 5000, 20000`. The reduction combines them:
+
+`0 + 15000 + 5000 + 20000 = 40000`
+
+40000 paise equals ₹400.
+
+**Stage 5 — Group by customer**
+
+```java
+Collectors.groupingBy(
+        Order::customer,
+        TreeMap::new,
+        Collectors.reducing(
+                0L, Order::amountPaise, Math::addExact))
+```
+
+The classifier uses each order's customer name as the grouping key. The downstream reduction calculates the sum for each customer. TreeMap provides alphabetical key traversal for the report.
+
+**Stage 6 — Find the largest paid order**
+
+```java
+Optional<Order> largest = paid.stream().max(comparator);
+```
+
+The result is Optional because there may be no paid orders. The comparator first compares amounts and uses IDs as a tie-breaker.
+
+**Stage 7 — Partition by payment state**
+
+```java
+Collectors.partitioningBy(
+        o -> o.status() == Status.PAID,
+        Collectors.counting())
+```
+
+This counts both paid orders and other orders. Unlike a simple grouping operation, the partitioning result contains both boolean keys even if one count is zero.
+
+**Stage 8 — Handle absence safely**
+
+```java
+largest.map(...).orElse("None")
+```
+
+If the Optional is present, its Order is transformed into formatted output. If no paid order exists, the application reports None instead of attempting to dereference a missing object.
+
+#### 8.25.5 Interactive Order Analytics dashboard
+
+
+Change payment statuses and amounts to observe how the stream-generated business statistics change.
+
+The sample dashboard starts with total paid-order revenue of ₹400.00: 3 Paid, 1 Pending and 1 Cancelled order. It provides controls to edit the five order records:
+
+| Order | Customer | Starting amount | Starting status |
+| ---: | --- | ---: | --- |
+| #101 | Amit | ₹150.00 | Paid |
+| #102 | Neha | ₹80.00 | Pending |
+| #103 | Amit | ₹50.00 | Paid |
+| #104 | Rahul | ₹120.00 | Cancelled |
+| #105 | Neha | ₹200.00 | Paid |
+
+The dashboard shows revenue by customer, the largest paid order as an Optional result, and a filterable order table with All, Paid, Pending and Cancelled views. Its initial customer totals are Amit ₹200.00 and Neha ₹200.00; its largest paid order is Neha, ₹200.00, order #105. A Reset sample data control restores the starting values. Changing a record creates a new simulated order state.
+
+This is an educational, client-side simulation of the Java analytics engine. No actual transactions or payments are involved.
+
+**Experiments to perform:**
+
+- Try marking Neha's pending order as paid. Observe that it immediately contributes to both total revenue and her individual total.
+- Then mark every order as cancelled. Revenue becomes zero, and the largest paid-order result becomes empty.
+
+These experiments demonstrate how filtering, reduction, grouping and Optional cooperate to generate a consistent report.
+
+**Concepts applied:**
+
+| Chapter concept | Project application |
+| --- | --- |
+| Records | Order data model |
+| Enum | Payment status |
+| Compact constructor | Validation |
+| var | Local variable inference |
+| Lambda | Status filtering |
+| Predicate | Paid-order selection |
+| Method reference | Extracting order amounts and customer names |
+| Int/Long primitive processing | Avoiding unnecessary numeric boxing |
+| `reduce()` | Calculating revenue |
+| `groupingBy()` | Customer analytics |
+| `partitioningBy()` | Paid vs other orders |
+| Comparator | Largest-order selection |
+| Optional | Representing possibly absent maximum |
+| LocalDate | Order date |
+| `Math.addExact()` | Detecting numeric overflow |
+
+**Project limitations:** This is an in-memory analytics demonstration rather than a production order-management system. It does not enforce unique IDs across the complete input collection, persist records, calculate refunds or taxes, perform actual payment processing or reconcile financial transactions. It groups customers by name for simplicity; real applications should use stable customer identifiers. The order date is stored but is not used for date-range filtering. Adding daily and monthly analytics is included in the assignments.
+
+## Interactive experiment
+
+<JavaNextLab chapter={8} id="order-analytics" />

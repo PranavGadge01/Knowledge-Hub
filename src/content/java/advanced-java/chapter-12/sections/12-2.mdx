@@ -1,0 +1,53 @@
+## One request or a new request?
+
+A redirect sends a response that asks the browser to request another URL. Unlike a forward, this crosses the browser/server boundary again. The next request has new request attributes, may use another server, and changes the address bar. Session data can remain available if the next request carries a valid session identifier for that application.
+
+| Question | Forward | Include | Redirect |
+| --- | --- | --- | --- |
+| Who performs the move? | Server | Server | Browser |
+| Existing request attributes? | Available | Available | Not automatically carried |
+| Address bar changes? | No | No | Usually yes |
+| Can target be another site? | Normally same web context | Normally same web context | Yes |
+| Caller writes afterward? | Stop writing | Yes | Stop writing |
+| Common use | Controller → view | Common output fragment | Successful POST → GET |
+
+Forward/include do not themselves choose a special HTTP response status. The target still produces an HTTP response. Redirect status is deliberate: traditional `sendRedirect(location)` uses 302. Servlet 6.1 also supplies redirect overloads with explicit status. **303** says to retrieve the next resource with GET (except HEAD handling); **307/308** preserve method and body and are unsuitable when the goal is to avoid repeating a POST. Real network cost depends on the application; the useful distinction is that redirect adds a client round trip.
+
+### Parameters are client input; attributes are server objects
+
+`getParameter("name")` returns a string or `null`. `getParameterValues("course")` returns every value of a repeated parameter, such as checked checkboxes. The browser can alter both query strings and form fields. Hidden does not mean trusted. Set encoding before a form body is parsed; validate length, format, range and authorization. Do not assume POST automatically makes data private—HTTPS protects transport.
+
+```java
+String rawPage = request.getParameter("page");
+int page;
+try { page = Math.max(1, Integer.parseInt(rawPage)); }
+catch (NumberFormatException error) { page = 1; }
+
+List<Student> students = service.search(query, page);
+request.setAttribute("students", students);
+request.getRequestDispatcher("/WEB-INF/views/students.jsp")
+       .forward(request, response);
+```
+
+An **attribute** holds a Java object in a server-side namespace. It is useful for a list, a validation error or a calculated total. A request attribute survives forwarding and inclusion within the request. It ends when that request processing ends. An attribute does not become a browser parameter and is not automatically submitted later. Prefer explicit names such as `students` and `validationErrors`.
+
+<JavaAdvancedLab chapter={12} id="parameters-attributes" />
+
+### Post/Redirect/Get prevents accidental resubmission
+
+Imagine saving a new student with POST and returning the result page directly. Refresh can repeat the POST and create a duplicate. In **Post/Redirect/Get**, the server saves once, sends a 303 redirect, and the browser retrieves a result page with GET. Refresh repeats the GET. This pattern helps browser navigation; it does not replace a unique constraint, an idempotency key or transaction logic for retries and double clicks.
+
+```java
+service.createStudent(name, email);
+response.setStatus(HttpServletResponse.SC_SEE_OTHER); // 303
+response.setHeader("Location", request.getContextPath() + "/app/students");
+return;
+```
+
+On validation failure, forward the same request with errors so the user can correct the form. On success, redirect. A one-time success message can be stored in session as a *flash message*: read it once on the redirected request and remove it. Avoid placing secrets in the URL.
+
+<JavaAdvancedLab chapter={12} id="prg" />
+
+### Original login example, corrected beside the source
+
+The original successful branch compares **admin** and **pass123**, stores user in session, then redirects to welcome.jsp. The failed branch attaches error = Invalid credentials and forwards to login.jsp. This correctly illustrates session persistence on success and request-scoped errors on failure. Hardcoded credentials are a demonstration only; the complete project uses a stored salted password-derived hash, session ID rotation and protected JSPs under WEB-INF. The original sendRedirect branch ordinarily emits 302; do not describe it as automatically choosing 307.

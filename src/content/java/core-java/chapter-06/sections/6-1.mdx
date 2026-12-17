@@ -1,0 +1,120 @@
+What is an exception?
+
+An exception is an event represented by an object that interrupts the normal execution of a Java program.
+
+For example:
+
+```java
+
+ int a = 10;
+ int b = 0;
+ int result = a / b;
+ System.out.println(result);
+
+```
+
+When the division is executed, Java cannot produce a valid integer result.
+
+It throws:
+
+java.lang.ArithmeticException: / by zero
+
+Unless appropriately handled, execution does not continue to the next statement.
+
+#### 6.1.1 Your original Java robustness example
+
+
+
+OriginalExceptionDemo.java
+
+```java
+
+ public class OriginalExceptionDemo {
+ public static void main(String[] args) {
+ try {
+ int x = 10 / 0;
+ } catch (Exception e) {
+ System.out.println("Error handled");
+ }
+ System.out.println("Program continues");
+ }
+ }
+
+```
+
+**Expected output:**
+
+Error handled Program continues
+
+The original code catches the exception successfully because ArithmeticException is a subclass of Exception.
+
+However, a more precise implementation would catch the particular exception that we expect:
+
+```java
+
+ try {
+ int x = 10 / 0;
+ } catch (ArithmeticException e) {
+ System.out.println("Cannot divide by zero");
+ }
+
+```
+
+Correction to your original robustness notes
+
+Your PDF suggests that exception handling means the program does not suddenly crash.
+
+Java provides mechanisms for handling failures, but it does not guarantee that every failure is recoverable or that every program will continue running.
+
+Unhandled exceptions, serious JVM errors, operating-system termination and other failures remain possible.
+
+Robustness means detecting and managing failures appropriately, not pretending that failures cannot happen.
+
+#### 6.1.2 Types of programming problems
+
+
+
+Problem When discovered Example
+
+Syntax error Compilation Missing semicolon
+
+Type error Compilation Assigning String to int
+
+Runtime exception Execution Division by zero
+
+Logical error Execution or testing Incorrect average calculation
+
+Environmental failure Execution File missing or disk unavailable
+
+Exception handling cannot repair a syntax error that prevents compilation.
+
+It also does not automatically detect incorrect business logic.
+
+```java
+
+ int average = 10 + 20 / 2;
+
+```
+
+The statement compiles and produces 20, even if the programmer intended the average of 10 and 20 to be 15. That is a logical error, not necessarily an exception.
+
+#### 6.1.3 Integer division vs floating-point division
+
+
+
+Consider:
+
+```java
+
+ System.out.println(10.0 / 0.0);
+ System.out.println(0.0 / 0.0);
+
+```
+
+**Output:**
+
+Infinity NaN
+
+Unlike integer division by zero, floating-point division by zero follows IEEE 754 floating- point rules and does not ordinarily throw ArithmeticException.
+
+This is an important interview distinction.

@@ -1,0 +1,23 @@
+## Writing is not always the same as sending
+
+A container can buffer response content before transmitting it. While the response is uncommitted, application code can still select status and headers according to the API. Once committed, the initial status and headers have been sent. A buffer can fill, an explicit flush can commit it, or another container operation can complete the response.
+
+~~~java
+response.setContentType("text/plain;charset=UTF-8");
+response.getWriter().write("Draft content");
+boolean alreadySent = response.isCommitted();
+~~~
+
+isCommitted reports whether the response is committed. It is not a general transaction flag or proof that the client successfully received all content. resetBuffer clears uncommitted buffered content, while reset also clears uncommitted status and headers. Attempting a prohibited reset after commit raises IllegalStateException. setBufferSize must be used at the appropriate time before content is written.
+
+<JavaAdvancedLab chapter={11} id="response-buffer" />
+
+## Why this matters for errors and dispatching
+
+Suppose a servlet writes a page header, flushes, then discovers a database error. It can no longer reliably replace the original status and headers with a clean error response. A better flow validates and obtains required data before generating the final content, where practical.
+
+RequestDispatcher.forward requires an uncommitted response and clears existing uncommitted buffered content before dispatching. For a normal synchronous forward, the response is committed/closed before forward returns. That does not mean the Java call can never return: code after the call may execute, but it must not try to append a second response. The next section preserves the original doubt, and Chapter 12 develops dispatching fully.
+
+The source’s warning includes an example exception mentioning sendRedirect after commit. That exception describes a redirect attempt. Do not teach it as a guaranteed exception from a plain writer.println call after forwarding. The portable rule is to finish response ownership deliberately and return after a forward in the ordinary synchronous handler.
+
+**What happens if a stream fails mid-response?** An IOException may occur after some bytes are committed. Logging the failure and stopping is often more appropriate than attempting to send a second formatted error page.

@@ -1,0 +1,175 @@
+Deque stands for double-ended queue.
+
+It allows insertion, removal and inspection at both ends.
+
+```java
+
+ Deque<Integer> deque = new ArrayDeque<>();
+ deque.addFirst(20);
+ deque.addFirst(10);
+ deque.addLast(30);
+ System.out.println(deque);
+
+```
+
+**Output:**
+
+[10, 20, 30]
+
+#### 7.12.1 Deque methods
+
+
+
+Operation Front Rear
+
+Insert, exception form
+
+```java
+
+            addFirst()
+            addLast()
+
+```
+
+Insert, special-value form
+
+```java
+
+            offerFirst()
+            offerLast()
+
+```
+
+Remove, exception form
+
+```java
+
+            removeFirst()
+            removeLast()
+
+```
+
+Remove, special-value form
+
+```java
+
+            pollFirst()
+            pollLast()
+
+```
+
+Inspect, exception form
+
+```java
+
+            getFirst()
+            getLast()
+
+```
+
+Inspect, special-value form
+
+```java
+
+            peekFirst()
+            peekLast()
+
+```
+
+ArrayDeque prohibits null elements.
+
+Most of its endpoint operations have amortized constant-time cost. Searching or removing an arbitrary value can require linear traversal. [ArrayDeque (Java SE 17 &amp; JDK 17)]
+
+#### 7.12.2 Internal working — circular array
+
+
+
+A naïve array-based queue might shift every remaining element left after removing the first element.
+
+That is unnecessarily expensive.
+
+ArrayDeque instead uses a resizable circular array with head and tail positions.
+
+When a position reaches the end of the backing array, it can wrap around to the beginning. Index 0 C Index 1 D
+
+Index 2 —
+
+Index 3 — Index 4 — Index 5 — Index 6 A Index 7 B
+
+Head = 6
+
+Tail = 2
+
+Logical queue: A → B → C → D
+
+Tail identifies the next rear insertion slot.
+
+Notice that physical positions 6, 7, 0 and 1 form one logically continuous queue.
+
+Removing A simply advances the head position. No shifting of every remaining element is needed.
+
+Interactive circular queue laboratory [0] — [1] —
+
+[2] —
+
+[3] — [4] — [5] — [6] — [7] —
+
+Head: 0
+
+Tail: 0
+
+Size: 0
+
+Index arithmetic wraps modulo 8.
+
+Logical queue []
+
+Offer last Offer first
+
+Poll first Poll last
+
+Empty educational circular queue.
+
+Reset
+
+Fixed eight-slot educational model with one reserved slot. Real ArrayDeque dynamically expands its backing storage when needed.
+
+#### 7.12.3 Use ArrayDeque as both stack and queue
+
+
+
+As a queue:
+
+```java
+
+ Deque<String> queue = new ArrayDeque<>();
+ queue.offerLast("A");
+ queue.offerLast("B");
+ System.out.println(queue.pollFirst());
+
+```
+
+**Output:**
+
+A
+
+As a stack:
+
+```java
+
+ Deque<String> stack = new ArrayDeque<>();
+ stack.push("A");
+ stack.push("B");
+ System.out.println(stack.pop());
+
+```
+
+**Output:**
+
+B
+
+The same data structure supports both processing policies.
+
+## Interactive experiment
+
+<JavaNextLab chapter={7} id="circular-queue" />

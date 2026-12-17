@@ -1,0 +1,38 @@
+## Set metadata before writing content
+
+~~~java
+response.setStatus(HttpServletResponse.SC_OK);
+response.setContentType("text/html;charset=UTF-8");
+response.setHeader("Cache-Control", "no-store");
+PrintWriter out = response.getWriter();
+out.println("<h1>Student details</h1>");
+~~~
+
+setStatus selects a result code. setContentType describes the representation. The charset determines how Java characters become bytes. getWriter is for characters; getOutputStream is for binary output. Do not mix both for the same response without the API’s permitted reset behavior.
+
+HTML text from a request or database needs HTML encoding. A name like Asha & Ben should display its ampersand, and a name containing a tag must remain text. Context matters: encoding for HTML text is not automatically safe in JavaScript, CSS or a URL. The project keeps user values in HTML text or properly quoted/encoded form attributes.
+
+~~~java
+static String escapeHtml(String value) {
+    return value.replace("&", "&amp;")
+        .replace("<", "&lt;").replace(">", "&gt;")
+        .replace("\"", "&quot;").replace("'", "&#39;");
+}
+~~~
+
+## JSON is serialized data
+
+The source’s ProductServlet manually concatenates JSON strings. An input containing quotes or control characters would break that output. Use a JSON serializer for nontrivial API output. The project uses Jackson for its read-only JSON representation and sets application/json with UTF-8. Its public JSON endpoint exposes only selected Student fields.
+
+~~~java
+response.setContentType("application/json;charset=UTF-8");
+objectMapper.writeValue(response.getWriter(), students);
+~~~
+
+An ObjectMapper configured once and not reconfigured during requests can be reused. Do not mutate its configuration concurrently. A DTO keeps internal fields and entity relationships from accidentally becoming part of the public representation.
+
+<JavaAdvancedLab chapter={11} id="json-response" />
+
+The source WelcomeServlet gets a username from an HttpSession and prints the current server time. The complete source example supplies a fallback for an absent username, does not create a session just to display a public greeting, and escapes HTML. Its John/Sarah output demonstrates personalization; exact sample timestamps are illustrations rather than runtime observations.
+
+**Remember this:** setting Content-Type to application/json does not convert invalid text into valid JSON. Sending HTML with a JSON label creates a client-side interpretation problem.

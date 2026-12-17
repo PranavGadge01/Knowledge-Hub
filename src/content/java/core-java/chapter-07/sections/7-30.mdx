@@ -1,0 +1,369 @@
+Do not skip this section. Collections become significantly easier to understand when you implement their algorithms yourself and then compare them with Java's built-in implementations.
+
+Chapter 7 practical lab tracker 0/39
+
+Level 1 — Basic collection operations 0/6
+
+Dynamic student list
+
+Implement add, update, remove and search using ArrayList.
+
+Duplicate remover
+
+Remove duplicate integers while preserving their original order using LinkedHashSet.
+
+Word frequency counter
+
+```java
+
+   Count occurrences of words using HashMap and merge().
+
+```
+
+Character frequency counter
+
+Count Unicode code points in a String using a suitable Map.
+
+Sorted unique marks
+
+Store marks in TreeSet and retrieve nearest values.
+
+Student directory
+
+Store student IDs and names using a Map.
+
+Level 2 — Data structures from scratch 0/6
+
+Custom dynamic array
+
+Implement add, get, remove, size and capacity expansion using Object[]. Doubly linked list
+
+Implement linked nodes, insertion, removal and endpoint access.
+
+Custom stack
+
+Implement push, pop and peek using a dynamic array.
+
+Circular queue
+
+Implement enqueue, dequeue and wraparound indexing.
+
+Binary min-heap
+
+Implement insertion, extraction and heap-order restoration.
+
+Simplified hash table
+
+```java
+
+   Implement buckets, linked collision chains, put(), get() and resizing.
+
+```
+
+Level 3 — Equality and ordering 0/6
+
+Custom Student equality
+
+```java
+
+   Implement equals() and hashCode() using a stable logical identity.
+
+```
+
+Hash collision laboratory
+
+Create distinct keys with identical hash codes and verify successful retrieval.
+
+Mutable key experiment
+
+Demonstrate lookup failure after mutating a key, then redesign it as immutable.
+
+Comparable implementation
+
+Define natural ordering for Product objects.
+
+Multiple sorting policies
+
+Sort products by name, price and stock using independent comparators.
+
+TreeSet comparator bug
+
+Demonstrate accidental element exclusion when a comparator returns zero, then add appropriate tie-breakers.
+
+Level 4 — Advanced collections 0/8
+
+LRU cache
+
+Implement bounded access-order caching using LinkedHashMap.
+
+Iterator removal Safely remove odd numbers while traversing an ArrayList.
+
+Fail-fast experiment
+
+Trigger ConcurrentModificationException and repair the traversal.
+
+Unmodifiable view and copy
+
+Demonstrate the differences using a mutable backing list.
+
+Range search
+
+Build a product-price search with NavigableMap.
+
+Concurrent word counter
+
+```java
+
+   Use ConcurrentHashMap.merge() with multiple worker threads.
+
+```
+
+Snapshot iterator
+
+Investigate CopyOnWriteArrayList behavior after modifications.
+
+Producer-consumer queue
+
+Implement a small worker system using BlockingQueue with coordinated termination.
+
+Level 5 — Interview and DSA problems 0/8
+
+Two Sum
+
+Find two values adding to a target using HashMap.
+
+Valid parentheses
+
+Validate bracket nesting using ArrayDeque as a stack.
+
+First non-repeating character
+
+Use insertion-order frequency tracking.
+
+Top K frequent elements
+
+Combine HashMap with PriorityQueue.
+
+Kth largest element
+
+Use a bounded min-heap.
+
+Sliding window maximum
+
+Use a monotonic deque.
+
+Merge K sorted lists
+
+Use PriorityQueue to select the smallest next item. Intersection of arrays
+
+Use hash-based membership to find common values.
+
+Level 6 — Mini-project extensions 0/5
+
+Print job scheduling
+
+Extend PrintJobManager with FIFO and priority-based scheduling options.
+
+Inventory management
+
+Use maps for products, sets for unique categories and lists for transactions.
+
+Attendance analytics
+
+Track unique students and aggregate attendance by student and subject.
+
+Leaderboard system
+
+Maintain student rankings with explicit ordering and tie-breakers.
+
+File-based job management
+
+Combine Chapter 6 file handling with persistent collection data.
+
+Chapter 7 coverage and quality review
+
+Important misconceptions corrected
+
+Common misconception Correct understanding
+
+Map extends Collection Map is a separate framework interface
+
+ArrayList immediately allocates ten slots in every default constructor call OpenJDK 17 ordinarily uses lazy initial allocation
+
+ArrayList size and capacity are identical Capacity may exceed size
+
+```java
+
+Every ArrayList insertion is O(1)
+
+```
+
+Positional insertion can require shifting
+
+```java
+
+LinkedList insertion is always O(1)
+            Location lookup can require O(n)
+
+```
+
+HashSet maintains insertion order HashSet does not guarantee iteration order
+
+HashMap entries are sorted by key HashMap does not guarantee ordering
+
+HashMap never has collisions Collisions are expected and handled internally Common misconception Correct understanding
+
+HashMap always treeifies at exactly eight entries Actual treeification depends on insertion path, bin count and table capacity
+
+```java
+
+HashMap always guarantees worst-case O(log
+n) lookup
+
+```
+
+Key properties and collision behavior matter
+
+Equal hash codes imply equal objects Hash codes can collide
+
+Mutable objects can always be safe map keys Equality-affecting mutation can invalidate lookup
+
+PriorityQueue's entire backing array is sorted It maintains a heap-order property
+
+ConcurrentModificationException requires two threads It can happen within a single thread
+
+ConcurrentHashMap still primarily uses fixed segment locks That describes older implementations
+
+```java
+
+Arrays.asList() creates a normal resizable
+
+```
+
+ArrayList It creates a fixed-size backed list
+
+Unmodifiable means deeply immutable Referenced elements may remain mutable
+
+Thread-safe methods make every compound operation atomic Multi-step operations may need additional coordination
+
+Actual technical verification
+
+I executed focused Java tests using OpenJDK 21.0.12.1 with javac --release 17 .
+
+Verification Result
+
+ArrayList capacity at size 1: 10 Passed
+
+Capacity progression: 15, 22, 33, 49, 73 Passed
+
+HashMap with eight colliding keys at capacity 64 Linked bin verified
+
+HashMap with nine colliding keys at capacity 64 Tree bin verified
+
+Retrieval of a key from the collision-heavy map Passed
+
+PriorityQueue minimum-first retrieval Passed Verification Result
+
+LinkedHashMap access ordering Passed
+
+ArrayList fail-fast demonstration Passed
+
+ConcurrentHashMap atomic merge across two threads Passed
+
+PrintJobManager compilation Passed without warnings
+
+Duplicate print-job rejection Passed
+
+Priority processing and generated statistics Passed
+
+For the capacity and treeification experiments, I inspected runtime implementation details in a controlled local test. These observations corroborate the OpenJDK source explanations, but the runtime used was JDK 21 rather than a native JDK 17 installation.
+
+Official reference material
+
+Reference Purpose
+
+docs.oracle.com Framework architecture
+
+docs.oracle.com List behavior and performance
+
+github.com Backing-array expansion
+
+github.com Hashing, resizing and treeification
+
+docs.oracle.com Map contract
+
+docs.oracle.com Sorted mapping
+
+docs.oracle.com Circular-array deque
+
+docs.oracle.com Heap-based priority queue
+
+docs.oracle.com Algorithms and wrappers
+
+docs.oracle.com Thread-safe collection implementations
+
+Scope and limitations I preserved the collection and wrapper-class references in your original PDF. Since it does not contain an extensive standalone Collections Framework chapter in its extracted text, the detailed algorithms, diagrams, exercises and integrated project are newly developed material.
+
+I inspected the extracted text of the original PDF, but did not independently inspect every rendered page image in this turn, so small handwritten or image-only annotations may not have been captured.
+
+I selected the print-job management example to demonstrate multiple collections working together rather than repeating another basic student-list application.
+
+The verification table identifies the tests actually performed. Other examples contain expected outputs and were not all individually executed. Interactive laboratories simulate data structures rather than running an embedded JVM. Complexity illustrations are theoretical, not measured performance benchmarks.
+
+JAVA MASTER NOTES — VOLUME 01
+
+Chapter 1 — Completed
+
+Introduction to Java and JVM Internals
+
+Chapter 2 — Completed
+
+Java Programming Fundamentals
+
+Chapter 3 — Completed
+
+Object-Oriented Programming
+
+Chapter 4 — Completed
+
+Memory Management and Class Structure
+
+Chapter 5 — Completed
+
+Strings, Wrapper Classes and Generics
+
+Chapter 6 — Completed
+
+Exception Handling and File Handling
+
+Chapter 7 — Completed
+
+Java Collections Framework 7/9 77.78%
+
+Core Java
+
+2 chapters remaining 7/36 19.44%
+
+Complete handbook
+
+29 chapters remaining
+
+Lambda →
+
+```java
+
+    filter()
+    map()
+    collect()
+
+```
+
+UP NEXT Chapter 8 — Java 8 Features and Modern Java
+
+Lambda expressions, functional interfaces, method references, Stream API, intermediate and terminal operations, Collectors, Optional, Date and Time API, default methods, records and modern Java language features.
+
+Chapter 8 will build directly on generics and collections to explain modern functional-style Java programming. These concepts are used extensively in Spring Boot, data processing and production backend code.
+
+Start Chapter 8
+
+03/12/2026, 17:38:16 · gpt-6-2-thinking

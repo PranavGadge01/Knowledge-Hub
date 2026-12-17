@@ -1,0 +1,63 @@
+Consider this statement:
+
+~~~java
+Student s = new Student();
+~~~
+
+There are several operations hidden inside this one line.
+
+<OopFigure id="creation-statement" />
+
+### Internal object creation process
+
+When the JVM executes the object creation expression, the class must be available and initialized as required. Memory is allocated for the instance, its fields receive default values, and the constructor initialization process runs.
+
+When the constructor completes successfully, the expression produces a reference that can be assigned to `s`.
+
+1. Load, link and initialize the class if required.
+
+2. Allocate memory for the new object.
+
+3. Assign default values to instance fields, including superclass fields.
+
+4. Execute the constructor chain and applicable instance initializers.
+
+5. Complete the constructor and assign the resulting reference.
+
+The JVM may optimize physical allocations, but this is the logical behavior required by Java.
+
+### Memory representation
+
+<OopFigure id="stack-heap" />
+
+Review the [JVM stack, heap and memory areas](/library/java/core-java/introduction-to-java#section-1-8) for the context of this diagram.
+
+A reference is not necessarily a directly exposed raw memory address. Java manages references internally.
+
+### Declaration does not mean object creation
+
+~~~java
+Student s;
+~~~
+
+This declares a local reference variable but does not create a Student object.
+
+~~~java
+Student s = null;
+~~~
+
+This initializes the reference to null, still without creating a Student object.
+
+~~~java
+Student s = new Student();
+~~~
+
+This creates a Student instance and assigns its reference.
+
+<JavaOop id="object-identity" />
+
+<Callout kind="important">
+
+Important: `Student b = a;` does not copy the Student object. It copies the reference value.
+
+</Callout>

@@ -1,0 +1,187 @@
+#### Important `Files` methods
+
+| Operation | API |
+| --- | --- |
+| Create an empty file | `Files.createFile()` |
+| Create one directory | `Files.createDirectory()` |
+| Create directories and missing parents | `Files.createDirectories()` |
+| Check existence | `Files.exists()` |
+| Check for a regular file | `Files.isRegularFile()` |
+| Read or write a small text file | `Files.readString()` / `Files.writeString()` |
+| Read every byte into memory | `Files.readAllBytes()` |
+| Read all text lines into memory | `Files.readAllLines()` |
+| Stream text lines | `Files.lines()` |
+| Get file size | `Files.size()` |
+| Copy or move | `Files.copy()` / `Files.move()` |
+| Delete or delete if present | `Files.delete()` / `Files.deleteIfExists()` |
+| List immediate entries | `Files.list()` |
+| Traverse a tree | `Files.walk()` / `Files.walkFileTree()` |
+
+These are standard Java filesystem APIs. [Files (Java SE 17 &amp; JDK 17); Path (Java SE 17 &amp; JDK 17)]
+
+#### 6.18.1 Creating, writing and reading a file
+
+
+
+<Flow steps={['Create missing directories', 'Resolve notes.txt', 'Write UTF-8 text', 'Read UTF-8 text', 'Print contents and byte size']} />
+
+**Complete program: `FileOperationsDemo.java`**
+
+```java
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class FileOperationsDemo {
+    public static void main(String[] args) throws IOException {
+        Path directory = Path.of("java6-lab");
+        Files.createDirectories(directory);
+        Path file = directory.resolve("notes.txt");
+        Files.writeString(file, "Java File Handling\n", StandardCharsets.UTF_8);
+        String content = Files.readString(file, StandardCharsets.UTF_8);
+        System.out.print(content);
+        System.out.println("File size: " + Files.size(file));
+    }
+}
+```
+
+Expected output:
+
+```text
+Java File Handling
+File size: 19
+```
+
+The size includes the newline character, encoded here as one byte in UTF-8.
+
+#### 6.18.2 Overwriting vs appending
+
+
+
+By default, `Files.writeString()` with no open options creates a missing file or truncates an existing file before writing.
+
+```java
+Files.writeString(file, "First line\n");
+Files.writeString(file, "Second line\n");
+```
+
+The second write replaces the first. Final content:
+
+```text
+Second line
+```
+
+To append:
+
+```java
+import java.nio.file.StandardOpenOption;
+
+Files.writeString(file, "Third line\n",
+    StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+```
+
+Final content:
+
+```text
+Second line
+Third line
+```
+
+| Option | Purpose |
+| --- | --- |
+| `READ` | Open for reading |
+| `WRITE` | Open for writing |
+| `CREATE` | Create the file if it is missing |
+| `CREATE_NEW` | Create only when no file already exists |
+| `APPEND` | Write at the end of the file |
+| `TRUNCATE_EXISTING` | Reduce existing contents to zero length when opened for writing |
+| `SYNC` | Request synchronous updates of file content and metadata |
+| `DSYNC` | Request synchronous updates of file content |
+
+Not every option combination is supported.
+
+Concurrent appends are not automatically guaranteed to form atomic application-level records on every filesystem.
+
+Change the text, then try overwrite, append, create and delete. The virtual editor operates on in-memory state only; it never accesses files on the learner’s device.
+
+#### Interactive experiment
+
+<JavaNextLab chapter={6} id="virtual-file-editor" />
+
+#### 6.18.3 Copying and moving files
+
+```java
+import java.nio.file.StandardCopyOption;
+
+Path source = Path.of("notes.txt");
+Path destination = Path.of("backup.txt");
+Files.copy(source, destination, StandardCopyOption.REPLACE_EXISTING);
+```
+
+The source remains in its original location. By contrast, a successful move changes the original destination pathname to the new location:
+
+```java
+Files.move(destination, Path.of("archived-notes.txt"),
+    StandardCopyOption.REPLACE_EXISTING);
+```
+
+Copying a directory with `Files.copy()` does not automatically copy its descendants. Recursive directory copying requires tree traversal or another suitable API.
+
+#### 6.18.4 Deleting files
+
+
+
+```java
+
+ Files.delete(Path.of("backup.txt"));
+
+```
+
+This can throw NoSuchFileException if the requested entry does not exist.
+
+Alternatively:
+
+```java
+
+ boolean deleted = Files.deleteIfExists(
+ Path.of("backup.txt")
+ );
+
+```
+
+The return value indicates whether an entry was deleted. Deletion can still fail for other reasons, such as permission restrictions.
+
+A non-empty directory generally cannot be deleted using an ordinary single-entry delete operation.
+
+#### 6.18.5 Listing and traversing directories
+
+
+
+```java
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.stream.Stream;
+
+public class DirectoryDemo {
+    public static void main(String[] args) throws IOException {
+        Path directory = Path.of("java6-lab");
+        try (Stream<Path> entries = Files.list(directory)) {
+            entries.forEach(System.out::println);
+        }
+        System.out.println("--- Recursive ---");
+        try (Stream<Path> paths = Files.walk(directory)) {
+            paths.forEach(System.out::println);
+        }
+    }
+}
+```
+
+Files.list() processes immediate directory entries.
+
+Files.walk() traverses a tree, including descendants.
+
+Both return streams that hold filesystem resources and should be closed.
+
+The traversal order should not be assumed to be alphabetical unless explicitly sorted.

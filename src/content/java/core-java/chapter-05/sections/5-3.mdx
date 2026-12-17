@@ -1,0 +1,120 @@
+### What does immutable mean?
+
+An immutable object's observable value cannot be changed after construction.
+
+String is immutable. Consider:
+
+~~~java
+String language = "Java";
+
+language.concat(" Programming");
+
+System.out.println(language);
+~~~
+
+Output:
+
+~~~text
+Java
+~~~
+
+Why did the String not change?
+
+The `concat()` operation returns a String representing the combined text. It does not modify the original String object.
+
+Correct usage:
+
+~~~java
+language = language.concat(" Programming");
+
+System.out.println(language);
+~~~
+
+Output:
+
+~~~text
+Java Programming
+~~~
+
+The reference variable now points to the resulting String.
+
+#### 5.3.1 Internal memory working
+
+<SourceFigure src="/assets/java/memory-and-types/page-166-figure-1.webp" description={"Before concatenation; \"Java\"; language"} width={951} height={247} />
+
+After reassignment
+
+<SourceFigure src="/assets/java/memory-and-types/page-166-figure-2.webp" description={"\"Java\" — unchanged; language; \"Java Programming\""} width={951} height={299} />
+
+The original object may remain reachable through other references or the intern pool. It is not necessarily garbage simply because the variable was reassigned.
+
+<JavaCoreLab id="immutability" />
+
+#### 5.3.2 Why is String immutable?
+
+| Reason | Benefit |
+| --- | --- |
+| String pooling | Identical text can safely share a canonical object |
+| Hash-code consistency | Useful as a HashMap key |
+| Thread safety | String contents cannot be concurrently modified |
+| Security-sensitive APIs | Textual values cannot be altered through another alias |
+| Predictable behavior | Passing a String to another method cannot mutate its text |
+
+String immutability does not make every program using strings thread-safe. Shared variables containing String references may still require synchronization.
+
+#### 5.3.3 How does Java achieve String immutability?
+
+String is declared final, preventing subclasses from changing its public behavior through overriding.
+
+Its internal text representation is encapsulated.
+
+Mutable inputs, such as character arrays, are copied when necessary.
+
+~~~java
+char[] letters = {'J', 'a', 'v', 'a'};
+
+String text = new String(letters);
+
+letters[0] = 'L';
+
+System.out.println(text);
+~~~
+
+Output:
+
+~~~text
+Java
+~~~
+
+The String does not expose its mutable internal representation through ordinary public methods.
+
+### Is final the same as immutable?
+
+No. Recall Chapter 3.
+
+~~~java
+String name = "Amit";
+
+name = "Neha"; // Valid
+~~~
+
+String objects remain immutable, but the reference can be reassigned.
+
+~~~java
+final String name = "Amit";
+
+// name = "Neha"; // Compilation error
+~~~
+
+Here, the reference is also protected against reassignment.
+
+By contrast:
+
+~~~java
+final StringBuilder builder =
+    new StringBuilder("Java");
+
+builder.append(" Rocks"); // Valid
+~~~
+
+The reference is final, but the object is mutable.

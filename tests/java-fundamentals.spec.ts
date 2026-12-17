@@ -1,0 +1,67 @@
+import { expect, test } from '@playwright/test'
+import { quiz } from '../src/content/java/core-java/chapter-02/assessment'
+import { storageKey } from '../src/progress/model'
+
+const chapter = '/library/java/core-java/java-programming-fundamentals'
+
+test('opens the project by its section URL and verifies the report and validation', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', error => errors.push(error.message))
+  await page.goto(chapter + '#section-2-16')
+  await expect(page.getByRole('heading', { level: 1, name: 'Java Programming Fundamentals' })).toBeVisible()
+  await expect(page.locator('.reading-section')).toHaveCount(17)
+  await expect(page.getByText('This simulation could not load', { exact: false })).toHaveCount(0)
+  const project = page.locator('#section-2-16')
+  await expect(project.getByRole('heading', { level: 2 })).toBeInViewport()
+  const download = page.waitForEvent('download')
+  await project.getByRole('link', { name: 'Download MarksReport.java' }).click()
+  expect((await download).suggestedFilename()).toBe('MarksReport.java')
+  await expect(project.locator('.console')).toContainText('Average: 83.67%')
+  await project.getByLabel('Subject 2', { exact: true }).fill('abc')
+  await project.getByRole('button', { name: 'Calculate result' }).click()
+  await expect(project.getByRole('alert')).toBeVisible()
+  await project.getByLabel('Subject 2', { exact: true }).fill('35')
+  await project.getByRole('button', { name: 'Calculate result' }).click()
+  await expect(project.locator('.console')).toContainText('Result: FAIL')
+  await expect(project.locator('.console')).toContainText('Grade: F')
+  await project.getByRole('button', { name: 'Mark section complete' }).click()
+  await project.getByRole('button', { name: 'Bookmark section' }).click()
+  await page.reload()
+  await expect(project.getByRole('button', { name: 'Mark section incomplete' })).toBeVisible()
+  await expect(project.getByRole('button', { name: 'Remove section bookmark' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Next · Object-Oriented Programming in Java' })).toHaveAttribute('href', '/library/java/core-java/object-oriented-programming')
+  expect(errors).toEqual([])
+})
+
+test('scores the original quiz and saves assignment completion across reload', async ({ page }) => {
+  await page.goto(chapter + '?mode=practice#assignments')
+  const assignments = page.getByRole('region', { name: 'Practical assignments' })
+  await expect(assignments.getByRole('checkbox')).toHaveCount(24)
+  const first = assignments.getByRole('checkbox', { name: /Basic calculator/ })
+  await first.check()
+  await page.reload()
+  await expect(first).toBeChecked()
+  await expect(assignments.getByRole('progressbar', { name: 'Beginner assignment progress' })).toHaveAttribute('value', '1')
+  const interview = page.getByRole('region', { name: 'Interview questions' })
+  await expect(interview.locator('details')).toHaveCount(25)
+  const challenges = page.getByRole('region', { name: 'Predict the output' })
+  await expect(challenges.locator('details')).toHaveCount(10)
+  await expect(challenges.getByText('3.0', { exact: true })).toBeHidden()
+  await challenges.getByText('Reveal output', { exact: true }).first().click()
+  await expect(challenges.getByText('3.0', { exact: true })).toBeVisible()
+  for (const question of quiz) await page.locator('#quiz-' + question.id).getByRole('radio', { name: question.options[question.correct], exact: true }).check()
+  await page.getByRole('button', { name: 'Submit quiz' }).click()
+  await expect(page.getByText('Score 15 / 15')).toBeVisible()
+  await expect.poll(() => page.evaluate(key => JSON.parse(localStorage.getItem(key) ?? '{}').attempts?.[0]?.score, storageKey)).toBe(15)
+  await page.reload()
+  await expect(page.getByText('Latest saved score 15/15')).toBeVisible()
+})
+
+test('indexes Chapter 2 body text and provides the quick revision view', async ({ page }) => {
+  await page.goto('/search')
+  await page.getByRole('searchbox').fill('MarksReport')
+  await expect(page.getByRole('link', { name: /Java Programming Fundamentals.*Integrated Practical Project/ })).toHaveAttribute('href', chapter + '#section-2-16')
+  await page.goto(chapter + '?mode=revision')
+  await expect(page.getByRole('heading', { name: 'Quick revision cheat sheet' })).toBeVisible()
+  await expect(page.getByRole('cell', { name: 'Variable-arity parameter represented as an array' })).toBeVisible()
+})

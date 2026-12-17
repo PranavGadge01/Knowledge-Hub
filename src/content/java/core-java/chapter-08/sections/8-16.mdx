@@ -1,0 +1,260 @@
+Before Java 8, developers commonly used:
+
+java.util.Date
+
+java.util.Calendar
+
+java.text.SimpleDateFormat
+
+These legacy APIs can still appear in existing code.
+
+However, many of their classes are mutable, and SimpleDateFormat is not inherently safe for unsynchronized concurrent use.
+
+Java 8 introduced the modern java.time API, designed around clearer date/time semantics and immutable core value types.
+
+#### 8.16.1 Choosing the correct date/time type
+
+| Type | Fixed example | Meaning and use |
+| --- | --- | --- |
+| LocalDate | 2026-01-10 | Date only — birthdays and attendance dates |
+| LocalTime | 10:30:00 | Time of day — a recurring lecture schedule |
+| LocalDateTime | 2026-01-10T10:30 | Local date and time without a zone |
+| ZonedDateTime | 2026-01-10T10:30+05:30[Asia/Kolkata] | Date/time with regional time-zone rules |
+| Instant | 2026-01-10T05:00:00Z | A specific point on the global timeline |
+
+These example timestamps are fixed demonstration values, not current-time readings.
+
+#### 8.16.2 LocalDate
+
+
+
+LocalDate represents a calendar date without a time of day or time zone.
+
+```java
+LocalDate date = LocalDate.of(2026, 1, 10);
+System.out.println(date);
+System.out.println(date.getYear());
+System.out.println(date.getMonth());
+System.out.println(date.getDayOfMonth());
+```
+
+**Output:** 2026-01-10, 2026, JANUARY, 10.
+
+Useful operations include date.plusDays(5), date.minusWeeks(2), date.plusMonths(1), date.isBefore(anotherDate) and date.isAfter(anotherDate). They return new values rather than modifying the original immutable date object.
+
+Immutability example:
+
+```java
+LocalDate date = LocalDate.of(2026, 1, 10);
+date.plusDays(5); // returned value is ignored
+System.out.println(date); // 2026-01-10
+
+date = date.plusDays(5); // use the returned value
+```
+
+#### 8.16.3 LocalTime and LocalDateTime
+
+```java
+LocalTime time = LocalTime.of(10, 30);
+LocalDateTime dateTime = LocalDateTime.of(2026, 1, 10, 10, 30);
+```
+
+Results: 10:30 and 2026-01-10T10:30.
+
+LocalDateTime does not contain a time-zone offset. It cannot uniquely identify a global instant without additional information.
+
+For example, 10:30 in Mumbai and 10:30 in London may identify different points on the timeline.
+
+#### 8.16.4 Instant, ZoneId and ZonedDateTime
+
+
+
+```java
+Instant instant = Instant.parse("2026-01-10T05:00:00Z");
+ZoneId zone = ZoneId.of("Asia/Kolkata");
+ZonedDateTime indiaTime = instant.atZone(zone);
+System.out.println(indiaTime);
+```
+
+**Expected output:** 2026-01-10T10:30+05:30[Asia/Kolkata].
+
+A ZonedDateTime combines local date/time information, the resolved UTC offset and regional time-zone rules.
+
+OffsetDateTime is another useful type. It includes a UTC offset but does not retain a full regional ZoneId's rules.
+
+| Representation | Local time for the same instant |
+| --- | --- |
+| Instant (UTC) | 2026-01-10 05:00 UTC |
+| Mumbai | 10:30 (+05:30) |
+| Tokyo | 14:00 (+09:00) |
+
+Same instant, different local representations.
+
+#### 8.16.5 Period vs Duration
+
+
+
+Period represents a date-based amount using years, months and days.
+
+```java
+
+ Period period = Period.between(
+ LocalDate.of(2026, 1, 10),
+ LocalDate.of(2026, 2, 15)
+ );
+ System.out.println(period);
+
+```
+
+**Output:**
+
+P1M5D
+
+Duration represents a time-based amount measured in seconds and nanoseconds.
+
+```java
+
+ Duration duration = Duration.between(
+ LocalTime.of(9, 0),
+ LocalTime.of(11, 30)
+ );
+ System.out.println(duration.toMinutes());
+
+```
+
+**Output:**
+
+150
+
+| Period | Duration |
+| --- | --- |
+| Date-based | Time-based |
+| Years, months and days | Seconds and nanoseconds |
+| Example: age or subscription period | Example: session duration |
+| A day follows calendar semantics | A duration of one day means exactly 24 hours |
+
+This distinction matters around daylight-saving time transitions, where one calendar day in a regional time zone may not equal exactly 24 elapsed hours. [java.time (Java SE 17 &amp; JDK 17); Period (Java SE 17 &amp; JDK 17); ZonedDateTime (Java SE 17 &amp; JDK 17)]
+
+#### 8.16.6 Formatting and parsing
+
+DateTimeFormatter converts date/time values into text and parses textual representations.
+
+```java
+DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-uuuu");
+LocalDate date = LocalDate.of(2026, 1, 10);
+System.out.println(date.format(formatter));
+LocalDate parsed = LocalDate.parse("10-01-2026", formatter);
+```
+
+**Formatted output:** 10-01-2026. **Parsed result:** 2026-01-10.
+
+| Symbol | Meaning |
+| --- | --- |
+| uuuu | Proleptic year |
+| yyyy | Year of era |
+| MM | Month |
+| dd | Day of month |
+| HH | 24-hour clock hour |
+| hh | 12-hour clock hour |
+| mm | Minute |
+| ss | Second |
+| a | AM/PM marker |
+| XXX | ISO-style UTC offset |
+
+Do not confuse uppercase MM for month with lowercase mm for minute.
+
+For strict date validation, set the resolver style; invalid dates can throw DateTimeParseException:
+
+```java
+DateTimeFormatter strictFormatter = DateTimeFormatter
+    .ofPattern("dd-MM-uuuu")
+    .withResolverStyle(ResolverStyle.STRICT);
+LocalDate strictDate = LocalDate.parse("10-01-2026", strictFormatter);
+```
+
+Interactive date-handling laboratory
+
+The export dropped its date picker. The LocalDate laboratory below restores a labeled ISO date field and validates Gregorian leap days before arithmetic. The source preset starts with 2026-01-10, adds 5 days and returns 2026-01-15.
+
+```java
+LocalDate original = LocalDate.parse("2026-01-10");
+LocalDate result = original.plusDays(5);
+```
+
+The original date remains unchanged. The simulation models date-only Gregorian calendar arithmetic within the selected date range.
+
+#### 8.16.7 Complete runnable Date and Time program
+
+DateTimeDemo.java — Java 8-compatible
+
+```java
+import java.time.*;
+import java.time.format.*;
+
+public class DateTimeDemo {
+    public static void main(String[] args) {
+        LocalDate date = LocalDate.of(2026, 1, 10);
+        System.out.println("Original: " + date);
+        System.out.println("After 5 days: " + date.plusDays(5));
+
+        DateTimeFormatter formatter = DateTimeFormatter
+            .ofPattern("dd-MM-uuuu")
+            .withResolverStyle(ResolverStyle.STRICT);
+        System.out.println(date.format(formatter));
+
+        Instant instant = Instant.parse("2026-01-01T00:00:00Z");
+        ZonedDateTime zoned = instant.atZone(ZoneId.of("Asia/Kolkata"));
+        System.out.println(zoned);
+
+        Duration duration = Duration.between(LocalTime.of(9, 0), LocalTime.of(11, 30));
+        System.out.println("Minutes: " + duration.toMinutes());
+    }
+}
+```
+
+**Expected output:**
+
+```text
+Original: 2026-01-10
+After 5 days: 2026-01-15
+10-01-2026
+2026-01-01T05:30+05:30[Asia/Kolkata]
+Minutes: 150
+```
+
+The fixed-instant time-zone conversion was also verified in the Java execution checks.
+
+#### 8.16.8 Modern date/time in backend development
+
+
+
+| Requirement | Suitable type |
+| --- | --- |
+| Student date of birth | LocalDate |
+| Attendance date | LocalDate |
+| Lecture start time | LocalTime |
+| Globally comparable creation timestamp | Instant |
+| Appointment with regional time-zone rules | ZonedDateTime or local date/time plus ZoneId |
+| API timestamp with explicit offset | OffsetDateTime |
+| Session elapsed duration | Duration |
+| Calendar-based subscription length | Period |
+
+For measuring elapsed execution time within one process, System.nanoTime() is generally more suitable than wall-clock date/time APIs.
+
+For testable business logic involving current dates, inject a Clock rather than hardcoding dependence on LocalDate.now() everywhere.
+
+```java
+
+ Clock clock = Clock.fixed(
+ Instant.parse("2026-01-10T00:00:00Z"),
+ ZoneId.of("Asia/Kolkata")
+ );
+ LocalDate date = LocalDate.now(clock);
+
+```
+
+The same test always observes the fixed demonstration date.
+
+## Interactive experiment
+
+<JavaNextLab chapter={8} id="date-handling" />

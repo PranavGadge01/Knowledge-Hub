@@ -1,0 +1,41 @@
+## A request is a message, not a remote Java method call
+
+The source’s example is easiest to understand as readable HTTP/1.1:
+
+~~~http
+GET /student-app/students?id=101 HTTP/1.1
+Host: localhost:8080
+User-Agent: ExampleBrowser
+Accept: text/html
+
+~~~
+
+The first line contains the method, request target and protocol version. Headers carry metadata. A blank line ends the header section. A request may carry content according to its method and framing; the GET above has none. Do not assume every request has a body or that every body is a form.
+
+The browser supplies some headers, such as Host. Accept describes preferred response media types. Content-Type describes the representation of a message’s own content. They answer different questions.
+
+A response has a status code, headers and, when allowed, content:
+
+~~~http
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=UTF-8
+Cache-Control: no-store
+
+<!doctype html><html><body><h1>Student 101</h1></body></html>
+~~~
+
+The status communicates the result. Content-Type tells the browser how to interpret the body. The container manages correct byte framing, including content length or transfer framing where relevant; do not copy the source’s illustrative Content-Length: 1234 into a program unless it is the actual byte length.
+
+The request’s Cookie header can return previously stored cookie values. A response’s Set-Cookie asks the browser to store a cookie under policy rules. A servlet session is normally server-side state associated with a session identifier; the browser does not ordinarily store the entire Java HttpSession. We develop this carefully in Chapter 12.
+
+<JavaAdvancedLab chapter={11} id="http-inspector" />
+
+## Representation versus resource
+
+Student 101 is the resource in our example. HTML suitable for a browser and JSON suitable for another application are two possible representations. JSON is a structured text format, not a Java object or a secure transport. Valid JSON requires quoted property names and proper escaping. The client must parse the response according to its media type.
+
+## HTTP is stateless
+
+HTTP request semantics do not require the server to remember a preceding request. A persistent connection can carry many requests, so stateless does not mean a new connection every time. Cookies, server sessions and application storage can add continuity. A servlet must not guess the current user from whichever request happened to run previously.
+
+**Practical connection:** browser developer tools show request URLs, headers, form payloads, status and response bodies. When registration fails, inspect those values before changing JDBC code. The problem may be an incorrect form name or mapping rather than a database failure.

@@ -1,0 +1,59 @@
+{
+  "source": "2(2).pdf",
+  "sha256": "A771AB0F8B57F831D7F7E6DE42081EA4F4EB2C845F56C5694227021D7058F0BA",
+  "physicalPageCount": 3,
+  "reviewArtifacts": "tmp/pdfs/chapter-10",
+  "pages": [
+    {
+      "sourcePage": 1,
+      "description": "JDBC intermediary definition, application/API/vendor-driver/database architecture, API class/interface image and handwritten color caption.",
+      "contentTypes": ["definition", "diagram", "type inventory", "handwritten caption"],
+      "embeddedImages": [14, 15], "vectorPaths": 0, "links": [],
+      "destinations": ["/library/java/advanced-java/jdbc-and-databases#section-10-1", "/library/java/advanced-java/jdbc-and-databases#section-10-3"],
+      "treatment": ["preserved", "reconstructed", "enhanced", "excluded metadata"],
+      "verification": "Individual full-page PNG and both embedded images reviewed with extracted text/layout.",
+      "missingInformation": [],
+      "reconstruction": ["Semantic flow and API responsibilities.", "Supplementary driver history and configuration."],
+      "consolidation": "Definition and architecture reused in intro and JDBC architecture."
+    },
+    {
+      "sourcePage": 2,
+      "description": "Main.java driver load, sample credentials, fixed INSERT, SELECT, cursor/getInt, manual cleanup, catch SQLException, red loading annotation and arrows. Continues p3.",
+      "contentTypes": ["code", "handwritten annotation"],
+      "embeddedImages": [], "vectorPaths": 9, "links": [],
+      "destinations": ["/library/java/advanced-java/jdbc-and-databases#section-10-3", "/library/java/advanced-java/jdbc-and-databases#section-10-4", "/library/java/advanced-java/jdbc-and-databases#section-10-5", "src/content/java/advanced-java/chapter-10/examples/source-original/Main.java"],
+      "treatment": ["preserved", "corrected", "enhanced", "consolidated", "excluded metadata"],
+      "verification": "Render, text and vector marks reviewed; executable transcription compiled with --release17.",
+      "missingInformation": ["Original schema", "Dependency version", "Database/server setup", "Actual runtime output"],
+      "reconstruction": ["Historical README labels inferred employees table.", "Student project and safer JDBC patterns are supplementary."],
+      "consolidation": "Hard wraps joined; final braces recovered from p3."
+    },
+    {
+      "sourcePage": 3,
+      "description": "Final braces closing catch, main and class; remaining page blank except footer.",
+      "contentTypes": ["code continuation", "blank remainder", "footer metadata"],
+      "embeddedImages": [], "vectorPaths": 0, "links": [],
+      "destinations": ["/library/java/advanced-java/jdbc-and-databases#section-10-5", "src/content/java/advanced-java/chapter-10/examples/source-original/Main.java"],
+      "treatment": ["preserved", "consolidated", "excluded metadata"],
+      "verification": "Render and text reviewed individually; page is not classified as wholly blank.",
+      "missingInformation": [], "reconstruction": [],
+      "consolidation": "Braces joined to p2 program."
+    }
+  ],
+  "supplementalSources": [
+    {
+      "source": "cwd syllabus(1).pdf",
+      "sha256": "A787A729113193AE473FAFCC8B705EED4FB9589F5400CFA0EC1C8D1D9FCBA1A2",
+      "physicalPageCount": 5,
+      "reviewArtifacts": "tmp/pdfs/advanced-syllabus",
+      "pages": [
+        {"sourcePage": 1, "description": "Core Java prerequisites and Spring Boot weeks1/2.", "destinations": ["Chapter10 intro"], "treatment": ["consolidated"], "verification": "Scanned page render reviewed; text extraction empty.", "chapter10Use": "Prerequisite and later-technology context."},
+        {"sourcePage": 2, "description": "Week3 JDBC/JPA access, queries, relationships, pagination and transactions; Week4 MVC.", "destinations": ["10.9 bridge"], "treatment": ["consolidated", "enhanced"], "verification": "Scanned page render reviewed.", "chapter10Use": "JDBC foundation; later Spring/JPA material kept distinct."},
+        {"sourcePage": 3, "description": "Student Management project among choices; security/microservice syllabus.", "destinations": ["10.8 project"], "treatment": ["consolidated"], "verification": "Scanned page render reviewed.", "chapter10Use": "Project continuity, not recovered JDBC implementation."},
+        {"sourcePage": 4, "description": "Later distributed/deployment syllabus.", "destinations": ["Source audit"], "treatment": ["consolidated"], "verification": "Scanned page render reviewed.", "chapter10Use": "Scope context only."},
+        {"sourcePage": 5, "description": "Later distributed/deployment/project continuation.", "destinations": ["Source audit"], "treatment": ["consolidated"], "verification": "Scanned page render reviewed.", "chapter10Use": "Scope context only."}
+      ]
+    }
+  ],
+  "supplementaryMaterial": "All assessments, 21 browser labs, relational prerequisites, transactions, pooling and Student project are enhancements from the current brief and technical references, not fabricated original PDF content."
+}

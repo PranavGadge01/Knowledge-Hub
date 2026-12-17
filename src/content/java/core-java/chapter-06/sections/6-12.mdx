@@ -1,0 +1,211 @@
+The problem with traditional resource handling
+
+Consider opening a file:
+
+FileInputStream input =
+
+```java
+
+ new FileInputStream("notes.txt");
+
+```
+
+When the stream opens successfully, the application may acquire an operating-system file handle. The stream is a Java object, but its underlying resource is not simply ordinary heap memory.
+
+If we forget to close the stream, repeated operations can exhaust available file descriptors or retain operating-system resources.
+
+Garbage collection is not a substitute for deterministic resource cleanup.
+
+#### 6.12.1 Traditional try-finally approach
+
+
+
+```java
+
+ import java.io.FileInputStream;
+ import java.io.IOException;
+ public class ManualCloseDemo {
+ public static void main(String[] args)
+ throws IOException {
+
+```
+
+FileInputStream input =
+
+```java
+
+ new FileInputStream("notes.txt");
+ try {
+ System.out.println(input.read());
+ } finally {
+ input.close();
+ }
+ }
+ }
+
+```
+
+The finally block attempts to close the stream even if reading fails.
+
+But there is another issue: what happens if read() throws an exception and close() also throws one?
+
+The close failure may mask the original failure.
+
+This is one reason Java introduced try-with-resources in Java 7.
+
+#### 6.12.2 Try-with-resources syntax
+
+
+
+```java
+
+ try (ResourceType resource = openResource()) {
+ // Use resource
+ }
+
+```
+
+The resource must be compatible with AutoCloseable.
+
+When execution leaves the try body, Java automatically attempts to close the successfully initialized resource.
+
+Complete file-reading example
+
+```java
+
+ import java.io.BufferedReader;
+ import java.io.IOException;
+ import java.nio.file.Files;
+ import java.nio.file.Path;
+ import java.nio.charset.StandardCharsets;
+ public class ResourceReadDemo {
+ public static void main(String[] args) {
+ Path file = Path.of("notes.txt");
+ try (BufferedReader reader =
+ Files.newBufferedReader(
+
+```
+
+file, StandardCharsets.UTF_8
+
+```java
+
+ )) {
+ String line;
+ while ((line = reader.readLine()) != null) {
+ System.out.println(line);
+ }
+ } catch (IOException e) {
+ System.err.println(
+ "Read failed: " + e.getMessage()
+ );
+ }
+ }
+ }
+
+```
+
+No explicit reader.close() is required in the application code.
+
+#### 6.12.3 AutoCloseable and Closeable
+
+
+
+AutoCloseable
+
+close() may throw Exception
+
+Closeable extends AutoCloseable
+
+close() declares IOException
+
+Many Java I/O streams
+
+InputStream · OutputStream · Reader · Writer
+
+Closeable's contract requires repeated closing of an already closed resource to have no effect.
+
+AutoCloseable does not universally impose that same idempotency requirement, although implementing idempotent close() is often advisable.
+
+#### 6.12.4 Creating your own resource
+
+
+
+```java
+
+ public class CustomResourceDemo {
+ static class DatabaseSession
+ implements AutoCloseable {
+ DatabaseSession() {
+ System.out.println("Session opened");
+ }
+ void execute() {
+ System.out.println("Operation executed");
+ }
+ @Override
+ public void close() {
+ System.out.println("Session closed");
+ }
+ }
+ public static void main(String[] args) {
+ try (DatabaseSession session =
+ new DatabaseSession()) {
+ session.execute();
+ }
+ }
+ }
+
+```
+
+**Output:**
+
+Session opened Operation executed Session closed
+
+This is a simulated resource, not an actual database connection.
+
+#### 6.12.5 Multiple resources and closing order
+
+
+
+```java
+
+ try (
+ Resource a = new Resource("A");
+ Resource b = new Resource("B");
+ Resource c = new Resource("C")
+ ) {
+ // Use resources
+ }
+
+```
+
+Initialization occurs in declaration order: A, B, C. Closing occurs in reverse order: C, B, A.
+
+This ordering is useful when one resource depends on another.
+
+For example, a buffered reader may depend on an underlying stream.
+
+If initialization of B fails, A is still automatically closed, assuming A was successfully initialized.
+
+If the try statement includes a catch or finally block, automatic resource closing occurs before execution of those outer handlers.
+
+#### 6.12.6 Java 9 effectively final resource variables
+
+
+
+In Java 9 and later, an existing final or effectively final resource variable can be used directly.
+
+BufferedReader reader =
+
+```java
+
+ Files.newBufferedReader(Path.of("notes.txt"));
+ try (reader) {
+ System.out.println(reader.readLine());
+ }
+
+```
+
+The variable must satisfy the applicable final or effectively final rule.
+
+Try-with-resources is normally the preferred approach for files, sockets, JDBC connections and other AutoCloseable resources owned by the current operation.

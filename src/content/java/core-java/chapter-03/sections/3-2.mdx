@@ -1,0 +1,120 @@
+### What is a class?
+
+A class is a user-defined reference type that defines the structure and behavior of its instances.
+
+Your original notes describe a class as a blueprint or factory that produces objects. That is a useful mental model.
+
+<OopFigure id="blueprint" />
+
+### Basic class syntax
+
+~~~java
+class Student {
+
+    int rollNumber;
+    String name;
+
+    void study() {
+        System.out.println("Student is studying");
+    }
+}
+~~~
+
+The class contains fields and a method.
+
+| Component | Purpose |
+| --- | --- |
+| `class Student` | Defines a new reference type |
+| `rollNumber` | Instance field |
+| `name` | Instance field |
+| `study()` | Instance method |
+
+A class may also contain constructors, static members, initialization blocks, nested classes and interfaces.
+
+### What is an object?
+
+An object is an instance of a class.
+
+~~~java
+Student s1 = new Student();
+
+Student s2 = new Student();
+~~~
+
+Each expression using `new Student()` creates a distinct Student object when it completes successfully.
+
+### Complete program: Classes and objects
+
+StudentDemo.java
+
+~~~java filename=StudentDemo.java
+class Student {
+
+    int rollNumber;
+    String name;
+
+    void display() {
+
+        System.out.println(
+            rollNumber + ": " + name
+        );
+    }
+
+    void study() {
+        System.out.println(name + " is studying");
+    }
+}
+
+public class StudentDemo {
+
+    public static void main(String[] args) {
+
+        Student s1 = new Student();
+
+        s1.rollNumber = 101;
+        s1.name = "Amit";
+
+        Student s2 = new Student();
+
+        s2.rollNumber = 102;
+        s2.name = "Neha";
+
+        s1.display();
+        s2.display();
+
+        s1.study();
+        s2.study();
+    }
+}
+~~~
+
+<Download id="student-demo" />
+
+Expected output:
+
+~~~text
+101: Amit
+102: Neha
+Amit is studying
+Neha is studying
+~~~
+
+### Class vs object
+
+| Class | Object |
+| --- | --- |
+| Defines a type and structure | Instance of a type |
+| Describes fields and methods | Holds individual instance state |
+| Can be used to create objects | Created through an applicable creation mechanism |
+| May contain static members | Has identity and instance behavior |
+| Example: Student | Example: the Student object referred to by s1 |
+
+### Does a class occupy memory?
+
+Your notes state that a class does not occupy object memory directly, whereas objects do.
+
+The accurate explanation is that a loaded class requires runtime class information. Class metadata, method information and static fields require storage. Individual object instances require their own instance storage.
+
+Java does not generally duplicate an entire method's implementation separately for every object.
+
+Therefore, creating 100 Student objects does not normally create 100 independent copies of the `study()` method's code.

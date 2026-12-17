@@ -1,0 +1,201 @@
+Byte streams operate on raw binary data.
+
+They are suitable for copying images, PDFs, videos, ZIP archives and arbitrary file contents without interpreting those bytes as text.
+
+#### 6.19.1 InputStream
+
+
+
+InputStream is an abstract base class for reading bytes.
+
+Important methods:
+
+| `InputStream` method | Purpose |
+| --- | --- |
+| `read()` | Reads one byte as an `int` from 0–255, or returns -1 at end of stream |
+| `read(byte[])` | Reads bytes into an array |
+| `read(byte[], off, len)` | Reads into a selected array range |
+| `readNBytes(...)` | Attempts to read a requested quantity |
+| `readAllBytes()` | Reads the remaining bytes into memory |
+| `skip(...)` | Attempts to skip bytes |
+| `available()` | Estimates bytes that can be read without blocking |
+| `transferTo(...)` | Transfers remaining bytes to an `OutputStream` |
+| `close()` | Closes the stream |
+
+Why does read() return int instead of byte?
+
+A Java byte can represent 256 different bit patterns, from -128 through 127 as signed values.
+
+The read() method must also represent an additional end-of-stream condition.
+
+It uses int so that:
+
+0–255 represent actual byte values.
+
+-1 represents end of stream. Do not cast the result to byte before checking for -1.
+
+#### 6.19.2 FileInputStream
+
+
+
+```java
+
+ import java.io.FileInputStream;
+ import java.io.IOException;
+ public class ByteReadDemo {
+ public static void main(String[] args)
+ throws IOException {
+ try (FileInputStream input =
+ new FileInputStream("notes.txt")) {
+ int value;
+ while ((value = input.read()) != -1) {
+ System.out.println(value);
+ }
+ }
+ }
+ }
+
+```
+
+If notes.txt contains the ASCII text "Java" with no newline, the output is:
+
+74 97 118 97
+
+These are the numerical byte values of the corresponding UTF-8 encoding.
+
+Reading raw bytes and casting each byte to char is not a correct general Unicode text- decoding strategy.
+
+#### 6.19.3 OutputStream and FileOutputStream
+
+
+
+OutputStream is the corresponding abstract base class for writing bytes.
+
+```java
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+
+public class ByteWriteDemo {
+    public static void main(String[] args) throws IOException {
+        try (FileOutputStream output = new FileOutputStream("message.txt")) {
+            byte[] bytes = "Hello Java".getBytes(StandardCharsets.UTF_8);
+            output.write(bytes);
+        }
+    }
+}
+```
+
+The file contains:
+
+Hello Java
+
+The output is bytes. We explicitly converted a String into its UTF-8 representation before writing.
+
+| `OutputStream` method | Purpose |
+| --- | --- |
+| `write(int)` | Writes one byte value |
+| `write(byte[])` | Writes the array's bytes |
+| `write(byte[], off, len)` | Writes the selected array range |
+| `flush()` | Pushes buffered bytes to the downstream stream |
+| `close()` | Closes the stream and releases resources |
+
+#### 6.19.4 Copying a file using a byte buffer
+
+
+
+**Complete program: `BinaryCopyDemo.java`**
+
+```java
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class BinaryCopyDemo {
+    public static void main(String[] args) throws IOException {
+        if (args.length != 2) {
+            System.out.println("Usage: java BinaryCopyDemo source target");
+            return;
+        }
+        Path source = Path.of(args[0]);
+        Path target = Path.of(args[1]);
+        // Prevent a simple accidental self-copy.
+        if (Files.exists(target) && Files.isSameFile(source, target)) {
+            throw new IOException("Source and destination are the same file");
+        }
+        try (InputStream input = Files.newInputStream(source);
+             OutputStream output = Files.newOutputStream(target)) {
+            byte[] buffer = new byte[8192];
+            int bytesRead;
+            long total = 0;
+            while ((bytesRead = input.read(buffer)) != -1) {
+                output.write(buffer, 0, bytesRead);
+                total += bytesRead;
+            }
+            System.out.println("Copied " + total + " bytes");
+        }
+    }
+}
+```
+
+Compile and run with different source and destination files:
+
+```sh
+javac --release 17 BinaryCopyDemo.java
+java BinaryCopyDemo example.pdf backup.pdf
+```
+
+This example is intended for local, trusted paths. It overwrites an existing target and can leave an incomplete target if copying fails. For reliable publication of important files, use a temporary-file strategy as shown later.
+
+#### 6.19.5 Internal memory working
+
+
+
+<Flow steps={['Source file on disk', 'input.read(buffer)', 'Reusable byte[] on the heap', 'output.write(buffer, 0, bytesRead)', 'Destination file on disk']} />
+
+The source can be much larger than the buffer. Each read reuses the same byte array; each write transfers only the bytes read in that iteration.
+
+The local reference to buffer is logically associated with the method frame. The byte array is an ordinary heap object.
+
+The same array can be reused for successive reads.
+
+This is fundamentally different from allocating an array large enough to hold the entire input file.
+
+Why output.write(buffer, 0, bytesRead)?
+
+Suppose the buffer can hold eight bytes, but the final read returns only three.
+
+The remaining five positions may still contain values from the previous iteration.
+
+Writing the entire buffer would write unwanted stale bytes.
+
+Only the number of bytes returned by the latest read should be written.
+
+The byte-copying lab below lets you select a buffer size and advance one read/write step at a time. Each modeled read fills as much of the buffer as possible; real reads can return fewer bytes before reaching end of stream.
+
+#### Interactive experiment
+
+<JavaNextLab chapter={6} id="byte-copying" />
+
+#### 6.19.6 Simpler copying alternatives
+
+
+
+For ordinary filesystem copying:
+
+```java
+Files.copy(source, target, StandardCopyOption.REPLACE_EXISTING);
+```
+
+If you already have streams:
+
+```java
+try (InputStream input = Files.newInputStream(source);
+     OutputStream output = Files.newOutputStream(target)) {
+    long bytes = input.transferTo(output);
+}
+```
+
+The manual buffer loop remains valuable because it demonstrates how streaming transfer works and allows custom progress reporting, hashing or validation.

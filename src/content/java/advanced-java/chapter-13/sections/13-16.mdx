@@ -1,0 +1,53 @@
+### Evolve the application we already built
+
+Chapter 10 made data persistent. Chapter 11 exposed it through HTTP. Chapter 12 separated controllers, services, database access and JSP views. That separation now pays off: controllers still ask the service for student rows, and the service still validates and authorizes the operation. The store implementation changes from JDBC to Hibernate.
+
+The download includes the complete Chapter 12 web layer, session/login protections, JSPs and role checks, with a Hibernate store and entity mappings. It is a standalone Maven WAR, not a patch that requires the reader to assemble missing files.
+
+[Download the complete Hibernate Student Management project](/assets/java/advanced-java/chapter-13/student-hibernate.zip)
+
+```text
+student-hibernate/
+  pom.xml
+  schema.sql                     Chapter 12 baseline
+  migration-v13.sql              version columns + enrollment table
+  README.md                      configuration, build, tests and deployment
+  src/main/java/edu/knowledgehub/student/
+    controller/                  existing HTTP responsibilities
+    filter/                      encoding, access and request protection
+    service/                     validation, password handling, business rules
+    dao/Store.java               existing store contract
+    dao/HibernateStore.java      transaction-scoped persistence operations
+    entity/                      Student, Department, Course, Account, Enrollment
+    config/AppListener.java      DataSource + factory startup/shutdown
+  src/main/webapp/WEB-INF/        descriptor and protected JSP views
+  src/test/java/                  isolated H2 persistence tests
+```
+
+### Which work changed?
+
+```java
+// JDBC: bind values and manually map result columns.
+statement.setLong(1, id);
+// result.next(); new Row(result.getLong(...), ...);
+
+// Hibernate: load a mapped identity and select editable fields.
+Student student = session.find(Student.class, id);
+student.rename(validatedName, validatedEmail);
+```
+
+Hibernate handles row/object translation, managed identity, dirty checking and generated SQL. We still select transaction boundaries, validate inputs, enforce access, design schema constraints, protect credentials and handle failure. A shorter DAO does not remove these responsibilities.
+
+### Setup in a controlled sequence
+
+Use Java 17 or newer and Maven. Create the Chapter 12 training database using `schema.sql` if starting fresh. Apply `migration-v13.sql` once to that baseline. Set `STUDENT_DB_URL`, `STUDENT_DB_USER` and `STUDENT_DB_PASSWORD` in the environment inherited by Tomcat. Build with `mvn clean verify`, then deploy the WAR to Tomcat 11.
+
+Register a local account, promote the intended local administrator with the supplied SQL, log out and log back in, then exercise registration/login/logout, students, courses, departments, search and pagination. The MySQL user needs only appropriate privileges for the chosen local setup; never use a real production password in a code example.
+
+Automated persistence tests use a disposable H2 database, so the project can verify mappings and transaction behavior without claiming an actual MySQL server was tested. H2 is not proof of MySQL dialect, collation, DDL or locking behavior. Follow the README’s real-MySQL smoke checklist as a separate integration check.
+
+<JavaAdvancedLab chapter={13} id="student-dashboard" />
+
+### Read the files in order
+
+Start with an entity and its table, then `HibernateStore` and its transaction helper. Follow one controller call to `StudentService`, store query, row DTO and JSP. Finally inspect factory startup and shutdown. You can explain the entire request without beginning Spring or Volume 03.

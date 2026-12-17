@@ -1,0 +1,1663 @@
+{
+  "sections": [
+    {
+      "id": "java-advanced-10:10-1",
+      "review": {
+        "originalConcepts": [
+          "Why in-memory objects do not survive process exit",
+          "Database persistence and the distinct Java, SQL, JDBC, driver, and DBMS roles",
+          "Object/row mapping and committed durability"
+        ],
+        "representationDecision": "Keep the object-to-row comparison and an architecture flow; use prose for when files remain a better fit.",
+        "transformation": "Retain the comparison table, JDBC pipeline, and table-explorer lab; defer detailed SQL and mapping mechanics to later sections. The existing JDBC pipeline highlights the active code line and synchronizes the bound parameter, result rows, cursor, Java value and console output.",
+        "visualization": "Java object ↔ relational row table; Student → JDBC → driver → MySQL flow; browser-local table explorer and JDBC pipeline.",
+        "preservedTechnicalDetails": [
+          "JDBC does not store data",
+          "Java must map returned columns to object fields",
+          "Uncommitted work is not a committed durable value",
+          "Files remain appropriate for some workloads"
+        ],
+        "redundancyRemoved": "No substantive detail removed; detailed JDBC mechanics are introduced once and developed in their own sections.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "The coordinated browser suite advanced a matching and a missing row through the ResultSet cursor and the final output.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-10:10-2",
+      "review": {
+        "originalConcepts": [
+          "Tables, rows, columns, schema, primary/foreign keys and constraints",
+          "Normalization, CRUD, joins, grouping, types and indexes"
+        ],
+        "representationDecision": "Keep schema and SQL as executable text, compare join semantics in a table, and use labs where row relationships or query plans change visibly.",
+        "transformation": "Retain the schema examples and key-relationship, join, and index-search labs; qualify database-specific behavior and index tradeoffs.",
+        "visualization": "Key-relationship model, INNER/LEFT JOIN result explorer, index comparison/probe explorer, and constraint-bearing DDL.",
+        "preservedTechnicalDetails": [
+          "Composite enrollment key prevents duplicate pairs",
+          "WHERE filters rows before GROUP BY and HAVING filters groups",
+          "Composite-index leading-column order matters",
+          "The optimizer may decline an available index"
+        ],
+        "redundancyRemoved": "No substantive concept removed; repeated SQL semantics are kept with the relevant example instead of being generalized away.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-10:10-3",
+      "review": {
+        "originalConcepts": [
+          "JDBC interfaces and vendor driver implementation",
+          "Four historical JDBC driver types",
+          "Driver discovery, connection establishment, dependency and credential handling"
+        ],
+        "representationDecision": "Use an architecture flow for communication boundaries, a comparison table for driver generations, and a short sequence for discovery versus connecting.",
+        "transformation": "Retain the source API class/interface distinctions and handwritten-note interpretation while adding modern discovery and configuration context.",
+        "visualization": "Java → JDBC → Connector/J → MySQL → results flow; driver-types and JDBC-URL labs; driver comparison table.",
+        "preservedTechnicalDetails": [
+          "DriverManager and SQLException are classes while the listed connection/result APIs are interfaces",
+          "Class.forName loads a class but does not start MySQL",
+          "JDBC 4 drivers are normally service-discovered",
+          "Credentials are not embedded in the checked-in project"
+        ],
+        "redundancyRemoved": "No source meaning removed; obsolete driver types are retained as history and identified as non-default for modern applications.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-10:10-4",
+      "review": {
+        "originalConcepts": [
+          "Connection and statement lifetimes",
+          "Statement, PreparedStatement, CallableStatement and execution-result APIs",
+          "Parameter binding, injection and resource cleanup"
+        ],
+        "representationDecision": "Pair a method-purpose comparison with small code examples; use labs to show value binding and connection ownership.",
+        "transformation": "Retain separate examples for query/update/unknown result shapes, stored routines, injection boundaries, and the first complete SELECT before DAO abstraction.",
+        "visualization": "executeQuery/executeUpdate/execute comparison table; connection lifecycle, statement comparison and parameter-binding labs.",
+        "preservedTechnicalDetails": [
+          "JDBC parameter positions start at one",
+          "Parameters bind values and cannot bind identifiers",
+          "Driver/server preparation details vary",
+          "CallableStatement assumes a matching database routine",
+          "Try-with-resources closes nested resources in reverse order"
+        ],
+        "redundancyRemoved": "No substantive detail removed; the beginner query stays separate from the later pooled DAO project.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-10:10-5",
+      "review": {
+        "originalConcepts": [
+          "ResultSet cursor movement and getter rules",
+          "SQL NULL versus numeric zero",
+          "Reading columns and mapping one row to a Student",
+          "CRUD behavior"
+        ],
+        "representationDecision": "Use a row cursor with a linked Java-object inspector so the learner sees cursor position, nullable getter result, mapped state, and output as one model.",
+        "transformation": "Extend the existing cursor lab with selected-row mapping and console printing. Add a clearly marked synthetic nullable graduation_year projection only; do not add it to the project schema or Student mapping.",
+        "visualization": "Cursor stepping across before-row/current-row/after-last states, SQL NULL/getInt/wasNull comparison, Map row to Student action, mapped-object panel, and print output.",
+        "preservedTechnicalDetails": [
+          "Getters require a current row",
+          "next() positions the forward-only result cursor",
+          "getInt returns zero for SQL NULL and wasNull must be checked immediately",
+          "The synthetic projection is not a real schema column",
+          "Real source/project code remains available separately"
+        ],
+        "redundancyRemoved": "No source concepts removed; mapping now follows the cursor selection rather than being described only in separate prose.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-10:10-6",
+      "review": {
+        "originalConcepts": [
+          "Atomicity, consistency, isolation and durability",
+          "Auto-commit, explicit transaction boundaries, commit and rollback",
+          "Savepoints, isolation phenomena, locks and lost updates"
+        ],
+        "representationDecision": "Keep ACID as a comparison and use sequential transaction/interleaving experiments for rollback, savepoints, isolation and lost updates.",
+        "transformation": "Retain the transaction simulations as bounded browser-local models and qualify isolation examples as one illustrative schedule rather than a universal engine guarantee.",
+        "visualization": "Working versus committed balances, transaction timeline, savepoint restoration, A/B isolation interleaving and stale-write comparison.",
+        "preservedTechnicalDetails": [
+          "Rollback applies only before commit",
+          "Savepoint does not replace the outer transaction",
+          "Isolation behavior depends on database, engine and locking reads",
+          "Atomic application operations must use deliberate boundaries"
+        ],
+        "redundancyRemoved": "No substantive detail removed; the labs isolate distinct effects without repeating the entire ACID explanation in each one.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-10:10-7",
+      "review": {
+        "originalConcepts": [
+          "JDBC batching and batch failure counts",
+          "Bounded connection pools and wait/capacity tradeoffs",
+          "DAO/service responsibilities, pagination and resource reliability"
+        ],
+        "representationDecision": "Use interaction for batch and pool capacity; use a responsibility matrix for application layers and prose for pagination tradeoffs.",
+        "transformation": "Retain the batch-processing and connection-pool models, then connect them to a complete DAO/service boundary and keyset-versus-offset paging example.",
+        "visualization": "Queued batch with selected failure/transaction response; finite pool queue/admission flow; layer responsibility table.",
+        "preservedTechnicalDetails": [
+          "Driver continuation and update-count behavior varies",
+          "Logical close returns pooled connection rather than necessarily closing its socket",
+          "Pool size multiplies across application replicas",
+          "Stable ordering is required for paging",
+          "Transactions belong at the business operation boundary"
+        ],
+        "redundancyRemoved": "No substantive details removed; reliability and pagination concerns remain beside the design decision they affect.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-10:10-8",
+      "review": {
+        "originalConcepts": [
+          "Complete JDBC Student Management application",
+          "Maven project structure, schema, environment configuration and run steps",
+          "Service/DAO transaction flow and Chapter 10-to-13 continuity"
+        ],
+        "representationDecision": "Present an inspectable project tree and a concrete end-to-end request trace rather than duplicating every source file in the lesson.",
+        "transformation": "Retain the complete downloadable runnable project and dashboard lab; distinguish actual program execution from the browser-side simulation.",
+        "visualization": "Project directory tree, Student request/service/DAO/database flow, dashboard lab, and numbered setup sequence.",
+        "preservedTechnicalDetails": [
+          "Java 17 Maven project and MySQL configuration",
+          "HikariCP-backed DataSource",
+          "Prepared SQL and database constraints",
+          "Enrollment capacity update and insertion share a transaction",
+          "H2 tests do not prove live MySQL behavior"
+        ],
+        "redundancyRemoved": "The page links to the project instead of reproducing all Java files; the setup, boundaries and use-case behavior remain available.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-10:10-9",
+      "review": {
+        "originalConcepts": [
+          "Chapter-level JDBC request path and common confusions",
+          "Practical review checklist, interview questions and assignments",
+          "Transition from JDBC to web and Hibernate"
+        ],
+        "representationDecision": "Use a compact recap/checklist and active question prompts; retain practice mode for detailed solutions and assessment feedback.",
+        "transformation": "Keep the revision section focused on distinctions and a one-minute execution trace; defer full explanations to their numbered lessons.",
+        "visualization": "Request-path sequence expressed in concise prose and a scannable checklist; Revision and Practice modes carry assessment tasks.",
+        "preservedTechnicalDetails": [
+          "JDBC versus MySQL and Connection versus DataSource",
+          "PreparedStatement value slots do not bind SQL structure",
+          "ResultSet owns cursor/resource behavior",
+          "Rollback cannot undo a committed transaction",
+          "Pool close differs from borrowed Connection close"
+        ],
+        "redundancyRemoved": "Repeated definitions are referenced through contrast pairs rather than restated as full lessons; no technical distinctions are dropped.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-11:11-1",
+      "review": {
+        "originalConcepts": [
+          "Browser/client and server roles",
+          "HTTP-based web request through servlet, service, DAO and database",
+          "Internet versus Web and source simplification"
+        ],
+        "representationDecision": "Use a layered responsibility table and a request experiment; keep the first mental model small and qualify the public-Internet assumption.",
+        "transformation": "Retain the Student-search scenario and expand the source formula with private-network/loopback and database-boundary clarifications.",
+        "visualization": "Browser → HTTP/container → Servlet → Service → DAO → Database responsibility map and client-server lab.",
+        "preservedTechnicalDetails": [
+          "Client/server are program roles, not hardware classes",
+          "Internet access is not required for browser-server communication",
+          "Browser receives an HTTP representation, not a JDBC connection or Java object"
+        ],
+        "redundancyRemoved": "No substantive details removed; detailed network and HTTP mechanics are deferred to 11.2–11.4.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-11:11-2",
+      "review": {
+        "originalConcepts": [
+          "URL scheme/host/port/context/path/query/fragment",
+          "IP addressing, DNS and routing",
+          "TCP, UDP, TLS, HTTP versions and value encoding"
+        ],
+        "representationDecision": "Break the URL into labeled parts, then trace transport and application routing separately; retain a lab for editable URL anatomy.",
+        "transformation": "Retain a concrete URL and add precise boundaries among DNS, transport, TLS, HTTP/3 QUIC and servlet mapping.",
+        "visualization": "Annotated URL table with URL-anatomy and request-cycle labs.",
+        "preservedTechnicalDetails": [
+          "Fragments are client-side and absent from the HTTP request target",
+          "DNS does not select the servlet",
+          "TCP supplies bytes but not HTTP or encryption",
+          "HTTPS/TLS protects in-transit data",
+          "HTTP/3 uses QUIC over UDP",
+          "Percent encoding is not encryption or validation"
+        ],
+        "redundancyRemoved": "No source concepts removed; protocol details are separated from the URL parts they do not control.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-11:11-3",
+      "review": {
+        "originalConcepts": [
+          "HTTP request line, headers, blank-line boundary and optional body",
+          "Response status, headers and representation",
+          "Cookies and session distinction; stateless request semantics"
+        ],
+        "representationDecision": "Show a real-looking request and response as structured protocol text, then explain browser/server representation boundaries.",
+        "transformation": "Retain the source HTTP example while removing misleading fixed Content-Length and separating Content-Type from request/response body meanings.",
+        "visualization": "Readable HTTP request/response examples and browser HTTP inspector.",
+        "preservedTechnicalDetails": [
+          "GET example has no content body",
+          "Content-Type describes the message's own content",
+          "Container handles actual byte framing",
+          "Cookie header differs from Set-Cookie",
+          "Persistent transport connection does not make HTTP stateful"
+        ],
+        "redundancyRemoved": "No substantive details removed; transport protocol framing is not conflated with application message semantics.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-11:11-4",
+      "review": {
+        "originalConcepts": [
+          "HTTP method intent, safety and idempotence",
+          "Servlet method callbacks",
+          "Status codes and representation choices"
+        ],
+        "representationDecision": "Use a comparison table for method semantics and a separate status-code table; keep input/output generation interactive.",
+        "transformation": "Retain source method classifications while correcting safe/idempotent definitions, request-body caveats, ProductServlet placeholders and Servlet 6.1 PATCH context.",
+        "visualization": "Method semantics/callback matrix, status-code reference table, method-dispatch and response-builder labs.",
+        "preservedTechnicalDetails": [
+          "Safe is intended read-only semantics",
+          "Idempotence concerns repeated intended effect, not identical responses",
+          "HTML forms ordinarily submit GET or POST",
+          "POST does not guarantee idempotence",
+          "PATCH is a separately versioned addition"
+        ],
+        "redundancyRemoved": "The overlapping source method/body and safety claims are split into distinct semantic columns; no method behavior is dropped.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-11:11-5",
+      "review": {
+        "originalConcepts": [
+          "Static files versus server-generated responses",
+          "Servlet role in dynamic server processing",
+          "Output encoding and cache/privacy concerns"
+        ],
+        "representationDecision": "Contrast the original about.html with dynamic response behavior in a matrix and a small stateful lab.",
+        "transformation": "Retain original static/dynamic source examples and qualify that static files may contain client-side behavior and dynamic responses may be identical.",
+        "visualization": "Static/dynamic comparison table and response-generation lab.",
+        "preservedTechnicalDetails": [
+          "Static means no per-request application generation in this model",
+          "Personalized responses need privacy/cache controls",
+          "Dynamic work does not automatically mean slower or uncacheable",
+          "Untrusted text requires context-appropriate encoding"
+        ],
+        "redundancyRemoved": "No substantive detail removed; server-side logic is distinguished from authentication and authorization rather than implied by it.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-11:11-6",
+      "review": {
+        "originalConcepts": [
+          "Servlet lifecycle contract and container callbacks",
+          "Servlet → GenericServlet → HttpServlet inheritance",
+          "Servlet container versus web/application server"
+        ],
+        "representationDecision": "Use a hierarchy tree and a separate lifecycle explanation; prose is needed for runtime and deployment distinctions.",
+        "transformation": "Retain the source hierarchy and javax-to-jakarta correction, adding container responsibilities without claiming Tomcat is a full Jakarta EE platform.",
+        "visualization": "Indented API hierarchy with lifecycle call names; relationship remains textual and searchable.",
+        "preservedTechnicalDetails": [
+          "HttpServlet.service dispatches to method callbacks",
+          "Container supplies request and response implementations",
+          "Servlet does not start its own listener or require main",
+          "javax.servlet and jakarta.servlet packages target different generations"
+        ],
+        "redundancyRemoved": "No original hierarchy element removed; platform-capability notes are qualified rather than flattened into one server definition.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-11:11-7",
+      "review": {
+        "originalConcepts": [
+          "Minimal HelloServlet source and Jakarta imports",
+          "Mapping, callback dispatch and response construction",
+          "Running inside a servlet container"
+        ],
+        "representationDecision": "Keep a complete small code example and trace the container's route to doGet rather than add a redundant simulated IDE.",
+        "transformation": "Retain the working endpoint and explain what @WebServlet, inherited service, response writer and container each own.",
+        "visualization": "Compact annotated program and request-to-doGet narrative.",
+        "preservedTechnicalDetails": [
+          "Set content type/charset before obtaining the writer",
+          "@WebServlet does not open a socket",
+          "POST is not handled by this doGet-only example",
+          "@Override catches a misspelled callback",
+          "Request/response objects must not be retained in fields"
+        ],
+        "redundancyRemoved": "No substantive detail removed; deployment mechanics are deferred to 11.8.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-11:11-8",
+      "review": {
+        "originalConcepts": [
+          "Maven project layout and WAR packaging",
+          "Provided Servlet API dependency",
+          "Tomcat directory responsibilities, deployment and context path"
+        ],
+        "representationDecision": "Show a filesystem tree plus deployment command sequence; retain prose for runtime classpaths and container operations.",
+        "transformation": "Keep the complete project path and local Tomcat workflow while distinguishing artifact packaging, deployment and application startup.",
+        "visualization": "StudentWeb project tree, POM fragment, WAR path and endpoint sequence.",
+        "preservedTechnicalDetails": [
+          "Provided scope means container supplies Servlet API",
+          "WEB-INF content is not directly served to clients",
+          "WAR filename commonly supplies but does not guarantee context path",
+          "CATALINA_HOME and CATALINA_BASE differ",
+          "Tomcat logs vary by platform and launch mode"
+        ],
+        "redundancyRemoved": "No source directory responsibilities removed; historical environment-specific log assumptions are explicitly qualified.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-11:11-9",
+      "review": {
+        "originalConcepts": [
+          "URL pattern selection and precedence",
+          "Annotation versus web.xml configuration",
+          "ServletConfig versus ServletContext and initialization parameters"
+        ],
+        "representationDecision": "Separate URL decomposition, registration configuration and configuration scope so similarly named path/config values are not conflated.",
+        "transformation": "Retain the three source patterns and descriptor example, align the project descriptor with Servlet 6.1, and clarify precedence and path scope.",
+        "visualization": "Browser URL/context/mapping/class block; paired annotation/XML registration code; init-config lab.",
+        "preservedTechnicalDetails": [
+          "Exact mapping precedes longest path, extension and default mapping",
+          "Context path is deployment-specific",
+          "metadata-complete and descriptor/annotation precedence matter",
+          "Init parameters are strings while attributes hold objects",
+          "Configuration must not become a shared current-user field"
+        ],
+        "redundancyRemoved": "No configuration alternative removed; annotation and descriptor are presented as alternatives with conflict caveats.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-11:11-10",
+      "review": {
+        "originalConcepts": [
+          "Servlet construction/init/service/destroy order",
+          "Initialization once per instance, lazy/eager load and request counts",
+          "Thread-pool reuse and counter safety"
+        ],
+        "representationDecision": "Use a lifecycle flow plus an interactive request counter; explain instance lifecycle and thread scheduling separately.",
+        "transformation": "Retain the source observations while labeling thread names and hash codes illustrative and replacing the unsafe example counter with AtomicLong.",
+        "visualization": "Servlet lifecycle flow and incrementing lifecycle lab.",
+        "preservedTechnicalDetails": [
+          "init is once per instance, not necessarily once per deployment",
+          "loadOnStartup affects eager initialization",
+          "AtomicLong protects only the counter",
+          "Initialization failure does not imply universal destroy cleanup",
+          "Pooled worker identity is not guaranteed"
+        ],
+        "redundancyRemoved": "No original lifecycle stage removed; unsupported guarantees are qualified rather than repeated as facts.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-11:11-11",
+      "review": {
+        "originalConcepts": [
+          "HTML form names and values",
+          "Parameter decoding/validation and repeated parameters",
+          "Query/form/multipart/JSON body distinctions"
+        ],
+        "representationDecision": "Use a complete form fragment and an HTTP form-body example; lab-inspect individual inputs and request encoding.",
+        "transformation": "Retain the ProductServlet source field example and reconnect it to Student/Department/Course input, adding parsing, content-type and server-validation limits.",
+        "visualization": "Form-data and HTTP-inspector labs; visible form names map to request parameters.",
+        "preservedTechnicalDetails": [
+          "name, not id, names a submitted field",
+          "Set character encoding before parsing the body",
+          "getParameterValues handles repeated values",
+          "JSON is not deserialized by getParameter",
+          "Hidden and client-validated fields remain untrusted"
+        ],
+        "redundancyRemoved": "No data-transfer concept removed; input naming, encoding, parsing and security are separated into their own steps.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-11:11-12",
+      "review": {
+        "originalConcepts": [
+          "HTTP response status, content type, charset and writer/stream",
+          "HTML output encoding",
+          "JSON serialization and public DTO boundaries"
+        ],
+        "representationDecision": "Show response metadata before body output; contrast HTML and JSON representation responsibilities and keep a response lab.",
+        "transformation": "Replace unsafe manual JSON concatenation in the complete example with Jackson serialization; preserve source personalization with null-session and HTML-encoding corrections.",
+        "visualization": "Response-building and JSON response labs with live metadata/body state.",
+        "preservedTechnicalDetails": [
+          "Writer is for characters and OutputStream for bytes",
+          "Escaping depends on HTML/JS/CSS/URL context",
+          "Content-Type does not make invalid JSON valid",
+          "DTOs prevent accidental entity field exposure",
+          "ObjectMapper must not be reconfigured concurrently"
+        ],
+        "redundancyRemoved": "No output type removed; repeated format/encoding concerns are kept at the representation boundary.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-11:11-13",
+      "review": {
+        "originalConcepts": [
+          "Response buffering and commitment",
+          "Mutability of status/headers/body before versus after commit",
+          "Forward/redirect behavior after commitment"
+        ],
+        "representationDecision": "Use an interactive response-state experiment; reserve dispatch ownership specifics for the next section and Chapter 12.",
+        "transformation": "Retain reset/resetBuffer/isCommitted behavior and correct the source's post-forward exception attribution.",
+        "visualization": "Response buffer/commit lab with draft output, status/header state and prohibited post-commit actions.",
+        "preservedTechnicalDetails": [
+          "isCommitted is not a transaction flag or delivery acknowledgment",
+          "resetBuffer clears body only before commit",
+          "reset clears buffered content and metadata before commit",
+          "Synchronous forward requires uncommitted response and completes before return",
+          "IOException can occur after partial transmission"
+        ],
+        "redundancyRemoved": "The sendRedirect-after-commit exception is not generalized to every writer call; the distinct API boundary is preserved.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-11:11-14",
+      "review": {
+        "originalConcepts": [
+          "Tomcat Connector/Service/Engine/Host/Context/Wrapper route",
+          "Request worker thread and pool",
+          "Synchronous blocking and async caveats"
+        ],
+        "representationDecision": "Draw the route as a short flow, then distinguish routing architecture from request-thread resource capacity.",
+        "transformation": "Reconstruct handwritten source labels as semantic text; correct the claim that a new thread is required per request.",
+        "visualization": "Connector → Engine → Host → Context → Wrapper → service/doGet flow and Tomcat-routing lab.",
+        "preservedTechnicalDetails": [
+          "Flow is conceptual, not a full class diagram",
+          "Worker reuse/execution strategy is container configuration",
+          "A synchronous callback may hold capacity while waiting on JDBC",
+          "HTTP/2 stream count is not servlet-thread identity",
+          "Async releases a processing thread but does not make blocking database work nonblocking"
+        ],
+        "redundancyRemoved": "No original architecture node removed; unsupported one-thread-per-request wording is qualified.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-11:11-15",
+      "review": {
+        "originalConcepts": [
+          "Shared servlet instance fields under concurrent requests",
+          "Request-local versus shared mutable state",
+          "Atomic updates, connection ownership and session overlap"
+        ],
+        "representationDecision": "Use a two-request interleaving simulation to reveal a concrete cross-user leak, followed by safe-state classification.",
+        "transformation": "Retain the source request-counter concurrency observation and add database/JVM/session boundaries to avoid overgeneralizing local-variable safety.",
+        "visualization": "Shared-state race lab showing request A and B writes interleaving before response output.",
+        "preservedTechnicalDetails": [
+          "Servlet instance may handle concurrent calls",
+          "A local reference can still point to shared mutable state",
+          "AtomicLong protects one increment, not a multi-step use case",
+          "Java synchronization does not coordinate separate application instances",
+          "A pooled Connection has a bounded unit-of-work owner"
+        ],
+        "redundancyRemoved": "No race-condition detail removed; connection and authorization consequences are tied to their specific shared-state boundary.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-11:11-16",
+      "review": {
+        "originalConcepts": [
+          "Original doubt: synchronous forward returns to the caller",
+          "One browser request versus server-side dispatch",
+          "Include response contribution and commitment rules"
+        ],
+        "representationDecision": "Separate Java call control flow from the browser HTTP response flow so two mechanisms are not collapsed into one arrow diagram.",
+        "transformation": "Replace the single combined flow with two responsive lanes while preserving the source’s exact console order, endpoint names, include output and response-ownership correction. The sequential logs and source excerpts are preserved. A side-by-side walkthrough steps through Java execution and the HTTP response for a synchronous forward and a sample redirect.",
+        "visualization": "Java-call lane: caller → forward → target → return; HTTP lane: browser request → internal dispatch → one completed response; accompanying prose contrasts include.",
+        "preservedTechnicalDetails": [
+          "forward is a synchronous method call, not a Java return statement",
+          "Browser URL stays on the original path and no second request is sent",
+          "Caller may perform non-response cleanup but must not append a second response",
+          "include lets caller continue and included resource cannot replace status/headers",
+          "Asynchronous dispatch has a separate lifecycle"
+        ],
+        "redundancyRemoved": "The two flows formerly represented together are now independently legible; no source sequence or doubt was removed.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "The coordinated browser suite checked return to Servlet1 after forward, committed response, the new redirect request, both response outputs and reset.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-11:11-17",
+      "review": {
+        "originalConcepts": [
+          "Different error classes and HTTP statuses",
+          "Safe error reporting and response commitment",
+          "Servlet/service/DAO layering and diagnosis order"
+        ],
+        "representationDecision": "Use a layer flow and a symptom/action table; keep user-safe response and server diagnostics distinct.",
+        "transformation": "Retain the source's database placeholders as explicit incomplete source material while showing the completed Student project boundary and diagnostic sequence.",
+        "visualization": "Servlet → service → DAO → DataSource → MySQL flow, error-diagnosis lab and symptom map.",
+        "preservedTechnicalDetails": [
+          "400, 404 and 500 reflect different failure boundaries",
+          "Do not expose SQL/credentials/stack traces",
+          "sendError and replacement output must respect response commitment",
+          "A database failure should be diagnosed after checking route/method/input layers"
+        ],
+        "redundancyRemoved": "Repeated generic error-page advice is consolidated around status selection, safe rendering and diagnostic cause.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-11:11-18",
+      "review": {
+        "originalConcepts": [
+          "The same Student application evolved into a web app",
+          "Browser actions mapped to servlet operations and SQL",
+          "Project setup, security, service/DAO architecture and JSP transition"
+        ],
+        "representationDecision": "Use an action-to-servlet-to-persistence table and a complete dashboard lab; link the full runnable project rather than duplicating it.",
+        "transformation": "Retain all CRUD/search flows, source product examples and the Chapter 10 data model; explain how the next chapter addresses inline HTML maintenance.",
+        "visualization": "Browser action / servlet behavior / persistence matrix; integrated Student dashboard.",
+        "preservedTechnicalDetails": [
+          "GET does not mutate data",
+          "POST plus redirect helps avoid refresh resubmission but does not guarantee idempotency",
+          "Listener owns application pool shutdown",
+          "Renderer encodes user data",
+          "H2 and embedded-container tests are not live MySQL deployment proof"
+        ],
+        "redundancyRemoved": "The full Java source stays in the downloadable project; the lesson preserves setup, request boundaries and observable actions.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-11:11-19",
+      "review": {
+        "originalConcepts": [
+          "Route a URL through network, container, Servlet, service, DAO and response",
+          "Review API distinctions and original forward doubt",
+          "Practical completion checklist and transition to JSP/MVC"
+        ],
+        "representationDecision": "Keep a single end-to-end mental trace plus oral questions and a practical checklist; use Revision/Practice modes for detailed assessment.",
+        "transformation": "Retain the original doubts and practical project tasks while pointing back to the dedicated technical explanations.",
+        "visualization": "End-to-end request sequence in prose and a 10-question oral recall set; interactive labs remain accessible by section.",
+        "preservedTechnicalDetails": [
+          "Context path differs from servlet mapping",
+          "Parameters are untrusted strings",
+          "A response commit constrains later headers/status",
+          "Servlet instances may be reused concurrently",
+          "forward resumes Java without creating a second browser request"
+        ],
+        "redundancyRemoved": "Recap repeats distinctions as prompts rather than restating every full lesson; no interview or practice area is removed.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-12:12-1",
+      "review": {
+        "originalConcepts": [
+          "RequestDispatcher creation and path semantics",
+          "Forwarding request/response ownership and original two-servlet diagnostics",
+          "Response commitment, includes and output ordering"
+        ],
+        "representationDecision": "Use stepwise dispatch state for the long source walkthrough; keep complete small source examples and the original doubt as readable text.",
+        "transformation": "Retain the dispatch-flow lab and original username/Guest, attributes, timestamp and console sequence; distinguish synchronous Java return from response completion.",
+        "visualization": "Dispatch-flow lab displays browser URL, active handler, request data, response ownership and generated output.",
+        "preservedTechnicalDetails": [
+          "Request-relative versus context-relative dispatcher path",
+          "Same request/response or permitted wrappers",
+          "Forward adjusts target path except named dispatchers",
+          "Committed forward throws IllegalStateException",
+          "Included target cannot change status/headers",
+          "Reading a username parameter is not authentication",
+          "Async dispatch is a separate lifecycle"
+        ],
+        "redundancyRemoved": "Decorative source console borders and page styling stay excluded as metadata; instructional execution order, code and observations remain.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "mdx": "Compiles with remark-gfm; Callout is a block node rather than paragraph-nested inline JSX.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-12:12-2",
+      "review": {
+        "originalConcepts": [
+          "Forward/include/redirect distinctions",
+          "Parameters versus server attributes and request lifetime",
+          "Post/Redirect/Get and original login success/failure branches"
+        ],
+        "representationDecision": "Use a comparison matrix for dispatch choices and labs for attribute lifetime and browser resubmission behavior.",
+        "transformation": "Retain the matrix, parameters-attributes and PRG labs; preserve source hardcoded-login branching as a demo with explicit password/session corrections.",
+        "visualization": "Forward/include/redirect matrix; attribute-survival and PRG request-sequence experiments.",
+        "preservedTechnicalDetails": [
+          "Redirect makes a new browser request",
+          "Request attributes do not automatically cross redirects",
+          "303 differs from method-preserving 307/308",
+          "Traditional sendRedirect uses 302",
+          "PRG does not replace uniqueness, idempotency or transactions",
+          "Hidden parameters remain untrusted"
+        ],
+        "redundancyRemoved": "Duplicate dispatch descriptions are arranged in one comparison; source login behavior and its security limits remain visible.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-12:12-3",
+      "review": {
+        "originalConcepts": [
+          "Cookie communication and lifetimes",
+          "Session tracking versus network connection identity",
+          "Handwritten URL/name example, URL rewriting and hidden form values"
+        ],
+        "representationDecision": "Expose Set-Cookie/Cookie directions and policy state with an inspector; compare tracking mechanisms without treating them as authentication.",
+        "transformation": "Retain the handwritten URL example as an ordinary query parameter and separate it from container session rewriting.",
+        "visualization": "Request/response cookie exchange, cookie-inspector lab and tracking-method experiment.",
+        "preservedTechnicalDetails": [
+          "Cookie expiry versus browser-session restoration",
+          "Delete with matching path/domain/name",
+          "HttpOnly, Secure and SameSite have different responsibilities",
+          "Path is not an access-control boundary",
+          "Use encodeURL/encodeRedirectURL rather than manually appending IDs",
+          "Hidden fields are editable client input"
+        ],
+        "redundancyRemoved": "No tracking method removed; name-in-URL, session ID and authenticated identity are explained as distinct facts.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-12:12-4",
+      "review": {
+        "originalConcepts": [
+          "HttpSession object and opaque client identifier",
+          "Login, session ID rotation, idle expiry and logout",
+          "CSRF, concurrent session access and cluster limitations"
+        ],
+        "representationDecision": "Model the session lifecycle interactively and retain security/concurrency details in readable technical prose.",
+        "transformation": "Retain session-lifecycle state, login/rotation code and original session purpose while distinguishing authentication, transport security and request authorization.",
+        "visualization": "Session creation/login/rotation/timeout/invalidation lab linked to server state.",
+        "preservedTechnicalDetails": [
+          "getSession(false) does not create sessions",
+          "isNew is not first-ever-visit proof",
+          "Idle timeout differs from absolute login lifetime",
+          "Session invalidation is the access boundary",
+          "CSRF protection requires server token validation",
+          "Concurrent requests can race on mutable attributes",
+          "Sessions are not durable databases"
+        ],
+        "redundancyRemoved": "No security condition removed; each measure is attached to its actual threat and lifecycle step.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-12:12-5",
+      "review": {
+        "originalConcepts": [
+          "Page/request/session/application scopes",
+          "Visibility, lifetime and thread sharing",
+          "ServletConfig versus ServletContext and parameters versus attributes"
+        ],
+        "representationDecision": "Use a scope matrix and lifetime experiments because similarly named holders are frequently confused.",
+        "transformation": "Retain scopes and servlet-configuration labs, the source application-counter correction and immutable configuration example.",
+        "visualization": "Scope/holder/lifetime/example/sharing matrix; scopes and configuration labs.",
+        "preservedTechnicalDetails": [
+          "Request values survive forward/include",
+          "Tabs usually share matching session cookies",
+          "ServletContext is per web application and not durable storage",
+          "Init parameters are strings",
+          "Attributes are runtime objects",
+          "Shared services must themselves be thread-safe"
+        ],
+        "redundancyRemoved": "The two configuration holders are compared once; detailed request/session behavior stays in its own lessons.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-12:12-6",
+      "review": {
+        "originalConcepts": [
+          "Filter chain before/after order and short-circuiting",
+          "Servlet/context/session/request listeners",
+          "Error pages, multipart uploads and asynchronous lifecycle"
+        ],
+        "representationDecision": "Use a chain-order experiment and listener timeline; retain separate deep details for uploads, error dispatch and async because they are different mechanisms.",
+        "transformation": "Retain filter and listener labs, deterministic filter-order note, upload guardrails and async capacity/lifetime limitations.",
+        "visualization": "Filter-chain state and listener event timeline; A-before → B-before → target → B-after → A-after sequence.",
+        "preservedTechnicalDetails": [
+          "Omitting doFilter stops processing",
+          "finally handles cleanup after errors",
+          "Postprocessing may see a committed response",
+          "REQUEST/FORWARD/INCLUDE/ERROR/ASYNC mappings differ",
+          "Crash may prevent graceful listener callbacks",
+          "Client file names are not trusted paths",
+          "Async does not make blocking JDBC nonblocking"
+        ],
+        "redundancyRemoved": "Common cross-cutting work is introduced once; uploads, errors and async keep their independent limitations and API examples.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-12:12-7",
+      "review": {
+        "originalConcepts": [
+          "JSP translation/compilation and generated servlet lifecycle",
+          "Legacy JSP declarations, scriptlets, expressions and directives",
+          "Implicit objects, standard actions and MVC migration"
+        ],
+        "representationDecision": "Use a lifecycle stepper, syntax comparison and small template, keeping source-origin labeling explicit.",
+        "transformation": "Retain the JSP lifecycle lab and syntax table as roadmap additions; demonstrate why controller-prepared view models replace SQL/scriptlets in views.",
+        "visualization": "JSP → Java servlet → compilation → initialization → request render lifecycle; syntax/purpose/caution matrix.",
+        "preservedTechnicalDetails": [
+          "Browser never executes JSP source",
+          "Translation may occur on first use or precompilation",
+          "_jspService is generated",
+          "Declarations create potentially shared members",
+          "Expressions do not automatically HTML-escape",
+          "Translation-time include differs from jsp:include",
+          "Implicit objects do not change scope safety"
+        ],
+        "redundancyRemoved": "No legacy syntax removed; it is retained for recognition while the recommended MVC design stays clear.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-12:12-8",
+      "review": {
+        "originalConcepts": [
+          "EL value resolution, scopes and implicit maps",
+          "JSTL conditions/loops/URLs",
+          "Output encoding and Jakarta version compatibility"
+        ],
+        "representationDecision": "Use one concrete JSP list example and a resolver/escaping lab; keep encoding caveats near the output they affect.",
+        "transformation": "Retain EL/JSTL as labeled roadmap supplements with explicit scope-qualified access and c:out for text output.",
+        "visualization": "EL/JSTL resolution lab with output, iteration and escaping consequences.",
+        "preservedTechnicalDetails": [
+          "Bean property commonly resolves a getter",
+          "Unqualified attributes search page → request → session → application",
+          "param remains untrusted input",
+          "EL coercion does not replace business logic",
+          "c:out is not a universal JS/CSS/URL encoder",
+          "Tomcat does not automatically bundle every JSTL implementation"
+        ],
+        "redundancyRemoved": "No expression/tag capability removed; separate display and business responsibilities reduce repeated warnings.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "mdx": "Compiles with remark-gfm; Callout is a block node rather than paragraph-nested inline JSX.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-12:12-9",
+      "review": {
+        "originalConcepts": [
+          "MVC and complete filter/controller/service/DAO/database/view request",
+          "Authentication versus authorization",
+          "Complete Servlet/JSP Student Management project and migration"
+        ],
+        "representationDecision": "Use an end-to-end architecture path and project tree, with separate access-control and integrated-request simulations.",
+        "transformation": "Retain the MVC, access-control and full dashboard labs and the complete downloadable application; keep roadmap supplements clearly identified.",
+        "visualization": "Browser → filter → controller → service → store → database → model → JSP → response path; MVC flow and access-control labs.",
+        "preservedTechnicalDetails": [
+          "View does not own persistence",
+          "Controller may return JSON instead of JSP",
+          "Role comes from server-established identity",
+          "Every protected direct request needs authorization",
+          "Chapter 10 tables/data concepts persist through migration",
+          "Knowledge Hub itself does not connect to the project database"
+        ],
+        "redundancyRemoved": "Project files remain downloadable rather than duplicated across the article; full request, role and setup information remains.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "mdx": "Compiles with remark-gfm; Callout is a block node rather than paragraph-nested inline JSX.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-13:13-1",
+      "review": {
+        "originalConcepts": [
+          "Manual JDBC row-to-object translation versus ORM",
+          "Object, row, primary key and foreign-key correspondence",
+          "Hibernate/JDBC/driver/database architecture"
+        ],
+        "representationDecision": "Show JDBC and Hibernate code side by side with an architecture path; retain tradeoffs instead of presenting fewer lines as automatic superiority.",
+        "transformation": "Retain the JDBC-vs-Hibernate lab and source layered path, qualifying the in-process library boundaries and SQL responsibilities.",
+        "visualization": "JDBC versus Hibernate comparison lab; Servlet/service → Hibernate → JDBC/driver → MySQL architecture.",
+        "preservedTechnicalDetails": [
+          "find returns a Student or null rather than ResultSet",
+          "Foreign keys are not memory addresses",
+          "Hibernate does not remove database communication",
+          "Generated SQL still requires plans/indexes/result-size inspection",
+          "Mixing JDBC/ORM in one transaction needs deliberate coordination"
+        ],
+        "redundancyRemoved": "No JDBC concept removed; the familiar Chapter 10 sequence anchors the new abstraction without duplicating its resource-cleanup lesson.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-13:13-2",
+      "review": {
+        "originalConcepts": [
+          "ORM idea, Jakarta Persistence specification and Hibernate provider",
+          "EntityManager versus Hibernate Session",
+          "Configuration, metadata, factory, session, transaction, dialect and cache responsibilities"
+        ],
+        "representationDecision": "Use a responsibility matrix before the formal component vocabulary; retain precise ownership and connection-acquisition prose.",
+        "transformation": "Retain the API/provider/driver comparison and parallel standard/native API examples; preserve the source component vocabulary with a clear responsibility order.",
+        "visualization": "JDBC / Jakarta Persistence / Hibernate / Connector-J responsibility table and standard-versus-native API snippets.",
+        "preservedTechnicalDetails": [
+          "A specification does not implement database communication",
+          "javax.persistence and jakarta.persistence belong to different generations",
+          "Session implements the persistence contract and adds native APIs",
+          "A factory may use an externally managed DataSource",
+          "Opening a Session does not always acquire a physical connection"
+        ],
+        "redundancyRemoved": "No source component removed; library names are introduced through responsibilities rather than repeated abstract definitions.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-13:13-3",
+      "review": {
+        "originalConcepts": [
+          "Entity identity and @Entity/@Table/@Id/@Column",
+          "Mapped Student and corresponding database table",
+          "Field/property access, no-arg construction and transient state"
+        ],
+        "representationDecision": "Synchronize a small annotated entity and SQL table through the mapping lab; preserve all source-name adaptations explicitly.",
+        "transformation": "Retain complete small Student code and schema; distinguish annotations from Java object creation, schema migration and request validation.",
+        "visualization": "Entity-to-row annotation mapping lab with class/table correspondence.",
+        "preservedTechnicalDetails": [
+          "Source singular student/int mapping is preserved as context",
+          "Project uses plural students and Long IDs as documented adaptation",
+          "Annotations do not execute SQL when new is called",
+          "@Id placement selects default access strategy",
+          "@Transient differs from Java transient",
+          "Final methods/classes may constrain proxies"
+        ],
+        "redundancyRemoved": "No annotation meaning removed; validation and migration are kept separate from mapping rather than implied by it.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-13:13-4",
+      "review": {
+        "originalConcepts": [
+          "Stable entity identifiers and generated key strategies",
+          "Java/database type mapping",
+          "Enum, embedded value, converter and inheritance options"
+        ],
+        "representationDecision": "Use an identifier strategy experiment and a mapping-choice table; keep strategy caveats beside the relevant choice.",
+        "transformation": "Retain identifier lab and value-mapping matrix, adding no blanket promises about AUTO, IDENTITY timing or database sequence support.",
+        "visualization": "Identifier strategy lab and Java need/mapping/technical-detail comparison.",
+        "preservedTechnicalDetails": [
+          "Generated ID begins null in a wrapper field",
+          "IDENTITY may require an early INSERT",
+          "AUTO is not universally IDENTITY",
+          "MySQL lacks PostgreSQL-style native sequences",
+          "Enum ordinal changes can reinterpret stored rows",
+          "Converter plus Enumerated is not a portable combination",
+          "MappedSuperclass is not a queryable entity"
+        ],
+        "redundancyRemoved": "No type or inheritance option removed; their selection remains tied to schema and query requirements.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-13:13-5",
+      "review": {
+        "originalConcepts": [
+          "Hibernate configuration/bootstrap and factory construction",
+          "SessionFactory versus Session ownership/lifetime",
+          "Dialect, DataSource/pool and JDBC/database access"
+        ],
+        "representationDecision": "Separate once-per-application bootstrap from per-unit-of-work lifetime, then show database access as its own responsibility path.",
+        "transformation": "Add a bootstrap/unit-of-work flow and a Session → Hibernate → JDBC/pool → database flow while retaining the complete bootstrap, line-by-line explanation and source qualifications.",
+        "visualization": "Settings/mappings → one factory → session/transaction → commit/rollback/close → factory shutdown; separate database communication flow.",
+        "preservedTechnicalDetails": [
+          "Factory is shareable; Session is not shared concurrently",
+          "Factory construction does not replace schema design",
+          "Opening a session does not guarantee immediate physical acquisition",
+          "Pool ownership and shutdown depend on configuration",
+          "Dialect adapts SQL and database capabilities",
+          "Runtime dependency/API names remain pinned and documented"
+        ],
+        "redundancyRemoved": "No bootstrap code or caveat removed; the two lifetimes are visually separated instead of compressed into one paragraph.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-13:13-6",
+      "review": {
+        "originalConcepts": [
+          "Session as a persistence-context unit",
+          "Transaction begin/commit/rollback and cleanup",
+          "Read transaction qualifications and failure recovery"
+        ],
+        "representationDecision": "Use a transaction boundary experiment; preserve a complete try/commit/catch/rollback/finally shape for actual Java ownership.",
+        "transformation": "Retain Session/transaction code and lab while clarifying that a transaction boundary is a business choice and SELECT rules depend on operation/configuration.",
+        "visualization": "Unit-of-work transaction lab and bounded session/transaction code.",
+        "preservedTechnicalDetails": [
+          "Mutation/locking requires the intended transaction",
+          "Do not keep a transaction open during user think-time",
+          "A persistence failure requires rollback and session disposal",
+          "Commit can trigger a deferred constraint failure",
+          "A transaction is not automatically each web request"
+        ],
+        "redundancyRemoved": "No lifecycle phase removed; shared Chapter 10 transaction concepts are applied rather than redefined at length.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-13:13-7",
+      "review": {
+        "originalConcepts": [
+          "Transient, managed, detached and removed states",
+          "persist/find/remove/merge CRUD",
+          "Managed identity versus detached object copy"
+        ],
+        "representationDecision": "Use one stateful lifecycle workbench so each action has visible managed/detached/pending effects.",
+        "transformation": "Retain lifecycle and CRUD workbench, preserve historical source save/get/update/delete names and provide modern equivalents with merge-copy semantics.",
+        "visualization": "Entity state transitions and separate Java object, context/snapshot, pending SQL, transaction and committed-row panels.",
+        "preservedTechnicalDetails": [
+          "persist does not mean commit",
+          "merge returns the managed copy rather than making the original reference managed",
+          "remove schedules database deletion under transaction rules",
+          "close/clear/detach end tracking",
+          "Identifier allocation can execute early SQL"
+        ],
+        "redundancyRemoved": "No source state or historical API removed; repeated state descriptions are linked through the same workbench model.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-13:13-8",
+      "review": {
+        "originalConcepts": [
+          "Persistence-context managed identity",
+          "First-level cache, repeated find and query behavior",
+          "Clear, detach, refresh and session boundaries"
+        ],
+        "representationDecision": "Use an identity/query-count experiment and object references; retain code for identity versus query execution.",
+        "transformation": "Retain first-level-cache experiments and clarify identity scope, database freshness and query execution rather than equating caching with no SQL.",
+        "visualization": "Managed-object reference and SQL-history panels; repeated-find/HQL/clear cache experiment.",
+        "preservedTechnicalDetails": [
+          "One managed identity is scoped to one context",
+          "Different sessions may return different Java objects for the same row",
+          "HQL can issue SQL and still reuse a managed entity",
+          "An already managed field value is not proof of current committed database state",
+          "clear detaches objects"
+        ],
+        "redundancyRemoved": "No cache case removed; identity reuse and query avoidance are treated as different observations.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-13:13-9",
+      "review": {
+        "originalConcepts": [
+          "Managed field changes and dirty checking",
+          "Pending work, flush, SQL execution, transaction visibility and commit",
+          "Rollback behavior and automatic flush conditions"
+        ],
+        "representationDecision": "Keep the six-state-panel workbench because object, snapshot, queued work, executed SQL, transaction row and committed row must remain distinct.",
+        "transformation": "Retain the existing reducer-based flush/commit workbench; no duplicate dirty-checking lab added. Its transaction-visible and committed states satisfy the requested distinction. The transaction workbench follows the first dirty-checking example. Automatic flushing and flush modes are available under technical details.",
+        "visualization": "Java objects, persistence context/snapshot, pending operations, SQL history, transaction-visible row and committed row panels with modify/flush/commit/rollback actions.",
+        "preservedTechnicalDetails": [
+          "Changing Java state is not immediate committed storage",
+          "Flush may execute SQL before commit",
+          "Rollback can undo already executed transaction work",
+          "Rollback does not promise automatic restoration of every Java field",
+          "Query/identifier strategies can affect SQL timing"
+        ],
+        "redundancyRemoved": "No source internal sequence removed; the existing synchronized workbench is reused instead of adding another model with competing state.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "The visual review exercised begin, create, persist and flush. The existing Hibernate model tests cover transaction state.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-13:13-10",
+      "review": {
+        "originalConcepts": [
+          "HQL/JPQL versus native SQL and Criteria",
+          "Named parameters, pagination, projections and aggregates",
+          "Bulk DML and managed-context synchronization"
+        ],
+        "representationDecision": "Use a query lab plus result-shape examples; explain bulk DML separately because it bypasses normal entity lifecycle behavior.",
+        "transformation": "Retain the HQL lab and complete query examples, adding explicit limits around LIKE patterns, pagination order and bulk mutation tracking.",
+        "visualization": "Parameterized HQL result explorer; scalar/count/entity query snippets and mutation example.",
+        "preservedTechnicalDetails": [
+          "HQL names entities/properties rather than tables/columns",
+          "HQL extensions are not automatically portable JPQL",
+          "Parameters bind values, not arbitrary sort clauses",
+          "LIKE wildcard values remain patterns",
+          "Stable ordering is required for paging",
+          "Bulk DML does not automatically refresh managed fields or normal cascades"
+        ],
+        "redundancyRemoved": "No query form removed; one source example per result shape avoids repeating a general query definition.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-13:13-11",
+      "review": {
+        "originalConcepts": [
+          "Department/student ownership and inverse association",
+          "One-to-one, many-to-many and association entities",
+          "Cascade and orphan removal"
+        ],
+        "representationDecision": "Link Java references, SQL foreign key and bidirectional state in one relationship lab; keep cardinality-specific caveats with their code.",
+        "transformation": "Retain the owning/inverse experiment and Enrollment relationship sketch, including shared-lifetime cascade cautions and helper synchronization.",
+        "visualization": "Java object relationship/foreign-key lab; Student ← Enrollment → Course sketch with link attributes.",
+        "preservedTechnicalDetails": [
+          "mappedBy names a Java property",
+          "Owning side writes the mapped relationship",
+          "Both Java directions need synchronization",
+          "Enrollment attributes justify a link entity",
+          "Cascade REMOVE must not delete shared courses",
+          "Orphan removal differs from database ON DELETE"
+        ],
+        "redundancyRemoved": "No relationship mapping removed; identity/lifetime and link ownership are treated as separate decisions.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-13:13-12",
+      "review": {
+        "originalConcepts": [
+          "Lazy/eager fetch requirements and proxies/wrappers",
+          "N+1 query count and fetch joins",
+          "Batch fetching, entity graphs, DTOs and pagination boundaries"
+        ],
+        "representationDecision": "Use a calculated query-count model with selectable strategy; preserve result-volume and paging caveats alongside the count.",
+        "transformation": "Retain the N+1 experiment and actual fetch-join snippet, labeling counts as the demonstrated plan rather than measured universal performance.",
+        "visualization": "Department count versus selected loading strategy; one-by-one, batch-of-four and fetch-join query totals.",
+        "preservedTechnicalDetails": [
+          "Eager does not guarantee one SQL statement",
+          "Not every reference is a proxy",
+          "Closed uninitialized context access can fail",
+          "Fetch joins can repeat raw rows",
+          "Fewer queries can transfer more data",
+          "Collection fetch joins interact badly with row paging",
+          "DTO/view data is prepared within the service/store boundary"
+        ],
+        "redundancyRemoved": "No fetching strategy removed; query count is explained once and complemented by data volume rather than repeated as a single optimization rule.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-13:13-13",
+      "review": {
+        "originalConcepts": [
+          "First-level, second-level and query caches",
+          "JDBC write batching versus read batch fetching",
+          "Flush/clear import pattern and performance measurement"
+        ],
+        "representationDecision": "Use a cache identity/query experiment and bounded import code; retain measurement dimensions rather than inventing benchmarks.",
+        "transformation": "Retain cache lab and flush/clear loop, distinguish two batching layers and identify provider/driver/key-strategy constraints.",
+        "visualization": "Cache lookup/SQL-history experiment and sequential import code with context-clearing boundaries.",
+        "preservedTechnicalDetails": [
+          "Second-level/query cache is optional and needs invalidation",
+          "Out-of-band writes can invalidate cache assumptions",
+          "IDENTITY can prevent normal insert batching",
+          "clear detaches entities",
+          "Final partial batch flushes before commit",
+          "Query count, rows, time, memory and pool waits must be assessed together"
+        ],
+        "redundancyRemoved": "No cache or batching feature removed; shared terminology is separated into distinct write and read operations.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-13:13-14",
+      "review": {
+        "originalConcepts": [
+          "Schema none/validate/update/create/create-drop modes",
+          "Mapping expectations versus reviewed data migrations",
+          "Development/test/production configuration boundaries"
+        ],
+        "representationDecision": "Use a mode/action/suitability comparison and a destructive-action simulation; preserve migration intent in explicit SQL text.",
+        "transformation": "Retain the schema lab and source table, correcting the source claim that update is universally safe.",
+        "visualization": "Schema management comparison table and destructive-mode simulator.",
+        "preservedTechnicalDetails": [
+          "Actual DDL/validation depth depend on provider/dialect/database",
+          "Hibernate modes differ from Jakarta schema properties",
+          "update does not infer safe renames or rollback plans",
+          "validate is not complete deployment certification",
+          "Project uses validation while tests use a disposable schema",
+          "Migrations may require locks or staged rollout"
+        ],
+        "redundancyRemoved": "No schema mode removed; the word safe is replaced by the actual guarantees and limitations.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-13:13-15",
+      "review": {
+        "originalConcepts": [
+          "Optimistic version checks and stale update conflict",
+          "Pessimistic locks and transaction scope",
+          "Session concurrency and entity equality/hash pitfalls"
+        ],
+        "representationDecision": "Use two independent editors and an SQL version predicate to expose stale updates; retain equality and web-form caveats in technical prose.",
+        "transformation": "Retain optimistic-locking lab, versioned UPDATE example and limits of @Version across HTTP requests.",
+        "visualization": "Two-editor optimistic race with expected/current version and accepted/rejected write state.",
+        "preservedTechnicalDetails": [
+          "Version conflict requires rollback/reload/resolution",
+          "Blind retry can lose user intent",
+          "Pessimistic locks still wait/deadlock/timeout",
+          "Do not hold transactions during human editing",
+          "Stale form version must be checked explicitly",
+          "Share the factory rather than Session",
+          "Generated IDs/proxies complicate equals/hashCode"
+        ],
+        "redundancyRemoved": "No concurrency condition removed; database transaction conflicts are separated from older browser-form conflicts.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-13:13-16",
+      "review": {
+        "originalConcepts": [
+          "Replace JDBC store implementation while preserving controllers/services/views",
+          "Complete Hibernate Maven WAR project",
+          "Migration/setup and actual database verification boundaries"
+        ],
+        "representationDecision": "Use a folder tree and JDBC/Hibernate responsibility contrast; preserve the complete runnable source and the integrated application lab.",
+        "transformation": "Retain the full project ZIP, dashboard lab and sequential setup, explicitly keeping transaction/security/schema choices as application responsibilities.",
+        "visualization": "Project tree; JDBC binding versus session.find/managed edit snippet; integrated Student dashboard.",
+        "preservedTechnicalDetails": [
+          "Same store contract supports evolving persistence implementation",
+          "Session/login/JSP/role protections remain in the project",
+          "Migration is applied once to the documented Chapter 12 baseline",
+          "H2 mapping tests do not prove MySQL dialect/DDL/locking behavior",
+          "Environment secrets are loaded by the separate Java program"
+        ],
+        "redundancyRemoved": "Complete source stays in the downloadable project; no setup, migration or architecture stage is removed from the lesson.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-13:13-17",
+      "review": {
+        "originalConcepts": [
+          "Persistence failure symptoms and boundary-specific diagnosis",
+          "SQL/flush/commit observation and realistic performance cases",
+          "Rollback/discard/release recovery and safe application errors"
+        ],
+        "representationDecision": "Use a symptom/question/action matrix and a short repeatable debugging routine; a decorative flow would not improve this diagnostic reference.",
+        "transformation": "Retain the failure table and isolated troubleshooting exercise, including delayed commit failure and safe logging limitations.",
+        "visualization": "Symptom → likely question → useful next step matrix and ordered debugging routine.",
+        "preservedTechnicalDetails": [
+          "Inspect deepest useful cause with sensitive data removed",
+          "Reload in a new context to verify committed state",
+          "Flush can precede commit",
+          "Constraint failures can surface at commit",
+          "Discard session after persistence failure",
+          "Account and Student registration commit atomically",
+          "Do not solve schema mismatch by disabling validation"
+        ],
+        "redundancyRemoved": "No failure case removed; repeated error prose is organized by the boundary that failed.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    },
+    {
+      "id": "java-advanced-13:13-18",
+      "review": {
+        "originalConcepts": [
+          "Entity → managed state → dirty check → flush → commit lifecycle",
+          "Hibernate help versus application responsibility",
+          "Revision/practice and completed Volume 02 application continuity"
+        ],
+        "representationDecision": "Use a responsibility matrix and prediction prompts; keep future volumes in the roadmap without implementing them prematurely.",
+        "transformation": "Retain source final flow meaning and clarify executed transaction SQL versus committed database state; reuse labs as revision exercises.",
+        "visualization": "Mapping/tracking/SQL/transactions/relationships/schema responsibility matrix and lifecycle prediction prompts.",
+        "preservedTechnicalDetails": [
+          "new creates only Java state",
+          "Mappings and unit-of-work tracking are separate",
+          "Flush can reach the database before commit",
+          "Rollback can undo executed uncommitted transaction work",
+          "New contexts can create new Java objects for the same row",
+          "Knowledge Hub stays browser-local and database-free",
+          "Assessments are labeled supplementary"
+        ],
+        "redundancyRemoved": "Full lessons are not repeated in the recap; all boundary distinctions remain as prompts and a compact responsibility map.",
+        "verification": {
+          "content": "reviewed",
+          "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+          "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "content-reviewed"
+      }
+    }
+  ],
+  "reviewedOn": "2026-12-15",
+  "scope": {
+    "chapters": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "numberedSectionsReviewed": 55,
+    "introFilesInventoried": 4,
+    "sectionArticleBodiesRead": true,
+    "sourceEvidence": [
+      "docs/source-coverage/java-chapter-10.md",
+      "docs/source-coverage/java-chapter-10-visuals.md",
+      "docs/source-coverage/java-chapter-11.md",
+      "docs/source-coverage/java-chapter-11-visuals.md",
+      "docs/source-coverage/java-advanced-chapter-12.md",
+      "docs/source-coverage/java-advanced-chapter-12-manifest.json",
+      "docs/source-coverage/java-chapter-13.md"
+    ],
+    "sourceReviewLimit": "This continuation reviewed article bodies and the existing page-level source audits. It did not re-render every original PDF page; original page-level visual inspection is documented in those audits.",
+    "newChanges": [
+      "Chapter 10 resultset-cursor lab: selected-row-to-Student mapping, nullable numeric getter state and console output.",
+      "Section 11.16: separate responsive Java-call and HTTP-response lanes.",
+      "Section 13.5: separate bootstrap/unit-of-work and database-access flows."
+    ],
+    "verificationEvidence": {
+      "typecheck": "npm run typecheck passed after the three code/content changes.",
+      "lint": "npm run lint passed after the three code/content changes.",
+      "unit": "npm test passed: 10 files, 241 tests. This does not establish manual browser behavior.",
+      "build": "npm run build passed; existing large SearchBox chunk warning remains.",
+      "rendered": "Pending in this continuation. In-app browser creation failed because provider iab was unavailable; no successful UI inspection is claimed.",
+      "targetedManualChecks": [
+        "10.5 cursor: invalid initial read, map and print first row, SQL NULL on second row, stored zero on third row, disabled mapping after last row, reset.",
+        "11.16: Java-call and HTTP-response lanes at mobile/desktop widths in light/dark themes.",
+        "13.5: bootstrap, unit-of-work and database-path labels at mobile/desktop widths in light/dark themes."
+      ]
+    },
+    "statusMeaning": "content-reviewed records the section-specific article/source-audit inspection. It does not claim a new change in every section or completed browser verification. Retained existing models are identified as retained."
+  }
+}

@@ -1,0 +1,149 @@
+MODERN JAVA EXTENSION · NOT AVAILABLE IN JAVA 17
+
+Virtual threads became a permanent Java feature in Java 21 through Project Loom, following preview releases in Java 19 and Java 20.
+
+This is a Java 21 extension and does not change the volume's Java 17 baseline. The original source example was omitted by the PDF export; the downloadable Java 21-targeted equivalent below preserves the visible thread-builder and task-per-thread ideas. It was compiled with a Java 21 release target and executed on the locally installed JDK 24 runtime.
+
+<Download id="reconstructed-concurrency" />
+
+They address a major scalability challenge in traditional thread-per-task server applications.
+
+#### 9.24.1 The problem with platform threads
+
+In the usual modern JVM implementation, a platform thread is closely associated with an operating-system thread.
+
+Platform threads require resources for their execution stacks and operating-system scheduling.
+
+Consider a server handling thousands of simultaneous requests. Many requests spend most of their time waiting for database queries, external HTTP responses, network data, file operations or other external services.
+
+Creating very large numbers of platform threads can become expensive, even when much of their work is simply waiting.
+
+Traditional thread pools limit the number of threads, but this can also limit how many blocking operations make overlapping progress.
+
+#### 9.24.2 What is a virtual thread?
+
+A virtual thread is a lightweight Java thread scheduled by the JDK onto underlying platform threads, known as carrier threads.
+
+Virtual threads support the familiar `Thread` programming model without requiring a dedicated OS thread throughout each virtual thread’s lifetime.
+
+| Model | Example | Scheduling relationship |
+| --- | --- | --- |
+| Platform threads | Java threads 1, 2 and 3 each use their corresponding OS thread. | Typical one-to-one relationship |
+| Virtual threads | Virtual threads 1–6 share carriers 1 and 2 over time. | The JDK schedules runnable virtual threads onto available carriers. A virtual thread has no permanent carrier assignment. |
+
+When a virtual thread reaches a supported blocking operation, the runtime can often suspend its execution and free its carrier to execute another virtual thread.
+
+When the blocking operation completes, the virtual thread becomes eligible to continue on an available carrier.
+
+Virtual threads still consume resources. They are lightweight, not free.
+
+#### 9.24.3 Creating virtual threads
+
+The PDF omitted the original source. The downloadable Java 21 reconstruction uses both Thread.startVirtualThread() and the named Thread.ofVirtual() builder:
+
+```java
+import java.util.concurrent.CountDownLatch;
+
+public final class VirtualThreadExamples {
+    private VirtualThreadExamples() {}
+
+    public static void main(String[] args) throws InterruptedException {
+        CountDownLatch completed = new CountDownLatch(2);
+        Thread first = Thread.startVirtualThread(() -> {
+            System.out.println("virtual task A: " + Thread.currentThread().isVirtual());
+            completed.countDown();
+        });
+        Thread second = Thread.ofVirtual().name("virtual-task-B").start(() -> {
+            System.out.println("virtual task B: " + Thread.currentThread().isVirtual());
+            completed.countDown();
+        });
+        completed.await();
+        first.join();
+        second.join();
+        System.out.println("Both virtual tasks completed");
+    }
+}
+```
+
+One observed output from the downloadable program is:
+
+```text
+virtual task B: true
+virtual task A: true
+Both virtual tasks completed
+```
+
+The two task lines can appear in either order. Both report true, and the completion line appears after both tasks finish. The output is a local verification result, not output recovered from the source PDF. Java 21 also provides Thread.ofPlatform() for creating platform threads through the builder API.
+
+#### 9.24.4 Virtual-thread-per-task executor
+
+The PDF export omitted the original source example and its output. Java 21 provides Executors.newVirtualThreadPerTaskExecutor(), which returns an ExecutorService that creates a virtual thread for each submitted task. This executor does not bound how much work an application may submit; use separate admission controls and downstream resource limits when needed.
+
+The downloadable VirtualThreadExamples.java verifies the startVirtualThread() and ofVirtual() examples in Section 9.24.3. It does not include or independently verify this executor-factory example, so no output is claimed for the omitted source.
+#### 9.24.5 Conceptual carrier-thread sequence (Java 21)
+
+This static example follows four virtual-thread tasks across one carrier. It illustrates one possible schedule, not a fixed execution order.
+
+| Step | Virtual-thread state | Carrier state |
+| --- | --- | --- |
+| Start | V1 is doing CPU work; V2, V3 and V4 are new or ready. No tasks are complete yet (0/4). | C1 executes V1. |
+| Supported blocking | V1 blocks in an operation that can unmount it. | C1 becomes available for another runnable virtual thread. |
+| Carrier reuse | V2 can run while V1 is blocked; V3 and V4 remain new or ready. | C1 executes V2. |
+| Resume | When the blocking operation completes, V1 becomes eligible to run again. | The JDK can schedule V1 on an available carrier. |
+| Completion | As the four tasks finish, the completed count advances to 4/4. | A carrier can execute another task after the current virtual thread completes or unmounts. |
+
+At a given moment, one carrier executes at most one virtual thread. A virtual thread can often release a carrier during supported blocking operations; actual unmounting and scheduling depend on the operation and JDK version. This is a conceptual Java 21 scheduling scenario, not a scheduler trace or a measured performance comparison.
+
+#### 9.24.6 Platform threads vs virtual threads
+
+| Property | Platform thread | Virtual thread |
+| --- | --- | --- |
+| Scheduling | Closely tied to OS scheduling | JDK schedules onto carrier threads |
+| Resource overhead | Generally higher | Generally lower per thread |
+| Typical task management | Reusable thread pools | One virtual thread per task |
+| Large blocking I/O workloads | Can require many expensive threads | Often particularly suitable |
+| CPU-intensive computation | Limited by CPU capacity | Still limited by CPU capacity |
+| Java 17 availability | Yes | No |
+| Permanent virtual-thread support | — | Java 21 onward |
+
+Virtual threads primarily aim to improve scalability and throughput for suitable concurrent workloads.
+
+They do not automatically make a single computation faster or provide additional processor cores.
+
+#### 9.24.7 Do not pool virtual threads
+
+A traditional thread pool primarily exists because platform threads are expensive to create and maintain.
+
+Virtual threads are intended to be used on a per-task basis. If a downstream database permits only ten simultaneous operations, use a suitable connection pool or concurrency limiter rather than assuming that virtual threads remove this constraint.
+
+For example, each virtual thread can handle one application task while a semaphore protects the limited external resource.
+
+You still need admission control when incoming work can exceed memory or acceptable queueing limits.
+
+#### 9.24.8 Pinning — important version distinction
+
+In Java 21, a virtual thread can become pinned to its carrier in certain circumstances, including supported cases where blocking occurs inside synchronized code.
+
+Frequent, long-lived pinning can reduce scalability because the carrier may remain occupied.
+
+Java 24 introduced JEP 491, which removed the principal monitor-related pinning limitation associated with synchronized methods and blocks. Some other pinning circumstances, particularly involving native execution, can still exist.
+
+Therefore:
+
+Do not assume every synchronized block is bad for virtual threads.
+
+Distinguish the behavior of Java 21 from Java 24 and later.
+
+Measure the behavior of the actual JDK and workload.
+
+[Virtual Threads; Significant Changes in JDK 24 Release]
+
+#### 9.24.9 Virtual-thread limitations and best practices
+
+Virtual threads still require correct synchronization when accessing shared mutable state.
+
+They do not eliminate deadlocks, data races, unsafe publication or business-level race conditions. They support ThreadLocal, but creating very large numbers of expensive thread-local values can consume substantial memory.
+
+Virtual threads are daemon threads, so application lifecycle and task completion must still be managed explicitly.
+
+For our upcoming Spring chapters, Java 17 remains the main baseline. Virtual threads are an additional execution option when an application uses a compatible Java 21-or- later environment and supporting framework configuration.

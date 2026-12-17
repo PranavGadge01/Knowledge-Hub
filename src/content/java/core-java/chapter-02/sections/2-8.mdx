@@ -1,0 +1,233 @@
+Without conditions, programs would simply execute instructions sequentially.
+
+Conditional statements allow programs to select different execution paths based on data. Examples include login validation, eligibility checking, grading, payment status and role-based access.
+
+### 2.8.1 if statement
+
+Syntax:
+
+```java
+if (condition) {
+    // Execute when condition is true
+}
+```
+
+Example:
+
+```java
+int marks = 75;
+
+if (marks >= 40) {
+    System.out.println("Pass");
+}
+```
+
+The block executes only when the condition is true.
+
+### 2.8.2 if-else statement
+
+```java
+int marks = 35;
+
+if (marks >= 40) {
+    System.out.println("Pass");
+} else {
+    System.out.println("Fail");
+}
+```
+
+<DecisionFlow start="Start" condition="Are marks ≥ 40?" whenTrue={["Print Pass"]} whenFalse={["Print Fail"]} end="Continue" caption="The chosen branch runs, then control continues after the if-else statement." />
+
+### 2.8.3 if-else-if ladder
+
+Used when several alternative conditions must be evaluated.
+
+```java
+int marks = 87;
+
+if (marks >= 90) {
+
+    System.out.println("A+");
+
+} else if (marks >= 80) {
+
+    System.out.println("A");
+
+} else if (marks >= 70) {
+
+    System.out.println("B");
+
+} else if (marks >= 60) {
+
+    System.out.println("C");
+
+} else if (marks >= 40) {
+    System.out.println("D");
+
+} else {
+
+    System.out.println("F");
+}
+```
+
+Only the first matching branch executes.
+
+### Interactive grade calculator
+
+<JavaFundamentals id="grade" />
+
+#### Common mistake — Incorrect ordering
+
+```java
+if (marks >= 40) {
+    System.out.println("D");
+} else if (marks >= 90) {
+    System.out.println("A+");
+}
+```
+
+A student scoring 95 receives D because the first condition already matches.
+
+Always arrange overlapping conditions carefully.
+
+### 2.8.4 Nested if statements
+
+A conditional statement can contain another conditional statement.
+
+```java
+boolean isLoggedIn = true;
+boolean isAdmin = false;
+
+if (isLoggedIn) {
+
+    if (isAdmin) {
+        System.out.println("Admin dashboard");
+    } else {
+        System.out.println("User dashboard");
+    }
+
+} else {
+    System.out.println("Please login");
+}
+```
+
+This is useful when the second decision should happen only after the first condition succeeds.
+
+Avoid unnecessary nesting. Sometimes early returns or logical operators produce clearer code.
+
+### 2.8.5 switch statements
+
+The traditional switch statement is useful when comparing one value against several discrete cases.
+
+```java
+int day = 2;
+
+switch (day) {
+
+    case 1:
+        System.out.println("Monday");
+        break;
+
+    case 2:
+        System.out.println("Tuesday");
+        break;
+    case 3:
+        System.out.println("Wednesday");
+        break;
+
+    default:
+        System.out.println("Invalid day");
+}
+```
+
+#### Why is break necessary?
+
+Traditional colon-style switch statements support fall-through.
+
+```java
+int number = 1;
+
+switch (number) {
+
+    case 1:
+        System.out.println("One");
+
+    case 2:
+        System.out.println("Two");
+
+    case 3:
+        System.out.println("Three");
+        break;
+}
+```
+
+Output:
+
+```text
+One
+Two
+Three
+```
+
+Execution continues into following statement groups until a break or another applicable transfer of control occurs.
+
+### Interactive switch execution
+
+<JavaFundamentals id="switch" />
+
+### 2.8.6 Modern switch expressions
+
+Java 14 made switch expressions a standard feature. They are supported in our Java 17 baseline.
+
+```java
+int day = 2;
+
+String result = switch (day) {
+
+    case 1 -> "Monday";
+    case 2 -> "Tuesday";
+    case 3 -> "Wednesday";
+
+    default -> "Invalid";
+};
+
+System.out.println(result);
+```
+
+The arrow form avoids accidental fall-through and a switch expression can produce a value.
+
+Multiple labels can be combined:
+
+```java
+String dayType = switch (day) {
+
+    case 1, 2, 3, 4, 5 -> "Weekday";
+
+    case 6, 7 -> "Weekend";
+
+    default -> "Invalid";
+};
+```
+
+For a block containing multiple statements, use `yield` to produce the expression's value.
+
+```java
+int price = switch (day) {
+
+    case 6, 7 -> {
+        System.out.println("Weekend offer");
+        yield 500;
+    }
+
+    default -> 700;
+};
+```
+
+#### if-else vs switch
+
+| if-else | switch |
+| --- | --- |
+| Supports arbitrary boolean expressions | Selects among matching cases |
+| Suitable for ranges | Suitable for discrete alternatives |
+| Useful for multiple conditions | Often clearer for menu options |
+| Can involve several variables | Typically selects using one expression |

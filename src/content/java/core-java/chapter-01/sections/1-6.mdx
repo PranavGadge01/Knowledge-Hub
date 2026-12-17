@@ -1,0 +1,170 @@
+Create a file named `Home.java`. The following example expands the first program in the original notes. Select the class declaration, entry-point declaration, or output statement in the walkthrough to see what it does.
+
+<Walkthrough id="home" />
+
+<Download id="hello" />
+
+To compile and run this example in a terminal, work in the directory containing `Home.java`.
+
+~~~shell
+javac Home.java
+java Home
+~~~
+
+~~~text
+Hello Java
+~~~
+
+If you have configured `CLASSPATH` and the launcher cannot find `Home`, use `java -cp . Home` to set the classpath to the current directory for this run. [1.12 JAR files, PATH, and CLASSPATH](#section-1-12) explains the lookup.
+
+### The class declaration
+
+~~~java
+public class Home
+~~~
+
+| Part | Meaning |
+| --- | --- |
+| `public` | Makes the declared class publicly accessible, subject to package and module rules. |
+| `class` | Declares a Java class. A class is a blueprint that can define data and behavior. |
+| `Home` | Names the class. In ordinary file-based compilation, this public class belongs in `Home.java`. |
+
+### The main method
+
+~~~java
+public static void main(String[] args)
+~~~
+
+| Part | Meaning in this Java 17 example |
+| --- | --- |
+| `public` | Provides the visibility required for the conventional launcher entry point. |
+| `static` | Belongs to the class, so the launcher can invoke it without creating a `Home` object. |
+| `void` | Returns no Java value to the caller. The program can use `System.exit(status)` to specify a process exit status. |
+| `main` | The entry-point name recognized by the launcher. |
+| `String[]` | The parameter type, an array of strings. |
+| `args` | The local parameter name. The array receives the program arguments after the class name. The parameter may have another name. |
+
+Conceptually, the launcher invokes the class method as if it had called:
+
+~~~java
+Home.main(args);
+~~~
+
+<Callout kind="clarification" title="The entry-point convention depends on the Java version">
+  These examples use the conventional Java 17 form. Java 17 also accepts the equivalent varargs parameter `String... args`. Java 25 supports compact source files and a wider range of entry points, including instance methods and methods with no parameters. [Java SE 17 main invocation](https://docs.oracle.com/javase/specs/jls/se17/html/jls-12.html#jls-12.1.4) · [Java SE 25 main invocation](https://docs.oracle.com/javase/specs/jls/se25/html/jls-12.html#jls-12.1.4)
+</Callout>
+
+### Command-line arguments
+
+The program below prints the elements at indices `0` and `1`. It assumes the caller supplies at least two arguments.
+
+~~~java filename=Home.java lines=3-4
+public class Home {
+    public static void main(String[] args) {
+        System.out.println(args[0]);
+        System.out.println(args[1]);
+    }
+}
+~~~
+
+~~~shell
+javac Home.java
+java Home Java Spring
+~~~
+
+~~~text
+Java
+Spring
+~~~
+
+<Download id="arguments" />
+
+<Simulation id="arguments" />
+
+<Callout kind="warning" title="Accessing a missing array element">
+  With one argument, the first `println` succeeds, then accessing `args[1]` throws an `ArrayIndexOutOfBoundsException`. With zero arguments the exception occurs at `args[0]`. A supplied empty string still occupies a slot and prints a blank line.
+</Callout>
+
+**Supplementary guarded version.** Check the length before accessing the first two elements. The array length counts arguments even when one is an empty string.
+
+~~~java filename=Home.java
+public class Home {
+    public static void main(String[] args) {
+        if (args.length < 2) {
+            System.out.println("Usage: java Home <first> <second>");
+            return;
+        }
+
+        System.out.println(args[0]);
+        System.out.println(args[1]);
+    }
+}
+~~~
+
+<Download id="arguments-safe" />
+
+### Understanding System.out.println()
+
+~~~java
+System.out.println("Hello Java");
+~~~
+
+<Flow steps={['System · class','out · public static field','println() · instance method']} />
+
+| Component | Internal meaning |
+| --- | --- |
+| `System` | A predefined class in the `java.lang` package. |
+| `out` | A public static field with type `PrintStream`, representing standard output. |
+| `println()` | An instance method of `PrintStream`. It writes the specified value followed by a line separator. |
+
+The equivalent program below saves the object from `System.out` in a variable, then calls `println()` on the object.
+
+~~~java filename=Home.java
+import java.io.PrintStream;
+
+public class Home {
+    public static void main(String[] args) {
+        PrintStream stream = System.out;
+        stream.println("Hello Java");
+    }
+}
+~~~
+
+~~~text
+Hello Java
+~~~
+
+<Download id="print-stream" />
+
+### Java file naming rules
+
+An ordinary file compiled with `javac` must use the public top-level class name as the file’s base name. For example, the class below belongs in `Student.java`. Java identifiers are case-sensitive, so use the exact case when naming the source file.
+
+~~~java filename=Student.java
+public class Student {
+}
+~~~
+
+<Download id="student" />
+
+A file can define additional top-level classes with package access. In this example, only `Home` is public, so the source file is named `Home.java`.
+
+~~~java filename=Home.java
+public class Home {
+    public static void main(String[] args) {
+        System.out.println("Hello");
+    }
+}
+
+class Student {
+}
+
+class Teacher {
+}
+~~~
+
+After `javac Home.java`, the same directory has three class files. Each holds the compiled representation of a different class.
+
+<FileTree entries={['JavaProject/','  Home.java · source','  Home.class · bytecode','  Student.class · bytecode','  Teacher.class · bytecode']} />
+
+<Download id="multiple-classes" />

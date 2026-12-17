@@ -1,0 +1,38 @@
+### Give database work a beginning and an end
+
+A user edits a student and enrolls that student in a course. If one write succeeds and the other fails, the application must decide whether partial success is acceptable. A transaction groups changes into a unit that either commits or rolls back. Hibernate uses the database/JDBC transaction machinery; it does not replace database ACID guarantees.
+
+```java
+try (Session session = factory.openSession()) {
+    Transaction transaction = session.beginTransaction();
+    try {
+        Student student = session.find(Student.class, 101L);
+        if (student == null) {
+            throw new IllegalArgumentException("Student not found");
+        }
+        student.setName("Pranav Kumar");
+        transaction.commit();
+    } catch (RuntimeException failure) {
+        if (transaction.isActive()) {
+            transaction.rollback();
+        }
+        throw failure;
+    }
+}
+```
+
+The session keeps track of entities. The transaction defines the database boundary. `commit()` normally flushes pending changes and then commits the database transaction. `close()` releases session resources; it is not a replacement for successful commit.
+
+The error path rolls back an active transaction and preserves the failure for a caller that can log and respond appropriately. Production helpers should also preserve the original exception if rollback itself fails. After a persistence exception, discard the session and its affected unit of work rather than continuing with uncertain state.
+
+### Do reads need a transaction?
+
+The source says Hibernate requires a transaction “even for SELECT.” That is too absolute: some non-locking reads can run outside an explicit transaction under Hibernate/JPA rules and provider configuration. Our application still uses an explicit transaction for a coherent read unit. This makes boundaries predictable and is required for operations such as pessimistic locking. Isolation and database behavior still determine what repeated reads observe.
+
+Do not keep a transaction open while the user thinks, fills a form or moves to the next page. Load the view data, finish the unit, display it, then start another unit when the form is submitted. Optimistic locking later detects whether somebody changed the row between those requests.
+
+<JavaAdvancedLab chapter={13} id="lifecycle" />
+
+Try this sequence: create A → begin → persist → modify → flush. Inspect the SQL and transaction-visible row. The committed row is still absent. Roll back and see that SQL history remains as evidence while committed storage remains unchanged. The Java object may still contain “Updated”; database rollback does not rewind arbitrary Java fields.
+
+**Connection to Chapter 10:** auto-commit, isolation, deadlocks and connection limits remain relevant. Hibernate does not make a long-running transaction inexpensive or protect an unbounded connection pool.

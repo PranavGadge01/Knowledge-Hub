@@ -1,0 +1,97 @@
+Java provides the synchronized keyword to coordinate access through intrinsic object monitors.
+
+#### 9.7.1 Synchronized method
+
+When multiple threads call increment() on the same Counter instance, they must acquire the same object's monitor. Only one thread can own that monitor at a time, apart from reentrant acquisition by its current owner.
+
+Complete synchronized counter program
+
+SynchronizedCounterDemo.java
+
+**Expected output:**
+
+The shared counter's operations use a consistent locking discipline.
+
+#### 9.7.2 What is an intrinsic lock or monitor?
+
+Every Java object can act as the synchronization target for an intrinsic monitor.
+
+Conceptually, a monitor coordinates:
+
+Which thread currently owns the lock.
+
+Other threads attempting to acquire it.
+
+Threads waiting for notification on that object.
+
+Reentrant acquisition by the owning thread. Counter object / monitor
+
+Owner: Thread A
+
+Thread A
+
+Critical section
+
+count++ Monitor contenders
+
+Thread B — BLOCKED
+
+Thread C — BLOCKED
+
+Monitor wait set
+
+Separate from threads waiting to enter synchronized code.
+
+Conceptual monitor model. JVMs may use optimized internal lock representations rather than a permanently allocated monitor structure for every object.
+
+Synchronization provides two essential properties:
+
+Mutual exclusion: threads cannot simultaneously own the same intrinsic monitor.
+
+Memory ordering: releasing and subsequently acquiring that monitor establishes the relevant visibility guarantees.
+
+#### 9.7.3 Synchronized block
+
+Instead of synchronizing an entire method, we can protect a smaller section.
+
+The private final lock object provides a stable synchronization target.
+
+Using a dedicated lock can reduce accidental interference from code outside the class.
+
+Avoid synchronizing on shared String literals, publicly accessible objects or mutable lock references unless that coordination is explicitly intended.
+
+#### 9.7.4 Instance synchronization vs static synchronization
+
+| Declaration | Monitor acquired |
+| --- | --- |
+| synchronized instance method | Current instance, this |
+| synchronized (this) | Current instance |
+| static synchronized method | Declaring Class object |
+| synchronized (Example.class) | Specified Class object |
+| synchronized (lock) | Object referenced by lock |
+
+Two threads operating on different Example instances can simultaneously enter their respective instance-synchronized methods.
+
+Similarly, an instance monitor and its class monitor are different synchronization targets.
+
+If a static field is shared across multiple instances, synchronizing each instance separately may not protect that field correctly.
+
+#### 9.7.5 Reentrant synchronization
+
+Java intrinsic monitors are reentrant.
+
+This means that a thread already owning a monitor can acquire it again.
+
+<Flow steps={['outer() acquires the object monitor', 'outer() calls inner()', 'The owning thread reacquires the same monitor without blocking itself', 'inner() returns; outer() continues', 'Other threads can acquire the monitor after the applicable acquisitions are released']} />
+
+#### 9.7.6 Bytecode and internal implementation
+
+For a synchronized block, javac commonly generates monitorenter and monitorexit instructions. For a synchronized method, the class file ordinarily marks it with the ACC_SYNCHRONIZED method flag, allowing the JVM to perform the applicable monitor management.
+
+Inspect a compiled class using:
+
+The JVM releases an intrinsic monitor when synchronized code exits, including applicable abrupt exits caused by exceptions.
+
+The precise implementation of fast locking, contention handling and monitor inflation is JVM- and version-dependent.
+
+Do not treat older explanations of biased locking as a universal description of modern JVMs. Biased locking was disabled by default beginning in JDK 15.

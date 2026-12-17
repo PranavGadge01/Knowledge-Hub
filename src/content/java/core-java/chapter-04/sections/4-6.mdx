@@ -1,0 +1,130 @@
+Your original notes on pages 8–9 explicitly state:
+
+Static variables — Method Area (Metaspace). NOT in heap.
+
+This needs a significant technical correction.
+
+#### 4.6.1 Where are static variables actually stored?
+
+Java defines static fields as belonging to a class rather than an individual instance.
+
+The physical storage of those fields is not prescribed by the Java language.
+
+In modern HotSpot, static field values are associated with the class's heap-resident
+
+`java.lang.Class` mirror, while substantial internal class metadata resides in
+
+Metaspace.
+
+Consider:
+
+~~~java
+class Student {
+
+    static int count = 0;
+
+    static String college = "SPIT";
+
+    int rollNumber;
+
+    String name;
+}
+~~~
+
+Suppose we execute:
+
+~~~java
+Student s1 = new Student();
+
+Student s2 = new Student();
+
+s1.rollNumber = 101;
+s2.rollNumber = 102;
+
+Student.count = 2;
+~~~
+
+<SourceFigure src="/assets/java/memory-and-types/page-28-figure-1.webp" description={"Metaspace; Student runtime class metadata; Java heap; Student.class mirror; static count = 2; static college → \"SPIT\"; Student object A; Student object B; rollNumber = 101; rollNumber = 102; name = null; name = null; Instance fields; Instance fields; Simplified modern HotSpot model. Metadata, static field storage and ordinary instance state"} width={951} height={843} />
+
+are distinct.
+
+There is one Student `count` field for this loaded class definition, regardless of how many Student instances are created.
+
+If separate class loaders define distinct classes with the same binary name, those classes can have separate static state.
+
+#### 4.6.2 Primitive and reference storage
+
+Your PDF correctly recognizes that primitive variable storage depends on where the variable is declared.
+
+The following table expands and corrects that understanding.
+
+| Declaration | Value stored | Logical storage |
+| --- | --- | --- |
+| Local `int a = 10` | Primitive value | Method frame |
+| Local `Student s` | Reference when assigned | Method frame |
+| Instance `int age` | Primitive value | Object state |
+| Instance `String name` | Reference value | Object state |
+| Static `int count` | Primitive value | Class-associated state |
+| Static `Student s` | Reference value | Class-associated state |
+| `new Student()` | Student object | Heap |
+| `new int[10]` | Array object and its elements | Heap |
+
+The physical representation of some of these values may be optimized during execution.
+
+#### 4.6.3 Wrapper object memory
+
+Your notes contain this example:
+
+~~~java
+int a = 10;
+
+Integer b = 10;
+~~~
+
+The primitive variable `a` stores a primitive int value.
+
+The variable `b` stores a reference to an Integer object.
+
+However, autoboxing does not necessarily create a new object every time.
+
+~~~java
+Integer a = 10;
+
+Integer b = 10;
+
+System.out.println(a == b);
+~~~
+
+Output:
+
+~~~text
+true
+~~~
+
+Java guarantees identity sharing for certain boxed constant values, including int constant expressions from -128 to 127.
+
+For typical compilation, autoboxing resembles:
+
+~~~java
+Integer a = Integer.valueOf(10);
+~~~
+
+The Integer object can be reused from a cache.
+
+### Important correction
+
+Your PDF's memory comparison table indicates that:
+
+~~~java
+Student s;
+~~~
+
+creates an object.
+
+It does not.
+
+That statement only declares a reference variable. Similarly, a String literal or a boxed Integer value may refer to an existing object rather than creating a fresh one.
+
+We will return to these issues in Chapter 5.
+
+<JavaCoreLab id="memory-placement" />

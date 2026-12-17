@@ -1,0 +1,86 @@
+The synchronized keyword is suitable for many ordinary critical sections.
+
+For cases requiring more control, Java provides the Lock interface and implementations such as ReentrantLock.
+
+#### 9.11.1 Basic ReentrantLock usage
+
+The finally block is essential.
+
+If the protected operation throws an exception, the lock must still be released.
+
+Unlike a synchronized block, an explicit Lock is not automatically released merely because the surrounding method returns.
+
+#### 9.11.2 Complete ReentrantLock program
+
+**Expected output:**
+
+#### 9.11.3 Important ReentrantLock methods
+
+| Method | Purpose |
+| --- | --- |
+| lock() | Acquire the lock, waiting if necessary |
+| unlock() | Release one acquisition |
+| tryLock() | Attempt immediate acquisition |
+| tryLock(time, unit) | Attempt acquisition within a timeout |
+| lockInterruptibly() | Wait for the lock while supporting interruption |
+| isHeldByCurrentThread() | Check current-thread ownership |
+| getHoldCount() | Read the current thread's acquisition count |
+| newCondition() | Create a condition variable associated with the lock |
+
+#### 9.11.4 tryLock() and timed acquisition
+
+This method can throw InterruptedException.
+
+Never call unlock() if the lock was not successfully acquired.
+
+Timed acquisition can help prevent indefinitely waiting for a resource, but the surrounding application must still decide how to recover or retry safely.
+
+#### 9.11.5 Fair and unfair locks
+
+A fair lock generally favors longer-waiting contenders under contention.
+
+This can reduce certain starvation risks, but may reduce throughput. Untimed tryLock() can still acquire an available fair lock even when other threads are waiting.
+
+#### 9.11.6 Internal working
+
+OpenJDK's ReentrantLock is built using the AbstractQueuedSynchronizer framework, commonly abbreviated AQS.
+
+Conceptually:
+
+ReentrantLock / AQS state
+
+Owner = T1 · hold count = 1
+
+T2
+
+Waiting contender T3
+
+Waiting contender T4
+
+Waiting contender
+
+CAS, queued contention and parking/unparking
+
+Conceptual representation; not a guaranteed FIFO acquisition sequence.
+
+The implementation tracks synchronization state, attempts acquisition and coordinates waiting contenders, potentially parking threads until progress is possible.
+
+Explicit-lock waiting typically appears as WAITING or TIMED_WAITING rather than the BLOCKED state associated specifically with intrinsic monitors.
+
+The API also provides ReentrantReadWriteLock for separating shared read access from exclusive writes, and StampedLock for specialized read/write and optimistic-read patterns. StampedLock is not reentrant.
+
+| synchronized | ReentrantLock |
+| --- | --- |
+| Language keyword | Library class |
+| Automatic release on block exit | Explicit unlock() required |
+| Reentrant | Reentrant |
+| No built-in timed acquisition syntax | Supports timed tryLock() |
+| Ordinary monitor entry is not interruptible | Supports lockInterruptibly() |
+| One monitor wait set per object | Can create multiple Condition objects |
+| Straightforward structured locking | More flexible, but easier to misuse |
+
+For simple locking, synchronized is often the clearest starting point.
+
+Use ReentrantLock when its additional capabilities solve a concrete problem. [ReentrantLock (Java SE 17 &amp; JDK 17); Lock (Java SE 17 &amp; JDK 17); AbstractQueuedSynchronizer (Java SE 17 &amp; JDK 17)]
+
+PART III — THREAD COMMUNICATION

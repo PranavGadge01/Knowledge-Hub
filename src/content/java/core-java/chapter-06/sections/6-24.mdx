@@ -1,0 +1,255 @@
+handling This section combines everything we learned about exceptions, memory management, streams and file operations.
+
+It is particularly relevant to real-world Java backend applications.
+
+#### 6.24.1 Java object memory vs external resources
+
+
+
+Consider:
+
+FileInputStream input =
+
+```java
+
+ new FileInputStream("report.pdf");
+
+```
+
+Two different forms of resource management are involved.
+
+Java process — heap
+
+FileInputStream
+
+Java object FileDescriptor
+
+Resource representation
+
+Operating system
+
+Open file handle / descriptor
+
+report.pdf on storage
+
+The garbage collector manages ordinary Java object memory.
+
+The operating system manages open files and other external resources.
+
+Explicitly closing resources releases their applicable external handles without waiting for an unpredictable garbage collection cycle.
+
+If thousands of streams remain open, the operating system can eventually reject additional open requests.
+
+A typical failure may be: java.io.IOException: Too many open files
+
+The Java heap may still have plenty of available space.
+
+#### 6.24.2 Choosing the correct reading method
+
+
+
+Requirement Recommended starting point
+
+Read a small configuration file
+
+```java
+
+            Files.readString()
+
+```
+
+Read a small binary file
+
+```java
+
+            Files.readAllBytes()
+
+```
+
+Process a large text file BufferedReader
+
+Copy an arbitrary file
+
+```java
+
+            Files.copy()
+
+```
+
+Process binary chunks InputStream with a byte buffer
+
+Write a generated text report BufferedWriter or StringBuilder plus
+
+```java
+
+            Files.writeString()
+
+```
+
+Read and write defined primitive binary fields DataInputStream and DataOutputStream
+
+Update fixed byte positions RandomAccessFile or FileChannel
+
+Read a trusted serialized Java object ObjectInputStream with appropriate safeguards
+
+Loading an entire file into memory is convenient, but it is not a universal solution.
+
+Interactive file memory estimator
+
+File size 100 MiB
+
+100
+
+Streaming buffer size
+
+4 KiB 8 KiB 64 KiB
+
+Whole-file byte array payload 100 MiB Reusable streaming buffer payload 8 KiB
+
+Ideal full-buffer chunks 12,800
+
+Payload allocation ratio 12,800×
+
+Compares only the principal array payload. It excludes object overhead, decoded Strings, operating-system caches and other buffers. The small streaming bar has a minimum visible width. Actual read counts can be higher.
+
+This is the same underlying principle used when processing large document uploads without keeping the entire uploaded file in application memory.
+
+#### 6.24.3 Avoid check-then-act assumptions
+
+
+
+Consider:
+
+```java
+
+ if (Files.exists(path)) {
+ String content = Files.readString(path);
+ }
+
+```
+
+The file might disappear between the existence check and the read.
+
+This is known as a time-of-check to time-of-use problem.
+
+Instead, the application must still handle the actual operation's failure:
+
+```java
+
+ try {
+ String content = Files.readString(path);
+ } catch (NoSuchFileException e) {
+ System.out.println("File missing");
+ } catch (IOException e) {
+ System.out.println("Unable to read file");
+ }
+
+```
+
+Filesystem checks can be helpful for user experience, but they do not guarantee that a subsequent operation will succeed.
+
+#### 6.24.4 Path traversal and user-controlled filenames
+
+
+
+Imagine a backend application allowing users to download reports from a specific directory.
+
+If the user supplies an arbitrary filename, the application must not allow that input to escape its intended storage directory.
+
+A basic lexical check for a single filename can be implemented as follows:
+
+```java
+
+ static Path resolveFilename(
+
+```
+
+Path base,
+
+```java
+
+ String filename) {
+ Path supplied = Path.of(filename);
+ if (supplied.isAbsolute()
+ || supplied.getNameCount() != 1
+ || filename.equals(".")
+ || filename.equals("..")) {
+ throw new IllegalArgumentException(
+ "Invalid filename"
+ );
+ }
+ Path root = base.toAbsolutePath().normalize();
+ Path target = root.resolve(supplied).normalize();
+ if (!target.startsWith(root)) {
+ throw new IllegalArgumentException(
+ "Path outside storage directory"
+ );
+ }
+ return target;
+ }
+
+```
+
+This is only a lexical validation layer.
+
+It is not sufficient by itself when untrusted parties can create symbolic links, change filesystem entries concurrently or exploit platform-specific pathname behavior.
+
+For production uploads, prefer server-generated storage names, application-controlled directories, appropriate permissions and authorization checks. Keep uploaded files separate from executable application files.
+
+#### 6.24.5 Reliable file replacement
+
+
+
+Suppose your application must update an important report.
+
+A naïve implementation might overwrite the original directly:
+
+```java
+
+ Files.writeString(report, newContent);
+
+```
+
+If writing fails halfway through, the existing report could be lost or corrupted.
+
+A better design writes a temporary file first and publishes it only after writing has completed successfully.
+
+Existing report
+
+Keep original available
+
+Write temporary file
+
+New report contents
+
+Close and validate
+
+Ensure writing completed
+
+Publish completed file
+
+Move into final location
+
+```java
+
+Files.move() supports an ATOMIC_MOVE option where the filesystem provider supports
+
+```
+
+the requested atomic operation.
+
+Important limitations: Atomic moves may not be supported.
+
+Replacement behavior with ATOMIC_MOVE can be provider-dependent.
+
+A normal move with REPLACE_EXISTING is not guaranteed atomic.
+
+Atomic visibility is not the same as durability after sudden power loss.
+
+FileChannel.force() can request synchronization of relevant file updates, but complete durability guarantees involve the filesystem and underlying storage.
+
+We will use temporary-file publication in the practical project, without claiming guaranteed crash-safe atomic replacement.
+
+## Interactive experiment
+
+<JavaNextLab chapter={6} id="file-memory-estimator" />

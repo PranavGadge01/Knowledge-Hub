@@ -1,0 +1,35 @@
+.java-core-slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(3rem, 1fr));
+  gap: .35rem;
+  padding: 0;
+  list-style: none;
+}
+.java-core-slots li {
+  min-width: 0;
+  padding: .4rem .25rem;
+  border: 1px solid var(--border);
+  border-radius: .4rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.java-core-slots li[data-active="true"], .java-core-active { background: var(--accent-soft); font-weight: 650; }
+.java-core-frames { display: grid; gap: .3rem; list-style: none; padding: 0; }
+.java-core-frames li { border: 1px solid var(--border); border-radius: .4rem; padding: .55rem; }
+.java-core-capacity { display: flex; height: 1rem; border-radius: .45rem; background: var(--surface-muted); overflow: hidden; }
+.java-core-capacity span { min-width: 0; }
+.java-core-blocks { display: grid; grid-template-columns: repeat(16,minmax(0,1fr)); gap: 2px; }
+.java-core-blocks span { aspect-ratio: 1.7; border-radius: 2px; background: #7d8994; }
+.java-core-blocks [data-segment="0"] { background: #21876b; }
+.java-core-blocks [data-segment="1"] { background: #cf891b; }
+.java-core-legend { display: flex; gap: .4rem 1rem; flex-wrap: wrap; padding: 0; list-style: none; }
+.java-core-legend span { display: inline-block; width: .75rem; height: .75rem; margin-right: .3rem; border-radius: .15rem; }
+.java-core-capacity [data-segment="0"], .java-core-legend [data-segment="0"] { background: #21876b; }
+.java-core-capacity [data-segment="1"], .java-core-legend [data-segment="1"] { background: #cf891b; }
+.java-core-capacity [data-segment="2"], .java-core-legend [data-segment="2"] { background: #7c6cc1; }
+.java-core-capacity [data-segment="3"], .java-core-legend [data-segment="3"] { background: #7d8994; }
+.java-core-checks { display: flex; flex-wrap: wrap; gap: .45rem 1rem; }
+.java-core-checks label { display: flex; gap: .3rem; align-items: center; }
+.java-core-plot { display: block; width: min(100%, 35rem); margin-block: .8rem; }
+.java-core-textarea { width: 100%; min-height: 8rem; font: inherit; }
+.source-figure img { display: block; max-width: 100%; height: auto; margin-inline: auto; border-radius: .4rem; }

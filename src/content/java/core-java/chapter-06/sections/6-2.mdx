@@ -1,0 +1,144 @@
+Every object that can be thrown as an exception in Java belongs to the Throwable class hierarchy. Object
+
+**Selected Throwable hierarchy**
+
+- `Object` (root class)
+  - `Throwable` (extends `Object`)
+    - `Exception` (extends `Throwable`)
+      - `IOException` (checked)
+        - `FileNotFoundException` (extends `IOException`; checked)
+      - `RuntimeException` (extends `Exception`; unchecked)
+        - `ArithmeticException`
+        - `NullPointerException`
+        - `IllegalArgumentException`
+    - `Error` (extends `Throwable`; unchecked)
+      - `VirtualMachineError`
+        - `OutOfMemoryError`
+        - `StackOverflowError`
+      - `AssertionError`
+
+This shows selected classes and subclasses. `Exception` and its subclasses are checked except `RuntimeException` and its subclasses. The full `Throwable` hierarchy is broader than the branches shown.
+
+Throwable has two principal standard-library subclasses:
+
+| Class | Main purpose |
+| --- | --- |
+| `Exception` | Conditions that application code may want to handle. |
+| `Error` | Serious failure conditions or other situations not normally handled by ordinary application recovery logic. |
+
+`RuntimeException` is itself a subclass of `Exception`.
+
+Therefore:
+
+```java
+
+ catch (Exception e)
+
+```
+
+can catch both IOException and NullPointerException, but it does not catch OutOfMemoryError.
+
+#### 6.2.1 Exception objects contain information
+
+
+
+An exception is not simply a message printed to the console.
+
+A Throwable object can contain a detail message, a cause, stack-trace information and suppressed exceptions.
+
+```java
+
+ public class ExceptionInfoDemo {
+ public static void main(String[] args) {
+ try {
+ Integer.parseInt("abc");
+ } catch (NumberFormatException e) {
+ System.out.println(
+ e.getClass().getSimpleName()
+ );
+ System.out.println(e.getMessage());
+ System.out.println(e.getCause());
+ e.printStackTrace();
+ }
+ }
+ }
+
+```
+
+Typical output: NumberFormatException For input string: "abc" null
+
+```java
+
+A stack trace is also printed to the standard error stream by printStackTrace() .
+
+```
+
+Exact line numbers and implementation details vary.
+
+Important Throwable methods
+
+Method Purpose
+
+```java
+
+getMessage()
+
+```
+
+Retrieves the detail message
+
+```java
+
+getLocalizedMessage()
+
+```
+
+Retrieves a potentially localized message
+
+```java
+
+toString()
+
+```
+
+Includes exception type and applicable message
+
+```java
+
+printStackTrace()
+
+```
+
+Prints diagnostic stack information
+
+```java
+
+getStackTrace()
+
+```
+
+Returns stack-trace elements
+
+```java
+
+getCause()
+
+```
+
+Retrieves the underlying cause
+
+```java
+
+getSuppressed()
+
+```
+
+Retrieves suppressed exceptions
+
+```java
+
+addSuppressed()
+
+```
+
+Attaches a secondary exception

@@ -1,0 +1,107 @@
+So far, we have studied how to prevent multiple threads from entering a critical section simultaneously.
+
+But sometimes threads need to communicate about changes in application state.
+
+Consider a worker waiting for a customer to submit a print job.
+
+Repeatedly checking whether a job exists wastes resources:
+
+Java provides monitor-based waiting and notification mechanisms.
+
+#### 9.12.1 Why are these methods in Object?
+
+These methods belong to Object rather than Thread because communication is associated with an object's monitor and wait set.
+
+The current thread must own that object's monitor when invoking these methods.
+
+Otherwise, Java throws IllegalMonitorStateException.
+
+#### 9.12.2 wait()
+
+The calling thread releases its synchronization claims on that monitor and enters its wait set.
+
+It must reacquire that same monitor before returning normally from wait() or throwing InterruptedException from that wait.
+
+It does not release unrelated locks that it may also hold.
+
+#### 9.12.3 notify() and notifyAll()
+
+notify() selects one waiting thread for notification.
+
+notifyAll() notifies all threads waiting on that object's monitor.
+
+Notified threads cannot immediately execute the protected section if the notifying thread still owns the monitor.
+
+They must compete to reacquire it after it becomes available.
+
+<Flow steps={['Consumer owns the monitor and checks the condition', 'Condition is false, so wait() releases this monitor and enters the wait set', 'Producer acquires the monitor, updates shared state and calls notifyAll()', 'Producer later releases the monitor', 'Consumer competes to reacquire the monitor', 'Consumer rechecks the condition before processing data']} />
+
+Notification signals that shared state may have changed. It does not itself release the notifying thread's monitor.
+
+#### 9.12.4 Why use while instead of if?
+
+Incorrect — the condition is checked only once:
+
+```java
+synchronized (buffer) {
+    if (buffer.isEmpty()) {
+        buffer.wait();
+    }
+}
+```
+
+Correct — check the condition again after waking:
+
+```java
+synchronized (buffer) {
+    while (buffer.isEmpty()) {
+        buffer.wait();
+    }
+}
+```
+
+Reasons include spurious wakeups, another thread consuming the available item first, or a notification that corresponds to a different waiting condition.
+
+The thread must verify that its own condition is actually satisfied before proceeding.
+
+A notification is not a stored permit. If no thread is waiting when notify() is called, that notification does not automatically become a future wakeup. The protected state predicate is therefore essential. These monitor ownership and waiting rules are specified by the Object API. [Object (Java SE 17 &amp; JDK 17)]
+
+#### 9.12.5 sleep() vs wait()
+
+| Behavior | Thread.sleep() | Object.wait() |
+| --- | --- | --- |
+| Method | Static method on Thread | Instance method on Object |
+| Purpose | Pauses the current thread for a duration | Coordinates waiting for a condition |
+| Monitor ownership | Not required | The caller must own the target object's monitor |
+| Locks while waiting | Retains locks | Releases the target monitor while waiting; unrelated locks remain held |
+| Typical state | TIMED_WAITING | WAITING or TIMED_WAITING |
+| Interruption | Can be interrupted | Can be interrupted |
+
+#### 9.12.6 Condition with ReentrantLock
+
+Explicit locks provide a similar mechanism using Condition. The lock must be held while awaiting or signaling, and await() releases it while the thread waits.
+
+```java
+lock.lock();
+try {
+    while (buffer.isEmpty()) {
+        notEmpty.await();
+    }
+} finally {
+    lock.unlock();
+}
+```
+
+Signal the condition after changing the protected state:
+
+```java
+lock.lock();
+try {
+    buffer.add(job);
+    notEmpty.signal();
+} finally {
+    lock.unlock();
+}
+```
+
+Conditions allow separate waiting groups, for example notEmpty and notFull, to be associated with one lock.

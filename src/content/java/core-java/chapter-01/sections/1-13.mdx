@@ -1,0 +1,77 @@
+An error helps you identify which part of the execution process failed. A compilation error stops the program from being built. A runtime error occurs during execution. A logical error allows the program to run but produces an incorrect result.
+
+<Diagram id="errors" />
+
+### Compilation error
+
+```java
+int x = "Hello";
+```
+
+The compiler rejects this assignment because `int` and `String` are incompatible types. If the variable holds text, declare `String x = "Hello";`.
+
+### Runtime error
+
+```java
+int x = 0;
+System.out.println(10 / x);
+```
+
+The code compiles. Dividing the integer `10` by zero at runtime throws `ArithmeticException`. Check the divisor or handle an invalid input before division.
+
+### Logical error
+
+```java
+int length = 10;
+int width = 5;
+int area = length + width;
+```
+
+The program runs but calculates `15`. A rectangle's area is the product, `length * width`, which yields `50`. Comparing the actual result with an expected example helps isolate the mistake.
+
+### Common Java setup and execution errors
+
+| Error | Common cause | Solution |
+| --- | --- | --- |
+| `javac is not recognized` | JDK tools are unavailable on `PATH`. | Install a JDK and configure `PATH`. |
+| `class is public, should be declared in a file named...` | The filename does not match the public class. | Rename the file or class. |
+| `cannot find symbol` | Unknown variable, method or type. | Check declarations, spelling and imports. |
+| `Could not find or load main class` | The class name or classpath is wrong. | Check the classpath and fully qualified package and class name. |
+| `Main method not found` | The conventional main method is missing or has the wrong signature. | Correct the entry-point signature. |
+| `ClassNotFoundException` | Explicit loading could not locate the requested class. | Add the required class or dependency. |
+| `NoClassDefFoundError` | The required definition is unavailable, or its initialization previously failed. | Inspect dependencies and the underlying cause. |
+| `UnsupportedClassVersionError` | The class file requires a newer runtime. | Update the runtime or recompile for a supported older version. |
+| `OutOfMemoryError` | The JVM cannot allocate the required memory or resources. | Investigate memory use and resource limits. |
+| `StackOverflowError` | The thread's stack capacity is exhausted. | Check recursion and method-calling depth. |
+
+### Original interview doubt · ClassNotFoundException vs NoClassDefFoundError
+
+| `ClassNotFoundException` | `NoClassDefFoundError` |
+| --- | --- |
+| Checked exception. | Error in the `LinkageError` family. |
+| Often occurs during explicit class loading. | Often occurs while resolving a class required by running code. |
+| A common example is `Class.forName()`. | Common causes include a missing runtime dependency or previously failed class initialization. |
+| A caller can handle it as an exception. | Diagnose the missing definition or initialization failure at its source. |
+
+<Callout kind="clarification" title="Read the first initialization failure">
+  The first failed initializer can throw `ExceptionInInitializerError` or propagate an `Error`. A later attempt to use the erroneous class can throw `NoClassDefFoundError`. Start diagnosis with the original exception and its cause.
+</Callout>
+
+This distinction becomes useful when configuring JDBC drivers and Spring project dependencies. Verify the library is on the runtime classpath and inspect the cause chain before changing versions or adding another JAR.
+
+### Supplementary debugging checks
+
+<details>
+  <summary>You can run java, but javac cannot be found. What should you check first?</summary>
+  <p>Check that a JDK is installed and that its bin directory is on PATH. A terminal may locate a Java launcher from a different installation. Use the discovery commands in Section 1.5 to see what the terminal resolves.</p>
+</details>
+
+<details>
+  <summary>Your rectangle program prints 15 for sides 10 and 5. Which category fits?</summary>
+  <p>It is a logical error. The code computes the sum of the two dimensions. The area calculation should multiply them to get 50.</p>
+</details>
+
+<details>
+  <summary>An application fails to initialize a dependency once and reports NoClassDefFoundError on a retry. Where should you look?</summary>
+  <p>Inspect the first initialization failure and its cause. The later error can indicate that the class was marked erroneous after an earlier initialization attempt.</p>
+</details>

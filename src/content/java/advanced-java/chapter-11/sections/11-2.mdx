@@ -1,0 +1,40 @@
+## Read the address before following the request
+
+~~~text
+http://localhost:8080/student-app/students?id=101
+~~~
+
+| Part | Meaning |
+| --- | --- |
+| http | Scheme: use HTTP without TLS in this local example. |
+| localhost | Host: this machine’s loopback address. It does not refer to someone else’s computer. |
+| 8080 | Port: the destination service endpoint; Tomcat’s development connector commonly uses this port. |
+| /student-app | Application context path in this deployment. |
+| /students | Path selected by the application’s servlet mapping. |
+| ?id=101 | Query string: parameter id has the text value 101. |
+
+A URL fragment such as #details is interpreted by the client and is not part of the HTTP request target. A context path depends on deployment configuration; it is not inherently the Maven artifact name, although the WAR filename commonly supplies its default.
+
+<JavaAdvancedLab chapter={11} id="url-anatomy" />
+
+## Host, address, port and DNS
+
+An **IP address** identifies a network interface endpoint. IPv4 and IPv6 have different address formats. A **port** helps direct traffic on that host to a listening service. The server needs permission and configuration to listen on the selected interface and port; another process may already use it.
+
+**DNS** resolves names such as a college’s domain to records that help locate services, often including IP addresses. DNS does not normally choose your servlet. Once the request reaches the web server, the HTTP host and path help route it further. localhost is a special loopback name; its exact address resolution depends on the environment.
+
+## Connections and encryption
+
+TCP provides an ordered, reliable byte stream. It does not itself define HTTP messages or encrypt their contents. UDP provides datagrams with different delivery properties. Modern HTTP/3 uses QUIC over UDP and includes reliable streams and TLS security; “UDP means HTTP data is simply lost” is misleading.
+
+HTTPS applies TLS to protect data in transit and authenticate the server through certificates. A form using POST is not automatically secure. Without TLS, a request body can be exposed in transit just as a query string can. URLs can additionally appear in history, logs and copied links, so avoid putting secrets in them.
+
+For HTTP/1.1 and commonly HTTP/2, the browser establishes or reuses a TCP connection; HTTPS negotiates TLS. HTTP/2 multiplexes streams using binary frames. HTTP/3 uses QUIC. Their wire formats differ, but methods, status codes, headers and representation semantics remain recognizable.
+
+<JavaAdvancedLab chapter={11} id="request-cycle" />
+
+## Encode values, not an assembled URL blindly
+
+Spaces, ampersands and non-ASCII text need proper encoding in query/form values. The value Asha & Ben must not accidentally introduce a second parameter. In browser JavaScript, URL and URLSearchParams help build a URL safely. In Java, use an appropriate URI/URL construction library or form encoding for individual values. Percent encoding is not encryption and does not validate the value.
+
+**What happens if the server is not listening?** The browser may report connection refused or a timeout before any servlet or HTTP status code exists. A network failure and a 404 response are different: 404 means an HTTP server responded.

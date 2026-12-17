@@ -1,0 +1,84 @@
+FINALIZED IN JAVA 15
+
+Text blocks simplify writing multiline String literals. They are particularly useful for SQL, JSON, HTML, XML and formatted templates.
+
+#### 8.21.1 Traditional multiline String
+
+
+```java
+String json = "{\n" +
+        "  \"name\": \"Amit\",\n" +
+        "  \"marks\": 85\n" +
+        "}";
+```
+
+This works, but escape sequences and concatenation make the structure difficult to read.
+
+#### 8.21.2 Using text blocks
+
+
+```java
+String json = """
+        {
+          "name": "Amit",
+          "marks": 85
+        }
+        """;
+```
+
+The result is an ordinary String containing multiline text. Text blocks do not introduce a separate data type.
+
+#### 8.21.3 SQL example
+
+
+```java
+String query = """
+        SELECT id, name, marks
+        FROM students
+        WHERE marks >= ?
+        ORDER BY marks DESC
+        """;
+```
+
+This will be useful in Chapter 10 when we study JDBC and PreparedStatement. Text blocks make SQL easier to read, but they do not automatically prevent SQL injection. Continue using parameterized SQL statements instead of concatenating untrusted input.
+
+#### 8.21.4 String formatting
+
+
+Java 15 also provides `String.formatted()`:
+
+```java
+String report = """
+        STUDENT REPORT
+        Name: %s
+        Marks: %d
+        """.formatted("Amit", 85);
+```
+
+**Output:**
+
+```text
+STUDENT REPORT
+Name: Amit
+Marks: 85
+```
+
+This uses formatting placeholders, not automatic variable interpolation.
+
+#### 8.21.5 Whitespace behavior
+
+
+A text block's opening delimiter must be followed by the required line break. The compiler removes applicable incidental indentation, and the placement of the closing delimiter also affects trailing-newline behavior.
+
+```java
+String a = """
+        Java
+        """;
+// Ordinarily contains "Java\n".
+
+String b = """
+        Java""";
+// Contains "Java" without that trailing newline.
+```
+
+Text blocks also support the `\s` escape sequence for explicit spaces and a line-continuation escape for suppressing an applicable newline.

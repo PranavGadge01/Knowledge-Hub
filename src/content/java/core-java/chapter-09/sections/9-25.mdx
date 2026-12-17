@@ -1,0 +1,109 @@
+ConcurrentPrintManager
+
+FINAL CORE JAVA MINI PROJECT
+
+A bounded print-job worker service showing unique job IDs, executor admission, semaphores, concurrent state and task completion.
+
+In Chapter 7, we created an in-memory print-job manager using collections. In Chapter 8, we developed an order analytics engine using streams and modern Java features. This project applies concurrency controls to a small backend worker system.
+
+#### 9.25.1 Project requirements
+
+| Requirement | Configuration in the downloadable Java 17 reconstruction |
+| --- | --- |
+| Worker capacity | Three platform threads |
+| Waiting tasks | Bounded queue holding at most ten tasks |
+| Printer permits | Three permits, acquired before simulated printing |
+| Job identity | Nonblank IDs reserved in a concurrent map; duplicate IDs are rejected |
+| Task completion | Each submitted task is represented by a Future handle and can be awaited |
+| Statistics | Atomic counts of completed pages and completed jobs |
+
+The source PDF omitted its code components; the downloadable ConcurrentPrintManager.java is a reconstruction from the visible architecture and lesson text, not recovered original source. Its configuration and output below describe that available file.
+
+#### 9.25.2 Application architecture
+
+| Stage | Component | Responsibility |
+| --- | --- | --- |
+| Submit | ConcurrentHashMap.putIfAbsent() | Reserve an ID once and initialize its job state. |
+| Admit | ThreadPoolExecutor with three workers and a ten-task queue | Execute at most three jobs at once and buffer up to ten waiting tasks. AbortPolicy reports overload through rejection. |
+| Limit printer use | Semaphore with three permits | Require a permit before a worker enters the simulated page-processing loop. |
+| Track job state | Concurrent maps | Record each job’s state and page count. |
+| Complete | Future&lt;?&gt; task handles | Let await() observe task completion and surface task failures. |
+| Count | AtomicInteger | Accumulate pages processed and jobs completed. |
+
+The executor and semaphore are separate controls. In this configuration they both permit three concurrent tasks, so the semaphore does not reduce concurrency below the worker limit. A different permit count could impose a tighter downstream-resource limit.
+
+#### 9.25.3 Complete runnable implementation
+
+The PDF export omitted the original program and its output. The downloadable reconstruction is Java 17 compatible and is provided as ConcurrentPrintManager.java.
+
+Observed output recorded in the project README after compiling with --release 17 and running on JDK 24.0.2:
+
+<pre><code>accepted P-1: true
+accepted P-2: true
+accepted P-3: true
+accepted P-4: true
+duplicate P-1: false
+P-1=COMPLETE
+P-2=COMPLETE
+P-3=COMPLETE
+P-4=COMPLETE
+completed jobs=4
+completed pages=10
+printer permits available=3</code></pre>
+
+The state entries are sorted by job ID before printing. The example submits only four jobs, so it does not fill the ten-item queue or demonstrate overload rejection. The returned printer permits confirm that each acquired permit was released.
+
+#### 9.25.4 Detailed code walkthrough
+
+| Step | What the implementation does |
+| --- | --- |
+| 1. Validate a job | The submit() method rejects a null or blank ID and page counts outside 1–100 before scheduling work. The Job record carries the ID and page count. |
+| 2. Prevent duplicate IDs | putIfAbsent() reserves the ID. A second submission with the same ID returns false. |
+| 3. Bound task acceptance | The executor has three workers and a LinkedBlockingQueue with capacity ten. If all workers are busy and the queue is full, AbortPolicy rejects the task; the manager records REJECTED and returns false. |
+| 4. Acquire a printer permit | A worker waits on the semaphore before processing the job’s pages. The permit count is three in this reconstruction. |
+| 5. Release resources | A boolean records whether acquisition succeeded. The finally block releases a permit only when the worker acquired one, including when interruption occurs during printing. |
+| 6. Update counts and states | AtomicInteger tracks completed pages and jobs. Concurrent maps store job state. If a task is interrupted, it records CANCELLED and restores the interrupt status. |
+| 7. Observe task completion | The manager retains Future&lt;?&gt; handles. await() calls get() on each handle and converts an ExecutionException into an application-level failure. |
+| 8. Shut down workers | shutdown() requests orderly shutdown and waits up to five seconds. If work remains, it calls shutdownNow() and waits for a second five-second interval. |
+
+A reserved ID remains in the state map if executor admission is rejected or the job later fails. The implementation therefore treats IDs as one-use within the manager’s lifetime; it has no retry or expiration policy.
+
+#### 9.25.5 Interactive concurrent print-shop dashboard
+
+The browser lab is a deterministic teaching model of the same three-worker, ten-task-queue and three-permit limits. It does not start Java or browser worker threads and does not operate a physical printer.
+
+| Control or display | What it models |
+| --- | --- |
+| Job ID and page inputs | Submit a unique job; the dashboard limits page counts to 1–20. |
+| Dispatch next | Assign the next queued job while fewer than three simulated workers are active. |
+| Print page | Advance one simulated page for the first active job. |
+| Release / fail worker | Complete the active job or return a failed job to the queue according to the failure toggle. |
+| Worker and queue counts | Show active jobs out of three and queued jobs out of ten. |
+| Job table and metrics | Show each state, completed pages, job totals and available simulated permits. |
+
+The model uses simplified FIFO selection. Its controls expose admission, completion and failure transitions; they do not reproduce Java scheduling or every race in ThreadPoolExecutor. In the model, a failed job returns to the queue and the page metric counts completed jobs; the Java example instead records interruption as CANCELLED and its counter can include pages processed before interruption.
+
+#### 9.25.6 Experiments to perform
+
+| Experiment | Expected observation |
+| --- | --- |
+| Submit several jobs and dispatch them | No more than three simulated workers become active. |
+| Leave jobs undispatched | The queue grows to its ten-job capacity. |
+| Fill active-worker and queue capacity | Further submissions are rejected by the model. |
+| Complete or fail an active job | Worker and permit capacity becomes available; failure returns the modeled job to the queue. |
+| Submit an existing job ID | The duplicate is rejected. |
+| Complete all jobs | The simulated page total equals the sum of completed page counts. |
+
+#### 9.25.7 Project limitations and production considerations
+
+This reconstructed Java program demonstrates thread coordination and resource limits, not a complete production printing service. It has no database, durable task queue, real printer integration or persistent idempotency records.
+
+The job-state map retains IDs for the manager’s lifetime, including failed or rejected work. A long-running service would need an explicit retention and retry policy. The page counter increments as simulated work proceeds, so interruption after some increments leaves a partial count; real printing may also require reconciliation after partial physical output.
+
+The manager is not AutoCloseable. Its caller must await tasks where required and invoke shutdown(), which has a bounded termination wait. The sample main method does this in a finally block.
+
+These limitations keep the example focused on concurrency. Database transactions, durable queues and distributed coordination are handled in later subjects.
+
+## Interactive experiment
+
+<JavaNextLab chapter={9} id="concurrent-print-manager" />

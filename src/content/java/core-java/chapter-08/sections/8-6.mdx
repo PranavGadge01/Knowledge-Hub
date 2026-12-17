@@ -1,0 +1,169 @@
+This section directly extends your original interface notes.
+
+#### 8.6.1 Your original multiple-inheritance example
+
+Your PDF contains the following structure:
+
+~~~java
+interface A {
+    void show();
+}
+interface B {
+    void show();
+}
+class C implements A, B {
+    public void show() {
+        System.out.println("Hello");
+    }
+}
+~~~
+
+This is valid because C supplies an implementation satisfying both abstract method contracts.
+
+However, what happens when A and B already contain different implementations?
+
+#### 8.6.2 Why default methods were introduced
+
+Imagine that an interface has thousands of existing implementing classes:
+
+~~~java
+interface PaymentService {
+    void pay(int amount);
+}
+~~~
+
+If a library developer adds another abstract method, existing concrete implementations may need to change before they can be recompiled successfully. Java 8 introduced default methods, allowing interfaces to provide inherited method implementations:
+
+~~~java
+interface PaymentService {
+    void pay(int amount);
+
+    default void printReceipt() {
+        System.out.println("Receipt generated");
+    }
+}
+~~~
+
+An implementing class can use the default behavior without supplying its own implementation. This helped Java introduce methods such as forEach(), stream() and other additions to existing interface-based APIs.
+
+#### 8.6.3 Default method conflict — the modern diamond problem
+
+Consider two unrelated interfaces that provide different defaults:
+
+~~~java
+interface A {
+    default void show() {
+        System.out.println("A");
+    }
+}
+interface B {
+    default void show() {
+        System.out.println("B");
+    }
+}
+class C implements A, B {
+    // Compilation error without conflict resolution.
+}
+~~~
+
+Both interfaces provide a default implementation of show(). Java cannot automatically choose between them.
+
+<Flow steps={['A and B each provide a default show()', 'C implements both; the unresolved conflict does not compile', 'C overrides show() to resolve the conflict', 'C explicitly calls A.super.show(), B.super.show(), or both', 'C completes its chosen implementation']} />
+
+**Complete corrected program — DefaultMethodDemo.java**
+
+~~~java
+interface A {
+    default void show() {
+        System.out.println("A implementation");
+    }
+}
+interface B {
+    default void show() {
+        System.out.println("B implementation");
+    }
+}
+class C implements A, B {
+    @Override
+    public void show() {
+        A.super.show();
+        B.super.show();
+        System.out.println("C implementation");
+    }
+}
+public class DefaultMethodDemo {
+    public static void main(String[] args) {
+        C object = new C();
+        object.show();
+    }
+}
+~~~
+
+**Expected output:**
+
+~~~text
+A implementation
+B implementation
+C implementation
+~~~
+
+A.super.show() explicitly invokes the applicable default implementation from interface A.
+
+#### 8.6.4 Default method resolution rules
+
+| Situation | Resolution |
+| --- | --- |
+| Concrete superclass method and interface default | The superclass method takes precedence. |
+| Parent interface and more-specific child interface defaults | The more-specific applicable default takes precedence. |
+| Unrelated interfaces provide conflicting defaults | The implementing class must resolve the conflict. |
+| No default conflict exists | The applicable inherited implementation can be used. |
+
+#### 8.6.5 Static methods in interfaces
+
+~~~java
+interface MathUtility {
+    static int square(int n) {
+        return n * n;
+    }
+}
+~~~
+
+Call using MathUtility.square(5). The result is 25.
+
+Interface static methods are not inherited by implementing classes or subinterfaces in the ordinary way. This resolves the static-inheritance distinction raised in your notes:
+
+| Method category | Inheritance behavior |
+| --- | --- |
+| Accessible class static method | Can be inherited; static methods can be hidden, not overridden. |
+| Interface static method | Not inherited by implementing classes. |
+| Interface default method | Can be inherited and overridden. |
+| Interface abstract method | Supplies an implementation contract. |
+
+#### 8.6.6 Private interface methods — Java 9
+
+Java 9 introduced private methods in interfaces so that default and static methods can share internal helper logic.
+
+~~~java
+interface Notification {
+    default void success() {
+        log("Success");
+    }
+
+    default void failure() {
+        log("Failure");
+    }
+
+    private void log(String message) {
+        System.out.println("[Notification] " + message);
+    }
+}
+~~~
+
+The implementing class does not inherit log() as an accessible method.
+
+| Interface capability | Introduced |
+| --- | --- |
+| Abstract instance methods | Original Java |
+| Default methods | Java 8 |
+| Static interface methods | Java 8 |
+| Private interface methods | Java 9 |

@@ -1,0 +1,101 @@
+Try solving these without executing them. This will strengthen your understanding of Java’s actual behavior.
+
+The code and prompts are from the source. The expanded output and reasoning were reconstructed from Java’s evaluation rules.
+
+<h4 id="challenge-integer-division-cast">Challenge 1</h4>
+
+```java
+int a = 7;
+int b = 2;
+System.out.println((double)(a / b));
+```
+
+<RevealOutput output={"3.0"}>{"Both operands of the division are int, so a / b truncates to 3. The cast then converts that already-computed int to double, and println displays 3.0."}</RevealOutput>
+
+<h4 id="challenge-increment-order">Challenge 2</h4>
+
+```java
+int x = 5;
+System.out.println(x++ + ++x);
+```
+
+<RevealOutput output={"12"}>{"Java evaluates the operands left to right. x++ yields 5 and stores 6. ++x then stores and yields 7. The sum is 5 + 7."}</RevealOutput>
+
+<h4 id="challenge-byte-increment">Challenge 3</h4>
+
+```java
+byte a = 127;
+a++;
+System.out.println(a);
+```
+
+<RevealOutput output={"-128"}>{"The increment computes 128 and narrows it back to byte before storing it. The low eight bits are 10000000, which represent -128 as a signed byte."}</RevealOutput>
+
+<h4 id="challenge-string-concatenation-order">Challenge 4</h4>
+
+```java
+System.out.println("Java" + 10 + 20);
+```
+
+<RevealOutput output={"Java1020"}>{"The operators group from left to right. The first + forms Java10 by string concatenation, and the second + appends 20 to that string."}</RevealOutput>
+
+<h4 id="challenge-shared-array-index">Challenge 5</h4>
+
+```java
+int[] a = {1, 2, 3};
+int[] b = a;
+b[1] = 100;
+System.out.println(a[1]);
+```
+
+<RevealOutput output={"100"}>{"The assignment to b copies the reference in a. Writing index 1 through b changes the only array, so reading index 1 through a gets 100."}</RevealOutput>
+
+<h4 id="challenge-enhanced-for-copy">Challenge 6</h4>
+
+```java
+int[] a = {1, 2, 3};
+for (int n : a) {
+    n *= 2;
+}
+System.out.println(a[0]);
+```
+
+<RevealOutput output={"1"}>{"Each iteration copies the current int element into n. The multiplication updates that local variable only. The array element at index 0 retains its initial value."}</RevealOutput>
+
+<h4 id="challenge-short-circuit-null">Challenge 7</h4>
+
+```java
+String text = null;
+System.out.println(text != null
+    && text.length() > 0);
+```
+
+<RevealOutput output={"false"}>{"text != null is false. Java skips the right operand of &&, so length() is never called and the full expression is false."}</RevealOutput>
+
+<h4 id="challenge-empty-for-body">Challenge 8</h4>
+
+```java
+for (int i = 0; i < 5; i++); {
+    System.out.println("Hello");
+}
+```
+
+<RevealOutput output={"Hello"}>{"The semicolon after the for header is its empty body. It runs five times. The block that follows runs once after the loop ends, printing Hello on one line."}</RevealOutput>
+
+<h4 id="challenge-jagged-row-length">Challenge 9</h4>
+
+```java
+int[][] a = {{1,2}, {3,4,5}};
+System.out.println(a[1].length);
+```
+
+<RevealOutput output={"3"}>{"The outer array uses zero-based indices. a[1] refers to the second row, which has the three elements 3, 4, and 5."}</RevealOutput>
+
+<h4 id="challenge-int-overflow">Challenge 10</h4>
+
+```java
+int x = Integer.MAX_VALUE;
+System.out.println(x + 1);
+```
+
+<RevealOutput output={"-2147483648"}>{"Java int addition keeps the low 32 bits. Adding 1 to 2147483647 sets the sign bit and clears the 31 other bits, yielding Integer.MIN_VALUE."}</RevealOutput>

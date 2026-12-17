@@ -1,0 +1,17 @@
+## Our Student Management System needs a browser
+
+Chapter 10 gave our Java program durable storage. A student can be inserted, selected and updated through JDBC. The program still expects a terminal user. A college receptionist wants to open a page, search for a student and submit a registration form. How does a browser call our Java code?
+
+We will build the missing bridge in small steps: a URL identifies a destination, HTTP carries a request, Tomcat receives it, a servlet translates the request into application work, and an HTTP response returns the result. The existing JDBC DAO continues to handle database operations.
+
+<Flow steps={['Browser', 'HTTP request', 'Tomcat', 'Servlet', 'Service and JDBC DAO', 'Database', 'HTTP response']} />
+
+The source material is the quick Servlet notes in **3(2).pdf, pages 1–9**, and the introductory part of **4(2).pdf, pages 1–13**. The form begun on page 13 closes at the start of page 14; that boundary has been checked. The source’s handwritten forward/include diagrams and console screenshots become accessible execution traces in section 11.16. This chapter adds networking prerequisites, complete code, thread-safety corrections and an integrated web project. These additions and all browser laboratories are teaching reconstructions, not executable views extracted from the PDFs.
+
+Our baseline is **Java 17, Jakarta Servlet 6.1 and Tomcat 11**. The PDFs mix historical javax.servlet names with jakarta.servlet imports and show Tomcat 10.1 examples. Use jakarta throughout this project. Historical Java EE applications require a compatible migration. Servlet APIs are provided by Tomcat at runtime.
+
+All experiments on this handbook page use synthetic browser state. The downloadable Maven application connects to a real MySQL database after you supply local configuration. There are no database credentials or live database calls in Knowledge Hub itself.
+
+<JavaAdvancedLab chapter={11} id="integrated-dashboard" />
+**Official baseline references:** [Tomcat supported versions](https://tomcat.apache.org/whichversion.html), [Jakarta Servlet 6.1 specification](https://jakarta.ee/specifications/servlet/6.1/jakarta-servlet-spec-6.1) and [HTTP semantics (RFC 9110)](https://www.rfc-editor.org/rfc/rfc9110.html). Java 17, Servlet 6.1 and Tomcat 11 are the declared learning target; historical source fragments are labeled beside their corrections.
+

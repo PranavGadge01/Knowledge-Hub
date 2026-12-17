@@ -1,0 +1,106 @@
+#### 8.1.1 Two ways to filter the same marks
+
+Suppose 40 is the passing mark. Both programs return the marks that pass; they express the work differently.
+
+<div className="diagram-grid" role="group" aria-label="Two ways to filter marks">
+  <div className="diagram-card"><strong>Imperative: describe the steps</strong><code>make result list → visit each mark → test → add passing mark</code></div>
+  <div className="diagram-card"><strong>Functional style: describe the transformation</strong><code>marks → stream → filter(mark ≥ 40) → collect</code></div>
+</div>
+
+The imperative version manages the loop and result storage directly:
+
+~~~java
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+public class ImperativeDemo {
+    public static void main(String[] args) {
+        List<Integer> marks = Arrays.asList(25, 80, 35, 90, 60);
+        List<Integer> passed = new ArrayList<>();
+
+        for (Integer mark : marks) {
+            if (mark >= 40) {
+                passed.add(mark);
+            }
+        }
+
+        System.out.println(passed);
+    }
+}
+~~~
+
+The program creates an empty list, visits each input, checks the mark and adds a passing value. Its output is:
+
+~~~text
+[80, 90, 60]
+~~~
+
+The Java 8 stream version states the desired filter and collection:
+
+~~~java
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
+
+public class FunctionalDemo {
+    public static void main(String[] args) {
+        List<Integer> marks = Arrays.asList(25, 80, 35, 90, 60);
+        List<Integer> passed = marks.stream()
+                .filter(mark -> mark >= 40)
+                .collect(Collectors.toList());
+
+        System.out.println(passed);
+    }
+}
+~~~
+
+Its output is the same:
+
+~~~text
+[80, 90, 60]
+~~~
+
+Here, <code>filter</code> keeps values for which its predicate returns <code>true</code>; <code>collect</code> gathers the retained values into a list. The stream handles traversal, while the lambda supplies the test. Functional-style code can still use loops and mutable objects when they fit the problem; the style emphasizes clear transformations and limits unnecessary shared-state changes.
+
+#### 8.1.2 Functional ideas in Java
+
+Functional programming emphasizes computation through functions, predictable transformations and composition, with less dependence on mutable state.
+
+| Idea | Meaning | What it helps with |
+| --- | --- | --- |
+| Pure function | Returns a result determined by its inputs and has no externally observable side effects | Predicting and testing behavior |
+| Immutability | Avoids changing an existing value or object state | Reducing surprises from shared mutation |
+| Function composition | Combines smaller functions into a larger transformation | Building a pipeline from understandable steps |
+| Higher-order function | Accepts behavior as an argument or returns behavior | Passing a rule such as a filter predicate |
+| Declarative programming | Describes the desired result rather than each traversal step | Keeping the transformation visible |
+| Side effect | An observable action outside the returned result, such as changing shared state, writing a file or printing | Identifying where an operation affects its surroundings |
+
+Java is not a purely functional language. It supports object-oriented, imperative and functional-style programming together.
+
+#### 8.1.3 Pure calculation and changing state
+
+A pure function gives the same result for the same input and does not change state outside itself:
+
+~~~java
+static int square(int number) {
+    return number * number;
+}
+~~~
+
+For example, <code>square(4)</code> always returns <code>16</code> without changing another variable.
+
+An accumulator uses shared mutable state, so its result depends on the calls made before it:
+
+~~~java
+static int total = 0;
+
+static int add(int number) {
+    total += number;
+    return total;
+}
+~~~
+
+Starting with <code>total == 0</code>, the first <code>add(10)</code> returns <code>10</code>; another <code>add(10)</code> returns <code>20</code>. The method changes state outside its input and return value, so it is not pure.
+
+Side effects are necessary in real programs: applications save records, send notifications and produce output. The goal is to control where they happen. Keep calculations and transformations predictable where practical, and perform required effects at clear boundaries.

@@ -1,0 +1,65 @@
+<Revision />
+
+### Chapter coverage and quality review
+
+### Source integration
+
+| Topic | Treatment |
+| --- | --- |
+| Original stack and heap notes | Preserved and expanded |
+| Original static-memory explanation | Technically corrected |
+| Primitive and wrapper memory | Preserved and corrected |
+| Class metadata and method storage | Detailed expansion |
+| Garbage collection fundamentals | Expanded |
+| GC algorithms and collectors | New material |
+| Reachability and reference strengths | New material |
+| Memory leaks and error diagnosis | New material |
+| JVM diagnostic tools | New practical material |
+| Packages | Completed |
+| Imports, classpath and JARs | Added |
+| Java modules | Supplementary introduction |
+| Original access specifier examples | Preserved |
+| Original `java1` and `temp` program | Compiled and verified |
+| All four nested-class categories | Completed |
+| Class and instance initialization | Expanded |
+| MemoryLab practical project | Implemented and executed |
+
+### Verification reported by the PDF author
+
+The PDF attributes the following checks to a selected OpenJDK 21 run targeting Java 17.
+
+| Check | Reported result |
+| --- | --- |
+| Original java1.java program | Passed |
+| FrameDemo compilation and bytecode inspection | Passed |
+| Class loading without initialization | Passed |
+| Multi-file package application | Passed |
+| NestedLab execution | Passed |
+| Generated nested class files | Passed |
+| MemoryLab bounded mode | Passed |
+| MemoryLab growing mode | Passed |
+| Live jcmd heap inspection | Passed |
+| Native Memory Tracking | Passed |
+| Live object-class histogram | Passed |
+
+The author distinguishes these checks from the remaining standalone snippets. This handbook reports its independent compiler, runtime and browser checks separately. Browser labs use educational models.
+
+### Official reference material
+
+[docs.oracle.com](https://docs.oracle.com/javase/specs/jvms/se17/html/jvms-2.html)
+
+[docs.oracle.com](https://docs.oracle.com/en/java/javase/17/gctuning/)
+
+[docs.oracle.com](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/ref/package-summary.html)
+
+[docs.oracle.com](https://docs.oracle.com/en/java/javase/17/troubleshoot/diagnostic-tools.html)
+
+[docs.oracle.com](https://docs.oracle.com/en/java/javase/17/docs/specs/man/jcmd.html)
+
+[docs.oracle.com](https://docs.oracle.com/javase/specs/jls/se17/html/jls-7.html)
+
+[docs.oracle.com](https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html)
+
+[docs.oracle.com](https://docs.oracle.com/javase/specs/jls/se17/html/jls-12.html)
+
+[Next chapter: Strings, Wrappers and Generics](/library/java/core-java/strings-wrappers-and-generics)

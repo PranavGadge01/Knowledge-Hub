@@ -1,0 +1,142 @@
+Your original notes on page 7 identify four commonly taught categories of nested classes but do not explain them individually.
+
+Let us complete that topic.
+
+### What is a nested class?
+
+A nested class is a class declared within the scope of another class or interface.
+
+Nested classes
+
+<SourceFigure src="/assets/java/memory-and-types/page-95-figure-1.webp" description={"Nested classes include static nested and member inner classes, local classes and anonymous classes."} width={951} height={510} />
+
+classes; implicitly static nested types have additional rules.
+
+### Why use nested classes?
+
+Suppose a class requires a small helper type that is meaningful only within its implementation.
+
+Declaring that helper inside the relevant outer class can: Improve encapsulation.
+
+Keep closely related behavior together.
+
+Avoid unnecessary top-level types.
+
+Support callback implementations.
+
+Provide access to applicable enclosing state.
+
+A nested class is still a class. It does not automatically become an instance of the enclosing class.
+
+#### 4.19.1 Static nested classes
+
+A static nested class is a member class declared using `static` .
+
+~~~java
+class Outer {
+
+    static class Nested {
+
+        void show() {
+
+            System.out.println("Static nested class");
+        }
+    }
+}
+~~~
+
+We can create an object of the nested class without creating an Outer object.
+
+~~~java
+Outer.Nested nested = new Outer.Nested();
+
+nested.show();
+~~~
+
+### Complete program
+
+StaticNestedDemo.java
+
+<Download id="static-nested-demo" />
+
+~~~java filename=StaticNestedDemo.java
+class Outer {
+
+    private static int shared = 100;
+
+    private int instanceValue = 50;
+    static class Nested {
+
+        void display() {
+
+            System.out.println(shared);
+        }
+
+        void displayOuter(Outer outer) {
+
+            System.out.println(
+                outer.instanceValue
+            );
+        }
+    }
+}
+
+public class StaticNestedDemo {
+
+    public static void main(String[] args) {
+
+        Outer.Nested nested =
+            new Outer.Nested();
+
+        nested.display();
+
+        Outer outer = new Outer();
+
+        nested.displayOuter(outer);
+    }
+}
+~~~
+
+Expected output:
+
+~~~text
+100
+50
+~~~
+
+A static nested class has no implicit enclosing Outer instance.
+
+It can directly access applicable static members of Outer, including private members.
+
+To access Outer instance state, it needs an explicit Outer reference.
+
+### Memory representation
+
+<SourceFigure src="/assets/java/memory-and-types/page-98-figure-1.webp" description={"Outer class — static shared = 100; Local reference; Nested object; nested; No implicit Outer; instance reference; No Outer object is required for this creation."} width={951} height={453} />
+
+### Important doubt: Are all methods of a static nested class
+
+### static?
+
+No.
+
+The modifier `static` on the class declaration describes its relationship to the enclosing class.
+
+It does not require every field or method inside the nested class to be static.
+
+~~~java
+class Outer {
+
+    static class Nested {
+
+        int number = 10;
+
+        void show() {
+
+            System.out.println(number);
+        }
+    }
+}
+~~~
+
+Every Nested object can have its own instance state.

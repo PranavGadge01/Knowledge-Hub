@@ -1,0 +1,520 @@
+Coding challenges
+
+Each snippet is independent. Assume the required imports and surrounding method or class declarations are present.
+
+Try to predict the result before revealing the answer.
+
+Challenge 1 of 18
+
+Integer division
+
+```java
+
+   try {
+   System.out.println(10 / 0);
+   System.out.println("A");
+   } catch (ArithmeticException e) {
+   System.out.println("B");
+   }
+   System.out.println("C");
+
+```
+
+Reveal answer
+
+Challenge 2 of 18
+
+Floating-point division
+
+```java
+
+   System.out.println(10.0 / 0.0);
+   System.out.println(0.0 / 0.0);
+
+```
+
+Reveal answer
+
+Challenge 3 of 18 Catch order
+
+```java
+
+   try {
+   Integer.parseInt("x");
+   } catch (Exception e) {
+   } catch (NumberFormatException e) {
+   }
+
+```
+
+Reveal answer
+
+Challenge 4 of 18
+
+Finally without catch
+
+```java
+
+   try {
+   System.out.println("A");
+   } finally {
+   System.out.println("B");
+   }
+
+```
+
+Reveal answer
+
+Challenge 5 of 18
+
+Return value
+
+```java
+
+   static int test() {
+   int x = 10;
+   try {
+   return x;
+   } finally {
+   x = 20;
+   }
+   }
+
+```
+
+Reveal answer
+
+Challenge 6 of 18
+
+Return in finally
+
+```java
+
+   static int test() {
+   try {
+   return 10;
+   } finally {
+   return 20;
+   }
+   }
+
+```
+
+Reveal answer
+
+Challenge 7 of 18
+
+Throwing null
+
+```java
+
+   throw null;
+
+```
+
+Reveal answer
+
+Challenge 8 of 18
+
+Unchecked exception declaration
+
+```java
+
+   static void test() {
+   throw new IllegalArgumentException();
+   }
+
+```
+
+Reveal answer Challenge 9 of 18
+
+Checked exception declaration
+
+```java
+
+   static void test() {
+   throw new IOException();
+   }
+
+```
+
+Reveal answer
+
+Challenge 10 of 18
+
+Invalid multi-catch
+
+```java
+
+   catch (IOException | FileNotFoundException e) {
+   }
+
+```
+
+Reveal answer
+
+Challenge 11 of 18
+
+Overriding contract
+
+```java
+
+   class A {
+   void run() throws IOException {}
+   }
+   class B extends A {
+   void run() throws Exception {}
+   }
+
+```
+
+Reveal answer
+
+Challenge 12 of 18
+
+File creation
+
+```java
+
+   File f = new File("fresh.txt");
+   System.out.println(f.exists());
+
+```
+
+Reveal answer
+
+Challenge 13 of 18
+
+File overwrite
+
+```java
+
+   Files.writeString(path, "A");
+   Files.writeString(path, "B");
+   System.out.println(Files.readString(path));
+
+```
+
+Reveal answer
+
+Challenge 14 of 18
+
+File append
+
+```java
+
+   Files.writeString(path, "A");
+   Files.writeString(path, "B", StandardOpenOption.APPEND);
+   System.out.println(Files.readString(path));
+
+```
+
+Reveal answer
+
+Challenge 15 of 18
+
+ByteArrayInputStream
+
+```java
+
+   var in = new ByteArrayInputStream(new byte[]{65, -1});
+   System.out.println(in.read());
+   System.out.println(in.read());
+   System.out.println(in.read());
+
+```
+
+Reveal answer
+
+Challenge 16 of 18
+
+Empty line
+
+```java
+
+   var r = new BufferedReader(new StringReader("\n"));
+   System.out.println(r.readLine().isEmpty());
+   System.out.println(r.readLine());
+
+```
+
+Reveal answer
+
+Challenge 17 of 18
+
+Buffer position
+
+```java
+
+   ByteBuffer b = ByteBuffer.allocate(8);
+   b.put((byte) 10);
+   b.put((byte) 20);
+   b.flip();
+   System.out.println(b.position());
+   System.out.println(b.limit());
+
+```
+
+Reveal answer
+
+Challenge 18 of 18
+
+Default serialization
+
+```java
+
+   class Student implements Serializable {
+   transient int marks = 85;
+   String name = "Amit";
+   }
+   // Serialize and deserialize an ordinary Student.
+
+```
+
+Reveal answer
+
+Chapter 6 — Interactive MCQ assessment
+
+Exception and file handling assessment 0/25
+
+1. Which class is the root of Java's throwable hierarchy?
+
+Exception
+
+ObjectInputStream
+
+Throwable
+
+RuntimeException
+
+2. Which is a checked exception?
+
+ArithmeticException
+
+IOException
+
+NullPointerException
+
+StackOverflowError
+
+3. Which class is not caught by catch(Exception e)?
+
+IOException
+
+NumberFormatException
+
+ArithmeticException
+
+OutOfMemoryError
+
+4. When are checked exceptions actually thrown?
+
+Only during compilation
+
+During runtime execution
+
+Only during class generation
+
+Never 5. What happens to the remaining try statements after an exception is thrown?
+
+They always execute
+
+They are skipped for that execution
+
+They run twice
+
+They become finally statements
+
+6. What is the correct order for related catch types?
+
+Superclass before subclass
+
+Subclass before superclass
+
+Alphabetical order
+
+Any order is always valid
+
+7. Which keyword explicitly throws an exception object?
+
+throws
+
+throw
+
+catch
+
+final
+
+8. Which keyword declares exception types in a method signature?
+
+throw
+
+finally
+
+throws
+
+extends
+
+9. What occurs when an exception has no suitable handler in the current method?
+
+The method restarts
+
+The exception may propagate to the caller
+
+The result becomes zero The exception is always ignored
+
+10. Can a child override declare a broader checked exception?
+
+Yes
+
+No
+
+Only if the child is public
+
+Only if the parent is abstract
+
+11. What interface is required for an ordinary try-with-resources resource?
+
+Runnable
+
+Comparable
+
+AutoCloseable
+
+Cloneable
+
+12. Resources A, B and C are successfully initialized in that order. How are they closed?
+
+A B C
+
+B A C
+
+C B A
+
+Random order
+
+13. How do you retrieve suppressed exceptions?
+
+getMessage()
+
+getCause()
+
+getSuppressed()
+
+getClass()
+
+14. Does new File("notes.txt") create a disk file?
+
+Yes
+
+No Only on Windows
+
+Only if static
+
+15. Which class provides readString(), copy() and move()?
+
+Integer
+
+Path
+
+Files
+
+Throwable
+
+16. What is the return value of InputStream.read() at EOF?
+
+0
+
+null
+
+-1
+
+255
+
+17. Which is most suitable for reading a large text file line by line?
+
+BufferedReader
+
+ObjectOutputStream
+
+File alone
+
+Integer
+
+18. What does BufferedReader.readLine() return for an empty line?
+
+null
+
+-1
+
+An empty String
+
+IOException
+
+19. Which class converts bytes into character data?
+
+FileOutputStream
+
+InputStreamReader
+
+DataOutputStream StringBuffer
+
+20. What should be written after a partial buffer read?
+
+The entire buffer
+
+Only bytesRead bytes
+
+One byte regardless of input
+
+The previous buffer
+
+21. Which method moves a RandomAccessFile pointer?
+
+flip()
+
+seek()
+
+intern()
+
+parseInt()
+
+22. What does ByteBuffer.clear() do?
+
+Erases every byte
+
+Prepares the buffer for reuse
+
+Closes the file
+
+Frees the JVM heap
+
+23. What kind of interface is Serializable?
+
+Functional interface
+
+Marker interface
+
+Abstract class
+
+Exception class
+
+24. Which keyword excludes a field from default serialization?
+
+final
+
+protected
+
+transient volatile
+
+25. What is the preferred resource-management mechanism for an owned file stream?
+
+Wait for garbage collection
+
+Use finalize()
+
+Try-with-resources
+
+Set the reference to null
+
+Submit assessment

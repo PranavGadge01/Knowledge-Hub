@@ -1,0 +1,41 @@
+## Keep a small server-side notebook for a visit
+
+An `HttpSession` is server-managed state associated with requests. The browser normally holds only its opaque session ID. On each matching request, Tomcat looks up the server session and makes it available. Do not confuse the cookie, the session object and a TCP connection: they have different locations and lifetimes.
+
+```java
+HttpSession session = request.getSession(); // existing, or create one
+session.setAttribute("userId", user.id());
+session.setAttribute("role", user.role());
+session.setMaxInactiveInterval(30 * 60); // seconds, idle interval
+
+HttpSession existing = request.getSession(false); // do not create
+if (existing == null || existing.getAttribute("userId") == null) {
+    response.sendRedirect(request.getContextPath() + "/login");
+    return;
+}
+```
+
+Use `getSession(false)` in an access check so anonymous probing does not create unnecessary sessions. `getId()` is an identifier, not a password or a safe log field. `isNew()` says the client has not yet acknowledged joining that session; it is not a dependable “first ever visit” flag. `removeAttribute` removes one value; `invalidate()` ends the whole session. Accessing an invalidated session is an error. Idle timeout is different from an absolute maximum login duration; applications may need both.
+
+### Login and logout, step by step
+
+First validate the email and password over HTTPS. Look up the account with a parameterized query. Compare a password-derived hash using the stored salt and work factor; do not store plaintext or a fast unsalted hash. On success rotate the session ID, store only the identity/role needed for later checks, and redirect to a GET.
+
+```java
+HttpSession session = request.getSession();
+request.changeSessionId();
+session.setAttribute("userId", user.id());
+session.setAttribute("role", user.role());
+session.setMaxInactiveInterval(1800);
+// Also rotate the application's independent CSRF token.
+```
+
+Rotation reduces **session fixation**: an attacker should not be able to give a victim a known identifier and keep using it after the victim signs in. It does not solve every stolen-session problem. Use HttpOnly, Secure in HTTPS, a suitable SameSite policy, short practical lifetimes, server authorization on every protected operation, and invalidate on logout. Logout should be a CSRF-protected POST. Clear browser-visible sensitive cache with suitable `Cache-Control: no-store` responses, while recognizing that server invalidation is the actual access boundary.
+
+A **CSRF** attack makes a browser send an unwanted authenticated mutation to a site. A synchronizer token is a random value stored in the server session and included in legitimate forms; compare it on POST. An attacker who can submit a form to the site should not know that value. XSS can defeat many browser protections, so encode output and keep untrusted HTML out of pages.
+
+### Sessions can be used concurrently
+
+One user can open two tabs, and their requests may run at the same time. Container safety for its attribute map does not make a mutable `ArrayList` stored as an attribute safe. `getAttribute` → modify → `setAttribute` can race. Use immutable values, atomic data structures or deliberate synchronization for a real shared invariant. Avoid storing open database connections, large query results and secrets in session. In a cluster, replication and passivation have additional serialization and consistency rules; do not treat in-memory sessions as a durable database.
+
+<JavaAdvancedLab chapter={12} id="session-lifecycle" />

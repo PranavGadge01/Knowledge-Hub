@@ -1,0 +1,231 @@
+### What is a variable?
+
+A variable is a named storage location for a value of a particular type. A student-management application needs to remember a roll number, a name, the marks and an attendance status.
+
+~~~java
+int rollNumber = 101;
+String name = "Amit";
+double marks = 87.5;
+boolean present = true;
+~~~
+
+<figure className="diagram">
+  <div className="diagram-grid">
+    <div className="diagram-card"><strong>rollNumber</strong><code>101</code><span>int</span></div>
+    <div className="diagram-card"><strong>name</strong><code>{'"Amit"'}</code><span>String</span></div>
+    <div className="diagram-card"><strong>marks</strong><code>87.5</code><span>double</span></div>
+    <div className="diagram-card"><strong>present</strong><code>true</code><span>boolean</span></div>
+  </div>
+  <figcaption>Each variable has a name, a type and a current value.</figcaption>
+</figure>
+
+### Declaration, initialization and assignment
+
+Declaring a variable introduces its name and type. An initializer supplies its initial value as part of the declaration. A later assignment can supply a first value or replace an existing one.
+
+~~~java
+int age;      // Declaration
+age = 20;     // First assignment
+age = 21;     // Reassignment
+~~~
+
+~~~java
+int age = 20;       // Declaration with initializer
+age = "Twenty";     // Compilation error
+~~~
+
+The type determines what values fit and what operations are supported. Java is **statically typed**. The compiler checks the types of variables and expressions even when some of the values are only known at runtime.
+
+<figure className="diagram">
+  <h4>Java variables in this example</h4>
+  <div className="diagram-grid">
+    <div className="diagram-card"><strong>Local variable</strong><span>Method, constructor or block</span></div>
+    <div className="diagram-card"><strong>Instance field</strong><span>One set of values for each object</span></div>
+    <div className="diagram-card"><strong>Static field</strong><span>Shared field of a loaded class</span></div>
+    <div className="diagram-card"><strong>Method parameter</strong><span>Gets the argument value at invocation</span></div>
+  </div>
+  <figcaption>Local variables and parameters hold values in an execution scope. Fields belong to an object or a class.</figcaption>
+</figure>
+
+### 1. Local variables
+
+A local variable can be declared inside a method, constructor or block. In the following program, `age` is accessible only within its applicable scope in `show()`.
+
+~~~java filename=LocalDemo.java
+public class LocalDemo {
+    static void show() {
+        int age = 20;
+        System.out.println(age);
+    }
+
+    public static void main(String[] args) {
+        show();
+    }
+}
+~~~
+
+~~~text
+20
+~~~
+
+<Download id="local-demo" />
+
+Java requires local variables to be **definitely assigned** before use. Declaring an `int` local without an initializer does not give it the default field value of `0`.
+
+~~~java
+int x;
+System.out.println(x); // Compilation error
+~~~
+
+### 2. Instance variables
+
+An instance variable is a non-`static` field declared in a class. Each object has its own values for those fields. These two objects both have `rollNumber` and `name` fields and can hold different data.
+
+~~~java
+class Student {
+    int rollNumber;
+    String name;
+}
+~~~
+
+~~~java
+Student s1 = new Student();
+Student s2 = new Student();
+s1.rollNumber = 101;
+s1.name = "Amit";
+s2.rollNumber = 102;
+s2.name = "Neha";
+~~~
+
+### 3. Static variables
+
+A class-level `static` field is shared by instances of the same loaded class. This version of `Student` has a single `college` field rather than an instance field for each student.
+
+~~~java
+class Student {
+    int rollNumber;
+    String name;
+    static String college = "SPIT";
+}
+~~~
+
+### Practical example with all three variable kinds
+
+`message` is local to each invocation of `display()`. Each `Student` has its own `rollNumber` and `name` fields. Both invocations read the class field `college`.
+
+~~~java filename=VariableDemo.java
+class Student {
+    int rollNumber;
+    String name;
+    static String college = "SPIT";
+
+    void display() {
+        String message = "Student details";
+        System.out.println(message);
+        System.out.println(rollNumber);
+        System.out.println(name);
+        System.out.println(college);
+    }
+}
+
+public class VariableDemo {
+    public static void main(String[] args) {
+        Student s1 = new Student();
+        s1.rollNumber = 101;
+        s1.name = "Amit";
+
+        Student s2 = new Student();
+        s2.rollNumber = 102;
+        s2.name = "Neha";
+
+        s1.display();
+        s2.display();
+    }
+}
+~~~
+
+Expected output
+
+~~~text
+Student details
+101
+Amit
+SPIT
+Student details
+102
+Neha
+SPIT
+~~~
+
+<Download id="variable-demo" />
+
+### Internal memory representation
+
+<figure className="diagram">
+  <div className="diagram-card"><strong>Shared field of the Student class</strong><code>{'Student.college = "SPIT"'}</code></div>
+  <div className="diagram-grid">
+    <div className="diagram-card">
+      <strong>main() frame</strong>
+      <span><code>s1</code> refers to heap object 1 →</span>
+      <span><code>s2</code> refers to heap object 2 →</span>
+    </div>
+    <div className="diagram-card">
+      <strong>Heap</strong>
+      <span>Student object 1 · <code>rollNumber = 101</code> · <code>{'name = "Amit"'}</code></span>
+      <span>Student object 2 · <code>rollNumber = 102</code> · <code>{'name = "Neha"'}</code></span>
+    </div>
+  </div>
+  <figcaption>The two references in the main() frame point to separate objects. A single college field is associated with the loaded Student class.</figcaption>
+</figure>
+
+<Callout kind="clarification" title="Logical class state and JVM storage">
+  The underlying notes place static variables in the method area or Metaspace. Static fields are class-associated. Their physical storage is JVM-implementation-specific, and HotSpot class metadata and static field values are distinct structures. [JVM architecture and runtime areas](/library/java/core-java/introduction-to-java#section-1-8) · [Java 17 JVM Specification `2.5](https://docs.oracle.com/javase/specs/jvms/se17/html/jvms-2.html#jvms-2.5)
+</Callout>
+
+### Experiment with instance and static variables
+
+Change one name and inspect which object shows the new value. Change `Student.college` and compare what both objects observe. The source starts with Amit, Neha and SPIT.
+
+<JavaFundamentals id="instance-static" />
+
+| Property | Local variable | Instance field | Static field |
+| --- | --- | --- | --- |
+| Declared in | Method, constructor or block | Class | Class with `static` |
+| Associated with | Execution scope | Individual object | Loaded class |
+| Default value | No | Yes | Yes |
+| Separate copy per object | Not applicable | Yes | No |
+| Accessible without an object | Within applicable scope | Needs an instance, which can be implicit | Yes, subject to access rules |
+| Lifetime | Invocation or scope-related | Object lifetime | Class lifetime |
+
+### Variable scope and shadowing
+
+**Scope** determines where a name can be used. The local `number` shadows the field of the same name. Qualifying the field as `ScopeDemo.number` still accesses it. The variable `result` is in scope inside the `if` block after its declaration.
+
+~~~java filename=ScopeDemo.java
+public class ScopeDemo {
+    static int number = 100;
+
+    public static void main(String[] args) {
+        int number = 20;
+        System.out.println(number);
+        System.out.println(ScopeDemo.number);
+
+        if (number > 10) {
+            int result = 50;
+            System.out.println(result);
+        }
+
+        // System.out.println(result); // Error
+    }
+}
+~~~
+
+~~~text
+20
+100
+50
+~~~
+
+<Download id="scope-demo" />
+
+Scope and shadowing matter when constructor parameters and instance fields share names, as they often do in classes using dependency injection in Spring. The [Handbook Guide](/library/java/handbook-guide) includes a dependency injection example.

@@ -1,0 +1,881 @@
+{
+  "reviewedAt": "2026-12-16",
+  "scope": "Introductions, revision articles, practice articles and challenge articles in Chapters 1–9.",
+  "supplementalArticles": [
+    {
+      "chapterId": "java-core-01",
+      "kind": "intro",
+      "article": "src/content/java/core-java/chapter-01/sections/intro.mdx",
+      "review": {
+        "originalConcepts": [
+          "Source code, javac, bytecode, interpreter and JIT"
+        ],
+        "representationDecision": "Keep the orientation close to the start of the chapter and retain its source context.",
+        "transformation": "Reviewed the existing treatment alongside the section-level changes.",
+        "visualization": "source figure",
+        "preservedTechnicalDetails": [
+          "Source code, javac, bytecode, interpreter and JIT"
+        ],
+        "redundancyRemoved": "No edits to this supplemental article in this pass.",
+        "verification": {
+          "content": "Checked the current article and its relationship to the notes, learning modes and source coverage record.",
+          "behavior": "See the site regression results for exercised controls.",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "reviewed-existing-treatment"
+      }
+    },
+    {
+      "chapterId": "java-core-01",
+      "kind": "revision",
+      "article": "src/content/java/core-java/chapter-01/revision.mdx",
+      "review": {
+        "originalConcepts": [
+          "Compilation and execution mental model, review tables and command patterns"
+        ],
+        "representationDecision": "Keep recall cues and references in the quick revision route.",
+        "transformation": "Reviewed the existing treatment alongside the section-level changes.",
+        "visualization": "Diagram, comparison and reference tables",
+        "preservedTechnicalDetails": [
+          "Compilation and execution mental model, review tables and command patterns"
+        ],
+        "redundancyRemoved": "No edits to this supplemental article in this pass.",
+        "verification": {
+          "content": "Checked the current article and its relationship to the notes, learning modes and source coverage record.",
+          "behavior": "See the site regression results for exercised controls.",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "reviewed-existing-treatment"
+      }
+    },
+    {
+      "chapterId": "java-core-01",
+      "kind": "practice",
+      "article": "src/content/java/core-java/chapter-01/practice.mdx",
+      "review": {
+        "originalConcepts": [
+          "Missing command-line arguments, aliases and runtime compatibility predictions"
+        ],
+        "representationDecision": "Keep prediction prompts and simulations within reach of the corresponding lessons.",
+        "transformation": "Reviewed the existing treatment alongside the section-level changes.",
+        "visualization": "Simulation",
+        "preservedTechnicalDetails": [
+          "Missing command-line arguments, aliases and runtime compatibility predictions"
+        ],
+        "redundancyRemoved": "No edits to this supplemental article in this pass.",
+        "verification": {
+          "content": "Checked the current article and its relationship to the notes, learning modes and source coverage record.",
+          "behavior": "See the site regression results for exercised controls.",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "reviewed-existing-treatment"
+      }
+    },
+    {
+      "chapterId": "java-core-02",
+      "kind": "intro",
+      "article": "src/content/java/core-java/chapter-02/sections/intro.mdx",
+      "review": {
+        "originalConcepts": [
+          "From JVM execution to Java types, operators, decisions, repetition and method calls"
+        ],
+        "representationDecision": "Keep the orientation close to the start of the chapter and retain its source context.",
+        "transformation": "Reviewed the existing treatment alongside the section-level changes.",
+        "visualization": "comparison and reference tables",
+        "preservedTechnicalDetails": [
+          "From JVM execution to Java types, operators, decisions, repetition and method calls"
+        ],
+        "redundancyRemoved": "No edits to this supplemental article in this pass.",
+        "verification": {
+          "content": "Checked the current article and its relationship to the notes, learning modes and source coverage record.",
+          "behavior": "See the site regression results for exercised controls.",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "reviewed-existing-treatment"
+      }
+    },
+    {
+      "chapterId": "java-core-02",
+      "kind": "revision",
+      "article": "src/content/java/core-java/chapter-02/revision.mdx",
+      "review": {
+        "originalConcepts": [
+          "Programming building blocks and syntax/behavior reference tables"
+        ],
+        "representationDecision": "Keep recall cues and references in the quick revision route.",
+        "transformation": "Reviewed the existing treatment alongside the section-level changes.",
+        "visualization": "comparison and reference tables",
+        "preservedTechnicalDetails": [
+          "Programming building blocks and syntax/behavior reference tables"
+        ],
+        "redundancyRemoved": "No edits to this supplemental article in this pass.",
+        "verification": {
+          "content": "Checked the current article and its relationship to the notes, learning modes and source coverage record.",
+          "behavior": "See the site regression results for exercised controls.",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "reviewed-existing-treatment"
+      }
+    },
+    {
+      "chapterId": "java-core-02",
+      "kind": "practice",
+      "article": "src/content/java/core-java/chapter-02/practice.mdx",
+      "review": {
+        "originalConcepts": [
+          "Simulation prediction prompts and which parts of the handbook match the source material"
+        ],
+        "representationDecision": "Keep prediction prompts and simulations within reach of the corresponding lessons.",
+        "transformation": "Reviewed the existing treatment alongside the section-level changes.",
+        "visualization": "comparison and reference tables",
+        "preservedTechnicalDetails": [
+          "Simulation prediction prompts and which parts of the handbook match the source material"
+        ],
+        "redundancyRemoved": "No edits to this supplemental article in this pass.",
+        "verification": {
+          "content": "Checked the current article and its relationship to the notes, learning modes and source coverage record.",
+          "behavior": "See the site regression results for exercised controls.",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "reviewed-existing-treatment"
+      }
+    },
+    {
+      "chapterId": "java-core-02",
+      "kind": "challenges",
+      "article": "src/content/java/core-java/chapter-02/challenges.mdx",
+      "review": {
+        "originalConcepts": [
+          "Original code and prompts with reconstructed output and evaluation reasoning"
+        ],
+        "representationDecision": "Keep the prediction prompts visible and let learners choose when to reveal answers.",
+        "transformation": "Reviewed the existing treatment alongside the section-level changes.",
+        "visualization": "RevealOutput",
+        "preservedTechnicalDetails": [
+          "Original code and prompts with reconstructed output and evaluation reasoning"
+        ],
+        "redundancyRemoved": "No edits to this supplemental article in this pass.",
+        "verification": {
+          "content": "Checked the current article and its relationship to the notes, learning modes and source coverage record.",
+          "behavior": "See the site regression results for exercised controls.",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "reviewed-existing-treatment"
+      }
+    },
+    {
+      "chapterId": "java-core-03",
+      "kind": "intro",
+      "article": "src/content/java/core-java/chapter-03/sections/intro.mdx",
+      "review": {
+        "originalConcepts": [
+          "OOP pillars, source-note sequence and links to framework use"
+        ],
+        "representationDecision": "Keep the orientation close to the start of the chapter and retain its source context.",
+        "transformation": "Reviewed the existing treatment alongside the section-level changes.",
+        "visualization": "OopFigure, comparison and reference tables",
+        "preservedTechnicalDetails": [
+          "OOP pillars, source-note sequence and links to framework use"
+        ],
+        "redundancyRemoved": "No edits to this supplemental article in this pass.",
+        "verification": {
+          "content": "Checked the current article and its relationship to the notes, learning modes and source coverage record.",
+          "behavior": "See the site regression results for exercised controls.",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "reviewed-existing-treatment"
+      }
+    },
+    {
+      "chapterId": "java-core-03",
+      "kind": "revision",
+      "article": "src/content/java/core-java/chapter-03/revision.mdx",
+      "review": {
+        "originalConcepts": [
+          "OOP relationships, behavior reference and documented technical corrections"
+        ],
+        "representationDecision": "Keep recall cues and references in the quick revision route.",
+        "transformation": "Reviewed the existing treatment alongside the section-level changes.",
+        "visualization": "OopFigure, comparison and reference tables",
+        "preservedTechnicalDetails": [
+          "OOP relationships, behavior reference and documented technical corrections"
+        ],
+        "redundancyRemoved": "No edits to this supplemental article in this pass.",
+        "verification": {
+          "content": "Checked the current article and its relationship to the notes, learning modes and source coverage record.",
+          "behavior": "See the site regression results for exercised controls.",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "reviewed-existing-treatment"
+      }
+    },
+    {
+      "chapterId": "java-core-03",
+      "kind": "practice",
+      "article": "src/content/java/core-java/chapter-03/practice.mdx",
+      "review": {
+        "originalConcepts": [
+          "Object references, initialization, members, encapsulation, dispatch and grading"
+        ],
+        "representationDecision": "Keep prediction prompts and simulations within reach of the corresponding lessons.",
+        "transformation": "Reviewed the existing treatment alongside the section-level changes.",
+        "visualization": "JavaOop",
+        "preservedTechnicalDetails": [
+          "Object references, initialization, members, encapsulation, dispatch and grading"
+        ],
+        "redundancyRemoved": "No edits to this supplemental article in this pass.",
+        "verification": {
+          "content": "Checked the current article and its relationship to the notes, learning modes and source coverage record.",
+          "behavior": "See the site regression results for exercised controls.",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "reviewed-existing-treatment"
+      }
+    },
+    {
+      "chapterId": "java-core-03",
+      "kind": "challenges",
+      "article": "src/content/java/core-java/chapter-03/challenges.mdx",
+      "review": {
+        "originalConcepts": [
+          "Original OOP prediction exercises and answer reveals"
+        ],
+        "representationDecision": "Keep the prediction prompts visible and let learners choose when to reveal answers.",
+        "transformation": "Reviewed the existing treatment alongside the section-level changes.",
+        "visualization": "PredictOutput",
+        "preservedTechnicalDetails": [
+          "Original OOP prediction exercises and answer reveals"
+        ],
+        "redundancyRemoved": "No edits to this supplemental article in this pass.",
+        "verification": {
+          "content": "Checked the current article and its relationship to the notes, learning modes and source coverage record.",
+          "behavior": "See the site regression results for exercised controls.",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "reviewed-existing-treatment"
+      }
+    },
+    {
+      "chapterId": "java-core-04",
+      "kind": "intro",
+      "article": "src/content/java/core-java/chapter-04/sections/intro.mdx",
+      "review": {
+        "originalConcepts": [
+          "Simplified HotSpot memory diagram, source-note integration and chapter connections"
+        ],
+        "representationDecision": "Keep the orientation close to the start of the chapter and retain its source context.",
+        "transformation": "Reviewed the existing treatment alongside the section-level changes.",
+        "visualization": "SourceFigure, comparison and reference tables, source figure",
+        "preservedTechnicalDetails": [
+          "Simplified HotSpot memory diagram, source-note integration and chapter connections"
+        ],
+        "redundancyRemoved": "No edits to this supplemental article in this pass.",
+        "verification": {
+          "content": "Checked the current article and its relationship to the notes, learning modes and source coverage record.",
+          "behavior": "See the site regression results for exercised controls.",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "reviewed-existing-treatment"
+      }
+    },
+    {
+      "chapterId": "java-core-04",
+      "kind": "revision",
+      "article": "src/content/java/core-java/chapter-04/revision.mdx",
+      "review": {
+        "originalConcepts": [
+          "JVM memory mental model, review tables and technical corrections"
+        ],
+        "representationDecision": "Keep recall cues and references in the quick revision route.",
+        "transformation": "Reviewed the existing treatment alongside the section-level changes.",
+        "visualization": "SourceFigure, comparison and reference tables, source figure",
+        "preservedTechnicalDetails": [
+          "JVM memory mental model, review tables and technical corrections"
+        ],
+        "redundancyRemoved": "No edits to this supplemental article in this pass.",
+        "verification": {
+          "content": "Checked the current article and its relationship to the notes, learning modes and source coverage record.",
+          "behavior": "See the site regression results for exercised controls.",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "reviewed-existing-treatment"
+      }
+    },
+    {
+      "chapterId": "java-core-04",
+      "kind": "practice",
+      "article": "src/content/java/core-java/chapter-04/practice.mdx",
+      "review": {
+        "originalConcepts": [
+          "Fourteen memory and class-structure experiments, with reconstruction provenance"
+        ],
+        "representationDecision": "Keep prediction prompts and simulations within reach of the corresponding lessons.",
+        "transformation": "Reviewed the existing treatment alongside the section-level changes.",
+        "visualization": "JavaCoreLab",
+        "preservedTechnicalDetails": [
+          "Fourteen memory and class-structure experiments, with reconstruction provenance"
+        ],
+        "redundancyRemoved": "No edits to this supplemental article in this pass.",
+        "verification": {
+          "content": "Checked the current article and its relationship to the notes, learning modes and source coverage record.",
+          "behavior": "See the site regression results for exercised controls.",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "reviewed-existing-treatment"
+      }
+    },
+    {
+      "chapterId": "java-core-04",
+      "kind": "challenges",
+      "article": "src/content/java/core-java/chapter-04/challenges.mdx",
+      "review": {
+        "originalConcepts": [
+          "Memory and class initialization prediction exercises and answer reveals"
+        ],
+        "representationDecision": "Keep the prediction prompts visible and let learners choose when to reveal answers.",
+        "transformation": "Reviewed the existing treatment alongside the section-level changes.",
+        "visualization": "PredictOutput, Object, String",
+        "preservedTechnicalDetails": [
+          "Memory and class initialization prediction exercises and answer reveals"
+        ],
+        "redundancyRemoved": "No edits to this supplemental article in this pass.",
+        "verification": {
+          "content": "Checked the current article and its relationship to the notes, learning modes and source coverage record.",
+          "behavior": "See the site regression results for exercised controls.",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "reviewed-existing-treatment"
+      }
+    },
+    {
+      "chapterId": "java-core-05",
+      "kind": "intro",
+      "article": "src/content/java/core-java/chapter-05/sections/intro.mdx",
+      "review": {
+        "originalConcepts": [
+          "Strings, wrappers and generics overview and links to earlier chapters"
+        ],
+        "representationDecision": "Keep the orientation close to the start of the chapter and retain its source context.",
+        "transformation": "Reviewed the existing treatment alongside the section-level changes.",
+        "visualization": "SourceFigure, Integer, comparison and reference tables, source figure",
+        "preservedTechnicalDetails": [
+          "Strings, wrappers and generics overview and links to earlier chapters"
+        ],
+        "redundancyRemoved": "No edits to this supplemental article in this pass.",
+        "verification": {
+          "content": "Checked the current article and its relationship to the notes, learning modes and source coverage record.",
+          "behavior": "See the site regression results for exercised controls.",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "reviewed-existing-treatment"
+      }
+    },
+    {
+      "chapterId": "java-core-05",
+      "kind": "revision",
+      "article": "src/content/java/core-java/chapter-05/revision.mdx",
+      "review": {
+        "originalConcepts": [
+          "Visual recall of string identity, Unicode, wrapper behavior and generic type rules"
+        ],
+        "representationDecision": "Keep recall cues and references in the quick revision route.",
+        "transformation": "Reviewed the existing treatment alongside the section-level changes.",
+        "visualization": "SourceFigure, comparison and reference tables, source figure",
+        "preservedTechnicalDetails": [
+          "Visual recall of string identity, Unicode, wrapper behavior and generic type rules"
+        ],
+        "redundancyRemoved": "No edits to this supplemental article in this pass.",
+        "verification": {
+          "content": "Checked the current article and its relationship to the notes, learning modes and source coverage record.",
+          "behavior": "See the site regression results for exercised controls.",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "reviewed-existing-treatment"
+      }
+    },
+    {
+      "chapterId": "java-core-05",
+      "kind": "practice",
+      "article": "src/content/java/core-java/chapter-05/practice.mdx",
+      "review": {
+        "originalConcepts": [
+          "Fifteen interactive experiments with reconstruction provenance"
+        ],
+        "representationDecision": "Keep prediction prompts and simulations within reach of the corresponding lessons.",
+        "transformation": "Reviewed the existing treatment alongside the section-level changes.",
+        "visualization": "JavaCoreLab",
+        "preservedTechnicalDetails": [
+          "Fifteen interactive experiments with reconstruction provenance"
+        ],
+        "redundancyRemoved": "No edits to this supplemental article in this pass.",
+        "verification": {
+          "content": "Checked the current article and its relationship to the notes, learning modes and source coverage record.",
+          "behavior": "See the site regression results for exercised controls.",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "reviewed-existing-treatment"
+      }
+    },
+    {
+      "chapterId": "java-core-05",
+      "kind": "challenges",
+      "article": "src/content/java/core-java/chapter-05/challenges.mdx",
+      "review": {
+        "originalConcepts": [
+          "String, wrapper and generics prediction exercises and answer reveals"
+        ],
+        "representationDecision": "Keep the prediction prompts visible and let learners choose when to reveal answers.",
+        "transformation": "Reviewed the existing treatment alongside the section-level changes.",
+        "visualization": "PredictOutput, Integer, Number, String, T",
+        "preservedTechnicalDetails": [
+          "String, wrapper and generics prediction exercises and answer reveals"
+        ],
+        "redundancyRemoved": "No edits to this supplemental article in this pass.",
+        "verification": {
+          "content": "Checked the current article and its relationship to the notes, learning modes and source coverage record.",
+          "behavior": "See the site regression results for exercised controls.",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "reviewed-existing-treatment"
+      }
+    },
+    {
+      "chapterId": "java-core-6",
+      "kind": "intro",
+      "article": "src/content/java/core-java/chapter-06/sections/intro.mdx",
+      "review": {
+        "originalConcepts": [
+          "Exception Handling and File Handling source-page scope, formatting conventions and export omissions"
+        ],
+        "representationDecision": "Retain the short orientation and provenance notice. The related lesson, lab or assessment contains the substantive material.",
+        "transformation": "Reviewed the existing treatment alongside the section-level changes.",
+        "visualization": "Short prose with the applicable chapter or learning-mode navigation.",
+        "preservedTechnicalDetails": [
+          "Exception Handling and File Handling source-page scope, formatting conventions and export omissions"
+        ],
+        "redundancyRemoved": "No edits to this supplemental article in this pass.",
+        "verification": {
+          "content": "Checked the current article and its relationship to the notes, learning modes and source coverage record.",
+          "behavior": "See the site regression results for exercised controls.",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "reviewed-existing-treatment"
+      }
+    },
+    {
+      "chapterId": "java-core-6",
+      "kind": "revision",
+      "article": "src/content/java/core-java/chapter-06/revision.mdx",
+      "review": {
+        "originalConcepts": [
+          "Exception Handling and File Handling review through section order, boundary cases and the integrated project"
+        ],
+        "representationDecision": "Retain the short orientation and provenance notice. The related lesson, lab or assessment contains the substantive material.",
+        "transformation": "Reviewed the existing treatment alongside the section-level changes.",
+        "visualization": "Short prose with the applicable chapter or learning-mode navigation.",
+        "preservedTechnicalDetails": [
+          "Exception Handling and File Handling review through section order, boundary cases and the integrated project"
+        ],
+        "redundancyRemoved": "No edits to this supplemental article in this pass.",
+        "verification": {
+          "content": "Checked the current article and its relationship to the notes, learning modes and source coverage record.",
+          "behavior": "See the site regression results for exercised controls.",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "reviewed-existing-treatment"
+      }
+    },
+    {
+      "chapterId": "java-core-6",
+      "kind": "practice",
+      "article": "src/content/java/core-java/chapter-06/practice.mdx",
+      "review": {
+        "originalConcepts": [
+          "Exception Handling and File Handling lab orientation and the limits of local browser models"
+        ],
+        "representationDecision": "Retain the short orientation and provenance notice. The related lesson, lab or assessment contains the substantive material.",
+        "transformation": "Reviewed the existing treatment alongside the section-level changes.",
+        "visualization": "Short prose with the applicable chapter or learning-mode navigation.",
+        "preservedTechnicalDetails": [
+          "Exception Handling and File Handling lab orientation and the limits of local browser models"
+        ],
+        "redundancyRemoved": "No edits to this supplemental article in this pass.",
+        "verification": {
+          "content": "Checked the current article and its relationship to the notes, learning modes and source coverage record.",
+          "behavior": "See the site regression results for exercised controls.",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "reviewed-existing-treatment"
+      }
+    },
+    {
+      "chapterId": "java-core-6",
+      "kind": "challenges",
+      "article": "src/content/java/core-java/chapter-06/challenges.mdx",
+      "review": {
+        "originalConcepts": [
+          "Exception Handling and File Handling source prompts and reconstructed results, compiler errors and reasoning"
+        ],
+        "representationDecision": "Retain the short orientation and provenance notice. The related lesson, lab or assessment contains the substantive material.",
+        "transformation": "Reviewed the existing treatment alongside the section-level changes.",
+        "visualization": "Short prose with the applicable chapter or learning-mode navigation.",
+        "preservedTechnicalDetails": [
+          "Exception Handling and File Handling source prompts and reconstructed results, compiler errors and reasoning"
+        ],
+        "redundancyRemoved": "No edits to this supplemental article in this pass.",
+        "verification": {
+          "content": "Checked the current article and its relationship to the notes, learning modes and source coverage record.",
+          "behavior": "See the site regression results for exercised controls.",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "reviewed-existing-treatment"
+      }
+    },
+    {
+      "chapterId": "java-core-7",
+      "kind": "intro",
+      "article": "src/content/java/core-java/chapter-07/sections/intro.mdx",
+      "review": {
+        "originalConcepts": [
+          "Collections Framework source-page scope, formatting conventions and export omissions"
+        ],
+        "representationDecision": "Retain the short orientation and provenance notice. The related lesson, lab or assessment contains the substantive material.",
+        "transformation": "Reviewed the existing treatment alongside the section-level changes.",
+        "visualization": "Short prose with the applicable chapter or learning-mode navigation.",
+        "preservedTechnicalDetails": [
+          "Collections Framework source-page scope, formatting conventions and export omissions"
+        ],
+        "redundancyRemoved": "No edits to this supplemental article in this pass.",
+        "verification": {
+          "content": "Checked the current article and its relationship to the notes, learning modes and source coverage record.",
+          "behavior": "See the site regression results for exercised controls.",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "reviewed-existing-treatment"
+      }
+    },
+    {
+      "chapterId": "java-core-7",
+      "kind": "revision",
+      "article": "src/content/java/core-java/chapter-07/revision.mdx",
+      "review": {
+        "originalConcepts": [
+          "Collections Framework review through section order, boundary cases and the integrated project"
+        ],
+        "representationDecision": "Retain the short orientation and provenance notice. The related lesson, lab or assessment contains the substantive material.",
+        "transformation": "Reviewed the existing treatment alongside the section-level changes.",
+        "visualization": "Short prose with the applicable chapter or learning-mode navigation.",
+        "preservedTechnicalDetails": [
+          "Collections Framework review through section order, boundary cases and the integrated project"
+        ],
+        "redundancyRemoved": "No edits to this supplemental article in this pass.",
+        "verification": {
+          "content": "Checked the current article and its relationship to the notes, learning modes and source coverage record.",
+          "behavior": "See the site regression results for exercised controls.",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "reviewed-existing-treatment"
+      }
+    },
+    {
+      "chapterId": "java-core-7",
+      "kind": "practice",
+      "article": "src/content/java/core-java/chapter-07/practice.mdx",
+      "review": {
+        "originalConcepts": [
+          "Collections Framework lab orientation and the limits of local browser models"
+        ],
+        "representationDecision": "Retain the short orientation and provenance notice. The related lesson, lab or assessment contains the substantive material.",
+        "transformation": "Reviewed the existing treatment alongside the section-level changes.",
+        "visualization": "Short prose with the applicable chapter or learning-mode navigation.",
+        "preservedTechnicalDetails": [
+          "Collections Framework lab orientation and the limits of local browser models"
+        ],
+        "redundancyRemoved": "No edits to this supplemental article in this pass.",
+        "verification": {
+          "content": "Checked the current article and its relationship to the notes, learning modes and source coverage record.",
+          "behavior": "See the site regression results for exercised controls.",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "reviewed-existing-treatment"
+      }
+    },
+    {
+      "chapterId": "java-core-7",
+      "kind": "challenges",
+      "article": "src/content/java/core-java/chapter-07/challenges.mdx",
+      "review": {
+        "originalConcepts": [
+          "Collections Framework source prompts and reconstructed results, compiler errors and reasoning"
+        ],
+        "representationDecision": "Retain the short orientation and provenance notice. The related lesson, lab or assessment contains the substantive material.",
+        "transformation": "Reviewed the existing treatment alongside the section-level changes.",
+        "visualization": "Short prose with the applicable chapter or learning-mode navigation.",
+        "preservedTechnicalDetails": [
+          "Collections Framework source prompts and reconstructed results, compiler errors and reasoning"
+        ],
+        "redundancyRemoved": "No edits to this supplemental article in this pass.",
+        "verification": {
+          "content": "Checked the current article and its relationship to the notes, learning modes and source coverage record.",
+          "behavior": "See the site regression results for exercised controls.",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "reviewed-existing-treatment"
+      }
+    },
+    {
+      "chapterId": "java-core-8",
+      "kind": "intro",
+      "article": "src/content/java/core-java/chapter-08/sections/intro.mdx",
+      "review": {
+        "originalConcepts": [
+          "Java 8 and Modern Java Features source-page scope, formatting conventions and export omissions"
+        ],
+        "representationDecision": "Retain the short orientation and provenance notice. The related lesson, lab or assessment contains the substantive material.",
+        "transformation": "Reviewed the existing treatment alongside the section-level changes.",
+        "visualization": "Short prose with the applicable chapter or learning-mode navigation.",
+        "preservedTechnicalDetails": [
+          "Java 8 and Modern Java Features source-page scope, formatting conventions and export omissions"
+        ],
+        "redundancyRemoved": "No edits to this supplemental article in this pass.",
+        "verification": {
+          "content": "Checked the current article and its relationship to the notes, learning modes and source coverage record.",
+          "behavior": "See the site regression results for exercised controls.",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "reviewed-existing-treatment"
+      }
+    },
+    {
+      "chapterId": "java-core-8",
+      "kind": "revision",
+      "article": "src/content/java/core-java/chapter-08/revision.mdx",
+      "review": {
+        "originalConcepts": [
+          "Java 8 and Modern Java Features review through section order, boundary cases and the integrated project"
+        ],
+        "representationDecision": "Retain the short orientation and provenance notice. The related lesson, lab or assessment contains the substantive material.",
+        "transformation": "Reviewed the existing treatment alongside the section-level changes.",
+        "visualization": "Short prose with the applicable chapter or learning-mode navigation.",
+        "preservedTechnicalDetails": [
+          "Java 8 and Modern Java Features review through section order, boundary cases and the integrated project"
+        ],
+        "redundancyRemoved": "No edits to this supplemental article in this pass.",
+        "verification": {
+          "content": "Checked the current article and its relationship to the notes, learning modes and source coverage record.",
+          "behavior": "See the site regression results for exercised controls.",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "reviewed-existing-treatment"
+      }
+    },
+    {
+      "chapterId": "java-core-8",
+      "kind": "practice",
+      "article": "src/content/java/core-java/chapter-08/practice.mdx",
+      "review": {
+        "originalConcepts": [
+          "Java 8 and Modern Java Features lab orientation and the limits of local browser models"
+        ],
+        "representationDecision": "Retain the short orientation and provenance notice. The related lesson, lab or assessment contains the substantive material.",
+        "transformation": "Reviewed the existing treatment alongside the section-level changes.",
+        "visualization": "Short prose with the applicable chapter or learning-mode navigation.",
+        "preservedTechnicalDetails": [
+          "Java 8 and Modern Java Features lab orientation and the limits of local browser models"
+        ],
+        "redundancyRemoved": "No edits to this supplemental article in this pass.",
+        "verification": {
+          "content": "Checked the current article and its relationship to the notes, learning modes and source coverage record.",
+          "behavior": "See the site regression results for exercised controls.",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "reviewed-existing-treatment"
+      }
+    },
+    {
+      "chapterId": "java-core-8",
+      "kind": "challenges",
+      "article": "src/content/java/core-java/chapter-08/challenges.mdx",
+      "review": {
+        "originalConcepts": [
+          "Java 8 and Modern Java Features source prompts and reconstructed results, compiler errors and reasoning"
+        ],
+        "representationDecision": "Retain the short orientation and provenance notice. The related lesson, lab or assessment contains the substantive material.",
+        "transformation": "Reviewed the existing treatment alongside the section-level changes.",
+        "visualization": "Short prose with the applicable chapter or learning-mode navigation.",
+        "preservedTechnicalDetails": [
+          "Java 8 and Modern Java Features source prompts and reconstructed results, compiler errors and reasoning"
+        ],
+        "redundancyRemoved": "No edits to this supplemental article in this pass.",
+        "verification": {
+          "content": "Checked the current article and its relationship to the notes, learning modes and source coverage record.",
+          "behavior": "See the site regression results for exercised controls.",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "reviewed-existing-treatment"
+      }
+    },
+    {
+      "chapterId": "java-core-9",
+      "kind": "intro",
+      "article": "src/content/java/core-java/chapter-09/sections/intro.mdx",
+      "review": {
+        "originalConcepts": [
+          "Multithreading and Concurrency source-page scope, formatting conventions and export omissions"
+        ],
+        "representationDecision": "Retain the short orientation and provenance notice. The related lesson, lab or assessment contains the substantive material.",
+        "transformation": "Reviewed the existing treatment alongside the section-level changes.",
+        "visualization": "Short prose with the applicable chapter or learning-mode navigation.",
+        "preservedTechnicalDetails": [
+          "Multithreading and Concurrency source-page scope, formatting conventions and export omissions"
+        ],
+        "redundancyRemoved": "No edits to this supplemental article in this pass.",
+        "verification": {
+          "content": "Checked the current article and its relationship to the notes, learning modes and source coverage record.",
+          "behavior": "See the site regression results for exercised controls.",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "reviewed-existing-treatment"
+      }
+    },
+    {
+      "chapterId": "java-core-9",
+      "kind": "revision",
+      "article": "src/content/java/core-java/chapter-09/revision.mdx",
+      "review": {
+        "originalConcepts": [
+          "Multithreading and Concurrency review through section order, boundary cases and the integrated project"
+        ],
+        "representationDecision": "Retain the short orientation and provenance notice. The related lesson, lab or assessment contains the substantive material.",
+        "transformation": "Reviewed the existing treatment alongside the section-level changes.",
+        "visualization": "Short prose with the applicable chapter or learning-mode navigation.",
+        "preservedTechnicalDetails": [
+          "Multithreading and Concurrency review through section order, boundary cases and the integrated project"
+        ],
+        "redundancyRemoved": "No edits to this supplemental article in this pass.",
+        "verification": {
+          "content": "Checked the current article and its relationship to the notes, learning modes and source coverage record.",
+          "behavior": "See the site regression results for exercised controls.",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "reviewed-existing-treatment"
+      }
+    },
+    {
+      "chapterId": "java-core-9",
+      "kind": "practice",
+      "article": "src/content/java/core-java/chapter-09/practice.mdx",
+      "review": {
+        "originalConcepts": [
+          "Multithreading and Concurrency lab orientation and the limits of local browser models"
+        ],
+        "representationDecision": "Retain the short orientation and provenance notice. The related lesson, lab or assessment contains the substantive material.",
+        "transformation": "Reviewed the existing treatment alongside the section-level changes.",
+        "visualization": "Short prose with the applicable chapter or learning-mode navigation.",
+        "preservedTechnicalDetails": [
+          "Multithreading and Concurrency lab orientation and the limits of local browser models"
+        ],
+        "redundancyRemoved": "No edits to this supplemental article in this pass.",
+        "verification": {
+          "content": "Checked the current article and its relationship to the notes, learning modes and source coverage record.",
+          "behavior": "See the site regression results for exercised controls.",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "reviewed-existing-treatment"
+      }
+    },
+    {
+      "chapterId": "java-core-9",
+      "kind": "challenges",
+      "article": "src/content/java/core-java/chapter-09/challenges.mdx",
+      "review": {
+        "originalConcepts": [
+          "Multithreading and Concurrency source prompts and reconstructed results, compiler errors and reasoning"
+        ],
+        "representationDecision": "Retain the short orientation and provenance notice. The related lesson, lab or assessment contains the substantive material.",
+        "transformation": "Reviewed the existing treatment alongside the section-level changes.",
+        "visualization": "Short prose with the applicable chapter or learning-mode navigation.",
+        "preservedTechnicalDetails": [
+          "Multithreading and Concurrency source prompts and reconstructed results, compiler errors and reasoning"
+        ],
+        "redundancyRemoved": "No edits to this supplemental article in this pass.",
+        "verification": {
+          "content": "Checked the current article and its relationship to the notes, learning modes and source coverage record.",
+          "behavior": "See the site regression results for exercised controls.",
+          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "siteRender": "passed",
+          "siteRecord": "docs/implementation/visual-learning-verification.md"
+        },
+        "status": "reviewed-existing-treatment"
+      }
+    }
+  ]
+}

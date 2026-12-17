@@ -1,0 +1,34 @@
+### One row, one managed identity
+
+Imagine loading Student 101 twice during one operation. If Hibernate created two independent managed objects for the same row, which name should it save when both objects change? A persistence context avoids that ambiguity by maintaining one managed instance for an entity identity.
+
+```java
+Student first = session.find(Student.class, 101L);
+Student second = session.find(Student.class, 101L);
+System.out.println(first == second); // true within this context
+```
+
+The context is the session’s working set of managed identities and tracking information. Hibernate’s **first-level cache** refers to this context-level identity reuse. The source’s “second get uses the cache” example is preserved: after a successful first lookup, another ordinary lookup for that identity can reuse it without a second SELECT. Lock modes, refreshes and other special operations can change what database work is required.
+
+### What this cache does not promise
+
+```java
+List<Student> matches = session.createQuery(
+    "select s from Student s where s.name = :name", Student.class)
+    .setParameter("name", "Pranav")
+    .getResultList();
+```
+
+This query ordinarily still executes SQL to discover which rows match. If Student 101 is among the results and is already managed, that identity resolves to the existing instance. Entity identity reuse and query-result caching are different ideas.
+
+`clear()` detaches all managed entities. A later find can load another object. A new session also has a new context, so object reference equality is not a reliable cross-request identity test. Compare a carefully designed persistent identity instead.
+
+<JavaAdvancedLab chapter={13} id="identity" />
+
+### Memory and freshness
+
+The context retains managed objects and tracking state. Loading a million rows into one session can use substantial memory even if each row is small. For a large import, process bounded batches and flush/clear at deliberate boundaries. Clearing before flushing can discard work that has not yet been synchronized.
+
+Identity reuse also means another database transaction can change the row while our Java object retains the earlier value. A context is not a live subscription to database changes. `refresh()` can reload an appropriate managed object, subject to transaction visibility and locking rules. A new transaction/context is often the simpler boundary.
+
+**Check yourself:** first and second are the same Java reference in one context. Does that prove the database was never contacted twice anywhere in the application? No. It proves identity reuse in that context; other queries, sessions and refresh operations have their own work.

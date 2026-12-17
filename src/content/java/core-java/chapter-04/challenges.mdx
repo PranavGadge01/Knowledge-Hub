@@ -1,0 +1,164 @@
+import { PredictOutput } from '../../../../components/assessment/PredictOutput'
+import { challenges } from './assessment'
+
+The original prompts are shown below. Expanded answers were reconstructed and checked in isolated Java 17 fixtures.
+
+<h4 id="challenge-reference-assignment">Challenge 1 · Reference assignment</h4>
+
+~~~java
+Object a = new Object();
+Object b = a;
+a = null;
+System.out.println(b != null);
+~~~
+
+<PredictOutput challenge={challenges[0]} chapterId="java-core-04" />
+
+<h4 id="challenge-boxed-integers">Challenge 2 · Boxed integers</h4>
+
+~~~java
+Integer a = 10;
+Integer b = 10;
+System.out.println(a == b);
+~~~
+
+<PredictOutput challenge={challenges[1]} chapterId="java-core-04" />
+
+<h4 id="challenge-string-intern-pool">Challenge 3 · String intern pool</h4>
+
+~~~java
+String a = "Java";
+String b = new String("Java");
+System.out.println(a == b.intern());
+~~~
+
+<PredictOutput challenge={challenges[2]} chapterId="java-core-04" />
+
+<h4 id="challenge-compile-time-constant">Challenge 4 · Compile-time constant</h4>
+
+~~~java
+class A {
+    static { System.out.println("A"); }
+    static final int X = 10;
+}
+// Inside main:
+System.out.println(A.X);
+~~~
+
+<PredictOutput challenge={challenges[3]} chapterId="java-core-04" />
+
+<h4 id="challenge-array-creation">Challenge 5 · Array creation</h4>
+
+~~~java
+class A {
+    static { System.out.println("A"); }
+}
+// Inside main:
+A[] array = new A[3];
+System.out.println(array.length);
+~~~
+
+<PredictOutput challenge={challenges[4]} chapterId="java-core-04" />
+
+<h4 id="challenge-static-nested-class">Challenge 6 · Static nested class</h4>
+
+~~~java
+class Outer {
+    int x = 10;
+    static class Nested {
+        void show() {
+            System.out.println(x);
+        }
+    }
+}
+~~~
+
+<PredictOutput challenge={challenges[5]} chapterId="java-core-04" />
+
+<h4 id="challenge-qualified-this">Challenge 7 · Qualified this</h4>
+
+~~~java
+class Outer {
+    int x = 10;
+    class Inner {
+        int x = 20;
+        void show() {
+            System.out.println(Outer.this.x);
+        }
+    }
+}
+// Inside main:
+new Outer().new Inner().show();
+~~~
+
+<PredictOutput challenge={challenges[6]} chapterId="java-core-04" />
+
+<h4 id="challenge-captured-local-variable">Challenge 8 · Captured local variable</h4>
+
+~~~java
+void test() {
+    int x = 10;
+    x = 20;
+    class Local {
+        void show() {
+            System.out.println(x);
+        }
+    }
+}
+~~~
+
+<PredictOutput challenge={challenges[7]} chapterId="java-core-04" />
+
+<h4 id="challenge-static-method-in-inner-class">Challenge 9 · Static method in inner class</h4>
+
+~~~java
+class Outer {
+    class Inner {
+        static void show() {
+            System.out.println("Java");
+        }
+    }
+}
+// Inside main, Java 17:
+Outer.Inner.show();
+~~~
+
+<PredictOutput challenge={challenges[8]} chapterId="java-core-04" />
+
+<h4 id="challenge-initializer-order">Challenge 10 · Initializer order</h4>
+
+~~~java
+class A {
+    static { System.out.println("S"); }
+    { System.out.println("I"); }
+    A() { System.out.println("C"); }
+}
+// Inside main:
+new A();
+new A();
+~~~
+
+<PredictOutput challenge={challenges[9]} chapterId="java-core-04" />
+
+<h4 id="challenge-phantom-reference">Challenge 11 · Phantom reference</h4>
+
+~~~java
+Object obj = new Object();
+var queue = new java.lang.ref.ReferenceQueue<Object>();
+var ref = new java.lang.ref.PhantomReference<>(obj, queue);
+System.out.println(ref.get());
+~~~
+
+<PredictOutput challenge={challenges[10]} chapterId="java-core-04" />
+
+<h4 id="challenge-wildcard-imports">Challenge 12 · Wildcard imports</h4>
+
+~~~java
+import java.util.*;
+class Test {
+    ConcurrentHashMap<String, String> map;
+}
+~~~
+
+<PredictOutput challenge={challenges[11]} chapterId="java-core-04" />
+

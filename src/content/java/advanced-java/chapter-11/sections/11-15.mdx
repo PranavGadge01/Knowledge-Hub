@@ -1,0 +1,40 @@
+## One servlet, two simultaneous users
+
+Imagine a servlet has this instance field:
+
+~~~java
+private String currentName;
+
+protected void doGet(HttpServletRequest request, HttpServletResponse response)
+        throws IOException {
+    currentName = request.getParameter("name");
+    response.getWriter().println("Welcome " + currentName);
+}
+~~~
+
+Request A writes Asha. Before A prints, request B writes Ben into the same field. A can now print Ben. A response can disclose another user’s data even though each request contained correct input. This is the same shared-state problem as Chapter 9, now with an HTTP consequence.
+
+<JavaAdvancedLab chapter={11} id="shared-state" />
+
+The direct correction is to keep the current request’s data local:
+
+~~~java
+String currentName = request.getParameter("name");
+// Validate; then HTML-encode if writing it into HTML.
+~~~
+
+Each invocation has its own local variable. The String is immutable. A local reference to a shared mutable list would still refer to shared state, so locality of the reference alone is not a universal thread-safety proof.
+
+## Which fields are reasonable?
+
+Immutable configuration and thread-safe service references can be fields. A mutable current-user field, shared JDBC Connection, reusable request-specific StringBuilder or unprotected collection is dangerous. A DAO can be stateless while borrowing a connection for each operation; a service can define a transaction spanning several DAO calls.
+
+The source’s requestCount++ is a read-modify-write operation and can lose updates. AtomicLong handles an independent counter. It does not make an entire registration process atomic. Database constraints and transactions protect database invariants; Java synchronization protects only the relevant JVM state and does not coordinate separate application instances.
+
+Synchronizing the entire servlet service method serializes requests and can create severe contention. Prefer removing shared request state. Use explicit concurrency control only for an actual shared invariant. Session attributes can also be accessed by overlapping requests from one user; a session is not an automatic lock.
+
+## Connections have an owner and a boundary
+
+Borrow a JDBC Connection for a unit of work, perform operations, commit or roll back, and close the logical connection with try-with-resources. With a pool, close normally returns it to the pool. Do not retain a request-owned connection in a servlet field or assume Connection is safely shared between threads. Do not leak a connection when validation or output fails.
+
+**Interview corner:** can a servlet instance serve several users? Yes, concurrent calls are normal. Its request-local variables can remain independent while its instance fields are shared. Design with this distinction visible.

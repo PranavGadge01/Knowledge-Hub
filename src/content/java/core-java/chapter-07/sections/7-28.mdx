@@ -1,0 +1,251 @@
+Complete Collections Framework mental model Array-based structures
+
+ArrayList · Vector · ArrayDeque
+
+Indexed access, capacity, shifting, circular buffers
+
+Linked structures
+
+LinkedList
+
+Nodes, previous links, next links
+
+Hash-based structures
+
+HashMap · HashSet · LinkedHashMap
+
+Hashing, buckets, collisions, load factor
+
+Balanced search trees
+
+TreeMap · TreeSet
+
+Red-black trees, sorted order, range queries
+
+Heap-based structures
+
+PriorityQueue
+
+Complete binary tree, sift-up, sift-down
+
+Quick revision cheat sheet
+
+Concept Remember this
+
+Iterable Enables iterator-based traversal
+
+Collection Root interface for List, Set and Queue
+
+Collections Static utility class
+
+List Ordered sequence, allows duplicates
+
+ArrayList Resizable reference array
+
+Capacity Amount of available internal storage Concept Remember this
+
+Size Number of logical elements
+
+```java
+
+Amortized O(1)
+
+```
+
+Constant average operation cost across a sequence
+
+LinkedList Doubly linked nodes
+
+Vector Legacy synchronized resizable array
+
+Stack Legacy LIFO collection
+
+Set Unique elements
+
+HashSet Backed by HashMap
+
+LinkedHashSet Unique elements in insertion order
+
+TreeSet Sorted elements using a balanced tree
+
+Red-black tree Self-balancing binary search tree
+
+Queue Elements awaiting processing
+
+Deque Double-ended queue
+
+ArrayDeque Resizable circular-array deque
+
+PriorityQueue Heap-based priority retrieval
+
+Sift-up Restore heap ordering toward the root
+
+Sift-down Restore heap ordering toward the leaves
+
+Map Key-value associations
+
+HashMap Hash-table-based mapping
+
+Hash collision Different keys share a hash or bucket
+
+Hash spreading Mixes higher and lower hash bits
+
+Load factor Influences hash-table resize threshold
+
+Treeification Converts sufficiently crowded HashMap bins into trees
+
+```java
+
+equals()
+
+```
+
+Defines applicable object equality Concept Remember this
+
+```java
+
+hashCode()
+
+```
+
+Supplies hash information consistent with equality
+
+Mutable key Can invalidate lookup assumptions
+
+LinkedHashMap Insertion-order or access-order mapping
+
+LRU Least Recently Used eviction policy
+
+TreeMap Sorted keys using a red-black tree
+
+Hashtable Legacy synchronized hash table
+
+ConcurrentHashMap Concurrent shared-map implementation
+
+Iterator Forward traversal
+
+ListIterator Bidirectional list traversal
+
+Fail-fast Best-effort detection of invalid structural modification
+
+Comparable Natural ordering
+
+Comparator Independent ordering policy
+
+Stable sorting Preserves relative order of equivalent elements
+
+Unmodifiable view Blocks modifications through the view
+
+Snapshot Captures an independent element sequence
+
+CopyOnWriteArrayList Snapshot traversal with copy-on-write updates
+
+BlockingQueue Coordinates producers and consumers
+
+Important interview questions
+
+Tap each question to reveal its answer.
+
+1. What is the Java Collections Framework?
+
+2. What is the difference between Collection and Collections?
+
+3. Does Map extend Collection? 4. Why cannot ArrayList&lt;int&gt; be used in Java 17?
+
+5. What is the difference between an array and ArrayList?
+
+6. What is the difference between ArrayList size and capacity?
+
+7. What is the default capacity of ArrayList?
+
+8. How does ArrayList grow internally?
+
+9. Why is ArrayList append amortized O(1)?
+
+10. Why is ArrayList indexed access O(1)?
+
+11. How does LinkedList work internally?
+
+12. Is LinkedList insertion always O(1)?
+
+13. Why is repeated get(i) inefficient on LinkedList?
+
+14. What is the difference between ArrayList and Vector?
+
+15. Why prefer ArrayDeque to Stack?
+
+16. How does HashSet prevent duplicates?
+
+17. Does HashSet preserve insertion order?
+
+18. How does TreeSet maintain sorted elements?
+
+19. What happens when a TreeSet comparator returns zero?
+
+20. What is a red-black tree?
+
+21. What is the difference between Queue and Deque?
+
+22. What is the difference between poll() and remove()? 23. Can ArrayDeque store null?
+
+24. How does ArrayDeque work internally?
+
+25. How does PriorityQueue work internally?
+
+26. Is PriorityQueue iteration sorted?
+
+27. How can you create a max-priority queue for integers?
+
+28. How does HashMap calculate the bucket index?
+
+29. What is HashMap's default capacity and load factor?
+
+30. When does an ordinary default HashMap resize from 16 to 32?
+
+31. What is a hash collision?
+
+32. How does HashMap handle collisions?
+
+33. What are the HashMap treeification constants?
+
+34. Does a bucket always become a tree immediately when it reaches eight nodes?
+
+35. Does equal hashCode mean equal objects?
+
+36. Must equal objects have equal hash codes?
+
+37. Why are immutable keys useful in HashMap?
+
+38. Can HashMap contain null?
+
+39. What happens when a duplicate key is inserted into HashMap?
+
+40. What is LinkedHashMap? 41. What is an LRU cache?
+
+42. How does TreeMap differ from HashMap?
+
+43. How does ConcurrentHashMap differ from Hashtable?
+
+44. What is ConcurrentModificationException?
+
+45. Can ConcurrentModificationException occur in one thread?
+
+46. How can you safely remove elements while iterating?
+
+47. What is the difference between Iterator and ListIterator?
+
+48. What is the difference between Comparable and Comparator?
+
+49. Why should a comparator avoid integer subtraction?
+
+50. What is the difference between Arrays.asList() and ArrayList?
+
+51. What is the difference between unmodifiableList() and List.copyOf()?
+
+52. Are List.of() elements deeply immutable?
+
+53. How does CopyOnWriteArrayList iteration work?
+
+54. What is a weakly consistent iterator?
+
+55. What is a BlockingQueue?

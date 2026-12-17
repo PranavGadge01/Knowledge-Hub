@@ -1,0 +1,218 @@
+Your original PDF introduces Packages in Java on page 12 but moves directly into access specifiers without fully explaining packages.
+
+We will complete that missing section.
+
+#### 4.16.1 What is a package?
+
+A package is a namespace used to organize related Java types and avoid naming conflicts.
+
+Imagine a large application containing hundreds of classes.
+
+Without organization:
+
+~~~text
+Student.java
+Teacher.java
+StudentService.java
+StudentRepository.java
+PaymentService.java
+LoginService.java
+DatabaseConfig.java
+~~~
+
+As the application grows, locating classes and distinguishing their responsibilities becomes difficult.
+
+A package structure allows us to organize the application more meaningfully.
+
+<FileTree entries={['com.example.school/', '  model/', '    Student.java', '    Teacher.java', '  service/', '    StudentService.java', '    AttendanceService.java', '  repository/', '    StudentRepository.java', '  controller/', '    StudentController.java', '  config/', '    DatabaseConfig.java']} />
+
+This resembles the package organization commonly used in Spring Boot projects.
+
+#### 4.16.2 Why are packages useful?
+
+Packages help with:
+
+Namespace management and avoiding naming conflicts.
+
+Organizing related classes and interfaces.
+
+Package-level access control. Maintaining large applications.
+
+Structuring reusable libraries.
+
+For example, two packages can contain classes with the same simple name.
+
+~~~text
+com.school.model.Student
+
+com.external.api.Student
+~~~
+
+These are different fully qualified type names.
+
+#### 4.16.3 Built-in packages
+
+Java's standard library contains many packages.
+
+| Package | Purpose |
+| --- | --- |
+| `java.lang` | Fundamental classes such as Object, String and Math |
+| `java.util` | Collections, Scanner and general utilities |
+| `java.io` | Traditional input/output APIs |
+| `java.nio` | Buffers and newer I/O APIs |
+| `java.time` | Date and time |
+| `java.net` | Networking |
+| `java.sql` | JDBC database APIs |
+| `java.lang.ref` | Special reference types |
+| `java.lang.management` | JVM management and monitoring |
+
+The public types of `java.lang` are implicitly imported into ordinary compilation units.
+
+This is why we can use String without explicitly writing:
+
+~~~java
+import java.lang.String;
+~~~
+
+#### 4.16.4 Creating a user-defined package
+
+A named package is declared using the `package` keyword.
+
+~~~java
+package com.example.school.model;
+
+public class Student {
+
+}
+~~~
+
+The package declaration precedes import declarations and top-level type declarations, when present.
+
+### Complete multi-file package program
+
+Create the following directory structure:
+
+<FileTree entries={['SchoolProject/', '  src/', '    com/', '      example/', '        school/', '          model/', '            Student.java', '          app/', '            Main.java']} />
+
+Student.java
+
+~~~java
+package com.example.school.model;
+
+public class Student {
+
+    private final String name;
+
+    public Student(String name) {
+
+        this.name = name;
+    }
+
+    public String getName() {
+
+        return name;
+    }
+}
+~~~
+
+Main.java
+
+<Download id="school-packages" />
+
+~~~java filename=Main.java
+package com.example.school.app;
+
+import com.example.school.model.Student;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Student student = new Student("Amit");
+
+        System.out.println(student.getName());
+    }
+}
+~~~
+
+Compile from the `SchoolProject` directory:
+
+~~~bash
+javac --release 17 -d out src/com/example/school/model/Student.java src/com/example/school/app/Main.java
+~~~
+
+The `-d out` option directs the generated class files into an output directory.
+
+Expected generated structure:
+
+<FileTree entries={['out/', '  com/', '    example/', '      school/', '        model/', '          Student.class', '        app/', '          Main.class']} />
+
+Run the application:
+
+~~~bash
+java -cp out com.example.school.app.Main
+~~~
+
+Verified output:
+
+~~~text
+Amit
+~~~
+
+### Common mistake
+
+~~~bash
+java -cp out Main
+~~~
+
+This is incorrect for our example because the Main class belongs to a named package.
+
+Use its fully qualified name.
+
+#### 4.16.5 Do source folders have to match package names?
+
+Your original notes say that the package must match the folder structure.
+
+This is a useful convention and generally necessary for predictable source discovery in standard build tools.
+
+However, the package name is defined by its package declaration, not simply by the source file's physical directory.
+
+When explicitly supplied a source file, `javac` can compile it even if the source directory does not match its package structure. Using `-d` creates the appropriate output directory hierarchy.
+
+In professional projects, always follow the conventional package-directory mapping.
+
+#### 4.16.6 Default or unnamed package
+
+A Java file without a package declaration belongs to an unnamed package.
+
+<Download id="main-section-16" />
+
+~~~java filename=Main.java
+public class Main {
+
+    public static void main(String[] args) {
+
+        System.out.println("Hello");
+    }
+}
+~~~
+
+This is convenient for small learning examples.
+
+However, types in named packages cannot import types from an unnamed package. For larger projects, use named packages from the beginning.
+
+#### 4.16.7 Package naming convention
+
+Use lowercase package names, typically based on a reversed internet domain name controlled by your organization.
+
+Examples:
+
+~~~text
+com.example.school
+
+com.example.school.service
+
+com.example.school.repository
+~~~
+
+For a personal practice project, `com.example` is a conventional placeholder.

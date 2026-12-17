@@ -1,0 +1,255 @@
+An ordinary queue processes elements in arrival order.
+
+A PriorityQueue processes the next element according to its ordering priority.
+
+Consider a printing application with several jobs:
+
+Job Pages
+
+Assignment 20
+
+Resume 2
+
+Notes 50
+
+Form 1 If the scheduling policy favors shorter jobs, the one-page form should be processed first.
+
+A PriorityQueue can efficiently retrieve the next job according to that rule.
+
+#### 7.13.1 Min-heap behavior
+
+
+
+```java
+
+ import java.util.PriorityQueue;
+ public class PriorityDemo {
+ public static void main(String[] args) {
+
+```
+
+PriorityQueue&lt;Integer&gt; queue =
+
+```java
+
+ new PriorityQueue<>();
+ queue.offer(40);
+ queue.offer(10);
+ queue.offer(30);
+ queue.offer(20);
+ while (!queue.isEmpty()) {
+ System.out.println(queue.poll());
+ }
+ }
+ }
+
+```
+
+**Output:**
+
+10 20 30 40
+
+With natural integer ordering, PriorityQueue retrieves the smallest value first.
+
+#### 7.13.2 Internal binary heap
+
+
+
+A binary heap is a complete binary tree that satisfies a heap-order property.
+
+For a min-heap, each parent is no greater than either of its children. A heap need not be fully sorted.
+
+10
+
+20 15
+
+40 30 50 25
+
+Equivalent array representation
+
+10
+
+0 20
+
+1 15
+
+2 40
+
+3 30
+
+4 50
+
+5 25
+
+6
+
+The tree can be represented using an array without separate node links.
+
+For zero-based index i:
+
+The parent formula applies to non-root nodes.
+
+#### 7.13.3 Inserting into a min-heap
+
+
+
+Suppose the heap contains:
+
+[10, 20, 15, 40, 30]
+
+Insert 5 at the end. left child = 2i + 1
+
+right child = 2i + 2
+
+parent = ⌊ 2 i −1⌋ [10, 20, 15, 40, 30, 5]
+
+Compare it with its parent 15. Swap because 5 is smaller.
+
+[10, 20, 5, 40, 30, 15]
+
+Compare it with its new parent 10. Swap again.
+
+[5, 20, 10, 40, 30, 15]
+
+This process is called sift-up.
+
+When removing the root, the last element is moved to the root and sifted downward as necessary.
+
+Interactive PriorityQueue heap simulator
+
+Head / minimum 10 Size 7
+
+10
+
+20 15
+
+40 30 50 25
+
+Backing heap: [10, 20, 15, 40, 30, 50, 25] Value to insert
+
+5
+
+Offer Poll minimum Reset
+
+Min-heap initialized.
+
+Implements the basic binary min-heap algorithm. The exact internal ordering of equally prioritized elements is not guaranteed by Java.
+
+#### 7.13.4 Max-heap using Comparator
+
+
+
+PriorityQueue&lt;Integer&gt; queue =
+
+```java
+
+ new PriorityQueue<>(
+ Comparator.reverseOrder()
+ );
+ queue.offer(10);
+ queue.offer(40);
+ queue.offer(20);
+ System.out.println(queue.poll());
+
+```
+
+**Output:**
+
+40
+
+Instead of implementing a separate max-heap class, we provide the reversed ordering.
+
+#### 7.13.5 PriorityQueue with custom objects
+
+
+
+```java
+
+ import java.util.*;
+ public class PrintQueueDemo {
+ record PrintJob(
+
+```
+
+int id, String name, int pages
+
+```java
+
+ ) {}
+ public static void main(String[] args) {
+
+```
+
+Comparator&lt;PrintJob&gt; order =
+
+```java
+
+ Comparator.comparingInt(PrintJob::pages)
+ .thenComparingInt(PrintJob::id);
+
+```
+
+Queue&lt;PrintJob&gt; jobs =
+
+```java
+
+ new PriorityQueue<>(order);
+ jobs.offer(new PrintJob(1, "Assignment", 20));
+ jobs.offer(new PrintJob(2, "Resume", 2));
+ jobs.offer(new PrintJob(3, "Notes", 50));
+ jobs.offer(new PrintJob(4, "Form", 1));
+ while (!jobs.isEmpty()) {
+ PrintJob job = jobs.poll();
+ System.out.println(
+ job.name() + ": " + job.pages()
+ );
+ }
+ }
+ }
+
+```
+
+**Output:**
+
+Form: 1 Resume: 2 Assignment: 20 Notes: 50 The secondary ID comparison ensures deterministic ordering for equal page counts when IDs are unique.
+
+This example uses shortest-job-first scheduling. A real print shop might also require aging, customer deadlines or FIFO fairness to prevent large jobs from waiting indefinitely.
+
+#### 7.13.6 PriorityQueue important traps
+
+
+
+Iterating over a PriorityQueue does not guarantee sorted traversal. Repeated poll() calls retrieve elements according to priority.
+
+Null elements are prohibited.
+
+Equal-priority elements are not guaranteed FIFO order.
+
+Modifying an object's priority after insertion does not automatically reorder the heap. Remove and reinsert it, or use immutable priority information.
+
+PriorityQueue is not thread-safe.
+
+Operation Complexity
+
+```java
+
+offer() / add()
+            O(log n) heap adjustment; occasional storage expansion adds copying cost
+poll()
+            O(log n)
+peek()
+            O(1)
+contains()
+            O(n)
+remove(Object)
+            O(n)
+
+```
+
+These costs reflect PriorityQueue's documented heap-based implementation. [PriorityQueue (Java SE 17 &amp; JDK 17)]
+
+PART V — MAP INTERFACE
+
+## Interactive experiment
+
+<JavaNextLab chapter={7} id="priority-heap" />

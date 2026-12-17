@@ -1,0 +1,56 @@
+### One-page mental model
+
+Source code in `.java` files goes through the `javac` compiler and becomes JVM bytecode in `.class` files. The class loader makes definitions available, runtime memory holds data and metadata, the interpreter or JIT executes instructions, and garbage collection reclaims memory from unreachable data. The runtime relies on the operating system and CPU to carry out its work.
+
+<Diagram id="mental-model" />
+
+### Quick revision cheat sheet
+
+| Concept | Remember this |
+| --- | --- |
+| Java SE | Core Java platform. |
+| Jakarta EE | Enterprise Java specifications. |
+| Spring | Application development framework. |
+| JVM | Executes bytecode. |
+| JRE | Runtime environment. |
+| JDK | Java development toolkit. |
+| `javac` | Source-to-bytecode compiler. |
+| `java` | Application launcher. |
+| `javap` | Class-file inspection tool. |
+| Class loader | Loads class definitions. |
+| Verification | Checks bytecode constraints. |
+| Preparation | Prepares class-level storage. |
+| Resolution | Resolves symbolic references. |
+| Initialization | Executes relevant static initialization code. |
+| Heap | Objects and arrays. |
+| Stack | Method invocation frames. |
+| Metaspace | HotSpot class metadata storage. |
+| PC register | Per-thread instruction position. |
+| JIT | Runtime native compilation. |
+| GC | Reclaims unreachable objects. |
+| JNI | Java–native code interaction. |
+| JAR | Java archive. |
+| Classpath | Class and dependency lookup locations. |
+| WORA | Write Once, Run Anywhere. |
+
+### Rules worth revisiting
+
+- A platform-specific JVM runs portable bytecode that matches its supported class-file version.
+- A modern JDK contains a runtime and development tools. Its layout depends on the distribution.
+- Preparation assigns default values to ordinary static fields. Explicit static initializers run during initialization. Resolution can be lazy.
+- A live alias keeps its object reachable. Unreachable objects become eligible for garbage collection.
+- PATH helps the operating system find commands. CLASSPATH helps Java tools find classes and dependencies.
+- The conventional launcher takes a binary class name, such as `java Home`. The separate source-file launcher can take `java Home.java`.
+
+### Command patterns
+
+```bash
+javac --release 17 Home.java
+java Home
+javap -c Home
+javap -verbose Home
+jar --create --file hello.jar --main-class Home Home.class
+java -jar hello.jar
+```
+
+Use a JDK that supports the target release. For an executable JAR, check the manifest and use the project’s packaging strategy for dependencies.

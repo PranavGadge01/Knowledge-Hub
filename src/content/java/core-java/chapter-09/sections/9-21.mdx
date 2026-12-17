@@ -1,0 +1,85 @@
+In Chapter 7, we studied the Java Collections Framework, including thread-safe alternatives.
+
+We will now revisit those collections from a concurrent programming perspective.
+
+#### 9.21.1 Why ordinary collections are not enough
+
+If several threads simultaneously mutate an ordinary `ArrayList`, they can interfere with its backing array and logical size. An ordinary `HashMap` is also unsuitable for arbitrary unsynchronized concurrent updates.
+
+Java provides specialized implementations under java.util.concurrent.
+
+#### 9.21.2 ConcurrentHashMap
+
+ConcurrentHashMap supports concurrent lookup and updates.
+
+However, this remains a logical race: The read and write are separate operations.
+
+Correct:
+
+The applicable per-key update is coordinated atomically by ConcurrentHashMap.
+
+Complete concurrent word counter
+
+**Expected output:**
+
+Advanced frequency-counting pattern
+
+This combines a concurrent map with a high-contention statistical accumulator.
+
+It is useful when many workers increment counters for the same keys.
+
+Be aware that LongAdder.sum() is not an atomic snapshot of concurrent updates.
+
+#### 9.21.3 ConcurrentHashMap internals revisited
+
+Older Java versions used a segmented locking architecture.
+
+Modern OpenJDK implementations, including Java 17, use techniques including atomic operations, volatile access, coordination around occupied bins and cooperative table resizing.
+
+The map does not generally require one global exclusive lock for every retrieval or update.
+
+However, thread-safe map operations do not make mutable values stored inside the map automatically thread-safe.
+
+For example: The map insertion is coordinated. The subsequent ArrayList.add() is not automatically protected.
+
+Choose a suitable concurrent value structure or explicitly coordinate mutations.
+
+#### 9.21.4 CopyOnWriteArrayList
+
+This implementation is particularly useful when traversal is frequent and modifications are relatively rare.
+
+An existing iterator observes the backing-array snapshot captured when it was created.
+
+Later structural modifications publish another array state.
+
+This is useful for selected listener registries and read-mostly configurations.
+
+It can be inefficient for collections with frequent writes because modifications can require copying arrays.
+
+#### 9.21.5 Choosing a concurrent collection
+
+| Collection | Suitable purpose |
+| --- | --- |
+| ConcurrentHashMap | Concurrent key-value lookup and updates |
+| CopyOnWriteArrayList | Read-mostly list with snapshot traversal |
+| CopyOnWriteArraySet | Small read-mostly set |
+| ConcurrentLinkedQueue | Concurrent non-blocking FIFO queue |
+| ArrayBlockingQueue | Fixed-capacity blocking buffer |
+| LinkedBlockingQueue | Linked blocking buffer with optional capacity |
+| PriorityBlockingQueue | Concurrent priority-based processing |
+| SynchronousQueue | Direct handoff without element storage capacity |
+| ConcurrentSkipListMap | Concurrent sorted map |
+| ConcurrentSkipListSet | Concurrent sorted set |
+| ConcurrentLinkedDeque | Concurrent double-ended queue |
+
+The interactive selector maps application requirements to a suitable collection. For shared key-value updates, begin with `ConcurrentHashMap` and use atomic methods such as `merge()` or `compute()`; coordinate mutable values stored inside it separately.
+
+### Thread-safe vs atomic compound operations
+
+The most important lesson from concurrent collections is that individually thread-safe methods do not automatically make an arbitrary sequence of methods atomic.
+
+The application must still preserve its business invariants.
+
+<Download id="reconstructed-concurrency" />
+
+PART V — PROFESSIONAL CONCURRENT PROGRAMMING

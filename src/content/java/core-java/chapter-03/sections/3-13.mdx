@@ -1,0 +1,174 @@
+### polymorphism
+
+Your original notes contain an initial misunderstanding:
+
+Inheritance is not required for method overloading.
+
+Method overloading occurs when methods have the same name but distinct signatures, whether declared within one class or available through an inheritance hierarchy.
+
+### Why do we need overloading?
+
+Consider a calculator that supports different kinds of addition.
+
+Without overloading:
+
+~~~java
+addTwoIntegers();
+
+addThreeIntegers();
+
+addTwoDoubles();
+~~~
+
+With overloading, we can give all related operations the same meaningful name.
+
+### Complete program
+
+~~~java filename=OverloadingDemo.java
+class Calculator {
+
+    int add(int a, int b) {
+
+        return a + b;
+    }
+
+    int add(int a, int b, int c) {
+
+        return a + b + c;
+    }
+
+    double add(double a, double b) {
+
+        return a + b;
+    }
+}
+
+public class OverloadingDemo {
+
+    public static void main(String[] args) {
+
+        Calculator calc = new Calculator();
+
+        System.out.println(calc.add(10, 20));
+
+        System.out.println(calc.add(10, 20, 30));
+
+        System.out.println(calc.add(2.5, 3.5));
+    }
+}
+~~~
+
+<Download id="overloading-demo" />
+
+Output:
+
+~~~text
+30
+60
+6.0
+~~~
+
+### How does Java select a method?
+
+<OopFigure id="overloads" />
+
+The compiler examines the available method signatures, determines which are applicable and selects the most specific applicable method according to Java's overload-resolution rules.
+
+#### 3.13.1 Overloading through inheritance
+
+Overloading can also involve methods inherited from a superclass.
+
+~~~java filename=InheritedOverloadDemo.java
+class Parent {
+
+    void show(int number) {
+
+        System.out.println("Integer: " + number);
+    }
+}
+
+class Child extends Parent {
+
+    void show(String text) {
+
+        System.out.println("String: " + text);
+    }
+}
+public class InheritedOverloadDemo {
+
+    public static void main(String[] args) {
+
+        Child child = new Child();
+
+        child.show(100);
+
+        child.show("Java");
+    }
+}
+~~~
+
+<Download id="inherited-overload-demo" />
+
+Output:
+
+~~~text
+Integer: 100
+String: Java
+~~~
+
+The Child class has an inherited `show(int)` method and its own `show(String)` method.
+
+These are overloads, not overrides.
+
+#### 3.13.2 What can and cannot distinguish overloads?
+
+| Change | Valid overload? |
+| --- | --- |
+| Different number of parameters | Yes |
+| Different parameter types | Yes |
+| Different order of parameter types | Yes |
+| Different parameter names only | No |
+| Different return type only | No |
+| Different access modifier only | No |
+| Different static modifier only | No |
+| `int[]` vs `int...` alone | No |
+
+#### 3.13.3 Widening, boxing and varargs
+
+Consider the following overloads:
+
+~~~java
+static void show(long x) {
+    System.out.println("long");
+}
+
+static void show(Integer x) {
+    System.out.println("Integer");
+}
+
+static void show(int... x) {
+    System.out.println("varargs");
+}
+~~~
+
+Calling:
+
+~~~java
+show(10);
+~~~
+
+selects `show(long)`.
+
+Primitive widening makes this overload applicable in an earlier resolution phase than those requiring boxing or variable-arity invocation.
+
+A useful simplified model is:
+
+1. Consider fixed-arity methods using strict invocation conversions, including applicable widening.
+
+2. If no method is applicable, consider looser invocation conversions, including boxing and unboxing.
+
+3. If still necessary, consider variable-arity invocation.
+
+The compiler then selects the most specific applicable method within the successful phase, or reports ambiguity.
+
+Compare the [overload-resolution experiment in Chapter 2](/library/java/core-java/java-programming-fundamentals#section-2-13).

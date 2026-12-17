@@ -1,0 +1,43 @@
+## A form gives names to values
+
+~~~html
+<form action="students" method="post" accept-charset="UTF-8">
+  <input type="hidden" name="action" value="create">
+  <label>Name <input name="name" required></label>
+  <label>Email <input name="email" type="email" required></label>
+  <button type="submit">Register student</button>
+</form>
+~~~
+
+The name attribute is the parameter name sent to the server. An input’s id supports labels and DOM selection; it is not a substitute for name. The relative action resolves against the page URL. The project builds context-aware action URLs so deployment under a different context works.
+
+In doPost, choose request character decoding before reading parameters/body:
+
+~~~java
+request.setCharacterEncoding("UTF-8");
+String name = request.getParameter("name");
+String email = request.getParameter("email");
+~~~
+
+getParameter returns text or null if absent. Convert numeric IDs carefully and reject malformed or out-of-range values. getParameterValues reads repeated values such as selected course IDs. Never let a request choose an arbitrary SQL column or concatenate its values into a query.
+
+The source ProductServlet form has name and price fields for POST and id for GET. Its GET form closes at the top of 4(2).pdf page 14. That continuation has been rejoined. A student form follows the same transport model while our evolving application retains the Student/Department/Course/Enrollment domain.
+
+<JavaAdvancedLab chapter={11} id="form-data" />
+
+## Query parameters, form bodies and JSON are different
+
+For GET, a normal HTML form encodes successful fields in the query. For a default POST form, they are usually in an application/x-www-form-urlencoded body. Multipart form data is used for file upload workflows. A JSON body is a representation that needs deliberate JSON parsing; getParameter does not deserialize arbitrary JSON into fields.
+
+~~~http
+POST /student-app/students HTTP/1.1
+Content-Type: application/x-www-form-urlencoded; charset=UTF-8
+
+name=Asha+Rao&email=asha%40example.test
+~~~
+
+Use getReader for a character body or getInputStream for bytes, following API rules. Do not read the stream first and expect the container to recover already-consumed form content. Set request size limits and handle oversized input. The project accepts a small form representation and rejects unsupported content types rather than pretending all payloads are forms.
+
+<JavaAdvancedLab chapter={11} id="http-inspector" />
+
+**Common confusion:** POST is neither authentication nor encryption. Hidden inputs are user-controlled. Client validation can be bypassed. Server validation, authorization, CSRF defenses where ambient credentials are used, parameter binding and output encoding solve different problems.

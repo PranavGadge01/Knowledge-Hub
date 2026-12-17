@@ -1,0 +1,25 @@
+## From objects in memory to records that survive restart
+
+In Core Java, our student list could live in an ArrayList. That is useful while the program runs, but the list disappears when the process stops unless we deliberately save it. A text file can preserve information, yet the application must invent its own rules for finding a student, preventing duplicate IDs, connecting a student to a department, and safely handling two updates at once.
+
+A relational database gives the application a shared, durable place for structured records. Java still represents a learner as an object. The database represents that same learner as a row. SQL describes the work we want the database to do, and JDBC is the standard Java API through which our program sends that SQL and receives results.
+
+<Flow steps={['Student object in Java', 'JDBC API call', 'Database driver', 'MySQL database', 'Rows returned to Java']} />
+
+This flow is the learning path for the chapter. First we learn what a table is and why its rules matter. Next we send one SQL statement through JDBC, read its result, and map the row into a Student object. Then we add transactions, safe resource handling, pooling, and a small DAO/service design.
+
+<JavaAdvancedLab chapter={10} id="table-explorer" />
+
+The browser laboratories use invented data stored only in browser component state. They do not connect to a database, execute SQL, run Java, or save credentials. The real project under the examples folder is a separate Java program that connects to a MySQL database you configure on your own machine.
+
+### Chapter baseline
+
+The examples target Java 17, MySQL Server 8.4, MySQL Connector/J 26.10.0, Maven 3.9.x, and HikariCP 7.1.0 for the pooled version. The project pins these dependencies and compiles against the Java 17 API. The verification report distinguishes dependency resolution and isolated SQL tests from a live MySQL compatibility run. Check the current Connector/J compatibility documentation before using a different server or driver version.
+
+You should know classes, interfaces, exceptions, collections and try-with-resources from Core Java, plus basic SELECT, INSERT, UPDATE and DELETE. If a SQL idea is unfamiliar, the next sections refresh it before Java uses it.
+
+### Source note
+
+The original three-page PDF introduces JDBC as the intermediary between Java and databases, shows a Java/JDBC/driver/database diagram and names several java.sql types. Its recovered program opens a MySQL connection, creates a Statement, inserts into an employees table, selects rows and prints IDs. The example hard-codes root credentials, catches broadly around driver loading, uses fixed SQL, closes resources manually, and has no schema or transaction explanation. We preserve those ideas and show why a modern Student example should handle each point differently.
+
+The chapter also follows the supplied Advanced Java brief: database fundamentals, four historical driver types, CRUD, transactions, batch work, pooling, SQL injection, DAO design and one evolving Student Management System. The course syllabus begins from Core Java, OOP, collections, Java 8 features, exception handling and strings, then places Spring data-access topics later; this chapter supplies the JDBC and relational foundation those later topics assume.

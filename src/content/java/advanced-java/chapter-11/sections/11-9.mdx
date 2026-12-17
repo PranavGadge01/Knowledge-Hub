@@ -1,0 +1,60 @@
+## A URL pattern selects a servlet
+
+@WebServlet("/hello") maps an application-relative URL path. It does not include scheme, hostname, port or the deployment context path. These are distinct:
+
+~~~text
+Browser URL: http://localhost:8080/student-app/hello
+Context:     /student-app
+Mapping:     /hello
+Class:       edu.knowledgehub.web.HelloServlet
+~~~
+
+Mappings can be exact, path-based, extension-based or default. The container applies its defined matching rules: exact first, then longest path mapping, then extension mapping, then the default mapping. The special empty-string context-root mapping and default / mapping have distinct semantics; avoid treating / as a catch-all path prefix in your own routing logic.
+
+<JavaAdvancedLab chapter={11} id="servlet-mapping" />
+
+## Annotations and a deployment descriptor
+
+The source registers HelloServlet with three patterns and configuration:
+
+~~~java
+@WebServlet(
+    name = "HelloServlet",
+    urlPatterns = {"/hello", "/hi", "/greet"},
+    loadOnStartup = 1,
+    initParams = {
+        @WebInitParam(name = "email", value = "admin@example.test"),
+        @WebInitParam(name = "phone", value = "123-456-7890")
+    }
+)
+~~~
+
+Annotations keep a simple registration close to the class. WEB-INF/web.xml can express servlet declarations, mappings, initialization parameters, welcome files, session configuration and other deployment policies. It remains useful in modern applications; it is not restricted to legacy projects. Metadata-complete and descriptor/annotation precedence rules matter when combining them, so do not declare conflicting registrations casually.
+
+An equivalent descriptor fragment is:
+
+~~~xml
+<servlet>
+  <servlet-name>HelloServlet</servlet-name>
+  <servlet-class>edu.knowledgehub.web.HelloServlet</servlet-class>
+  <init-param>
+    <param-name>email</param-name>
+    <param-value>admin@example.test</param-value>
+  </init-param>
+  <load-on-startup>1</load-on-startup>
+</servlet>
+<servlet-mapping>
+  <servlet-name>HelloServlet</servlet-name>
+  <url-pattern>/hello</url-pattern>
+</servlet-mapping>
+~~~
+
+The source descriptor names web-app version 5.0; that was a historical Jakarta Servlet descriptor. Our complete project uses a descriptor aligned with Servlet 6.1. Do not change namespace/schema values independently of the target container and API baseline.
+
+## Configuration has a scope
+
+ServletConfig belongs to one servlet registration. Read an init-param using getServletConfig().getInitParameter("email"). ServletContext belongs to the application and can expose application-level init parameters and attributes. An init parameter is configuration text; an attribute can hold an object. Neither should become a shared “current user” variable.
+
+<JavaAdvancedLab chapter={11} id="init-config" />
+
+The source reads email during init and reuses it in doGet. This is appropriate for immutable configuration published by initialization. Do not put credentials in source-controlled annotations. Use isolated local environment/configuration and keep secret values out of response output and logs.

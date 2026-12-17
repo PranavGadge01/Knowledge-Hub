@@ -1,0 +1,84 @@
+TreeMap stores mappings in sorted key order.
+
+It is based on a red-black tree, like the structure we studied in TreeSet.
+
+```java
+import java.util.*;
+
+public class TreeMapDemo {
+    public static void main(String[] args) {
+        NavigableMap<Integer, String> students = new TreeMap<>();
+        students.put(103, "Rahul");
+        students.put(101, "Amit");
+        students.put(102, "Neha");
+        System.out.println(students);
+        System.out.println(students.firstEntry());
+        System.out.println(students.ceilingKey(102));
+        System.out.println(students.subMap(101, true, 103, false));
+    }
+}
+```
+
+Output:
+
+```text
+{101=Amit, 102=Neha, 103=Rahul}
+101=Amit
+102
+{101=Amit, 102=Neha}
+```
+
+#### Important `NavigableMap` methods
+
+| Method | Result or behavior |
+| --- | --- |
+| `firstKey()` / `lastKey()` | Minimum or maximum ordered key |
+| `firstEntry()` / `lastEntry()` | Mapping with the first or last key |
+| `lowerKey(k)` | Greatest key strictly below `k` |
+| `floorKey(k)` | Greatest key less than or equal to `k` |
+| `ceilingKey(k)` | Smallest key greater than or equal to `k` |
+| `higherKey(k)` | Smallest key strictly above `k` |
+| `subMap(...)` | View over a key range |
+| `headMap(...)` | View below an endpoint |
+| `tailMap(...)` | View above an endpoint |
+| `descendingMap()` | Reverse-order map view |
+| `pollFirstEntry()` | Removes and returns the first mapping |
+
+Range views can reflect changes in the original map and vice versa. They also enforce their applicable key boundaries.
+
+TreeMap guarantees logarithmic time for its basic key lookup, insertion and removal operations. Natural ordering rejects null keys; an explicit comparator may support them. Null values are permitted. [TreeMap (Java SE 17 &amp; JDK 17)]
+
+#### Real-world application: price range search
+
+```java
+NavigableMap<Integer, String> products = new TreeMap<>();
+products.put(100, "Notebook");
+products.put(250, "Calculator");
+products.put(500, "Backpack");
+products.put(750, "Headphones");
+System.out.println(products.subMap(200, true, 600, true));
+```
+
+Output:
+
+```text
+{250=Calculator, 500=Backpack}
+```
+
+This example assumes unique prices. If several products can share a price, store a collection of products for each price:
+
+```java
+NavigableMap<Integer, List<String>> products = new TreeMap<>();
+```
+
+#### HashMap vs LinkedHashMap vs TreeMap
+
+| Feature | `HashMap` | `LinkedHashMap` | `TreeMap` |
+| --- | --- | --- | --- |
+| Ordering | Unspecified | Insertion order or access order | Sorted keys |
+| Main structure | Hash table | Hash table plus linked entries | Red-black tree |
+| Basic key lookup | Expected `O(1)` | Expected `O(1)` | `O(log n)` |
+| Null keys | One | One | Depends on comparator; natural ordering rejects null |
+| Null values | Yes | Yes | Yes |
+| Range queries | No | No | Yes |
+| Thread-safe? | No | No | No |

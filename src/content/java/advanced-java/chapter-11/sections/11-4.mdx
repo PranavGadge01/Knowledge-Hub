@@ -1,0 +1,43 @@
+## Methods describe intent
+
+GET asks to retrieve a representation. POST submits content for processing under the target resource’s semantics; creation is one common use. PUT requests creation or replacement at a target URI. DELETE requests removal of the target’s current association. HEAD has GET-like semantics without response content. OPTIONS describes communication options. TRACE is a diagnostic loopback method and is commonly disabled by server policy.
+
+The source table labels methods as safe and idempotent. **Safe** means the intended semantics are read-only. Logging incidental to processing does not make an otherwise safe method a state-changing application operation. **Idempotent** means repeated identical requests have the same intended effect as one. It does not require identical response bytes or status codes.
+
+| Method | Safe by standard semantics? | Idempotent? | Typical HttpServlet callback |
+| --- | --- | --- | --- |
+| GET | Yes | Yes | doGet() |
+| HEAD | Yes | Yes | doHead() |
+| OPTIONS | Yes | Yes | doOptions() |
+| TRACE | Yes | Yes | doTrace() |
+| POST | No | Not guaranteed | doPost() |
+| PUT | No | Yes | doPut() |
+| DELETE | No | Yes | doDelete() |
+
+The source’s “Has Body?” column is an introductory simplification. Message content and method semantics must be considered separately; content on GET or DELETE has no generally defined semantics and can be rejected. HTML forms ordinarily submit GET or POST; PUT/DELETE examples need an HTTP client or JavaScript request, not a form method="PUT".
+
+<JavaAdvancedLab chapter={11} id="method-dispatch" />
+
+## Status codes are part of the API
+
+| Code | Use in our application |
+| --- | --- |
+| 200 OK | Student list or details returned. |
+| 201 Created | A resource was created; a Location header can identify it. |
+| 204 No Content | Operation succeeded and no response content is sent. |
+| 303 See Other | Ask the browser to retrieve another resource, useful after a form POST. |
+| 400 Bad Request | Missing or invalid input. |
+| 401 Unauthorized | Authentication is required; protocol rules include a challenge. |
+| 403 Forbidden | Request understood but not permitted. |
+| 404 Not Found | No matching resource is exposed. |
+| 405 Method Not Allowed | Resource does not support this method; Allow identifies supported methods. |
+| 409 Conflict | Request conflicts with current state, such as a unique email. |
+| 500 Internal Server Error | Unexpected server failure; details belong in logs. |
+
+Choosing 200 for every result forces clients to guess from text. Choosing 500 for validation errors blames the server for input that could be corrected. Match status to the actual outcome.
+
+<JavaAdvancedLab chapter={11} id="response-builder" />
+
+The source ProductServlet uses doGet, doPost, doPut and doDelete to illustrate dispatch. Its “Save to database logic here” comments are outlines, not implemented persistence. Our downloadable StudentWeb project supplies real DAO operations and validation. GET is read-only; insert, update and delete use POST form actions for a simple browser interface. An API can later give them resource-oriented PUT/DELETE routes.
+
+**Version addition:** Servlet 6.1 also provides doPatch for HTTP PATCH. PATCH requests describe partial changes and are not inherently safe or idempotent; the semantics of a particular patch format and operation matter. The original source table predates this addition. See the [Servlet 6.1 HttpServlet API](https://jakarta.ee/specifications/servlet/6.1/apidocs/jakarta.servlet/jakarta/servlet/http/HttpServlet.html).

@@ -1,0 +1,392 @@
+ArrayList is a resizable-array implementation of List.
+
+It is usually an excellent default when you need an ordinary mutable list.
+
+#### 7.5.1 Internal structure
+
+
+
+A simplified representation of OpenJDK's implementation is:
+
+```java
+
+ class SimpleArrayList<E> {
+ private Object[] elementData;
+ private int size;
+ // Operations
+ }
+
+```
+
+The actual OpenJDK class has additional state, inherited functionality and optimized methods.
+
+The backing array stores references to objects. Local variable
+
+list ArrayList object
+
+size = 3 elementData → Object[]
+
+ref A
+
+0 ref B
+
+1 ref C
+
+2 null
+
+3 null
+
+4
+
+String object Amit String object Neha String object Rahul
+
+Illustrative capacity = 5; logical size = 3.
+
+Notice that the backing array contains references, while the actual String objects exist separately in the logical heap model.
+
+#### 7.5.2 Size vs capacity
+
+
+
+These are two different concepts.
+
+ArrayList&lt;Integer&gt; list =
+
+```java
+
+ new ArrayList<>(10);
+
+```
+
+Immediately after construction:
+
+Size     = 0 Capacity = 10
+
+The list has space for ten references, but no actual list elements yet.
+
+Therefore:
+
+```java
+
+ list.set(5, 100);
+
+```
+
+throws IndexOutOfBoundsException.
+
+Having capacity for index 5 does not make that index part of the logical list.
+
+We must first add elements.
+
+#### 7.5.3 Default capacity and lazy allocation
+
+
+
+A commonly memorized interview answer is that ArrayList has a default initial capacity of 10.
+
+There is an important refinement.
+
+In OpenJDK 17:
+
+```java
+
+ ArrayList<Integer> list = new ArrayList<>();
+
+```
+
+initially uses a shared empty backing array. Ordinary first insertion expands it to capacity 10.
+
+An explicitly specified initial capacity behaves differently:
+
+```java
+
+ new ArrayList<Integer>(5);
+
+```
+
+This prepares backing storage for five references.
+
+These are implementation details rather than a requirement that every ArrayList implementation allocate storage in exactly the same way.
+
+#### 7.5.4 How capacity expansion works
+
+
+
+Suppose the backing array is full.
+
+Size = 10 Capacity = 10
+
+When we add the eleventh element, ArrayList needs more storage.
+
+The ordinary preferred growth in OpenJDK 17 is approximately:
+
+The required minimum capacity and array-size limits can alter this calculation.
+
+Typical single-element append progression: new capacity = old capacity + ⌊ 2 old capacity⌋ Element being added Resulting capacity
+
+1 10
+
+11 15
+
+16 22
+
+23 33
+
+34 49
+
+50 73
+
+The precise growth factor is not a public API guarantee. [jdk17/src/java.base/share/classes/java/util/ArrayList.java at master · openjdk/jdk17; ArrayList (Java SE 17 &amp; JDK 17)]
+
+Interactive ArrayList growth laboratory
+
+Size
+
+4 Capacity
+
+4 Copied references
+
+0
+
+Backing array
+
+10
+
+0 20
+
+1 30
+
+2 40
+
+3
+
+Integer to add
+
+50
+
+Append Remove first
+
+Clear Trim to size
+
+Initialized with explicit capacity 4.
+
+Reset laboratory Models the ordinary OpenJDK 17 growth rule for a small explicitly sized list. Copied references count capacity-changing copies only, not positional shifts.
+
+#### 7.5.5 What happens to the old array?
+
+
+
+After growth:
+
+1. A larger backing array is allocated.
+
+2. Existing element references are copied.
+
+3. ArrayList's internal reference is updated.
+
+4. The old array can become eligible for garbage collection.
+
+The referenced student objects, Strings or Integers do not need to be cloned merely because the backing array changes.
+
+Old capacity: 4
+
+10 20 30 40 Copy references
+
+10 20 30 40 50 —
+
+New capacity: 6 · Size: 5
+
+#### 7.5.6 Why appending is amortized O(1)
+
+
+
+A single append may require copying every existing reference when the array is full.
+
+That particular operation costs O(n).
+
+However, capacity grows geometrically, so many ordinary appends happen between expensive expansions.
+
+Over a long sequence of appends, the total work is linear in the number of appended elements under the usual model. Therefore, the average cost per operation across that sequence is amortized constant time.
+
+Amortized analysis is not the same as assuming every operation is fast, nor does it depend on randomly distributed inputs.
+
+#### 7.5.7 Inserting and removing in the middle
+
+
+
+Consider:
+
+```java
+
+ list.add(1, 99);
+
+```
+
+If the list contains:
+
+[10, 20, 30, 40]
+
+The resulting list is:
+
+[10, 99, 20, 30, 40]
+
+Elements at and after index 1 must be shifted to make room.
+
+Similarly:
+
+```java
+
+ list.remove(1);
+
+```
+
+Shifts subsequent references left.
+
+OpenJDK also clears the now-unused final reference slot, helping prevent unnecessary retention of removed objects.
+
+Interactive insertion and removal explorer
+
+Index 1
+
+1
+
+10
+
+0 20
+
+1 30
+
+2 40
+
+3
+
+Insert 99 Remove Reset Select an index and operation.
+
+#### 7.5.8 The remove() overloading trap
+
+
+
+This is an important coding question.
+
+List&lt;Integer&gt; numbers =
+
+```java
+
+ new ArrayList<>(List.of(10, 20, 30));
+ numbers.remove(1);
+
+```
+
+**Result:**
+
+[10, 30]
+
+Why?
+
+List has two different remove methods:
+
+```java
+
+ E remove(int index);
+ boolean remove(Object value);
+
+```
+
+The primitive argument 1 selects the index-based overload.
+
+To remove the value 20:
+
+```java
+
+ numbers.remove(Integer.valueOf(20));
+
+```
+
+This selects the Object-based overload.
+
+ArrayList method complexity
+
+Operation Time complexity
+
+```java
+
+get(index)
+            O(1)
+set(index, value)
+            O(1)
+
+```
+
+Append
+
+```java
+
+            Amortized O(1)
+
+```
+
+Append during expansion
+
+```java
+
+            O(n)
+
+```
+
+Operation Time complexity
+
+Insert at beginning
+
+```java
+
+            O(n)
+
+```
+
+Remove from beginning
+
+```java
+
+            O(n)
+
+```
+
+Remove last element
+
+```java
+
+            O(1)
+contains()
+            O(n)
+clear()
+            O(n) in ordinary OpenJDK implementation
+
+```
+
+Capacity management methods
+
+```java
+
+ ArrayList<String> names = new ArrayList<>();
+ names.ensureCapacity(1000);
+ // Add elements
+ names.trimToSize();
+ensureCapacity() can reduce repeated allocations when an approximate element
+
+```
+
+count is known.
+
+```java
+
+trimToSize() can reduce unused backing capacity.
+
+```
+
+Do not call trimToSize() repeatedly during growth, as doing so may create unnecessary copying.
+
+## Interactive experiment
+
+<JavaNextLab chapter={7} id="arraylist-growth" />
+
+<JavaNextLab chapter={7} id="list-shifts" />

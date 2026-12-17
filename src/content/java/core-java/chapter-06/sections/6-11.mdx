@@ -1,0 +1,105 @@
+This section connects exception handling with Chapter 3's runtime polymorphism.
+
+Consider:
+
+```java
+
+ class Parent {
+ void read() throws IOException {
+ }
+ }
+
+```
+
+A subclass overriding this method cannot declare a broader checked exception than the overridden method permits.
+
+#### 6.11.1 Valid overriding
+
+
+
+```java
+
+ class Child extends Parent {
+ @Override
+ void read() throws FileNotFoundException {
+ }
+ }
+
+```
+
+FileNotFoundException is narrower than IOException. The child can also declare the same checked exception:
+
+```java
+
+ @Override
+ void read() throws IOException {
+ }
+
+```
+
+Or remove the exception declaration entirely:
+
+```java
+
+ @Override
+ void read() {
+ }
+
+```
+
+#### 6.11.2 Invalid overriding
+
+
+
+```java
+
+ class Child extends Parent {
+ @Override
+ void read() throws Exception {
+ }
+ }
+
+```
+
+Exception is broader than IOException. This override violates the checked-exception contract.
+
+Why does this restriction exist?
+
+Suppose the caller has a Parent reference:
+
+```java
+
+ Parent reader = new Child();
+ try {
+ reader.read();
+ } catch (IOException e) {
+ // Handle the declared checked failure
+ }
+
+```
+
+The caller should be able to rely on the checked-exception contract of Parent.
+
+A subclass that introduced unrelated or broader checked exceptions would break that contract.
+
+Overriding rules
+
+Parent declares Child declares Valid?
+
+IOException IOException Yes
+
+IOException FileNotFoundException Yes
+
+IOException No checked exception Yes
+
+IOException Exception No
+
+IOException SQLException No
+
+No checked exception IOException No
+
+No checked exception RuntimeException Yes
+
+Unchecked exceptions are not subject to the same checked-exception declaration restriction.
+
+Constructors are not overridden, and overloading does not impose this particular overriding constraint.

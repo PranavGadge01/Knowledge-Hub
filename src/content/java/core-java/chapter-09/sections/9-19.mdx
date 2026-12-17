@@ -1,0 +1,132 @@
+## CompletableFuture and asynchronous programming
+
+JAVA 8 FEATURE · IMPORTANT FOR BACKEND DEVELOPMENT
+
+Future helps us obtain the result of an asynchronous task. But traditional Future makes it less convenient to compose dependent operations without explicitly blocking between each stage. CompletableFuture provides a richer abstraction for constructing asynchronous computation pipelines. It implements both Future and CompletionStage.
+
+#### 9.19.1 Concurrency vs asynchronous programming
+
+Asynchronous programming allows the caller to initiate an operation and continue without necessarily waiting for that operation to finish immediately.
+
+Concurrency concerns overlapping progress. Parallelism concerns simultaneous execution.
+
+They are related, but an asynchronous operation does not automatically mean that a new thread is created or that CPU work executes in parallel.
+
+#### 9.19.2 runAsync() and supplyAsync()
+
+Use `runAsync()` for work without a returned value, and `supplyAsync()` for work that returns a value:
+
+```java
+CompletableFuture<Void> refresh = CompletableFuture.runAsync(
+    () -> System.out.println("Refreshing cache")
+);
+
+CompletableFuture<Integer> total = CompletableFuture.supplyAsync(() -> 10 + 15);
+System.out.println(total.join()); // 25
+```
+
+By default, applicable asynchronous CompletableFuture operations ordinarily use the common ForkJoinPool, with a fallback when the common pool lacks sufficient parallelism. For application-specific workloads, provide a suitable executor explicitly.
+
+#### 9.19.3 thenApply() — transform a result
+
+`thenApply()` transforms a successful result, and each dependent stage receives the previous successful result.
+
+```text
+10 → thenApply(value * 2) → 20 → thenApply(value + 5) → 25
+```
+
+This resembles Function composition from Chapter 8.
+
+#### 9.19.4 thenAccept() and thenRun()
+
+thenAccept() consumes the previous result without returning another value.
+
+thenRun() performs an action without receiving the previous result.
+
+Both normally run only when the preceding stage completes successfully.
+
+#### 9.19.5 thenCompose() — dependent asynchronous operations
+
+Use `thenCompose()` when the next operation itself returns a `CompletionStage`; it flattens that result instead of producing a nested future.
+
+| Operation | Result shape |
+| --- | --- |
+| `thenApply(value -> nextStage(value))` | `CompletableFuture<CompletableFuture<T>>` when the function returns a future |
+| `thenCompose(value -> nextStage(value))` | `CompletableFuture<T>` |
+
+This is similar conceptually to the difference between map() and flatMap().
+
+#### 9.19.6 thenCombine() — independent results
+
+Suppose an invoice requires two independently computed values.
+
+| Independent calculation | Result |
+| --- | ---: |
+| Subtotal | 500 |
+| Delivery | 50 |
+| Combined total after thenCombine() | 550 |
+
+The combination runs when both required stages have completed successfully.
+
+Use the interactive CompletableFuture dependency lab to complete or fail the independent stages, select `thenCombine()` or `thenCompose()`, and observe the final dependent stage. The model tracks stage dependencies and success/failure propagation rather than actual scheduling or network calls.
+
+<JavaNextLab chapter={9} id="future-dependencies" />
+
+#### 9.19.7 allOf() and anyOf()
+
+allOf() creates a stage that completes after all supplied futures complete.
+
+It returns Void rather than a typed list of all results.
+
+To retrieve the individual results, access the original futures after successful aggregate completion.
+
+anyOf() completes with the result or failure of whichever supplied future completes first according to its completion behavior.
+
+anyOf() does not mean first successful result, and neither method automatically cancels every remaining task.
+
+#### 9.19.8 Exception handling
+
+| Method | Purpose | Result behavior |
+| --- | --- | --- |
+| `exceptionally()` | Provides recovery after exceptional completion. | Returns a replacement result when recovery succeeds. |
+| `handle()` | Processes successful and exceptional outcomes. | Returns a result based on either outcome. |
+| `whenComplete()` | Observes completion, typically for logging or cleanup. | Normally preserves the prior result or failure, but its action can itself fail. |
+
+The reconstructed source suite includes examples of these handlers. A fallback is useful only when its value is a legitimate application response. Do not silently convert payment failures, database errors or other essential operation failures into apparent successful results.
+
+#### 9.19.9 join() vs get()
+
+| `get()` | `join()` |
+| --- | --- |
+| Waits for completion when necessary. | Also waits for completion when necessary. |
+| Declares checked `InterruptedException` and `ExecutionException`. | Does not declare those checked exceptions. |
+| Supports a timed overload. | Has no corresponding timed overload. |
+| Wraps task failure in `ExecutionException`. | Commonly wraps task failure in `CompletionException`. |
+
+Calling `join()` immediately after every asynchronous operation may eliminate the opportunity to perform independent work concurrently.
+
+#### 9.19.10 Async vs non-async continuation methods
+
+The non-async continuation can execute in the completing thread or another thread allowed by the completion mechanism.
+
+It is not guaranteed to run on the original submitting thread.
+
+This schedules the continuation using the supplied executor.
+
+Adding Async to every stage does not automatically improve performance. It may introduce unnecessary task scheduling and coordination overhead.
+
+#### 9.19.11 Timeouts — Java 9
+
+The Java 9 method `orTimeout(timeout, unit)` can complete a future exceptionally with `TimeoutException` if it has not already completed. `completeOnTimeout(value, timeout, unit)` supplies a fallback completion when the timeout expires. Both methods operate on the CompletableFuture itself.
+
+Completing a CompletableFuture exceptionally due to a timeout does not necessarily stop its underlying network request or computation. `CompletableFuture.cancel(true)` also does not use interruption to control its underlying processing in the same way that some FutureTask-based futures do. Implement cancellation and deadlines at the actual resource-operation level where required.
+
+#### 9.19.12 Complete asynchronous invoice program
+
+The PDF export labels a complete example as AsyncInvoiceDemo.java, but its source and output are omitted. The downloadable reconstructed suite contains a separate CompletableFuture composition example, not the omitted invoice program.
+
+The visible lesson notes that amounts are represented in integer paise during calculation. Its final conversion to double is only for displaying small demonstration values; production currency formatting should use exact decimal or integer-based formatting with an explicit locale. The two calculations are simulated and do not contact external payment or delivery services.
+
+CompletableFuture's documented execution policies and completion contracts are important when designing these dependency chains. [CompletableFuture (Java SE 17 &amp; JDK 17)]
+
+<Download id="reconstructed-concurrency" />

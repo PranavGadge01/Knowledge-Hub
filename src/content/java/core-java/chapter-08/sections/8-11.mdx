@@ -1,0 +1,278 @@
+Collecting stream results
+
+Collectors is a utility class in java.util.stream that provides ready-made implementations of the Collector interface.
+
+It allows us to convert processed streams into lists, sets, maps, grouped records, statistical summaries and formatted strings.
+
+#### 8.11.1 Collectors.toList()
+
+```java
+List<String> collected = Stream.of("Java", "Spring", "MySQL")
+    .collect(Collectors.toList());
+```
+
+Result: [Java, Spring, MySQL]. Collectors.toList() does not guarantee a particular list implementation or mutability contract. If an ArrayList is specifically required:
+
+```java
+List<String> arrayList = Stream.of("Java", "Spring", "MySQL")
+    .collect(Collectors.toCollection(ArrayList::new));
+```
+
+Java 16 introduced the direct Stream.toList() method.
+
+```java
+List<String> unmodifiable = Stream.of("Java", "Spring").toList();
+```
+
+| Property | Collectors.toList() | Stream.toList() |
+| --- | --- | --- |
+| Introduced | Java 8 | Java 16 |
+| Mutability | Not guaranteed by the contract | Unmodifiable |
+| Typical OpenJDK result | Commonly mutable, but the API does not promise it | Unmodifiable |
+| Null elements | Accepted by ordinary implementations | Accepted |
+| Preferred when | Using Java 8 or composing collectors | A simple unmodifiable list result is wanted |
+
+Do not confuse Stream.toList() with List.of(), which rejects null elements.
+
+#### 8.11.2 Collectors.toSet()
+
+```java
+Set<Integer> numbers = Stream.of(10, 20, 10, 30)
+    .collect(Collectors.toSet());
+```
+
+The resulting set contains 10, 20 and 30, with no guaranteed iteration order. To preserve encounter order explicitly, collect into a LinkedHashSet:
+
+```java
+Set<Integer> ordered = Stream.of(10, 20, 10, 30)
+    .collect(Collectors.toCollection(LinkedHashSet::new));
+```
+
+The values iterate as [10, 20, 30].
+
+#### 8.11.3 Collectors.joining()
+
+Joining combines character sequences into one String.
+
+```java
+String text = Stream.of("Java", "Spring", "MySQL")
+    .collect(Collectors.joining(", "));
+String bracketed = Stream.of("Java", "Spring", "MySQL")
+    .collect(Collectors.joining(", ", "[", "]"));
+```
+
+Results: Java, Spring, MySQL and [Java, Spring, MySQL]. Joining is useful for human-readable summaries and formatted output, but it is not a substitute for a CSV or JSON serializer when escaping rules are required.
+
+#### 8.11.4 Collectors.toMap()
+
+Suppose each student has a unique ID. The record declaration below requires Java 16 or later; the collector itself is a Java 8 feature.
+
+```java
+record Student(int id, String name) {}
+
+List<Student> students = List.of(
+    new Student(101, "Amit"),
+    new Student(102, "Neha")
+);
+Map<Integer, String> namesById = students.stream()
+    .collect(Collectors.toMap(Student::id, Student::name));
+```
+
+Resulting mappings: 101 → Amit; 102 → Neha.
+
+Duplicate-key problem:
+
+```java
+Map<String, Integer> lengths = Stream.of("Java", "Java", "Spring")
+    .collect(Collectors.toMap(Function.identity(), String::length));
+```
+
+This throws IllegalStateException because the same map key occurs more than once and no merge policy was specified. Specify a merge function to retain the existing value:
+
+```java
+Map<String, Integer> retained = Stream.of("Java", "Java", "Spring")
+    .collect(Collectors.toMap(
+        Function.identity(), String::length,
+        (existing, incoming) -> existing));
+```
+
+You can also choose the resulting map implementation, for example LinkedHashMap::new:
+
+```java
+Map<String, Integer> ordered = Stream.of("Java", "Java", "Spring")
+    .collect(Collectors.toMap(
+        Function.identity(), String::length,
+        (existing, incoming) -> existing, LinkedHashMap::new));
+```
+
+Result: `{Java=4, Spring=6}`.
+
+#### 8.11.5 groupingBy() — group records by a property
+
+This is an important operation for analytics and backend development. Suppose a college contains these students:
+
+| Name | Department | Marks |
+| --- | --- | ---: |
+| Amit | IT | 85 |
+| Neha | CE | 90 |
+| Rahul | IT | 70 |
+| Priya | CE | 95 |
+| Arjun | IT | 80 |
+
+Group students by department:
+
+```java
+Map<String, List<Student>> grouped = students.stream()
+    .collect(Collectors.groupingBy(Student::department));
+```
+
+| Department | Students |
+| --- | --- |
+| IT | Amit (85), Rahul (70), Arjun (80) |
+| CE | Neha (90), Priya (95) |
+
+The map type is Map&lt;String, List&lt;Student&gt;&gt;; the classification function is Student::department.
+
+A downstream collector can store only a count or calculate an average instead of retaining every student:
+
+```java
+Map<String, Long> counts = students.stream().collect(
+    Collectors.groupingBy(Student::department, Collectors.counting()));
+Map<String, Double> averages = students.stream().collect(
+    Collectors.groupingBy(Student::department,
+        Collectors.averagingInt(Student::marks)));
+```
+
+Resulting mappings: counts IT → 3, CE → 2; averages IT → 78.333..., CE → 92.5. The downstream collector determines how elements within each group are accumulated.
+
+For multiple grouping levels, first classify by department, then partition each department by the score predicate:
+
+```java
+Map<String, Map<Boolean, List<Student>>> byDepartmentAndPass = students.stream()
+    .collect(Collectors.groupingBy(Student::department,
+        Collectors.partitioningBy(student -> student.marks() >= 75)));
+```
+
+This groups first by department and then by whether the student has at least 75 marks.
+
+#### 8.11.6 partitioningBy() — divide into two groups
+
+Unlike groupingBy(), which can produce many categories, partitioningBy() divides elements using a boolean Predicate.
+
+```java
+Map<Boolean, List<Integer>> partitions = Stream.of(25, 80, 35, 90, 60)
+    .collect(Collectors.partitioningBy(n -> n >= 40));
+```
+
+Resulting groups: true → [80, 90, 60]; false → [25, 35]. The returned map contains both boolean keys, even when one partition contains no elements.
+
+Interactive grouping and partitioning laboratory
+
+The lab lets you choose the classification method (groupingBy() or partitioningBy()) and downstream result (names, count, average or sum). The source records are grouped by department in the display: CE (Neha · 90, Priya · 95) and IT (Amit · 85, Rahul · 70, Arjun · 80). A readable groupingBy() example is:
+
+```java
+students.stream().collect(
+    Collectors.groupingBy(Student::department,
+        Collectors.mapping(Student::name, Collectors.toList())));
+```
+
+Empty averagingInt partitions return 0.0. The laboratory displays groups in a fixed order for readability; default collectors do not guarantee map iteration order.
+
+#### 8.11.7 Other important collectors
+
+| Collector | Result |
+| --- | --- |
+| counting() | Number of elements as Long |
+| summingInt() | Sum of mapped int values |
+| summingLong() | Sum of mapped long values |
+| averagingInt() | Average as Double |
+| summarizingInt() | Count, sum, minimum, maximum and average |
+| mapping() | Applies transformation before downstream collection |
+| reducing() | Performs a reduction as a collector |
+| collectingAndThen() | Applies a final transformation to a collected result |
+| groupingByConcurrent() | Concurrent grouping where applicable |
+| toUnmodifiableList() | Unmodifiable result list — Java 10 |
+
+#### 8.11.8 Complete runnable grouping program
+
+StudentCollectorsDemo.java — Java 17
+
+```java
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.stream.Collectors;
+
+public class StudentCollectorsDemo {
+    record Student(String name, String department, int marks) {}
+
+    public static void main(String[] args) {
+        List<Student> students = List.of(
+            new Student("Amit", "IT", 85),
+            new Student("Neha", "CE", 90),
+            new Student("Rahul", "IT", 70),
+            new Student("Priya", "CE", 95),
+            new Student("Arjun", "IT", 80)
+        );
+
+        Map<String, List<String>> names = students.stream().collect(
+            Collectors.groupingBy(
+                Student::department, TreeMap::new,
+                Collectors.mapping(Student::name, Collectors.toList())
+            )
+        );
+        Map<String, Long> counts = students.stream().collect(
+            Collectors.groupingBy(
+                Student::department, TreeMap::new, Collectors.counting()
+            )
+        );
+        Map<Boolean, Long> partitions = students.stream().collect(
+            Collectors.partitioningBy(
+                student -> student.marks() >= 75, Collectors.counting()
+            )
+        );
+
+        System.out.println(names);
+        System.out.println(counts);
+        System.out.println("At least 75: " + partitions.get(true));
+        System.out.println("Below 75: " + partitions.get(false));
+    }
+}
+```
+
+**Expected output:**
+
+```text
+{CE=[Neha, Priya], IT=[Amit, Rahul, Arjun]}
+{CE=2, IT=3}
+At least 75: 4
+Below 75: 1
+```
+
+TreeMap::new ensures sorted department keys.
+
+#### 8.11.9 How a Collector works internally
+
+A Collector can be understood through four primary functions and a set of characteristics. Its type parameters are T for the input element, A for the intermediate accumulation type, and R for the final result type.
+
+| Function | Role |
+| --- | --- |
+| Supplier | Creates the result container |
+| Accumulator | Adds each processed element |
+| Combiner | Combines partial accumulation results |
+| Finisher | Converts accumulated state into the final result |
+
+In an ordinary sequential evaluation, a combiner may not be needed. In parallel evaluation, separate partial accumulations can be created and combined. A collector can also declare characteristics such as IDENTITY_FINISH, UNORDERED and CONCURRENT.
+
+Example: manual mutable reduction
+
+```java
+ArrayList<String> result = Stream.of("Java", "Spring")
+    .collect(ArrayList::new, ArrayList::add, ArrayList::addAll);
+```
+
+This explicitly supplies the container factory, accumulation behavior and combining behavior. A complete Collector may additionally specify a separate finishing transformation. These mechanisms explain how the standard grouping and reduction collectors can be composed. [Collectors (Java SE 17 &amp; JDK 17); Collector (Java SE 17 &amp; JDK 17)]
+
+## Interactive experiment
+
+<JavaNextLab chapter={8} id="grouping-partitioning" />

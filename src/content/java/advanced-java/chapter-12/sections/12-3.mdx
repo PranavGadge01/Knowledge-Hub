@@ -1,0 +1,39 @@
+## Why are we not asked to log in on every page?
+
+HTTP treats requests as separate exchanges. A network connection is a transport channel, and browsers may open, reuse or close many channels during one visit. It is not a reliable user identity. A web application needs a way to connect later requests to earlier state. That job is **session tracking**.
+
+A **cookie** is a small value that a server asks a browser to store. A response contains `Set-Cookie`; later matching requests contain `Cookie`. The browser applies domain, path, lifetime and security rules. The cookie might store a harmless language preference, or an opaque identifier that lets the server locate a session. It should not contain a password.
+
+```http
+HTTP/1.1 200 OK
+Set-Cookie: theme=dark; Path=/student-mvc; Max-Age=604800; SameSite=Lax
+
+GET /student-mvc/app/dashboard HTTP/1.1
+Cookie: theme=dark; JSESSIONID=opaque-random-value
+```
+
+A **session cookie** has no persistent expiry instruction; browser session-restoration features can affect when it disappears. A **persistent cookie** has `Max-Age` or `Expires`. Java’s `Cookie` uses `setMaxAge(seconds)`: positive requests persistence, zero requests deletion, negative leaves it session-scoped. Delete with the same relevant name, path and domain that created it.
+
+```java
+Cookie theme = new Cookie("theme", "dark");
+theme.setPath(request.getContextPath());
+theme.setMaxAge(7 * 24 * 60 * 60);
+theme.setHttpOnly(true);
+theme.setSecure(request.isSecure());
+theme.setAttribute("SameSite", "Lax");
+response.addCookie(theme);
+```
+
+`HttpOnly` prevents normal script access through `document.cookie`; it does not prevent the browser sending the cookie with a request. `Secure` means send only over a secure channel; it does not encrypt the cookie by itself. `SameSite` restricts cross-site sending under browser rules; Lax, Strict and None have different navigation behavior. SameSite=None requires Secure in modern browsers. SameSite is an extra defense, not a replacement for CSRF protection. A host-only cookie (no Domain) is often the safer default. Cookie Path selects where the browser sends it; it is not a strong access-control boundary.
+
+<JavaAdvancedLab chapter={12} id="cookie-inspector" />
+
+### Preserve the handwritten URL example
+
+The original page shows a browser sending a name in a URL to a servlet. Reconstructed literally, `/hello?name=Ana` is an application query parameter. `request.getParameter("name")` reads `Ana`. A name in the URL is not a login session and does not prove identity. Encode individual query values, for example with `URLEncoder` for form-style query data, rather than joining unescaped user text into a URL.
+
+Servlet **URL rewriting** for sessions is more specific: `response.encodeURL(url)` may add a container session identifier, commonly a `;jsessionid=...` path parameter, when needed and enabled. Use `encodeRedirectURL` for redirects. Never append a session ID manually. IDs in URLs can reach history, logs, copied links and referrers; authenticated applications usually restrict session tracking to cookies. The project explicitly selects COOKIE tracking.
+
+A hidden form field carries a value only when that form is submitted. It can preserve a draft ID between steps, but an attacker can edit it. Recheck ownership on the server. Hidden fields do not follow ordinary links and do not make a value secret. A CSRF token is unpredictable server-checked data in a hidden field; its protection comes from the validation protocol, not its hidden appearance.
+
+<JavaAdvancedLab chapter={12} id="tracking-methods" />

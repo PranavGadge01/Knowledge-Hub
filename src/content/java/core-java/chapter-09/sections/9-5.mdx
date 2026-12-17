@@ -1,0 +1,123 @@
+| Method | Purpose |
+| --- | --- |
+| start() | Begins independent thread execution |
+| run() | Defines or invokes thread task behavior |
+| sleep(ms) | Temporarily pauses the calling thread |
+| join() | Waits for another thread to terminate |
+| interrupt() | Requests interruption |
+| isInterrupted() | Checks a thread's interrupt status |
+| Thread.interrupted() | Checks and clears the current thread's interrupt status |
+| isAlive() | Checks whether the thread has started and not yet terminated |
+| getState() | Obtains a snapshot of the thread's Java state |
+| currentThread() | Returns the currently executing Thread object |
+| getName() / setName() | Reads or assigns a thread name |
+| setDaemon() | Configures daemon status before starting |
+| yield() | Suggests that the scheduler may allow other threads to execute |
+
+#### 9.5.1 sleep()
+
+This attempts to pause the currently executing thread for approximately one second, subject to timer precision, scheduling and interruption.
+
+It is a static method.
+
+Even if invoked through a Thread variable, it pauses the calling thread rather than that variable's target thread.
+
+Does sleep() release a lock?
+
+No.
+
+If a thread calls sleep() while holding a synchronized monitor, it continues to own that monitor.
+
+Other threads trying to acquire the same monitor must still wait.
+
+Avoid sleeping or performing slow external operations while holding a shared lock unless that behavior is intentionally required.
+
+#### 9.5.2 join()
+
+join() allows one thread to wait for another thread to finish.
+
+The current thread waits. The target worker does not pause simply because another thread joins it.
+
+Start all workers before joining them when they should be able to make overlapping progress:
+
+| Pattern | Main-thread sequence | Effect |
+| --- | --- | --- |
+| Start and join individually | start A → join A → start B → join B | Waits for A before B starts; serializes their task execution. |
+| Start both, then join both | start A → start B → join A → join B | Both tasks can make overlapping progress; main continues after both joins. |
+
+This is an illustrative timeline, assuming the tasks can make overlapping progress.
+
+A timed join() does not prove that the worker terminated. Check isAlive() afterward if termination matters.
+
+#### 9.5.3 interrupt() — cooperative cancellation
+
+Interruption is a mechanism for requesting that a thread respond to cancellation or another control signal.
+
+It does not forcibly destroy a thread.
+
+If a thread is sleeping, joining or waiting in an interruptible operation, interruption can cause InterruptedException.
+
+Complete interruption example
+
+InterruptDemo.java
+
+**Expected output:**
+
+When sleep() throws InterruptedException, the thread's interrupt status is cleared.
+
+Restoring it with: allows surrounding code to observe that cancellation was requested.
+
+If a method can propagate InterruptedException, propagating it is often preferable to catching it unnecessarily.
+
+#### 9.5.4 CPU-bound cancellation
+
+A CPU-intensive task may not call any method that automatically throws InterruptedException.
+
+It should check the interruption status at appropriate points.
+
+The actual performWork() operation must also be designed to complete within a reasonable interval or cooperate with cancellation.
+
+#### 9.5.5 isInterrupted() vs interrupted()
+
+| Call | Method type | Status checked | Clears status? |
+| --- | --- | --- | --- |
+| thread.isInterrupted() | Instance | Specified thread | No |
+| Thread.interrupted() | Static | Current thread | Yes |
+
+#### 9.5.6 Daemon threads
+
+A daemon thread typically supports background activities that should not independently keep the JVM running.
+
+During ordinary JVM shutdown, remaining daemon threads do not keep the JVM alive once all started non-daemon threads have terminated.
+
+Do not use a daemon thread for essential work that must finish before the application exits.
+
+For example: Saving financial transactions.
+
+Writing the final database records.
+
+Completing mandatory audit logs.
+
+Persisting unsaved customer data.
+
+These operations require an explicit lifecycle and completion strategy.
+
+A daemon thread's finally block is not guaranteed to finish merely because it contains cleanup logic.
+
+#### 9.5.7 Uncaught exceptions in threads
+
+An exception thrown in a worker thread is not automatically caught by a try-catch block surrounding the main thread's start() invocation.
+
+The exception handler receives the uncaught failure for that thread.
+
+For tasks submitted to an ExecutorService, failures are often captured in a Future instead. We will examine this distinction later.
+
+Deprecated thread control methods
+
+Avoid:
+
+These legacy methods have unsafe behavior or serious coordination limitations. Use cooperative cancellation, proper locking and modern concurrency utilities instead.
+
+The Thread API documents interruption, priority, lifecycle and daemon behavior in detail. [Thread (Java SE 17 &amp; JDK 17)]
+
+PART II — SHARED MEMORY AND SYNCHRONIZATION

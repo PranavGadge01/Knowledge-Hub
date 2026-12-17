@@ -1,0 +1,293 @@
+Why buffering is needed
+
+Suppose we need to read a file containing one million bytes.
+
+If every application-level read request required a separate interaction with the operating system, the overhead could become substantial.
+
+A buffer groups data into larger chunks and serves smaller requests from memory.
+
+#### 6.21.1 Without vs with buffering
+
+
+
+Unbuffered conceptual model
+
+File Program
+
+Buffered conceptual model
+
+File Memory buffer Program
+
+Larger underlying reads; smaller requests served from memory.
+
+Real operating systems also cache and buffer I/O. The diagram illustrates the role of an additional Java-level buffer.
+
+#### 6.21.2 BufferedInputStream and BufferedOutputStream
+
+
+
+```java
+
+ import java.io.*;
+ import java.nio.file.*;
+ public class BufferedCopyDemo {
+ public static void main(String[] args)
+ throws IOException {
+ Path source = Path.of("source.bin");
+ Path destination = Path.of("copy.bin");
+ try (
+
+```
+
+BufferedInputStream input =
+
+```java
+
+ new BufferedInputStream(
+ Files.newInputStream(source)
+ );
+
+```
+
+BufferedOutputStream output =
+
+```java
+
+ new BufferedOutputStream(
+ Files.newOutputStream(destination)
+ )
+ ) {
+ input.transferTo(output);
+ }
+ }
+ }
+
+```
+
+The BufferedInputStream wraps an existing InputStream.
+
+The BufferedOutputStream wraps an existing OutputStream.
+
+This is an example of the decorator pattern: an object adds behavior around another compatible object.
+
+The benefits depend on access patterns. A buffer may provide limited additional improvement when an application already performs large block reads and writes.
+
+#### 6.21.3 BufferedReader
+
+
+
+BufferedReader is particularly convenient for reading text line by line.
+
+```java
+
+ import java.io.BufferedReader;
+ import java.io.IOException;
+ import java.nio.file.Files;
+ import java.nio.file.Path;
+ public class LineReaderDemo {
+ public static void main(String[] args)
+ throws IOException {
+ try (BufferedReader reader =
+ Files.newBufferedReader(
+ Path.of("students.txt")
+ )) {
+ String line;
+ int lineNumber = 1;
+ while ((line = reader.readLine()) != null) {
+ System.out.println(
+
+```
+
+lineNumber + ": " + line
+
+```java
+
+ );
+ lineNumber++;
+ }
+ }
+ }
+ }
+
+```
+
+Given students.txt:
+
+Amit Neha Rahul
+
+**Output:**
+
+1: Amit 2: Neha 3: Rahul
+
+```java
+
+readLine() returns a String without its line terminator. It returns null at the end of the
+
+```
+
+stream.
+
+An empty line returns an empty String, not null.
+
+#### 6.21.4 BufferedWriter
+
+
+
+```java
+
+ import java.io.BufferedWriter;
+ import java.io.IOException;
+ import java.nio.file.Files;
+ import java.nio.file.Path;
+ public class LineWriterDemo {
+ public static void main(String[] args)
+ throws IOException {
+ try (BufferedWriter writer =
+ Files.newBufferedWriter(
+ Path.of("students.txt")
+ )) {
+ writer.write("Amit");
+ writer.newLine();
+ writer.write("Neha");
+ writer.newLine();
+ writer.write("Rahul");
+ }
+ }
+ }
+newLine() writes the platform-specific line separator.
+
+```
+
+If you are writing a file format that requires LF specifically, write "\n" explicitly.
+
+#### 6.21.5 flush() vs close()
+
+
+
+This is another common interview topic.
+
+When output is buffered, a write() call may initially place data into a memory buffer rather than immediately forwarding all of it.
+
+Calling flush() asks the applicable stream or writer to pass buffered output downstream.
+
+Calling close() releases the associated resource and, for relevant buffered implementations, performs necessary flushing.
+
+```java
+
+flush()
+            close()
+
+```
+
+Pushes applicable buffered output downstream Releases resource
+
+Stream generally remains usable Stream is generally no longer usable
+
+Can be called during a session Usually called at the end of ownership
+
+Does not guarantee physical disk durability Also does not universally guarantee physical durability
+
+Interactive output buffer simulator
+
+Virtual buffered writer — UTF-16 units for illustration
+
+Text to write
+
+Java Java output buffer
+
+(empty)
+
+0 pending units Downstream output
+
+(empty)
+
+0 delivered units
+
+Writer open
+
+write() flush() close()
+
+Reset
+
+Educational 16-unit buffer. Actual Java buffering and forwarding strategies differ. Downstream output is not necessarily durable disk storage.
+
+#### 6.21.6 Scanner vs BufferedReader
+
+
+
+Both can be used to read text.
+
+```java
+
+ try (Scanner scanner =
+ new Scanner(Path.of("students.txt"))) {
+ while (scanner.hasNextLine()) {
+ System.out.println(scanner.nextLine());
+ }
+ }
+
+```
+
+Scanner provides convenient token parsing, including nextInt() and nextDouble().
+
+BufferedReader provides a simpler line-oriented interface and can avoid some parsing overhead when only textual lines are required.
+
+Scanner newline trap
+
+```java
+
+ int age = scanner.nextInt();
+ String name = scanner.nextLine();
+
+```
+
+After reading the number, nextLine() may consume the remaining part of that same line, potentially producing an empty String.
+
+For line-oriented input, a reliable alternative is:
+
+```java
+
+ int age = Integer.parseInt(
+ scanner.nextLine().strip()
+ );
+ String name = scanner.nextLine();
+
+```
+
+#### 6.21.7 PrintWriter and formatted output
+
+
+
+```java
+
+ import java.io.PrintWriter;
+ import java.nio.charset.StandardCharsets;
+ try (PrintWriter writer =
+ new PrintWriter(
+ "report.txt",
+
+```
+
+StandardCharsets.UTF_8
+
+```java
+
+ )) {
+ writer.println("STUDENT REPORT");
+ writer.printf("Marks: %d%n", 85);
+ if (writer.checkError()) {
+ throw new IllegalStateException(
+ "Report writing failed"
+ );
+ }
+ }
+
+```
+
+PrintWriter offers convenient print(), println() and printf() methods.
+
+However, it commonly records I/O failures internally rather than throwing IOException directly from its output methods. Use checkError() when appropriate. When direct propagation of writing and closing failures is important, BufferedWriter may be a better choice.
+
+## Interactive experiment
+
+<JavaNextLab chapter={6} id="output-buffer" />

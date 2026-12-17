@@ -1,0 +1,78 @@
+Use an OpenJDK 17 or 21 JDK for the practical examples. Java 17 is the chapter’s default compatibility target.
+
+### Step 1. Download a JDK
+
+Choose an installer or archive for your operating system and processor architecture. Source download references are [Eclipse Adoptium](https://adoptium.net/) and [Oracle Java Downloads](https://www.oracle.com/java/technologies/downloads/).
+
+### Step 2. Inspect the installation directory
+
+The exact directory layout depends on the distribution. The source illustrates a typical modern JDK:
+
+<FileTree entries={['jdk-21/','  bin/ · Java executable tools','  conf/ · Configuration files','  include/ · Native interface headers','  jmods/ · Java platform modules','  legal/ · License information','  lib/ · Runtime libraries and components']} />
+
+Inside `bin/` are executables such as `java`, `javac`, `jar`, and `javap`.
+
+### Step 3. Configure environment variables on Windows
+
+`JAVA_HOME` usually points to the root of the JDK installation. Maven, Gradle, and other development tools commonly check this variable when they locate Java. The source shows the following example. Substitute the actual directory on your system.
+
+~~~text
+JAVA_HOME = C:\Program Files\Java\jdk-21
+~~~
+
+Add the following as an entry in the Windows `Path` environment variable. This lets you run commands such as `java` and `javac` from another directory.
+
+~~~text
+%JAVA_HOME%\bin
+~~~
+
+<Diagram id="windows-env" />
+
+The configuration diagram is illustrative. Apply the changes and open a new terminal so it receives the updated environment.
+
+### Step 4. Verify installation
+
+In a new Command Prompt or PowerShell window, run:
+
+~~~powershell
+java -version
+javac -version
+~~~
+
+The source gives illustrative output. Real versions will show the installed release and patch number.
+
+~~~text
+> java -version
+openjdk version "21.0.x"
+
+> javac -version
+javac 21.0.x
+~~~
+
+If `java` works but `javac` does not, you may have installed a runtime by itself, or the system may resolve the two commands from different installations. Check the executable paths on Windows:
+
+~~~powershell
+where.exe java
+where.exe javac
+~~~
+
+### Step 5. Choose an IDE
+
+An **IDE** is an **Integrated Development Environment**. The original notes show IntelliJ IDEA, Eclipse IDE, and VS Code. They recommend IntelliJ IDEA for its Java and Maven workflows.
+
+<figure>
+  <img src="/assets/java/ide-intellij.webp" width="510" height="333" loading="lazy" alt="IntelliJ IDEA shows a project tree, a Java source editor, and the program's run output." />
+  <figcaption>IntelliJ IDEA</figcaption>
+</figure>
+
+<figure>
+  <img src="/assets/java/ide-eclipse.webp" width="510" height="414" loading="lazy" alt="Eclipse IDE shows Package Explorer, the Java source editor, an outline, and the console." />
+  <figcaption>Eclipse IDE</figcaption>
+</figure>
+
+<figure>
+  <img src="/assets/java/ide-vscode.webp" width="510" height="332" loading="lazy" alt="VS Code shows a Java HelloWorld program open in the source editor." />
+  <figcaption>VS Code</figcaption>
+</figure>
+
+Compile and run a few programs manually in the terminal first. That makes it easier to recognize what the IDE later does on your behalf.

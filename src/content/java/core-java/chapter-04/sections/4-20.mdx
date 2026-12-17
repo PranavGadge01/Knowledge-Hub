@@ -1,0 +1,252 @@
+A non-static member class is an inner class associated with an enclosing instance.
+
+~~~java
+class Outer {
+
+    class Inner {
+
+        void show() {
+
+            System.out.println("Inner class");
+        }
+    }
+}
+~~~
+
+To create an Inner instance from outside the outer class, an applicable enclosing instance is required.
+
+~~~java
+Outer outer = new Outer();
+
+Outer.Inner inner = outer.new Inner();
+
+inner.show();
+~~~
+
+Notice the difference from static nested class creation.
+
+#### 4.20.1 Complete member inner-class program
+
+InnerClassDemo.java
+
+<Download id="inner-class-demo" />
+
+~~~java filename=InnerClassDemo.java
+class Outer {
+
+    private int number = 100;
+
+    class Inner {
+
+        void show() {
+
+            System.out.println(number);
+        }
+
+        void update(int value) {
+            number = value;
+        }
+    }
+
+    int getNumber() {
+
+        return number;
+    }
+}
+
+public class InnerClassDemo {
+
+    public static void main(String[] args) {
+
+        Outer outer = new Outer();
+
+        Outer.Inner inner = outer.new Inner();
+
+        inner.show();
+
+        inner.update(500);
+
+        System.out.println(
+            outer.getNumber()
+        );
+    }
+}
+~~~
+
+Expected output:
+
+~~~text
+100
+500
+~~~
+
+The inner object accesses and modifies its enclosing Outer's private state.
+
+#### 4.20.2 Internal memory working
+
+<SourceFigure src="/assets/java/memory-and-types/page-101-figure-1.webp" description={"main frame; Heap; Outer object; outer; number = 100; Inner object; inner; Enclosing-instance link; Often compiler-generated"} width={951} height={604} />
+
+Compilers commonly represent the enclosing-instance relationship through a generated reference field and a constructor parameter.
+
+For the preceding example, the conceptual transformation resembles:
+
+~~~java
+class GeneratedInner {
+
+    private final Outer enclosing;
+
+    GeneratedInner(Outer enclosing) {
+
+        this.enclosing = enclosing;
+    }
+}
+~~~
+
+This is a simplified illustration, not the exact generated Java source.
+
+The actual compiler may use a synthetic field conventionally named something like
+
+`this$0` , and may optimize unnecessary enclosing-instance storage.
+
+Inspect the generated class using:
+
+~~~bash
+javap -p "Outer$Inner"
+~~~
+
+#### 4.20.3 Outer.this and variable shadowing
+
+Consider a situation where the outer class, inner class and a method's local variable all have the same name.
+
+~~~java
+class Outer {
+
+    int number = 10;
+
+    class Inner {
+
+        int number = 20;
+
+        void show() {
+
+            int number = 30;
+
+            System.out.println(number);
+
+            System.out.println(this.number);
+
+            System.out.println(Outer.this.number);
+        }
+    }
+}
+~~~
+
+Usage:
+
+~~~java
+Outer outer = new Outer();
+
+Outer.Inner inner = outer.new Inner();
+
+inner.show();
+~~~
+
+Expected output:
+
+~~~text
+30
+20
+10
+~~~
+
+| Expression | Refers to |
+| --- | --- |
+| `number` | Local variable |
+| `this.number` | Current Inner object's field |
+| `Outer.this.number` | Enclosing Outer object's field |
+
+This is called a qualified `this` expression.
+
+<JavaCoreLab id="enclosing" />
+
+#### 4.20.4 Your original `java1` and `temp.fun1()` program
+
+This example appears on page 8 of your PDF and is especially interesting because it demonstrates a Java-version-specific rule.
+
+Here is your original code, formatted without changing the class names or structure.
+
+java1.java
+
+<Download id="java1" />
+
+~~~java filename=java1.java
+public class java1 {
+
+    class temp {
+
+        static void fun1() {
+
+            System.out.println("b");
+        }
+    }
+
+    static void fun1() {
+
+        System.out.println("a");
+    }
+
+    public static void main(String[] args) {
+
+        fun1();
+
+        temp.fun1();
+
+        System.out.println(jav.var);
+    }
+}
+
+class jav {
+
+    static int var = 10;
+}
+~~~
+
+I compiled this original example using `javac --release 17` and executed it.
+
+Veri`fi`ed output `a` `b` `10`
+
+### Why does this program work?
+
+The `temp` class is a non-static member inner class.
+
+Before Java 16, inner classes were subject to strict restrictions on static member declarations. Ordinary static methods such as this were not allowed.
+
+Starting with Java 16, those restrictions were relaxed.
+
+Therefore, this original code is valid under Java 17. \[Chapter 8. Classes\]
+
+The following call:
+
+~~~java
+temp.fun1();
+~~~
+
+invokes a static method. It does not create a `temp` instance and does not require a
+
+`java1` instance.
+
+### One more detail about your class names
+
+The names `java1` , `temp` and `jav` are legal Java identifiers.
+
+However, professional Java naming conventions prefer:
+
+~~~text
+JavaDemo
+
+Temp
+
+Jav
+~~~
+
+Your code is preserved because understanding its actual behavior matters more than changing its names.

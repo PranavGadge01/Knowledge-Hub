@@ -1,0 +1,28 @@
+## Rebuild the complete mental model
+
+Given http://localhost:8080/student-app/students?id=101, identify scheme, host, port, context, servlet path and query. Explain why the query value is text and why it must be validated before use. Then trace connection establishment, request parsing, servlet mapping, service/DAO work and response rendering.
+
+The container calls init before serving requests. HttpServlet.service dispatches methods to callbacks. An instance is ordinarily reused, so current-request data belongs in local variables. Borrow JDBC connections for units of work and close them correctly. Set status, headers and charset before committing output. Encode values according to HTML/JSON context.
+
+## Questions to answer aloud
+
+1. Why does a Servlet not need main, and what program is already running?
+2. What is the difference between the /student-app context and /students mapping?
+3. Why can a GET be idempotent while two responses differ?
+4. Why is POST over plain HTTP insufficient for confidential data?
+5. Which object is shared if two requests enter the same servlet?
+6. Why does a local reference not make a shared mutable object safe?
+7. What can change after the response is committed?
+8. Why can Java code resume after forward while response generation has completed?
+9. Why does getParameter not parse a JSON body?
+10. Which problem will JSP solve without replacing JDBC?
+
+## A practical completion checklist
+
+Deploy the WAR, read a student, create one, search, update and delete it. Check empty/malformed input and a missing row. Observe request details in developer tools. Restart the server and confirm durable data remains. Run two concurrent requests without using a current-user servlet field. Verify that a failed database operation returns a neutral error and logs useful server detail.
+
+The Practice mode contains MCQs with explanations, scenario interviews, output/debugging challenges and assignments. The Revision mode condenses the chapter into an API and behavior checklist. Use the interactive laboratories to predict behavior before revealing or advancing state, then compare with the runnable project.
+
+## Continue to Chapter 12
+
+We have made our JDBC application accessible to a browser. We can now ask how to transfer request data between resources, preserve a login across requests, filter traffic, and keep HTML separate from Java control flow. Those questions lead naturally to RequestDispatcher, redirects, sessions, filters and JSP MVC.

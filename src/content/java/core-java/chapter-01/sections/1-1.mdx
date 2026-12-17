@@ -1,0 +1,15 @@
+Java is a high-level, general-purpose, class-based programming language designed for applications that run on different platforms with minimal platform-specific changes. Common uses include backend development, enterprise software, banking systems, distributed applications, and large web applications.
+
+### The problem before Java
+
+Traditional native compilation usually turns source code directly into machine instructions for a target operating system and processor architecture. For example, building a C++ application with a compiler targeting Windows produces an executable such as `Application.exe`. That binary ordinarily runs on compatible Windows hardware. Running the program on Linux or macOS typically requires building an executable for that target. The same source may compile for multiple targets if its dependencies and OS calls are portable.
+
+### Java's solution with bytecode and the JVM
+
+When `javac` compiles `Main.java`, it generates a class file containing **bytecode**, an intermediate representation with instructions understood by a compatible Java Virtual Machine (JVM). A Windows JVM, a Linux JVM, and a macOS JVM can load the same compatible `Main.class` and execute it on their respective operating system and CPU.
+
+<Diagram id="platform-comparison" />
+
+<Callout kind="important" title="Write Once, Run Anywhere (WORA)">
+  Java class files are designed to be portable. Each JVM implementation is built for its host platform. The application still needs a compatible runtime, its required libraries, and any native dependencies built for the target OS and architecture. Filesystem conventions and other platform-specific behavior can also affect the program.
+</Callout>

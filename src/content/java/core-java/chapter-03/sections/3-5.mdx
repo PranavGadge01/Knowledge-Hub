@@ -1,0 +1,126 @@
+`this` refers to the current object within an applicable instance context.
+
+Consider:
+
+~~~java
+class Student {
+
+    int rollNumber;
+
+    Student(int rollNumber) {
+
+        rollNumber = rollNumber;
+    }
+}
+~~~
+
+This constructor compiles, but it does not initialize the instance field as intended.
+
+Why?
+
+The parameter named `rollNumber` shadows the field with the same name.
+
+Both sides of the assignment refer to the parameter.
+
+Correct:
+
+~~~java
+Student(int rollNumber) {
+
+    this.rollNumber = rollNumber;
+}
+~~~
+
+<JavaOop id="this-shadowing" />
+
+The left side represents the current object's field. The right side represents the constructor argument.
+
+### Uses of this
+
+### 1. Refer to current instance fields
+
+~~~java
+this.name = name;
+~~~
+
+### 2. Invoke current object's methods
+
+~~~java
+void display() {
+
+    this.printDetails();
+}
+~~~
+
+Using `this` is optional here if the method can be resolved normally.
+
+### 3. Pass the current object to another method
+
+~~~java
+void register() {
+
+    Registry.register(this);
+}
+~~~
+
+The receiving method gets a copy of the current object's reference.
+
+### 4. Return the current object
+
+This supports fluent APIs and method chaining.
+
+~~~java
+class Student {
+
+    String name;
+    int rollNumber;
+
+    Student setName(String name) {
+
+        this.name = name;
+
+        return this;
+    }
+
+    Student setRollNumber(int rollNumber) {
+
+        this.rollNumber = rollNumber;
+
+        return this;
+    }
+}
+~~~
+
+Usage:
+
+~~~java
+Student student = new Student()
+    .setName("Amit")
+    .setRollNumber(101);
+~~~
+
+Both methods return the same Student object.
+
+We will encounter similar fluent APIs when configuring Spring Security.
+
+### 5. Invoke another constructor
+
+~~~java
+this(101, "Amit");
+~~~
+
+This is constructor chaining, covered in the next section.
+
+### Can we use this inside a static method?
+
+No, not as a reference to a current instance.
+
+A static method is class-associated and does not have an implicit current object.
+
+~~~java
+static void show() {
+
+    // System.out.println(this.name);
+    // Compilation error
+}
+~~~

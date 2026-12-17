@@ -1,0 +1,299 @@
+collections
+
+These concepts are often confused.
+
+#### 7.24.1 Mutable collection
+
+
+
+```java
+
+ List<String> names = new ArrayList<>();
+ names.add("Amit");
+ names.remove("Amit");
+
+```
+
+Both structural modification and element replacement are supported.
+
+#### 7.24.2 Fixed-size list — Arrays.asList()
+
+
+
+```java
+
+ String[] array = {"Amit", "Neha"};
+
+```
+
+List&lt;String&gt; names =
+
+```java
+
+ Arrays.asList(array);
+ names.set(0, "Rahul");
+ System.out.println(array[0]);
+
+```
+
+**Output:**
+
+Rahul
+
+The returned list is backed by the original array.
+
+Changing an element through one changes what is observed through the other.
+
+But:
+
+```java
+
+ names.add("Priya");
+
+```
+
+throws UnsupportedOperationException.
+
+The list's size cannot grow.
+
+#### 7.24.3 Unmodifiable view
+
+
+
+```java
+
+ List<String> original = new ArrayList<>();
+ original.add("Amit");
+
+```
+
+List&lt;String&gt; view =
+
+```java
+
+ Collections.unmodifiableList(original);
+ original.add("Neha");
+ System.out.println(view);
+
+```
+
+**Output:**
+
+[Amit, Neha]
+
+The view does not permit modification through its own interface, but it reflects changes made through the backing list.
+
+#### 7.24.4 Unmodifiable snapshot — List.copyOf()
+
+
+
+```java
+
+ List<String> original = new ArrayList<>();
+ original.add("Amit");
+
+```
+
+List&lt;String&gt; snapshot =
+
+```java
+
+ List.copyOf(original);
+ original.add("Neha");
+ System.out.println(snapshot);
+
+```
+
+**Output:**
+
+[Amit]
+
+List.copyOf() returns an unmodifiable list whose element sequence is not affected by later structural modifications of the original collection.
+
+It is a shallow snapshot of element references, not necessarily a deep copy of the objects.
+
+Interactive view vs snapshot experiment
+
+Original mutable list
+
+Amit
+
+```java
+
+  Collections.unmodifiableList(original)
+
+```
+
+Amit
+
+```java
+
+  List.copyOf(original)
+
+```
+
+Amit
+
+Neha Add to original Take new snapshot Clear original
+
+Notice that the view changes with the original, while an existing snapshot retains its previous element sequence.
+
+#### 7.24.5 Collection factory methods
+
+
+
+Introduced in Java 9:
+
+List&lt;String&gt; names =
+
+```java
+
+ List.of("Amit", "Neha");
+
+```
+
+Set&lt;Integer&gt; numbers =
+
+```java
+
+ Set.of(10, 20, 30);
+
+```
+
+Map&lt;Integer, String&gt; students =
+
+```java
+
+ Map.of(
+
+```
+
+101, "Amit", 102, "Neha"
+
+```java
+
+ );
+
+```
+
+These methods create unmodifiable collections.
+
+Important restrictions:
+
+```java
+
+ List.of("Java", null); // NullPointerException
+ Set.of(10, 10);        // IllegalArgumentException
+ Map.of(1, "A", 1, "B"); // IllegalArgumentException
+
+```
+
+Map.of() prohibits duplicate keys and null keys or values. Set.of() rejects duplicate elements and null. List.of() permits duplicates but not null.
+
+Do not rely on iteration order for Set.of() or Map.of().
+
+#### 7.24.6 Deep immutability trap
+
+
+
+List&lt;StringBuilder&gt; builders =
+
+```java
+
+ List.of(new StringBuilder("Java"));
+ builders.get(0).append(" Rocks");
+ System.out.println(builders.get(0));
+
+```
+
+**Output:**
+
+Java Rocks
+
+Although the list is unmodifiable, its element remains mutable.
+
+The list prevents replacing or adding elements. It does not magically make every referenced object immutable.
+
+#### 7.24.7 Complete comparison
+
+
+
+Collection creation Add/remov e Replace existing Reflects backing changes
+
+```java
+
+new ArrayList<>()
+
+```
+
+Yes Yes Not a view by default
+
+```java
+
+Arrays.asList(array)
+
+```
+
+No Yes Yes
+
+```java
+
+Collections.unmodifiableList(li
+st)
+
+```
+
+No No Yes
+
+```java
+
+List.of(...)
+
+```
+
+No No No backing mutable list
+
+```java
+
+List.copyOf(list)
+
+```
+
+No No Not later structural changes
+
+```java
+
+Also remember that subList() normally creates a backed range view:
+
+```
+
+List&lt;Integer&gt; numbers =
+
+```java
+
+ new ArrayList<>(List.of(10, 20, 30, 40));
+ List<Integer> range = numbers.subList(1, 3);
+ range.clear();
+ System.out.println(numbers);
+
+```
+
+**Output:**
+
+[10, 40]
+
+For an independent range, use:
+
+List&lt;Integer&gt; copy =
+
+```java
+
+ new ArrayList<>(numbers.subList(0, 1));
+
+```
+
+Structural modifications of the backing list outside the sublist can invalidate the view.
+
+## Interactive experiment
+
+<JavaNextLab chapter={7} id="view-vs-snapshot" />

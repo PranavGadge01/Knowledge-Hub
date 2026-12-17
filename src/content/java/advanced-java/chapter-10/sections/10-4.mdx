@@ -1,0 +1,93 @@
+## 10.4 · Connections, statements and parameters
+
+### Open one connection
+
+A Connection represents a session between a Java application and a database. It lets the application create statements, manage transactions and inspect metadata. Creating a physical network connection is relatively expensive, which is why later we will reuse connections through a pool.
+
+~~~java
+Connection connection = DriverManager.getConnection(url, username, password);
+~~~
+
+The URL selects the driver and database location. The other two arguments identify the database account. getConnection returns a Connection contract or throws SQLException if the driver cannot connect, authentication fails, the host is unreachable, or the server rejects the request.
+
+<JavaAdvancedLab chapter={10} id="connection-lifecycle" />
+
+### A Statement is the first tool
+
+A Statement can execute a fixed SQL string. For example:
+
+~~~java
+try (Statement statement = connection.createStatement()) {
+    int changed = statement.executeUpdate(
+        "UPDATE students SET name = 'Asha Rao' WHERE id = 7");
+}
+~~~
+
+executeUpdate is used for INSERT, UPDATE, DELETE and SQL statements that return no result set, such as CREATE TABLE. It returns an affected-row count for row-changing statements or 0 for a statement that returns nothing. Exact matched-versus-changed row semantics can depend on the database/driver configuration. Do not concatenate untrusted input into its SQL string.
+
+### PreparedStatement separates code and values
+
+Suppose the user chooses the student's ID. A safe query uses a placeholder:
+
+~~~java
+String sql = "SELECT id, name, email, department_id FROM students WHERE id = ?";
+try (PreparedStatement statement = connection.prepareStatement(sql)) {
+    statement.setLong(1, studentId);
+    try (ResultSet rows = statement.executeQuery()) {
+        while (rows.next()) {
+            System.out.println(rows.getString("name"));
+        }
+    }
+}
+~~~
+
+The question mark marks a value slot. setLong(1, studentId) fills the first slot; JDBC parameter positions start at 1. The value stays a value, even if it contains quote marks or SQL-looking text. A prepared statement therefore protects parameter values from being interpreted as SQL syntax.
+
+The database or driver may prepare and cache a statement differently depending on the driver, server and configuration. The main security benefit does not depend on claiming that every driver always creates a server-side prepared object: SQL code and bound values are kept separate by the JDBC API contract.
+
+Placeholders represent values, not table names, column names, sort direction, or arbitrary SQL fragments. If a user selects a sort column, map a small allow-listed choice to a known SQL fragment; never paste unchecked input into the SQL structure.
+
+<JavaAdvancedLab chapter={10} id="statement-comparison" />
+<JavaAdvancedLab chapter={10} id="parameter-binding" />
+
+### execute, executeQuery and executeUpdate
+
+| Method | Use it when | What Java receives |
+| --- | --- | --- |
+| executeQuery() | A query returns rows, usually SELECT. | A ResultSet. |
+| executeUpdate() | The command changes rows or schema. | An affected-row count. |
+| execute() | The result shape is not known in advance or may vary. | A boolean telling whether the first result is a ResultSet; inspect getResultSet() or getUpdateCount() and advance as needed. |
+
+Use the narrowest method that matches the statement. A SELECT executed with executeUpdate is a category error; so is trying to read an INSERT result with executeQuery unless the API/driver explicitly supports a returned result shape.
+
+### CallableStatement
+
+CallableStatement invokes a stored procedure or function using JDBC's call syntax. Stored routines can be useful when a database-side operation is shared by multiple applications or must run near the data. They are database-specific in creation syntax, privileges and behavior, so keep the routine contract explicit and bind input/output parameters instead of constructing call text from user input.
+
+~~~java
+try (CallableStatement call = connection.prepareCall("{call count_students(?)}")) {
+    call.registerOutParameter(1, Types.INTEGER);
+    call.execute();
+    int count = call.getInt(1);
+}
+~~~
+
+This snippet assumes the database defines a compatible procedure with one OUT parameter. The example is about the Java API shape; it is not a portable MySQL routine definition.
+
+### Why SQL injection happens
+
+An unsafe statement joins code and user text into one string. If the input includes quote marks and SQL operators, it can change what the database parses. PreparedStatement parameter binding keeps the input in a value slot. It does not make every possible SQL construction safe: identifiers and operators cannot be bound as values, so those must come from trusted program choices. Also validate business rules, use least-privilege database accounts, and do not expose raw SQL errors to end users.
+
+The original PDF's Statement example inserts fixed values, so it demonstrates a one-off insert but not safe user-driven CRUD. The complete project uses PreparedStatement for every user-supplied value.
+
+Official references: [PreparedStatement](https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/PreparedStatement.html), [Statement](https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/Statement.html), and the [OWASP SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html).
+
+### First complete program before the final architecture
+
+The downloadable project's FirstJdbcQuery.java combines just the concepts taught so far: environment configuration, DriverManager, a prepared SELECT, one bound ID and a ResultSet. It deliberately leaves the pool and DAO out so the basic path stays visible. After running schema.sql and setting the environment, invoke:
+
+~~~bash
+mvn exec:java -Dexec.mainClass=edu.knowledgehub.jdbc.FirstJdbcQuery -Dexec.args=1
+~~~
+
+With unchanged seed rows, the expected output is 1 · Asha Rao · asha@example.edu. An unknown ID produces a clear no-match line. This expected MySQL output is separate from the compilation and isolated SQL-test evidence. Read FirstJdbcQuery before the final Main class; then notice how the final application moves connection configuration, SQL mapping and input rules into small classes with named responsibilities.

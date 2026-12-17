@@ -1,0 +1,169 @@
+### What is StringBuilder?
+
+StringBuilder is a mutable sequence of characters.
+
+Unlike String, it allows its contents to be changed without replacing the builder object for each modification.
+
+~~~java
+StringBuilder builder =
+    new StringBuilder("Java");
+
+builder.append(" Programming");
+
+System.out.println(builder);
+~~~
+
+Output:
+
+~~~text
+Java Programming
+~~~
+
+#### 5.8.1 Internal working
+
+A StringBuilder maintains internal storage, the current length and a capacity.
+
+The capacity represents how many code units the builder can accommodate without needing additional capacity expansion under its API model.
+
+~~~java
+StringBuilder builder = new StringBuilder();
+
+System.out.println(builder.length());
+
+System.out.println(builder.capacity());
+~~~
+
+Output:
+
+~~~text
+0
+16
+~~~
+
+The ordinary no-argument constructor begins with an initial capacity of 16.
+
+~~~java
+builder.append("Java");
+~~~
+
+Now:
+
+~~~text
+Length:   4
+Capacity: 16
+~~~
+
+<SourceFigure src="/assets/java/memory-and-types/page-190-figure-1.webp" description={"Length = 4; J; a; v; a; Capacity = 16 code units"} width={951} height={272} />
+
+If the current capacity becomes insufficient, the internal storage can expand.
+
+A common growth rule, ignoring implementation limits, is approximately:
+
+newCapacity = max(minimumRequired, 2 × oldCapacity + 2)
+
+For example, appending 17 ASCII characters to a fresh builder with capacity 16 produced a capacity of 34 in my test.
+
+<JavaCoreLab id="builder" />
+
+Notice that clearing the builder does not necessarily reduce its capacity.
+
+The underlying storage can remain available for reuse.
+
+#### 5.8.3 Important StringBuilder methods
+
+Assume each example begins with a builder containing `"Java"` .
+
+| Operation | Resulting contents |
+| --- | --- |
+| `append(" Core")` | Java Core |
+| `insert(0, "Core ")` | Core Java |
+| `delete(1, 3)` | Ja |
+| `deleteCharAt(0)` | ava |
+| `replace(0, 4, "Python")` | Python |
+| `reverse()` | avaJ |
+| `setCharAt(0, 'L')` | Lava |
+| `setLength(0)` | Empty text |
+
+Other useful methods include `ensureCapacity()` , `trimToSize()` , `length()` ,
+
+`capacity()` , `substring()` and `toString()` .
+
+### Complete runnable example
+
+BuilderDemo.java
+
+<Download id="builder-demo" />
+
+~~~java filename=BuilderDemo.java
+public class BuilderDemo {
+
+    public static void main(String[] args) {
+
+        StringBuilder builder =
+            new StringBuilder();
+
+        builder.append("Java");
+
+        builder.append(" Programming");
+        builder.insert(0, "Core ");
+
+        System.out.println(builder);
+
+        String result = builder.toString();
+
+        builder.setLength(0);
+
+        System.out.println(result);
+
+        System.out.println(builder.length());
+    }
+}
+~~~
+
+Output:
+
+~~~text
+Core Java Programming
+Core Java Programming
+0
+~~~
+
+Converting the builder into a String produces an immutable textual result. Later modifications of the builder do not alter that result.
+
+#### 5.8.4 StringBuilder equality trap
+
+~~~java
+StringBuilder a = new StringBuilder("Java");
+
+StringBuilder b = new StringBuilder("Java");
+
+System.out.println(a.equals(b));
+~~~
+
+Output:
+
+~~~text
+false
+~~~
+
+StringBuilder does not override Object's identity-based equals() implementation.
+
+For content comparison:
+
+~~~java
+System.out.println(
+    a.toString().equals(b.toString())
+);
+~~~
+
+Output:
+
+~~~text
+true
+~~~
+
+Or, when comparing against a String:
+
+~~~java
+System.out.println("Java".contentEquals(a));
+~~~

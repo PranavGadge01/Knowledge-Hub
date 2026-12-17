@@ -1,0 +1,236 @@
+### Can Java have memory leaks?
+
+Yes.
+
+A memory leak occurs when memory or resources remain retained even though the application no longer needs them.
+
+In Java, the garbage collector can correctly identify an object as reachable even when its retention is an application bug.
+
+This is sometimes called unintended object retention.
+
+#### 4.13.1 Unbounded static collections
+
+Consider:
+
+<Download id="cache-leak" />
+
+~~~java filename=CacheLeak.java
+import java.util.ArrayList;
+import java.util.List;
+
+public class CacheLeak {
+
+    private static final List<byte[]> cache =
+        new ArrayList<>();
+
+    static void processRequest() {
+
+        cache.add(new byte[1024 * 1024]);
+    }
+}
+~~~
+
+Every invocation adds approximately 1 MiB of array payload to the static list.
+
+Even after the request finishes, the array remains reachable through the cache.
+
+Notice that `final` does not prevent the list from growing.
+
+<SourceFigure src="/assets/java/memory-and-types/page-63-figure-1.webp" description={"Static cache field; Retained by active class; ArrayList and backing storage; byte[] 1; byte[] 2; byte[] 3; byte[] 4; 1 MiB; 1 MiB; 1 MiB; 1 MiB"} width={951} height={539} />
+
+The GC cannot simply decide to clear a strongly reachable ArrayList.
+
+### Solution: Bounded storage
+
+<Download id="bounded-cache" />
+
+~~~java filename=BoundedCache.java
+import java.util.ArrayDeque;
+
+class BoundedCache {
+
+    private static final int MAX_ENTRIES = 10;
+
+    private final ArrayDeque<byte[]> cache =
+        new ArrayDeque<>();
+
+    void add(byte[] data) {
+
+        if (cache.size() >= MAX_ENTRIES) {
+
+            cache.removeFirst();
+        }
+
+        cache.addLast(data);
+    }
+}
+~~~
+
+The oldest entry is removed when the cache reaches its configured entry limit.
+
+This is a simple, single-threaded FIFO example. A real cache may require concurrency control, a memory-weight limit, expiration and better eviction policies.
+
+<JavaCoreLab id="cache" />
+
+#### 4.13.2 Memory leaks caused by listeners
+
+Suppose a long-lived object maintains registered listeners.
+
+~~~java
+eventManager.addListener(screen);
+~~~
+
+Even after a screen is closed, the event manager may continue holding a reference to it.
+
+The listener may itself reference large UI structures or other resources.
+
+Where appropriate, unregister listeners when their useful lifetime ends.
+
+~~~java
+eventManager.removeListener(screen);
+~~~
+
+#### 4.13.3 ThreadLocal memory retention
+
+A ThreadLocal stores values associated with individual threads.
+
+~~~java
+private static final ThreadLocal<String> userContext =
+    new ThreadLocal<>();
+~~~
+
+This can be useful for request-specific or thread-specific context.
+
+However, server applications often reuse threads from a pool.
+
+If a value is never removed, it may remain associated with a long-lived worker thread and may incorrectly affect later tasks.
+
+~~~java
+try {
+
+    userContext.set("user-101");
+
+    // Process request
+
+} finally {
+
+    userContext.remove();
+}
+~~~
+
+The `finally` block ensures an applicable cleanup attempt when the request finishes.
+
+ThreadLocal implementations also involve weakly referenced keys and strongly held values; stale entries can retain values until they are removed or cleaned.
+
+#### 4.13.4 Non-static inner-class memory retention
+
+A non-static member inner object can retain its enclosing object.
+
+~~~java
+class Screen {
+
+    private final byte[] data =
+        new byte[10 * 1024 * 1024];
+
+    class Listener implements Runnable {
+
+        @Override
+        public void run() {
+
+            System.out.println(data.length);
+        }
+    }
+}
+~~~
+
+If a long-lived manager retains the Listener instance, it can indirectly retain the enclosing Screen instance and its 10 MiB array.
+
+<SourceFigure src="/assets/java/memory-and-types/page-66-figure-1.webp" description={"Long-lived event manager; Root-reachable object; Listener object; Non-static inner instance; Enclosing Screen object; Captured enclosing instance; byte[] data; 10 MiB payload"} width={951} height={504} />
+
+If no enclosing instance is needed, a static nested class may be more suitable.
+
+We will study this relationship in detail in Sections 4.19–4.22.
+
+#### 4.13.5 Other common causes
+
+| Cause | Prevention |
+| --- | --- |
+| Unbounded caches | Size limits, eviction and expiration |
+| Unclosed files or connections | Try-with-resources |
+| Growing task queues | Bounded queues and backpressure |
+| Listener registration | Unregister unnecessary listeners |
+| ThreadLocal values | Remove at the appropriate lifecycle boundary |
+| Class loader retention | Release obsolete application references |
+| Long-lived objects retaining temporary data | Shorten retention and review object relationships |
+
+Unclosed resources are not necessarily Java heap leaks, but they can still exhaust operating-system or application resources.
+
+#### 4.13.6 Normal heap behavior vs suspected memory leak
+
+Normal allocation and collection pattern
+
+<SourceFigure src="/assets/java/memory-and-types/page-67-figure-1.webp" description={"In a stable workload, heap occupancy rises between collections and falls back to a similar low level after collections."} width={951} height={515} />
+
+100 MB
+
+75 MB
+
+50 MB
+
+25 MB
+
+0 MB
+
+0
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+8
+
+9
+
+Heap used
+
+Heap usage increases during allocation and falls when garbage is reclaimed.
+
+Possible increasing live set or memory leak
+
+<SourceFigure src="/assets/java/memory-and-types/page-68-figure-1.webp" description={"The low points after collections trend upward in this example, suggesting a growing retained live set."} width={951} height={522} />
+
+0
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+8
+
+9
+
+Heap used
+
+Illustrative data: the post-collection baseline continues rising.
+
+A rising post-GC live set under a stable workload is a useful warning sign, but not proof of a leak. Legitimate cache warming, additional application data or changes in workload may also increase memory usage.

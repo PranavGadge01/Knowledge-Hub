@@ -1,0 +1,143 @@
+The framework consists of interfaces, implementations and reusable algorithms.
+
+It separates what operations a data structure supports from how those operations are implemented.
+
+**Selected interface and implementation hierarchy**
+
+In the lists below, `extends` shows interface or class inheritance; `implements` shows a class implementing an interface.
+
+- `Iterable<T>` (interface)
+  - `Collection<E>` (interface extends `Iterable<E>`)
+    - `List<E>` (interface extends `Collection<E>`)
+      - `ArrayList<E>` (class implements `List<E>`)
+      - `LinkedList<E>` (class implements `List<E>` and `Deque<E>`; also listed under `Deque`)
+      - `Vector<E>` (class implements `List<E>`)
+        - `Stack<E>` (class extends `Vector<E>`)
+    - `Set<E>` (interface extends `Collection<E>`)
+      - `HashSet<E>` (class implements `Set<E>`)
+        - `LinkedHashSet<E>` (class extends `HashSet<E>`)
+      - `SortedSet<E>` (interface extends `Set<E>`)
+        - `NavigableSet<E>` (interface extends `SortedSet<E>`)
+          - `TreeSet<E>` (class implements `NavigableSet<E>`)
+    - `Queue<E>` (interface extends `Collection<E>`)
+      - `PriorityQueue<E>` (class implements `Queue<E>`)
+      - `Deque<E>` (interface extends `Queue<E>`)
+        - `ArrayDeque<E>` (class implements `Deque<E>`)
+        - `LinkedList<E>` (class implements `Deque<E>` and `List<E>`)
+- `Map<K,V>` (separate interface; not a subtype of `Collection<E>`)
+  - `HashMap<K,V>` (class implements `Map<K,V>`)
+    - `LinkedHashMap<K,V>` (class extends `HashMap<K,V>`)
+  - `Hashtable<K,V>` (class implements `Map<K,V>`)
+  - `SortedMap<K,V>` (interface extends `Map<K,V>`)
+    - `NavigableMap<K,V>` (interface extends `SortedMap<K,V>`)
+      - `TreeMap<K,V>` (class implements `NavigableMap<K,V>`)
+
+**Selected concurrent types**
+
+- `ConcurrentHashMap<K,V>` (class implements `ConcurrentMap<K,V>`, a `Map<K,V>` subinterface)
+- `BlockingQueue<E>` (interface extends `Queue<E>`)
+- `CopyOnWriteArrayList<E>` (class implements `List<E>`)
+
+This is a selection of types; abstract helper classes are omitted. `Map` is part of the Collections Framework, but it represents mappings rather than individual elements and is not a subtype of `Collection`. The hierarchy groups implementations by their primary interfaces and omits intermediate abstract classes. [Outline of the Collections Framework (Java SE 17 &amp; JDK 17)]
+
+#### 7.2.1 Iterable interface
+
+
+
+The Iterable interface is the basis for enhanced for-loop traversal of ordinary collections.
+
+Conceptually:
+
+```java
+
+ public interface Iterable<T> {
+ Iterator<T> iterator();
+ // Other default methods
+ }
+
+```
+
+Whenever a class implements Iterable, it can participate in the enhanced for-loop mechanism.
+
+List&lt;String&gt; names =
+
+```java
+
+ List.of("Amit", "Neha", "Rahul");
+ for (String name : names) {
+ System.out.println(name);
+ }
+
+```
+
+Conceptual compiler translation:
+
+Iterator&lt;String&gt; iterator =
+
+```java
+
+ names.iterator();
+ while (iterator.hasNext()) {
+ String name = iterator.next();
+ System.out.println(name);
+ }
+
+```
+
+Enhanced for-loops over arrays use different compiler-generated traversal logic.
+
+#### 7.2.2 Collection interface
+
+
+
+Collection is the root interface for List, Set and Queue.
+
+It defines common operations that can apply to groups of elements. Collection&lt;String&gt; names =
+
+```java
+
+ new ArrayList<>();
+ names.add("Amit");
+ names.add("Neha");
+ System.out.println(names.size());
+
+```
+
+Using an interface reference rather than a concrete class makes implementation replacement easier.
+
+For example:
+
+Collection&lt;String&gt; names =
+
+```java
+
+ new HashSet<>();
+
+```
+
+But replacing an implementation can also change behavior, such as ordering and duplicate handling. The correct interface and implementation should match the application's requirements.
+
+#### 7.2.3 Collection vs Collections vs Collections Framework
+
+
+
+Name Meaning
+
+Collection Root interface for a group of elements
+
+Collections Utility class containing static algorithms and wrappers
+
+Collections Framework Complete architecture of interfaces, implementations and algorithms
+
+Examples:
+
+Collection&lt;Integer&gt; numbers =
+
+```java
+
+ new ArrayList<>();
+ Collections.sort(list);
+
+```
+
+These two names are not interchangeable.

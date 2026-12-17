@@ -1,0 +1,149 @@
+A single operation may fail for multiple reasons.
+
+For example, a program that reads a user-supplied number and divides by it can encounter invalid text or a zero divisor.
+
+#### 6.6.1 Multiple catch blocks
+
+
+
+MultipleCatchDemo.java
+
+```java
+
+ public class MultipleCatchDemo {
+ static void calculate(String input) {
+ try {
+ int number = Integer.parseInt(input);
+ int result = 100 / number;
+ System.out.println(result);
+ } catch (NumberFormatException e) {
+ System.out.println(
+ "Enter a valid integer"
+ );
+ } catch (ArithmeticException e) {
+ System.out.println(
+ "Zero is not allowed"
+ );
+ }
+ }
+ public static void main(String[] args) {
+ calculate("5");
+ calculate("abc");
+ calculate("0");
+ }
+ }
+
+```
+
+**Output:**
+
+20 Enter a valid integer Zero is not allowed
+
+Only the first applicable catch block for a particular thrown exception is selected within that try statement.
+
+#### 6.6.2 Catch order
+
+
+
+Because exceptions follow inheritance rules, catch blocks must be ordered appropriately.
+
+Incorrect:
+
+```java
+
+ try {
+ Integer.parseInt("abc");
+ } catch (Exception e) {
+ System.out.println("General exception");
+ } catch (NumberFormatException e) {
+ System.out.println("Invalid number");
+ }
+
+```
+
+Compilation fails because the first catch already handles NumberFormatException.
+
+Correct:
+
+```java
+
+ try {
+ Integer.parseInt("abc");
+ } catch (NumberFormatException e) {
+ System.out.println("Invalid number");
+ } catch (Exception e) {
+ System.out.println("General exception");
+ }
+
+```
+
+The specific exception appears before its broader superclass.
+
+#### 6.6.3 Multi-catch
+
+
+
+When several exception types need the same response, Java 7 introduced multi-catch syntax.
+
+```java
+
+ try {
+ int number = Integer.parseInt(input);
+ System.out.println(100 / number);
+ } catch (NumberFormatException
+ | ArithmeticException e) {
+ System.out.println("Invalid calculation");
+ }
+
+```
+
+The vertical bar separates alternative exception types.
+
+However, this is invalid:
+
+```java
+
+ catch (IOException | FileNotFoundException e)
+
+```
+
+FileNotFoundException is a subclass of IOException, making the alternatives redundant.
+
+A multi-catch parameter is implicitly final.
+
+#### 6.6.4 Nested try-catch blocks
+
+
+
+A try-catch statement can appear inside another try block.
+
+```java
+
+ public class NestedTryDemo {
+ public static void main(String[] args) {
+ try {
+ System.out.println("Outer try");
+ try {
+ int result = 10 / 0;
+ } catch (ArithmeticException e) {
+ System.out.println(
+ "Inner handler"
+ );
+ }
+ int[] values = {10, 20};
+ System.out.println(values[5]);
+ } catch (ArrayIndexOutOfBoundsException e) {
+ System.out.println(
+ "Outer handler"
+ );
+ }
+ }
+ }
+
+```
+
+**Output:**
+
+Outer try Inner handler Outer handler
+
+Nested handling is useful when distinct operations need different recovery boundaries. Avoid unnecessary nesting when separate methods would make the code clearer.

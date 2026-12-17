@@ -1,0 +1,247 @@
+### Why do we need constructors?
+
+In the previous example, creating a student required three separate statements.
+
+~~~java
+Student s1 = new Student();
+
+s1.rollNumber = 101;
+s1.name = "Amit";
+~~~
+
+Between creating the object and assigning its fields, the Student object may contain incomplete information.
+
+What if we forget to assign the name? What if we assign an invalid roll number?
+
+Constructors allow us to initialize an object with the required information during its creation.
+
+~~~java
+Student s1 = new Student(101, "Amit");
+~~~
+
+### Technical definition
+
+A constructor is a special declaration used to initialize a newly created class instance.
+
+Although its syntax resembles a method, a constructor is not technically a method in Java.
+
+### Constructor rules
+
+| Rule | Explanation |
+| --- | --- |
+| Name | Must match the class's simple name |
+| Return type | No return type, not even void |
+| Parameters | May accept zero or more arguments |
+| Access | Can be public, protected, private or package-private |
+| Overloading | Multiple constructors are allowed |
+| Inheritance | Constructors are not inherited |
+| Invocation | Executed through an object initialization process or constructor chaining |
+
+#### 3.4.1 No-argument constructor
+
+A constructor that accepts no arguments.
+
+~~~java filename=ConstructorDemo.java
+class Student {
+
+    Student() {
+
+        System.out.println("Student created");
+    }
+}
+
+public class ConstructorDemo {
+
+    public static void main(String[] args) {
+
+        Student s1 = new Student();
+
+        Student s2 = new Student();
+    }
+}
+~~~
+
+<Download id="constructor-demo" />
+
+Output:
+
+~~~text
+Student created
+Student created
+~~~
+
+The constructor executes for each new Student instance.
+
+#### 3.4.2 Default constructor vs no-argument constructor
+
+This distinction is important because your original notes use these terms interchangeably.
+
+A default constructor is implicitly declared by the compiler when a class contains no explicit constructor declarations.
+
+~~~java
+class Student {
+
+    int rollNumber;
+    String name;
+}
+~~~
+
+For this ordinary class, the compiler effectively supplies a constructor similar to:
+
+~~~java
+Student() {
+    super();
+}
+~~~
+
+However, if we explicitly write:
+
+~~~java
+Student() {
+    System.out.println("Student created");
+}
+~~~
+
+it is a user-defined no-argument constructor, not a compiler-generated default constructor.
+
+#### 3.4.3 Parameterized constructor
+
+A constructor that accepts parameters to initialize the object.
+
+This expands the Student constructor example in your notes on pages 15–16.
+
+~~~java filename=ParameterizedDemo.java
+class Student {
+
+    int rollNumber;
+    String name;
+
+    Student(int roll, String studentName) {
+
+        rollNumber = roll;
+        name = studentName;
+    }
+
+    void display() {
+
+        System.out.println(
+            rollNumber + " " + name
+        );
+    }
+}
+
+public class ParameterizedDemo {
+
+    public static void main(String[] args) {
+
+        Student s1 = new Student(101, "Amit");
+
+        Student s2 = new Student(102, "Neha");
+
+        s1.display();
+        s2.display();
+    }
+}
+~~~
+
+<Download id="parameterized-demo" />
+
+Output:
+
+~~~text
+101 Amit
+102 Neha
+~~~
+
+<OopFigure id="constructor-fields" />
+
+### Important doubt: What happens to the default constructor?
+
+~~~java
+class Student {
+
+    Student(int rollNumber) {
+
+        System.out.println(rollNumber);
+    }
+}
+~~~
+
+Now this will fail:
+
+~~~java
+Student s = new Student(); // Compilation error
+~~~
+
+Once any explicit constructor is declared, the compiler does not supply a default constructor.
+
+If both creation styles are required, explicitly declare both constructors.
+
+#### 3.4.4 Constructor overloading
+
+~~~java
+class Student {
+
+    int rollNumber;
+    String name;
+    Student() {
+
+        rollNumber = 0;
+        name = "Unknown";
+    }
+
+    Student(int rollNumber) {
+
+        this.rollNumber = rollNumber;
+        name = "Unknown";
+    }
+
+    Student(int rollNumber, String name) {
+
+        this.rollNumber = rollNumber;
+        this.name = name;
+    }
+}
+~~~
+
+Usage:
+
+~~~java
+Student a = new Student();
+
+Student b = new Student(101);
+
+Student c = new Student(102, "Neha");
+~~~
+
+Java selects the appropriate constructor based on the arguments supplied.
+
+<JavaOop id="constructor-selection" />
+
+#### 3.4.5 Constructor vs method
+
+| Constructor | Method |
+| --- | --- |
+| Must match class name | Can have a valid method name |
+| No return type | Has a return type or void |
+| Initializes a new instance | Defines an operation |
+| Cannot be inherited | May be inherited |
+| Can be overloaded | Can be overloaded |
+| Cannot be overridden | Eligible instance methods can be overridden |
+| Cannot be static, final or abstract | Methods may use applicable modifiers |
+
+### Common mistake
+
+~~~java
+class Student {
+
+    void Student() {
+
+        System.out.println("Hello");
+    }
+}
+~~~
+
+This is a valid method declaration, but it is not a constructor because it has the return type `void`.
+
+Creating a Student object does not automatically invoke this method.

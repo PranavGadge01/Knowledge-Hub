@@ -1,0 +1,286 @@
+Method overriding allows a subclass to provide specialized behavior for an inherited instance method.
+
+Your original notes initially placed overriding within the same class. The corrected notes on pages 21–24 explain that overriding requires a subtype relationship. We will now examine the exact distinction.
+
+#### 3.14.1 Method overriding
+
+~~~java filename=OverridingDemo.java
+class Animal {
+
+    void sound() {
+
+        System.out.println("Animal sound");
+    }
+}
+
+class Dog extends Animal {
+
+    @Override
+    void sound() {
+
+        System.out.println("Dog barks");
+    }
+}
+
+class Cat extends Animal {
+
+    @Override
+    void sound() {
+
+        System.out.println("Cat meows");
+    }
+}
+
+public class OverridingDemo {
+
+    public static void main(String[] args) {
+
+        Animal a = new Animal();
+
+        Animal b = new Dog();
+
+        Animal c = new Cat();
+
+        a.sound();
+        b.sound();
+        c.sound();
+    }
+}
+~~~
+
+<Download id="overriding-demo" />
+
+Output:
+
+~~~text
+Animal sound
+Dog barks
+Cat meows
+~~~
+
+<OopFigure id="animal-hierarchy" />
+
+#### 3.14.2 Rules of method overriding
+
+| Property | Rule |
+| --- | --- |
+| Method signature | Must satisfy applicable matching or subsignature rules |
+| Return type | Must be compatible, including covariant reference returns |
+| Access modifier | Cannot reduce the inherited method's visibility |
+| Checked exceptions | Cannot introduce broader incompatible checked exceptions |
+| final methods | Cannot be overridden |
+| private methods | Are not overridden because they are not inherited |
+| static methods | Hidden rather than overridden |
+| Constructors | Cannot be overridden |
+
+These rules are defined in the Java Language Specification's class and method inheritance sections. [Chapter 8. Classes](https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html)
+
+### What is the purpose of @Override?
+
+~~~java
+@Override
+void sound() {
+
+    System.out.println("Dog barks");
+}
+~~~
+
+`@Override` tells the compiler that the method is intended to override or implement an
+
+applicable inherited method.
+
+Suppose we accidentally write:
+
+~~~java
+@Override
+void sounds() {
+
+    System.out.println("Dog barks");
+}
+~~~
+
+The compiler reports an error rather than silently treating it as an unrelated new method.
+
+Always use `@Override` when overriding or implementing methods.
+
+#### 3.14.3 Covariant return types
+
+A subclass may override a method and return a more specific compatible reference type.
+
+~~~java
+class Animal {
+}
+class Dog extends Animal {
+}
+
+class AnimalFactory {
+
+    Animal create() {
+
+        return new Animal();
+    }
+}
+
+class DogFactory extends AnimalFactory {
+
+    @Override
+    Dog create() {
+
+        return new Dog();
+    }
+}
+~~~
+
+The original return type is Animal. The overriding method returns Dog, a subtype of Animal.
+
+This is called a covariant return type.
+
+The same rule does not allow replacing an `int` return type with `double`.
+
+#### 3.14.4 Can an overriding method reduce access?
+
+~~~java
+class Parent {
+
+    public void show() {
+    }
+}
+
+class Child extends Parent {
+
+    // Invalid: reduces visibility
+    // protected void show() {}
+}
+~~~
+
+Why? Code that expects a Parent should still be able to call its public operation on a Child instance.
+
+Reducing visibility would violate this expectation.
+
+Increasing visibility where otherwise valid is allowed.
+
+#### 3.14.5 Can private methods be overridden?
+
+No.
+
+~~~java
+class Parent {
+
+    private void show() {
+
+        System.out.println("Parent");
+    }
+}
+
+class Child extends Parent {
+
+    public void show() {
+
+        System.out.println("Child");
+    }
+}
+~~~
+
+The Child's method is an independent method declaration, not an override of Parent's private method.
+
+Adding `@Override` to this Child method would fail to compile in this example.
+
+#### 3.14.6 Static method hiding
+
+This is particularly important because your original PDF contains the statement that static methods cannot be overridden, followed by a doubt about whether they are inherited.
+
+Consider:
+
+~~~java filename=HidingDemo.java
+class Parent {
+
+    static void show() {
+        System.out.println("Parent static method");
+    }
+}
+
+class Child extends Parent {
+
+    static void show() {
+
+        System.out.println("Child static method");
+    }
+}
+
+public class HidingDemo {
+
+    public static void main(String[] args) {
+
+        Parent p = new Child();
+
+        p.show();
+
+        Child.show();
+    }
+}
+~~~
+
+<Download id="hiding-demo" />
+
+Output:
+
+~~~text
+Parent static method
+Child static method
+~~~
+
+Although `p` refers to a Child object, the first static method call is selected through the Parent reference's compile-time type.
+
+Calling static methods through object references is legal in this example but discouraged. Prefer `Parent.show()` or `Child.show()`.
+
+#### 3.14.7 Field hiding
+
+Fields are not dynamically dispatched like overridden instance methods.
+
+~~~java filename=FieldHidingDemo.java
+class Parent {
+
+    int number = 10;
+}
+
+class Child extends Parent {
+
+    int number = 20;
+}
+
+public class FieldHidingDemo {
+
+    public static void main(String[] args) {
+
+        Parent p = new Child();
+
+        System.out.println(p.number);
+
+        Child c = (Child) p;
+
+        System.out.println(c.number);
+    }
+}
+~~~
+
+<Download id="field-hiding-demo" />
+
+Output:
+
+~~~text
+10
+20
+~~~
+
+Field access is determined using the compile-time type of the qualifying expression in this example.
+
+### Overloading vs overriding vs hiding
+
+| Property | Overloading | Overriding | Static method hiding |
+| --- | --- | --- | --- |
+| Method name | Same | Same | Same |
+| Parameters | Must distinguish signatures | Matching/subsignature | Matching/subsignat ure |
+| Inheritance required | No | Yes | Subtype relationship |
+| Selection | Compile-time overload resolution | Runtime implementation dispatch | Compile-time selection |
+| Return type | May differ if signatures differ | Must be compatible | Must be compatible |
+| Static methods | Supported | Not supported | Supported |

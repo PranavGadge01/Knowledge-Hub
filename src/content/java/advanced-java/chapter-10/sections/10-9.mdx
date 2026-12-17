@@ -1,0 +1,38 @@
+## 10.9 · Revision, interview preparation and practice
+
+### The request path in one minute
+
+Our Java code obtains a Connection from a DataSource, prepares SQL, binds values, executes the operation, maps result columns into Java values, and closes or returns all JDBC resources. The driver translates JDBC calls for the database. The database applies constraints and transaction rules to its stored rows.
+
+### Common confusions
+
+**JDBC versus MySQL:** JDBC is a Java API. MySQL is a database server. Connector/J is the driver that implements the JDBC contract for MySQL.
+
+**Connection versus DataSource:** Connection is a single database session borrowed for work. DataSource is a factory for obtaining connections and may be backed by a pool.
+
+**Statement versus PreparedStatement:** Statement sends SQL text. PreparedStatement lets the program bind values separately. PreparedStatement protects those value slots from becoming SQL syntax; it does not parameterize table names or every dynamic fragment.
+
+**ResultSet versus List:** ResultSet is a cursor tied to a JDBC query and its open resources. A List is a Java collection that can outlive that query but occupies memory for all included objects.
+
+**Rollback versus undoing a committed change:** rollback affects the current uncommitted transaction. A committed transaction has ended; correcting it requires a new business operation.
+
+**Pool close versus socket close:** closing a borrowed pooled Connection normally returns it to the pool. Closing the pool itself shuts down its managed resources.
+
+### A compact checklist
+
+- Store durable shared records in a database when the requirements justify it.
+- Give rows stable primary keys and relationships appropriate foreign keys.
+- Use constraints to protect important invariants at the database boundary.
+- Bind user values with PreparedStatement; allow-list any SQL structure that cannot be bound.
+- Read ResultSet one row at a time and account for SQL NULL.
+- Use try-with-resources so resources close on both success and failure.
+- Use a transaction when multiple database statements form one business operation.
+- Use bounded pooling to reuse a finite number of connections.
+- Measure queries and inspect execution plans before adding indexes.
+- Keep credentials out of source and give the database account least privilege.
+
+### From JDBC to the next chapters
+
+Chapter 11 will put Java behind HTTP requests. Chapter 12 will separate request handling, services and views. Chapter 13 will compare manual JDBC row mapping with Hibernate's object-relational mapping. Spring will later offer JdbcTemplate, DataSource configuration, declarative transactions and repository abstractions. Those tools build on the ideas here; they do not make SQL and database behavior disappear.
+
+See the revision and practice modes for interview questions and assignments. Try the labs before reading the answer explanations so that you can predict each state change yourself.

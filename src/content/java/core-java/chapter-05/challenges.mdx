@@ -1,0 +1,207 @@
+import { PredictOutput } from '../../../../components/assessment/PredictOutput'
+import { challenges } from './assessment'
+
+The original prompts are shown below. Expanded answers were reconstructed and checked in isolated Java 17 fixtures.
+
+<h4 id="challenge-string-immutability">Challenge 1 · String immutability</h4>
+
+~~~java
+String s = "Java";
+s.concat(" Rocks");
+System.out.println(s);
+~~~
+
+<PredictOutput challenge={challenges[0]} chapterId="java-core-05" />
+
+<h4 id="challenge-literal-identity">Challenge 2 · Literal identity</h4>
+
+~~~java
+String a = "Java";
+String b = "Ja" + "va";
+System.out.println(a == b);
+~~~
+
+<PredictOutput challenge={challenges[1]} chapterId="java-core-05" />
+
+<h4 id="challenge-runtime-concatenation">Challenge 3 · Runtime concatenation</h4>
+
+~~~java
+String a = "Java";
+String part = "Ja";
+String b = part + "va";
+System.out.println(a == b);
+~~~
+
+<PredictOutput challenge={challenges[2]} chapterId="java-core-05" />
+
+<h4 id="challenge-new-string">Challenge 4 · New String</h4>
+
+~~~java
+String a = "Java";
+String b = new String("Java");
+System.out.println(a == b);
+System.out.println(a.equals(b));
+~~~
+
+<PredictOutput challenge={challenges[3]} chapterId="java-core-05" />
+
+<h4 id="challenge-concatenation-order">Challenge 5 · Concatenation order</h4>
+
+~~~java
+System.out.println(10 + 20 + "A");
+System.out.println("A" + 10 + 20);
+~~~
+
+<PredictOutput challenge={challenges[4]} chapterId="java-core-05" />
+
+<h4 id="challenge-substring-boundaries">Challenge 6 · Substring boundaries</h4>
+
+~~~java
+String s = "Programming";
+System.out.println(s.substring(0, 7));
+~~~
+
+<PredictOutput challenge={challenges[5]} chapterId="java-core-05" />
+
+<h4 id="challenge-builder-aliasing">Challenge 7 · Builder aliasing</h4>
+
+~~~java
+StringBuilder a = new StringBuilder("Java");
+StringBuilder b = a;
+b.append(" Rocks");
+System.out.println(a);
+~~~
+
+<PredictOutput challenge={challenges[6]} chapterId="java-core-05" />
+
+<h4 id="challenge-builder-equality">Challenge 8 · Builder equality</h4>
+
+~~~java
+StringBuilder a = new StringBuilder("Java");
+StringBuilder b = new StringBuilder("Java");
+System.out.println(a.equals(b));
+~~~
+
+<PredictOutput challenge={challenges[7]} chapterId="java-core-05" />
+
+<h4 id="challenge-unicode-length">Challenge 9 · Unicode length</h4>
+
+~~~java
+String s = "😀";
+System.out.println(s.length());
+System.out.println(s.codePointCount(0, s.length()));
+~~~
+
+<PredictOutput challenge={challenges[8]} chapterId="java-core-05" />
+
+<h4 id="challenge-integer-cache-boundary">Challenge 10 · Integer cache boundary</h4>
+
+~~~java
+Integer a = 127;
+Integer b = 127;
+Integer c = 128;
+Integer d = 128;
+System.out.println(a == b);
+System.out.println(c == d);
+~~~
+
+<PredictOutput challenge={challenges[9]} chapterId="java-core-05" />
+
+<h4 id="challenge-wrapper-and-primitive-comparison">Challenge 11 · Wrapper and primitive comparison</h4>
+
+~~~java
+Integer a = 1000;
+int b = 1000;
+System.out.println(a == b);
+~~~
+
+<PredictOutput challenge={challenges[10]} chapterId="java-core-05" />
+
+<h4 id="challenge-null-unboxing">Challenge 12 · Null unboxing</h4>
+
+~~~java
+Integer number = null;
+System.out.println(number + 10);
+~~~
+
+<PredictOutput challenge={challenges[11]} chapterId="java-core-05" />
+
+<h4 id="challenge-boolean-parsing">Challenge 13 · Boolean parsing</h4>
+
+~~~java
+System.out.println(Boolean.parseBoolean("yes"));
+System.out.println(Boolean.parseBoolean("TRUE"));
+~~~
+
+<PredictOutput challenge={challenges[12]} chapterId="java-core-05" />
+
+<h4 id="challenge-parsing-overflow">Challenge 14 · Parsing overflow</h4>
+
+~~~java
+int x = Integer.parseInt("2147483648");
+System.out.println(x);
+~~~
+
+<PredictOutput challenge={challenges[13]} chapterId="java-core-05" />
+
+<h4 id="challenge-generic-invariance">Challenge 15 · Generic invariance</h4>
+
+~~~java
+List<Integer> ints = new ArrayList<>();
+List<Number> nums = ints;
+~~~
+
+<PredictOutput challenge={challenges[14]} chapterId="java-core-05" />
+
+<h4 id="challenge-upper-bounded-wildcard">Challenge 16 · Upper-bounded wildcard</h4>
+
+~~~java
+List<? extends Number> nums =
+    new ArrayList<Integer>();
+nums.add(10);
+~~~
+
+<PredictOutput challenge={challenges[15]} chapterId="java-core-05" />
+
+<h4 id="challenge-lower-bounded-wildcard">Challenge 17 · Lower-bounded wildcard</h4>
+
+~~~java
+List<? super Integer> nums =
+    new ArrayList<Number>();
+nums.add(10);
+System.out.println(nums.get(0));
+~~~
+
+<PredictOutput challenge={challenges[16]} chapterId="java-core-05" />
+
+<h4 id="challenge-type-erasure">Challenge 18 · Type erasure</h4>
+
+~~~java
+List<String> a = new ArrayList<>();
+List<Integer> b = new ArrayList<>();
+System.out.println(a.getClass() == b.getClass());
+~~~
+
+<PredictOutput challenge={challenges[17]} chapterId="java-core-05" />
+
+<h4 id="challenge-generic-overload-clash">Challenge 19 · Generic overload clash</h4>
+
+~~~java
+void show(List<String> a) {}
+void show(List<Integer> a) {}
+~~~
+
+<PredictOutput challenge={challenges[18]} chapterId="java-core-05" />
+
+<h4 id="challenge-generic-instance-creation">Challenge 20 · Generic instance creation</h4>
+
+~~~java
+class Factory<T> {
+    T create() {
+        return new T();
+    }
+}
+~~~
+
+<PredictOutput challenge={challenges[19]} chapterId="java-core-05" />
+

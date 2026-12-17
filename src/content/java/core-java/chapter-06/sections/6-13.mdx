@@ -1,0 +1,175 @@
+This is one of the most important advanced details of Java resource management.
+
+Imagine two failures occurring during the same operation.
+
+First, reading a file fails.
+
+Then, attempting to close the resource also fails.
+
+Which exception should the program report?
+
+The read failure is the primary failure. The close failure is still diagnostically valuable, but it should not replace the primary one.
+
+Try-with-resources preserves both in the ordinary case.
+
+#### 6.13.1 Complete suppressed-exception demonstration
+
+
+
+ResourceDemo.java
+
+```java
+
+ import java.io.IOException;
+ public class ResourceDemo {
+ static class Resource implements AutoCloseable {
+ private final String name;
+ Resource(String name) {
+ this.name = name;
+ System.out.println("Open " + name);
+ }
+ @Override
+ public void close() throws IOException {
+ System.out.println("Close " + name);
+ throw new IOException(
+ "Close failed: " + name
+ );
+ }
+ }
+ public static void main(String[] args) {
+ try (
+ Resource a = new Resource("A");
+ Resource b = new Resource("B")
+ ) {
+ throw new IOException(
+ "Processing failed"
+ );
+ } catch (IOException e) {
+ System.out.println(
+ "Primary: " + e.getMessage()
+ );
+ for (Throwable s : e.getSuppressed()) {
+ System.out.println(
+ "Suppressed: " + s.getMessage()
+ );
+ }
+ }
+ }
+ }
+
+```
+
+I compiled and executed this demonstration.
+
+Verified console output
+
+Open A Open B Close B Close A Primary: Processing failed Suppressed: Close failed: B Suppressed: Close failed: A
+
+The original processing exception remains the primary exception.
+
+The two closing exceptions are attached to it in the order in which they occur.
+
+Interactive resource failure simulator
+
+Try-with-resources laboratory
+
+Processing throws an exception
+
+Resource B throws during close()
+
+Resource A throws during close() Open A
+
+✓
+
+Success Open B
+
+✓
+
+Success Process
+
+×
+
+Failure Close B
+
+×
+
+Failure Close A
+
+×
+
+Failure
+
+Closing order: B → A
+
+Both closing attempts occur in this model.
+
+Primary exception
+
+Processing failed
+
+Suppressed exceptions Close failed: B
+
+Close failed: A
+
+Assumes both resources initialized successfully and suppression is enabled on the primary exception.
+
+#### 6.13.2 Cause vs suppressed exception
+
+
+
+Cause Suppressed exception
+
+Explains why another exception was created Additional failure occurring during handling or cleanup
+
+```java
+
+Retrieved using getCause()
+            Retrieved using getSuppressed()
+
+```
+
+Usually forms a causal chain May contain several secondary failures
+
+Example: data-load exception caused by IOException Example: close failure accompanying a read failure
+
+In the usual try-with-resources execution, if the body completes successfully but closing B fails, B's failure becomes primary. A subsequent failure closing A is suppressed.
+
+The precise resource-closing behavior is defined by the Java language specification. [Chapter 14. Blocks, Statements, and Patterns]
+
+#### 6.13.3 Conceptual compiler translation
+
+
+
+For one resource, the logic approximately resembles:
+
+```java
+
+ Throwable primary = null;
+ try {
+ // Use the resource
+ } catch (Throwable failure) {
+ primary = failure;
+ throw failure;
+ } finally {
+ if (resource != null) {
+ if (primary != null) {
+ try {
+ resource.close();
+ } catch (Throwable secondary) {
+ primary.addSuppressed(secondary);
+ }
+ } else {
+ resource.close();
+ }
+ }
+ }
+
+```
+
+This is conceptual explanatory code, not a complete standalone program.
+
+Actual compiler translation also accounts for initialization, resource scope and language exception rules. The internal use of Throwable here is necessary to explain cleanup semantics; it is not a recommendation to broadly catch Throwable in ordinary business code.
+
+## Interactive experiment
+
+<JavaNextLab chapter={6} id="resource-failures" />

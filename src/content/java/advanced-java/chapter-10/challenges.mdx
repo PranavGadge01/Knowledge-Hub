@@ -1,0 +1,66 @@
+## Chapter 10 output and debugging challenges
+
+These are supplementary practice questions built from the chapter concepts. The browser does not execute Java or SQL. Predict the behavior, then reveal the reasoning.
+
+### Challenge 1 · Cursor position
+
+~~~java
+while (rows.next()) {
+    System.out.println(rows.getLong("id"));
+}
+~~~
+
+**Question:** If the query returns two rows with IDs 4 and 9, how many lines print?
+
+**Answer:** Two lines: 4 and 9. Each successful next() positions the cursor on one row. The next call after row 9 returns false and leaves the loop.
+
+### Challenge 2 · Affected rows
+
+~~~java
+int changed = statement.executeUpdate(
+    "UPDATE students SET name = 'Asha' WHERE id = 4000");
+~~~
+
+**Question:** What might changed equal when no student has ID 4000?
+
+**Answer:** Usually 0. No row matched. Treat that outcome according to the use case; a missing required student may be a not-found condition, while deleting an already absent row can be acceptable for an idempotent operation.
+
+### Challenge 3 · SQL NULL
+
+~~~java
+int year = rows.getInt("graduation_year");
+~~~
+
+**Question:** Can year alone tell us whether the database stored 0 or SQL NULL?
+
+**Answer:** No. A primitive int cannot represent absence. Check rows.wasNull() immediately after the getter, or use a nullable conversion supported by the driver.
+
+### Challenge 4 · Binding values
+
+~~~java
+PreparedStatement query = connection.prepareStatement(
+    "SELECT id FROM students WHERE email = ?");
+query.setString(1, userInput);
+~~~
+
+**Question:** If userInput is a string that contains quote marks and SQL operators, does that text become query syntax?
+
+**Answer:** No. The parameter occupies a value slot. The SQL structure remains the fixed query. This protection does not apply to table names or other fragments pasted into the SQL text.
+
+### Challenge 5 · Transaction failure
+
+~~~java
+connection.setAutoCommit(false);
+try {
+    debit();
+    credit(); // throws SQLException
+    connection.commit();
+} catch (SQLException failure) {
+    connection.rollback();
+    throw failure;
+}
+~~~
+
+**Question:** Which database state remains if the rollback succeeds?
+
+**Answer:** Neither update from this transaction is committed. The debit is undone with the failed credit. If rollback itself fails, handle that second error and close or discard the connection according to the pool/provider guidance.

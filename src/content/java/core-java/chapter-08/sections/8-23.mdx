@@ -1,0 +1,73 @@
+FINALIZED IN JAVA 16
+
+Before Java 16, type checks and casts often appeared together.
+
+```java
+Object value = "Java";
+if (value instanceof String) {
+    String text = (String) value;
+    System.out.println(text.length());
+}
+```
+
+This contains a redundant explicit cast after the successful type check. Modern Java combines the type check and variable binding:
+
+```java
+Object value = "Java";
+if (value instanceof String text) {
+    System.out.println(text.length());
+}
+```
+
+The compiler introduces a pattern variable whose type is String when the match succeeds.
+
+<Flow steps={['Evaluate value instanceof String text', 'If false: no String binding is available', 'If true: text is bound as a String', 'Use text in the matching control-flow region']} />
+
+#### 8.23.1 Pattern-variable scope
+
+
+This is valid:
+
+```java
+if (value instanceof String text
+        && text.length() > 3) {
+    System.out.println(text);
+}
+```
+
+The second condition is evaluated only if the first condition succeeds.
+
+This is invalid:
+
+```java
+if (value instanceof String text
+        || text.length() > 3) {
+    // Invalid: the right side may run when value is not a String.
+}
+```
+
+The right-hand condition could be evaluated when the first type check fails, leaving no valid String binding.
+
+#### 8.23.2 Guard clause example
+
+
+```java
+static void printLength(Object value) {
+    if (!(value instanceof String text)) {
+        return;
+    }
+    System.out.println(text.length());
+}
+```
+
+The compiler understands that execution reaching the final statement must have passed the type pattern. This is known as flow-sensitive scoping.
+
+#### 8.23.3 Null behavior
+
+
+```java
+Object value = null;
+System.out.println(value instanceof String);
+```
+
+**Output:** `false`. An instanceof type pattern also does not match null.

@@ -1,0 +1,27 @@
+.oop-figure .diagram-card {
+  min-width: 0;
+}
+
+.oop-figure .diagram-card p {
+  margin: .35rem 0 0;
+  overflow-wrap: anywhere;
+}
+
+.oop-figure img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: var(--surface);
+  margin: 0 0 .7rem;
+}
+
+.oop-figure > img {
+  width: min(100%, 320px);
+  display: block;
+  margin-inline: auto;
+}
+
+.oop-access .tier .tier .tier .tier {
+  background: var(--surface);
+}

@@ -1,0 +1,309 @@
+A data type determines what value a variable can hold, which values are representable, and which operations can be performed. Java distinguishes primitive types and reference types. [Java 17 Language Specification introduction](https://docs.oracle.com/javase/specs/jls/se17/html/jls-1.html) · [Types, Values, and Variables](https://docs.oracle.com/javase/specs/jls/se17/html/jls-4.html)
+
+<figure className="diagram">
+  <h4>Java data types</h4>
+  <div className="diagram-grid">
+    <div className="diagram-card">
+      <strong>Primitive types</strong>
+      <ul>
+        <li><b>Integral</b><span>byte, short, int, long, char</span></li>
+        <li><b>Floating-point</b><span>float, double</span></li>
+        <li><b>Boolean</b><span>boolean</span></li>
+      </ul>
+    </div>
+    <div className="diagram-card">
+      <strong>Reference types</strong>
+      <ul>
+        <li><b>Class types</b><span>String, Student, Integer</span></li>
+        <li><b>Interface types</b><span>Runnable, Engine, List</span></li>
+        <li><b>Array types</b><span>int[], String[]</span></li>
+      </ul>
+    </div>
+  </div>
+  <figcaption>Examples of primitive groups and reference types. Java also uses reference type variables in generic declarations.</figcaption>
+</figure>
+
+### 2.3.1 Primitive data types
+
+Java provides eight primitive types. The listed widths describe the numeric representations. Default values apply to fields and array elements. A local variable must be definitely assigned before reading it.
+
+| Type | Width | Range or values | Default field value |
+| --- | --- | --- | --- |
+| `byte` | 8 bits | −128 to 127 | `0` |
+| `short` | 16 bits | −32,768 to 32,767 | `0` |
+| `int` | 32 bits | −2<sup>31</sup> to 2<sup>31</sup> − 1 | `0` |
+| `long` | 64 bits | −2<sup>63</sup> to 2<sup>63</sup> − 1 | `0L` |
+| `float` | 32 bits | About 6–7 decimal significant digits | `0.0f` |
+| `double` | 64 bits | About 15–16 decimal significant digits | `0.0d` |
+| `char` | 16 bits | 0 to 65,535 | `'\u0000'` |
+| `boolean` | Physical size unspecified | `true` or `false` | `false` |
+
+#### Signed integer types
+
+<figure className="diagram">
+  <div className="diagram-grid">
+    <div className="diagram-card"><strong>byte · 8 bits</strong><meter min={0} max={64} value={8} aria-label="byte uses 8 bits" /><span>Small signed integers</span></div>
+    <div className="diagram-card"><strong>short · 16 bits</strong><meter min={0} max={64} value={16} aria-label="short uses 16 bits" /><span>16-bit signed integers</span></div>
+    <div className="diagram-card"><strong>int · 32 bits</strong><meter min={0} max={64} value={32} aria-label="int uses 32 bits" /><span>General-purpose integers</span></div>
+    <div className="diagram-card"><strong>long · 64 bits</strong><meter min={0} max={64} value={64} aria-label="long uses 64 bits" /><span>Large signed integers</span></div>
+  </div>
+  <figcaption>Widths are shown relative to the 64 bits of a long.</figcaption>
+</figure>
+
+~~~java
+byte age = 21;
+short year = 2026;
+int population = 20_000_000;
+long transactionId = 9_876_543_210L;
+~~~
+
+Underscores improve readability without changing the number. The `L` suffix makes the literal a `long`. Prefer uppercase `L` because lowercase `l` resembles the digit `1`.
+
+<Callout kind="doubt" title="Why does byte have a range of −128 to 127?">
+  Eight bits give 2<sup>8</sup> = 256 patterns. Java represents its signed integers in two's complement. For <i>n</i> bits, the minimum is −2<sup><i>n</i> − 1</sup> and the maximum is 2<sup><i>n</i> − 1</sup> − 1. For a byte, the minimum is −2<sup>7</sup> = −128 and the maximum is 2<sup>7</sup> − 1 = 127. The leftmost bit has weight −128. The remaining weights from left to right are 64, 32, 16, 8, 4, 2 and 1.
+</Callout>
+
+The source begins the byte visualizer at `5`, or `00000101` in binary and `0x05` in hexadecimal. Explore the boundary values `-128`, `-1`, `0` and `127`.
+
+<JavaFundamentals id="signed-byte" />
+
+#### Integer overflow
+
+What happens when an `int` exceeds its maximum? Incrementing `Integer.MAX_VALUE` wraps to `Integer.MIN_VALUE`.
+
+~~~java filename=OverflowDemo.java
+public class OverflowDemo {
+    public static void main(String[] args) {
+        int number = Integer.MAX_VALUE;
+        System.out.println(number);
+        number++;
+        System.out.println(number);
+    }
+}
+~~~
+
+~~~text
+2147483647
+-2147483648
+~~~
+
+<figure className="diagram">
+  <Flow steps={['Minimum int · −2³¹', '0', 'Maximum int · 2³¹ − 1']} />
+  <Flow steps={['Maximum int · 2,147,483,647', 'Add 1', 'Wrap to −2,147,483,648']} />
+  <figcaption>The top line is the signed int range. The lower line follows the increment from the maximum back to the minimum.</figcaption>
+</figure>
+
+<Download id="overflow-demo" />
+
+Ordinary integer addition does not throw on overflow. When overflow in totals, counters, quantities or transaction amounts must be detected, use an operation such as `Math.addExact`. This call throws `ArithmeticException`. [Java 17 Math.addExact](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Math.html#addExact(int,int))
+
+~~~java
+Math.addExact(Integer.MAX_VALUE, 1);
+~~~
+
+#### Floating-point types
+
+Floating-point types represent fractional numbers as well as whole numbers. A decimal floating-point literal is a `double` by default. Use the `f` or `F` suffix for a `float` literal.
+
+~~~java
+float temperature = 36.5f;
+double price = 1499.99;
+float x = 10.5;    // Compilation error
+float y = 10.5f;   // Valid
+~~~
+
+| Feature | `float` | `double` |
+| --- | --- | --- |
+| Width | 32 bits | 64 bits |
+| Approximate precision | 6–7 significant digits | 15–16 significant digits |
+| Literal suffix | `f` | Optional `d` |
+| Example uses | Graphics, large numerical arrays | General floating-point calculations |
+| Default decimal literal type | No | Yes |
+
+<Callout kind="clarification" title="IEEE 754 ranges and special values">
+  In Java 17, float is IEEE 754 binary32 and double is binary64. The largest finite magnitudes are about 3.4028235 × 10<sup>38</sup> and 1.7976931348623157 × 10<sup>308</sup>. The smallest positive nonzero values, including subnormal values, are about 1.4 × 10<sup>−45</sup> and 4.9 × 10<sup>−324</sup>. Both formats also include signed zeros, infinities and NaN. [Java 17 Language Specification `4.2.3](https://docs.oracle.com/javase/specs/jls/se17/html/jls-4.html#jls-4.2.3)
+</Callout>
+
+#### Why can 0.1 + 0.2 look unexpected?
+
+~~~java filename=DecimalDemo.java
+public class DecimalDemo {
+    public static void main(String[] args) {
+        double result = 0.1 + 0.2;
+        System.out.println(result);
+    }
+}
+~~~
+
+<figure className="diagram">
+  <div className="diagram-grid">
+    <div className="diagram-card"><strong>Mathematical sum</strong><code>0.3</code></div>
+    <div className="diagram-card"><strong>Printed double result</strong><code>0.30000000000000004</code></div>
+  </div>
+  <figcaption>Small representation and rounding errors can become visible in arithmetic.</figcaption>
+</figure>
+
+Java's IEEE 754 floating-point formats are binary. The decimal fraction `0.1` has a repeating binary expansion, so it cannot be represented exactly by a finite binary fraction. The operands and the result are rounded to representable values.
+
+<Download id="decimal-demo" />
+
+#### What should we use for financial calculations?
+
+Use `BigDecimal` when decimal amounts need exact decimal representation. The following code adds the values created from the strings `"0.1"` and `"0.2"`.
+
+~~~java filename=MoneyDemo.java
+import java.math.BigDecimal;
+
+public class MoneyDemo {
+    public static void main(String[] args) {
+        BigDecimal a = new BigDecimal("0.1");
+        BigDecimal b = new BigDecimal("0.2");
+        BigDecimal result = a.add(b);
+        System.out.println(result);
+    }
+}
+~~~
+
+~~~text
+0.3
+~~~
+
+<Download id="money-demo" />
+
+Prefer decimal strings for exact monetary amounts or use a suitable factory such as `BigDecimal.valueOf`. Passing a `double` to `new BigDecimal(0.1)` captures that binary approximation. Exact decimal inputs are important for banking, billing and payment services, where the application also needs an explicit policy for scale and rounding. [Java 17 BigDecimal](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/math/BigDecimal.html)
+
+#### Character data type
+
+A `char` is an unsigned 16-bit UTF-16 code unit. Each variable below holds the code unit for the letter A.
+
+~~~java
+char grade = 'A';
+char letter = 65;
+char unicode = '\u0041';
+System.out.println(grade);
+System.out.println(letter);
+System.out.println(unicode);
+~~~
+
+~~~text
+A
+A
+A
+~~~
+
+A Unicode code point outside the Basic Multilingual Plane is represented by two UTF-16 code units called a **surrogate pair**. Many emojis need two code units. The `String.length()` method counts those units.
+
+~~~java
+System.out.println("😀".length()); // 2
+~~~
+
+The roadmap previews more on [Chapter 5: Strings, Wrappers and Generics](/library/java/roadmap#chapter-5).
+
+#### Boolean data type
+
+A `boolean` has the value `true` or `false`. The language specifies those two values without prescribing a universal physical size for an individual `boolean` variable.
+
+~~~java
+boolean isLoggedIn = true;
+boolean isAdmin = false;
+boolean paymentCompleted = true;
+~~~
+
+Java requires a condition of type `boolean` or `Boolean` that can be unboxed. Unlike C, Java cannot use an integer as a condition.
+
+~~~java
+if (1) {
+    // Compilation error in Java
+}
+~~~
+
+### 2.3.2 Reference data types
+
+A reference variable can refer to an object, including an array, or hold `null`. The variable and the object it refers to are distinct.
+
+~~~java
+String name = "Amit";
+Student student = new Student();
+int[] marks = {80, 90, 85};
+~~~
+
+<figure className="diagram">
+  <div className="diagram-grid">
+    <div className="diagram-card"><strong>Local variables</strong><code>int age = 21</code><span><code>Student student</code> holds reference A →</span></div>
+    <div className="diagram-card"><strong>Heap</strong><span>Student object reached by reference A</span><code>name = null</code><code>rollNumber = 0</code></div>
+  </div>
+  <figcaption>The primitive local holds 21 directly. The reference local holds a reference value that identifies a Student object.</figcaption>
+</figure>
+
+| Primitive types | Reference types |
+| --- | --- |
+| Hold primitive values. | Hold references or `null`. |
+| Eight built-in types. | Include classes, interfaces and arrays. |
+| Cannot hold `null`. | Can hold `null`. |
+| Have no instance methods. | Objects can have methods. |
+| Assignment copies the primitive value. | Assignment copies the reference value. |
+
+#### What does null mean?
+
+`name` is a variable, and its current value refers to no object. Invoking `length()` through it throws a `NullPointerException`.
+
+~~~java
+String name = null;
+System.out.println(name.length());
+~~~
+
+#### Default values of fields
+
+~~~java filename=DefaultDemo.java
+public class DefaultDemo {
+    int number;
+    double price;
+    boolean active;
+    char letter;
+    String name;
+
+    public static void main(String[] args) {
+        DefaultDemo obj = new DefaultDemo();
+        System.out.println(obj.number);
+        System.out.println(obj.price);
+        System.out.println(obj.active);
+        System.out.println((int) obj.letter);
+        System.out.println(obj.name);
+    }
+}
+~~~
+
+~~~text
+0
+0.0
+false
+0
+null
+~~~
+
+The cast displays the numeric value of the default `char` rather than printing the NUL code unit. [Java 17 Language Specification `4.12.5](https://docs.oracle.com/javase/specs/jls/se17/html/jls-4.html#jls-4.12.5)
+
+<Download id="default-demo" />
+
+### Introduction to wrapper classes
+
+Some APIs, collections and generic types need object representations of primitive values. Java provides a wrapper class for each primitive type.
+
+| Primitive | Wrapper |
+| --- | --- |
+| `byte` | `Byte` |
+| `short` | `Short` |
+| `int` | `Integer` |
+| `long` | `Long` |
+| `float` | `Float` |
+| `double` | `Double` |
+| `char` | `Character` |
+| `boolean` | `Boolean` |
+
+~~~java
+int a = 10;
+Integer b = a; // Autoboxing
+int c = b;     // Unboxing
+~~~
+
+`ArrayList<Integer> numbers;` uses a reference type as a type argument. `ArrayList<int>` is a compile-time error. Java can reuse cached wrapper objects during autoboxing. [Chapter 5](/library/java/roadmap#chapter-5) will cover caching, equality and failures when unboxing `null`.

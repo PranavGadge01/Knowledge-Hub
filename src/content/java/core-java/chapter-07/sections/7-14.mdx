@@ -1,0 +1,279 @@
+Until now, we have stored individual values in collections.
+
+But sometimes we want to associate one piece of information with another.
+
+For example: Roll number Student
+
+101 Amit
+
+102 Neha
+
+103 Rahul
+
+Instead of searching a List of students every time we need a particular roll number, we can use a Map.
+
+Map&lt;Integer, String&gt; students =
+
+```java
+
+ new HashMap<>();
+ students.put(101, "Amit");
+ students.put(102, "Neha");
+ students.put(103, "Rahul");
+ System.out.println(students.get(102));
+
+```
+
+**Output:**
+
+Neha
+
+Map associates keys with values.
+
+Keys must be unique according to the implementation's applicable equality or ordering contract. Values can be repeated. Keys Values
+
+101 Amit
+
+102 Neha
+
+103 Rahul
+
+#### 7.14.1 What happens when we insert a duplicate key?
+
+
+
+```java
+
+ students.put(101, "Arjun");
+
+```
+
+The value associated with key 101 is replaced.
+
+The Map does not create a second independent mapping for the same key.
+
+#### 7.14.2 Important Map methods
+
+
+
+Method Purpose
+
+```java
+
+put(k, v)
+
+```
+
+Inserts or replaces a mapping
+
+```java
+
+get(k)
+
+```
+
+Retrieves the associated value
+
+```java
+
+getOrDefault(k, d)
+
+```
+
+Retrieves the value, or a default for an absent key
+
+```java
+
+containsKey(k)
+
+```
+
+Checks whether a key exists
+
+```java
+
+containsValue(v)
+
+```
+
+Checks whether a value exists
+
+```java
+
+remove(k)
+
+```
+
+Removes a mapping
+
+```java
+
+putIfAbsent(k, v)
+
+```
+
+Associates a value when absent or currently mapped to null
+
+```java
+
+replace(k, v)
+
+```
+
+Replaces an existing mapping
+
+```java
+
+computeIfAbsent(k, f)
+
+```
+
+Computes a value if absent or mapped to null
+
+```java
+
+compute(k, f)
+
+```
+
+Recomputes a mapping Method Purpose
+
+```java
+
+merge(k, v, f)
+
+```
+
+Combines an existing value with a supplied value
+
+```java
+
+keySet()
+
+```
+
+Returns a view of keys
+
+```java
+
+values()
+
+```
+
+Returns a collection view of values
+
+```java
+
+entrySet()
+
+```
+
+Returns a set view of mappings
+
+```java
+
+forEach()
+
+```
+
+Processes key-value pairs
+
+#### 7.14.3 Iterating over a Map
+
+
+
+```java
+
+ import java.util.*;
+ public class MapDemo {
+ public static void main(String[] args) {
+
+```
+
+Map&lt;Integer, String&gt; students =
+
+```java
+
+ new LinkedHashMap<>();
+ students.put(101, "Amit");
+ students.put(102, "Neha");
+ students.put(103, "Rahul");
+ for (Map.Entry<Integer, String> entry
+ : students.entrySet()) {
+ System.out.println(
+ entry.getKey() + ": "
+ + entry.getValue()
+ );
+ }
+ }
+ }
+
+```
+
+**Output:**
+
+101: Amit 102: Neha 103: Rahul
+
+We used LinkedHashMap here to make the demonstrated output order predictable.
+
+#### 7.14.4 Map views are not independent copies
+
+
+
+Map&lt;Integer, String&gt; map =
+
+```java
+
+ new HashMap<>();
+ map.put(101, "Amit");
+ Set<Integer> keys = map.keySet();
+ keys.remove(101);
+ System.out.println(map.isEmpty());
+
+```
+
+**Output:**
+
+true
+
+The keySet is backed by the map. Removing a key through that view removes its mapping from the original map.
+
+Similarly, applicable modifications through entrySet() or values() can affect the map.
+
+#### 7.14.5 Null ambiguity
+
+
+
+HashMap permits null values.
+
+Map&lt;String, Integer&gt; marks =
+
+```java
+
+ new HashMap<>();
+ marks.put("Amit", null);
+
+```
+
+Both operations below return null:
+
+```java
+
+ marks.get("Amit");
+ marks.get("Unknown");
+
+```
+
+But the first key exists and the second does not.
+
+To distinguish them:
+
+```java
+
+ marks.containsKey("Amit");    // true
+ marks.containsKey("Unknown"); // false
+Also remember that getOrDefault() returns the mapped null when a key is present
+
+```
+
+with a null value. It does not universally replace null with the default.

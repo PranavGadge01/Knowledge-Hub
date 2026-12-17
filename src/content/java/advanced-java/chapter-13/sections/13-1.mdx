@@ -1,0 +1,47 @@
+### Start with the repeated work
+
+Suppose the browser asks for Student 101. JDBC makes the steps explicit:
+
+```java
+try (PreparedStatement statement = connection.prepareStatement(
+        "SELECT id, name FROM students WHERE id = ?")) {
+    statement.setLong(1, 101L);
+    try (ResultSet result = statement.executeQuery()) {
+        if (result.next()) {
+            Student student = new Student();
+            student.setId(result.getLong("id"));
+            student.setName(result.getString("name"));
+        }
+    }
+}
+```
+
+`prepareStatement` creates a command from a SQL template. `setLong` binds the first value. `executeQuery` obtains rows. `next` moves to the first row if there is one. Finally, our code reads each column and constructs the corresponding object. Chapter 10 explained resource cleanup and transaction boundaries; those still apply here.
+
+The database stores rows and columns. Java code works with objects, references and collections. **Mapping** means describing how these representations correspond. Student ID maps to a primary key; Student name maps to a text column. A student’s department reference maps to a foreign key, not a memory address.
+
+With a registered entity mapping, the corresponding read becomes:
+
+```java
+Student student = session.find(Student.class, 101L);
+```
+
+`Student.class` identifies the mapped Java type. `101L` is its key. The result is a Student or `null`; it is not a `ResultSet`. Hibernate checks the current unit of work, obtains a row when needed and translates it into the object. We have moved repetitive translation work into a library. We have not removed database communication.
+
+<JavaAdvancedLab chapter={13} id="jdbc-vs-hibernate" />
+
+### Where JDBC remains useful
+
+JDBC offers direct control over SQL and row processing. A reporting query with carefully tuned SQL may be clearer in JDBC. Hibernate helps when an application repeatedly loads and changes related objects. It adds mapping rules, tracking and fetching choices that developers must understand. Both approaches can exist in one application, but sharing a transaction between them needs deliberate connection and transaction coordination.
+
+The original source’s architecture is preserved:
+
+```text
+Servlet / Service → Hibernate → JDBC API + database driver → MySQL
+                         ↑
+               object/table mapping metadata
+```
+
+The arrows describe responsibilities, not a separate network hop for every box. Hibernate and the JDBC driver normally execute inside the Java process; the driver communicates with the database server.
+
+**Check yourself:** if Hibernate generates a slow SELECT, should we stop learning SQL? No. Inspect the generated statement, its parameters, indexes, result size and database execution plan. ORM makes SQL easier to produce, including accidentally expensive SQL.

@@ -1,0 +1,316 @@
+HashMap and HashSet rely heavily on these methods.
+
+This is one of the most common sources of subtle bugs when using custom Java objects as collection keys.
+
+#### 7.16.1 Default object equality
+
+
+
+Consider:
+
+```java
+
+ class Student {
+ int rollNumber;
+ Student(int rollNumber) {
+ this.rollNumber = rollNumber;
+ }
+ }
+
+```
+
+Now create two objects:
+
+```java
+
+ Student a = new Student(101);
+ Student b = new Student(101);
+ System.out.println(a.equals(b));
+
+```
+
+**Output:**
+
+false
+
+Although both objects contain the same roll number, Student has not overridden equals().
+
+The inherited Object.equals() method uses reference identity.
+
+#### 7.16.2 The problem inside HashSet
+
+
+
+```java
+
+ Set<Student> students = new HashSet<>();
+ students.add(new Student(101));
+ students.add(new Student(101));
+ System.out.println(students.size());
+
+```
+
+**Output:**
+
+2
+
+The set sees two distinct objects according to their default equality behavior.
+
+If our business rule says that students with the same roll number represent the same logical student, we need to define that equality explicitly.
+
+#### 7.16.3 Complete correct implementation
+
+
+
+StudentEqualityDemo.java
+
+```java
+
+ import java.util.*;
+ public class StudentEqualityDemo {
+ static final class Student {
+ private final int rollNumber;
+ private final String name;
+ Student(int rollNumber, String name) {
+ this.rollNumber = rollNumber;
+ this.name = name;
+ }
+ @Override
+ public boolean equals(Object other) {
+ if (this == other) {
+ return true;
+ }
+ if (!(other instanceof Student s)) {
+ return false;
+ }
+ return rollNumber == s.rollNumber;
+ }
+ @Override
+ public int hashCode() {
+ return Integer.hashCode(rollNumber);
+ }
+ }
+ public static void main(String[] args) {
+ Student a = new Student(101, "Amit");
+ Student b = new Student(101, "Arjun");
+
+```
+
+Set&lt;Student&gt; students =
+
+```java
+
+ new HashSet<>();
+ students.add(a);
+ students.add(b);
+ System.out.println(a.equals(b));
+ System.out.println(
+ a.hashCode() == b.hashCode()
+ );
+ System.out.println(students.size());
+ }
+ }
+
+```
+
+**Expected output:**
+
+true true 1
+
+Here, we deliberately defined logical identity using roll number alone.
+
+Whether this is appropriate depends on the application. Roll numbers may only be unique within a particular class or academic year, requiring a composite identity instead.
+
+#### 7.16.4 Equality contract
+
+
+
+A correctly implemented equals() should be:
+
+Property Meaning
+
+Reflexive
+
+```java
+
+          a.equals(a) is true
+
+```
+
+Symmetric If a equals b, b equals a
+
+Transitive If a equals b and b equals c, a equals c
+
+Consistent Repeated comparisons agree while relevant state is unchanged
+
+Null-safe
+
+```java
+
+          a.equals(null) is false for non-null a
+
+```
+
+The hashCode() contract requires equal objects to have equal hash codes.
+
+Unequal objects are allowed to have the same hash code. a.equals(b) == true Same hash required
+
+Same hash code May still be unequal
+
+Different hash codes Cannot be equal
+
+#### 7.16.5 What if we override only equals()?
+
+
+
+If two objects are logically equal but have different hash codes, a HashMap may look for them in different buckets.
+
+It may fail to find an existing logically equal key.
+
+Always implement hashCode() consistently when overriding equals().
+
+The reverse is not sufficient either. Giving every object the same hash code does not make the objects equal, and it can cause substantial collision-related performance degradation.
+
+#### 7.16.6 Mutable key problem
+
+
+
+Consider a key whose hash code depends on a mutable ID.
+
+```java
+
+ import java.util.*;
+ public class MutableKeyDemo {
+ static class Key {
+ int id;
+ Key(int id) {
+ this.id = id;
+ }
+ @Override
+ public int hashCode() {
+ return id;
+ }
+ @Override
+ public boolean equals(Object other) {
+
+```
+
+return other instanceof Key k
+
+```java
+
+ && id == k.id;
+ }
+ }
+ public static void main(String[] args) {
+ Map<Key, String> map = new HashMap<>();
+ Key key = new Key(1);
+ map.put(key, "Student");
+ System.out.println(map.get(key));
+ key.id = 2;
+ System.out.println(map.get(key));
+ System.out.println(map.size());
+ }
+ }
+
+```
+
+Typical OpenJDK output:
+
+Student null 1
+
+The entry is still stored in the bucket selected when the key's ID was 1. The lookup now calculates a different bucket. The map contains a record that has become difficult to locate through its normal key- lookup mechanism.
+
+The Map contract does not specify behavior when a key is mutated in a way that affects equality while it is stored.
+
+Interactive mutable key demonstration
+
+```java
+
+   Key key = new Key(1);
+   map.put(key, "Student");
+   key.id = 1;
+   map.get(key);
+
+```
+
+Current key ID 1
+
+1
+
+[1]
+
+Entry [2]
+
+— [3]
+
+— [4]
+
+— [5]
+
+— [6]
+
+— [7]
+
+— [8]
+
+—
+
+Lookup uses current hash; stored entry stays in bucket 1.
+
+```java
+
+ Simulated get(key)
+
+```
+
+"Student"
+
+Prefer immutable keys, or at least ensure that the fields used for equality and hashing do not change while the key is in the map.
+
+#### 7.16.7 Records as map keys
+
+
+
+Records provide generated equals() and hashCode() methods based on their components.
+
+```java
+
+ record StudentKey(
+
+```
+
+String department, int rollNumber
+
+```java
+
+ ) {}
+
+```
+
+Map&lt;StudentKey, String&gt; students =
+
+```java
+
+ new HashMap<>();
+ students.put(
+ new StudentKey("IT", 101),
+ "Amit"
+ );
+ System.out.println(
+ students.get(new StudentKey("IT", 101))
+ );
+
+```
+
+**Output:**
+
+Amit
+
+Records are particularly useful for composite keys when their components are immutable.
+
+Remember that a record can still contain a reference to a mutable object. Record immutability is not automatically deep immutability.
+
+## Interactive experiment
+
+<JavaNextLab chapter={7} id="mutable-key" />

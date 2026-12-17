@@ -1,0 +1,349 @@
+Complete these exercises in increasing order of difficulty.
+
+Chapter 6 practical lab tracker 0/32
+
+Level 1 — Exception fundamentals 0/6
+
+Safe division calculator
+
+Accept two integers and handle invalid input and a zero divisor.
+
+Array index validation
+
+Access an array safely and compare explicit range checking with catching an exception.
+
+Multiple catch blocks
+
+Handle NumberFormatException and ArithmeticException separately.
+
+Finally execution
+
+Compare normal execution, an exception and a return from a try block.
+
+Propagation trace
+
+Build a four-method call chain and observe which methods complete abruptly.
+
+Bytecode inspection
+
+Compile the original division-by-zero example and inspect the exception table using javap - c. Level 2 — Advanced exception handling 0/6
+
+Custom exception
+
+Create InvalidAgeException or InvalidMarksException with meaningful messages.
+
+Exception chaining
+
+Wrap an IOException while preserving the original cause.
+
+Overriding rules
+
+Experiment with narrower, broader and unrelated checked exception declarations.
+
+Custom AutoCloseable resource
+
+Build a resource that reports when it opens and closes.
+
+Suppressed exceptions
+
+```java
+
+   Make both the processing body and two closing operations fail; inspect all exceptions.
+
+```
+
+Resource initialization failure
+
+Simulate failure when constructing the second resource and observe closing of the first.
+
+Level 3 — File operations 0/8
+
+File metadata viewer
+
+Display name, size, type and absolute path.
+
+Directory creator
+
+```java
+
+   Create nested directories using Files.createDirectories().
+
+```
+
+Text file editor
+
+Implement overwrite and append modes.
+
+Binary file copier
+
+Copy an image or PDF using a reusable byte buffer and verify the bytes match.
+
+Unicode text writer
+
+Save English, Marathi and emoji text using UTF-8 and read it back.
+
+Line counter
+
+Count lines in a large file using BufferedReader.
+
+Directory tree viewer
+
+```java
+
+   List nested directories using Files.walk() and close the returned stream.
+
+```
+
+Random-access binary records
+
+```java
+
+   Store integers and update a selected value using seek().
+
+```
+
+Level 4 — Advanced I/O and reliability 0/7
+
+Buffered I/O experiment
+
+Compare single-byte and buffered file copying under a controlled workload.
+
+Data stream records
+
+Store and restore typed primitive fields in a defined order.
+
+Serialization laboratory
+
+Serialize a trusted local object and investigate transient fields.
+
+Serialization compatibility
+
+Change a demo class's serialVersionUID and observe the resulting failure.
+
+FileChannel exercise
+
+Copy a file using ByteBuffer and inspect position and limit changes.
+
+Resource leak investigation
+
+Compare a correctly closed stream loop with a carefully bounded local resource-retention experiment.
+
+Safe report publication
+
+Write to a temporary file and replace an existing report only after successful completion.
+
+Level 5 — Mini-project extensions 0/5
+
+StudentFileApp extension
+
+Accept student IDs, reject duplicates and implement clear command-line exit codes.
+
+Log analyzer
+
+Read a large log file line by line and summarize error categories.
+
+Configuration loader
+
+Load a local configuration file and distinguish missing, malformed and invalid values.
+
+Backup utility
+
+Copy selected files into a backup directory and report individual failures.
+
+File integrity verifier Calculate and compare SHA-256 hashes using incremental byte reads.
+
+Chapter 6 coverage and quality review
+
+Original notes integration and corrections
+
+Original material Treatment
+
+Exception handling as a Core Java topic Completed
+
+Java robustness explanation Refined
+
+```java
+
+try { int x = 10 / 0; }
+
+```
+
+Preserved, executed and inspected
+
+```java
+
+catch(Exception e)
+
+```
+
+Expanded into specific handling
+
+File class reference Fully explained
+
+Stream reference Expanded into the I/O hierarchy
+
+```java
+
+finalize() throws Throwable
+
+```
+
+Connected to resource management
+
+Checked and unchecked exceptions Detailed new material
+
+Exception propagation and overriding Detailed new material
+
+Custom exceptions and chaining Added
+
+Try-with-resources and suppression Added
+
+Modern Path and Files Added
+
+Byte and character streams Added
+
+Buffered I/O and encoding Added
+
+Data streams and NIO Added
+
+Serialization and deserialization Added
+
+File processing project Implemented and tested
+
+Important misconceptions corrected Incorrect assumption Correct understanding
+
+Exception handling guarantees that a program never crashes It provides controlled failure-handling mechanisms
+
+Checked exceptions happen at compile time Their handling is checked at compile time
+
+finally always executes under every circumstance System termination and other conditions can prevent execution
+
+throws handles an exception It declares an exception contract
+
+Catching Exception catches every Throwable Error is a separate branch
+
+A File object creates a physical file It represents a pathname
+
+Every byte is one character Text requires appropriate encoding and decoding
+
+```java
+
+read() returns byte
+
+```
+
+It returns int to accommodate the EOF sentinel
+
+```java
+
+available() gives total file size
+
+```
+
+It estimates available non-blocking input
+
+Every buffer read fills the entire array Reads can return a smaller byte count
+
+flush guarantees data is physically stored It forwards applicable buffered output
+
+Garbage collection guarantees prompt file closing External resources need deterministic cleanup
+
+Serializable stores raw heap memory Java serialization encodes an object graph
+
+transient encrypts or secures information It excludes a field from default serialization
+
+NIO always means non-blocking I/O File and channel operations may be blocking
+
+Actual technical verification
+
+I independently compiled and ran selected examples using OpenJDK 21.0.12.1, targeting Java 17.
+
+Verification Result
+
+Original division-by-zero program Passed
+
+JVM exception table inspection using javap Verified Verification Result
+
+Multiple-resource reverse closing order Passed
+
+Primary and suppressed exceptions Passed
+
+Serialization and restoration Passed
+
+Transient field restoration Passed
+
+Example deserialization filter Passed
+
+StudentFileApp valid and invalid records Passed
+
+StudentFileApp with zero valid records Passed
+
+Actual report file generation Passed
+
+Scope and limitations
+
+I reviewed the original 27-page PDF's extracted text and a rendered overview of its pages. The source contains only brief introductory material on exception handling, files and streams, so the detailed Java I/O syllabus in this chapter is newly developed material rather than existing notes reproduced from the PDF. Small handwritten annotations may not be fully discernible in the rendered overview.
+
+I used Java 17 for consistency with previous chapters. I added data streams, RandomAccessFile, NIO channels and secure file-handling considerations to make the chapter more complete for backend development.
+
+The verification table identifies the examples actually executed. Other code samples include expected outputs but were not individually compiled in this turn. Interactive laboratories are educational simulations rather than embedded Java runtimes.
+
+Official reference material
+
+Reference Purpose
+
+docs.oracle.com Exception hierarchy and checking rules
+
+docs.oracle.com Try, catch, finally and resource handling
+
+docs.oracle.com Traditional Java I/O classes
+
+docs.oracle.com Modern filesystem paths Reference Purpose
+
+docs.oracle.com Filesystem operations
+
+docs.oracle.com Buffer operations
+
+docs.oracle.com Object serialization
+
+docs.oracle.com Deserialization safeguards
+
+JAVA MASTER NOTES — VOLUME 01
+
+Chapter 1 — Completed
+
+Introduction to Java and JVM Internals
+
+Chapter 2 — Completed
+
+Java Programming Fundamentals
+
+Chapter 3 — Completed
+
+Object-Oriented Programming
+
+Chapter 4 — Completed
+
+Memory Management and Class Structure
+
+Chapter 5 — Completed
+
+Strings, Wrapper Classes and Generics
+
+Chapter 6 — Completed
+
+Exception Handling and File Handling
+
+Overall handbook progress 16.67%
+
+9 of 36 chapters 9/9 Core Java
+
+List Set Queue Map UP NEXT Chapter 7 — Java Collections Framework
+
+Collection hierarchy, ArrayList, LinkedList, Stack, Vector, HashSet, TreeSet, HashMap, LinkedHashMap, TreeMap, Queue, Deque, PriorityQueue, Iterator, Comparable, Comparator and internal data structures.
+
+Chapter 7 is one of the most important chapters for Java development and technical interviews. We will go beyond collection methods and study their actual internal working, including dynamic array expansion, linked nodes, hashing, hash collisions, red-black trees, heaps and time complexity.
+
+Start Chapter 7
+
+02/12/2026, 22:11:57 · gpt-6-2-thinking

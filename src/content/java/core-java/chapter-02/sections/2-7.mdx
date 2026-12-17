@@ -1,0 +1,305 @@
+Real applications interact with users, receive data, process it and produce meaningful results.
+
+<figure className="diagram">
+  <Flow steps={["Input · user, file or API", "Processing · Java program", "Output · result or response"]} />
+  <figcaption>Input supplies data, your Java program processes it, and output returns the result.</figcaption>
+</figure>
+
+Java provides three standard streams through the `System` class.
+
+| Stream | Purpose | Type |
+| --- | --- | --- |
+| `System.in` | Standard input | InputStream |
+| `System.out` | Standard output | PrintStream |
+| `System.err` | Standard error output | PrintStream |
+
+### 2.7.1 Output using print, println and printf
+
+#### print()
+
+Prints the supplied value without automatically adding a line separator.
+
+```java
+System.out.print("Hello ");
+System.out.print("Java");
+```
+
+Output:
+
+```text
+Hello Java
+```
+
+#### println()
+
+Prints a value followed by a line separator.
+
+```java
+System.out.println("Hello");
+System.out.println("Java");
+```
+
+Output:
+
+```text
+Hello
+Java
+```
+
+#### printf()
+
+Produces formatted output.
+
+```java
+String name = "Amit";
+int age = 21;
+double marks = 87.5678;
+
+System.out.printf("Name: %s%n", name);
+System.out.printf("Age: %d%n", age);
+System.out.printf("Marks: %.2f%n", marks);
+```
+
+Output, assuming a locale using a decimal point:
+
+```text
+Name: Amit
+Age: 21
+Marks: 87.57
+```
+
+#### Format specifiers
+
+| Specifier | Purpose |
+| --- | --- |
+| `%d` | Decimal integer |
+| `%f` | Floating-point number |
+| `%.2f` | Two fractional digits |
+| `%s` | String representation |
+| `%c` | Character |
+| `%b` | Boolean representation |
+| `%x` | Hexadecimal integer |
+| `%n` | Platform-specific line separator |
+| `%%` | Literal percent sign |
+
+### Interactive formatted output
+
+<JavaFundamentals id="format" />
+
+Formatting changes the display while the original variable keeps its value. The browser demonstrates decimal formatting and can round some halfway values differently from Java’s Formatter.
+
+### 2.7.2 Scanner class
+
+The Scanner class reads and parses input from various sources, including standard input.
+
+```java
+import java.util.Scanner;
+```
+
+#### Complete program
+
+InputDemo.java
+
+```java filename=InputDemo.java
+import java.util.Scanner;
+
+public class InputDemo {
+
+    public static void main(String[] args) {
+
+        try (Scanner sc = new Scanner(System.in)) {
+
+            System.out.print("Enter name: ");
+            String name = sc.nextLine();
+
+            System.out.print("Enter age: ");
+            int age = sc.nextInt();
+            System.out.print("Enter marks: ");
+            double marks = sc.nextDouble();
+
+            System.out.println("\nStudent details");
+
+            System.out.println("Name: " + name);
+            System.out.println("Age: " + age);
+            System.out.println("Marks: " + marks);
+        }
+    }
+}
+```
+
+<Download id="input-demo" />
+
+Example execution:
+
+```text
+Enter name: Amit Sharma
+Enter age: 21
+Enter marks: 87.5
+
+Student details
+Name: Amit Sharma
+Age: 21
+Marks: 87.5
+```
+
+The try-with-resources block closes the Scanner when finished. In this standalone program, that also closes its underlying standard input. In applications where other components still need `System.in`, do not close it prematurely.
+
+#### Scanner methods
+
+| Method | Purpose |
+| --- | --- |
+| `next()` | Reads the next token |
+| `nextLine()` | Reads the remaining current line |
+| `nextInt()` | Reads an integer token |
+| `nextLong()` | Reads a long token |
+| `nextDouble()` | Reads a double token |
+| `nextBoolean()` | Reads a boolean token |
+| `hasNextInt()` | Checks whether the next token is a valid int |
+| `hasNext()` | Checks whether another token exists |
+
+Scanner normally separates input into tokens using whitespace as its default delimiter.
+
+[Scanner (Java SE 17 & JDK 17)](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Scanner.html)
+
+### 2.7.3 The Scanner newline problem
+
+This is one of the most common beginner errors.
+
+Consider:
+
+```java
+Scanner sc = new Scanner(System.in);
+
+System.out.print("Enter age: ");
+int age = sc.nextInt();
+
+System.out.print("Enter name: ");
+String name = sc.nextLine();
+
+System.out.println("Name: " + name);
+```
+
+When you enter the age and press Enter, the name input appears to get skipped.
+
+Why?
+
+#### Internal working
+
+Suppose the input stream contains:
+
+```text
+21\nAmit Sharma\n
+```
+
+<JavaFundamentals id="scanner" />
+
+The `nextInt()` call reads the integer token, while the following line separator remains available. The next `nextLine()` therefore returns the remaining current line, which may be empty.
+
+#### Solution 1 — Consume the remaining line
+
+```java
+int age = sc.nextInt();
+
+sc.nextLine();
+
+String name = sc.nextLine();
+```
+
+#### Solution 2 — Read complete lines and parse them
+
+```java
+int age = Integer.parseInt(sc.nextLine().trim());
+
+String name = sc.nextLine();
+```
+
+The second approach often makes mixed console input easier to reason about.
+
+### 2.7.4 Validating user input
+
+Suppose an application expects marks between 0 and 100.
+
+```java filename=ValidationDemo.java
+import java.util.Scanner;
+
+public class ValidationDemo {
+
+    public static void main(String[] args) {
+        try (Scanner sc = new Scanner(System.in)) {
+
+            System.out.print("Enter marks: ");
+
+            while (sc.hasNext()) {
+
+                if (sc.hasNextInt()) {
+
+                    int marks = sc.nextInt();
+
+                    if (marks >= 0 && marks <= 100) {
+                        System.out.println(
+                            "Accepted: " + marks
+                        );
+                        break;
+                    }
+
+                } else {
+                    sc.next(); // Discard invalid token
+                }
+
+                System.out.print("Enter valid marks: ");
+            }
+        }
+    }
+}
+```
+
+<Download id="validation-demo" />
+
+Example:
+
+```text
+Enter marks: 150
+Enter valid marks: abc
+Enter valid marks: 85
+Accepted: 85
+```
+
+When invalid input is encountered, we must consume it. Otherwise, a validation loop may repeatedly examine the same invalid token.
+
+### 2.7.5 BufferedReader
+
+Another input mechanism is `BufferedReader`.
+
+```java filename=ReaderDemo.java
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.io.IOException;
+
+public class ReaderDemo {
+
+    public static void main(String[] args)
+            throws IOException {
+
+        BufferedReader br = new BufferedReader(
+            new InputStreamReader(System.in)
+        );
+
+        System.out.print("Enter age: ");
+
+        int age = Integer.parseInt(br.readLine());
+
+        System.out.println("Age: " + age);
+    }
+}
+```
+
+<Download id="reader-demo" />
+
+| Scanner | BufferedReader |
+| --- | --- |
+| Convenient token parsing | Efficient buffered character input |
+| Directly reads int, double, etc. | Usually requires manual parsing |
+| Uses pattern-based tokenization | Simpler line-reading mechanism |
+| Convenient for learning | Useful for high-volume text input |
+
+We will study Java I/O in depth in [Chapter 6](/library/java/roadmap#chapter-6).

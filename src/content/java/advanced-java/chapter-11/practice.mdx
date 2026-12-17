@@ -1,0 +1,18 @@
+## Work from prediction to observation
+
+The browser labs model HTTP and servlet decisions with synthetic state. They do not execute Java, start Tomcat, contact MySQL or establish real timing guarantees. For each experiment, predict the state first, advance one step, then explain the result in terms of the real API rule.
+
+1. Change a URL’s port, path, query and fragment. Identify which changes affect server routing and which remain in the browser.
+2. Compare a form POST with a JSON POST. Inspect Content-Type and the difference between body bytes and servlet parameters.
+3. Change exact, path and extension mappings. Predict the selected target before revealing it.
+4. Build a response, flush it and attempt a status change. Explain what commitment prevents.
+5. Interleave two requests using a shared servlet field. Replace the field with request-local state and identify remaining shared objects.
+6. Advance the lifecycle through initialization and repeated requests. Edit configuration and distinguish edited values from the initialized copy.
+7. Diagnose an unreachable listener, unknown context, invalid input, missing row and database failure at the appropriate layer.
+8. Trace the integrated Student request from validated ID through a service lookup to a successful representation or 404.
+
+## Run the real project
+
+[Download the complete Student servlet project](/assets/java/advanced-java/chapter-11/student-web.zip). Read its README before running the schema or setting environment variables. Use an isolated learning database and the Java 17 / Tomcat 11 / Servlet 6.1 baseline.
+
+Record actual results for HelloServlet, list, details, search, registration, update, delete, malformed input, absent ID, duplicate email, invalid CSRF token and stopped database. The project tests exercise deterministic behavior and an embedded container; successful compilation alone does not prove MySQL connectivity or browser behavior in your environment.

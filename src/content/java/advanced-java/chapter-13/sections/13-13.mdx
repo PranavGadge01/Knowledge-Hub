@@ -1,0 +1,33 @@
+### Three caches answer different questions
+
+The first-level cache belongs to one persistence context. It preserves managed identity and tracks state. A **second-level cache** is optional shared entity/collection state across contexts, configured with a provider and suitable consistency rules. A **query cache** stores information about selected query results and needs invalidation. Enabling a cache name does not make every query free or every value fresh.
+
+<JavaAdvancedLab chapter={13} id="cache" />
+
+Use find twice, then run HQL and clear the context. Notice that an entity can be reused even when a query still executes. The lab disables shared caches so its identity behavior is visible.
+
+Cache data that is appropriate for the application’s read/write patterns. A constantly changing seat count needs careful concurrency control; a stable course catalog may be a more promising candidate. Out-of-band SQL changes can invalidate assumptions unless integrations and eviction are handled. Measure hit rates and correctness rather than adding caches to cover an inefficient query.
+
+### Batching work at two different layers
+
+**JDBC batching** groups compatible write statements for fewer database round trips. It is different from lazy association **batch fetching**, which groups reads. A setting such as `hibernate.jdbc.batch_size=25` is a starting point, not a promise that every 25 Java operations become one physical call. Statement shape, ordering, generated keys and driver behavior matter. IDENTITY inserts can prevent normal insert batching because keys must be obtained as rows are inserted.
+
+```java
+for (int index = 0; index < students.size(); index++) {
+    session.persist(students.get(index));
+    if ((index + 1) % 25 == 0) {
+        session.flush();
+        session.clear();
+    }
+}
+```
+
+This conceptual import loop bounds context growth. It still needs an explicit transaction and a deliberate failure/restart strategy. `clear()` detaches objects; do not use old detached references as if they were still tracked. The final partial batch is flushed before commit. Very large imports may need chunked transactions, database bulk tools or a carefully chosen stateless approach.
+
+### Observe before tuning
+
+Enable SQL logging locally and inspect parameter bindings carefully; logs can contain personal information and credentials. Hibernate statistics can count prepared statements, entity loads, cache hits and other provider events. Database execution plans reveal whether an index helps the actual predicate and ordering.
+
+Track at least query count, selected columns/rows, elapsed time, context memory, connection-pool waits and transaction duration. A page that executes two huge Cartesian queries may be slower than a page executing three bounded ones.
+
+**Exercise:** propose a student dashboard fetch plan, then explain which facts must be measured before deciding to add a cache. Keep the student count, enrollment count and course summary separate from complete entity graphs when a projection suffices.

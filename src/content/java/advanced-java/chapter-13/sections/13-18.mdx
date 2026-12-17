@@ -1,0 +1,26 @@
+### Tell the story without skipping a boundary
+
+An ordinary `new Student` exists only in Java. A registered mapping tells Hibernate where its fields belong. A session supplies a persistence context; persisting/loading makes an identity managed there. A managed field edit can be detected automatically. Flush executes pending SQL inside a transaction. Commit completes the database unit. Detach or close stops tracking. A new context can load another Java object for the same database key.
+
+The source’s final Java → Hibernate → JDBC → database → commit flow is preserved, with one essential clarification: SQL execution can precede commit, and a rollback can undo transaction work that already reached the database.
+
+| Responsibility | Hibernate helps with | We still decide |
+| --- | --- | --- |
+| Mapping | Translate fields and relationships | Keys, constraints and schema design |
+| Tracking | Managed identity and dirty checking | Session lifetime and authorized edits |
+| SQL | Generate mapped statements | Fetch plan, indexes and performance |
+| Transactions | Coordinate provider operations | Business boundary, conflicts and failure handling |
+| Relationships | Write mapped links/cascade operations | Ownership, lifetime and synchronization |
+| Schema | Generate/validate selected DDL | Reviewed migrations and data preservation |
+
+### Use the laboratories as revision
+
+Predict before clicking. When will the next SQL statement run? Which object is managed after merge? What remains after rollback? Which side changes the foreign key? How many association queries does the loop cause? Which editor loses an optimistic race? A good prediction explains the mechanism, not only the final number.
+
+The revision mode condenses the important distinctions. Practice provides supplementary quiz, interview and project exercises. The source has explanatory notes rather than a recoverable original assessment bank, so these new questions are labeled as teaching additions.
+
+### Volume 02 is the completed stage
+
+You have evolved one Student Management System from Java objects to JDBC, HTTP, Servlet/JSP MVC and Hibernate persistence. The Knowledge Hub itself remains a static, database-free learning application; browser simulations are local models. The downloadable Java applications are the part that connects to a database.
+
+Spring and later course topics stay in the roadmap. Do not skip to them until you can explain this application’s request, transaction and persistence lifecycles in your own words.

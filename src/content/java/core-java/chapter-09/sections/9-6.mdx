@@ -1,0 +1,114 @@
+HIGH-PRIORITY CONCURRENCY CONCEPT Creating multiple threads is relatively easy.
+
+The real difficulty begins when those threads access the same data that can change (shared mutable state).
+
+#### 9.6.1 The shared memory model
+
+Consider:
+
+Two threads share a single Counter object.
+
+| Thread A's private stack | Shared heap object | Thread B's private stack |
+| --- | --- | --- |
+| Counter reference | One Counter object, count = 0 | Counter reference |
+
+Each thread has its own execution stack (its local working space), but both references point to the same Counter object in shared memory.
+
+A change made to that object's fields can affect both threads.
+
+#### 9.6.2 Is count++ a single operation?
+
+At the Java source-code level:
+
+```java
+count++;
+```
+
+looks like one simple instruction. Conceptually, it consists of three steps: read the current value, add one, then write the result back. This is called a read-modify-write sequence.
+
+Another thread can interfere between these steps.
+
+Suppose count initially equals zero.
+
+| Step | Thread A | Thread B | Shared count |
+| ---: | --- | --- | ---: |
+| 1 | Reads 0 | — | 0 |
+| 2 | — | Reads 0 | 0 |
+| 3 | Calculates 1 | — | 0 |
+| 4 | — | Calculates 1 | 0 |
+| 5 | Writes 1 | — | 1 |
+| 6 | — | Writes 1 | 1 |
+
+Expected final value: 2.
+
+Actual final value in this execution: 1.
+
+One update was lost.
+
+#### 9.6.3 Interactive race condition laboratory
+
+Advance the working lab's predefined read/write schedule, then enable synchronization and compare the result. In the unsynchronized schedule, both threads read zero before either writes; both then write one, losing an increment. With synchronization, one complete increment finishes before another enters the protected operation.
+
+The browser model illustrates read-modify-write interleaving. It does not execute Java threads or simulate the full Java Memory Model.
+
+#### 9.6.4 Complete unsafe counter demonstration
+
+The intended result is 200000.
+
+The actual result can vary from run to run because updates are not coordinated. Some executions may lose updates, while another run might happen to return the expected value.
+
+Passing one execution is not proof that concurrent code is correct.
+
+#### 9.6.5 Race condition vs data race
+
+These terms are related but not identical.
+
+A race condition occurs when correctness depends on the relative timing or ordering of operations.
+
+A data race, in the Java Memory Model's technical sense, involves conflicting accesses to the same variable, at least one of which writes, without a required **happens-before** relationship. That relationship guarantees that one action's result is visible and correctly ordered before another action.
+
+For example, this check-then-act sequence is not one atomic operation:
+
+```java
+if (!map.containsKey(key)) {
+    map.put(key, value);
+}
+```
+
+`ConcurrentHashMap` is designed for use by multiple threads. Even with this map, another thread could intervene between the check and the insertion: the two method calls are not one combined operation.
+
+This can create a logical race condition without requiring unsafe internal memory access inside the concurrent map itself.
+
+A suitable atomic alternative for a `ConcurrentHashMap` is:
+
+```java
+map.putIfAbsent(key, value);
+```
+
+The map performs the check and insertion as one operation. The method returns `null` when this call inserted the value; otherwise, it returns the value that was already present.
+
+The exported counter programs were missing. The reconstructed suite contains a deterministic lost-update schedule, a synchronized counter and an `AtomicInteger` counter. The lost-update result is forced with latches so it does not rely on a lucky machine schedule.
+
+<Download id="reconstructed-concurrency" />
+
+#### 9.6.6 Critical section
+
+A critical section is a portion of code that accesses shared state and must be coordinated to maintain correctness.
+
+**Example:**
+
+```java
+synchronized boolean withdraw(int amount) {
+    if (balance < amount) {
+        return false;
+    }
+    balance -= amount;
+    return true;
+}
+```
+
+The balance check and subtraction together form one logical operation. Because this method is `synchronized`, only one thread at a time can run it on this account object, so it protects both statements. Protecting only the subtraction is insufficient because two threads could both pass the balance check before either deducts the money.
+
+## Interactive experiment
+
+<JavaNextLab chapter={9} id="race-condition" />

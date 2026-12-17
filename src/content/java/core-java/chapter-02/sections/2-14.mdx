@@ -1,0 +1,206 @@
+A method call initializes a new set of parameter variables from the argument values.
+
+Java always passes arguments by value. For object arguments, the copied value is an object reference.
+
+### 2.14.1 Passing primitive values
+
+```java filename=PassValueDemo.java
+public class PassValueDemo {
+
+    static void change(int number) {
+
+        number = 99;
+    }
+
+    public static void main(String[] args) {
+
+        int x = 10;
+
+        change(x);
+
+        System.out.println(x);
+    }
+}
+```
+
+<Download id="pass-value-demo" />
+
+Output:
+
+```text
+10
+```
+
+The parameter `number` receives a copy of x's value.
+
+| Frame | Before modification | After number = 99 |
+| --- | --- | --- |
+| main · x | 10 | 10 |
+| change · number | 10 | 99 |
+
+When the method returns, its parameter is no longer available. The caller's variable remains unchanged.
+
+### 2.14.2 Passing object references
+
+Now consider an array.
+
+```java filename=PassArrayDemo.java
+import java.util.Arrays;
+
+public class PassArrayDemo {
+
+    static void change(int[] numbers) {
+
+        numbers[0] = 99;
+    }
+
+    public static void main(String[] args) {
+
+        int[] arr = {10, 20, 30};
+
+        change(arr);
+
+        System.out.println(Arrays.toString(arr));
+    }
+}
+```
+
+<Download id="pass-array-demo" />
+
+Output:
+
+```text
+[99, 20, 30]
+```
+
+This might look like pass-by-reference, but it is still pass-by-value.
+
+The parameter receives a copy of the array reference. Both references initially refer to the same array.
+
+Changing the array through either reference affects that shared object.
+
+### 2.14.3 What if the method creates a new array?
+
+```java filename=ReassignDemo.java
+import java.util.Arrays;
+
+public class ReassignDemo {
+
+    static void change(int[] numbers) {
+
+        numbers = new int[]{99, 98, 97};
+    }
+
+    public static void main(String[] args) {
+
+        int[] arr = {10, 20, 30};
+
+        change(arr);
+
+        System.out.println(Arrays.toString(arr));
+    }
+}
+```
+
+<Download id="reassign-demo" />
+
+Output:
+
+```text
+[10, 20, 30]
+```
+
+The method changes its own reference parameter, not the caller's reference variable.
+
+### Interactive pass-by-value simulator
+
+<JavaFundamentals id="pass-by-value" />
+
+### 2.14.4 Why does a traditional swap method fail?
+
+```java
+static void swap(int a, int b) {
+
+    int temp = a;
+
+    a = b;
+
+    b = temp;
+}
+```
+
+Calling:
+
+```java
+int x = 10;
+int y = 20;
+
+swap(x, y);
+
+System.out.println(x + " " + y);
+```
+
+Output:
+
+```text
+10 20
+```
+
+Only the local parameter values are swapped.
+
+#### A possible solution
+
+Modify elements inside a shared array:
+
+```java
+static void swap(int[] arr, int i, int j) {
+
+    int temp = arr[i];
+
+    arr[i] = arr[j];
+
+    arr[j] = temp;
+}
+```
+
+Calling:
+
+```java
+int[] values = {10, 20};
+
+swap(values, 0, 1);
+
+System.out.println(Arrays.toString(values));
+```
+
+Output:
+
+```text
+[20, 10]
+```
+
+### Pass-by-value summary
+
+| Operation inside method | Effect on caller |
+| --- | --- |
+| Reassign primitive parameter | Original variable unchanged |
+| Reassign reference parameter | Original reference unchanged |
+| Modify shared object's field | Object may change |
+| Modify shared array element | Array changes |
+| Return a new value and assign it in caller | Caller variable receives returned value |
+
+#### Connection to Hibernate and Spring
+
+Later, you will encounter code like:
+
+```java
+Patient patient = repository.findById(id).orElseThrow();
+
+patient.setName("Updated Name");
+```
+
+The setter mutates the object referred to by the patient reference.
+
+If that entity is managed in a suitable Hibernate persistence context and transaction, Hibernate's dirty-checking mechanism may detect the change and synchronize it with the database.
+
+Understanding Java references first makes this behavior much easier to understand.

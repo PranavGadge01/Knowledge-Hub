@@ -1,0 +1,291 @@
+CHAPTER 4 MINI PROJECT MemoryLab
+
+Real JVM memory-retention and diagnostic experiment
+
+Allocation
+
+Retention
+
+Repeated creation of byte arrays
+
+Bounded vs growing collection
+
+Monitoring
+
+Diagnostics MemoryMXBean and process ID
+
+jcmd, GC logs and NMT
+
+Unlike our previous projects, this program is designed specifically to help us observe JVM memory behavior.
+
+We will simulate an application that processes repeated requests.
+
+Each request creates a byte array with a payload size of 256 KiB.
+
+There will be two operating modes:
+
+| Mode | Behavior |
+| --- | --- |
+| `bounded` | Retains at most eight arrays after each request |
+| `grow` | Retains every allocated array until explicitly cleared |
+
+By comparing these modes, we can distinguish the total allocation rate from the amount of data the application keeps reachable.
+
+#### 4.24.1 Complete runnable code
+
+MemoryLab.java
+
+<Download id="memory-lab" />
+
+~~~java filename=MemoryLab.java
+import java.util.ArrayDeque;
+import java.lang.management.ManagementFactory;
+
+public class MemoryLab {
+
+    private static final ArrayDeque<byte[]> retained =
+        new ArrayDeque<>();
+
+    private static final int BLOCK =
+        256 * 1024;
+
+    public static void main(String[] args)
+            throws Exception {
+
+        boolean bounded =
+            args.length == 0
+            || !args[0].equals("grow");
+        int rounds =
+            args.length > 1
+            ? Integer.parseInt(args[1])
+            : 80;
+
+        System.out.println(
+            "PID: " + ProcessHandle.current().pid()
+        );
+
+        for (int i = 1; i <= rounds; i++) {
+
+            // Simulate an incoming request
+
+            retained.addLast(new byte[BLOCK]);
+
+            // Apply retention policy
+
+            if (bounded && retained.size() > 8) {
+
+                retained.removeFirst();
+            }
+
+            // Observe memory after every 10 requests
+
+            if (i % 10 == 0) {
+
+                long used = ManagementFactory
+                    .getMemoryMXBean()
+                    .getHeapMemoryUsage()
+                    .getUsed();
+
+                System.out.printf(
+                    java.util.Locale.ROOT,
+                    "round=%d retained=%d "
+                    + "payload=%.2f MiB "
+                    + "heapUsed=%.2f MiB%n",
+
+                    i,
+
+                    retained.size(),
+                    retained.size()
+                        * (double) BLOCK / 1048576,
+
+                    used / 1048576.0
+                );
+            }
+
+            Thread.sleep(50);
+        }
+
+        System.out.println(
+            "Holding for inspection; press Enter to clear."
+        );
+
+        System.in.read();
+
+        retained.clear();
+
+        System.out.println(
+            "Retained blocks: " + retained.size()
+        );
+    }
+}
+~~~
+
+The program is intentionally single-threaded. It uses ArrayDeque as a simple retention structure; its full API and internal working will be studied in the Collections chapter.
+
+#### 4.24.2 Compile the program
+
+~~~bash
+javac --release 17 MemoryLab.java
+~~~
+
+### Experiment 1 — Bounded retention
+
+~~~bash
+java -Xms16m -Xmx64m -XX:+UseG1GC MemoryLab bounded 80
+~~~
+
+The application allocates 80 arrays during the experiment.
+
+Total array payload allocated over time:
+
+80 × 256 KiB = 20 MiB
+
+Maximum payload retained after processing a request: 8 × 256 KiB = 2 MiB
+
+Even though the application allocates 20 MiB in total, only eight arrays remain in the collection at the end.
+
+The remaining arrays become eligible for garbage collection, assuming no other live paths exist.
+
+### Experiment 2 — Growing retention
+
+~~~bash
+java -Xms16m -Xmx64m -XX:+UseG1GC MemoryLab grow 80
+~~~
+
+Now every array remains reachable through the static collection.
+
+At the end, the application retains:
+
+80 × 256 KiB = 20 MiB
+
+This experiment demonstrates the kind of object retention that can eventually become a heap memory leak.
+
+### Allocation vs retention
+
+24 MiB
+
+18 MiB
+
+12 MiB
+
+<SourceFigure src="/assets/java/memory-and-types/page-129-figure-1.webp" description={"Calculated payload retained after 80 allocations is 20 MiB for Growing versus 2 MiB for Bounded. The bounded curve levels off after eight arrays."} width={951} height={525} />
+
+Growing retention · Bounded retention
+
+Calculated retained array payload from the program logic, excluding object headers and all other heap allocations.
+
+#### 4.24.3 Actual verified program execution
+
+The PDF author reports compiling the program on OpenJDK 21, targeting Java 17, and running both modes for 20 rounds.
+
+Test 1 — Bounded mode
+
+`round=10 retained=8 payload=2.00 MiB heapUsed=4.05 MiB` `round=20 retained=8 payload=2.00 MiB heapUsed=7.05 MiB`
+
+`Holding for inspection; press Enter to clear.` `Retained blocks: 0`
+
+Test 2 — Growing mode
+
+`round=10 retained=10 payload=2.50 MiB heapUsed=4.05 MiB` `round=20 retained=20 payload=5.00 MiB heapUsed=7.05 MiB`
+
+`Holding for inspection; press Enter to clear.` `Retained blocks: 0`
+
+### Interesting observation
+
+Both runs reported the same heap usage at rounds 10 and 20, despite retaining different numbers of arrays.
+
+Why?
+
+Heap usage is not the same as retained live application data.
+
+In bounded mode, removed objects may still occupy heap memory until the JVM collects them. Library objects and runtime allocations also contribute to the measured heap usage.
+
+This is a practical demonstration of why you should not diagnose a memory leak from one heap-usage measurement alone.
+
+<JavaCoreLab id="memory-lab" />
+
+Try the following experiment:
+
+Select Growing mode and allocate several batches. Run simulated GC and observe that the retained payload does not decrease.
+
+Then clear the collection. The objects become unreachable, but their memory remains occupied in the simulation until the next GC.
+
+This demonstrates the difference between removing references and actually reclaiming object memory.
+
+#### 4.24.5 Attach diagnostic tools to the real program
+
+Start the application with native memory tracking and GC logging enabled.
+
+~~~bash
+java -Xms16m -Xmx64m -XX:NativeMemoryTracking=summary -Xlog:gc* MemoryLab bounded 80
+~~~
+
+The program prints its PID and pauses for input after finishing its allocation loop.
+
+Leave this terminal open.
+
+Open a second terminal and inspect the application:
+
+~~~bash
+jcmd -l
+~~~
+
+Use the actual PID:
+
+~~~bash
+jcmd 12345 GC.heap_info
+
+jcmd 12345 GC.class_histogram
+
+jcmd 12345 VM.native_memory summary
+~~~
+
+### Diagnostic results reported by the PDF author
+
+The PDF author reports attaching `jcmd` to the running bounded-mode application.
+
+A portion of its real diagnostic output was:
+
+~~~text
+garbage-first heap
+total 18432K, used 8917K
+region size 1024K
+
+Metaspace
+used 767K, committed 960K
+~~~
+
+Native Memory Tracking also reported:
+
+~~~java
+Total: reserved=1509056KB, committed=86624KB
+
+Java Heap
+reserved=65536KB, committed=18432KB
+~~~
+
+Notice that the JVM reserved approximately 1.44 GiB of virtual memory in total, while its tracked committed memory was approximately 84.6 MiB.
+
+This is why reserved memory, committed memory and physical RAM consumption must not be confused.
+
+#### 4.24.6 Concepts applied in this project
+
+| Concept | Application |
+| --- | --- |
+| Static fields | Long-lived collection reference |
+| Heap allocation | Creation of byte arrays |
+| Primitive arrays | Fixed-size binary payload |
+| Strong references | Collection retains array objects |
+| Reachability | Removed arrays may become unreachable |
+| Garbage collection | Reclamation of unreachable memory |
+| Encapsulation | Private collection and configuration fields |
+| MemoryMXBean | Programmatic heap monitoring |
+| ProcessHandle | Obtaining the current JVM's PID |
+| Native Memory Tracking | Investigating native memory usage |
+| jcmd | Inspecting the running JVM |
+
+### Project limitations
+
+This is a controlled learning experiment rather than a production cache benchmark. It does not measure real request-processing latency, concurrent throughput or the retained size of arbitrary object graphs.
+
+Its reported memory usage depends on the JDK, collector, platform and execution timing.

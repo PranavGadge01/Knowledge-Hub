@@ -1,0 +1,139 @@
+#### 8.14.1 A stream cannot be reused
+
+
+
+```java
+Stream<Integer> stream = Stream.of(10, 20, 30);
+System.out.println(stream.count());
+stream.forEach(System.out::println); // invalid: stream already consumed
+```
+
+The second terminal operation is invalid.
+
+Ordinary OpenJDK implementations detect this and throw:
+
+IllegalStateException
+
+Create a new stream for every independent traversal:
+
+```java
+Supplier<Stream<Integer>> source = () -> Stream.of(10, 20, 30);
+System.out.println(source.get().count());
+source.get().forEach(System.out::println);
+```
+
+#### 8.14.2 Non-interference
+
+
+
+Avoid modifying the stream's source while its pipeline is being evaluated unless the source explicitly supports the required concurrent behavior.
+
+Incorrect:
+
+```java
+
+ numbers.stream()
+ .forEach(numbers::add);
+
+```
+
+Even a sequential stream can fail or produce invalid behavior when the underlying source is modified during traversal.
+
+#### 8.14.3 Avoid stateful behavioral parameters
+
+
+
+Incorrect:
+
+```java
+
+ Set<Integer> seen = new HashSet<>();
+ numbers.parallelStream()
+ .filter(seen::add)
+ .collect(Collectors.toList());
+
+```
+
+Use the operation designed for duplicate removal instead:
+
+```java
+
+ numbers.parallelStream()
+ .distinct()
+ .collect(Collectors.toList());
+
+```
+
+A synchronized external set would remove one data-race problem, but the stateful predicate could still produce undesirable ordering-dependent behavior.
+
+#### 8.14.4 Closing I/O-backed streams
+
+
+
+This directly connects with Chapter 6.
+
+A stream created using Files.lines() can hold an open file resource.
+
+```java
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.stream.Stream;
+
+public class FileStreamDemo {
+    public static void main(String[] args) throws IOException {
+        try (Stream<String> lines = Files.lines(Path.of("students.txt"))) {
+            long count = lines.filter(line -> !line.trim().isEmpty()).count();
+            System.out.println(count);
+        }
+    }
+}
+```
+
+Ordinary collection-backed streams generally do not need explicit closing. I/O-backed streams often do.
+
+#### 8.14.5 Handling checked exceptions inside lambdas
+
+
+
+The standard Function interface does not declare a checked exception in apply().
+
+Therefore, this does not ordinarily compile without additional handling:
+
+```java
+Function<Path, String> reader = Files::readString;
+```
+
+Files.readString() declares IOException.
+
+One possible solution:
+
+```java
+
+ Function<Path, String> reader = path -> {
+ try {
+ return Files.readString(path);
+ } catch (IOException e) {
+ throw new UncheckedIOException(e);
+ }
+ };
+
+```
+
+Alternatively, define a functional interface with an appropriate checked-exception declaration.
+
+Do not silently swallow exceptions just to make a stream pipeline compile.
+
+#### 8.14.6 When an ordinary loop is better
+
+
+
+Streams are powerful, but they are not mandatory.
+
+Use a loop when it makes complex state transitions, early exits, exception handling, debugging or multiple side effects easier to understand.
+
+Avoid turning simple logic into a deeply nested pipeline simply to use modern syntax.
+
+Readable Java is more important than fashionable Java.
+
+PART III — JAVA 8 STANDARD-LIBRARY IMPROVEMENTS

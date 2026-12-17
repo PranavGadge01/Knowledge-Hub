@@ -1,0 +1,358 @@
+### Processing Engine
+
+CHAPTER 5 MINI PROJECT ScoreApp
+
+Type-safe input processing and report generation
+
+Input
+
+Validation
+
+Text-based student records
+
+Parsing and numeric ranges
+
+Storage
+
+Output
+
+Reusable generic repository
+
+StringBuilder report
+
+In Chapter 3, our Student Management project used an object-oriented model with hardcoded student records.
+
+This chapter's project focuses on converting raw text into validated, strongly typed objects, storing them using a reusable generic API and generating a report.
+
+### Project architecture
+
+<SourceFigure src="/assets/java/memory-and-types/page-284-figure-1.webp" description={"Raw textual input; \"Amit,85\" · \"Neha,90\"; String processing; split() · strip(); Parsing and validation; Integer.valueOf() · Valid range; StudentScore; Immutable typed record; Repository<StudentScore>; Generic in-memory storage; Report generation; Generic mapping · StringBuilder · Average; Input processing pipeline connecting Strings, wrappers, generics and OOP."} width={951} height={859} />
+
+#### 5.28.1 Complete runnable implementation
+
+To keep this experiment easy to compile, all types are contained in one file.
+
+We will introduce a Java record as a compact immutable data carrier. Records were standardized in Java 16 and will receive detailed coverage in Chapter 8.
+
+ScoreApp.java
+
+<Download id="score-app" />
+
+~~~java filename=ScoreApp.java
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.Objects;
+import java.util.function.Function;
+public class ScoreApp {
+
+    // 1. Immutable student data
+
+    record StudentScore(String name, Integer marks) {
+
+        StudentScore {
+
+            Objects.requireNonNull(name);
+            Objects.requireNonNull(marks);
+
+            if (name.isBlank()
+                    || marks < 0
+                    || marks > 100) {
+
+                throw new IllegalArgumentException(
+                    "Invalid score"
+                );
+            }
+        }
+    }
+
+    // 2. Generic reusable repository
+
+    static final class Repository<T> {
+
+        private final List<T> items =
+            new ArrayList<>();
+
+        void add(T item) {
+
+            items.add(
+                Objects.requireNonNull(item)
+            );
+        }
+
+        List<T> all() {
+
+            return List.copyOf(items);
+        }
+    }
+
+    // 3. Convert text into a typed object
+
+    static StudentScore parse(String line) {
+
+        String[] fields = line.split(",", -1);
+
+        if (fields.length != 2) {
+
+            throw new IllegalArgumentException(
+                "Expected name,marks"
+            );
+        }
+
+        return new StudentScore(
+            fields[0].strip(),
+            Integer.valueOf(fields[1].strip())
+        );
+    }
+
+    // 4. Generic transformation utility
+
+    static <T, R> List<R> map(
+            List<? extends T> source,
+            Function<? super T, ? extends R> mapper) {
+
+        List<R> result = new ArrayList<>();
+
+        for (T item : source) {
+
+            result.add(mapper.apply(item));
+        }
+
+        return result;
+    }
+
+    // 5. Bounded numeric calculation
+
+    static double average(
+            List<? extends Number> values) {
+        if (values.isEmpty()) {
+
+            throw new IllegalArgumentException(
+                "No scores"
+            );
+        }
+
+        double total = 0;
+
+        for (Number value : values) {
+
+            total += value.doubleValue();
+        }
+
+        return total / values.size();
+    }
+
+    // 6. Efficient report construction
+
+    static String report(
+            List<StudentScore> scores) {
+
+        StringBuilder out =
+            new StringBuilder("STUDENT REPORT\n");
+
+        for (StudentScore score : scores) {
+
+            out.append(score.name())
+               .append(": ")
+               .append(score.marks())
+               .append('\n');
+        }
+
+        List<Integer> marks =
+            map(scores, StudentScore::marks);
+
+        out.append(
+            String.format(
+                Locale.ROOT,
+                "Average: %.2f%n",
+                average(marks)
+            )
+        );
+
+        return out.toString();
+    }
+
+    // 7. Application entry point
+
+    public static void main(String[] args) {
+
+        Repository<StudentScore> repository =
+            new Repository<>();
+
+        for (String line : List.of(
+                " Amit,85",
+                "Neha,90",
+                "Rahul,76",
+                "Invalid,xyz",
+                "Missing,")) {
+
+            try {
+
+                repository.add(parse(line));
+
+            } catch (IllegalArgumentException e) {
+
+                System.out.println(
+                    "Rejected: " + line
+                );
+            }
+        }
+
+        System.out.print(
+            report(repository.all())
+        );
+    }
+}
+~~~
+
+### Compile and execute
+
+~~~bash
+javac --release 17 -Xlint:all ScoreApp.java
+
+java ScoreApp
+~~~
+
+### Actual verified output
+
+The PDF author reports that they compiled and executed an equivalent implementation using OpenJDK 21 with Java 17-compatible compilation.
+
+Console — ScoreApp
+
+~~~text
+Rejected: Invalid,xyz
+Rejected: Missing,
+STUDENT REPORT
+Amit: 85
+Neha: 90
+Rahul: 76
+Average: 83.67
+~~~
+
+The compiled implementation produced no warnings with `-Xlint:all` .
+
+#### 5.28.2 Detailed code walkthrough
+
+### Step 1 — Receive unstructured input
+
+~~~text
+" Amit,85"
+~~~
+
+At this point, everything is text.
+
+Even the number 85 is represented within the String.
+
+### Step 2 — Split and clean the input
+
+~~~java
+String[] fields = line.split(",", -1);
+~~~
+
+For the given input, the resulting array contains:
+
+~~~text
+[" Amit", "85"]
+~~~
+
+After applying strip():
+
+~~~text
+["Amit", "85"]
+~~~
+
+The negative split limit ensures an empty final field is not silently discarded.
+
+### Step 3 — Parse the numeric value
+
+~~~text
+Integer.valueOf(fields[1].strip())
+~~~
+
+This converts the text into an Integer reference.
+
+An invalid input such as `"xyz"` produces NumberFormatException, which is a subtype of IllegalArgumentException.
+
+### Step 4 — Validate the StudentScore
+
+The record's compact constructor ensures the name and marks are not null, the name is not blank and the marks are between 0 and 100.
+
+An invalid record is rejected before it is stored.
+
+### Step 5 — Store objects in a generic repository
+
+~~~java
+Repository<StudentScore> repository =
+    new Repository<>();
+~~~
+
+The compiler enforces StudentScore-compatible inputs for the repository's add() method.
+
+For example:
+
+~~~java
+repository.add("Java"); // Compilation error
+~~~
+
+The repository implementation can also be reused with other types:
+
+~~~java
+Repository<String> messages =
+    new Repository<>();
+~~~
+
+Its all() method returns an unmodifiable shallow copy of the stored references through List.copyOf().
+
+### Step 6 — Transform records into numeric values
+
+~~~java
+List<Integer> marks =
+    map(scores, StudentScore::marks);
+~~~
+
+The generic mapping method transforms values from an input type T into an output type R.
+
+In this invocation:
+
+~~~java
+T = StudentScore
+R = Integer
+~~~
+
+The method reference `StudentScore::marks` retrieves the marks field through the record's generated accessor.
+
+This is a preview of the functional programming concepts in Chapter 8.
+
+### Step 7 — Calculate and format the result
+
+The average() method accepts a list of any appropriate Number subtype using an upper-bounded wildcard.
+
+The StringBuilder accumulates the report efficiently, while String.format() controls the displayed decimal precision.
+
+<JavaCoreLab id="score-app" />
+
+Try changing Neha's marks to 105, removing the name from a row, or inserting a name in Marathi. Observe which stage accepts or rejects each record.
+
+#### 5.28.4 Concepts applied
+
+| Concept | Application |
+| --- | --- |
+| String | Raw input and output text |
+| `split()` | Separating input fields |
+| `strip()` | Cleaning textual input |
+| Integer | Typed numeric representation |
+| Parsing | Converting String into a number |
+| Unboxing | Numeric marks validation |
+| Generics | Repository of arbitrary compatible types |
+| Generic methods | Transformation between T and R |
+| Upper-bounded wildcard | Reading numeric values |
+| Lower-bounded wildcard | Transformation function input flexibility |
+| StringBuilder | Report generation |
+| Immutability | StudentScore's String and Integer components |
+| Exception handling | Rejection of invalid input |
+
+### Project limitations
+
+This is a single-threaded educational application using simple comma-separated lines, not a complete CSV parser. It has no database, interactive console input or duplicate- student enforcement. The Java version expects at least one valid record when generating a report; otherwise, average() throws an exception. The interactive simulation explicitly handles that case instead.
+
+These are deliberate simplifications to focus on the concepts of Chapter 5.

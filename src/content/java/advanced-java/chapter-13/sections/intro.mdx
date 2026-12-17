@@ -1,0 +1,15 @@
+Our Student Management application already knows how to accept a form, validate it, run SQL and show a JSP. Look at the database code: each read takes columns from a `ResultSet` and copies them into a Java object. Each insert copies the fields back into SQL parameters. We repeat that translation for students, departments, courses and enrollments.
+
+Hibernate helps with this translation. We describe how a class relates to a table; Hibernate uses that description to read and write objects through JDBC. It does not turn the database into a Java collection, remove transactions or make SQL performance somebody else’s problem.
+
+<Flow steps={['Student entity', 'Hibernate mapping and unit of work', 'JDBC and database driver', 'Database table row']} />
+
+The mapping relates object fields to row columns. A transaction still determines which database changes become committed.
+
+Start with one `Student`. Follow it from `new` to a committed row. Then add queries, relationships, concurrency and the complete web application. Every new mechanism has a visible consequence: an object becomes managed, SQL runs, a row changes or another query becomes necessary.
+
+<Callout kind="note" title="Source and version contract">
+The six pages of `6(2).pdf` supply the architecture, bootstrap sequence, Student mapping, lifecycle, cache, dialect and schema examples. Modern API equivalents and the larger project are teaching additions. The runnable project pins Java 17, Hibernate ORM 7.4.18.Final and Jakarta Persistence 3.2; the web layer follows Chapter 12’s Tomcat 11 baseline. Historical `save()` and `delete()` calls are identified explicitly. All browser laboratories are local conceptual models; they do not open a real database connection.
+</Callout>
+
+The chapter ends at Hibernate. Spring and Volume 03 remain on the future roadmap.

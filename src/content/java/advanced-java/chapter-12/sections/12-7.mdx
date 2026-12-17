@@ -1,0 +1,36 @@
+## HTML is easier to read when it stays HTML
+
+The previous servlet prints tags inside Java strings. A small message is manageable; a dashboard with forms, tables and menus is difficult to edit. A **Jakarta Server Page**, or JSP, is a server-side template that lets the page remain mostly HTML while reading data supplied by Java.
+
+```jsp
+<%@ page contentType="text/html; charset=UTF-8" %>
+<!doctype html>
+<html><body><h1>Student dashboard</h1><p>Welcome to your course.</p></body></html>
+```
+
+The browser never executes this JSP source. Tomcat’s JSP engine translates it into Java servlet source, compiles that source, loads/initializes the generated servlet, then invokes it to build a response. Translation/compilation usually happen on first use or precompilation, and may happen again after changes. Do not confuse first-request compilation cost with every request’s ordinary rendering cost.
+
+The generated servlet has `jspInit()` for setup, `_jspService(request,response)` for each request, and `jspDestroy()` for cleanup. The container generates `_jspService`; do not declare it yourself. Like servlets, generated JSP servlets may serve concurrent requests. Page declarations create members and can therefore be shared. Avoid mutable request data in declarations.
+
+### Read older JSP syntax confidently
+
+| Syntax | Meaning | Caution |
+| --- | --- | --- |
+| `<%! int count; %>` | Declaration: member in generated class | Shared mutable state can race |
+| `<% ... %>` | Scriptlet: Java in request service method | Hard to maintain mixed logic/HTML |
+| `<%= expression %>` | Evaluate and write a value | Does not automatically HTML-escape |
+| `<%@ page ... %>` | Page directive | Content type, encoding, imports and settings |
+| `<%@ include file="header.jspf" %>` | Translation-time include | Combines source into one translation unit |
+| `<%@ taglib ... %>` | Declare a tag library | Use compatible Jakarta dependencies |
+
+Teach scriptlets to understand legacy code, then improve the design: compute in a controller/service and pass data to a view. SQL inside a JSP mixes rendering with transactions, resource cleanup and database failures. It also tempts developers to create shared unsafe fields. The project keeps all SQL in a DAO.
+
+### Objects available to the page
+
+JSP implicit objects include request, response, out, session (unless disabled), application (ServletContext), config, pageContext and page. `exception` is available in an error page marked `isErrorPage="true"`. These names save boilerplate but do not change scope or thread safety. `pageContext` gives access to page/request/session/application scopes. `out` is a JspWriter managed by the container; do not close it in a shared fragment.
+
+Standard actions such as `<jsp:include page="..."/>` and `<jsp:forward page="..."/>` act at request time. `<jsp:param>` can add parameters for the action. `<jsp:useBean>`, `<jsp:setProperty>` and `<jsp:getProperty>` work with JavaBeans: classes with suitable constructors and properties exposed through getters/setters. They are useful when reading older code; explicit view models from a controller are usually clearer for a modern MVC application. Avoid blindly binding every client parameter to a sensitive bean.
+
+<JavaAdvancedLab chapter={12} id="jsp-lifecycle" />
+
+The following JSP lesson is a roadmap-required teaching supplement. The supplied servlet PDFs do not contain JSP instruction; the implementation follows the official Jakarta Pages and Tags specifications for the named baseline.

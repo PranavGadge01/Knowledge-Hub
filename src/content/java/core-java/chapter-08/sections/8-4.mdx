@@ -1,0 +1,200 @@
+The built-in functional interfaces describe common shapes of behavior. Read each row as input → method → result or action.
+
+| Interface | Example input | Abstract method | Example result |
+| --- | --- | --- | --- |
+| Predicate | 85 | test() | true |
+| Function | "Java" | apply() | 4 |
+| Consumer | "Amit" | accept() | Performs an action; returns void |
+| Supplier | None | get() | Supplies an Object |
+| BiFunction | 10, 20 | apply() | 30 |
+
+#### 8.4.1 Predicate — test a condition
+
+A Predicate accepts a value and produces a boolean. It is commonly used with Stream.filter() and Collection.removeIf().
+
+~~~java
+Predicate<Integer> isEven = n -> n % 2 == 0;
+System.out.println(isEven.test(10));
+System.out.println(isEven.test(7));
+~~~
+
+**Output:**
+
+~~~text
+true
+false
+~~~
+
+Combining predicates:
+
+~~~java
+Predicate<Integer> positive = n -> n > 0;
+Predicate<Integer> even = n -> n % 2 == 0;
+Predicate<Integer> positiveEven = positive.and(even);
+System.out.println(positiveEven.test(12));
+~~~
+
+**Output:** <code>true</code>
+
+| Method | Purpose |
+| --- | --- |
+| test() | Evaluates the condition. |
+| and() | Requires both predicates to be true. |
+| or() | Requires either predicate to be true. |
+| negate() | Reverses the result. |
+| Predicate.isEqual() | Creates an equality-testing predicate. |
+
+The combined and() and or() predicates use short-circuit behavior. In the interactive laboratory, input 12 makes both positive.test(n) and even.test(n) true, so positive.and(even).test(n) is true. The lab displays both underlying truth values for learning; an actual combined predicate may skip evaluating the second condition.
+
+#### 8.4.2 Function — transform a value
+
+A Function accepts an input and returns a result. It is commonly used with Stream.map().
+
+~~~java
+Function<String, Integer> length = text -> text.length();
+System.out.println(length.apply("Java"));
+~~~
+
+**Output:** <code>4</code>
+
+Function composition changes the order in which functions are applied:
+
+~~~java
+Function<Integer, Integer> doubleValue = n -> n * 2;
+Function<Integer, Integer> addFive = n -> n + 5;
+System.out.println(doubleValue.andThen(addFive).apply(10));
+System.out.println(doubleValue.compose(addFive).apply(10));
+~~~
+
+**Output:**
+
+~~~text
+25
+30
+~~~
+
+| Expression | Evaluation order | Result for 10 |
+| --- | --- | ---: |
+| doubleValue.andThen(addFive) | 10 × 2, then + 5 | 25 |
+| doubleValue.compose(addFive) | 10 + 5, then × 2 | 30 |
+
+#### 8.4.3 Consumer — perform an action
+
+A Consumer accepts a value and returns no result.
+
+~~~java
+Consumer<String> printer = name -> System.out.println(name);
+printer.accept("Amit");
+~~~
+
+**Output:** <code>Amit</code>
+
+Consumers can be chained with andThen():
+
+~~~java
+Consumer<String> first = s -> System.out.println("Name: " + s);
+Consumer<String> second = s -> System.out.println("Length: " + s.length());
+first.andThen(second).accept("Java");
+~~~
+
+**Output:**
+
+~~~text
+Name: Java
+Length: 4
+~~~
+
+Consumers frequently perform side effects such as displaying, logging or saving data.
+
+#### 8.4.4 Supplier — provide a value
+
+A Supplier takes no arguments and returns a value.
+
+~~~java
+Supplier<String> message = () -> "Welcome to Java";
+System.out.println(message.get());
+~~~
+
+**Output:** <code>Welcome to Java</code>
+
+A Supplier is especially useful when an operation should execute only when its result is needed. This factory creates a new ArrayList whenever get() executes:
+
+~~~java
+Supplier<List<String>> factory = ArrayList::new;
+List<String> names = factory.get();
+~~~
+
+#### 8.4.5 BiFunction — accept two inputs
+
+~~~java
+BiFunction<Integer, Integer, Integer> add = (a, b) -> a + b;
+System.out.println(add.apply(10, 20));
+~~~
+
+**Output:** <code>30</code>
+
+A practical use is combining existing and incoming values in a Map:
+
+~~~java
+Map<String, Integer> stock = new HashMap<>();
+stock.put("Notebook", 10);
+stock.merge("Notebook", 5, Integer::sum);
+System.out.println(stock.get("Notebook"));
+~~~
+
+**Output:** <code>15</code>
+
+The merge function receives the existing and incoming values.
+
+#### 8.4.6 UnaryOperator and BinaryOperator
+
+UnaryOperator is a specialization of Function in which the input and result types are the same. BinaryOperator is a specialization of BiFunction where both inputs and the output share the same type.
+
+~~~java
+UnaryOperator<Integer> doubleValue = n -> n * 2;
+BinaryOperator<Integer> sum = Integer::sum;
+~~~
+
+These interfaces are particularly useful in transformations and reductions.
+
+#### 8.4.7 Complete runnable program
+
+**FunctionalInterfacesDemo.java — Java 8-compatible**
+
+~~~java
+import java.util.function.*;
+
+public class FunctionalInterfacesDemo {
+    public static void main(String[] args) {
+        Predicate<Integer> passed = marks -> marks >= 40;
+        Function<String, Integer> length = String::length;
+        Consumer<String> printer = System.out::println;
+        Supplier<String> welcome = () -> "Welcome";
+        BiFunction<Integer, Integer, Integer> add = Integer::sum;
+        UnaryOperator<Integer> square = n -> n * n;
+        BinaryOperator<Integer> maximum = Integer::max;
+
+        System.out.println(passed.test(85));
+        System.out.println(length.apply("Java"));
+        printer.accept(welcome.get());
+        System.out.println(add.apply(10, 20));
+        System.out.println(square.apply(5));
+        System.out.println(maximum.apply(10, 20));
+    }
+}
+~~~
+
+**Expected output:**
+
+~~~text
+true
+4
+Welcome
+30
+25
+20
+~~~
+
+#### Interactive experiment
+
+<JavaNextLab chapter={8} id="predicate-lab" />

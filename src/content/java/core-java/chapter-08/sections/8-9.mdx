@@ -1,0 +1,362 @@
+Intermediate operations return another stream, allowing multiple processing stages to be chained together.
+
+For the following examples, assume these imports wherever required:
+
+```java
+
+ import java.util.*;
+ import java.util.function.*;
+ import java.util.stream.*;
+
+```
+
+#### 8.9.1 filter() — select elements
+
+
+
+The filter() operation retains elements satisfying a Predicate. Its simplified signature is:
+
+```java
+
+ Stream<T> filter(Predicate<? super T> predicate);
+
+```
+
+**Example:**
+
+```java
+List<Integer> numbers =
+ Arrays.asList(10, 15, 20, 25, 30);
+ List<Integer> result = numbers.stream()
+ .filter(n -> n % 2 == 0)
+ .collect(Collectors.toList());
+ System.out.println(result);
+```
+
+**Output:**
+
+[10, 20, 30]
+
+filter() does not transform the accepted values. It determines which values continue through the pipeline.
+
+#### 8.9.2 map() — transform elements
+
+
+
+The map() operation applies a Function to each processed element.
+
+```java
+<R> Stream<R> map(Function<? super T, ? extends R> mapper);
+```
+
+**Example:**
+
+```java
+List<String> names = Arrays.asList("amit", "neha", "rahul");
+ List<String> result = names.stream()
+ .map(String::toUpperCase)
+ .collect(Collectors.toList());
+ System.out.println(result);
+```
+
+**Output:**
+
+[AMIT, NEHA, RAHUL]
+
+The above uppercase conversion assumes an ordinary compatible default locale. For locale-independent application identifiers, explicitly use Locale.ROOT .
+
+Unlike filter(), map() can also change the element type.
+
+```java
+
+ List<Integer> lengths = names.stream()
+ .map(String::length)
+ .collect(Collectors.toList());
+
+```
+
+**Result:**
+
+[4, 4, 5]
+
+The original stream contains String elements. The transformed stream contains Integer elements.
+
+#### 8.9.3 flatMap() — transform and flatten
+
+
+
+Suppose a college has multiple departments, and each department contains a list of students.
+
+```java
+List<List<String>> departments = Arrays.asList(
+ Arrays.asList("Amit", "Neha"),
+ Arrays.asList("Rahul", "Priya"),
+ Arrays.asList("Arjun")
+ );
+```
+
+Using map():
+
+```java
+Stream<Stream<String>> nested = departments.stream()
+ .map(List::stream);
+```
+
+The result is a stream whose elements are themselves streams.
+
+Using flatMap():
+
+```java
+
+ List<String> students = departments.stream()
+ .flatMap(List::stream)
+ .collect(Collectors.toList());
+
+```
+
+**Result:**
+
+[Amit, Neha, Rahul, Priya, Arjun]
+
+flatMap() transforms each source element into a stream and combines the resulting sequences into one flattened stream.
+
+| Department | Nested source list | Elements after flatMap |
+| --- | --- | --- |
+| IT | [Amit, Neha] | Amit, Neha |
+| CE | [Rahul, Priya] | Rahul, Priya |
+| EXTC | [Arjun] | Arjun |
+
+<Flow steps={["Stream of department lists", "List::stream opens each list", "flatMap emits individual names", "One Stream<String> in encounter order"]} />
+
+Real backend use case
+
+Suppose an e-commerce system contains orders, and each order contains multiple order items.
+
+```java
+
+ List<OrderItem> items = orders.stream()
+ .flatMap(order -> order.getItems().stream())
+ .collect(Collectors.toList());
+
+```
+
+The resulting list contains items from all processed orders.
+
+This is particularly useful when working with nested object structures, although calling streams on lazy JPA relationships requires care to avoid unnecessary database queries.
+
+The source explorer used nested integer lists [1,2], [3,4] and [5,6]: map keeps three stream elements, while flatMap emits six integer elements [1,2,3,4,5,6]. Compare the same distinction with named groups below.
+
+<JavaNextLab chapter={8} id="map-flatmap" />
+
+#### 8.9.4 distinct() — remove duplicate elements
+
+
+
+```java
+List<Integer> result = Stream.of(10, 20, 10, 30, 20)
+ .distinct()
+ .collect(Collectors.toList());
+```
+
+**Output:**
+
+[10, 20, 30]
+
+For reference streams, distinct() uses object equality according to equals() semantics. For custom objects, implement a correct equals() and hashCode() contract where required.
+
+For ordered streams, distinct() preserves the first encountered representative among equal elements.
+
+It is a stateful operation because the implementation may need to remember previously encountered values.
+
+#### 8.9.5 sorted() — arrange elements
+
+
+
+Natural ordering:
+
+```java
+List<Integer> result = Stream.of(30, 10, 40, 20)
+ .sorted()
+ .collect(Collectors.toList());
+```
+
+**Output:**
+
+[10, 20, 30, 40]
+
+Descending ordering:
+
+```java
+List<Integer> result = Stream.of(30, 10, 40, 20)
+ .sorted(Comparator.reverseOrder())
+ .collect(Collectors.toList());
+```
+
+**Output:**
+
+[40, 30, 20, 10]
+
+Custom objects:
+
+```java
+
+ students.stream()
+ .sorted(
+ Comparator.comparingInt(Student::getMarks)
+ .reversed()
+ )
+ .collect(Collectors.toList());
+
+```
+
+Sorting is stateful and may need to buffer all relevant source elements before returning sorted results.
+
+Consequently, sorting an unbounded stream before applying limit() can prevent the pipeline from completing.
+
+#### 8.9.6 limit() and skip()
+
+
+
+limit() retains at most the specified number of elements.
+
+```java
+
+ Stream.of(10, 20, 30, 40, 50)
+ .limit(3)
+ .forEach(System.out::println);
+
+```
+
+**Output:**
+
+10 20 30
+
+skip() discards the specified number of initial elements.
+
+```java
+
+ Stream.of(10, 20, 30, 40, 50)
+ .skip(2)
+ .forEach(System.out::println);
+
+```
+
+**Output:**
+
+30 40 50
+
+Combining them:
+
+```java
+
+ List<Integer> page = numbers.stream()
+ .skip(20)
+ .limit(10)
+ .collect(Collectors.toList());
+
+```
+
+This provides a simple in-memory pagination pattern. For database-backed applications, pagination should generally be applied at the database-query level rather than loading every record into memory and skipping most of them afterward.
+
+#### 8.9.7 peek() — inspect elements
+
+
+
+```java
+
+ List<Integer> result = Stream.of(1, 2, 3, 4)
+ .filter(n -> n % 2 == 0)
+ .peek(n -> System.out.println("Passed: " + n))
+ .map(n -> n * 10)
+ .collect(Collectors.toList());
+
+```
+
+Typical output:
+
+Passed: 2 Passed: 4
+
+**Result:**
+
+[20, 40]
+
+peek() is useful for diagnostics.
+
+Do not rely on it for mandatory database writes, payments, notifications or other essential side effects. Optimizations or short-circuiting can prevent some invocations.
+
+#### 8.9.8 takeWhile() and dropWhile() — Java 9
+
+
+
+These are not Java 8 methods.
+
+```java
+
+ List<Integer> result = Stream.of(1, 2, 3, 10, 2)
+ .takeWhile(n -> n < 5)
+ .toList();
+
+```
+
+**Result:**
+
+[1, 2, 3]
+
+Compare this with filter():
+
+```java
+
+ Stream.of(1, 2, 3, 10, 2)
+ .filter(n -> n < 5)
+ .toList();
+
+```
+
+**Result:**
+
+[1, 2, 3, 2]
+
+For an ordered stream, takeWhile() takes the longest matching prefix. Once the condition fails, later elements are not included.
+
+dropWhile() drops that matching prefix:
+
+```java
+
+ Stream.of(1, 2, 3, 10, 2)
+ .dropWhile(n -> n < 5)
+ .toList();
+
+```
+
+**Result:**
+
+[10, 2]
+
+The examples use Stream.toList(), which was added in Java 16.
+
+#### 8.9.9 Interactive stream pipeline builder
+
+
+
+Experiment with different intermediate operations and observe how the data changes at each stage.
+
+<JavaNextLab chapter={8} id="stream-pipeline-builder" />
+
+The source preset is preserved: [5,2,8,3,2,10,7] → even values [2,8,2,10] → squares [4,64,4,100] → distinct values [4,64,100] → ascending order → limit(5). The result contains three elements with sum 168. These are logical learning stages, not necessarily temporary lists created by Java.
+
+#### 8.9.10 Intermediate operations at a glance
+
+| Operation | Main purpose | Stateful operation category? |
+| --- | --- | --- |
+| filter | Select elements | No |
+| map | Transform elements | No |
+| flatMap | Transform and flatten | No |
+| distinct | Remove duplicates | Yes |
+| sorted | Sort elements | Yes |
+| limit | Restrict sequence length | Yes; short-circuiting |
+| skip | Skip initial elements | Yes |
+| peek | Inspect processed elements | No |
+| takeWhile | Take matching prefix | Yes; short-circuiting; Java 9 |
+| dropWhile | Drop matching prefix | Yes; Java 9 |
+
+Stateless describes the operation category; user-supplied lambdas can still capture mutable state. See the lazy-evaluation lab in 8.8 for the element-by-element trace and its optimization caveats.

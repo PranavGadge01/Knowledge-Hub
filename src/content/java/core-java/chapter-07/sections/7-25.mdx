@@ -1,0 +1,252 @@
+Most ordinary collections, including ArrayList, HashMap, HashSet and ArrayDeque, are not designed for unsynchronized concurrent modifications.
+
+Consider two threads modifying the same ArrayList.
+
+```java
+
+ list.add(10);
+ list.add(20);
+
+```
+
+Without appropriate coordination, operations may interfere with one another.
+
+Possible consequences include lost updates, inconsistent observations and invalid internal state.
+
+We will study the complete Java concurrency model in Chapter 9. For now, understand the available collection choices.
+
+#### 7.25.1 Synchronized collection wrappers
+
+
+
+List&lt;Integer&gt; list =
+
+```java
+
+ Collections.synchronizedList(
+ new ArrayList<>()
+ );
+
+```
+
+This wraps the underlying collection with synchronization for applicable operations.
+
+Similar wrappers exist for sets and maps:
+
+Set&lt;Integer&gt; set =
+
+```java
+
+ Collections.synchronizedSet(
+ new HashSet<>()
+ );
+
+```
+
+Map&lt;Integer, String&gt; map =
+
+```java
+
+ Collections.synchronizedMap(
+ new HashMap<>()
+ );
+
+```
+
+However, iteration over a synchronized list generally requires explicit synchronization on the returned wrapper:
+
+```java
+
+ synchronized (list) {
+ for (Integer value : list) {
+ System.out.println(value);
+ }
+ }
+
+```
+
+All access must follow the applicable synchronization discipline. Directly modifying the original backing collection can bypass the wrapper.
+
+#### 7.25.2 CopyOnWriteArrayList
+
+
+
+CopyOnWriteArrayList is particularly useful when reads and traversals are frequent but modifications are relatively rare.
+
+Conceptually, a modification publishes a new backing-array state instead of changing the array already used by an existing iterator:
+
+| Moment | Current list array | Existing iterator's array |
+| --- | --- | --- |
+| Before `add(D)` | A → B → C | A → B → C |
+| After `add(D)` publishes a new array | A → B → C → D | A → B → C (the earlier snapshot) |
+
+Complete snapshot-iteration example
+
+```java
+
+ import java.util.Iterator;
+ import java.util.concurrent.CopyOnWriteArrayList;
+ public class CopyOnWriteDemo {
+ public static void main(String[] args) {
+
+```
+
+CopyOnWriteArrayList&lt;String&gt; names =
+
+```java
+
+ new CopyOnWriteArrayList<>();
+ names.add("Amit");
+ names.add("Neha");
+
+```
+
+Iterator&lt;String&gt; iterator =
+
+```java
+
+ names.iterator();
+ names.add("Rahul");
+ while (iterator.hasNext()) {
+ System.out.println(iterator.next());
+ }
+ System.out.println("Current: " + names);
+ }
+ }
+
+```
+
+**Expected output:**
+
+Amit Neha Current: [Amit, Neha, Rahul]
+
+The iterator sees the earlier array snapshot.
+
+It does not see Rahul, because Rahul was added after the iterator was created.
+
+The snapshot approach also means that these iterators do not support mutation through iterator.remove() or similar methods.
+
+The main trade-off is that writes can require copying the backing array, and old arrays can remain reachable while existing iterators reference them.
+
+CopyOnWriteArrayList's snapshot traversal behavior is part of its documented contract. [CopyOnWriteArrayList (Java SE 17 &amp; JDK 17)]
+
+#### 7.25.3 ConcurrentHashMap iteration
+
+
+
+Unlike CopyOnWriteArrayList, ConcurrentHashMap ordinarily provides weakly consistent traversal.
+
+An iterator may observe some modifications made after its creation, without necessarily reflecting every concurrent change.
+
+It is not a guaranteed snapshot.
+
+| Iterator behavior | Example | Observes later modifications? |
+| --- | --- | --- |
+| Fail-fast, best effort | `ArrayList` iterator | An invalid structural change may be detected; detection is not guaranteed. |
+| Snapshot | `CopyOnWriteArrayList` iterator | No; it reads the array captured when the iterator was created. |
+| Weakly consistent | `ConcurrentHashMap` iterator | It may observe applicable concurrent changes; it is not a guaranteed snapshot. |
+
+The term fail-safe iterator is commonly used in interviews, but it is not a precise Java API category. It is better to distinguish snapshot and weakly consistent behavior.
+
+#### 7.25.4 BlockingQueue
+
+
+
+A BlockingQueue can coordinate producers and consumers.
+
+Suppose one thread accepts incoming jobs, while another thread processes them.
+
+BlockingQueue&lt;String&gt; jobs =
+
+```java
+
+ new ArrayBlockingQueue<>(10);
+
+```
+
+A producer can use:
+
+```java
+
+ jobs.put("Order A");
+
+```
+
+A consumer can use:
+
+```java
+
+ String job = jobs.take();
+
+```
+
+When the bounded queue is full, put() can wait for space. When it is empty, take() can wait for an element.
+
+These operations can be interrupted.
+
+Complete producer-consumer example
+
+```java
+
+ import java.util.concurrent.*;
+ public class BlockingQueueDemo {
+ public static void main(String[] args)
+ throws InterruptedException {
+
+```
+
+BlockingQueue&lt;String&gt; queue =
+
+```java
+
+ new ArrayBlockingQueue<>(2);
+ Thread producer = new Thread(() -> {
+ try {
+ queue.put("Job A");
+ queue.put("Job B");
+ queue.put("DONE");
+ } catch (InterruptedException e) {
+ Thread.currentThread().interrupt();
+ }
+ });
+ producer.start();
+ while (true) {
+ String job = queue.take();
+ if ("DONE".equals(job)) {
+ break;
+ }
+ System.out.println(
+ "Processing: " + job
+ );
+ }
+ producer.join();
+ }
+ }
+
+```
+
+Expected output under ordinary uninterrupted execution:
+
+Processing: Job A Processing: Job B
+
+The "DONE" value serves as a simple termination signal in this demonstration.
+
+A production worker system needs more robust lifecycle management, including coordinated cancellation, interruption handling and failure reporting.
+
+#### 7.25.5 Common concurrent collections
+
+
+
+| Collection | Suitable workload |
+| --- | --- |
+| `ConcurrentHashMap` | Concurrent key-value lookup and updates |
+| `CopyOnWriteArrayList` | Frequent traversal, rare modifications |
+| `CopyOnWriteArraySet` | Small, read-mostly sets |
+| `ConcurrentLinkedQueue` | Concurrent non-blocking FIFO queue |
+| `ArrayBlockingQueue` | Bounded producer-consumer queue |
+| `LinkedBlockingQueue` | Optionally bounded linked blocking queue |
+| `PriorityBlockingQueue` | Concurrent priority-based retrieval |
+| `ConcurrentSkipListMap` | Concurrent sorted map |
+| `ConcurrentSkipListSet` | Concurrent sorted set |
+
+These collections provide different concurrency and traversal contracts; thread-safe does not mean that every sequence of operations is automatically atomic. [java.util.concurrent (Java SE 17 &amp; JDK 17)]

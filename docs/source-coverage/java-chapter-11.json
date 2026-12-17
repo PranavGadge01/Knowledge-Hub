@@ -1,0 +1,1447 @@
+{
+  "schemaVersion": 1,
+  "chapterId": "java-advanced-11",
+  "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+  "reviewDate": "2026-12-15",
+  "sources": [
+    {
+      "sourcePdf": "3(2).pdf",
+      "sourcePath": "sources/3(2).pdf",
+      "sha256": "1a8c33a7d222e75d63b57790c24316d54e358caf7dc078b2401bf13a7e1a2eff",
+      "pageCount": 9
+    },
+    {
+      "sourcePdf": "4(2).pdf",
+      "sourcePath": "sources/4(2).pdf",
+      "sha256": "386290c814de77522f9bb1b821379b575c13f91187965e3ebfe65e4a5b979ff0",
+      "pageCount": 30
+    },
+    {
+      "sourcePdf": "cwd syllabus(1).pdf",
+      "sourcePath": "sources/cwd syllabus(1).pdf",
+      "sha256": "a787a729113193ae473fafcc8b705eed4fb9589f5400cfa0ec1c8d1d9fcba1a2",
+      "pageCount": 5
+    }
+  ],
+  "pages": [
+    {
+      "sourcePdf": "3(2).pdf",
+      "page": 1,
+      "description": "Internet/network, browser/client/server and request-response foundations",
+      "contentTypes": [
+        "Definitions",
+        "Prose"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.1",
+          "anchor": "section-11-1"
+        },
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.2",
+          "anchor": "section-11-2"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Enhanced"
+      ],
+      "verification": "Rendered page individually inspected; extraction and visual layout compared; source continuations checked.",
+      "visualReviewed": true,
+      "missing": null,
+      "reconstruction": "New labs, walkthrough explanations and completed runnable code are supplementary; the PDF has no executable interactive implementation.",
+      "consolidation": null,
+      "embeddedImages": [],
+      "vectorPaths": 0,
+      "links": []
+    },
+    {
+      "sourcePdf": "3(2).pdf",
+      "page": 2,
+      "description": "Server requirements, static/dynamic content and server-side Java",
+      "contentTypes": [
+        "Definitions",
+        "Comparison"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.1",
+          "anchor": "section-11-1"
+        },
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.5",
+          "anchor": "section-11-5"
+        },
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.6",
+          "anchor": "section-11-6"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Enhanced"
+      ],
+      "verification": "Rendered page individually inspected; extraction and visual layout compared; source continuations checked.",
+      "visualReviewed": true,
+      "missing": null,
+      "reconstruction": "New labs, walkthrough explanations and completed runnable code are supplementary; the PDF has no executable interactive implementation.",
+      "consolidation": null,
+      "embeddedImages": [],
+      "vectorPaths": 0,
+      "links": []
+    },
+    {
+      "sourcePdf": "3(2).pdf",
+      "page": 3,
+      "description": "Servlet meaning, container callbacks, main comparison and Tomcat",
+      "contentTypes": [
+        "Definitions",
+        "Prose"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.6",
+          "anchor": "section-11-6"
+        },
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.7",
+          "anchor": "section-11-7"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Enhanced"
+      ],
+      "verification": "Rendered page individually inspected; extraction and visual layout compared; source continuations checked.",
+      "visualReviewed": true,
+      "missing": null,
+      "reconstruction": "New labs, walkthrough explanations and completed runnable code are supplementary; the PDF has no executable interactive implementation.",
+      "consolidation": null,
+      "embeddedImages": [],
+      "vectorPaths": 0,
+      "links": []
+    },
+    {
+      "sourcePdf": "3(2).pdf",
+      "page": 4,
+      "description": "Tomcat duties, handwritten client/servlet diagram and servlet1 start",
+      "contentTypes": [
+        "Diagram",
+        "Java code"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.6",
+          "anchor": "section-11-6"
+        },
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.16",
+          "anchor": "section-11-16"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Enhanced",
+        "Corrected",
+        "Reconstructed — semantic diagram or text transcription"
+      ],
+      "verification": "Rendered page individually inspected; extraction and visual layout compared; source continuations checked.",
+      "visualReviewed": true,
+      "missing": null,
+      "reconstruction": "New labs, walkthrough explanations and completed runnable code are supplementary; the PDF has no executable interactive implementation.",
+      "consolidation": null,
+      "embeddedImages": [],
+      "vectorPaths": 13,
+      "links": []
+    },
+    {
+      "sourcePdf": "3(2).pdf",
+      "page": 5,
+      "description": "servlet1 continuation, servlet2, console screenshot and response-output variant",
+      "contentTypes": [
+        "Java code",
+        "Screenshot",
+        "Personal doubt"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.16",
+          "anchor": "section-11-16"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Enhanced",
+        "Corrected",
+        "Reconstructed — semantic diagram or text transcription"
+      ],
+      "verification": "Rendered page individually inspected; extraction and visual layout compared; source continuations checked.",
+      "visualReviewed": true,
+      "missing": null,
+      "reconstruction": "New labs, walkthrough explanations and completed runnable code are supplementary; the PDF has no executable interactive implementation.",
+      "consolidation": null,
+      "embeddedImages": [
+        62
+      ],
+      "vectorPaths": 0,
+      "links": []
+    },
+    {
+      "sourcePdf": "3(2).pdf",
+      "page": 6,
+      "description": "Forward step-by-step request/response trace and Java control returns",
+      "contentTypes": [
+        "Execution trace",
+        "Java code",
+        "Localhost link"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.16",
+          "anchor": "section-11-16"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Enhanced",
+        "Corrected"
+      ],
+      "verification": "Rendered page individually inspected; extraction and visual layout compared; source continuations checked.",
+      "visualReviewed": true,
+      "missing": null,
+      "reconstruction": "New labs, walkthrough explanations and completed runnable code are supplementary; the PDF has no executable interactive implementation.",
+      "consolidation": null,
+      "embeddedImages": [],
+      "vectorPaths": 1,
+      "links": [
+        {
+          "kind": 2,
+          "xref": 65,
+          "from": "Rect(151.85000610351562, 60.48004150390625, 319.989990234375, 73.05999755859375)",
+          "uri": "http://localhost:8080/YourApp/servlet1",
+          "id": ""
+        }
+      ]
+    },
+    {
+      "sourcePdf": "3(2).pdf",
+      "page": 7,
+      "description": "Post-forward output warning, redirect exception claim, final output and safe return",
+      "contentTypes": [
+        "Warning",
+        "Console output",
+        "Java code"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.13",
+          "anchor": "section-11-13"
+        },
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.16",
+          "anchor": "section-11-16"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Enhanced",
+        "Corrected"
+      ],
+      "verification": "Rendered page individually inspected; extraction and visual layout compared; source continuations checked.",
+      "visualReviewed": true,
+      "missing": null,
+      "reconstruction": "New labs, walkthrough explanations and completed runnable code are supplementary; the PDF has no executable interactive implementation.",
+      "consolidation": null,
+      "embeddedImages": [],
+      "vectorPaths": 0,
+      "links": []
+    },
+    {
+      "sourcePdf": "3(2).pdf",
+      "page": 8,
+      "description": "Forward response responsibility and include caller continuation explanation",
+      "contentTypes": [
+        "Comparison",
+        "Prose"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.16",
+          "anchor": "section-11-16"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Enhanced",
+        "Corrected"
+      ],
+      "verification": "Rendered page individually inspected; extraction and visual layout compared; source continuations checked.",
+      "visualReviewed": true,
+      "missing": null,
+      "reconstruction": "New labs, walkthrough explanations and completed runnable code are supplementary; the PDF has no executable interactive implementation.",
+      "consolidation": null,
+      "embeddedImages": [],
+      "vectorPaths": 0,
+      "links": []
+    },
+    {
+      "sourcePdf": "3(2).pdf",
+      "page": 9,
+      "description": "Handwritten include return diagram and End of Servlet2/End of Servlet1 output",
+      "contentTypes": [
+        "Handwritten diagram",
+        "Screenshot",
+        "Output"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.16",
+          "anchor": "section-11-16"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Enhanced",
+        "Corrected",
+        "Reconstructed — semantic diagram or text transcription"
+      ],
+      "verification": "Rendered page individually inspected; extraction and visual layout compared; source continuations checked.",
+      "visualReviewed": true,
+      "missing": null,
+      "reconstruction": "New labs, walkthrough explanations and completed runnable code are supplementary; the PDF has no executable interactive implementation.",
+      "consolidation": null,
+      "embeddedImages": [
+        72
+      ],
+      "vectorPaths": 28,
+      "links": []
+    },
+    {
+      "sourcePdf": "4(2).pdf",
+      "page": 1,
+      "description": "Web, client/server, HTTP request and response messages",
+      "contentTypes": [
+        "Definitions",
+        "HTTP examples"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.1",
+          "anchor": "section-11-1"
+        },
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.2",
+          "anchor": "section-11-2"
+        },
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.3",
+          "anchor": "section-11-3"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Enhanced"
+      ],
+      "verification": "Rendered page individually inspected; extraction and visual layout compared; source continuations checked.",
+      "visualReviewed": true,
+      "missing": null,
+      "reconstruction": "New labs, walkthrough explanations and completed runnable code are supplementary; the PDF has no executable interactive implementation.",
+      "consolidation": null,
+      "embeddedImages": [],
+      "vectorPaths": 1,
+      "links": [
+        {
+          "kind": 2,
+          "xref": 28,
+          "from": "Rect(100.58000183105469, 614.3499755859375, 192.77000427246094, 626.7100219726562)",
+          "uri": "http://www.example.com",
+          "id": ""
+        }
+      ]
+    },
+    {
+      "sourcePdf": "4(2).pdf",
+      "page": 2,
+      "description": "Static about.html example and introduction of dynamic output",
+      "contentTypes": [
+        "HTML code",
+        "Comparison"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.5",
+          "anchor": "section-11-5"
+        },
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.12",
+          "anchor": "section-11-12"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Enhanced"
+      ],
+      "verification": "Rendered page individually inspected; extraction and visual layout compared; source continuations checked.",
+      "visualReviewed": true,
+      "missing": null,
+      "reconstruction": "New labs, walkthrough explanations and completed runnable code are supplementary; the PDF has no executable interactive implementation.",
+      "consolidation": null,
+      "embeddedImages": [],
+      "vectorPaths": 0,
+      "links": []
+    },
+    {
+      "sourcePdf": "4(2).pdf",
+      "page": 3,
+      "description": "WelcomeServlet/session username, server time and John/Sarah sample outputs",
+      "contentTypes": [
+        "Java code",
+        "Sample output"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.5",
+          "anchor": "section-11-5"
+        },
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.12",
+          "anchor": "section-11-12"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Enhanced"
+      ],
+      "verification": "Rendered page individually inspected; extraction and visual layout compared; source continuations checked.",
+      "visualReviewed": true,
+      "missing": null,
+      "reconstruction": "New labs, walkthrough explanations and completed runnable code are supplementary; the PDF has no executable interactive implementation.",
+      "consolidation": null,
+      "embeddedImages": [],
+      "vectorPaths": 0,
+      "links": []
+    },
+    {
+      "sourcePdf": "4(2).pdf",
+      "page": 4,
+      "description": "Servlet definition, historical javax hierarchy and container versus main",
+      "contentTypes": [
+        "Hierarchy",
+        "Definitions"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.6",
+          "anchor": "section-11-6"
+        },
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.7",
+          "anchor": "section-11-7"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Enhanced",
+        "Corrected"
+      ],
+      "verification": "Rendered page individually inspected; extraction and visual layout compared; source continuations checked.",
+      "visualReviewed": true,
+      "missing": null,
+      "reconstruction": "New labs, walkthrough explanations and completed runnable code are supplementary; the PDF has no executable interactive implementation.",
+      "consolidation": null,
+      "embeddedImages": [],
+      "vectorPaths": 0,
+      "links": []
+    },
+    {
+      "sourcePdf": "4(2).pdf",
+      "page": 5,
+      "description": "Lifecycle execution chart and start of LifecycleServlet source",
+      "contentTypes": [
+        "Flow diagram",
+        "Java code"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.10",
+          "anchor": "section-11-10"
+        },
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.14",
+          "anchor": "section-11-14"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Enhanced",
+        "Corrected",
+        "Reconstructed — semantic diagram or text transcription"
+      ],
+      "verification": "Rendered page individually inspected; extraction and visual layout compared; source continuations checked.",
+      "visualReviewed": true,
+      "missing": null,
+      "reconstruction": "New labs, walkthrough explanations and completed runnable code are supplementary; the PDF has no executable interactive implementation.",
+      "consolidation": null,
+      "embeddedImages": [],
+      "vectorPaths": 0,
+      "links": []
+    },
+    {
+      "sourcePdf": "4(2).pdf",
+      "page": 6,
+      "description": "LifecycleServlet initialization/request-count source continuation",
+      "contentTypes": [
+        "Java code"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.10",
+          "anchor": "section-11-10"
+        },
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.15",
+          "anchor": "section-11-15"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Enhanced",
+        "Corrected"
+      ],
+      "verification": "Rendered page individually inspected; extraction and visual layout compared; source continuations checked.",
+      "visualReviewed": true,
+      "missing": null,
+      "reconstruction": "New labs, walkthrough explanations and completed runnable code are supplementary; the PDF has no executable interactive implementation.",
+      "consolidation": null,
+      "embeddedImages": [],
+      "vectorPaths": 0,
+      "links": []
+    },
+    {
+      "sourcePdf": "4(2).pdf",
+      "page": 7,
+      "description": "LifecycleServlet destroy/output and refresh/thread/instance observations",
+      "contentTypes": [
+        "Java code",
+        "Sample output"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.10",
+          "anchor": "section-11-10"
+        },
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.15",
+          "anchor": "section-11-15"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Enhanced",
+        "Corrected"
+      ],
+      "verification": "Rendered page individually inspected; extraction and visual layout compared; source continuations checked.",
+      "visualReviewed": true,
+      "missing": null,
+      "reconstruction": "New labs, walkthrough explanations and completed runnable code are supplementary; the PDF has no executable interactive implementation.",
+      "consolidation": null,
+      "embeddedImages": [],
+      "vectorPaths": 0,
+      "links": []
+    },
+    {
+      "sourcePdf": "4(2).pdf",
+      "page": 8,
+      "description": "Lifecycle sample results and Tomcat responsibilities",
+      "contentTypes": [
+        "Sample output",
+        "Prose"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.10",
+          "anchor": "section-11-10"
+        },
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.14",
+          "anchor": "section-11-14"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Enhanced",
+        "Corrected"
+      ],
+      "verification": "Rendered page individually inspected; extraction and visual layout compared; source continuations checked.",
+      "visualReviewed": true,
+      "missing": null,
+      "reconstruction": "New labs, walkthrough explanations and completed runnable code are supplementary; the PDF has no executable interactive implementation.",
+      "consolidation": null,
+      "embeddedImages": [],
+      "vectorPaths": 0,
+      "links": []
+    },
+    {
+      "sourcePdf": "4(2).pdf",
+      "page": 9,
+      "description": "Tomcat Connector/Engine/Host/Context/Wrapper architecture and directories",
+      "contentTypes": [
+        "ASCII diagram",
+        "Directory tree"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.8",
+          "anchor": "section-11-8"
+        },
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.14",
+          "anchor": "section-11-14"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Enhanced",
+        "Reconstructed — semantic diagram or text transcription"
+      ],
+      "verification": "Rendered page individually inspected; extraction and visual layout compared; source continuations checked.",
+      "visualReviewed": true,
+      "missing": null,
+      "reconstruction": "New labs, walkthrough explanations and completed runnable code are supplementary; the PDF has no executable interactive implementation.",
+      "consolidation": null,
+      "embeddedImages": [],
+      "vectorPaths": 0,
+      "links": []
+    },
+    {
+      "sourcePdf": "4(2).pdf",
+      "page": 10,
+      "description": "Tomcat directory continuation, web.xml v5 descriptor and servlet registration",
+      "contentTypes": [
+        "XML code",
+        "Directory tree"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.8",
+          "anchor": "section-11-8"
+        },
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.9",
+          "anchor": "section-11-9"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Enhanced",
+        "Corrected"
+      ],
+      "verification": "Rendered page individually inspected; extraction and visual layout compared; source continuations checked.",
+      "visualReviewed": true,
+      "missing": null,
+      "reconstruction": "New labs, walkthrough explanations and completed runnable code are supplementary; the PDF has no executable interactive implementation.",
+      "consolidation": null,
+      "embeddedImages": [],
+      "vectorPaths": 3,
+      "links": [
+        {
+          "kind": 2,
+          "xref": 65,
+          "from": "Rect(99.50399780273438, 299.1800231933594, 354.2200012207031, 311.4200134277344)",
+          "uri": "https://jakarta.ee/xml/ns/jakartaee/web-app_5_0.xsd",
+          "id": ""
+        }
+      ]
+    },
+    {
+      "sourcePdf": "4(2).pdf",
+      "page": 11,
+      "description": "Servlet mapping/init-param web.xml continuation and annotation alternative",
+      "contentTypes": [
+        "XML code",
+        "Java annotations"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.9",
+          "anchor": "section-11-9"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Enhanced"
+      ],
+      "verification": "Rendered page individually inspected; extraction and visual layout compared; source continuations checked.",
+      "visualReviewed": true,
+      "missing": null,
+      "reconstruction": "New labs, walkthrough explanations and completed runnable code are supplementary; the PDF has no executable interactive implementation.",
+      "consolidation": null,
+      "embeddedImages": [],
+      "vectorPaths": 0,
+      "links": []
+    },
+    {
+      "sourcePdf": "4(2).pdf",
+      "page": 12,
+      "description": "HTTP method/body/safe/idempotent table and ProductServlet GET/POST start",
+      "contentTypes": [
+        "Table",
+        "Java code"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.4",
+          "anchor": "section-11-4"
+        },
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.11",
+          "anchor": "section-11-11"
+        },
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.12",
+          "anchor": "section-11-12"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Enhanced",
+        "Corrected"
+      ],
+      "verification": "Rendered page individually inspected; extraction and visual layout compared; source continuations checked.",
+      "visualReviewed": true,
+      "missing": "Original code uses placeholders rather than database persistence.",
+      "reconstruction": "New labs, walkthrough explanations and completed runnable code are supplementary; the PDF has no executable interactive implementation.",
+      "consolidation": null,
+      "embeddedImages": [],
+      "vectorPaths": 0,
+      "links": []
+    },
+    {
+      "sourcePdf": "4(2).pdf",
+      "page": 13,
+      "description": "ProductServlet POST/PUT/DELETE continuation; POST and GET product forms",
+      "contentTypes": [
+        "Java code",
+        "HTML forms"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.4",
+          "anchor": "section-11-4"
+        },
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.11",
+          "anchor": "section-11-11"
+        },
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.18",
+          "anchor": "section-11-18"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Enhanced",
+        "Corrected"
+      ],
+      "verification": "Rendered page individually inspected; extraction and visual layout compared; source continuations checked.",
+      "visualReviewed": true,
+      "missing": "Original code uses placeholders rather than database persistence.",
+      "reconstruction": "New labs, walkthrough explanations and completed runnable code are supplementary; the PDF has no executable interactive implementation.",
+      "consolidation": null,
+      "embeddedImages": [],
+      "vectorPaths": 0,
+      "links": []
+    },
+    {
+      "sourcePdf": "4(2).pdf",
+      "page": 14,
+      "description": "Top-of-page product form closing tags; RequestDispatcher chapter starts below",
+      "contentTypes": [
+        "HTML continuation",
+        "Boundary"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.11",
+          "anchor": "section-11-11"
+        },
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.16",
+          "anchor": "section-11-16"
+        },
+        {
+          "route": "/library/java/advanced-java/advanced-servlets-and-jsp",
+          "section": "Chapter 12 source audit",
+          "scope": "remainder after product form closing tags"
+        }
+      ],
+      "treatment": [
+        "Preserved",
+        "Enhanced"
+      ],
+      "verification": "Rendered page individually inspected; extraction and visual layout compared; source continuations checked.",
+      "visualReviewed": true,
+      "missing": null,
+      "reconstruction": "New labs, walkthrough explanations and completed runnable code are supplementary; the PDF has no executable interactive implementation.",
+      "consolidation": "Product form closes at top; remaining dispatch material belongs to Chapter 12.",
+      "embeddedImages": [],
+      "vectorPaths": 0,
+      "links": []
+    },
+    {
+      "sourcePdf": "4(2).pdf",
+      "page": 15,
+      "description": "Advanced dispatch/session/filter/JSP material delegated to Chapter 12",
+      "contentTypes": [
+        "Other chapter"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/advanced-java/advanced-servlets-and-jsp",
+          "section": "Chapter 12 source audit",
+          "scope": "whole page"
+        }
+      ],
+      "treatment": [
+        "Consolidated — delegated to Chapter 12"
+      ],
+      "verification": "Not inspected for Chapter 11; Chapter 12 owns this page.",
+      "visualReviewed": false,
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "embeddedImages": [],
+      "vectorPaths": 0,
+      "links": [
+        {
+          "kind": 2,
+          "xref": 76,
+          "from": "Rect(82.34400177001953, 762.6240234375, 271.510009765625, 777.384033203125)",
+          "uri": "http://localhost:8080/MyApp/index.html",
+          "id": ""
+        }
+      ]
+    },
+    {
+      "sourcePdf": "4(2).pdf",
+      "page": 16,
+      "description": "Advanced dispatch/session/filter/JSP material delegated to Chapter 12",
+      "contentTypes": [
+        "Other chapter"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/advanced-java/advanced-servlets-and-jsp",
+          "section": "Chapter 12 source audit",
+          "scope": "whole page"
+        }
+      ],
+      "treatment": [
+        "Consolidated — delegated to Chapter 12"
+      ],
+      "verification": "Not inspected for Chapter 11; Chapter 12 owns this page.",
+      "visualReviewed": false,
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "embeddedImages": [],
+      "vectorPaths": 1,
+      "links": [
+        {
+          "kind": 2,
+          "xref": 79,
+          "from": "Rect(82.34400177001953, 49.79998779296875, 271.510009765625, 64.55999755859375)",
+          "uri": "http://localhost:8080/MyApp/index.html",
+          "id": ""
+        }
+      ]
+    },
+    {
+      "sourcePdf": "4(2).pdf",
+      "page": 17,
+      "description": "Advanced dispatch/session/filter/JSP material delegated to Chapter 12",
+      "contentTypes": [
+        "Other chapter"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/advanced-java/advanced-servlets-and-jsp",
+          "section": "Chapter 12 source audit",
+          "scope": "whole page"
+        }
+      ],
+      "treatment": [
+        "Consolidated — delegated to Chapter 12"
+      ],
+      "verification": "Not inspected for Chapter 11; Chapter 12 owns this page.",
+      "visualReviewed": false,
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "embeddedImages": [],
+      "vectorPaths": 0,
+      "links": []
+    },
+    {
+      "sourcePdf": "4(2).pdf",
+      "page": 18,
+      "description": "Advanced dispatch/session/filter/JSP material delegated to Chapter 12",
+      "contentTypes": [
+        "Other chapter"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/advanced-java/advanced-servlets-and-jsp",
+          "section": "Chapter 12 source audit",
+          "scope": "whole page"
+        }
+      ],
+      "treatment": [
+        "Consolidated — delegated to Chapter 12"
+      ],
+      "verification": "Not inspected for Chapter 11; Chapter 12 owns this page.",
+      "visualReviewed": false,
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "embeddedImages": [],
+      "vectorPaths": 0,
+      "links": []
+    },
+    {
+      "sourcePdf": "4(2).pdf",
+      "page": 19,
+      "description": "Advanced dispatch/session/filter/JSP material delegated to Chapter 12",
+      "contentTypes": [
+        "Other chapter"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/advanced-java/advanced-servlets-and-jsp",
+          "section": "Chapter 12 source audit",
+          "scope": "whole page"
+        }
+      ],
+      "treatment": [
+        "Consolidated — delegated to Chapter 12"
+      ],
+      "verification": "Not inspected for Chapter 11; Chapter 12 owns this page.",
+      "visualReviewed": false,
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "embeddedImages": [],
+      "vectorPaths": 0,
+      "links": []
+    },
+    {
+      "sourcePdf": "4(2).pdf",
+      "page": 20,
+      "description": "Advanced dispatch/session/filter/JSP material delegated to Chapter 12",
+      "contentTypes": [
+        "Other chapter"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/advanced-java/advanced-servlets-and-jsp",
+          "section": "Chapter 12 source audit",
+          "scope": "whole page"
+        }
+      ],
+      "treatment": [
+        "Consolidated — delegated to Chapter 12"
+      ],
+      "verification": "Not inspected for Chapter 11; Chapter 12 owns this page.",
+      "visualReviewed": false,
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "embeddedImages": [],
+      "vectorPaths": 9,
+      "links": [
+        {
+          "kind": 2,
+          "xref": 113,
+          "from": "Rect(144.1699981689453, 333.5500183105469, 321.70001220703125, 345.9100036621094)",
+          "uri": "http://localhost:8080/MyApp/servlet1",
+          "id": ""
+        }
+      ]
+    },
+    {
+      "sourcePdf": "4(2).pdf",
+      "page": 21,
+      "description": "Advanced dispatch/session/filter/JSP material delegated to Chapter 12",
+      "contentTypes": [
+        "Other chapter"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/advanced-java/advanced-servlets-and-jsp",
+          "section": "Chapter 12 source audit",
+          "scope": "whole page"
+        }
+      ],
+      "treatment": [
+        "Consolidated — delegated to Chapter 12"
+      ],
+      "verification": "Not inspected for Chapter 11; Chapter 12 owns this page.",
+      "visualReviewed": false,
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "embeddedImages": [],
+      "vectorPaths": 9,
+      "links": [
+        {
+          "kind": 2,
+          "xref": 116,
+          "from": "Rect(82.34400177001953, 144.1400146484375, 259.8699951171875, 159.02001953125)",
+          "uri": "http://localhost:8080/MyApp/servlet1",
+          "id": ""
+        }
+      ]
+    },
+    {
+      "sourcePdf": "4(2).pdf",
+      "page": 22,
+      "description": "Advanced dispatch/session/filter/JSP material delegated to Chapter 12",
+      "contentTypes": [
+        "Other chapter"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/advanced-java/advanced-servlets-and-jsp",
+          "section": "Chapter 12 source audit",
+          "scope": "whole page"
+        }
+      ],
+      "treatment": [
+        "Consolidated — delegated to Chapter 12"
+      ],
+      "verification": "Not inspected for Chapter 11; Chapter 12 owns this page.",
+      "visualReviewed": false,
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "embeddedImages": [],
+      "vectorPaths": 0,
+      "links": []
+    },
+    {
+      "sourcePdf": "4(2).pdf",
+      "page": 23,
+      "description": "Advanced dispatch/session/filter/JSP material delegated to Chapter 12",
+      "contentTypes": [
+        "Other chapter"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/advanced-java/advanced-servlets-and-jsp",
+          "section": "Chapter 12 source audit",
+          "scope": "whole page"
+        }
+      ],
+      "treatment": [
+        "Consolidated — delegated to Chapter 12"
+      ],
+      "verification": "Not inspected for Chapter 11; Chapter 12 owns this page.",
+      "visualReviewed": false,
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "embeddedImages": [],
+      "vectorPaths": 0,
+      "links": []
+    },
+    {
+      "sourcePdf": "4(2).pdf",
+      "page": 24,
+      "description": "Advanced dispatch/session/filter/JSP material delegated to Chapter 12",
+      "contentTypes": [
+        "Other chapter"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/advanced-java/advanced-servlets-and-jsp",
+          "section": "Chapter 12 source audit",
+          "scope": "whole page"
+        }
+      ],
+      "treatment": [
+        "Consolidated — delegated to Chapter 12"
+      ],
+      "verification": "Not inspected for Chapter 11; Chapter 12 owns this page.",
+      "visualReviewed": false,
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "embeddedImages": [],
+      "vectorPaths": 0,
+      "links": []
+    },
+    {
+      "sourcePdf": "4(2).pdf",
+      "page": 25,
+      "description": "Advanced dispatch/session/filter/JSP material delegated to Chapter 12",
+      "contentTypes": [
+        "Other chapter"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/advanced-java/advanced-servlets-and-jsp",
+          "section": "Chapter 12 source audit",
+          "scope": "whole page"
+        }
+      ],
+      "treatment": [
+        "Consolidated — delegated to Chapter 12"
+      ],
+      "verification": "Not inspected for Chapter 11; Chapter 12 owns this page.",
+      "visualReviewed": false,
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "embeddedImages": [],
+      "vectorPaths": 0,
+      "links": []
+    },
+    {
+      "sourcePdf": "4(2).pdf",
+      "page": 26,
+      "description": "Advanced dispatch/session/filter/JSP material delegated to Chapter 12",
+      "contentTypes": [
+        "Other chapter"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/advanced-java/advanced-servlets-and-jsp",
+          "section": "Chapter 12 source audit",
+          "scope": "whole page"
+        }
+      ],
+      "treatment": [
+        "Consolidated — delegated to Chapter 12"
+      ],
+      "verification": "Not inspected for Chapter 11; Chapter 12 owns this page.",
+      "visualReviewed": false,
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "embeddedImages": [],
+      "vectorPaths": 11,
+      "links": [
+        {
+          "kind": 2,
+          "xref": 129,
+          "from": "Rect(82.34400177001953, 459.7200012207031, 287.4700012207031, 474.4800109863281)",
+          "uri": "http://localhost:8080/MyApp/include-demo",
+          "id": ""
+        }
+      ]
+    },
+    {
+      "sourcePdf": "4(2).pdf",
+      "page": 27,
+      "description": "Advanced dispatch/session/filter/JSP material delegated to Chapter 12",
+      "contentTypes": [
+        "Other chapter"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/advanced-java/advanced-servlets-and-jsp",
+          "section": "Chapter 12 source audit",
+          "scope": "whole page"
+        }
+      ],
+      "treatment": [
+        "Consolidated — delegated to Chapter 12"
+      ],
+      "verification": "Not inspected for Chapter 11; Chapter 12 owns this page.",
+      "visualReviewed": false,
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "embeddedImages": [],
+      "vectorPaths": 1,
+      "links": [
+        {
+          "kind": 2,
+          "xref": 132,
+          "from": "Rect(82.34400177001953, -258.10003662109375, 287.4700012207031, -243.34002685546875)",
+          "uri": "http://localhost:8080/MyApp/include-demo",
+          "id": ""
+        },
+        {
+          "kind": 2,
+          "xref": 133,
+          "from": "Rect(215.57000732421875, 646.6799926757812, 415.44000244140625, 659.0400390625)",
+          "uri": "http://localhost:8080/MyApp/welcome.jsp",
+          "id": ""
+        },
+        {
+          "kind": 2,
+          "xref": 134,
+          "from": "Rect(174.77000427246094, 757.3200073242188, 337.05999755859375, 769.6799926757812)",
+          "uri": "http://localhost:8080/MyApp/login",
+          "id": ""
+        }
+      ]
+    },
+    {
+      "sourcePdf": "4(2).pdf",
+      "page": 28,
+      "description": "Advanced dispatch/session/filter/JSP material delegated to Chapter 12",
+      "contentTypes": [
+        "Other chapter"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/advanced-java/advanced-servlets-and-jsp",
+          "section": "Chapter 12 source audit",
+          "scope": "whole page"
+        }
+      ],
+      "treatment": [
+        "Consolidated — delegated to Chapter 12"
+      ],
+      "verification": "Not inspected for Chapter 11; Chapter 12 owns this page.",
+      "visualReviewed": false,
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "embeddedImages": [],
+      "vectorPaths": 1,
+      "links": [
+        {
+          "kind": 2,
+          "xref": 137,
+          "from": "Rect(215.57000732421875, -63.1400146484375, 415.44000244140625, -50.77996826171875)",
+          "uri": "http://localhost:8080/MyApp/welcome.jsp",
+          "id": ""
+        },
+        {
+          "kind": 2,
+          "xref": 138,
+          "from": "Rect(174.77000427246094, 47.5, 337.05999755859375, 59.8599853515625)",
+          "uri": "http://localhost:8080/MyApp/login",
+          "id": ""
+        }
+      ]
+    },
+    {
+      "sourcePdf": "4(2).pdf",
+      "page": 29,
+      "description": "Advanced dispatch/session/filter/JSP material delegated to Chapter 12",
+      "contentTypes": [
+        "Other chapter"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/advanced-java/advanced-servlets-and-jsp",
+          "section": "Chapter 12 source audit",
+          "scope": "whole page"
+        }
+      ],
+      "treatment": [
+        "Consolidated — delegated to Chapter 12"
+      ],
+      "verification": "Not inspected for Chapter 11; Chapter 12 owns this page.",
+      "visualReviewed": false,
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "embeddedImages": [],
+      "vectorPaths": 0,
+      "links": []
+    },
+    {
+      "sourcePdf": "4(2).pdf",
+      "page": 30,
+      "description": "Advanced dispatch/session/filter/JSP material delegated to Chapter 12",
+      "contentTypes": [
+        "Other chapter"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/advanced-java/advanced-servlets-and-jsp",
+          "section": "Chapter 12 source audit",
+          "scope": "whole page"
+        }
+      ],
+      "treatment": [
+        "Consolidated — delegated to Chapter 12"
+      ],
+      "verification": "Not inspected for Chapter 11; Chapter 12 owns this page.",
+      "visualReviewed": false,
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "embeddedImages": [],
+      "vectorPaths": 0,
+      "links": []
+    },
+    {
+      "sourcePdf": "cwd syllabus(1).pdf",
+      "page": 1,
+      "description": "Scanned course syllabus: prerequisites and early Java/SQL learning context",
+      "contentTypes": [
+        "Scanned syllabus"
+      ],
+      "destinations": [],
+      "treatment": [
+        "Excluded — later-course planning context"
+      ],
+      "verification": "Rendered page individually inspected; extraction and visual layout compared; source continuations checked.",
+      "visualReviewed": true,
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "embeddedImages": [
+        4
+      ],
+      "vectorPaths": 0,
+      "links": []
+    },
+    {
+      "sourcePdf": "cwd syllabus(1).pdf",
+      "page": 2,
+      "description": "Scanned course syllabus: DispatcherServlet and Spring MVC are later-framework context",
+      "contentTypes": [
+        "Scanned syllabus"
+      ],
+      "destinations": [],
+      "treatment": [
+        "Excluded — later-course planning context"
+      ],
+      "verification": "Rendered page individually inspected; extraction and visual layout compared; source continuations checked.",
+      "visualReviewed": true,
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "embeddedImages": [
+        8
+      ],
+      "vectorPaths": 0,
+      "links": []
+    },
+    {
+      "sourcePdf": "cwd syllabus(1).pdf",
+      "page": 3,
+      "description": "Scanned course syllabus: Student Management project motivates evolving application",
+      "contentTypes": [
+        "Scanned syllabus",
+        "Project context"
+      ],
+      "destinations": [
+        {
+          "route": "/library/java/advanced-java/web-fundamentals-and-servlets",
+          "section": "11.18",
+          "anchor": "section-11-18"
+        }
+      ],
+      "treatment": [
+        "Consolidated — syllabus context"
+      ],
+      "verification": "Rendered page individually inspected; extraction and visual layout compared; source continuations checked.",
+      "visualReviewed": true,
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "embeddedImages": [
+        12
+      ],
+      "vectorPaths": 0,
+      "links": []
+    },
+    {
+      "sourcePdf": "cwd syllabus(1).pdf",
+      "page": 4,
+      "description": "Scanned course syllabus: later backend/deployment topics outside Chapter 11",
+      "contentTypes": [
+        "Scanned syllabus"
+      ],
+      "destinations": [],
+      "treatment": [
+        "Excluded — later-course planning context"
+      ],
+      "verification": "Rendered page individually inspected; extraction and visual layout compared; source continuations checked.",
+      "visualReviewed": true,
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "embeddedImages": [
+        16
+      ],
+      "vectorPaths": 0,
+      "links": []
+    },
+    {
+      "sourcePdf": "cwd syllabus(1).pdf",
+      "page": 5,
+      "description": "Scanned course syllabus: later course/project planning outside Chapter 11",
+      "contentTypes": [
+        "Scanned syllabus"
+      ],
+      "destinations": [],
+      "treatment": [
+        "Excluded — later-course planning context"
+      ],
+      "verification": "Rendered page individually inspected; extraction and visual layout compared; source continuations checked.",
+      "visualReviewed": true,
+      "missing": null,
+      "reconstruction": null,
+      "consolidation": null,
+      "embeddedImages": [
+        20
+      ],
+      "vectorPaths": 0,
+      "links": []
+    }
+  ]
+}

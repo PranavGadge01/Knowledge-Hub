@@ -1,0 +1,124 @@
+Your notes begin this topic with an important question:
+
+Why does Java need wrapper classes when it already has primitive data types?
+
+To understand this, we must distinguish a primitive value from a reference to an object.
+
+#### 5.12.1 Your original example
+
+~~~java
+int a = 10;
+Integer b = 10;
+~~~
+
+These statements represent the same numerical value, but use different types.
+
+<SourceFigure src="/assets/java/memory-and-types/page-206-figure-1.webp" description={"Local method frame; Heap; int a; 10; Integer object; Integer b; value = 10; Reference; May be cached; Logical memory model for local variables. Actual physical storage may be optimized."} width={951} height={581} />
+
+Your original understanding is correct that the primitive variable holds a value directly, while the Integer variable holds a reference.
+
+The correction is that `Integer b = 10` does not necessarily allocate a new Integer object. It can reuse an existing cached instance.
+
+#### 5.12.2 Is Java a purely object-oriented language?
+
+Java is commonly described as not purely object-oriented because it supports primitive types and primitive operations in addition to objects.
+
+~~~java
+int number = 10;
+
+boolean active = true;
+~~~
+
+~~~java
+double salary = 15000.50;
+~~~
+
+These are primitive values, not objects. Wrapper classes provide corresponding object representations where a reference type is required.
+
+### Technical definition
+
+A wrapper class is a class whose instances represent values of a corresponding primitive type.
+
+Boxing converts a primitive value to a reference to a wrapper object. Unboxing extracts the corresponding primitive value.
+
+#### 5.12.3 Why wrapper classes exist
+
+Your PDF identifies three main reasons: collections, generics and frameworks.
+
+### Reason 1 — Collections
+
+Java 17 generic collections require reference types as their type arguments.
+
+~~~java
+ArrayList<int> marks; // Compilation error
+~~~
+
+Correct:
+
+~~~java
+ArrayList<Integer> marks = new ArrayList<>();
+
+marks.add(85);
+~~~
+
+The int value 85 is boxed into an Integer reference.
+
+### Reason 2 — Generic APIs
+
+~~~java
+Box<Double> price = new Box<>(99.50);
+
+Box<Boolean> status = new Box<>(true);
+~~~
+
+Generic types allow these object representations to participate in type-safe reusable APIs.
+
+### Reason 3 — Nullable information
+
+Consider a student whose marks have not yet been entered.
+
+~~~java
+int marks = 0;
+~~~
+
+Does zero mean that the student actually scored zero, or that the result has not been recorded?
+
+A wrapper allows those states to be represented differently.
+
+~~~java
+Integer marks = null;
+~~~
+
+Here, null can indicate missing information according to the application's design.
+
+This is useful for optional DTO fields, nullable database columns and PATCH request models.
+
+### Reason 4 — Utility methods
+
+Your notes contain:
+
+~~~java
+Integer.parseInt("123");
+
+Integer.MAX_VALUE;
+~~~
+
+The wrapper classes provide useful parsing, conversion, comparison and representation operations in addition to their object functionality.
+
+#### 5.12.4 Primitive vs wrapper comparison
+
+| Property | Primitive | Wrapper |
+| --- | --- | --- |
+| Example | `int` | `Integer` |
+| Variable holds | Primitive value | Reference value |
+| Can be null | No | Yes |
+| Generic type argument | Not supported in Java 17 | Supported |
+| Object identity | Not applicable | Has reference identity |
+| Utility methods | Through library classes | Available through wrapper APIs |
+| Default field value | Type-specific zero-like value | null |
+| Memory overhead | Generally lower | May include object and reference overhead |
+| Immutable value | Primitive value itself | Wrapper objects are immutable |
+
+Performance depends on the workload, object caching, escape analysis and other JVM optimizations.
+
+Do not use wrappers everywhere merely because Java is object-oriented. Choose primitives when they express the required data correctly.

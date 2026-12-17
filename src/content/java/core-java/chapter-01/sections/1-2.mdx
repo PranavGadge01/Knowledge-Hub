@@ -1,0 +1,76 @@
+At Sun Microsystems, a team led by James Gosling originally developed a language called **Oak** for consumer electronic devices. The team later retargeted the language to the Internet and publicly introduced it as Java in 1995. Gosling is known as the father of Java for his role in introducing a portable, object-oriented programming environment. [Java Language Specification preface](https://docs.oracle.com/javase/specs/jls/se6/html/j.preface.html) · [The Java Language Environment](https://www.oracle.com/java/technologies/language-environment.html)
+
+<figure>
+  <img src="/assets/java/james-gosling.webp" width="160" height="160" loading="lazy" alt="Portrait of James Gosling, who led the team that developed Java." />
+  <figcaption>James Gosling, who led Java’s development at Sun Microsystems.</figcaption>
+</figure>
+
+### Selected Java releases through Java 25
+
+<Diagram id="java-timeline" />
+
+**LTS** means **Long-Term Support**. How long a release receives updates depends on the JDK vendor and its support policy. Oracle identifies 8, 11, 17, 21, and 25 as LTS releases. The handbook uses Java 17-compatible code by default and identifies Java 21 features where relevant. Java 17 also matches the minimum baseline of the Spring Boot 3 generation used in the original notes. [Oracle Java SE Support Roadmap](https://www.oracle.com/java/technologies/java-se-support-roadmap.html) · [Spring Boot 3.5 requirements](https://docs.spring.io/spring-boot/3.5/system-requirements.html)
+
+### Java editions
+
+Java SE provides the general-purpose platform. Jakarta EE specifies enterprise APIs and services that build on Java SE. Java ME was designed for environments with constrained resources.
+
+#### 1. Java SE (Standard Edition)
+
+<figure>
+  <img src="/assets/java/edition-java-se.webp" width="260" height="195" loading="lazy" alt="Illustration of a developer writing a core application at a desktop computer." />
+  <figcaption>Java SE supports core applications.</figcaption>
+</figure>
+
+Formerly known as J2SE, Java SE provides the fundamental language, runtime platform, and standard libraries. Its coverage includes classes, objects, and object-oriented programming (OOP), data types, operators and control statements, exception handling and multithreading, collections, file handling and networking, JDBC, lambda expressions and the Stream API, plus standard cryptography and security APIs.
+
+The following program uses only Java SE. The complete source spans pages 38–39 of the export.
+
+~~~java filename=Main.java
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Hello Java");
+    }
+}
+~~~
+
+<Download id="java-se" />
+
+~~~text
+Hello Java
+~~~
+
+#### 2. Java EE (Enterprise Edition), now Jakarta EE
+
+<figure>
+  <img src="/assets/java/edition-jakarta-ee.webp" width="540" height="387" loading="lazy" alt="Example enterprise deployment with a public load balancer, private auto-scaling application servers, PostgreSQL, DocumentDB and EFS." />
+  <figcaption>The source uses an AWS deployment to illustrate enterprise applications. Jakarta EE provides application specifications, independent of this particular hosting layout.</figcaption>
+</figure>
+
+Enterprise Edition was previously known as J2EE, then Java EE. The specifications continue as **Jakarta EE**. Enterprise applications may have to support many users, database integration, authentication and authorization, transactions, network and web services, and distributed development. Banking, e-commerce, college ERP systems, and hospital management systems are examples. Jakarta EE adds capabilities on top of Java SE. [Jakarta EE specifications](https://jakarta.ee/specifications/)
+
+| Technology | Purpose |
+| --- | --- |
+| Servlet | Handle web requests and responses. |
+| JSP / Jakarta Pages | Generate dynamic web pages. |
+| Jakarta Persistence (JPA) | Map objects to relational data. |
+| Jakarta REST | Develop REST APIs. |
+| Jakarta Transactions | Manage transactions. |
+| Jakarta Bean Validation | Validate application data. |
+| Jakarta Messaging | Communicate using messages. |
+| CDI | Provide dependency injection. |
+
+#### 3. Java ME (Micro Edition)
+
+<figure>
+  <img src="/assets/java/edition-java-me.webp" width="260" height="260" loading="lazy" alt="Illustration of a connected microcontroller and a small display." />
+  <figcaption>Java ME targets constrained devices.</figcaption>
+</figure>
+
+Formerly known as J2ME, Java ME was designed for embedded systems, older mobile phones, and other electronics with limited resources. It offers a smaller runtime environment and specialized APIs. This handbook’s backend examples use Java SE and enterprise technology.
+
+### Where Spring fits
+
+Spring Framework is an application framework built on Java. It provides infrastructure such as inversion of control (IoC), dependency injection (DI), Spring MVC, and aspect-oriented programming (AOP). Spring Boot simplifies the configuration and development of Spring applications. A typical Spring Boot web app can use selected Jakarta EE APIs such as Servlet, Persistence, or Validation without a full Jakarta EE application server. Both frameworks build on core Java fundamentals.
+
+<Diagram id="spring-ecosystem" />

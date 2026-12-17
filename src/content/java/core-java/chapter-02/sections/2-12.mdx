@@ -1,0 +1,312 @@
+### The problem methods solve
+
+Suppose an application needs to calculate an order total in multiple places.
+
+Without a method, we may repeatedly write:
+
+```java
+double total1 = price1 * quantity1;
+
+double total2 = price2 * quantity2;
+
+double total3 = price3 * quantity3;
+```
+
+Instead, we can define the calculation once:
+
+```java
+static double calculateTotal(double price, int quantity) {
+
+    return price * quantity;
+}
+```
+
+Then reuse it:
+
+```java
+double total1 = calculateTotal(100, 2);
+double total2 = calculateTotal(150, 3);
+double total3 = calculateTotal(200, 4);
+```
+
+Methods promote code reuse, modularity, readability and maintainability.
+
+### What is a method?
+
+A method is a named block of code that defines behavior and can be invoked with appropriate arguments.
+
+### 2.12.1 Method structure
+
+<JavaFundamentals id="method-anatomy" />
+
+```java
+public static int add(int a, int b) {
+
+    return a + b;
+}
+```
+
+| Component | Meaning |
+| --- | --- |
+| `public` | Access modifier |
+| `static` | Class-level method |
+| `int` | Return type |
+| `add` | Method name |
+| `int a, int b` | Formal parameters |
+| `return a + b` | Returns a calculated value |
+
+### 2.12.2 Method parameters vs arguments
+
+Consider:
+
+```java
+static int add(int a, int b) {
+    return a + b;
+}
+```
+
+Here, `a` and `b` are parameters.
+
+When calling the method:
+
+```java
+int result = add(10, 20);
+```
+
+The values 10 and 20 are arguments.
+
+<figure className="diagram">
+  <Flow steps={["add(10, 20)", "Argument 10 → parameter int a", "Argument 20 → parameter int b"]} />
+  <figcaption>Arguments are matched with formal parameters by position.</figcaption>
+</figure>
+
+### 2.12.3 Four common method patterns
+
+| Parameters | Return value | Example |
+| --- | --- | --- |
+| No | No | `void greet()` |
+| Yes | No | `void greet(String name)` |
+| No | Yes | `int getValue()` |
+| Yes | Yes | `int add(int a, int b)` |
+
+#### Complete example
+
+```java filename=MethodDemo.java
+public class MethodDemo {
+
+    static void greet() {
+
+        System.out.println("Hello Java");
+    }
+
+    static void greetUser(String name) {
+
+        System.out.println("Hello " + name);
+    }
+
+    static int getDefaultMarks() {
+
+        return 100;
+    }
+
+    static int add(int a, int b) {
+
+        return a + b;
+    }
+
+    public static void main(String[] args) {
+
+        greet();
+
+        greetUser("Amit");
+
+        System.out.println(getDefaultMarks());
+        System.out.println(add(10, 20));
+    }
+}
+```
+
+<Download id="method-demo" />
+
+Output:
+
+```text
+Hello Java
+Hello Amit
+100
+30
+```
+
+### 2.12.4 Static vs instance methods
+
+#### Static methods
+
+A static method belongs to a class rather than an individual instance.
+
+```java
+class Calculator {
+
+    static int add(int a, int b) {
+        return a + b;
+    }
+}
+```
+
+Call:
+
+```java
+int result = Calculator.add(10, 20);
+```
+
+No Calculator object is required.
+
+#### Instance methods
+
+An instance method is invoked on an object.
+
+```java
+class Calculator {
+
+    int add(int a, int b) {
+        return a + b;
+    }
+}
+```
+
+Call:
+
+```java
+Calculator calc = new Calculator();
+
+int result = calc.add(10, 20);
+```
+
+| Static method | Instance method |
+| --- | --- |
+| Associated with a class | Invoked on an instance |
+| No implicit current object | Has a current object, `this` |
+| Can directly access static members | Can directly access instance and static members |
+| Cannot directly access instance fields without an object | Can use the object's instance fields |
+
+#### Why can't a static method directly access instance fields?
+
+```java
+class Demo {
+
+    int number = 100;
+
+    static void show() {
+
+        // System.out.println(number); // Error
+    }
+}
+```
+
+A static method has no implicit `this` reference. Java therefore cannot determine which object's `number` we intend to access.
+
+Correct:
+
+```java
+static void show() {
+
+    Demo obj = new Demo();
+    System.out.println(obj.number);
+}
+```
+
+We will explore static members and object construction in [Chapter 3](/library/java/roadmap#chapter-3).
+
+### 2.12.5 Method execution and call stack
+
+Consider:
+
+```java filename=StackDemo.java
+public class StackDemo {
+
+    static int square(int x) {
+
+        return x * x;
+    }
+
+    static int calculate(int a, int b) {
+
+        return square(a) + square(b);
+    }
+
+    public static void main(String[] args) {
+
+        int result = calculate(3, 4);
+
+        System.out.println(result);
+    }
+}
+```
+
+<Download id="stack-demo" />
+
+Output:
+
+```text
+25
+```
+
+Every invocation has its own logical frame with parameters, local variables and execution information. Review [JVM stacks and garbage collection](/library/java/core-java/introduction-to-java#section-1-8) and [bytecode execution](/library/java/core-java/introduction-to-java#section-1-10) in Chapter 1.
+
+### Interactive call-stack visualizer
+
+<JavaFundamentals id="call-stack" />
+
+### 2.12.6 Method signatures
+
+For ordinary non-generic methods, the method signature consists of its name and the ordered parameter types.
+
+```java
+int add(int a, int b)
+```
+
+Its signature can be represented as:
+
+```java
+add(int, int)
+```
+
+The return type, parameter names and access modifiers are not enough to distinguish two otherwise identical method signatures.
+
+For generic methods, type parameters and their adaptation also matter under Java's formal signature rules.
+
+### 2.12.7 Return statement rules
+
+A value-returning method must not complete normally without returning the required value.
+
+```java
+static int getNumber() {
+
+    return 100;
+}
+```
+
+Invalid:
+
+```java
+static int getNumber() {
+
+    System.out.println("Hello");
+
+    // Missing return value
+}
+```
+
+A void method may use an empty return statement:
+
+```java
+static void greet(String name) {
+
+    if (name == null) {
+        return;
+    }
+
+    System.out.println("Hello " + name);
+}
+```
+
+This approach is commonly used for early exits and guard clauses.

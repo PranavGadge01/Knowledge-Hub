@@ -1,0 +1,250 @@
+This is the most important section for understanding how Java generics work internally.
+
+Generics are not implemented by creating a completely new JVM class for every type argument.
+
+#### 5.25.1 What is type erasure?
+
+Type erasure is the process through which the compiler maps generic types to applicable non-parameterized runtime forms. For ordinary unbounded type parameters, the erased type is Object.
+
+For bounded type parameters, the erasure is determined by the leftmost bound.
+
+Consider:
+
+~~~java
+class Box<T> {
+
+    private T value;
+
+    Box(T value) {
+
+        this.value = value;
+    }
+
+    T get() {
+
+        return value;
+    }
+}
+~~~
+
+Its erased structure conceptually resembles:
+
+~~~java
+class Box {
+
+    private Object value;
+
+    Box(Object value) {
+
+        this.value = value;
+    }
+
+    Object get() {
+
+        return value;
+    }
+}
+~~~
+
+The compiler also preserves applicable generic declaration information in class-file metadata and inserts necessary casts where required.
+
+<JavaCoreLab id="erasure" />
+
+#### 5.25.2 Compiler-inserted casts
+
+Consider:
+
+~~~java
+Box<String> box = new Box<>("Java");
+
+String text = box.get();
+~~~
+
+The generic source does not include an explicit cast.
+
+However, the erased getter returns Object, so the compiler can generate an operation equivalent to:
+
+~~~java
+String text = (String) box.get();
+~~~
+
+Relevant bytecode operations would include:
+
+~~~java
+invokevirtual Box.get:()Ljava/lang/Object;
+checkcast java/lang/String
+~~~
+
+The compiler performs source-level type checking first, then inserts the required runtime checks into the generated code.
+
+#### 5.25.3 Are Box of String and Box of Integer different classes?
+
+Consider the complete program:
+
+<Download id="erasure-demo" />
+
+~~~java filename=ErasureDemo.java
+public class ErasureDemo {
+
+    static class Box<T> {
+
+        private T value;
+
+        Box(T value) {
+
+            this.value = value;
+        }
+    }
+
+    public static void main(String[] args) {
+
+        Box<Integer> number =
+            new Box<>(10);
+
+        Box<String> text =
+            new Box<>("Java");
+
+        System.out.println(
+            number.getClass().equals(
+                text.getClass()
+            )
+        );
+    }
+}
+~~~
+
+Output:
+
+~~~text
+true
+~~~
+
+The PDF author reports that they verified this behavior in the Chapter 5 compilation tests.
+
+<SourceFigure src="/assets/java/memory-and-types/page-267-figure-1.webp" description={"Source-level type; Source-level type; Box<Integer>; Box<String>; Same runtime class definition; Box.class; Box object A; Box object B; value → Integer; value → String"} width={951} height={552} />
+
+The two instances are different objects, but their generic type arguments do not produce separate runtime class definitions.
+
+#### 5.25.4 Does Java erase all generic information?
+
+No.
+
+This common statement is misleading.
+
+Generic information associated with declarations can remain available in class-file signature metadata.
+
+Consider:
+
+<Download id="reflection-demo" />
+
+~~~java filename=ReflectionDemo.java
+import java.util.List;
+
+public class ReflectionDemo {
+
+    List<String> names;
+
+    public static void main(String[] args)
+            throws Exception {
+        var field = ReflectionDemo.class
+            .getDeclaredField("names");
+
+        System.out.println(field.getType());
+
+        System.out.println(
+            field.getGenericType()
+        );
+    }
+}
+~~~
+
+Expected output:
+
+~~~text
+interface java.util.List
+java.util.List<java.lang.String>
+~~~
+
+The first method returns the ordinary runtime Class type. The second can inspect the generic type declared for the field.
+
+However, an arbitrary ArrayList object does not generally carry its actual source-level type argument as independently reified instance information.
+
+This distinction is important for frameworks that use reflection to inspect repository interfaces, DTO fields and method return types.
+
+#### 5.25.5 Bridge methods
+
+Consider the following generic superclass:
+
+~~~java
+class Node<T> {
+
+    void set(T value) {
+
+        System.out.println(value);
+    }
+}
+~~~
+
+And a specialized subclass:
+
+~~~java
+class IntegerNode extends Node<Integer> {
+    @Override
+    void set(Integer value) {
+
+        System.out.println(
+            "Integer: " + value
+        );
+    }
+}
+~~~
+
+Before erasure, the overriding relationship is valid.
+
+After erasure:
+
+The superclass method has an Object parameter.
+
+The subclass method has an Integer parameter.
+
+How does runtime polymorphism remain correct?
+
+The compiler can generate a synthetic bridge method.
+
+Conceptually:
+
+~~~java
+// Compiler-generated bridge
+void set(Object value) {
+
+    set((Integer) value);
+}
+~~~
+
+<SourceFigure src="/assets/java/memory-and-types/page-270-figure-1.webp" description={"Node reference; Calls erased set(Object); IntegerNode bridge method; set(Object) — generated by compiler; Runtime cast; Object → Integer; Specialized implementation; set(Integer) executes"} width={951} height={540} />
+
+### Actual bytecode inspection
+
+In an equivalent Java 17-compatible test, I inspected the generated specialized class using `javap -c -p` .
+
+The compiler generated both methods:
+
+~~~java
+void set(java.lang.Integer);
+
+void set(java.lang.Object);
+~~~
+
+The Object-parameter method contained:
+
+~~~java
+0: aload_0
+1: aload_1
+2: checkcast java/lang/Integer
+5: invokevirtual set:(Ljava/lang/Integer;)V
+8: return
+~~~
+
+This confirms how the bridge forwards the erased invocation to the specialized implementation.
+
+Bridge methods preserve the required overriding and polymorphic behavior after generic type erasure. \[Effects of Type Erasure and Bridge Methods (The Java™ Tutorials \> Learning the Java Language \> Generics (Updated))\]

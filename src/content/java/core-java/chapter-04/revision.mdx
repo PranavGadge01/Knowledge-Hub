@@ -1,0 +1,67 @@
+### Complete mental model of Java memory
+
+Java Memory Management
+
+<SourceFigure src="/assets/java/memory-and-types/page-134-figure-1.webp" description={"Java memory management mental model: thread execution, object storage, class information, object lifecycle, GC, performance, diagnostics and class organization."} width={951} height={958} />
+
+Packages · Nested classes · Initialization
+
+### Quick revision cheat sheet
+
+| Concept | Remember this |
+| --- | --- |
+| JVM stack | Per-thread method invocation frames |
+| Stack frame | Local values, operand stack and execution information |
+| Operand stack | Temporary bytecode computation values |
+| Heap | Instances and arrays |
+| Method Area | Specification-defined per-class runtime structures |
+| Metaspace | HotSpot native class metadata storage |
+| Class mirror | Heap-resident Class object |
+| Code Cache | JIT-generated executable code |
+| Static fields | Class-associated state |
+| TLAB | Thread-local allocation area within the heap |
+| Escape analysis | Can enable allocation elimination |
+| GC roots | Starting points for live-object tracing |
+| Garbage | Objects no longer reachable under relevant lifecycle rules |
+| Island of isolation | Unreachable group of interconnected objects |
+| Mark-sweep | Mark live objects and reclaim dead objects |
+| Mark-compact | Reclaim space and compact surviving objects |
+| Copying GC | Evacuate surviving objects |
+| Eden | Typical area for new allocations in generational collectors |
+| Old generation | Longer-lived or specially allocated objects |
+| G1 | Region-based, mostly concurrent collector |
+| ZGC | Low-pause collector |
+| WeakReference | Does not keep its referent strongly reachable |
+| PhantomReference | Reachability notification; get() returns null |
+| Memory leak | Unwanted retention of memory or resources |
+| StackOverflowError | Stack-space exhaustion |
+| OutOfMemoryError | Allocation or resource-capacity failure |
+| `-Xmx` | Maximum Java heap size |
+| Heap dump | Snapshot of heap objects and references |
+| Package | Namespace organizing types |
+| Import | Compile-time name-resolution convenience |
+| Static nested class | Member class without implicit enclosing instance |
+| Member inner class | Associated with an enclosing instance |
+| Local class | Class declared within a block |
+| Anonymous class | Unnamed class defined through object creation |
+| Effectively final | Variable satisfying final-like assignment restrictions without explicit final |
+
+### Corrections to your original notes
+
+These are the most important technical refinements made in Chapter 4.
+
+| Original statement or understanding | Correct understanding |
+| --- | --- |
+| JVM prevents memory leaks | GC reclaims eligible objects, but applications can unintentionally retain memory |
+| Programmer does nothing manually | Developers manage references, resource lifecycles and retention policies |
+| Garbage means an object has no reference | Garbage is determined using reachability and lifecycle rules, not merely incoming reference count |
+| GC always runs in the background | Collection can include stop-the-world, parallel and concurrent phases |
+| Static variables are stored only in Metaspace | Static fields are class-associated; modern HotSpot uses heap- resident class mirrors for static field values |
+| All local values physically reside on the stack | Logical frame model applies; physical representation may be optimized |
+| Integer boxing always creates an object | Existing wrapper objects may be reused |
+| Declaring `Student s` creates an object | It only declares a reference variable |
+| The class does not consume memory | Loaded classes require runtime metadata and associated structures |
+| GC deletes an object immediately after null assignment | Removing a reference may make an object eligible for later reclamation |
+| Package name must always match the source folder | This is the normal tooling convention; package declarations determine package membership |
+| Inner classes cannot contain static methods | Java 16 relaxed this restriction; the original `temp.fun1()` example is valid in Java 17 |
+

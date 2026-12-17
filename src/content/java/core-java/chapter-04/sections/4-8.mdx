@@ -1,0 +1,112 @@
+### What is garbage?
+
+Your original notes define garbage as an object that has no reference pointing to it.
+
+A more accurate definition is an object that is no longer reachable through relevant live reference paths, taking Java's reference-strength and lifecycle rules into account.
+
+An object can have references pointing to it and still be garbage.
+
+#### 4.8.1 Object reachability
+
+Consider:
+
+~~~java
+Student a = new Student();
+
+Student b = a;
+
+a = null;
+~~~
+
+Has the Student object become eligible for ordinary reclamation?
+
+No. The variable `b` still holds a reference to it.
+
+~~~java
+b = null;
+~~~
+
+Now, assuming no other live reference path exists, the object can become eligible for garbage collection.
+
+#### 4.8.2 What are GC roots?
+
+GC roots are starting points from which the collector traces live object relationships.
+
+Common root sources include live thread execution state, references associated with active classes, and applicable JNI references or JVM runtime structures.
+
+The precise root enumeration mechanism is JVM-implementation-specific.
+
+<SourceFigure src="/assets/java/memory-and-types/page-38-figure-1.webp" description={"GC roots reach A and B, and A reaches C. The cycle between D and E has no root path."} width={951} height={600} />
+
+In this diagram, A, B and C are reachable from roots.
+
+D and E reference each other, but neither can be reached from any root.
+
+Consequently, D and E can be reclaimed despite having references between them.
+
+#### 4.8.3 Island of isolation
+
+Consider two objects referencing one another.
+
+<Download id="isolation-demo" />
+
+~~~java filename=IsolationDemo.java
+class Node {
+
+    Node next;
+}
+
+public class IsolationDemo {
+
+    public static void main(String[] args) {
+
+        Node a = new Node();
+
+        Node b = new Node();
+        a.next = b;
+        b.next = a;
+
+        a = null;
+        b = null;
+    }
+}
+~~~
+
+The two objects form a cycle, but neither is reachable from the application through those variables anymore.
+
+A tracing garbage collector can reclaim this isolated cycle if no other live path remains.
+
+This is commonly called an island of isolation.
+
+<JavaCoreLab id="gc-reachability" />
+
+#### 4.8.4 Ways objects become unreachable
+
+| Situation | Example |
+| --- | --- |
+| Reference reassignment | `s = new Student();` |
+| Explicit null assignment | `s = null;` |
+| Method completion | Local references cease to be live |
+| Removal from collection | `list.remove(index);` |
+| Isolated reference cycle | Objects reference each other without a root path |
+| Clearing an entire collection | `list.clear();` |
+
+In every case, other live references may prevent reclamation.
+
+#### 4.8.5 Can we force garbage collection?
+
+Java provides:
+
+~~~java
+System.gc();
+~~~
+
+And:
+
+~~~java
+Runtime.getRuntime().gc();
+~~~
+
+These request garbage collection. They do not guarantee immediate reclamation of a particular object or completion of all possible collection work.
+
+A JVM may also be configured to ignore explicit GC requests. Avoid using `System.gc()` as a normal memory-management strategy in production applications.

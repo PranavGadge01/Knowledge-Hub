@@ -1,0 +1,132 @@
+.oop-options {
+  min-width: 0;
+  margin: .75rem 0;
+  padding: 0;
+  border: 0;
+}
+
+.oop-options legend {
+  margin-bottom: .25rem;
+  font-size: .875rem;
+  font-weight: 680;
+}
+
+.oop-options label {
+  display: flex;
+  align-items: flex-start;
+  gap: .5rem;
+  min-height: 2rem;
+  padding: .3rem 0;
+  overflow-wrap: anywhere;
+  font-size: .85rem;
+}
+
+.oop-options input {
+  flex: none;
+  margin-top: .22rem;
+  accent-color: var(--accent);
+}
+
+.oop-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .65rem;
+  margin-block: .65rem;
+}
+
+.oop-fields:empty {
+  display: none;
+}
+
+.oop-fields label {
+  display: grid;
+  gap: .2rem;
+  min-width: 0;
+  font-size: .85rem;
+  font-weight: 660;
+}
+
+.oop-fields :is(input, select) {
+  width: 100%;
+  min-width: 0;
+}
+
+.oop-counter-slots,
+.oop-initialization-steps {
+  display: grid;
+  gap: .35rem;
+  margin: .65rem 0;
+  font-size: .85rem;
+}
+
+.oop-initialization-steps {
+  padding-inline-start: 1.4rem;
+  list-style: decimal;
+}
+
+.oop-initialization-steps li {
+  padding: .3rem .45rem;
+  color: var(--muted);
+  border-radius: 5px;
+}
+
+.oop-initialization-steps [data-executed="true"] {
+  color: var(--ink);
+}
+
+.oop-initialization-steps [aria-current="step"] {
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  font-weight: 680;
+}
+
+.oop-counter-slots {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0;
+  list-style: none;
+}
+
+.oop-account-balance {
+  color: var(--ink);
+  font-size: clamp(1rem, 4vw, 1.5rem);
+  font-weight: 740;
+  overflow-wrap: anywhere;
+}
+
+.oop-sample {
+  margin-block: .65rem;
+}
+
+.oop-sample.active .code-scroll pre {
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+}
+
+.oop-shadowing {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: .45rem;
+}
+
+.oop-shadowing > svg {
+  visibility: hidden;
+  color: var(--accent-strong);
+}
+
+.oop-shadowing.field-assignment > svg {
+  visibility: visible;
+}
+
+.oop-shadowing .sim-panel code {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 420px) {
+  .oop-counter-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .oop-shadowing { grid-template-columns: minmax(0, 1fr); }
+  .oop-shadowing > svg { display: none; }
+  .oop-shadowing.field-assignment > svg { display: block; justify-self: center; transform: rotate(90deg); }
+}

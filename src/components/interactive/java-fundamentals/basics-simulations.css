@@ -1,0 +1,324 @@
+.java-basics {
+  min-width: 0;
+}
+
+.java-basics :is(.java-basic-fields, .java-basic-field, .java-slider) {
+  display: grid;
+  gap: .35rem;
+  min-width: 0;
+}
+
+.java-basic-fields {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  margin-bottom: .6rem;
+}
+
+.java-basic-field,
+.java-slider {
+  font-size: .83rem;
+  font-weight: 640;
+}
+
+.java-basic-field :is(input, select, textarea),
+.java-slider input {
+  min-width: 0;
+  width: 100%;
+}
+
+.java-basic-field textarea {
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--body);
+  padding: .5rem;
+  font: .85rem/1.5 var(--mono);
+}
+
+.java-basics .java-slider {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  align-items: center;
+}
+
+.java-slider input {
+  grid-column: 1 / -1;
+  accent-color: var(--accent);
+}
+
+.java-slider small {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.java-slider small:last-child {
+  text-align: right;
+}
+
+.java-tokens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin-block: .65rem;
+}
+
+.java-tokens button {
+  display: grid;
+  flex: 1 1 5rem;
+  justify-items: center;
+  gap: .2rem;
+  min-height: 3.6rem;
+  padding: .3rem .4rem;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  background-color: var(--token);
+  cursor: pointer;
+}
+
+.java-tokens button[aria-pressed="true"] {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.java-tokens [data-category="keyword"] { --token: var(--violet-soft); }
+.java-tokens [data-category="identifier"] { --token: var(--accent-soft); }
+.java-tokens [data-category="operator"] { --token: var(--danger-soft); }
+.java-tokens [data-category="literal"] { --token: var(--yellow-soft, var(--soft)); }
+.java-tokens [data-category="separator"] { --token: var(--surface); }
+
+.java-tokens button > code {
+  font-size: .95rem;
+  background: none;
+  border: 0;
+}
+
+.java-tokens button > span {
+  font-size: .73rem;
+}
+
+.java-student-memory {
+  display: grid;
+  grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
+  column-gap: 1.2rem;
+  row-gap: .45rem;
+  font-size: .84rem;
+}
+
+.java-student-link { display: contents; }
+
+.java-student-link .sim-panel:first-child {
+  position: relative;
+  align-content: center;
+}
+
+.java-student-link .sim-panel:first-child::after {
+  content: '→';
+  position: absolute;
+  left: calc(100% + 2px);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--accent-strong);
+}
+
+.java-student-link .sim-panel {
+  overflow-wrap: anywhere;
+}
+
+.java-student-link .sim-panel > code {
+  display: block;
+}
+
+.java-byte-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: .25rem;
+  margin: .6rem 0;
+}
+
+.java-byte-grid > div {
+  min-width: 0;
+  display: grid;
+  justify-items: stretch;
+  gap: .15rem;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.java-byte-grid small {
+  color: var(--muted);
+  font-size: .72rem;
+  font-family: var(--mono);
+}
+
+.java-bit {
+  display: grid;
+  place-items: center;
+  min-height: 2.6rem;
+  padding: .1rem;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--mono);
+  cursor: pointer;
+}
+
+.java-bit[aria-pressed="true"],
+.java-bit-row .contributing,
+.java-bit-groups .retained {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-weight: 700;
+}
+
+.java-bit-row {
+  display: grid;
+  grid-template-columns: minmax(3rem, 1.5fr) repeat(4, minmax(0, 1fr)) minmax(1.5rem, auto);
+  gap: .25rem;
+  align-items: center;
+  margin-block: .3rem;
+  font-size: .84rem;
+}
+
+.java-bit-row :is(code, span) { text-align: center; }
+
+.java-bit-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem;
+}
+
+.java-binary-output {
+  display: block;
+  max-width: 100%;
+  white-space: normal;
+}
+
+.java-result-list {
+  display: grid;
+  gap: .2rem;
+  margin-block: .65rem;
+  font-size: .86rem;
+}
+
+.java-result-list > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  min-width: 0;
+  gap: .4rem 1rem;
+  flex-wrap: wrap;
+  padding: .3rem .45rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.java-result-list > div.active,
+.java-truth-table tr.active {
+  background: var(--accent-soft);
+}
+
+.java-result-list dd {
+  min-width: 0;
+  margin: 0;
+  color: var(--ink);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.java-input-stream,
+.java-input-stream > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem;
+  align-items: center;
+  min-width: 0;
+}
+
+.java-input-stream > div > span {
+  min-width: 0;
+  max-width: 100%;
+  padding: .2rem .4rem;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--ink);
+  font: .78rem/1.3 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.java-input-stream > .consumed > span {
+  background: var(--soft);
+  color: var(--muted);
+}
+
+.java-input-stream > div > span.java-newline {
+  color: var(--accent-strong);
+  border-color: var(--accent);
+}
+
+.java-input-stream > i {
+  height: 1.4rem;
+  width: 2px;
+  background: var(--accent-strong);
+}
+
+.java-basics .java-loop-track,
+.java-basics .java-coordinate-grid {
+  display: grid;
+  gap: .35rem;
+  list-style: none;
+  margin-block: .55rem;
+  padding-left: 0;
+}
+
+.java-loop-track {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr));
+}
+
+.java-loop-track li,
+.java-coordinate-grid li {
+  min-width: 0;
+  margin: 0;
+  padding: .35rem;
+  color: var(--body);
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  background: var(--surface);
+  text-align: center;
+  font-size: .8rem;
+}
+
+.java-coordinate-grid li[data-visited="true"] {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.java-loop-track li[aria-current="step"],
+.java-coordinate-grid li[aria-current="step"] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  font-weight: 700;
+}
+
+.java-loop-scroll {
+  min-width: 0;
+  overflow: auto;
+}
+
+.java-coordinate-grid {
+  grid-template-columns: repeat(var(--columns), minmax(2.75rem, 1fr));
+}
+
+.java-coordinate-grid li {
+  display: grid;
+  justify-items: center;
+  gap: .1rem;
+}
+
+.java-coordinate-grid li > span[aria-hidden] {
+  min-height: .9rem;
+  line-height: .95rem;
+}

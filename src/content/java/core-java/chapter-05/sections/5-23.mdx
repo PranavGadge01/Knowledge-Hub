@@ -1,0 +1,294 @@
+Wildcards provide flexibility while maintaining applicable compile-time type constraints.
+
+A wildcard uses the `?` symbol to represent an unknown type argument.
+
+There are three major categories.
+
+Unbounded
+
+Upper bounded
+
+Lower bounded
+
+List\<?\>
+
+List\<? extends Number\>
+
+List\<? super Integer\>
+
+Unknown element type.
+
+Unknown subtype of Number,
+
+Unknown supertype of
+
+including Number.
+
+Integer, including Integer.
+
+#### 5.23.1 Unbounded wildcard — `<?>`
+
+Suppose we want to print a list regardless of its element type.
+
+Incorrect approach:
+
+~~~java
+static void printList(List<Object> list) {
+
+    for (Object item : list) {
+
+        System.out.println(item);
+    }
+}
+~~~
+
+This method cannot directly accept a List of String or a List of Integer due to invariance.
+
+Correct:
+
+~~~java
+static void printList(List<?> list) {
+
+    for (Object item : list) {
+
+        System.out.println(item);
+    }
+}
+~~~
+
+Usage:
+
+~~~java
+printList(List.of("Java", "Spring"));
+
+printList(List.of(10, 20, 30));
+~~~
+
+Both calls are valid.
+
+### Reading and writing
+
+~~~java
+List<?> items = List.of("Java");
+
+Object value = items.get(0);
+~~~
+
+Reading as Object is safe.
+
+However:
+
+~~~java
+items.add("Python"); // Compilation error
+
+items.add(100);      // Compilation error
+~~~
+
+Why?
+
+The actual element type is unknown.
+
+Although the compiler permits adding null to this wildcard type, the underlying collection may reject it or may be immutable, as List.of() results are.
+
+#### 5.23.2 Upper-bounded wildcard — `<? extends T>`
+
+Imagine calculating the sum of a list of numbers.
+
+We want the method to accept:
+
+~~~text
+List<Integer>
+
+List<Double>
+
+List<Long>
+
+List<Number>
+~~~
+
+A flexible declaration is:
+
+~~~java
+static double sum(List<? extends Number> numbers) {
+
+    double total = 0;
+
+    for (Number number : numbers) {
+
+        total += number.doubleValue();
+    }
+
+    return total;
+}
+~~~
+
+Complete program:
+
+<Download id="sum-demo" />
+
+~~~java filename=SumDemo.java
+import java.util.List;
+
+public class SumDemo {
+
+    static double sum(
+            List<? extends Number> numbers) {
+
+        double total = 0;
+
+        for (Number number : numbers) {
+
+            total += number.doubleValue();
+        }
+
+        return total;
+    }
+
+    public static void main(String[] args) {
+
+        System.out.println(
+            sum(List.of(10, 20, 30))
+        );
+
+        System.out.println(
+            sum(List.of(2.5, 3.5))
+        );
+    }
+}
+~~~
+
+Output:
+
+~~~text
+60.0
+6.0
+~~~
+
+The method can safely read elements as Number.
+
+It cannot safely insert an arbitrary Number.
+
+~~~java
+List<? extends Number> numbers =
+    new ArrayList<Integer>();
+
+// numbers.add(10);   // Error
+// numbers.add(3.14); // Error
+~~~
+
+Even adding an Integer is rejected because the unknown type might instead be Double or another Number subtype.
+
+### Is this list read-only?
+
+Not strictly.
+
+The wildcard prevents certain type-unsafe insertions, but operations such as removing elements or clearing a mutable list may still be allowed.
+
+The precise term is that the reference is suitable for producing values of the upper- bound type, not that the list is immutable.
+
+#### 5.23.3 Lower-bounded wildcard — `<? super T>`
+
+Suppose we want a method to insert integer values into an existing collection.
+
+It should accept lists whose declared element type is:
+
+~~~text
+Integer
+
+Number
+
+Object
+~~~
+
+Use a lower-bounded wildcard.
+
+~~~java
+static void addScores(
+        List<? super Integer> destination) {
+
+    destination.add(85);
+
+    destination.add(90);
+
+    destination.add(76);
+}
+~~~
+
+Complete example:
+
+<Download id="lower-bound-demo" />
+
+~~~java filename=LowerBoundDemo.java
+import java.util.ArrayList;
+import java.util.List;
+
+public class LowerBoundDemo {
+
+    static void addScores(
+            List<? super Integer> destination) {
+
+        destination.add(85);
+
+        destination.add(90);
+    }
+
+    public static void main(String[] args) {
+
+        List<Number> numbers =
+            new ArrayList<>();
+
+        addScores(numbers);
+
+        System.out.println(numbers);
+
+        List<Object> objects =
+            new ArrayList<>();
+
+        addScores(objects);
+        System.out.println(objects);
+    }
+}
+~~~
+
+Output:
+
+~~~text
+[85, 90]
+[85, 90]
+~~~
+
+### Reading from a lower-bounded wildcard
+
+~~~java
+List<? super Integer> list =
+    new ArrayList<Object>();
+~~~
+
+The underlying list could contain unrelated Object values.
+
+Therefore:
+
+~~~java
+Object value = list.get(0); // Valid type
+~~~
+
+But:
+
+~~~java
+Integer value = list.get(0); // Compilation error
+~~~
+
+The compiler cannot assume that every existing element is an Integer.
+
+<JavaCoreLab id="wildcards" />
+
+### Complete wildcard comparison
+
+| Operation | `List\<? \>` | `List\<? extends Number\>` | `List\<? super Integer\>` | `List\<Number \>` |
+| --- | --- | --- | --- | --- |
+| Read as Object | Yes | Yes | Yes | Yes |
+| Read as Number | No | Yes | No | Yes |
+| Read as Integer | No | No | No | No |
+| Add Integer | No | No | Yes | Yes |
+| Add Double | No | No | No | Yes |
+| Add null, type- wise | Yes | Yes | Yes | Yes |

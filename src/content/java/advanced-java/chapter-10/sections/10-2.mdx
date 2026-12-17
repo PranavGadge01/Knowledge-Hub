@@ -1,0 +1,112 @@
+## 10.2 · Relational data and SQL foundations
+
+### Tables, rows and columns
+
+A table groups records of one kind. A row is one record, and a column describes one property shared by rows. A schema is the database's declared structure: tables, columns, types, constraints and relationships.
+
+We will use four tables across this volume:
+
+~~~sql
+CREATE TABLE departments (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL UNIQUE
+);
+
+CREATE TABLE students (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(120) NOT NULL,
+    email VARCHAR(254) NOT NULL UNIQUE,
+    department_id BIGINT NOT NULL,
+    CONSTRAINT fk_student_department
+        FOREIGN KEY (department_id) REFERENCES departments(id)
+);
+
+CREATE TABLE courses (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    code VARCHAR(20) NOT NULL UNIQUE,
+    title VARCHAR(160) NOT NULL,
+    capacity INT NOT NULL CHECK (capacity > 0),
+    seats_taken INT NOT NULL DEFAULT 0
+);
+
+CREATE TABLE enrollments (
+    student_id BIGINT NOT NULL,
+    course_id BIGINT NOT NULL,
+    enrolled_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (student_id, course_id),
+    FOREIGN KEY (student_id) REFERENCES students(id),
+    FOREIGN KEY (course_id) REFERENCES courses(id)
+);
+~~~
+
+The primary key gives each row a stable identity. The foreign key makes the database check that a student's department exists. UNIQUE prevents two departments from sharing a name and prevents duplicate student emails. NOT NULL says a value is required. A CHECK condition can enforce a domain rule when supported by the database version. Constraints protect data even when another program or administrator writes to the same database.
+
+<JavaAdvancedLab chapter={10} id="key-relationships" />
+
+### Relationships and simple normalization
+
+One department can have many students, so department_id is stored with each student. One student can take many courses, and one course can have many students. The enrollments table records each student-course pair. A composite primary key means that the same student-course pair cannot be entered twice.
+
+Normalization is the practice of arranging facts so the same fact does not need to be copied into many rows. If we stored the department name in every student row, renaming one department would require changing many rows and a missed update could leave inconsistent names. A department table stores that name once; students refer to its key. Normalization helps prevent insert, update and delete anomalies, while deliberate denormalization can be useful for measured performance needs.
+
+### CRUD and joins
+
+CRUD names the four basic operations: create, read, update and delete. In SQL, those commonly use INSERT, SELECT, UPDATE and DELETE. Add the Student domain in every example:
+
+~~~sql
+INSERT INTO students (name, email, department_id)
+VALUES ('Asha Rao', 'asha@example.edu', 1);
+
+SELECT id, name, email, department_id
+FROM students
+WHERE id = 1;
+
+UPDATE students
+SET email = 'asha.rao@example.edu'
+WHERE id = 1;
+
+DELETE FROM students
+WHERE id = 1;
+~~~
+
+A join combines related rows for one result. INNER JOIN returns only rows that match on both sides. LEFT JOIN keeps all rows from its left table and fills missing right-side columns with NULL.
+
+~~~sql
+SELECT s.id, s.name, d.name AS department_name
+FROM students AS s
+INNER JOIN departments AS d ON d.id = s.department_id
+ORDER BY s.name;
+~~~
+
+GROUP BY gathers rows into groups so aggregate functions such as COUNT, AVG, MIN and MAX can summarize them. HAVING filters those groups; WHERE filters input rows before grouping.
+
+~~~sql
+SELECT department_id, COUNT(*) AS student_count
+FROM students
+GROUP BY department_id
+HAVING COUNT(*) >= 10;
+~~~
+
+<JavaAdvancedLab chapter={10} id="sql-joins" />
+
+### Types and indexes
+
+Choose a database type based on the value and range: INT or BIGINT for whole-number identifiers, VARCHAR for bounded text, DECIMAL for exact decimal amounts, DATE for a calendar day, and TIMESTAMP for a date and time. Map identifiers to Java long or Long, text to String, and dates to the matching java.time type or JDBC-supported type. Check the database's precision, time-zone and conversion rules before choosing a type for business-critical values.
+
+An index is an additional data structure that helps the database locate rows without comparing every row in the table. Searching 10,000 unsorted names may require checking many entries; a suitable index can narrow the search. Indexes use storage and must be maintained when rows change, so extra indexes can slow writes and increase disk use. Indexes also do not guarantee a faster query: the optimizer may choose another plan based on statistics and selectivity.
+
+~~~sql
+CREATE INDEX idx_students_department_name
+    ON students (department_id, name);
+
+EXPLAIN SELECT id, name
+FROM students
+WHERE department_id = 1
+ORDER BY name;
+~~~
+
+The leading column order matters for composite indexes. Use EXPLAIN to inspect a proposed plan and measure a representative workload; do not assume the index is selected merely because it exists.
+
+<JavaAdvancedLab chapter={10} id="index-search" />
+
+For MySQL-specific SQL syntax and query-plan details, see the [MySQL 8.4 Reference Manual: CREATE TABLE](https://dev.mysql.com/doc/refman/8.4/en/create-table.html), [JOIN syntax](https://dev.mysql.com/doc/refman/8.4/en/join.html), [aggregate functions](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html), and [EXPLAIN](https://dev.mysql.com/doc/refman/8.4/en/explain.html).

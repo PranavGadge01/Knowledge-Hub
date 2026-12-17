@@ -1,0 +1,348 @@
+The objective of these assignments is not just to create threads, but also to deliberately reproduce concurrency problems and repair them.
+
+Chapter 9 practical lab tracker 0/51
+
+Level 1 — Thread fundamentals 0/8
+
+Create threads using Thread
+
+Extend Thread and execute two independent tasks.
+
+Create threads using Runnable
+
+Separate task behavior from thread creation.
+
+Lambda-based worker
+
+Implement Runnable using lambda expressions.
+
+start vs run experiment Print current thread names to observe the execution difference.
+
+Thread lifecycle
+
+Observe NEW and TERMINATED reliably, then explore other states using controlled coordination.
+
+Join coordination
+
+Start several workers and wait for all results before displaying a report.
+
+Interruptible task
+
+Implement cooperative cancellation of a sleeping or blocking worker.
+
+Daemon experiment
+
+Compare ordinary application termination with daemon and non-daemon workers.
+
+Level 2 — Shared state and synchronization 0/8
+
+Unsafe shared counter
+
+Run concurrent increments repeatedly and investigate lost updates.
+
+Synchronized counter
+
+Repair the unsafe counter using a consistent monitor.
+
+Atomic counter
+
+Implement the same counter using AtomicInteger.
+
+Thread-safe account
+
+Protect balance checks and withdrawals as one operation.
+
+Static vs instance locks
+
+Compare the behavior of methods using Class and instance monitors.
+
+Reentrant locking
+
+Demonstrate nested synchronized method calls.
+
+CAS retry algorithm
+
+Implement an increment using a compareAndSet retry loop.
+
+Volatile publication
+
+Publish initialized data through a volatile readiness flag.
+
+Level 3 — Coordination and progress problems 0/10 Deadlock demonstration
+
+Create an intentional lock-ordering cycle in an isolated process with an external timeout.
+
+Deadlock detection
+
+Inspect the deadlocked process with a thread dump or ThreadMXBean.
+
+Lock-ordering repair
+
+Eliminate the circular dependency using consistent acquisition order.
+
+Timed lock acquisition
+
+Implement a bounded ReentrantLock.tryLock attempt.
+
+Manual bounded buffer
+
+Implement producer-consumer coordination using wait and notifyAll.
+
+BlockingQueue replacement
+
+Replace the manual buffer with ArrayBlockingQueue.
+
+Resource limiter
+
+Simulate several workers accessing two resources through Semaphore.
+
+Latch coordinator
+
+Wait for several independent startup tasks.
+
+Barrier phases
+
+Coordinate three workers across two processing phases.
+
+ThreadLocal cleanup
+
+```java
+
+   Demonstrate request-state leakage in a reused worker, then fix it with finally and remove().
+
+```
+
+Level 4 — Executors and asynchronous results 0/11
+
+Fixed worker pool
+
+Execute ten tasks using two reusable platform threads.
+
+Bounded executor
+
+Configure core size, maximum size and bounded queue capacity.
+
+Rejection handling
+
+Deliberately saturate a test executor and handle rejected tasks explicitly.
+
+Scheduled jobs
+
+Compare fixed-rate and fixed-delay periodic scheduling. Callable report
+
+Return a computed report through Future.
+
+Future timeout
+
+Use timed get and cooperative cancellation.
+
+CompletableFuture pipeline
+
+Compose several transformations using thenApply.
+
+Dependent asynchronous operations
+
+Retrieve dependent simulated data using thenCompose.
+
+Parallel service calls
+
+Combine independent simulated results using thenCombine.
+
+Failure recovery
+
+Test exceptionally, handle and whenComplete.
+
+Fork/Join sum
+
+Implement RecursiveTask with a configurable splitting threshold.
+
+Level 5 — Professional backend design 0/8
+
+Concurrent frequency map
+
+Use ConcurrentHashMap.merge for multi-worker counting.
+
+Read-mostly listener registry
+
+Investigate CopyOnWriteArrayList snapshot traversal.
+
+Mutable service bug
+
+Create and repair a service with shared per-request instance fields.
+
+Executor dependency analysis
+
+Demonstrate a nested-task starvation deadlock using an isolated test.
+
+Resource capacity experiment
+
+Compare worker counts with a fixed semaphore permit count.
+
+Concurrency correctness tests
+
+Use latches and explicit timeouts instead of relying only on Thread.sleep.
+
+JVM diagnostics Collect thread dumps and identify waiting or contended workers.
+
+Java 21 virtual threads
+
+Compare platform-thread and virtual-thread execution on a controlled I/O-like workload.
+
+Level 6 — Integrated projects 0/6
+
+Print manager extension
+
+Add cancellation, deadlines, explicit failure states and coordinated shutdown.
+
+Concurrent attendance service
+
+Prevent duplicate in-memory lecture attendance submissions and identify the additional database constraint needed.
+
+Inventory reservation
+
+Simulate concurrent purchases without allowing negative stock.
+
+Background report engine
+
+Queue analytics reports and expose asynchronous completion results.
+
+Concurrent file processor
+
+Process multiple files with bounded memory and worker limits.
+
+Worker monitoring dashboard
+
+Track queue depth, active workers, failures, rejections and processing times.
+
+Chapter 9 coverage and quality review
+
+Original notes integration
+
+Original material Treatment
+
+Thread definition Preserved and expanded
+
+User input, calculation and file download example Reconstructed as a runnable three-thread program
+
+Multithreading advantages Preserved with performance limitations explained
+
+Multithreading vs multitasking Corrected and expanded
+
+Stack and heap concepts Connected to per-thread execution state and shared objects Original material Treatment
+
+Runnable interface Complete implementation and lambda examples
+
+Thread class Complete inheritance-based implementation
+
+Synchronization and thread communication Detailed new material
+
+Java Memory Model Detailed new material
+
+Executor framework and asynchronous programming Detailed new material
+
+Virtual threads Separately labeled Java 21 extension
+
+Concurrent print-job manager Implemented and executed
+
+Important misconceptions corrected
+
+Incorrect assumption Correct understanding
+
+Multithreading always makes applications faster Performance depends on workload and overhead
+
+Concurrency and parallelism are identical They describe different execution properties
+
+```java
+
+Calling run() starts another thread
+            start() initiates independent thread execution
+
+```
+
+Every started thread executes immediately Scheduling determines execution opportunities
+
+A thread can be restarted after termination A Thread object can be started only once
+
+```java
+
+Thread.sleep() releases locks
+
+```
+
+It retains acquired monitors
+
+```java
+
+interrupt() forcibly kills a thread
+
+```
+
+It requests cooperative interruption
+
+Threads have entirely separate heaps Threads can share heap objects
+
+count++ is atomic It is a compound operation
+
+synchronized locks the entire JVM It coordinates access through a particular monitor
+
+volatile replaces synchronization for all operations It does not make arbitrary compound updates atomic Incorrect assumption Correct understanding
+
+Deadlock and livelock are identical
+
+```java
+
+            Deadlock involves unresolved waiting; livelock involves
+
+```
+
+activity without progress
+
+```java
+
+notify() immediately releases a lock
+
+```
+
+Monitor ownership continues until applicable release
+
+```java
+
+wait() should always use if
+
+```
+
+A condition-checking loop is required for correct general usage
+
+ThreadLocal makes every stored object thread-safe Referenced objects may still be shared
+
+A fixed thread pool always has bounded workload capacity Its standard task queue is unbounded
+
+```java
+
+shutdownNow() guarantees immediate
+
+```
+
+task termination Running tasks must cooperate with cancellation
+
+```java
+
+Future.isDone() guarantees success
+
+```
+
+Failed and cancelled futures are also done
+
+CompletableFuture always creates new threads Execution depends on stage type and executor policy
+
+Thread-safe collections make all business operations atomic Compound invariants need appropriate coordination
+
+Singleton services are automatically thread-safe Shared mutable state still requires protection
+
+Virtual threads eliminate resource limits External capacity, memory and correctness constraints remain
+
+Actual technical verification
+
+Focused concurrency checks were executed using OpenJDK 21.0.12.1.
+
+Java 17-compatible examples were compiled using javac --release 17 . 03/12/2026, 19:26:02 · gpt-6-2-thinking

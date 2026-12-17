@@ -1,0 +1,343 @@
+Your original notes provide detailed cross-package examples using `Def1`, `Def3` and
+
+`Def4`. We will retain the same structure while simplifying the package names and
+
+explaining an additional protected-access rule.
+
+#### 3.10.1 Access modifiers
+
+Java provides four ordinary access levels.
+
+<OopFigure id="access" />
+
+| Modifier | Same class | Same package | Subclass in another package | Unrelated class in another package |
+| --- | --- | --- | --- | --- |
+| private | Yes | No* | No | No |
+| package-private | Yes | Yes | No | No |
+| protected | Yes | Yes | Yes* | No |
+| public | Yes | Yes | Yes | Yes |
+
+*Ordinary access model. Nest-related classes can access each other's private members in appropriate circumstances, and module accessibility rules may further restrict public access.
+
+#### 3.10.2 Class-level access vs member-level access
+
+A top-level class can be declared public or package-private.
+
+~~~java
+public class Student {
+}
+~~~
+
+or:
+
+~~~java
+class Student {
+}
+~~~
+
+A top-level class cannot use private or protected. Nested member classes may use those modifiers.
+
+Your notes describe access checking as first checking the class and then the member. This is a useful basic rule when directly naming and accessing a type, although inherited public members may also be accessible through a different accessible type.
+
+#### 3.10.3 Reconstructed cross-package program
+
+Project structure:
+
+~~~text
+src/
+├── p1/
+│   └── Def1.java
+└── p2/
+    ├── Def3.java
+    └── Def4.java
+~~~
+
+<Download id="access-packages" />
+
+### p1/Def1.java
+
+~~~java filename=Def1.java
+package p1;
+
+public class Def1 {
+
+    int a = 10;
+
+    protected int b = 20;
+
+    public int c = 30;
+
+    private int d = 40;
+}
+~~~
+
+### p2/Def3.java
+
+~~~java filename=Def3.java
+package p2;
+
+import p1.Def1;
+
+public class Def3 {
+
+    public static void main(String[] args) {
+
+        Def1 obj = new Def1();
+
+        // System.out.println(obj.a); // Error
+
+        // System.out.println(obj.b); // Error
+
+        System.out.println(obj.c);
+
+        // System.out.println(obj.d); // Error
+    }
+}
+~~~
+
+### p2/Def4.java
+
+~~~java filename=Def4.java
+package p2;
+
+import p1.Def1;
+
+public class Def4 extends Def1 {
+
+    public static void main(String[] args) {
+
+        Def4 obj = new Def4();
+
+        System.out.println(obj.b);
+
+        System.out.println(obj.c);
+    }
+}
+~~~
+
+Compile from the project directory:
+
+~~~bash
+javac --release 17 -d out src/p1/Def1.java src/p2/Def3.java src/p2/Def4.java
+~~~
+
+Run:
+
+~~~bash
+java -cp out p2.Def3
+java -cp out p2.Def4
+~~~
+
+Expected output for Def3:
+
+~~~text
+30
+~~~
+
+Expected output for Def4:
+
+~~~text
+20
+30
+~~~
+
+### Important protected access doubt
+
+What happens if the subclass creates a Parent reference rather than a Child reference?
+
+~~~java
+package p2;
+
+import p1.Def1;
+
+public class Def4 extends Def1 {
+
+    void test() {
+
+        Def1 parent = new Def1();
+
+        Def4 child = new Def4();
+
+        System.out.println(child.b);
+
+        // System.out.println(parent.b); // Error
+    }
+}
+~~~
+
+Although Def4 is a subclass of Def1, protected instance member access from a different package has restrictions on the qualifying reference type. In this example, accessing `b` through `child` is valid, but accessing it through an arbitrary `Def1` reference is not.
+
+### Interactive access modifier checker
+
+<JavaOop id="access-checker" />
+
+#### 3.10.4 Encapsulation — the first OOP pillar
+
+Encapsulation means organizing related state and operations within a type and controlling how external code interacts with that state.
+
+It helps maintain the object's valid state.
+
+### The problem without encapsulation
+
+~~~java
+class BankAccount {
+
+    public long balance;
+}
+~~~
+
+Anyone can write:
+
+~~~java
+BankAccount account = new BankAccount();
+account.balance = -5000;
+~~~
+
+The object now contains an invalid balance.
+
+### Solution: Private state and controlled operations
+
+EncapsulationDemo.java
+
+~~~java filename=EncapsulationDemo.java
+class BankAccount {
+
+    private long balance;
+
+    BankAccount(long initialBalance) {
+
+        if (initialBalance < 0) {
+
+            throw new IllegalArgumentException(
+                "Invalid opening balance"
+            );
+        }
+
+        this.balance = initialBalance;
+    }
+
+    public long getBalance() {
+
+        return balance;
+    }
+
+    public void deposit(long amount) {
+
+        if (amount <= 0) {
+
+            throw new IllegalArgumentException(
+                "Deposit must be positive"
+            );
+        }
+
+        balance = Math.addExact(balance, amount);
+    }
+    public boolean withdraw(long amount) {
+
+        if (amount <= 0 || amount > balance) {
+
+            return false;
+        }
+
+        balance -= amount;
+
+        return true;
+    }
+}
+
+public class EncapsulationDemo {
+
+    public static void main(String[] args) {
+
+        BankAccount account = new BankAccount(1000);
+
+        account.deposit(500);
+
+        boolean success = account.withdraw(300);
+
+        System.out.println(success);
+
+        System.out.println(account.getBalance());
+    }
+}
+~~~
+
+<Download id="encapsulation-demo" />
+
+Output:
+
+~~~text
+true
+1200
+~~~
+
+This simplified example uses whole currency units. Production financial applications require more carefully designed decimal or minor-unit arithmetic, transaction handling and concurrency controls.
+
+<OopFigure id="bank-encapsulation" />
+
+The caller cannot directly assign the balance. It must interact through operations that enforce validation.
+
+<JavaOop id="bank-account" />
+
+### Are getters and setters always required?
+
+No.
+
+Many beginners write private fields followed by unrestricted getters and setters for every field.
+
+~~~java
+private long balance;
+
+public void setBalance(long balance) {
+
+    this.balance = balance;
+}
+~~~
+
+This may undermine the original encapsulation goal because anyone can still assign an arbitrary balance.
+
+A better design exposes meaningful business operations:
+
+~~~java
+deposit(amount);
+
+withdraw(amount);
+~~~
+
+Instead of exposing every internal detail, design methods around what an object should actually allow.
+
+#### 3.10.5 Immutable classes
+
+An immutable object does not change its observable state after construction.
+
+~~~java
+public final class StudentIdentity {
+
+    private final int rollNumber;
+
+    private final String name;
+
+    public StudentIdentity(
+            int rollNumber,
+            String name) {
+
+        this.rollNumber = rollNumber;
+        this.name = name;
+    }
+    public int getRollNumber() {
+
+        return rollNumber;
+    }
+
+    public String getName() {
+
+        return name;
+    }
+}
+~~~
+
+This class is immutable because its fields cannot be reassigned, String is immutable, and no operation changes its state.
+
+For classes containing mutable objects, additional precautions such as defensive copying may be necessary.
+
+Backend connection: Immutable DTOs, identifiers, configuration values and value objects make application behavior more predictable.

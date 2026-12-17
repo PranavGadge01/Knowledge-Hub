@@ -1,0 +1,183 @@
+import { PredictOutput } from '../../../../components/assessment/PredictOutput'
+import { challenges } from './assessments/challenges'
+
+These challenges test actual Java behavior. Predict the result before revealing the answer. Each snippet is independent, and some declarations stand outside the main method.
+
+The source preserved the prompts and code on pages 161–166. The expanded answers were reconstructed and verified by compiling the snippets in isolation for Java 17, including the two intended compilation errors.
+
+<h4 id="challenge-reference-assignment">Challenge 1 · Reference assignment</h4>
+
+```java
+Student a = new Student();
+Student b = a;
+b.name = "Java";
+System.out.println(a.name);
+```
+
+<PredictOutput challenge={challenges[0]} chapterId="java-core-03" />
+
+<h4 id="challenge-default-constructor">Challenge 2 · Default constructor</h4>
+
+```java
+class Test {
+    Test(int x) {}
+}
+// Inside main:
+Test t = new Test();
+```
+
+<PredictOutput challenge={challenges[1]} chapterId="java-core-03" />
+
+<h4 id="challenge-constructor-shadowing">Challenge 3 · Constructor shadowing</h4>
+
+```java
+class Student {
+    int marks;
+    Student(int marks) {
+        marks = marks;
+    }
+}
+// Inside main:
+System.out.println(new Student(90).marks);
+```
+
+<PredictOutput challenge={challenges[2]} chapterId="java-core-03" />
+
+<h4 id="challenge-constructor-chaining">Challenge 4 · Constructor chaining</h4>
+
+```java
+class A {
+    A() { System.out.println("A"); }
+}
+class B extends A {
+    B() { System.out.println("B"); }
+}
+// Inside main:
+new B();
+```
+
+<PredictOutput challenge={challenges[3]} chapterId="java-core-03" />
+
+<h4 id="challenge-static-method-hiding">Challenge 5 · Static method hiding</h4>
+
+```java
+class A {
+    static void show() {
+        System.out.println("A");
+    }
+}
+class B extends A {
+    static void show() {
+        System.out.println("B");
+    }
+}
+// Inside main:
+A a = new B();
+a.show();
+```
+
+<PredictOutput challenge={challenges[4]} chapterId="java-core-03" />
+
+<h4 id="challenge-runtime-polymorphism">Challenge 6 · Runtime polymorphism</h4>
+
+```java
+class A {
+    void show() {
+        System.out.println("A");
+    }
+}
+class B extends A {
+    void show() {
+        System.out.println("B");
+    }
+}
+// Inside main:
+A a = new B();
+a.show();
+```
+
+<PredictOutput challenge={challenges[5]} chapterId="java-core-03" />
+
+<h4 id="challenge-field-hiding">Challenge 7 · Field hiding</h4>
+
+```java
+class A { int x = 10; }
+class B extends A { int x = 20; }
+// Inside main:
+A a = new B();
+System.out.println(a.x);
+```
+
+<PredictOutput challenge={challenges[6]} chapterId="java-core-03" />
+
+<h4 id="challenge-abstract-subclass">Challenge 8 · Abstract subclass</h4>
+
+```java
+abstract class A {
+    abstract void show();
+}
+abstract class B extends A {
+}
+class C extends B {
+    void show() {
+        System.out.println("C");
+    }
+}
+// Inside main:
+new C().show();
+```
+
+<PredictOutput challenge={challenges[7]} chapterId="java-core-03" />
+
+<h4 id="challenge-final-reference">Challenge 9 · Final reference</h4>
+
+```java
+final int[] a = {10, 20};
+a[0] = 99;
+System.out.println(a[0]);
+```
+
+<PredictOutput challenge={challenges[8]} chapterId="java-core-03" />
+
+<h4 id="challenge-interface-conflict">Challenge 10 · Interface conflict</h4>
+
+```java
+interface A {
+    default void show() {}
+}
+interface B {
+    default void show() {}
+}
+class C implements A, B {}
+```
+
+<PredictOutput challenge={challenges[9]} chapterId="java-core-03" />
+
+<h4 id="challenge-null-casting">Challenge 11 · Null casting</h4>
+
+```java
+Object obj = null;
+String s = (String) obj;
+System.out.println(s instanceof String);
+```
+
+<PredictOutput challenge={challenges[10]} chapterId="java-core-03" />
+
+<h4 id="challenge-constructor-dispatch">Challenge 12 · Constructor dispatch</h4>
+
+```java
+class A {
+    A() { show(); }
+    void show() {}
+}
+class B extends A {
+    int x = 100;
+    void show() {
+        System.out.println(x);
+    }
+}
+// Inside main:
+new B();
+```
+
+<PredictOutput challenge={challenges[11]} chapterId="java-core-03" />

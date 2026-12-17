@@ -1,0 +1,182 @@
+A method can declare its own type parameters independently of the enclosing class.
+
+#### 5.20.1 Generic method syntax
+
+<Flow steps={["<T> declares print’s method type parameter", "void means print does not return a value", "T value declares a parameter using that type parameter"]} />
+
+~~~java
+public static <T> void print(T value) {
+
+    System.out.println(value);
+}
+~~~
+
+The type parameter declaration appears before the return type.
+
+Here, `<T>` declares the method's type parameter, while `void` specifies that it does not return a value.
+
+### Complete generic method program
+
+<Download id="generic-method-demo" />
+
+~~~java filename=GenericMethodDemo.java
+public class GenericMethodDemo {
+
+    static <T> T identity(T value) {
+
+        return value;
+    }
+
+    static <T> void printArray(T[] array) {
+
+        for (T item : array) {
+
+            System.out.println(item);
+        }
+    }
+
+    public static void main(String[] args) {
+
+        String language = identity("Java");
+
+        Integer number = identity(100);
+
+        System.out.println(language);
+
+        System.out.println(number);
+
+        printArray(
+            new String[]{"Amit", "Neha"}
+        );
+
+        printArray(
+            new Integer[]{10, 20}
+        );
+    }
+}
+~~~
+
+Output:
+
+~~~text
+Java
+100
+Amit
+Neha
+10
+20
+~~~
+
+#### 5.20.2 Type inference
+
+Normally, the compiler infers the appropriate type argument from method arguments and the surrounding context.
+
+~~~java
+String text = identity("Java");
+~~~
+
+The compiler can infer T as String.
+
+We may also supply an explicit type argument:
+
+~~~java
+String text =
+    GenericMethodDemo.<String>identity("Java");
+~~~
+
+This is called an explicit type witness.
+
+#### 5.20.3 Diamond operator
+
+Before Java 7, programmers commonly had to repeat type arguments during object creation.
+
+~~~java
+Box<String> box = new Box<String>("Java");
+~~~
+
+Modern Java allows:
+
+~~~java
+Box<String> box = new Box<>("Java");
+~~~
+
+The compiler infers the constructor's applicable type arguments.
+
+However, inference depends on the context.
+
+~~~java
+var list = new java.util.ArrayList<>();
+~~~
+
+Here, without another constraint on the element type, the inferred list type is ArrayList of Object.
+
+For a specifically typed collection, declare:
+
+~~~java
+var list = new java.util.ArrayList<String>();
+~~~
+
+`var` uses compile-time local variable type inference. It does not make Java
+
+dynamically typed.
+
+#### 5.20.4 Generic class vs generic method
+
+| Generic class | Generic method |
+| --- | --- |
+| Type parameter belongs to the class | Type parameter belongs to the method |
+| Used by instance fields and methods | Used within the method's declaration and body |
+| Example: `Box<T>` | Example: `static <T> T identity(T x)` |
+| Chosen through the parameterized type | Inferred or supplied for each invocation |
+
+An instance method in a generic class may simply use the class's type parameter without declaring a new one.
+
+~~~java
+class Box<T> {
+
+    private T value;
+
+    T get() {
+
+        return value;
+    }
+}
+~~~
+
+A static method cannot refer directly to the generic class's instance-associated type parameter.
+
+It can declare its own:
+
+~~~java
+class Box<T> {
+
+    static <U> U identity(U value) {
+
+        return value;
+    }
+}
+~~~
+
+#### 5.20.5 Generic constructors
+
+Constructors can also declare their own type parameters.
+
+~~~java
+class Printer {
+
+    <T> Printer(T value) {
+
+        System.out.println(value);
+    }
+}
+~~~
+
+Usage:
+
+~~~java
+new Printer("Java");
+
+new Printer(100);
+~~~
+
+The class Printer is not generic, but its constructor is.

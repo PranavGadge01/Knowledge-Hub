@@ -1,0 +1,414 @@
+Abstraction is the third major pillar of object-oriented programming.
+
+### What is abstraction?
+
+Abstraction means exposing the essential operations of something while hiding unnecessary implementation details.
+
+<OopFigure id="driving" />
+
+Similarly, Java applications can expose an operation without requiring callers to know how every implementation performs it.
+
+~~~java
+payment.pay(amount);
+~~~
+
+The caller does not necessarily need to know whether the payment uses UPI or a card.
+
+Java commonly supports abstraction through abstract classes and interfaces. Ordinary classes and methods also provide abstraction through their public APIs.
+
+### Abstraction vs encapsulation
+
+| Abstraction | Encapsulation |
+| --- | --- |
+| Focuses on what an operation provides | Focuses on how state and behavior are organized and controlled |
+| Hides unnecessary implementation details | Protects internal state |
+| Helps reduce complexity | Helps maintain valid object state |
+| Example: `payment.pay()` | Example: private account balance |
+
+They are complementary concepts rather than competing approaches.
+
+#### 3.17.1 Abstract classes
+
+An abstract class is a class declared using the `abstract` keyword that cannot be instantiated directly.
+
+~~~java
+abstract class Vehicle {
+
+}
+~~~
+
+This is invalid:
+
+~~~java
+Vehicle vehicle = new Vehicle();
+~~~
+
+However, we can create an instance of a concrete subclass.
+
+~~~java
+class Car extends Vehicle {
+
+}
+~~~
+
+Usage:
+
+~~~java
+Vehicle vehicle = new Car();
+~~~
+
+The Vehicle reference refers to an actual Car object.
+
+#### 3.17.2 Abstract methods
+
+An abstract method declares an operation without providing its implementation body.
+
+~~~java
+abstract void start();
+~~~
+
+An ordinary class containing an abstract method declaration must itself be declared abstract.
+
+~~~java
+abstract class Vehicle {
+
+    abstract void start();
+}
+~~~
+
+A concrete subclass must provide or inherit an appropriate implementation of the outstanding abstract method.
+
+~~~java
+class Car extends Vehicle {
+
+    @Override
+    void start() {
+
+        System.out.println("Car starts with key");
+    }
+}
+~~~
+
+### Complete program
+
+VehicleDemo.java
+
+~~~java filename=VehicleDemo.java
+abstract class Vehicle {
+
+    abstract void start();
+
+    abstract void stop();
+
+    void refuel() {
+
+        System.out.println("Vehicle refueled");
+    }
+}
+
+class Car extends Vehicle {
+    @Override
+    void start() {
+
+        System.out.println("Car starts with key");
+    }
+
+    @Override
+    void stop() {
+
+        System.out.println("Car stopped");
+    }
+}
+
+class Bike extends Vehicle {
+
+    @Override
+    void start() {
+
+        System.out.println("Bike starts with button");
+    }
+
+    @Override
+    void stop() {
+
+        System.out.println("Bike stopped");
+    }
+}
+
+public class VehicleDemo {
+
+    public static void main(String[] args) {
+
+        Vehicle v1 = new Car();
+
+        Vehicle v2 = new Bike();
+
+        v1.start();
+
+        v2.start();
+
+        v1.refuel();
+        v1.stop();
+    }
+}
+~~~
+
+<Download id="vehicle-demo" />
+
+Expected output:
+
+~~~text
+Car starts with key
+Bike starts with button
+Vehicle refueled
+Car stopped
+~~~
+
+<OopFigure id="vehicle-hierarchy" />
+
+Vehicle establishes a common contract and provides reusable concrete behavior. Car and Bike supply their own implementations for the abstract operations.
+
+#### 3.17.3 Your original doubts about abstract classes
+
+Your notes on pages 21–26 contain several questions about abstract methods, abstract subclasses and constructor execution. These are important enough to address individually.
+
+### Doubt 1: If even one member is abstract, does the entire class
+
+### become abstract?
+
+More precisely, if an ordinary class declares an abstract method, it must be declared abstract.
+
+~~~java
+// Invalid
+class Vehicle {
+
+    abstract void start();
+}
+~~~
+
+Correct:
+
+~~~java
+abstract class Vehicle {
+
+    abstract void start();
+}
+~~~
+
+Fields and constructors cannot be declared abstract.
+
+### Doubt 2: Can an abstract class contain no abstract methods?
+
+Yes.
+
+~~~java
+abstract class BaseService {
+
+    void log() {
+
+        System.out.println("Logging");
+    }
+}
+~~~
+
+This is valid even though every declared method has an implementation.
+
+The abstract modifier can be used to prevent direct instantiation and indicate that a class is intended as a base type.
+
+### Doubt 3: If the child class is also abstract, must it override all
+
+### abstract methods?
+
+No.
+
+This was explicitly questioned in your original notes.
+
+~~~java filename=AbstractChildDemo.java
+abstract class Animal {
+
+    abstract void sound();
+}
+
+abstract class Dog extends Animal {
+
+    // sound() remains abstract
+}
+
+class Puppy extends Dog {
+
+    @Override
+    void sound() {
+
+        System.out.println("Puppy barks");
+    }
+}
+
+public class AbstractChildDemo {
+
+    public static void main(String[] args) {
+
+        Animal animal = new Puppy();
+
+        animal.sound();
+    }
+}
+~~~
+
+<Download id="abstract-child-demo" />
+
+Output:
+
+~~~text
+Puppy barks
+~~~
+
+<OopFigure id="abstract-hierarchy" />
+
+Dog remains abstract and can defer the implementation. Puppy is concrete, so it must have a valid implementation of `sound()`.
+
+### Doubt 4: Can we call an abstract method?
+
+We cannot execute a nonexistent abstract method body directly.
+
+However, we can invoke an abstractly declared method through a reference to a concrete object.
+
+~~~java
+Vehicle vehicle = new Car();
+
+vehicle.start();
+~~~
+
+The actual Car implementation executes.
+
+An abstract class's concrete methods can also invoke its abstract methods.
+
+~~~java
+abstract class Vehicle {
+
+    abstract void start();
+
+    void beginJourney() {
+        start();
+
+        System.out.println("Journey started");
+    }
+}
+~~~
+
+Calling `beginJourney()` on a Car invokes Car's implementation of `start()`.
+
+This is an introduction to the Template Method design pattern.
+
+### Doubt 5: Can abstract classes have constructors?
+
+Yes.
+
+Although an abstract class cannot be instantiated directly, its constructor initializes the superclass portion of a concrete subclass object.
+
+~~~java filename=AbstractConstructorDemo.java
+abstract class Vehicle {
+
+    String brand;
+
+    Vehicle(String brand) {
+
+        this.brand = brand;
+
+        System.out.println("Vehicle constructor");
+    }
+}
+
+class Car extends Vehicle {
+
+    Car(String brand) {
+
+        super(brand);
+
+        System.out.println("Car constructor");
+    }
+}
+
+public class AbstractConstructorDemo {
+    public static void main(String[] args) {
+
+        Car car = new Car("Toyota");
+
+        System.out.println(car.brand);
+    }
+}
+~~~
+
+<Download id="abstract-constructor-demo" />
+
+Output:
+
+~~~text
+Vehicle constructor
+Car constructor
+Toyota
+~~~
+
+There is still only one Car object. The abstract Vehicle constructor initializes its common state.
+
+### Doubt 6: Can an abstract method be private, final or static?
+
+| Declaration | Valid? | Reason |
+| --- | --- | --- |
+| `abstract void show();` | Yes | Subclasses can implement it |
+| `public abstract void show();` | Yes | Public contract |
+| `protected abstract void show();` | Yes | Protected contract |
+| `private abstract void show();` | No | Private methods cannot be overridden |
+| `final abstract void show();` | No | Conflicting requirements |
+| `static abstract void show();` | No | Static methods do not support overriding |
+
+An abstract method requires an implementation through an applicable subclass relationship. The invalid combinations contradict that requirement.
+
+#### 3.17.4 Important constructor trap: Calling overridable methods
+
+This is a professional-level OOP concept that is not covered in your original notes.
+
+Consider:
+
+~~~java filename=ConstructorTrap.java
+class Parent {
+
+    Parent() {
+
+        show();
+    }
+
+    void show() {
+    }
+}
+
+class Child extends Parent {
+
+    int number = 100;
+
+    @Override
+    void show() {
+
+        System.out.println(number);
+    }
+}
+
+public class ConstructorTrap {
+
+    public static void main(String[] args) {
+
+        new Child();
+    }
+}
+~~~
+
+<Download id="constructor-trap" />
+
+What will be printed?
+
+<RevealOutput output="0">Parent’s constructor calls the overridden Child method before Child’s explicit field initializer assigns 100. The field still has its default value of zero.</RevealOutput>
+
+<JavaOop id="constructor-dispatch" />
+
+Java's runtime dispatch remains active during construction. A subclass's fields may not yet have completed initialization when its overriding method is invoked. [Chapter 12. Execution](https://docs.oracle.com/javase/specs/jls/se17/html/jls-12.html)
+
+Best practice: Avoid calling overridable instance methods from constructors. Prefer private or final helper methods, or perform such operations after object construction.

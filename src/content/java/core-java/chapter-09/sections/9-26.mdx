@@ -1,0 +1,148 @@
+PART VI — CHAPTER ASSESSMENT
+
+Complete multithreading mental model
+
+| Area | Concepts to connect |
+| --- | --- |
+| Thread fundamentals | Thread, Runnable, lifecycle, scheduling, start, join and interrupt |
+| Shared-state correctness | Race conditions, critical sections, synchronization, intrinsic locks and the Java Memory Model |
+| Visibility and atomicity | Atomicity, visibility, ordering, happens-before, volatile and atomic variables |
+| Thread communication | wait, notifyAll, BlockingQueue, Semaphore, latch, barrier and ThreadLocal |
+| Task execution | Executors, thread pools, Callable, Future, CompletableFuture and Fork/Join |
+| Professional concurrency | Thread-safe design, backpressure, concurrent collections, diagnostics and Java 21 virtual threads |
+
+## Quick revision cheat sheet
+
+| Concept | Remember this |
+| --- | --- |
+| Process | An executing program instance with its own process resources. |
+| Thread | An execution path within a process; threads in one process can share objects. |
+| Concurrency | Tasks make progress during overlapping periods. |
+| Parallelism | Tasks execute simultaneously. |
+| Runnable | An action-only task whose run() method returns no value. |
+| Thread.start() | Starts independent execution of the Thread object's task. |
+| Thread.run() | Calling it directly is an ordinary method call on the caller. |
+| sleep() | Pauses the current thread without releasing monitors it owns. |
+| join() | Waits for another thread to terminate, optionally with a timeout. |
+| interrupt() | Requests cooperative interruption; it does not forcibly kill a thread. |
+| Daemon thread | Does not by itself keep the JVM alive. |
+| Context switch | A change in which execution context receives processor time. |
+| Race condition | Correctness depends on the timing or interleaving of operations. |
+| Data race | Conflicting accesses, at least one a write, lack the required synchronization ordering. |
+| Critical section | An operation on shared state that requires coordination. |
+| synchronized | Coordinates monitor ownership and establishes memory-ordering guarantees. |
+| Monitor | The object-associated synchronization mechanism used by intrinsic locks. |
+| Reentrant lock | A lock that its owning thread can acquire again. |
+| Deadlock | A cycle of waiting prevents the involved tasks from progressing. |
+| Livelock | Tasks remain active but repeatedly fail to make useful progress. |
+| Starvation | A task is repeatedly denied the resource or scheduling opportunity it needs. |
+| JMM | Java's rules for shared-memory visibility and ordering between threads. |
+| Atomicity | An operation is indivisible with respect to competing operations. |
+| Visibility | A thread observes another thread's writes under the required memory guarantees. |
+| Happens-before | A formal ordering relationship that constrains observable memory effects. |
+| volatile | Gives field reads and writes visibility and ordering guarantees; it does not make compound updates atomic. |
+| CAS | Atomically updates a value only if it still matches an expected value. |
+| AtomicInteger | Provides atomic operations on one integer value. |
+| LongAdder | Efficiently accumulates contended statistics; sum() is not an atomic snapshot during concurrent updates. |
+| ReentrantLock | An explicit lock with timed and interruptible acquisition options. |
+| wait() | Releases the target object's monitor while waiting and must be called while owning it. |
+| notify() | Wakes one monitor waiter; the notifier retains the monitor until it exits or releases it. |
+| notifyAll() | Wakes all threads waiting on that object's monitor; they must still reacquire it. |
+| BlockingQueue | Coordinates producers and consumers through queue operations that can block. |
+| Semaphore | Limits concurrent access using a number of permits. |
+| CountDownLatch | One-time gate that opens when its count reaches zero. |
+| CyclicBarrier | Reusable rendezvous for a group reaching the same phase. |
+| ThreadLocal | Associates a value with a thread; the referenced value is not automatically thread-safe. |
+| Executor | Separates task submission from the mechanism that executes the task. |
+| ExecutorService | Adds task submission, Future results and lifecycle management. |
+| ThreadPoolExecutor | Configures workers, a task queue and a rejection policy. |
+| Backpressure | Controls work entering a constrained system so producers do not overwhelm it. |
+| Callable | A task that returns a result and may throw checked exceptions. |
+| Future | A handle for observing, retrieving or attempting to cancel a computation. |
+| CompletableFuture | A completable asynchronous result that supports dependent stages. |
+| thenApply() | Transforms a successful stage result. |
+| thenCompose() | Chains a dependent asynchronous operation without nesting its future. |
+| thenCombine() | Combines results from two independent successful stages. |
+| ForkJoinPool | Executes fork/join tasks using work stealing. |
+| RecursiveTask | A recursive Fork/Join task that returns a result. |
+| ConcurrentHashMap | Supports concurrent map operations; larger business invariants still need coordination. |
+| Virtual thread | A lightweight Java thread, permanently available beginning with Java 21. |
+
+## Important interview questions
+
+The chapter assessment contains 74 interview questions. Tap a question to reveal its explanation or use Reveal all.
+
+1. What is the difference between a process and a thread?
+2. What is the difference between concurrency and parallelism?
+3. Can concurrency exist on a single CPU core?
+4. What are the two foundational ways to create Java threads?
+5. Why is Runnable often preferred over extending Thread?
+6. What is the difference between start() and run()?
+7. Can a terminated Thread object be restarted?
+8. What are the six official Java thread states?
+9. Does Java have a separate RUNNING thread state?
+10. Does Thread.sleep() release a synchronized lock?
+11. What does join() do?
+12. What does interrupt() do?
+13. What is the difference between isInterrupted() and interrupted()?
+14. What is a daemon thread?
+15. Are thread priorities reliable execution-order guarantees?
+16. What is a race condition?
+17. What is a data race?
+18. Is count++ atomic?
+19. What is a critical section?
+20. What does synchronized provide?
+21. What is the lock used by an instance synchronized method?
+22. What is the lock used by a static synchronized method?
+23. Can synchronized methods execute simultaneously on two different instances?
+24. What is a reentrant lock?
+25. Does synchronized release its monitor when an exception occurs?
+26. What is deadlock?
+27. What are the four Coffman conditions?
+28. How can lock ordering prevent deadlock?
+29. What is livelock?
+30. What is starvation?
+31. What is the Java Memory Model?
+32. What is happens-before?
+33. Does successful join() establish memory visibility?
+34. What does volatile guarantee?
+35. Does volatile make count++ atomic?
+36. What is CAS?
+37. What is the ABA problem?
+38. When is LongAdder useful?
+39. What is ReentrantLock?
+40. Why must unlock() normally be in finally?
+41. Does a fair lock guarantee fair CPU scheduling?
+42. Why are wait() and notify() in Object?
+43. Why must wait() be used inside a condition-checking loop?
+44. Does notify() immediately release the monitor?
+45. What is the difference between sleep() and wait()?
+46. What is BlockingQueue?
+47. What is Semaphore?
+48. What is CountDownLatch?
+49. What is CyclicBarrier?
+50. What is ThreadLocal?
+51. Why should ThreadLocal values be removed in worker pools?
+52. What is ExecutorService?
+53. What is the difference between execute() and submit()?
+54. What is the difference between shutdown() and shutdownNow()?
+55. Does newFixedThreadPool() use a bounded queue?
+56. When does ThreadPoolExecutor ordinarily grow beyond corePoolSize?
+57. What is backpressure?
+58. What is the difference between Callable and Runnable?
+59. Does Future.isDone() guarantee success?
+60. Does a timed Future.get() automatically cancel the task on timeout?
+61. What is CompletableFuture?
+62. What is the difference between thenApply() and thenCompose()?
+63. What is thenCombine() used for?
+64. What is the difference between get() and join() on CompletableFuture?
+65. Does CompletableFuture.anyOf() mean first successful result?
+66. What is ForkJoinPool?
+67. What is the difference between RecursiveTask and RecursiveAction?
+68. Does ConcurrentHashMap make every compound operation atomic?
+69. Can a Java synchronized lock protect data across multiple JVMs?
+70. What is thread starvation deadlock?
+71. Which Java version permanently introduced virtual threads?
+72. Do virtual threads make CPU-bound calculations automatically faster?
+73. Should virtual threads normally be pooled?
+74. What is virtual-thread pinning?

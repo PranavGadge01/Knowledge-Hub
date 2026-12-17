@@ -1,0 +1,221 @@
+Complete Chapter 6 mental model Exception handling
+
+Throwable · Exception · Error
+
+Checked · Unchecked
+
+try · catch · finally
+
+Failure management
+
+throw · throws · Stack unwinding
+
+Custom exceptions · Cause chaining
+
+AutoCloseable · Suppressed exceptions
+
+File handling
+
+File · Path · Files
+
+Byte streams · Character streams
+
+Buffering · Serialization · Resource safety
+
+Quick revision cheat sheet
+
+Concept Remember this
+
+Throwable Base class for throwable objects
+
+Exception Application-relevant exception conditions
+
+RuntimeException Base class for many unchecked exceptions
+
+Error Serious failure or other normally unrecoverable local condition
+
+Checked exception Catch-or-declare requirement Concept Remember this
+
+Unchecked exception No mandatory catch-or-declare requirement
+
+try Contains monitored operations
+
+catch Handles compatible exceptions
+
+finally Executes during applicable completion of try or catch
+
+throw Explicitly throws a Throwable object
+
+throws Declares exception types
+
+Propagation Exception moves to an applicable enclosing handler
+
+Stack unwinding Abnormally completed method frames are discarded
+
+Custom exception Represents an application-specific failure
+
+Cause Underlying failure associated with another exception
+
+Try-with-resources Automatically closes initialized resources
+
+AutoCloseable Resource-closing contract
+
+Suppressed exception Additional failure retained alongside a primary exception
+
+File Legacy pathname abstraction
+
+Path Modern filesystem path abstraction
+
+Files Static filesystem utilities
+
+InputStream Reads bytes
+
+OutputStream Writes bytes
+
+Reader Reads character data
+
+Writer Writes character data
+
+EOF End of file or stream
+
+```java
+
+read() returns -1
+
+```
+
+End-of-stream indicator
+
+```java
+
+readLine() returns null
+
+```
+
+End of character stream Concept Remember this
+
+Buffering Uses intermediate memory for efficient data transfer
+
+InputStreamReader Decodes bytes into character data
+
+OutputStreamWriter Encodes character data into bytes
+
+```java
+
+flush()
+
+```
+
+Pushes applicable buffered output downstream
+
+```java
+
+close()
+
+```
+
+Releases the resource
+
+RandomAccessFile Supports positioning at file byte offsets
+
+ByteBuffer Buffer with capacity, position and limit
+
+Serializable Marker interface for Java serialization
+
+transient Excludes a field from default serialization
+
+serialVersionUID Serialization compatibility identifier
+
+ObjectInputFilter Applies deserialization filtering policies
+
+Important interview questions
+
+Tap a question to reveal its answer.
+
+1. What is an exception in Java?
+
+2. What is the difference between an Exception and an Error?
+
+3. What are checked exceptions?
+
+4. Do checked exceptions occur at compile time?
+
+5. Can unchecked exceptions be caught?
+
+6. Does catch(Exception e) catch OutOfMemoryError?
+
+7. What happens when integer division uses a zero divisor? 8. Does floating-point division by zero throw ArithmeticException?
+
+9. Can we have multiple catch blocks?
+
+10. Why must a subclass catch appear before its superclass catch?
+
+11. Can multi-catch contain IOException and FileNotFoundException together?
+
+12. Can try exist without catch?
+
+13. Does finally always execute?
+
+14. What happens if finally contains a return?
+
+15. What is the difference between throw and throws?
+
+16. What happens when throw null executes?
+
+17. What is exception propagation?
+
+18. What is stack unwinding?
+
+19. How can you create a custom checked exception?
+
+20. How can you create a custom unchecked exception?
+
+21. What is exception chaining?
+
+22. Can an overriding method declare a broader checked exception?
+
+23. Can an overriding method declare fewer checked exceptions?
+
+24. What is try-with-resources?
+
+25. In which order are multiple resources closed?
+
+26. What happens if both processing and closing throw exceptions? 27. What is the difference between getCause() and getSuppressed()?
+
+28. Does creating a File object create the actual file?
+
+29. What is the difference between Path and Files?
+
+30. What is the difference between absolute and relative paths?
+
+31. What is the difference between byte and character streams?
+
+32. Why does InputStream.read() return int?
+
+33. What does BufferedReader.readLine() return at EOF?
+
+34. Why should a binary copy use write(buffer, 0, bytesRead)?
+
+35. What is the purpose of buffering?
+
+36. What is the difference between flush() and close()?
+
+37. What does InputStream.available() mean?
+
+38. What is RandomAccessFile?
+
+39. What does ByteBuffer.flip() do?
+
+40. What is serialization?
+
+41. Why is Serializable called a marker interface?
+
+42. Are static fields serialized as object state?
+
+43. What does transient do?
+
+44. What is serialVersionUID?
+
+45. Why is native deserialization of untrusted data dangerous? 46. Why is garbage collection insufficient for closing files?
+
+47. How would you safely process a very large text file?

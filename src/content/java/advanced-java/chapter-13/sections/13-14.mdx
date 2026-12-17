@@ -1,0 +1,32 @@
+### Mapping expectations and schema changes are separate
+
+An annotation says the Student has a `name` column. An existing database may still have `full_name`. How should that change happen without losing data? Hibernate’s schema tools are convenient during development, but they cannot infer our business intent from every mapping difference.
+
+| `hibernate.hbm2ddl.auto` | Typical Hibernate action | Suitable lesson |
+| --- | --- | --- |
+| `none` | No automatic schema action | An external tool owns schema |
+| `validate` | Check mapped schema expectations; fail on mismatch | Detect deployment incompatibility |
+| `update` | Attempt schema changes | Disposable development experiment, reviewed carefully |
+| `create` | Recreate mapped schema at startup | Destructive scratch database |
+| `create-drop` | Create/recreate and drop on factory shutdown | Isolated disposable tests |
+
+Exact DDL, validation depth and errors depend on Hibernate, dialect, privileges and the actual database. These Hibernate values are not interchangeable with every standard Jakarta schema-generation property.
+
+The original notes describe `update` as modifying schema “safely.” That word is misleading. Automatic update does not provide a complete reviewed data migration, safe rename inference, rollback plan or production change history. A new field might produce a new column while leaving old data where it was. `validate` is useful but does not certify every index, permission, business rule or migration.
+
+<JavaAdvancedLab chapter={13} id="schema" />
+
+### Versioned migrations
+
+A migration tool such as Flyway or Liquibase records deliberate versioned changes. A reviewed SQL script may rename a column, backfill values, add a constraint and create an index. Test it with representative data, including nulls, duplicate values and large tables, before deployment.
+
+```sql
+-- Example intent; check syntax/support for your database version.
+ALTER TABLE students RENAME COLUMN full_name TO name;
+```
+
+The runnable Chapter 13 project supplies a migration from Chapter 12’s schema: it adds version columns and the enrollment relation while preserving existing tables. Review and apply it once in the local training database. The web application then uses validation; tests use a disposable generated schema. These are different configurations with different risk and purpose.
+
+Do not point a `create-drop` test configuration at the real student database. Separate URLs/accounts and environment configuration are practical protection. Schema migrations can require locks and may need staged rollout when old and new app versions run together.
+
+Reference: [Hibernate schema management](https://docs.hibernate.org/orm/7.4/userguide/html_single/Hibernate_User_Guide.html#schema-generation).

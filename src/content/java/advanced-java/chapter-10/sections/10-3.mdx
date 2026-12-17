@@ -1,0 +1,61 @@
+## 10.3 · JDBC architecture and drivers
+
+### The request path
+
+JDBC is the standard Java database API. It defines types such as Connection, Statement, PreparedStatement, CallableStatement, ResultSet and SQLException. A driver supplies the database-specific implementation behind those contracts. This is why application code can hold a variable of type Connection even though the object at runtime is implemented by the MySQL Connector/J driver.
+
+<Flow steps={['Our Java code', 'java.sql JDBC interfaces', 'MySQL Connector/J', 'MySQL server', 'ResultSet and update counts']} />
+
+The arrows go both ways: a request travels toward the database; rows, counts and errors travel back. The original page 1 drawing communicates this application/API/driver/database boundary, with examples of Oracle, SQL and MariaDB drivers. Its colors distinguish a few classes from interfaces, but it does not describe every class's implementation. The semantic flow above keeps that important boundary and avoids implying that every database uses the same wire protocol.
+
+The second source image lists DriverManager and SQLException as classes. It lists Connection, Statement, PreparedStatement, CallableStatement, ResultSet, ResultSetMetaData and DatabaseMetaData as interfaces. The handwritten caption says “Red classes and blue interfaces”. That is a visual distinction between API kinds; it is not a runtime rule. DriverManager finds a driver, Connection represents the session, statement interfaces execute work, ResultSet exposes returned rows, metadata interfaces describe the database or result columns, and SQLException reports access errors. We introduce each type when the program needs that responsibility.
+
+### Four driver types: a historical map
+
+| Type | How it worked | Why it matters now |
+| --- | --- | --- |
+| 1 · JDBC-ODBC bridge | JDBC calls passed through a bridge to ODBC. | Historical; the JDK-bundled bridge was removed from modern JDKs. |
+| 2 · Native API | JDBC calls reached a database's native client library. | Required native installation and could be platform-specific. |
+| 3 · Network protocol middleware | JDBC calls went to a middleware server, which translated them for the database. | Central translation can help some architectures but adds another service. |
+| 4 · Thin driver | A Java driver speaks the database protocol directly. | The common modern approach; Connector/J is a Type 4 driver. |
+
+The four types are a useful historical classification, not a choice you normally make for a new MySQL application. Use the driver supported by the database and deployment environment.
+
+<JavaAdvancedLab chapter={10} id="driver-types" />
+
+### DriverManager, discovery and the old loading line
+
+DriverManager is a JDBC utility that asks registered drivers to handle a JDBC URL. Since JDBC 4, drivers that provide the service-provider metadata are normally discovered from the application's runtime class path. With a current Connector/J dependency, this is normally enough:
+
+~~~java
+String url = "jdbc:mysql://localhost:3306/java_master_notes";
+Connection connection = DriverManager.getConnection(url, user, password);
+~~~
+
+Older examples often call Class.forName("com.mysql.cj.jdbc.Driver"). That explicitly loads the driver class and was common before automatic JDBC driver discovery. It remains useful in unusual class-loader or legacy environments, but ordinary modern Maven applications should not need it. If the driver JAR is absent at runtime, explicit loading is not a substitute for fixing the dependency or runtime class path.
+
+The red handwritten source annotation says “The driver is loaded into the system” and points at this loading step; another arrow marks the connection area. Here, loading means initializing a Java driver class. It does not start a MySQL server, create a table or prove that credentials work. The later connection attempt is the step that contacts the server.
+
+Connection is an interface: the driver chooses the concrete object that implements it. The application calls the common methods, while the implementation translates them into database-specific work. This is polymorphism at the boundary between the JDBC contract and the vendor driver.
+
+### Pick the driver as a dependency
+
+The Maven artifact for Connector/J is com.mysql:mysql-connector-j. The project example pins version 26.10.0 instead of relying on an unspecified “latest” value. Keep a dependency version in the POM and check MySQL's compatibility page before changing it. The JDBC URL starts with jdbc:mysql:, names a host and port, and then names the database; properties may follow a question mark.
+
+~~~xml
+<dependency>
+  <groupId>com.mysql</groupId>
+  <artifactId>mysql-connector-j</artifactId>
+  <version>26.10.0</version>
+</dependency>
+~~~
+
+<JavaAdvancedLab chapter={10} id="jdbc-url" />
+
+### Safe configuration
+
+The original screenshot hard-codes the URL, user name and password in a public class. That may help a one-time local experiment, but committed source is copied into Git history, packaged artifacts and logs. Put credentials outside source control. The project reads JDBC_URL, JDBC_USER and JDBC_PASSWORD from the process environment, validates that the user and password are present, and never prints them.
+
+The database user should have only the permissions needed by the application. For local development, create a database-specific user rather than reusing an administrator account. Store a real secret in the environment or your deployment platform's secret manager; do not place it in a browser lab or a checked-in sample file.
+
+Official references: [Java 17 java.sql API](https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/package-summary.html), [DriverManager](https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/DriverManager.html), and [MySQL Connector/J Developer Guide](https://dev.mysql.com/doc/connector-j/en/).

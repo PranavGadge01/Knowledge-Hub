@@ -1,0 +1,21 @@
+.jn-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:.75rem; }
+.jn-field { display:grid; gap:.25rem; max-width:32rem; }
+.jn-field input,.jn-field textarea,.jn-field select { font:inherit; color:inherit; background:var(--surface); border:1px solid var(--border); border-radius:.4rem; padding:.45rem .55rem; max-width:100%; }
+.jn-stage { min-width:0; border:1px solid var(--border); border-radius:.55rem; padding:.7rem; margin:.45rem 0; }
+.jn-stage > strong { display:block; margin-bottom:.35rem; }
+.jn-pill { display:inline-flex; border-radius:999px; padding:.15rem .5rem; border:1px solid var(--border); font-size:.86em; margin:.1rem .2rem .1rem 0; }
+.jn-good { color:var(--success,#147653); background:var(--success-soft,#e4f4ed); }
+.jn-wait { color:var(--warning,#8b5a08); background:var(--warning-soft,#fff1d7); }
+.jn-bad { color:var(--danger,#a83232); background:var(--danger-soft,#fce9e9); }
+.jn-list { display:grid; gap:.35rem; list-style:none; padding:0; }
+.jn-list li { border:1px solid var(--border); padding:.45rem .6rem; border-radius:.35rem; overflow-wrap:anywhere; }
+.jn-tracks { display:grid; gap:.45rem; grid-template-columns:repeat(auto-fit,minmax(9rem,1fr)); }
+.jn-track { border:1px dashed var(--border); border-radius:.45rem; padding:.55rem; }
+.jn-cells { display:flex; flex-wrap:wrap; gap:.3rem; padding:0; list-style:none; }
+.jn-cells li { min-width:2rem; text-align:center; border:1px solid var(--border); border-radius:.3rem; padding:.3rem; }
+.jn-console { white-space:pre-wrap; overflow-wrap:anywhere; }
+.jn-textarea { width:100%; min-height:8rem; font:inherit; }
+.jn-grid > * { min-width:0; }
+.jn-trace-code { align-self:start; border:1px solid var(--border); border-radius:.5rem; overflow:auto; }
+.article .jn-trace-code pre { margin:0; padding:.5rem; border-radius:0; white-space:pre; border-left:3px solid transparent; font-size:.82rem; }
+.article .jn-trace-code pre[data-active="true"] { border-left-color:var(--accent); background:var(--surface-hover,var(--surface)); font-weight:700; }

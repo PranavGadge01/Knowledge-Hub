@@ -1,0 +1,107 @@
+Java archives, environment variables and classpaths matter when you move from manually compiling files to working with Maven and Spring applications.
+
+### What is a JAR file?
+
+**JAR** stands for **Java Archive**. A JAR is based on ZIP and can store compiled classes, resources and metadata. Bundling related files into one archive simplifies distribution. In the source diagram, `Home.class`, `Student.class`, `Teacher.class`, `application.properties` and `MANIFEST.MF` go into a single `Application.jar`.
+
+<Diagram id="jar" />
+
+| JAR type | Purpose |
+| --- | --- |
+| Library JAR | Contains reusable classes and APIs. |
+| Executable JAR | Contains entry-point metadata for launching an application. |
+| Fat / Uber JAR | Packages application code and dependencies together. |
+| Sources JAR | Contains Java source code. |
+| Javadoc JAR | Contains generated API documentation. |
+
+Spring Boot commonly packages an application and its runtime dependencies into a specialized executable JAR.
+
+### Practical · Create an executable JAR
+
+Reuse the original `Home.java` program.
+
+```java filename=Home.java
+public class Home {
+    public static void main(String[] args) {
+        System.out.println("Hello Java");
+    }
+}
+```
+
+<Download id="compilation-home" />
+
+Compile it, package the resulting class, and run the new archive.
+
+```bash
+javac Home.java
+jar --create --file hello.jar --main-class Home Home.class
+java -jar hello.jar
+```
+
+```text
+Hello Java
+```
+
+Inspect the archive members.
+
+```bash
+jar --list --file hello.jar
+```
+
+```text
+META-INF/
+META-INF/MANIFEST.MF
+Home.class
+```
+
+The archive manifest records the application's main class. `java -jar` uses that entry-point metadata to launch the application.
+
+```text filename=META-INF/MANIFEST.MF
+Main-Class: Home
+```
+
+<Callout kind="clarification" title="Classpath in executable-JAR mode">
+  `java -jar` ignores external `-cp` and `CLASSPATH` settings. Supply required dependencies through the packaging arrangement or manifest `Class-Path` where applicable.
+</Callout>
+
+### What is CLASSPATH?
+
+Classpath tells Java tools and the runtime where to find application classes and libraries. In the following project, the current directory has the application's class and `lib` contains MySQL Connector/J.
+
+<FileTree entries={['MyProject/', 'MyProject/Main.java', 'MyProject/Main.class', 'MyProject/lib/', 'MyProject/lib/mysql-connector-j.jar']} />
+
+On Windows, compile and run with the semicolon separator.
+
+```bash
+javac -cp ".;lib/*" Main.java
+java -cp ".;lib/*" Main
+```
+
+On Linux or macOS, use the colon separator.
+
+```bash
+javac -cp ".:lib/*" Main.java
+java -cp ".:lib/*" Main
+```
+
+| Variable | Purpose |
+| --- | --- |
+| `JAVA_HOME` | Identifies the JDK installation directory. |
+| `PATH` | Helps the operating system locate executables such as `java`. |
+| `CLASSPATH` | Helps Java find application classes and libraries. |
+
+When the terminal cannot find `java`, check `PATH`. When the launcher cannot find an application class, check the class name and classpath. These settings answer different lookup questions.
+
+### Connection to Maven
+
+An application might depend on MySQL Connector/J, Hibernate, Spring Framework, Jackson and JUnit. Manually finding those JARs, resolving their dependencies and setting the correct classpath gets harder as the project grows. Maven automates much of this work.
+
+| Without Maven | With Maven |
+| --- | --- |
+| Find libraries. | Declare the dependencies. |
+| Download JAR files. | Store declarations in `pom.xml`. |
+| Resolve dependencies. | Maven resolves libraries. |
+| Configure the classpath. | Maven configures the build classpath. |
+| Build the application. | Maven builds the application. |
+
+Modern Java projects generally use a build and dependency management tool. Chapter 14 covers Maven in depth.

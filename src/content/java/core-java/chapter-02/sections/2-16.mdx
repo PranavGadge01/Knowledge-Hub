@@ -1,0 +1,267 @@
+Now that we have covered the fundamentals, we should combine them into a complete program rather than leave every concept isolated.
+
+| Stage | Student Result Analyzer |
+| --- | --- |
+| Input | Student name and subject marks. |
+| Validation | 1–10 subjects. Every mark is an integer from 0 to 100. |
+| Processing | Total, percentage average, highest mark, pass status and grade. |
+| Output | Formatted console report. |
+
+### Project requirements
+
+The application should accept a student's name, ask for the number of subjects, validate marks, store them in an array, calculate the total and average, determine the highest mark, check whether every subject was passed and assign the final grade.
+
+For this example, a student must score at least 40 in every subject. This is an illustrative grading rule, not an official college grading policy.
+
+| Condition | Final grade |
+| --- | --- |
+| Any subject below 40 | F |
+| All passed and average at least 90 | A+ |
+| All passed and average at least 80 | A |
+| All passed and average at least 70 | B |
+| All passed and average at least 60 | C |
+| All passed and average below 60 | D |
+
+### Application architecture
+
+<figure className="diagram">
+  <Flow steps={["Read student details · Scanner", "Validate count and marks · while and if", "Store marks · int[] and for", "Process results · calculation methods", "Determine grade and pass status", "Print report · printf and println"]} />
+  <figcaption>The application validates inputs before the analysis methods run.</figcaption>
+</figure>
+
+### Complete source code
+
+MarksReport.java
+
+```java filename=MarksReport.java
+import java.util.Scanner;
+
+public class MarksReport {
+
+    // Read and validate an integer
+    static int readInt(
+            Scanner input,
+            String prompt,
+            int min,
+            int max) {
+        while (true) {
+
+            System.out.print(prompt);
+
+            if (input.hasNextInt()) {
+
+                int value = input.nextInt();
+
+                if (value >= min && value <= max) {
+                    return value;
+                }
+
+            } else if (input.hasNext()) {
+
+                input.next();
+
+            } else {
+
+                throw new IllegalStateException(
+                    "Input ended"
+                );
+            }
+
+            System.out.println(
+                "Enter an integer from "
+                + min + " to " + max
+            );
+        }
+    }
+
+    // Calculate total marks
+    static int sum(int[] marks) {
+
+        int total = 0;
+
+        for (int mark : marks) {
+            total += mark;
+        }
+
+        return total;
+    }
+    // Find highest mark
+    static int highest(int[] marks) {
+
+        int max = marks[0];
+
+        for (int mark : marks) {
+
+            if (mark > max) {
+                max = mark;
+            }
+        }
+
+        return max;
+    }
+
+    // Check every subject
+    static boolean passedAll(int[] marks) {
+
+        for (int mark : marks) {
+
+            if (mark < 40) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    // Determine final grade
+    static String grade(
+            double average,
+            boolean passed) {
+
+        if (!passed) {
+            return "F";
+        }
+
+        if (average >= 90) {
+            return "A+";
+        }
+        if (average >= 80) {
+            return "A";
+        }
+
+        if (average >= 70) {
+            return "B";
+        }
+
+        if (average >= 60) {
+            return "C";
+        }
+
+        return "D";
+    }
+
+    // Main application
+    public static void main(String[] args) {
+
+        try (Scanner input = new Scanner(System.in)) {
+
+            System.out.print("Student name: ");
+
+            String name = input.nextLine();
+
+            int n = readInt(
+                input,
+                "Number of subjects: ",
+                1,
+                10
+            );
+
+            int[] marks = new int[n];
+
+            for (int i = 0; i < n; i++) {
+
+                marks[i] = readInt(
+                    input,
+                    "Marks " + (i + 1) + ": ",
+                    0,
+                    100
+                );
+            }
+
+            int total = sum(marks);
+
+            double average = (double) total / n;
+
+            boolean passed = passedAll(marks);
+
+            System.out.println("\nReport: " + name);
+
+            System.out.println(
+                "Total: " + total + "/" + (n * 100)
+            );
+
+            System.out.printf(
+                java.util.Locale.ROOT,
+                "Average: %.2f%%%n",
+                average
+            );
+
+            System.out.println(
+                "Highest: " + highest(marks)
+            );
+
+            System.out.println(
+                "Grade: " + grade(average, passed)
+            );
+
+            System.out.println(
+                "Result: " + (passed ? "PASS" : "FAIL")
+            );
+        }
+    }
+}
+```
+
+<Download id="marks-report" />
+
+### Compile and run
+
+```bash
+javac --release 17 MarksReport.java
+java MarksReport
+```
+
+### Source terminal example
+
+```text
+Student name: Amit
+Number of subjects: 3
+Marks 1: 85
+Marks 2: 90
+Marks 3: 76
+
+Report: Amit
+Total: 251/300
+Average: 83.67%
+Highest: 90
+Grade: A
+Result: PASS
+```
+
+### Understanding how the entire application works
+
+| Method | Responsibility |
+| --- | --- |
+| `main()` | Coordinates the application |
+| `readInt()` | Validates input and repeats when invalid |
+| `sum()` | Calculates total marks |
+| `highest()` | Finds the highest mark |
+| `passedAll()` | Checks every subject's passing condition |
+| `grade()` | Converts average and pass status into a grade |
+
+We intentionally separated the logic into methods rather than implementing everything inside `main()`.
+
+1. `main()` reads the name as a complete line. Each `readInt()` invocation loops until it gets an integer in the permitted range. It discards invalid tokens and reports end of input.
+2. `main()` allocates exactly one array slot per subject and fills it by index. `sum()` traverses the filled array and `(double) total / n` keeps fractional places in the average.
+3. `highest()` starts at the first mark because the array is guaranteed to contain at least one element. `passedAll()` returns immediately when a mark falls below 40.
+4. `grade()` checks for any failed subject first and then compares the average in descending threshold order. `printf()` uses `Locale.C:/Users/prana/Documents/ChatGPT/knowledgehub/` to print the average with two places and a consistent decimal point.
+
+This is an introduction to the separation of responsibilities that we will later use in Spring's Controller, Service and Repository architecture.
+
+### Test the application interactively
+
+<JavaFundamentals id="student-result-analyzer" />
+
+### Application testing
+
+The PDF reports compiling MarksReport using OpenJDK 21 with `--release 17` and running both a successful grading scenario and an invalid-input/failing-grade scenario.
+
+| Test | Expected behavior | Status |
+| --- | --- | --- |
+| 3 subjects: 85, 90, 76 | Average 83.67%, grade A | Passed |
+| Subject count 0 | Reject and request another count | Passed |
+| Input `abc` as marks | Reject invalid token | Passed |
+| Marks 101 | Reject out-of-range value | Passed |
+| Marks 95 and 35 | Grade F because one subject failed | Passed |
+
+This console application becomes an object-oriented design in [Chapter 3](/library/java/roadmap#chapter-3). In later volumes, the same idea can evolve into a database-backed [REST API](/library/java/roadmap#chapter-23).

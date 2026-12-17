@@ -1,0 +1,392 @@
+Inheritance is not the only way objects relate to one another.
+
+Real systems often contain relationships where one object uses, owns or contains another object.
+
+<OopFigure id="uml-relationships" />
+
+#### 3.19.1 Association
+
+Association represents a general relationship between independent objects.
+
+Example: A Teacher teaches a Student.
+
+~~~java filename=AssociationDemo.java
+class Student {
+
+    private final String name;
+
+    Student(String name) {
+
+        this.name = name;
+    }
+
+    String getName() {
+        return name;
+    }
+}
+
+class Teacher {
+
+    void teach(Student student) {
+
+        System.out.println(
+            "Teaching " + student.getName()
+        );
+    }
+}
+
+public class AssociationDemo {
+
+    public static void main(String[] args) {
+
+        Student student = new Student("Amit");
+
+        Teacher teacher = new Teacher();
+
+        teacher.teach(student);
+    }
+}
+~~~
+
+<Download id="association-demo" />
+
+Output:
+
+~~~text
+Teaching Amit
+~~~
+
+Strictly speaking, this particular code represents a temporary use/dependency relationship through a method parameter. A longer-lived association can be represented by storing a reference as a field.
+
+For example:
+
+~~~java
+class Course {
+
+    private Teacher assignedTeacher;
+
+    Course(Teacher assignedTeacher) {
+        this.assignedTeacher = assignedTeacher;
+    }
+}
+~~~
+
+Neither object necessarily owns the other's lifecycle.
+
+### Association cardinalities
+
+Association can be modeled using relationships such as:
+
+One-to-one: Student and assigned ID card.
+
+One-to-many: Department and Teachers.
+
+Many-to-one: Students and Department.
+
+Many-to-many: Students and Subjects.
+
+We will implement these relationships using Hibernate and JPA in Volume 4.
+
+#### 3.19.2 Aggregation
+
+Aggregation is a whole–part relationship where parts have an independent existence and may be shared or transferred.
+
+Example: A Department has Teachers.
+
+A Teacher can exist independently of a particular Department.
+
+~~~java filename=AggregationDemo.java
+import java.util.ArrayList;
+import java.util.List;
+
+class Teacher {
+
+    private final String name;
+
+    Teacher(String name) {
+
+        this.name = name;
+    }
+
+    String getName() {
+        return name;
+    }
+}
+
+class Department {
+
+    private final String name;
+
+    private final List<Teacher> teachers =
+        new ArrayList<>();
+
+    Department(String name) {
+
+        this.name = name;
+    }
+
+    void addTeacher(Teacher teacher) {
+
+        teachers.add(teacher);
+    }
+
+    void display() {
+
+        System.out.println("Department: " + name);
+
+        for (Teacher teacher : teachers) {
+
+            System.out.println(teacher.getName());
+        }
+    }
+}
+
+public class AggregationDemo {
+
+    public static void main(String[] args) {
+
+        Teacher t1 = new Teacher("Sharma");
+
+        Teacher t2 = new Teacher("Patel");
+
+        Department department =
+            new Department("Information Technology");
+
+        department.addTeacher(t1);
+        department.addTeacher(t2);
+
+        department.display();
+    }
+}
+~~~
+
+<Download id="aggregation-demo" />
+
+Output:
+
+~~~text
+Department: Information Technology
+Sharma
+Patel
+~~~
+
+The Teacher objects are created independently and supplied to the Department.
+
+Even if the Department object is no longer used, the Teacher objects may remain reachable through other references.
+
+#### 3.19.3 Composition
+
+Composition represents a stronger whole–part relationship in which the whole logically owns its components.
+
+Example: An Order owns its OrderItems.
+
+An OrderItem, as modeled here, belongs exclusively to its Order.
+
+~~~java filename=CompositionDemo.java
+import java.util.ArrayList;
+import java.util.List;
+
+class Order {
+
+    private final List<OrderItem> items =
+        new ArrayList<>();
+
+    void addItem(String name, int quantity) {
+
+        if (quantity <= 0) {
+
+            throw new IllegalArgumentException();
+        }
+        items.add(new OrderItem(name, quantity));
+    }
+
+    void display() {
+
+        for (OrderItem item : items) {
+
+            System.out.println(
+                item.name + " x " + item.quantity
+            );
+        }
+    }
+
+    private static final class OrderItem {
+
+        private final String name;
+
+        private final int quantity;
+
+        private OrderItem(String name, int quantity) {
+
+            this.name = name;
+
+            this.quantity = quantity;
+        }
+    }
+}
+
+public class CompositionDemo {
+
+    public static void main(String[] args) {
+
+        Order order = new Order();
+
+        order.addItem("Pizza", 2);
+
+        order.addItem("Burger", 1);
+
+        order.display();
+    }
+}
+~~~
+
+<Download id="composition-demo" />
+
+Output:
+
+~~~text
+Pizza x 2
+Burger x 1
+~~~
+
+The Order creates and owns its private OrderItem objects.
+
+External code cannot directly construct or retrieve these internal items through the provided API.
+
+<JavaOop id="ownership" />
+
+Reset
+
+### Important technical clarification
+
+Java does not provide a special `aggregation` or `composition` keyword.
+
+Both relationships are implemented using references, fields and access controls.
+
+Their distinction comes primarily from the intended ownership and lifecycle semantics of the software design.
+
+Composition also does not mean that Java immediately destroys child objects when the parent reference becomes null. Garbage collection depends on actual reachability.
+
+#### 3.19.4 Association vs aggregation vs composition
+
+| Association | Aggregation | Composition |
+| --- | --- | --- |
+| General relationship | Shared whole–part relationship | Strong ownership relationship |
+| Independent objects | Parts can exist independently | Parts logically belong to their whole |
+| Example: Teacher and Student | Department and Teacher | Order and OrderItem |
+| UML: ordinary association line | Hollow diamond | Filled diamond |
+
+### Hibernate connection
+
+When we later use:
+
+~~~java
+@OneToMany
+~~~
+
+or:
+
+~~~java
+@ManyToOne
+~~~
+
+we will be describing object associations that are also mapped to database relationships.
+
+However, UML composition and JPA cascade behavior are not automatically identical. Database lifecycle behavior depends on the mapping, cascade configuration, orphan removal and transaction management.
+
+#### 3.19.5 Favor composition over inheritance
+
+Consider the following design:
+
+~~~java
+class Engine {
+
+    void start() {
+
+        System.out.println("Engine started");
+    }
+}
+
+class Car extends Engine {
+}
+~~~
+
+This creates an incorrect IS-A relationship.
+
+A Car has an Engine rather than being an Engine.
+
+Better:
+
+~~~java
+class Car {
+
+    private final Engine engine = new Engine();
+
+    void start() {
+
+        engine.start();
+    }
+}
+~~~
+
+Even more flexible:
+
+~~~java
+interface Engine {
+
+    void start();
+}
+
+class PetrolEngine implements Engine {
+
+    public void start() {
+        System.out.println("Petrol engine started");
+    }
+}
+
+class ElectricEngine implements Engine {
+
+    public void start() {
+
+        System.out.println("Electric engine started");
+    }
+}
+
+class Car {
+
+    private final Engine engine;
+
+    Car(Engine engine) {
+
+        this.engine = engine;
+    }
+
+    void drive() {
+
+        engine.start();
+    }
+}
+~~~
+
+Usage:
+
+~~~java
+Car petrolCar = new Car(new PetrolEngine());
+
+Car electricCar = new Car(new ElectricEngine());
+
+petrolCar.drive();
+
+electricCar.drive();
+~~~
+
+Output:
+
+~~~text
+Petrol engine started
+Electric engine started
+~~~
+
+This is a composition-based design using object collaboration and an externally supplied dependency. In strict UML terms, exclusive composition ownership is not guaranteed merely by storing the injected Engine reference.
+
+We have now arrived at the Car and Engine example that we will later use in Spring's Dependency Injection chapter.

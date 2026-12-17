@@ -1,0 +1,21 @@
+## Follow the request through Tomcat
+
+At first, “Tomcat receives HTTP and runs our servlet” was enough. We can now follow the request through a few named parts. The **Connector** accepts the network connection and reads the HTTP request. A **Service** groups that Connector with an **Engine**. The Engine chooses a **Host** (a site configuration, often for a domain); the Host chooses a **Context** (one deployed web application); the Context finds the **Wrapper** (Tomcat's entry for the servlet mapped to this path).
+
+<Flow steps={['Connector :8080', 'Engine', 'Host localhost', 'Context /student-app', 'Wrapper StudentServlet', 'service() → doGet()']} />
+
+This is a conceptual route, not a complete class diagram or a promise that every stage allocates a new object. The source’s architecture drawing is reconstructed here as semantic labels. Its important question is: which layer chooses the application, and which chooses the servlet?
+
+<JavaAdvancedLab chapter={11} id="tomcat-routing" />
+
+The Connector reads the request using the configured HTTP protocol. URL mapping identifies the Host, Context and servlet. Tomcat then calls the servlet using its request-processing threads. Tomcat-specific request hooks called **Valves**, and servlet filters, can add checks before or after that call; Chapter 12 explains the filter chain.
+
+## Request threads are resources
+
+The source says a “new thread” is created for each request and then returned to a pool. A pool typically reuses worker threads, so Tomcat does not need to create a new Java Thread for every request. Configuration can change how it handles requests. The Servlet API does not promise a particular thread name, whether a thread will be reused, or which request runs first.
+
+In the synchronous model used here, a request keeps its processing thread until the servlet finishes, including while it waits for JDBC (Java's database API). A slow database can leave many threads waiting even when the CPU is mostly idle. Set connection, query and network timeouts deliberately, and size the thread and database connection pools based on measured workload and what the database can handle.
+
+An HTTP/2 connection can carry several streams (separate request/response exchanges); “one browser connection equals one servlet thread forever” is incorrect. Asynchronous Servlet APIs can let a processing thread handle other work while a request waits for a result. They add rules about when the request and response are still usable, so we leave them as an advanced topic.
+
+**Practical connection:** a busy printing shop has limited service counters and printers. Adding more people to the queue does not create more printer capacity. Similarly, increasing Tomcat workers without considering the JDBC pool and database can increase waiting instead of throughput.

@@ -1,0 +1,173 @@
+PECS is a useful rule for remembering which wildcard to use when designing generic APIs.
+
+PECS — Producer Extends, Consumer Super.
+
+<SourceFigure src="/assets/java/memory-and-types/page-259-figure-1.webp" description={"Producer — extends; List<? extends T>; Read T; Consumer — super; Write T; List<? super T>; Use an exact T when you need both operations with T."} width={951} height={549} />
+
+#### 5.24.1 Producer Extends
+
+When a collection supplies values to an algorithm, it acts as a producer.
+
+~~~java
+static void printNumbers(
+        List<? extends Number> source) {
+
+    for (Number number : source) {
+
+        System.out.println(number);
+    }
+}
+~~~
+
+The algorithm retrieves values as Number.
+
+#### 5.24.2 Consumer Super
+
+When a collection receives values from an algorithm, it acts as a consumer.
+
+~~~java
+static void insertIntegers(
+        List<? super Integer> destination) {
+
+    destination.add(10);
+    destination.add(20);
+}
+~~~
+
+The algorithm supplies Integer values.
+
+#### 5.24.3 Complete PECS copy method
+
+Now combine both rules.
+
+<Download id="pecsdemo" />
+
+~~~java filename=PECSDemo.java
+import java.util.ArrayList;
+import java.util.List;
+
+public class PECSDemo {
+
+    static <T> void copy(
+            List<? extends T> source,
+            List<? super T> destination) {
+
+        for (T value : source) {
+
+            destination.add(value);
+        }
+    }
+
+    public static void main(String[] args) {
+
+        List<Integer> source =
+            List.of(10, 20, 30);
+
+        List<Number> destination =
+            new ArrayList<>();
+
+        copy(source, destination);
+
+        System.out.println(destination);
+    }
+}
+~~~
+
+Output:
+
+~~~text
+[10, 20, 30]
+~~~
+
+Our method appends source values to the destination. It is not identical to
+
+`Collections.copy()` , which replaces elements in an already sufficiently sized
+
+destination.
+
+<JavaCoreLab id="pecs" />
+
+Try copying from Integer to Number, from Double to Object, and from Number to Integer.
+
+#### 5.24.4 Type parameter vs wildcard
+
+Consider these two methods:
+
+~~~java
+static void print(List<?> list) {
+    System.out.println(list);
+}
+static <T> void print(List<T> list) {
+    System.out.println(list);
+}
+~~~
+
+Both can accept various parameterized lists.
+
+If no relationship between multiple types needs to be expressed, the wildcard version is often simpler.
+
+A named type parameter is useful when relating arguments or return values:
+
+~~~java
+static <T> T first(List<T> list) {
+
+    return list.get(0);
+}
+~~~
+
+The caller receives a value associated with the list's element type.
+
+#### 5.24.5 Wildcard capture
+
+A wildcard represents an unknown but specific type within a particular capture context.
+
+Sometimes we need a helper method to capture that unknown type and give it a name.
+
+<Download id="capture-demo" />
+
+~~~java filename=CaptureDemo.java
+import java.util.ArrayList;
+import java.util.List;
+
+public class CaptureDemo {
+
+    static void swapFirstTwo(List<?> list) {
+
+        swapHelper(list);
+    }
+
+    private static <T> void swapHelper(
+            List<T> list) {
+
+        T first = list.get(0);
+
+        list.set(0, list.get(1));
+        list.set(1, first);
+    }
+
+    public static void main(String[] args) {
+
+        List<String> names = new ArrayList<>(
+            List.of("Amit", "Neha")
+        );
+
+        swapFirstTwo(names);
+
+        System.out.println(names);
+    }
+}
+~~~
+
+Output:
+
+~~~text
+[Neha, Amit]
+~~~
+
+The generic helper method captures the unknown element type as T.
+
+This allows values from the same typed list to be moved safely within it.
+
+The operation still requires a mutable list with at least two elements.
+
+Oracle's generics guidance describes producer/consumer wildcard use and capture helper methods. \[Guidelines for Wildcard Use (The Java™ Tutorials \> Learning the Java Language \> Generics (Updated)); Wildcard Capture and Helper Methods (The Java™ Tutorials \> Learning the Java Language \> Generics (Updated))\]

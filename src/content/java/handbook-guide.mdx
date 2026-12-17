@@ -1,0 +1,449 @@
+import HandbookSyllabus from '../../components/interactive/HandbookSyllabus'
+import { DependencyKnowledgeCheck } from '../../components/interactive/DependencyInjection'
+import FoodDeliveryArchitecture from '../../components/content/FoodDeliveryArchitecture'
+import CodeTabs from '../../components/content/CodeTabs'
+
+The handbook starts with Core Java and follows the same concepts through Spring Boot, distributed systems, and production deployment. Use it to understand language internals, build working applications, revisit concepts during revision, and practice explaining how and when to use them in interviews.
+
+The planning material comes from PDF pages 3–32. The standalone [Java roadmap](/library/java/roadmap) carries the complete chapter-by-chapter syllabus. The sample below shows how a chapter can combine explanation, runnable code, architecture and assessment.
+
+## 1. Existing notes
+
+The original proposal assessed 14 PDFs comprising 143 pages. That figure includes 138 pages of notes and a five-page Spring Boot and Microservices syllabus spanning 12 weeks. The proposal judged the strongest course coverage to be weeks 1–4. The source files listed below are cited by that proposal.
+
+Questions raised during implementation are part of the handbook. Three original examples are why `SpringApplication.run()` returns a `ConfigurableApplicationContext`, why a repository interface extends `JpaRepository` instead of `SimpleJpaRepository`, and why only one side owns a bidirectional JPA relationship. The corresponding chapters should keep these questions with the implementation details that prompted them.
+
+| File | Coverage | Assessment in the proposal |
+| --- | --- | --- |
+| `Java.BasicAdv.pdf` | Core Java, JVM, OOP, memory, constructors | Partially detailed |
+| `2.pdf` | JDBC | Basic implementation |
+| `3.pdf` | Servlets | Good foundation |
+| `4.pdf` | Detailed Servlets | Extensive, with some duplication |
+| `5.pdf` | URL mapping and rewriting | Diagram only |
+| `6.pdf` | Hibernate | Good conceptual foundation |
+| `7.pdf` | Spring Framework | Rough notes |
+| `8.pdf` | Spring Boot | Incomplete |
+| `9.pdf` | IoC, DI, qualifiers, bean lifecycle | Partial |
+| `10.pdf` | Spring Boot, component scanning, AOP | Moderate coverage |
+| `11.pdf` | Spring JDBC and database integration | Mostly screenshots |
+| `12.pdf` | Spring Data JPA | Extensive, with some gaps |
+| `13.pdf` | Spring MVC, REST, JSON, request mapping | Partial |
+| `cwd syllabus.pdf` | Complete Spring Boot and Microservices curriculum | Master reference |
+
+The assessment found strong coverage in Servlets and Spring Data JPA. Core Java, Spring Core, Spring MVC and JDBC need expansion. Security, Microservices, Kafka, Docker, Kubernetes and CI/CD need substantially new material. The original examples, handwritten details and unresolved questions are kept as the notes are rebuilt and duplicate material is consolidated.
+
+## 2. Gaps and corrections
+
+| Area | Topics to add or expand |
+| --- | --- |
+| Core Java | Generics, collections, exception handling, strings, file handling, streams, lambda expressions and multithreading. |
+| JDBC | Driver types, `PreparedStatement`, complete CRUD, transactions, batch processing and connection pooling. |
+| Servlets | Session tracking, cookies, URL rewriting, listeners and a complete login application. |
+| JSP | Lifecycle, directives, implicit objects, JSTL and Expression Language. |
+| Hibernate | Complete configuration, HQL, relationship mappings, caching and transaction management. |
+| Spring Core | Bean scopes, full lifecycle, configuration approaches and container internals. |
+| Spring Boot | Profiles, properties versus YAML, starters and auto-configuration internals. |
+| Spring AOP | All advice types with working examples, pointcut expressions and proxies. |
+| Spring Data | Criteria API, pagination, auditing, transactions and complete relationship programs. |
+| Spring MVC | Validation, exception handling, interceptors, file uploads and complete REST APIs. |
+| Testing | JUnit, Mockito, repository testing and API testing. |
+| Spring Security | Almost entirely new material. |
+| Microservices | Almost entirely new material. |
+| DevOps | Docker, Kubernetes, Jenkins and CI/CD. |
+
+### Original technical corrections
+
+| Earlier understanding recorded in the plan | Correct explanation |
+| --- | --- |
+| Static methods cannot be inherited. | Java classes can inherit eligible, accessible static class methods. A static declaration in a subclass can hide one. Overriding is a relationship between instance methods. |
+| The JVM does not compile. | A JVM implementation with a JIT can compile bytecode into native machine code while the program runs. |
+| Garbage collection prevents memory leaks. | Unneeded objects can remain reachable and keep consuming memory. |
+| Spring Boot 3 uses Spring 3. | Spring Boot 3 uses Spring Framework 6 and requires at least Java 17. |
+| Query parameters are sent in headers. | The query is part of the request target URL. |
+| The request body is invisible. | The body is separate from the URL and can still be inspected. HTTPS protects data in transit. |
+| Hibernate’s `update` mode safely modifies the schema. | Use deliberate, versioned migrations to evolve a production schema. |
+| Spring JDBC and Spring Data JDBC are the same. | Spring JDBC offers JDBC tools such as `JdbcTemplate`. Spring Data JDBC supplies repository-based persistence and aggregate mapping. |
+
+Original linked references, with tracking parameters removed. [Java Language Specification, Chapter 8](https://docs.oracle.com/javase/specs/jls/se8/html/jls-8.html) · [Spring Boot 3.2 reference](https://docs.spring.io/spring-boot/docs/3.2.x/reference/htmlsingle/) · [Spring Data Relational reference](https://docs.spring.io/spring-data/relational/reference/).
+
+## 3. Complete handbook syllabus
+
+<Flow steps={['Core Java', 'Advanced Java', 'Spring Framework and Boot', 'Professional Backend Development', 'Microservices and Distributed Systems', 'Deployment, DevOps and Major Project']} />
+
+The [interactive roadmap](/library/java/roadmap) expands each of the six volumes and 36 chapters. It tracks whether learning materials are available separately from personal chapter completion. A volume project applies each group of concepts.
+
+### Core Java visual previews
+
+#### Chapter 1 · Compile time and runtime
+
+At compile time, the Java compiler produces a bytecode class file from the source. At runtime the class loader obtains classes from the application and class libraries. In a typical JVM implementation, the interpreter and JIT contribute to execution, and the runtime uses the operating system and hardware.
+
+<Flow steps={['Java source (.java)', 'Java compiler', 'Java bytecode (.class)']} />
+
+<Flow steps={['Application class and class libraries', 'Class loader', 'Interpreter and/or JIT compiler', 'Runtime system', 'Operating system', 'Hardware']} />
+
+<Callout kind="clarification" title="Source-file label">
+The preview illustration calls its `.java` input a “java class file.” The `.java` extension identifies source. In this example, the compiler’s bytecode output uses `.class`.
+</Callout>
+
+#### Chapter 3 · Class as a blueprint
+
+A `Car` class defines attributes such as `color`, `model`, and `year` and methods such as `start()` and `stop()`. Two objects created from this class have their own attribute values, or state, and use the behavior defined by those methods.
+
+| Instance | Color | Model | Year |
+| --- | --- | --- | --- |
+| `myCar` | Red | Toyota | 2026 |
+| `yourCar` | Blue | Honda | 2024 |
+
+#### Chapter 4 · Reachability and garbage collection
+
+| Snapshot | Thread stack references | Heap objects |
+| --- | --- | --- |
+| Before the illustrated collection | `reference1` leads to Object 1 and `reference2` leads to Object 5. | Objects 1–5. Only Objects 1 and 5 are reachable in the simplified picture. |
+| After the illustrated collection | Both references remain. | Objects 1 and 5 remain. Objects 2–4 have been reclaimed in this example. |
+
+<Callout kind="clarification" title="What makes an object eligible for collection?">
+A collector reasons about paths from GC roots. Two objects can reference each other and still be unreachable from every root. Unreachable objects are eligible for collection and can remain in the heap until the collector reclaims them. The example describes a simplified heap snapshot.
+</Callout>
+
+#### Chapter 7 · Collections hierarchy
+
+| Interface or family | Relationships and implementations in the source preview |
+| --- | --- |
+| `Iterable` and `Collection` | `Collection` extends `Iterable`. `List`, `Queue`, and `Set` extend `Collection`. |
+| `List` | `ArrayList`, `LinkedList`, and `Vector` implement the list interface. `Stack` extends `Vector`. |
+| `Queue` | `PriorityQueue` is a queue. The `Deque` interface extends `Queue`, and both `ArrayDeque` and `LinkedList` implement `Deque`. |
+| `Set` | `HashSet` implements `Set`. In Java 17, `LinkedHashSet` extends `HashSet` and also declares `Set` directly. `NavigableSet` extends `SortedSet`, which extends `Set`. `TreeSet` implements `NavigableSet`. |
+| `Map` | `Map` has its own hierarchy. `HashMap` implements `Map` and `LinkedHashMap` extends it. `NavigableMap` extends `SortedMap`, which extends `Map`. `TreeMap` implements `NavigableMap`. |
+
+The table uses the Java 17 type hierarchy. [Collection API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Collection.html) · [LinkedHashSet API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/LinkedHashSet.html).
+
+#### Chapter 9 · Java thread states
+
+| State | Illustrative transition |
+| --- | --- |
+| `NEW` | Creating a thread places it in this state. Calling `start()` lets it become `RUNNABLE`. |
+| `RUNNABLE` | The JVM sees the thread as runnable. This state can include waiting for processor time. |
+| `BLOCKED` | Waiting to acquire a Java monitor lock. Acquiring the monitor lets execution continue. |
+| `WAITING` | A caller using an untimed `join()` can wait for a thread to terminate. |
+| `TIMED_WAITING` | A caller using a timed `join(...)` can wait for a bounded period. |
+| `TERMINATED` | The thread has exited its `run()` execution. |
+
+In the join cases, the waiting state describes the thread calling `join()`. This picture shows selected transitions. [Java SE 17 Thread.State](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Thread.State.html).
+
+### Professional backend previews
+
+The Hospital Management example illustrates association cardinalities. The future persistence chapter covers these three patterns, many-to-one, and the difference between owning and inverse sides.
+
+| Relationship | Left side | Right side |
+| --- | --- | --- |
+| One-to-one | Patient (1) | Insurance (1) |
+| One-to-many | Doctor (1) | Appointment (N) |
+| Many-to-many | Doctor (N) | Department (M) |
+
+The Spring Security plan traces the simplified REST request path. Access continues to the MVC controller when allowed. A denial can return HTTP 401 or 403, depending on authentication and security configuration.
+
+<Flow steps={['HTTP request', 'Security filter chain', 'Authentication and authorization']} />
+
+| Decision | Following path |
+| --- | --- |
+| Allowed | DispatcherServlet → Controller |
+| Denied | HTTP 401 or 403 in the simplified REST API model |
+
+### Proposed food-delivery system
+
+The client sends requests through Spring Cloud Gateway. The source diagram shows four services with separate data stores and a shared communication layer. Supporting services and their connections are simplified.
+
+<FoodDeliveryArchitecture />
+
+| Service | Main responsibility | Data ownership |
+| --- | --- | --- |
+| User | User management | User service database |
+| Restaurant | Restaurant management and menus | Restaurant service database |
+| Order | Order management | Order service database |
+| Payment | Simulated payments | Payment service database |
+
+Kafka carries event communication, which can support notifications. Eureka handles discovery, Config Server centralizes configuration, Keycloak supplies identity/security integration, and tracing follows requests between services. The architecture also includes resilience, containers and deployment automation with Docker, Kubernetes and Jenkins CI/CD. The syllabus’s Inventory Management, User Management and Store Management mini-projects fit alongside the major project.
+
+## 4. Original 12-week syllabus mapping
+
+The status describes the source proposal’s qualitative assessment of the original files. Both distributed tracing and fault tolerance are labeled Week 7 in the source. Chapter mappings and tab filtering are supplementary.
+
+<HandbookSyllabus />
+
+## 5. How each topic is taught
+
+1. **The problem.** Identify the situation that made the idea necessary.
+2. **Real-life analogy.** Use a familiar or concrete scenario to explain the idea.
+3. **Technical definition.** State the definition and use the precise terminology.
+4. **Visual understanding.** Draw architecture, flow, memory, or another relevant illustration.
+5. **Syntax and implementation.** Show complete code with imports, dependencies and configuration.
+6. **Code walkthrough.** Explain what the important lines do and why they are necessary.
+7. **Internal working.** Trace what the system does behind the scenes.
+8. **Output and execution trace.** Show console output, browser results, generated SQL, or API responses.
+9. **Variations and comparisons.** Explain how to choose between different approaches.
+10. **Common mistakes and debugging.** Explain errors, reasons, solutions and best practices.
+11. **Practical applications.** Connect the idea to its use in working software.
+12. **Revision and challenges.** Provide cheat sheets, interview questions, MCQs and coding tasks.
+
+The depth depends on the complexity and practical importance of the topic. A major lifecycle can benefit from all 12 parts. A small annotation can be explained wherever it fits the relevant task.
+
+## 6. Sample lesson
+
+### 15.2 Dependency Injection
+
+**Volume 3 · Chapter 15.** Prerequisites are classes, interfaces, constructors, and polymorphism.
+
+#### 15.2.1 The problem we are trying to solve
+
+A car needs an engine. If `Car` creates a `PetrolEngine` itself, it owns dependency creation and depends directly on that implementation.
+
+```java
+class Car {
+    private PetrolEngine engine = new PetrolEngine();
+
+    public void drive() {
+        engine.start();
+    }
+}
+```
+
+Replacing the petrol engine with an electric engine would require editing the class.
+
+#### 15.2.2 Visual understanding
+
+**Tight coupling.** `Car` controls dependency creation.
+
+<Flow steps={['Car', 'new PetrolEngine()', 'PetrolEngine']} />
+
+**Dependency injection.** The container supplies an implementation, such as a `PetrolEngine` or an `ElectricEngine`, and `Car` receives it through its `Engine` constructor parameter.
+
+<Flow steps={['Spring IoC container', 'Selected Engine implementation', 'Car(Engine)']} />
+
+#### 15.2.3 Technical definition
+
+Dependency injection is a design technique where an object receives required dependencies from an external source. Spring’s Inversion of Control (IoC) container can perform this wiring when it creates the bean. Constructor injection exposes the required dependency in the constructor signature and lets tests provide another `Engine` implementation directly. [Spring Framework dependency injection](https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-collaborators.html).
+
+#### 15.2.4 Complete implementation
+
+Put these four classes in the same named package in a Spring Boot project with a compatible starter dependency. The package declaration and Maven project setup are supplied separately in the reconstructed downloadable example.
+
+**Download project files** · <a href="/examples/java/dependency-injection/pom.xml" download>pom.xml</a> · <a href="/examples/java/dependency-injection/src/main/java/notes/example/di/Engine.java" download>Engine.java</a> · <a href="/examples/java/dependency-injection/src/main/java/notes/example/di/PetrolEngine.java" download>PetrolEngine.java</a> · <a href="/examples/java/dependency-injection/src/main/java/notes/example/di/Car.java" download>Car.java</a> · <a href="/examples/java/dependency-injection/src/main/java/notes/example/di/Application.java" download>Application.java</a>
+
+<FileTree entries={['pom.xml', 'src/main/java/notes/example/di/Application.java', 'src/main/java/notes/example/di/Car.java', 'src/main/java/notes/example/di/Engine.java', 'src/main/java/notes/example/di/PetrolEngine.java']} />
+
+From the directory containing the reconstructed `pom.xml`, build and run the example with Maven and a compatible JDK.
+
+```bash
+mvn package
+java -jar target/dependency-injection-1.0.0.jar
+```
+
+<CodeTabs tabs={['Engine.java', 'PetrolEngine.java', 'Car.java', 'Application.java']}>
+
+<div>
+
+```java
+public interface Engine {
+    void start();
+}
+```
+
+</div>
+
+<div>
+
+```java
+import org.springframework.stereotype.Component;
+
+@Component
+public class PetrolEngine implements Engine {
+    @Override
+    public void start() {
+        System.out.println("Petrol engine started");
+    }
+}
+```
+
+</div>
+
+<div>
+
+```java
+import org.springframework.stereotype.Component;
+
+@Component
+public class Car {
+    private final Engine engine;
+
+    public Car(Engine engine) {
+        this.engine = engine;
+    }
+
+    public void drive() {
+        engine.start();
+    }
+}
+```
+
+</div>
+
+<div>
+
+```java
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.ApplicationContext;
+
+@SpringBootApplication
+public class Application {
+    public static void main(String[] args) {
+        ApplicationContext context =
+            SpringApplication.run(Application.class, args);
+        Car car = context.getBean(Car.class);
+        car.drive();
+    }
+}
+```
+
+</div>
+
+</CodeTabs>
+
+#### 15.2.5 What actually happens internally?
+
+1. Spring Boot starts the `ApplicationContext`.
+2. Component scanning discovers `PetrolEngine` and `Car`.
+3. Spring registers bean definitions for the discovered components.
+4. On bean creation, Spring resolves the `Engine` dependency required by the `Car` constructor.
+5. Spring passes the `PetrolEngine` bean to the constructor.
+6. The application retrieves the initialized `Car` bean and calls `drive()`.
+
+The source’s expected application line is shown below. Startup logging can also appear in a complete project.
+
+```text
+Petrol engine started
+```
+
+#### 15.2.6 Interactive understanding
+
+<Callout kind="clarification" title="Original wiring and simulated alternatives">
+The original Spring example registers one engine bean, `PetrolEngine`. The diesel and electric states show interchangeable implementations of `Engine`. Changing the selection models supplying a dependency to a car whose constructor accepts the interface.
+</Callout>
+
+<Simulation id="dependency-injection" />
+
+#### 15.2.7 Comparison and best practices
+
+| Constructor injection | Setter injection | Field injection |
+| --- | --- | --- |
+| Supplies dependencies through the constructor. | Supplies dependencies through a setter. | Writes directly to the field. |
+| Suitable for required dependencies. | Suitable for optional dependencies. | Concise, with less flexibility. |
+| Supports `final` dependency fields. | Allows the dependency field to be assigned after construction. | Harder to test in isolation. |
+| Preferred in most cases. | Useful in selected cases. | Generally avoid. |
+
+#### 15.2.8 Test your understanding
+
+<DependencyKnowledgeCheck />
+
+The four choices come from the export. The answer and feedback were reconstructed. Spring can also use injection-point name matching in eligible cases. [Spring qualifier resolution](https://docs.spring.io/spring-framework/reference/core/beans/annotation-config/autowired-qualifiers.html).
+
+## 7. Reconstructing handwritten notes and screenshots
+
+| Original file and pages | Content to reconstruct when the source is added |
+| --- | --- |
+| Java.BasicAdv.pdf, pages 3–4 | Compilation and JVM execution diagrams. |
+| 5.pdf, page 1 | Pass a name between two servlets using a generated URL. |
+| 9.pdf, pages 1–3 | Spring architecture, qualifier diagram, and incomplete bean lifecycle. |
+| 10.pdf, pages 4–6 | Component scanning failure and two solutions. |
+| 10.pdf, pages 8–10 | Move cross-cutting logic into an AOP aspect. |
+| 11.pdf, pages 4–6 | CourseController, CourseDao, CourseService, Course entity and a POST request. |
+| 12.pdf, pages 14–24 | Entity relationships, join tables and owning-side illustrations. |
+| 13.pdf, pages 6–9 | Path variables, request parameters, DTOs and request body mapping. |
+
+1. Read the screenshot or handwritten reference to identify code, annotations and intended behavior.
+2. Complete missing imports, files, methods and configuration when reconstructing a program.
+3. Explain what happens before, during and after execution.
+4. Compile or test the reconstruction when possible and record the result.
+
+A screenshot whose code is unreadable can still indicate intended functionality. Identify that limitation and mark the resulting implementation as reconstructed.
+
+## 8. Visual learning conventions
+
+The planning examples show an illustrated textbook spread for analogies and exercises, developer documentation for clean layouts and syntax-highlighted code, architecture diagrams for component communication, and a compact revision sheet. Architecture examples include queues, DNS, load balancing, caching, observability, publish/subscribe, relational and document databases, blob storage, ID generation, schedulers, scaling and rate limiting. The pictured revision sheet uses short tables and programs to organize primitives, operators, control flow, numeric examples, arrays and strings.
+
+| Learning label | Purpose |
+| --- | --- |
+| Concept | Core theory and definitions. |
+| Under the hood | Internal working and advanced details. |
+| Hands-on | Programs and practical implementation. |
+| Remember | Important rules and interview points. |
+| Common mistake | Errors and incorrect assumptions. |
+| Quick revision | Short summaries and cheat sheets. |
+
+| Planned learning tool | Purpose |
+| --- | --- |
+| Before and after code | Show the exact problem a framework solves. |
+| Execution timelines | Explain lifecycle and method execution. |
+| Memory illustrations | Show references and JVM behavior. |
+| Generated SQL previews | Show what Hibernate executes. |
+| Annotation dictionary | Explain the purpose and syntax of annotations. |
+| Debugging challenges | Identify and fix program errors. |
+| Predict the output | Practice reasoning from the code. |
+| Project folder trees | Show where each file belongs. |
+| Concept connections | Link Java to Spring internals. |
+| Interview corner | Provide questions with reasoning-based answers. |
+| End-of-chapter mind maps | Support fast chapter revision. |
+
+## 9. Connections across the roadmap
+
+Each database programming layer addresses recurring work at an earlier level. These tools can be chosen independently where appropriate and can coexist in one system.
+
+<Flow steps={['JDBC', 'Spring JDBC', 'JPA and Hibernate', 'Spring Data JPA']} />
+
+| Layer | What it manages | What the application commonly still supplies |
+| --- | --- | --- |
+| JDBC | Standard Java APIs for connections, statements, execution and results. | SQL, connection handling, result processing and repetitive database code. |
+| Spring JDBC | `JdbcTemplate` handles much of the repetitive JDBC workflow. | SQL and application-specific row mapping. |
+| JPA and Hibernate | Object–relational mappings and persistence lifecycle. Hibernate implements the JPA specification. | Domain mappings and application-specific persistence or repository methods. |
+| Spring Data JPA | Repositories and generated query implementations. | Domain design, mapping, transaction choices and any custom query behavior. |
+
+The plan connects Servlet fundamentals to `DispatcherServlet`, Java interfaces to dependency injection, Java proxies to Spring AOP, thread management to web request processing, and exception handling to global REST exception handling.
+
+## 10. Proposed formats and scope
+
+1. **Master PDF handbook.** Six volumes with detailed explanations, diagrams, syntax-highlighted code, clickable contents, page numbers and cross-references.
+2. **Interactive digital handbook.** Searchable developer-style notes with dark mode, expandable explanations, copyable code, diagrams, quizzes and progress.
+3. **Complete source repository.** Runnable chapter projects, Maven files, SQL scripts, sample API requests, tests and README instructions.
+4. **Quick revision handbook.** Condensed theory, comparisons, commonly used annotations, interview questions and important code templates.
+
+| Volume | Estimated pages in the original plan |
+| --- | --- |
+| Core Java | 100–140 |
+| Advanced Java | 70–100 |
+| Spring and Spring Boot | 80–110 |
+| Professional backend development | 130–180 |
+| Microservices | 90–130 |
+| DevOps and major project | 60–100 |
+| **Total** | **530–760** |
+
+These figures estimate the future handbook’s scope. Completeness and usability guide the amount of explanation each topic needs.
+
+## 11. Quality control and technical baseline
+
+The proposal showed two stages complete out of eight. Its initial source inventory and high-level syllabus mapping preceded the detailed audit, code reconstruction and tests for each chapter.
+
+1. **Source inventory.** Identify topics, examples, screenshots and handwritten doubts.
+2. **Syllabus mapping.** Map every course requirement to a chapter and section.
+3. **Technical verification.** Check and correct outdated or inaccurate explanations against official documentation.
+4. **Content development.** Write full explanations and reconstruct examples.
+5. **Code verification.** Compile Java programs and test application examples where possible.
+6. **Visual development.** Produce consistent diagrams, code walkthroughs and illustrations.
+7. **Learning material.** Prepare summaries, quizzes, interview questions and projects.
+8. **Final review.** Check source coverage, duplication, correctness and presentation.
+
+The source baseline is Java 17, with Java 21 reserved for selected modern features. Its broader project stack is Spring Boot 3.x, Spring Framework 6, Maven, MySQL and Jakarta APIs. Pin compatible dependencies for each example. The roadmap covers Zuul and Hystrix as legacy technologies.
+
+## 12. Recommended development sequence
+
+Develop each chapter with the same learning structure and keep the explanation conversational and technically precise. Pair PDF notes with interactive memory diagrams, expandable internals, quizzes, code simulations and searchable annotations. The original plan identified JVM architecture, dependency injection, and its code walkthrough as prototype lessons that could establish the visual design before later chapters are added.

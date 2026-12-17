@@ -1,0 +1,41 @@
+### A changed field is not yet a committed row
+
+When Hibernate loads a Student, it keeps information about the loaded state. If a managed field changes, Hibernate can compare its present state with the earlier state and determine that an update is needed. This is **dirty checking**. Some configurations use bytecode enhancement to track changes more directly; the snapshot comparison is the beginner’s useful mental model.
+
+```java
+Student student = session.find(Student.class, 101L);
+student.setName("Updated");
+session.flush();
+transaction.rollback();
+```
+
+`setName` changes a Java field. `flush` synchronizes pending changes with the database by executing SQL in the current transaction. Rollback can still undo those database changes. The Java object can continue saying “Updated,” because a transaction rollback does not reverse arbitrary changes in the JVM. Discard or reload the affected unit of work.
+
+```text
+Java edit → dirty detection → UPDATE inside transaction → COMMIT
+                                       │
+                                       └→ ROLLBACK: database work undone
+```
+
+The diagram separates synchronization from durability. “SQL executed” and “transaction committed” are separate observations. Other transactions’ visibility depends on isolation; do not demonstrate it as an unconditional immediate change for every reader.
+
+<JavaAdvancedLab chapter={13} id="flush-commit" />
+
+Try persist → flush → rollback, then reset and try persist → commit. Compare all six panels. Next load a committed student, edit a managed field and flush without an explicit update method. The queued INSERT and detected dirty field are different reasons for SQL.
+
+### When SQL may run
+
+<details className="technical-details">
+<summary>Inspect automatic flushing and flush modes</summary>
+
+The source says INSERT, UPDATE and DELETE run on commit. Commit commonly triggers a flush, but SQL can run earlier: an explicit `flush`, automatic flush before an overlapping query, or identifier generation can cause it. IDENTITY inserts are a particularly useful counterexample. Flush mode and query/API choices affect automatic flushing.
+
+In normal `AUTO` mode, Hibernate aims to synchronize when necessary for query consistency and transaction completion. `COMMIT` changes flushing behavior and does not make unsynchronized queries universally safe. Manual flushing is an advanced responsibility; setting a mode to hide a bug can create stale results.
+
+</details>
+
+### Errors can appear at the boundary
+
+A duplicate key or foreign-key violation may appear at flush/commit rather than at the earlier Java method that caused it. Keep validation close to user input, but still handle database constraints and transaction failure. Do not send “saved successfully” before commit succeeds.
+
+Reference: [Hibernate flushing](https://docs.hibernate.org/orm/7.4/userguide/html_single/Hibernate_User_Guide.html#flushing).

@@ -1,0 +1,111 @@
+## 10.6 · Transactions and ACID
+
+### Keep a group of changes together
+
+Suppose Asha transfers ₹200 from account A to account B. If we subtract from A and the program fails before adding to B, the database would show only half the transfer unless both updates belong to one transaction. A transaction groups related statements so the database can commit them together or roll them back together.
+
+ACID names four transaction goals:
+
+| Property | In plain language | Transfer example |
+| --- | --- | --- |
+| Atomicity | All included changes happen, or none do. | Do not keep the debit if the credit fails. |
+| Consistency | Rules remain true before and after the transaction. | Account balances cannot violate the application's allowed range. |
+| Isolation | Concurrent transactions have controlled interactions. | Two transfers should not overwrite one another's balance updates. |
+| Durability | A committed change survives according to the database's durability configuration. | A successful transfer remains after the application restarts. |
+
+The database can enforce constraints and transactions, but application code still has to choose the right transaction boundary and handle failure.
+
+### Auto-commit first, then take control
+
+In JDBC a new connection is normally in auto-commit mode. Each completed statement is committed as its own transaction. This is convenient for one independent INSERT, but it cannot make two statements an all-or-nothing pair. Turn auto-commit off for a multi-step operation, and explicitly commit or roll back.
+
+~~~java
+boolean previousAutoCommit = connection.getAutoCommit();
+try {
+    connection.setAutoCommit(false);
+    debitAccount(connection, fromId, amount);
+    creditAccount(connection, toId, amount);
+    connection.commit();
+} catch (SQLException failure) {
+    connection.rollback();
+    throw failure;
+} finally {
+    connection.setAutoCommit(previousAutoCommit);
+}
+~~~
+
+This is the shape of the operation, not a complete account-transfer program. A production transfer must validate positive amount, confirm exactly one source and target row, prevent insufficient funds, manage rollback errors, and decide how a retry avoids duplicate effects. The project demonstrates a smaller transaction for course enrollment.
+
+<JavaAdvancedLab chapter={10} id="auto-commit" />
+<JavaAdvancedLab chapter={10} id="transactions" />
+<JavaAdvancedLab chapter={10} id="savepoints" />
+
+### Savepoints
+
+A savepoint marks a position inside a transaction. If part of a larger operation can be discarded while earlier work remains valid, roll back to that marker and continue. Savepoints do not create independently committed mini-transactions; the outer transaction still needs a final commit or rollback.
+
+~~~java
+connection.setAutoCommit(false);
+try {
+    saveStudent(connection); // earlier work to keep if optional work fails
+    Savepoint beforeOptionalWork = connection.setSavepoint("before_optional_work");
+    try {
+        saveOptionalPreferences(connection);
+    } catch (SQLException optionalFailure) {
+        connection.rollback(beforeOptionalWork);
+    }
+    connection.commit();
+} catch (SQLException failure) {
+    connection.rollback();
+    throw failure;
+}
+~~~
+
+The methods here stand for statements using the same connection. A full rollback ends all pending changes; rollback(savepoint) discards only later work. A commit invalidates the transaction's savepoints. Use this only when skipping the optional part is a valid business outcome. Some database failures abort more of the transaction, so test the exact server and failure type before treating every error as recoverable at a savepoint.
+
+### Isolation: the database controls what concurrent work can observe
+
+Consider transaction A reading a value while transaction B changes it. Isolation levels describe how much of B's concurrent work A may observe. Exact behavior, locking and available levels are database-specific. Do not assume that two vendors implement each label with identical performance or edge cases.
+
+| Anomaly | What goes wrong | Small example |
+| --- | --- | --- |
+| Dirty read | A reads a value another transaction has not committed. | A sees a new seat count; B rolls back its enrollment. |
+| Non-repeatable read | A reads one row twice and gets different committed values. | Account balance changes between two reads in A. |
+| Phantom read | Repeating a range query returns a different set of rows. | New enrollments appear in A's repeated query. |
+| Lost update | One writer overwrites another writer's change based on stale data. | Both read 500; each subtracts 100; a later write restores 400 instead of 300. |
+
+READ UNCOMMITTED may allow dirty reads. READ COMMITTED generally prevents dirty reads but repeated reads may change. REPEATABLE READ and SERIALIZABLE offer stronger guarantees with vendor-specific semantics and possible extra locking or retries. MySQL InnoDB's default isolation is REPEATABLE READ, but verify the server/session setting for the deployed application.
+
+<JavaAdvancedLab chapter={10} id="isolation" />
+<JavaAdvancedLab chapter={10} id="lost-update" />
+
+### Locks and deadlocks
+
+The database may lock rows or ranges to coordinate conflicting operations. A lock can make another transaction wait. A deadlock occurs when transactions hold resources the others need, creating a cycle; a database detects the cycle and aborts one transaction so the other can proceed. Application code should handle the failed transaction and, where safe, retry a bounded number of times with backoff. Retrying only the failed transaction is safer than repeating an external side effect such as sending a payment request.
+
+Use conditional updates, constraints and version columns where appropriate instead of reading a value into Java and later writing a stale replacement. Keep transactions short: do not wait on user input or call a slow external API while database locks remain held.
+
+### Isolation in JDBC
+
+Use Connection.setTransactionIsolation with one of the constants exposed by Connection, then check metadata and the database documentation for support. Isolation can often be set per connection or transaction depending on the driver/database. A level that is too weak may admit anomalies; a stronger level may increase waiting, lock conflicts or retries.
+
+For a concurrency-sensitive operation, state the invariant first (for example “a course never has more confirmed enrollments than capacity”), then enforce it through constraints or an atomic conditional update, and verify how the database handles simultaneous requests. An isolation label alone does not prove the business rule.
+
+Official references: [Connection transactions and isolation](https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/Connection.html) and [MySQL InnoDB transaction model](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-model.html).
+
+### Reading a database failure
+
+A SQLException includes a message, a SQLState and a vendor error code. SQLState is a five-character classification; class 23 concerns integrity constraints, while class 08 concerns connection exceptions. The exact state and vendor code depend on the database and driver. Read chained exceptions with getNextException() when a driver supplies more detail, and inspect suppressed exceptions when cleanup also failed.
+
+~~~java
+catch (SQLException failure) {
+    for (SQLException detail = failure; detail != null;
+         detail = detail.getNextException()) {
+        logger.log(Level.WARNING, "Database failure; state={0}, vendorCode={1}",
+            new Object[] {detail.getSQLState(), detail.getErrorCode()});
+    }
+    throw failure;
+}
+~~~
+
+This diagnostic fragment assumes a configured java.util.logging.Logger. An application log can record sanitized technical details; the UI should translate them to an actionable message. A duplicate email is different from an unreachable server. Do not log credentials or blindly expose the driver's full message, because it may include SQL or submitted values. In a transaction, try rollback, keep the original exception if rollback also fails, and stop using a connection whose state is uncertain. The complete EnrollmentService preserves rollback/reset failures as suppressed exceptions.

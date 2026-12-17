@@ -1,0 +1,309 @@
+The String API contains many operations for inspecting, extracting, searching, transforming and comparing text.
+
+Instead of memorizing methods alphabetically, organize them by their purpose.
+
+#### 5.6.1 Inspection methods
+
+Assume:
+
+~~~java
+String s = "Java Programming";
+~~~
+
+| Method | Result | Purpose |
+| --- | --- | --- |
+| `s.length()` | 16 | UTF-16 code-unit count |
+| `s.charAt(0)` | `'J'` | Access a code unit |
+| `s.isEmpty()` | false | Check zero length |
+| `s.isBlank()` | false | Check empty or whitespace-only text |
+| `s.toCharArray()` | char array | Copy text into a mutable array |
+
+Indexing begins at zero.
+
+<SourceFigure src="/assets/java/memory-and-types/page-178-figure-1.webp" description={"J; a; v; a; ␣; P; r; o; 0; 1; 2; 3; 4; 5; 6; 7; g; r; a; m; m; i; n; g; 8; 9; 10; 11; 12; 13; 14; 15"} width={951} height={366} />
+
+Accessing an index outside the valid range produces an index-out-of-bounds exception.
+
+~~~java
+s.charAt(16); // Invalid index
+~~~
+
+#### 5.6.2 Extracting text
+
+~~~java
+String s = "Java Programming";
+
+System.out.println(s.substring(0, 4));
+
+System.out.println(s.substring(5));
+~~~
+
+Output:
+
+~~~text
+Java
+Programming
+~~~
+
+The two-argument substring method uses an inclusive start and exclusive end index.
+
+Result length = endIndex −beginIndex
+
+<JavaCoreLab id="substring" />
+
+### Important substring memory detail
+
+Older Java implementations sometimes represented substrings by sharing a large original backing array.
+
+That could retain a large String's character storage even when only a small substring was needed.
+
+Modern OpenJDK generally creates independent backing storage for proper nonempty substrings, though it may reuse results for special cases such as requesting the entire original String.
+
+#### 5.6.3 Searching within strings
+
+Assume:
+
+~~~java
+String s = "Java is Java";
+~~~
+
+| Method | Output |
+| --- | --- |
+| `s.contains("Java")` | true |
+| `s.startsWith("Java")` | true |
+| `s.endsWith("Java")` | true |
+| `s.indexOf("Java")` | 0 |
+| `s.lastIndexOf("Java")` | 8 |
+| `s.indexOf("Python")` | -1 |
+| `s.indexOf("Java", 1)` | 8 |
+
+A return value of -1 from indexOf() indicates that the requested sequence was not found.
+
+#### 5.6.4 Transforming strings
+
+| Method | Example | Result |
+| --- | --- | --- |
+| `toUpperCase()` | `"java".toUpperCase()` | JAVA |
+| `toLowerCase()` | `"JAVA".toLowerCase()` | java |
+| `replace()` | `"Java".replace('a','o')` | Jovo |
+| `repeat()` | `"Hi".repeat(3)` | HiHiHi |
+| `concat()` | `"Core".concat(" Java")` | Core Java |
+| `trim()` | `"  Java  ".trim()` | Java |
+| `strip()` | `"  Java  ".strip()` | Java |
+| `stripLeading()` | `"  Java  ".stripLeading()` | `"Java  "` |
+| `stripTrailing()` | `"  Java  ".stripTrailing()` | `"  Java"` |
+
+All these operations preserve String immutability.
+
+They return results rather than modifying the receiver. Some methods may return the existing object if no change is required.
+
+### trim() vs strip()
+
+`trim()` removes leading and trailing characters whose code-unit value is at most
+
+U+0020.
+
+`strip()` , introduced in Java 11, uses Java's Unicode-aware whitespace classification.
+
+~~~java
+String s = "\u2003Java\u2003";
+
+System.out.println(s.trim().length());
+
+System.out.println(s.strip().length());
+~~~
+
+Expected output:
+
+~~~text
+6
+4
+~~~
+
+U+2003 is an EM SPACE.
+
+Note that Java's whitespace classification does not include every Unicode space-like character, such as certain non-breaking spaces.
+
+### isEmpty() vs isBlank()
+
+~~~java
+String a = "";
+
+String b = "   ";
+
+System.out.println(a.isEmpty());
+
+System.out.println(b.isEmpty());
+
+System.out.println(b.isBlank());
+~~~
+
+Output:
+
+~~~text
+true
+false
+true
+~~~
+
+This distinction is particularly useful when validating user input.
+
+#### 5.6.5 Case conversion and Locale
+
+Avoid assuming that every language has the same uppercase and lowercase rules.
+
+For application-level identifiers and locale-independent commands, use an explicit locale:
+
+~~~java
+import java.util.Locale;
+
+String command = "LOGIN";
+
+String normalized =
+    command.toLowerCase(Locale.ROOT);
+~~~
+
+This produces `"login"` independently of the machine's default locale.
+
+For user-facing language transformations, select the user's appropriate locale.
+
+#### 5.6.6 Splitting strings
+
+~~~java
+String data = "Amit,101,85";
+
+String[] parts = data.split(",");
+~~~
+
+The array contains:
+
+"Amit,101,85"
+
+<SourceFigure src="/assets/java/memory-and-types/page-182-figure-1.webp" description={"The input Amit,101,85 splits into three fields: Amit, 101 and 85."} width={951} height={260} />
+
+### Important: split() accepts a regular expression
+
+This code does not split a dotted IP address as intended:
+
+~~~java
+String ip = "192.168.1.1";
+String[] parts = ip.split(".");
+~~~
+
+A dot in regular-expression syntax matches almost any single character.
+
+Escape it:
+
+~~~java
+String[] parts = ip.split("\\.");
+~~~
+
+Now the result contains `"192"` , `"168"` , `"1"` and `"1"` .
+
+### Preserving trailing empty values
+
+~~~java
+String s = "A,B,";
+~~~
+
+~~~java
+s.split(",");     // ["A", "B"]
+
+s.split(",", -1); // ["A", "B", ""]
+~~~
+
+The default split behavior discards trailing empty strings.
+
+This is a common data-import bug when a trailing field is deliberately empty.
+
+For proper CSV files containing quoted commas, escaped quotes or multiline values, use a suitable CSV parser rather than splitting blindly on commas.
+
+#### 5.6.7 Joining strings
+
+~~~java
+String result = String.join(
+    "-",
+    "2026",
+    "12",
+    "02"
+);
+
+System.out.println(result);
+~~~
+
+Output:
+
+~~~text
+2026-12-02
+~~~
+
+You can also join a compatible collection of text values:
+
+~~~java
+List<String> names =
+    List.of("Amit", "Neha", "Rahul");
+
+String result = String.join(", ", names);
+~~~
+
+Result:
+
+~~~text
+Amit, Neha, Rahul
+~~~
+
+### Complete String methods program
+
+StringMethodsDemo.java
+
+<Download id="string-methods-demo" />
+
+~~~java filename=StringMethodsDemo.java
+import java.util.Arrays;
+import java.util.Locale;
+
+public class StringMethodsDemo {
+
+    public static void main(String[] args) {
+
+        String text = "  Java Programming  ";
+
+        String cleaned = text.strip();
+
+        System.out.println(cleaned);
+
+        System.out.println(cleaned.length());
+
+        System.out.println(
+            cleaned.substring(0, 4)
+        );
+
+        System.out.println(
+            cleaned.toUpperCase(Locale.ROOT)
+        );
+
+        System.out.println(
+            cleaned.indexOf("Programming")
+        );
+        System.out.println(
+            Arrays.toString(cleaned.split(" "))
+        );
+
+        System.out.println(
+            cleaned.replace("Java", "Core Java")
+        );
+    }
+}
+~~~
+
+Expected output:
+
+~~~text
+Java Programming
+16
+Java
+JAVA PROGRAMMING
+5
+[Java, Programming]
+Core Java Programming
+~~~

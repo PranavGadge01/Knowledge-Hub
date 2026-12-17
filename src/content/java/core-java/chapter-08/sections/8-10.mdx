@@ -1,0 +1,256 @@
+A terminal operation evaluates a stream pipeline to produce a result or perform an applicable action.
+
+#### 8.10.1 forEach() and forEachOrdered()
+
+
+
+```java
+
+ Stream.of("Java", "Spring", "MySQL")
+ .forEach(System.out::println);
+
+```
+
+Sequential output:
+
+Java Spring MySQL
+
+With a parallel stream, forEach() does not guarantee encounter-order execution.
+
+```java
+
+ numbers.parallelStream()
+ .forEach(System.out::println);
+
+```
+
+If encounter order matters, use:
+
+```java
+
+ numbers.parallelStream()
+ .forEachOrdered(System.out::println);
+
+```
+
+Maintaining ordering can reduce some opportunities for parallel execution.
+
+#### 8.10.2 count(), min() and max()
+
+
+
+```java
+
+ long count = Stream.of(10, 20, 30)
+ .count();
+
+```
+
+**Result:**
+
+3
+
+Minimum and maximum:
+
+```java
+Optional<Integer> minimum = Stream.of(10, 20, 30).min(Integer::compare);
+Optional<Integer> maximum = Stream.of(10, 20, 30).max(Integer::compare);
+```
+
+The result is Optional because an empty stream has no minimum or maximum element.
+
+#### 8.10.3 anyMatch(), allMatch() and noneMatch()
+
+
+
+```java
+List<Integer> numbers = Arrays.asList(10, 20, 30);
+boolean a = numbers.stream().anyMatch(n -> n > 25);
+boolean b = numbers.stream().allMatch(n -> n > 0);
+boolean c = numbers.stream().noneMatch(n -> n < 0);
+```
+
+Results: true, true, true.
+
+These are short-circuiting terminal operations. Once their answer is determined, additional elements may not need to be processed.
+
+Important interview question — empty streams
+
+```java
+System.out.println(Stream.empty().anyMatch(x -> true));
+System.out.println(Stream.empty().allMatch(x -> false));
+System.out.println(Stream.empty().noneMatch(x -> true));
+```
+
+**Output:** false, true, true. There is no element satisfying anyMatch(), but there is also no counterexample violating allMatch() or noneMatch().
+
+#### 8.10.4 findFirst() vs findAny()
+
+```java
+Optional<Integer> first = Stream.of(10, 20, 30).findFirst();
+```
+
+**Result:** Optional[10]. findFirst() respects encounter order when one exists.
+
+findAny() is explicitly nondeterministic and may return any available element.
+
+```java
+Optional<Integer> any = numbers.parallelStream().findAny();
+```
+
+It can offer greater flexibility for parallel execution when a particular first element is not required.
+
+#### 8.10.5 reduce() — combine elements into one result
+
+
+
+Reduction combines multiple stream elements using an associative operation.
+
+**Example:**
+
+```java
+
+ int sum = Stream.of(10, 20, 30)
+ .reduce(0, Integer::sum);
+ System.out.println(sum);
+
+```
+
+**Output:**
+
+60
+
+Here:
+
+Identity: 0.
+
+Accumulation operation: addition.
+
+Result: sum of all values.
+
+Conceptually:
+
+```java
+
+ int result = 0;
+ for (int n : numbers) {
+ result = result + n;
+ }
+
+```
+
+The identity must act as a neutral starting value for the applicable operation.
+
+For addition, it is 0. For multiplication, it is 1.
+
+The interactive reduction diagram starts with the selected identity and accumulates the next input value at each step. It can compare addition and multiplication.
+
+| Operation | Identity | Example reduction |
+| --- | ---: | --- |
+| Addition | 0 | reduce(0, Integer::sum) |
+| Multiplication | 1 | reduce(1, (a, b) -> a * b) |
+
+The sequence for the addition demonstration is 2, 3, 4, 5. Its accumulator begins at 0 and combines each value sequentially.
+
+#### 8.10.6 Three forms of reduce()
+
+
+
+Form 1 — Without identity
+
+Optional&lt;Integer&gt; total =
+
+```java
+
+ Stream.of(10, 20, 30)
+ .reduce(Integer::sum);
+
+```
+
+Returns an Optional because the stream could be empty.
+
+Form 2 — With identity
+
+```java
+
+ int total = Stream.of(10, 20, 30)
+ .reduce(0, Integer::sum);
+
+```
+
+An empty stream returns the identity.
+
+Form 3 — Different accumulator result type
+
+```java
+int length = Stream.of("Java", "Spring")
+    .reduce(0,
+        (total, word) -> total + word.length(),
+        Integer::sum);
+```
+
+**Result:**
+
+10
+
+The three arguments are the identity, the accumulator and the combiner.
+
+The combiner combines partial results, particularly during parallel execution.
+
+#### 8.10.7 The associativity requirement
+
+
+
+An operation is associative when regrouping does not change the result: (a ∘ b) ∘ c = a ∘ (b ∘ c).
+
+Integer addition is associative under Java's ordinary int arithmetic.
+
+Subtraction is not.
+
+```java
+
+ (10 - 5) - 2 = 3
+ 10 - (5 - 2) = 7
+
+```
+
+Using subtraction as an unrestricted stream reduction operation violates the associativity requirement. In particular, sequential and parallel results may differ.
+
+Floating-point addition is also not strictly associative because rounding behavior depends on evaluation order.
+
+Incorrect identity example
+
+```java
+
+ int result = numbers.parallelStream()
+ .reduce(10, Integer::sum);
+
+```
+
+10 is not the identity for addition.
+
+Multiple partial reductions may each begin with 10, producing unintended results.
+
+If you want to add 10 once:
+
+```java
+
+ int result = 10 + numbers.parallelStream()
+ .reduce(0, Integer::sum);
+
+```
+
+#### 8.10.8 reduce() vs collect()
+
+| reduce() | collect() |
+| --- | --- |
+| Combines values into an aggregate | Accumulates elements into a result container or structured result |
+| Commonly uses immutable accumulator values | Supports mutable accumulation |
+| Example: sum or maximum; the operation must be suitable for associative reduction | Example: list, map or grouped statistics |
+| Requires suitable associative operations | Requires a correctly designed collector or accumulation strategy |
+
+Avoid using reduce() to repeatedly mutate and return the same shared ArrayList or StringBuilder. Use collect() for mutable reduction.
+
+## Interactive experiment
+
+<JavaNextLab chapter={8} id="reduction" />

@@ -1,0 +1,73 @@
+The Fork/Join framework, introduced in Java 7, is designed especially for tasks that can be divided into smaller independent subtasks.
+
+It is useful for divide-and-conquer algorithms.
+
+Examples include:
+
+Processing large arrays.
+
+Recursive mathematical computation.
+
+Selected sorting algorithms.
+
+Image-processing operations.
+
+Large independent numerical calculations.
+
+#### 9.20.1 Divide and conquer
+
+Suppose we want to calculate the sum of a large array.
+
+Instead of processing the entire array using one task, divide it into smaller regions. For the input `[1, 2, 3, 4, 5, 6, 7, 8]`, the partial sums are:
+
+| Subtask range | Partial sum |
+| --- | ---: |
+| `[1, 2]` | 3 |
+| `[3, 4]` | 7 |
+| `[5, 6]` | 11 |
+| `[7, 8]` | 15 |
+| `[1, 2, 3, 4]` | 10 = 3 + 7 |
+| `[5, 6, 7, 8]` | 26 = 11 + 15 |
+| Entire input | 36 = 10 + 26 |
+
+Fork makes a subtask available for execution; `join()` obtains its completed result so the parent task can combine partial sums.
+
+#### 9.20.2 Important Fork/Join classes
+
+| Class | Purpose |
+| --- | --- |
+| ForkJoinPool | Executor designed for work-stealing task execution |
+| ForkJoinTask | Base abstraction for Fork/Join tasks |
+| RecursiveTask | Recursive computation returning a result |
+| RecursiveAction | Recursive computation without a result |
+
+#### 9.20.3 Complete Fork/Join program
+
+ForkJoinSumDemo.java
+
+**Expected output:**
+
+The `compute()` method checks whether its array segment is small enough to process directly. Otherwise, it divides the segment into left and right portions, calls `left.fork()` to make the left subtask available for execution, computes the right portion directly, and uses `left.join()` to obtain and combine the left result.
+
+The threshold of two elements is intentionally small for demonstration. It would create excessive scheduling overhead for a real large-array workload.
+
+#### 9.20.4 Work stealing
+
+ForkJoinPool uses a work-stealing strategy.
+
+Workers can maintain their own task queues. An idle worker may obtain available work from another worker's queue.
+
+| Worker 1 local queue | Worker 2 |
+| --- | --- |
+| T1 · T2 · T3 | No local work; idle |
+| Continues available work | May steal an available task from Worker 1 |
+
+Conceptual work-stealing behavior.
+
+This can improve utilization when recursive tasks produce uneven workloads. Ordinary ForkJoinPool workloads should avoid unmanaged blocking operations because blocked workers can reduce the pool's ability to execute other tasks.
+
+ForkJoinPool also provides ManagedBlocker for certain situations requiring coordination around blocking operations.
+
+Parallel streams from Chapter 8 commonly use Fork/Join machinery internally. [ForkJoinPool (Java SE 17 &amp; JDK 17)]
+
+<Download id="reconstructed-concurrency" />

@@ -1,0 +1,74 @@
+The java.util.concurrent package provides several high-level synchronization utilities.
+
+These are preferable to manually building every coordination mechanism using wait() and notifyAll().
+
+#### 9.14.1 Semaphore — limit concurrent access
+
+A Semaphore manages a number of permits.
+
+Imagine that a printing shop has two available printers, while six customers submit jobs.
+
+At most two jobs should occupy printer resources at once.
+
+Before using a resource:
+
+After completing the operation: Complete Semaphore program
+
+The order in which jobs print is nondeterministic. However, at most two workers can occupy this protected simulated printing operation simultaneously.
+
+Notice that acquire() is outside the inner try-finally block. If acquisition is interrupted, the worker must not release a permit it never acquired.
+
+A Semaphore has no lock-owner requirement in the same sense as ReentrantLock. Incorrect release() calls can increase the available permit count.
+
+The working permit-accounting lab below tracks available permits and resources in use. It prevents over-release as an educational guardrail; the Semaphore API itself does not track lock ownership and permits incorrect release calls to increase the count. The source's five-job FIFO scheduling illustration is a chosen teaching schedule, not a fairness guarantee of an ordinary non-fair Semaphore.
+
+#### 9.14.2 CountDownLatch — wait for several tasks
+
+A CountDownLatch allows one or more threads to wait until a counter reaches zero.
+
+Suppose a backend service should start only after three startup tasks complete.
+
+Each task signals:
+
+The waiting thread uses:
+
+Once the count reaches zero, waiting threads can proceed.
+
+A CountDownLatch is one-shot. Its count cannot be reset.
+
+Complete example
+
+The three task messages may appear in any order.
+
+The final line appears after all three tasks have decremented the latch.
+
+In a real startup system, a latch reaching zero only proves that signals arrived. It does not prove that every initialization succeeded; errors must be captured separately.
+
+#### 9.14.3 CyclicBarrier — wait for peers
+
+A CyclicBarrier coordinates a fixed number of participating threads.
+
+Each participant calls await() when it reaches a common synchronization point.
+
+When all participants arrive, the barrier trips and they can continue.
+
+Unlike CountDownLatch, a successful CyclicBarrier can be reused across phases.
+
+All three phase-one messages appear before the barrier action and any phase-two message. A timeout or interruption of a waiting participant can break the barrier, causing other participants to fail with BrokenBarrierException.
+
+Use the working coordination lab below to compare a one-shot latch with reusable barrier phases. In a latch scenario, three independent tasks signal completion and the coordinator can continue when the remaining count reaches zero. The actual CountDownLatch API counts signals; it does not track worker identities or ensure that each worker signals exactly once.
+
+| Utility | Main purpose | Reusable? |
+| --- | --- | --- |
+| Semaphore | Limit concurrent resource access | Yes |
+| CountDownLatch | Wait for a fixed number of signals | No |
+| CyclicBarrier | Coordinate participating threads at phase boundaries | Yes |
+| Phaser | Flexible multi-phase coordination with changing registration | Yes |
+| Exchanger | Exchange values between paired threads | Yes |
+| BlockingQueue | Transfer data between producers and consumers | Yes |
+
+## Interactive experiments
+
+<JavaNextLab chapter={9} id="semaphore" />
+
+<JavaNextLab chapter={9} id="latch-barrier" />

@@ -1,0 +1,43 @@
+### Let the key stay stable
+
+A student may change a name, email or department. Its primary key should continue identifying the same student. Do not update an entity’s identifier after it becomes persistent. A nullable wrapper such as `Long` also gives a useful initial state: `null` means that a generated ID has not yet been assigned.
+
+```java
+@Id
+@GeneratedValue(strategy = GenerationType.IDENTITY)
+private Long id;
+```
+
+For MySQL, IDENTITY normally maps to an auto-increment column. Hibernate must obtain the generated key; this can require an INSERT earlier than a learner expects. A sequence allocates identifiers separately from inserting rows and depends on database sequence support. MySQL does not provide native SQL sequences like PostgreSQL does. `AUTO` delegates strategy selection; do not teach it as a universal synonym for IDENTITY. UUID generation provides a different key shape with storage and index tradeoffs.
+
+<JavaAdvancedLab chapter={13} id="identifiers" />
+
+### Map values deliberately
+
+| Java need | Mapping choice | Important detail |
+| --- | --- | --- |
+| Money or exact decimal marks | `BigDecimal`, precision/scale | Binary floating point can round unexpectedly |
+| Calendar birthday | `LocalDate` | No time of day or time zone |
+| Recorded event instant | `Instant` with suitable storage | Agree on database/JDBC time-zone behavior |
+| Course state | `@Enumerated(EnumType.STRING)` | Renaming an enum constant changes stored meaning |
+| Derived display text | `@Transient` | Not a persistent column |
+| Repeated address fields | `@Embeddable` + `@Embedded` | Value belongs to owner; no independent entity ID |
+
+```java
+@Enumerated(EnumType.STRING)
+@Column(nullable = false, length = 20)
+private Status status;
+
+@Embedded
+private Address address;
+```
+
+Ordinal enum storage writes a position such as 0 or 1. Inserting a new enum constant can change the interpretation of old rows. String storage is usually clearer; a stable explicit code may be better for long-lived external data.
+
+An `AttributeConverter<X,Y>` translates a Java value to a supported stored value. For example, a `StudentCode` value object may convert to a normalized String. Converters are useful for domain values, not a replacement for association mapping. Avoid applying a converter and `@Enumerated` to the same attribute; the standard does not define that as a portable combination.
+
+### A first look at inheritance
+
+If Student and Teacher share a Person base, one table with a discriminator (`SINGLE_TABLE`) is simple to query but can contain many nullable subtype columns. `JOINED` stores common fields in a base table and joins subtype tables. `TABLE_PER_CLASS` repeats inherited columns in separate tables. A `@MappedSuperclass` only contributes inherited mappings; it is not itself a queryable entity. Choose this after understanding real query and constraint needs, not just because the Java classes share a parent.
+
+Annotation names describe storage choices. They do not remove the need to plan keys, constraints, lengths, nullability, collation or migration of existing data.

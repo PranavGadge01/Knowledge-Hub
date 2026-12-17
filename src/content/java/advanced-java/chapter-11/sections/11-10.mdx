@@ -1,0 +1,44 @@
+## Who calls each method, and how often?
+
+The container loads the class, constructs the servlet, supplies its configuration and calls init. It must complete initialization successfully before calling service for requests. HttpServlet’s service dispatches to the method callback. Later the container calls destroy when taking a successfully initialized instance out of service in an orderly lifecycle.
+
+<Flow steps={['Load class', 'Construct instance', 'init()', 'service() for requests', 'destroy()']} />
+
+The source says init is called once and requestCount increases on refresh. More precisely, init is called once **per servlet instance**. Redeployment can create a new class loader and instance. A servlet may be created lazily on first use or eagerly through load-on-startup. The source’s sample with no loadOnStartup does not guarantee an init log at server startup.
+
+~~~java
+@WebServlet(value = "/lifecycle", loadOnStartup = 1)
+public class LifecycleServlet extends HttpServlet {
+    private final AtomicLong requests = new AtomicLong();
+
+    @Override
+    public void init() {
+        getServletContext().log("Servlet initialized");
+    }
+
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse res)
+            throws IOException {
+        long count = requests.incrementAndGet();
+        res.setContentType("text/plain;charset=UTF-8");
+        res.getWriter().println("Requests: " + count);
+    }
+
+    @Override
+    public void destroy() {
+        getServletContext().log("Servlet destroyed");
+    }
+}
+~~~
+
+AtomicLong comes from java.util.concurrent.atomic and makes a single counter increment atomic. The source’s plain int requestCount++ is unsafe under concurrent requests. The complete runnable file includes imports. A counter is diagnostic state; it does not establish a user identity or durable count across restarts.
+
+<JavaAdvancedLab chapter={11} id="servlet-lifecycle" />
+
+## Reading the original observations correctly
+
+The source shows requests handled by http-nio-8080-exec-1, -2 and -3, a constant instance hash code, and an init count remaining 1. These are plausible illustrative outputs, not guaranteed exact values. A pooled thread can handle several requests, so the thread name need not change. A hash code is not a globally unique identity proof. The useful observation is that the container ordinarily reuses an instance for the servlet registration and can call it concurrently.
+
+Do not open one JDBC Connection in init and share it across every request. Configure a DataSource/pool and borrow a connection per unit of work. Return it in try-with-resources. The application closes an application-owned pool at shutdown; it must not close a container-owned resource just because it obtained a reference.
+
+**What happens if init fails?** The servlet is not ready to serve. Log the configuration failure and fail initialization rather than leaving partially initialized fields. destroy is not a universal recovery callback for failed construction/initialization, and abrupt JVM termination cannot guarantee cleanup callbacks.

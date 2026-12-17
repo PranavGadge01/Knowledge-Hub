@@ -1,0 +1,121 @@
+Chapter 3 covered access modifiers in detail. Here we will connect them with packages and Java's compilation structure.
+
+#### 4.18.1 Top-level vs nested types
+
+| Type declaration location | Allowed ordinary access modifiers |
+| --- | --- |
+| Top-level class | public or package-private |
+| Member nested class | public, protected, package-private or private |
+| Ordinary local class | No ordinary access modifier |
+| Anonymous class | No named declaration access modifier |
+
+A top-level class cannot be declared private:
+
+~~~java
+private class Student {
+}
+~~~
+
+But a class declared within another class can be private.
+
+~~~java
+public class School {
+
+    private static class InternalHelper {
+    }
+}
+~~~
+
+This helps hide implementation-specific types.
+
+#### 4.18.2 Revisit your original Def1, Def3 and Def4 examples
+
+Your PDF uses the following field declarations:
+
+~~~java
+package p1;
+
+public class Def1 {
+
+    int a = 10;
+
+    protected int b = 20;
+
+    public int c = 30;
+
+    private int d = 40;
+}
+~~~
+
+The key question is which of these fields can be accessed from other packages.
+
+| Context | a | b | c | d |
+| --- | --- | --- | --- | --- |
+| Inside Def1 | Yes | Yes | Yes | Yes |
+| Unrelated class in p1 | Yes | Yes | Yes | No |
+| Unrelated class in p2 | No | No | Yes | No |
+| Subclass in p2, through its own type | No | Yes | Yes | No |
+
+The original folder and class references are preserved from pages 13–15, with the additional protected-reference restriction explained in Chapter 3.
+
+#### 4.18.3 Subpackages are separate packages
+
+Consider:
+
+~~~java
+package com.school;
+~~~
+
+And:
+
+~~~java
+package com.school.service;
+~~~
+
+Although their names share a common prefix, they are separate packages for access- control purposes.
+
+A class in `com.school.service` cannot access a package-private field in `com.school` merely because it is in a subpackage.
+
+#### 4.18.4 How many classes can one Java file contain?
+
+A Java source file may contain multiple top-level classes.
+
+<Download id="main-section-18" />
+
+~~~java filename=Main.java
+class Helper {
+
+}
+
+class Calculator {
+
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        System.out.println("Hello");
+    }
+}
+~~~
+
+Using ordinary file-based `javac` compilation, save this as:
+
+~~~text
+Main.java
+~~~
+
+Compilation generates separate class files:
+
+~~~text
+Main.class
+Helper.class
+Calculator.class
+~~~
+
+The public top-level class name must match the source filename under the normal
+
+`javac` file-based compilation rules.
+
+A helper class can also be launched directly if it is loadable and provides a valid entry point; it does not need to be public merely to possess a `main()` method.

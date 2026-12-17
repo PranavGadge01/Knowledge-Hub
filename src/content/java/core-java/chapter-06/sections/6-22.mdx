@@ -1,0 +1,259 @@
+channels
+
+These APIs provide capabilities beyond ordinary text files.
+
+#### 6.22.1 DataInputStream and DataOutputStream
+
+
+
+Data streams allow primitive values to be written in defined binary representations and read back in the corresponding order.
+
+DataStreamDemo.java
+
+```java
+
+ import java.io.*;
+ import java.nio.file.*;
+ public class DataStreamDemo {
+ public static void main(String[] args)
+ throws IOException {
+ Path file = Path.of("student.dat");
+ try (DataOutputStream output =
+ new DataOutputStream(
+ Files.newOutputStream(file)
+ )) {
+ output.writeInt(101);
+ output.writeDouble(85.5);
+ output.writeBoolean(true);
+ output.writeUTF("Amit");
+ }
+ try (DataInputStream input =
+ new DataInputStream(
+ Files.newInputStream(file)
+ )) {
+ System.out.println(input.readInt());
+ System.out.println(input.readDouble());
+ System.out.println(input.readBoolean());
+ System.out.println(input.readUTF());
+ }
+ }
+ }
+
+```
+
+**Expected output:**
+
+101 85.5 true Amit
+
+int
+
+4 bytes double
+
+8 bytes boolean
+
+1 byte UTF text
+
+Length + bytes Binary file layout
+
+Read using the corresponding sequence and types.
+
+DataOutputStream writes applicable multibyte primitives in big-endian order.
+
+```java
+
+writeUTF() uses Java's modified UTF-8 format with a length prefix, not ordinary raw
+
+```
+
+UTF-8 text.
+
+Reading a binary format using incorrect types or an incorrect order can produce incorrect values or exceptions.
+
+#### 6.22.2 RandomAccessFile
+
+
+
+Most examples so far have read a file sequentially. RandomAccessFile allows the application to move a file pointer to a particular byte offset.
+
+```java
+
+ import java.io.IOException;
+ import java.io.RandomAccessFile;
+ public class RandomAccessDemo {
+ public static void main(String[] args)
+ throws IOException {
+ try (RandomAccessFile file =
+ new RandomAccessFile(
+ "numbers.dat", "rw"
+ )) {
+ file.setLength(0);
+ file.writeInt(10);
+ file.writeInt(20);
+ file.writeInt(30);
+ // Move to second integer
+ file.seek(4);
+ System.out.println(file.readInt());
+ // Replace second integer
+ file.seek(4);
+ file.writeInt(99);
+ file.seek(0);
+ System.out.println(file.readInt());
+ System.out.println(file.readInt());
+ System.out.println(file.readInt());
+ }
+ }
+ }
+
+```
+
+**Output:**
+
+20 10 99 30
+
+Each writeInt() occupies four bytes, so the second integer begins at offset 4.
+
+10 Offset 0
+
+99 Offset 4
+
+30 Offset 8
+
+seek(4)
+
+Use cases include fixed-length binary records, indexed files and applications that require updates at known offsets.
+
+#### 6.22.3 Introduction to NIO channels and buffers
+
+
+
+Java NIO includes channel-based I/O and buffer abstractions.
+
+A FileChannel can transfer data using a ByteBuffer.
+
+ByteBuffer maintains important state:
+
+Property Meaning
+
+Capacity Maximum number of elements in the buffer
+
+Position Index of the next applicable operation
+
+Limit Boundary beyond which operations are not allowed
+
+```java
+
+flip()
+
+```
+
+Sets the limit to the current position and resets position for reading Property Meaning
+
+```java
+
+clear()
+          Prepares the buffer for reuse; does not erase its contents
+compact()
+
+```
+
+Retains unread data while preparing for more writes
+
+Complete FileChannel copy example
+
+```java
+
+ import java.io.IOException;
+ import java.nio.ByteBuffer;
+ import java.nio.channels.FileChannel;
+ import java.nio.file.*;
+ public class ChannelCopyDemo {
+ public static void main(String[] args)
+ throws IOException {
+ try (
+ FileChannel source = FileChannel.open(
+ Path.of("source.bin"),
+
+```
+
+StandardOpenOption.READ
+
+```java
+
+ );
+ FileChannel target = FileChannel.open(
+ Path.of("channel-copy.bin"),
+
+```
+
+StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING, StandardOpenOption.WRITE
+
+```java
+
+ )
+ ) {
+
+```
+
+ByteBuffer buffer =
+
+```java
+
+ ByteBuffer.allocate(8192);
+ while (source.read(buffer) != -1) {
+ buffer.flip();
+ while (buffer.hasRemaining()) {
+ target.write(buffer);
+ }
+ buffer.clear();
+ }
+ }
+ }
+ }
+
+```
+
+The inner while loop handles the possibility of a partial channel write.
+
+Interactive ByteBuffer state explorer
+
+ByteBuffer — capacity 8
+
+—
+
+0 —
+
+1 —
+
+2 —
+
+3 —
+
+4 —
+
+5 —
+
+6 —
+
+7 position
+
+limit
+
+Position 0 Limit 8 Remaining 8
+
+allocate(8)
+
+Ready to receive bytes.
+
+Reset Next operation
+
+Does NIO always mean non-blocking I/O?
+
+No.
+
+FileChannel operations are generally blocking.
+
+NIO includes multiple abstractions, some of which support non-blocking operation, especially selectable network channels. The use of a buffer or channel does not automatically make every I/O operation asynchronous.
+
+## Interactive experiment
+
+<JavaNextLab chapter={6} id="byte-buffer" />

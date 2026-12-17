@@ -1,0 +1,87 @@
+So far, every concurrent task has required us to create and start a Thread manually.
+
+This is useful for understanding the fundamentals.
+
+But imagine a server receiving thousands of requests. Creating a new platform thread for every small task without controlling the total number of threads can consume excessive memory and scheduling resources.
+
+Java 5 introduced the Executor framework as a higher-level abstraction for executing tasks.
+
+#### 9.16.1 Separating task from execution
+
+Instead of directly managing Thread objects, we submit tasks to an executor.
+
+The executor determines how submitted work is executed according to its configuration.
+
+| Element | Role in a typical pool |
+| --- | --- |
+| Task A, Task B, Task C | Work submitted to the executor. |
+| Task queue | Holds pending tasks when workers are busy. |
+| Worker 1, Worker 2, Worker 3 | Execute accepted tasks. |
+
+This is a typical thread-pool executor model. Not every Executor implementation must use a queue or separate worker threads.
+
+The Executor interface also allows an implementation to run a task directly on the calling thread; it does not require a queue or a separate worker thread.
+
+#### 9.16.2 Executor framework hierarchy
+
+The following tables show the type relationships and responsibilities.
+
+| Relationship | Type |
+| --- | --- |
+| Interface extends | `ExecutorService` extends `Executor` |
+| Interface extends | `ScheduledExecutorService` extends `ExecutorService` |
+| Class implements | `AbstractExecutorService` implements `ExecutorService` |
+| Class extends | `ThreadPoolExecutor` extends `AbstractExecutorService` |
+| Class extends | `ForkJoinPool` extends `AbstractExecutorService` |
+| Class extends / implements | `ScheduledThreadPoolExecutor` extends `ThreadPoolExecutor` and implements `ScheduledExecutorService` |
+
+| Type | Responsibility |
+| --- | --- |
+| Executor | Basic task execution abstraction |
+| ExecutorService | Task submission, futures and lifecycle management |
+| ScheduledExecutorService | Delayed and periodic task execution |
+| ThreadPoolExecutor | Configurable platform-thread pool |
+| ScheduledThreadPoolExecutor | Configurable scheduled task pool |
+| ForkJoinPool | Work-stealing task execution |
+| Executors | Factory and utility class |
+
+Executors is a utility class, not the parent interface of ExecutorService.
+
+#### 9.16.3 execute() vs submit()
+
+execute() accepts a Runnable and does not return a Future.
+
+submit() returns a Future that can be used to observe completion, obtain an applicable result or request cancellation.
+
+| `execute()` | `submit()` |
+| --- | --- |
+| Accepts `Runnable` | Accepts `Runnable` or `Callable` |
+| Returns `void` | Returns `Future` |
+| No returned completion handle | Provides a completion handle |
+| Task exceptions may reach uncaught exception handling | Standard submitted tasks capture failures in their `Future` |
+
+An executor can also reject a task at submission time, independently of whether execute() or submit() is used.
+
+#### 9.16.4 Complete ExecutorService example
+
+The PDF export omitted the complete source and output for this example. The visible lesson illustrates that five tasks can be handled by fewer worker threads. Worker names and execution order can vary. A true result from awaitTermination() means that executor termination completed within the specified timeout.
+
+#### 9.16.5 Executor shutdown lifecycle
+
+| Method | Behavior |
+| --- | --- |
+| `shutdown()` | Stops accepting new tasks; previously accepted tasks can finish. |
+| `shutdownNow()` | Attempts to interrupt active tasks and returns tasks that have not started. |
+| `isShutdown()` | Reports whether shutdown has been initiated. |
+| `isTerminated()` | Reports whether termination has completed. |
+| `awaitTermination()` | Waits for termination or the specified timeout. |
+
+shutdownNow() does not guarantee that every running task stops. The tasks must cooperate with interruption or other supported cancellation mechanisms.
+
+A shutdown helper should use a timed termination check to give the application an opportunity to report or escalate a shutdown problem. A timeout does not guarantee that all tasks stopped.
+
+For our Java 17 baseline, use explicit shutdown and lifecycle management. ExecutorService became AutoCloseable in Java 19, enabling the newer try-with- resources style.
+
+[ExecutorService (Java SE 17 &amp; JDK 17); Executor (Java SE 17 &amp; JDK 17)]
+
+<Download id="reconstructed-concurrency" />

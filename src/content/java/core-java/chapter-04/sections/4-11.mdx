@@ -1,0 +1,137 @@
+### What is a garbage collector?
+
+A garbage collector is a concrete JVM memory-management implementation that applies collection algorithms and policies.
+
+Algorithms explain how collection operations work. Collectors determine how these operations are combined and scheduled.
+
+#### 4.11.1 Important performance terminology
+
+| Term | Meaning |
+| --- | --- |
+| Throughput | Amount of application work completed over time |
+| Latency | Time taken to respond to an operation |
+| GC pause | Period during which applicable application execution is paused for collection work |
+| Allocation rate | Rate at which the application creates objects |
+| Live set | Objects that remain reachable |
+| Memory footprint | Memory consumed by the application and runtime |
+| Stop-the-world | Application threads are stopped for a JVM operation |
+| Concurrent GC | Some GC work occurs while application threads continue |
+| Parallel GC | Multiple GC threads perform collection work simultaneously |
+
+Concurrent and parallel do not mean the same thing.
+
+<SourceFigure src="/assets/java/memory-and-types/page-50-figure-1.webp" description={"Serial stop-the-world; Application; GC; Parallel stop-the-world; Application; GC; Mostly concurrent; Application; GC; Conceptual timeline, not measured GC pause durations. Mostly concurrent collectors still have"} width={951} height={524} />
+
+some pause phases.
+
+#### 4.11.2 Serial GC
+
+Serial GC uses a single GC worker for its principal collection work and stops application execution during collection.
+
+~~~bash
+java -XX:+UseSerialGC MyApp
+~~~
+
+Suitable for small applications or environments where a simple collector with limited GC-thread overhead is appropriate.
+
+#### 4.11.3 Parallel GC
+
+Parallel GC uses multiple GC threads to perform collection work during pauses.
+
+~~~bash
+java -XX:+UseParallelGC MyApp
+~~~
+
+It is commonly selected when maximizing throughput is more important than minimizing pause latency.
+
+Examples include batch processing, data transformations and computation-heavy applications.
+
+#### 4.11.4 G1 — Garbage First collector
+
+G1 has been the default collector on typical server-class HotSpot configurations since Java 9.
+
+It divides the heap into regions rather than requiring the young and old generations to occupy fixed contiguous sections.
+
+<SourceFigure src="/assets/java/memory-and-types/page-51-figure-1.webp" description={"Illustrative G1 regions labeled E for Eden, S for Survivor, O for Old, H for Humongous and F for Free."} width={951} height={615} />
+
+H — Humongous
+
+F — Free
+
+G1 can perform concurrent marking, young collections and mixed collections that include selected old regions.
+
+Its region-selection policies consider potential reclamation benefit and expected collection work.
+
+Enable explicitly:
+
+~~~bash
+java -XX:+UseG1GC MyApp
+~~~
+
+Set a pause-time target:
+
+~~~bash
+java -XX:+UseG1GC -XX:MaxGCPauseMillis=200 MyApp
+~~~
+
+The 200 ms value is a tuning goal, not a guaranteed maximum pause duration. For a typical Spring Boot backend, G1 is a reasonable starting point before conducting workload-specific measurements.
+
+#### 4.11.5 ZGC — Z Garbage Collector
+
+ZGC is designed to minimize GC pause latency by performing much of its collection work concurrently.
+
+~~~bash
+java -XX:+UseZGC MyApp
+~~~
+
+ZGC was available as a production collector by Java 15. Our Java 17 baseline uses the earlier non-generational ZGC design; newer JDK versions have introduced generational ZGC.
+
+It can be useful for applications with substantial heaps and strict latency requirements.
+
+#### 4.11.6 Shenandoah GC
+
+Shenandoah also aims to reduce pauses by performing substantial marking and evacuation work concurrently.
+
+~~~bash
+java -XX:+UseShenandoahGC MyApp
+~~~
+
+Its availability depends on the particular OpenJDK distribution and platform.
+
+Do not assume that every JDK installation includes this collector.
+
+#### 4.11.7 Historical and special-purpose collectors
+
+CMS — Concurrent Mark Sweep
+
+CMS was designed to reduce old-generation collection pauses. It was removed in JDK 14 and is not available in Java 17.
+
+Epsilon GC
+
+Epsilon is an experimental no-op collector that allocates memory without reclaiming ordinary heap objects.
+
+It can be useful for controlled performance experiments, but is generally unsuitable for normal long-running applications.
+
+~~~bash
+java -XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC MyApp
+~~~
+
+When its available heap is exhausted, the application cannot continue allocating normally.
+
+### Garbage collector comparison
+
+| Collector | Primary design priority | Java 17 |
+| --- | --- | --- |
+| Serial | Simplicity and limited GC-thread overhead | Available |
+| Parallel | Throughput | Available |
+| G1 | Balance between throughput and pause goals | Available, typical server default |
+| ZGC | Low pause latency | Available on supported configurations |
+| Shenandoa h | Low pause latency | Distribution-dependent |
+| Epsilon | Allocation without reclamation | Experimental, build-dependent |
+| CMS | Historical concurrent collection | Removed |
+
+These collector descriptions follow the Java 17 baseline rather than assuming the latest JDK uses identical implementations. \[Java Platform, Standard Edition HotSpot Virtual Machine Garbage Collection Tuning Guide, Release 17; Available Collectors; Garbage-First (G1) Garbage Collector\]
+
+<JavaCoreLab id="collector" />
+
+Do not choose a collector solely based on popularity or theoretical benchmarks. Measure the application under its actual resource limits and workload.

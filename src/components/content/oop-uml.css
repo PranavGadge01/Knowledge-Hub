@@ -1,0 +1,17 @@
+.oop-uml-group {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .65rem;
+  margin-block: 1rem;
+}
+
+.oop-uml-example {
+  min-width: 0;
+  padding: .65rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  background: var(--surface);
+}
+
+.oop-uml-example .java-oop-graph { margin-block: .2rem 0; }
+.oop-uml-relationships { display: grid; gap: .5rem; margin-block: 1rem; }

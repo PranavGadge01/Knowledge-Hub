@@ -1,0 +1,33 @@
+## Read data in the view without writing Java control flow
+
+A controller places a list in `request.setAttribute("students", students)`. The JSP needs to read it and produce one row per student. **Expression Language**, or EL, reads values and performs small display expressions. **JSTL** supplies tags for ordinary conditions, iteration and URL construction. These help keep the view focused on presentation.
+
+```jsp
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<p>Signed in: <c:out value="${sessionScope.email}" /></p>
+<c:if test="${empty requestScope.students}">
+  <p>No students match this search.</p>
+</c:if>
+<ul>
+  <c:forEach var="student" items="${requestScope.students}" varStatus="loop">
+    <li><c:out value="${loop.count}" />.
+        <c:out value="${student.name}" /></li>
+  </c:forEach>
+</ul>
+```
+
+`${student.name}` commonly resolves the JavaBean getter `getName()` rather than directly reading a private field. A map uses its key. List/array indexing uses brackets. An unqualified attribute name is searched through page → request → session → application; prefer `requestScope` or `sessionScope` when a collision would be confusing. EL implicit maps also include `param`, `paramValues`, `header`, `cookie` and `initParam`. `param.page` is still untrusted string input; parsing and validation belong in the controller.
+
+Useful operators include `empty`, `eq`, `ne`, `gt`, `and`, `or` and the conditional `condition ? a : b`. EL has coercion and null-handling rules, so do not move business calculations into a complex expression merely because it is possible. Format dates/currency deliberately with suitable tags or an already prepared display model, including locale/time-zone decisions.
+
+`c:choose` with `c:when` and `c:otherwise` expresses alternatives. `c:forEach` iterates items, and `varStatus` exposes index/count/first/last. `c:url` and `c:param` build application-aware URLs and encode query values. Plain EL output is not a universal HTML encoder. `c:out` escapes XML-sensitive characters by default and is suitable for ordinary text/quoted attribute output; JavaScript, CSS and URL contexts require their own encoding and validation. Avoid inserting user content into script or style contexts.
+
+<Callout kind="clarification" title="Version choice">
+
+Tomcat 11 provides Servlet 6.1 and Pages 4.0, but it does not automatically provide every JSTL tag library to your WAR. The project pins Jakarta JSTL API 3.0.2 and a compatible implementation 3.0.1 and uses `jakarta.tags.core`. Do not combine legacy javax tag implementations with Jakarta Servlet classes.
+
+</Callout>
+
+<JavaAdvancedLab chapter={12} id="el-jstl" />
+
+This EL/JSTL section is a roadmap-required teaching supplement, verified against Jakarta Pages/Expression Language and Jakarta Tags documentation; it is not attributed to the supplied servlet pages.

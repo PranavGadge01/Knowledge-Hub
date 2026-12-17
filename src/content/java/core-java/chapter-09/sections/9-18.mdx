@@ -1,0 +1,69 @@
+#### 9.18.1 Limitation of Runnable
+
+Runnable declares `void run()` and cannot declare checked exceptions. A `Callable` can return a value and throw checked exceptions, which makes it suitable for result-producing executor tasks.
+
+| Runnable | Callable |
+| --- | --- |
+| Declares `run()` | Declares `call()` |
+| Returns `void` | Returns a value |
+| Cannot declare checked exceptions in `run()` | Can declare checked exceptions |
+| Can be used directly with `Thread` | Commonly submitted to `ExecutorService` |
+| Suitable for action-only tasks | Suitable for result-producing tasks |
+
+#### 9.18.2 Future
+
+A Future represents the outcome of a potentially incomplete computation.
+
+The computation may run independently of the submitting thread.
+
+Call Future.get() to retrieve the result. If the result is not yet available, get() waits. The PDF export omitted the complete source and output for this lesson. A related reconstructed example is described below.
+
+#### 9.18.3 Future methods
+
+| Method | Meaning |
+| --- | --- |
+| `get()` | Waits for and retrieves the result. |
+| `get(time, unit)` | Waits for a result up to the specified timeout. |
+| `isDone()` | Checks whether the computation reached a terminal state. |
+| `cancel(boolean)` | Attempts cancellation. |
+| `isCancelled()` | Checks whether cancellation succeeded. |
+
+`isDone()` can be true after successful completion, exceptional completion or cancellation; it does not prove success.
+
+#### 9.18.4 Future exception handling
+
+Suppose a submitted task fails.
+
+Calling get() throws ExecutionException, whose cause identifies the task failure.
+
+Other important exceptions include:
+
+| Exception | Meaning |
+| --- | --- |
+| `InterruptedException` | The waiting thread was interrupted. |
+| `ExecutionException` | The underlying task failed; inspect its cause. |
+| `TimeoutException` | A timed `get()` did not obtain a result within the timeout. |
+| `CancellationException` | The computation was cancelled. |
+
+A timeout from `get()` does not automatically cancel the task. When cancellation is appropriate, request it explicitly with `cancel(true)`. This requests interruption when the `Future` implementation supports interruption of the executing task; it cannot guarantee immediate termination.
+
+#### 9.18.5 FutureTask
+
+FutureTask implements RunnableFuture, allowing a result-producing task to be both executed as a Runnable and observed through Future methods.
+
+The PDF export omitted the original FutureTask code and its result.
+
+A `FutureTask` can be started directly as a `Thread` task or passed to an executor. `ExecutorService` remains the usual choice for managing application tasks.
+
+#### 9.18.6 Submitting multiple tasks
+
+`ExecutorService` also provides:
+
+| Method | Completion behavior |
+| --- | --- |
+| `invokeAll()` | Returns futures after all tasks finish, subject to timeout behavior. |
+| `invokeAny()` | Returns one successfully completed result and cancels unfinished tasks upon return according to its contract. |
+
+`ExecutorCompletionService` can be used when results should be consumed in completion order rather than submission order. The reconstructed source suite also demonstrates two submitted result-producing tasks and reports their combined value as `Future results: 85`.
+
+<Download id="reconstructed-concurrency" />

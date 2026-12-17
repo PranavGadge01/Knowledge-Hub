@@ -1,0 +1,64 @@
+## 10.8 · Complete Student Management project
+
+The complete Java 17 project is in the examples/student-jdbc folder beside these notes. It includes a Maven build, MySQL schema and seed rows, safe environment configuration, a HikariCP-backed DataSource, Student DAO, validation service, console entry point and an enrollment transaction. The enrollment example uses a conditional seat update and an INSERT in one transaction so competing requests cannot successfully claim the same final seat through this code path.
+
+[Download the complete JDBC Student Management project](/assets/java/advanced-java/chapter-10/student-jdbc.zip)
+
+<JavaAdvancedLab chapter={10} id="student-dashboard" />
+
+### Folder map
+
+~~~text
+student-jdbc/
+  pom.xml
+  schema.sql
+  README.md
+  src/main/java/edu/knowledgehub/jdbc/
+    Database.java
+    Student.java
+    StudentInput.java
+    StudentDao.java
+    JdbcStudentDao.java
+    StudentService.java
+    Department.java
+    DepartmentDao.java
+    JdbcDepartmentDao.java
+    Course.java
+    CourseDao.java
+    JdbcCourseDao.java
+    CatalogService.java
+    EnrollmentService.java
+    FirstJdbcQuery.java
+    Main.java
+  src/test/java/edu/knowledgehub/jdbc/
+    StudentValidationTest.java
+    JdbcIntegrationTest.java
+~~~
+
+The project shows a natural sequence. Database configures a DataSource once. Main owns the command-line flow. StudentService validates inputs and coordinates the use case. JdbcStudentDao owns SQL and maps ResultSet rows. EnrollmentService owns its transaction boundary. This is still a small teaching application; a production application would also need migrations, structured logging, authorization and deployment-specific secret management.
+
+Department and Course are records just like Student. Their DAO interfaces define the catalog operations; JdbcDepartmentDao and JdbcCourseDao implement them with bound values. CatalogService validates names, course codes and capacity before forwarding an operation. Deleting a referenced department or enrolled course fails because foreign keys protect the relationship. Reducing course capacity below seats_taken also fails through the database check constraint. Those failures are useful rules, not a reason to silently remove related records.
+
+FirstJdbcQuery is the beginner entry point: it performs one SELECT using DriverManager without introducing pooling or the DAO yet. The historical source transcription is in the separate sibling examples/source-original folder and is downloaded from section 10.5.
+
+### Setup and run
+
+1. Install Java 17 and Maven 3.9.x. Start MySQL Server 8.4 and create a database user with permission to create or use the java_master_notes database.
+2. From this folder, run schema.sql using a MySQL client. It creates the database, tables and sample departments, students and courses.
+3. Set JDBC_URL to jdbc:mysql://localhost:3306/java_master_notes, JDBC_USER to the database account, and JDBC_PASSWORD to its local password in your shell environment. The values are read by the Java process and are not committed in this project.
+4. Run mvn test to compile and run validation plus isolated H2 JDBC tests. H2 exercises real JDBC calls, constraints and rollback without a server, but does not establish MySQL-specific compatibility. Run mvn package to build the application.
+5. Run mvn exec:java -Dexec.mainClass=edu.knowledgehub.jdbc.Main to open the console menu.
+
+On Windows PowerShell, use $env:JDBC_URL, $env:JDBC_USER and $env:JDBC_PASSWORD before invoking Maven. On macOS/Linux, export the same variable names. Do not paste real credentials into source code, shared terminals or this handbook.
+
+### Follow one request through the code
+
+For the menu option “Add student”, Main collects a name, email and department ID. StudentService rejects blank or malformed values before touching the database. JdbcStudentDao creates a PreparedStatement, binds the three values, executes the INSERT and asks the driver for the generated key. Database constraints reject a duplicate email or missing department even if another caller bypasses the Java validation. The service returns the new Student, and Main prints its database-generated ID.
+
+For the menu option “Enroll student”, EnrollmentService disables auto-commit, increments seats_taken only if the course still has capacity, inserts the student/course pair, and commits. If no seat changed or the pair already exists, the method rolls back and reports a useful outcome. The database's unique primary key on the pair is the final duplicate guard.
+
+### What changed from the source PDF?
+
+The original example hard-codes an employees INSERT and a query. This project uses the same JDBC path but adds the missing schema, Student domain model, all four CRUD actions, name search, department and course reads, enrollment, generated keys, SQL parameters, validation, transaction handling, resource cleanup, connection pooling and an explicit error boundary. The source's useful flow remains visible in sections 10.3–10.5.
+
+After reading the code, run the project once with an invalid department ID, duplicate email and unknown student ID. Observe which errors the Java service catches and which rule the database enforces. Then compare the JDBC path with Chapter 13's future Hibernate version.

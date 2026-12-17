@@ -1,0 +1,47 @@
+<Revision />
+
+### Chapter coverage and quality review
+
+The original notes focused more on JVM internals and object-oriented programming than on basic programming syntax. The Chapter 2 export expands the fundamentals as follows.
+
+| Topic | Source treatment |
+| --- | --- |
+| Primitive and reference data types | Preserved and expanded |
+| Static, local and instance variables | Preserved and technically refined |
+| Wrapper classes | Introduced. See the [Chapter 5 roadmap](/library/java/roadmap#chapter-5). |
+| Java syntax and naming conventions | Expanded |
+| Literals and constants | Added |
+| Casting and numeric promotion | Added |
+| Operators and bitwise arithmetic | Added |
+| Scanner and input validation | Added |
+| Conditions and loops | Added |
+| Arrays and multidimensional arrays | Added |
+| Searching and sorting | Added |
+| Methods, overloading and varargs | Expanded |
+| Pass-by-value | Added with memory diagrams |
+| Recursion | Added |
+| Student result analyzer | Added and tested |
+
+### Technical verification in the source
+
+The export reports that the integrated MarksReport application and selected integer overflow, byte narrowing, floating-point precision, increment, overload resolution and reference mutation examples ran on OpenJDK 21 with Java 17-compatible compilation. Remaining snippets serve as focused examples. The browser experiments simulate the relevant Java behavior.
+
+### Official Java 17 references
+
+- [Java Language Specification](https://docs.oracle.com/javase/specs/jls/se17/html/)
+- [Types, Values, and Variables](https://docs.oracle.com/javase/specs/jls/se17/html/jls-4.html)
+- [Conversions and Contexts](https://docs.oracle.com/javase/specs/jls/se17/html/jls-5.html)
+- [Arrays](https://docs.oracle.com/javase/specs/jls/se17/html/jls-10.html)
+- [Expressions](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html)
+- [Scanner API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Scanner.html)
+
+### Up next
+
+[Chapter 3 — Object-Oriented Programming](/library/java/core-java/object-oriented-programming) covers classes, objects, constructors and constructor chaining, `this`, `super`, `static`, `final`, encapsulation, inheritance, polymorphism, abstract classes, interfaces, dynamic dispatch, composition and aggregation. These topics also support dependency injection, Spring beans, Hibernate entities and framework design.
+
+<figure className="diagram">
+  <img src="/assets/java/chapter-03-oop-preview.webp" alt="Object-oriented Java preview showing a car as a class-and-object example, a lock for encapsulation, a hierarchy for inheritance, and different animals for polymorphism." width="420" height="420" loading="lazy" />
+  <figcaption>Source preview of four object-oriented programming topics.</figcaption>
+</figure>
+
+The [handbook roadmap](/library/java/roadmap) tracks chapter availability.

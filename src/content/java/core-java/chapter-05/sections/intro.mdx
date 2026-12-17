@@ -1,0 +1,66 @@
+<SourceFigure src="/assets/java/memory-and-types/page-155-figure-1.webp" description={"Strings, wrappers and generics provide a foundation for collections, Spring and Hibernate."} width={951} height={663} />
+
+In Chapters 1–4, we learned how Java executes programs, processes primitive values, creates objects, manages memory and organizes classes.
+
+Now we will study three concepts that appear in almost every real-world Java application.
+
+Consider this single statement:
+
+~~~java
+List<Integer> marks = new ArrayList<>();
+~~~
+
+And these operations:
+
+~~~java
+marks.add(85);
+
+String message = "Marks: " + marks.get(0);
+~~~
+
+These few lines involve:
+
+Wrapper classes.
+
+Autoboxing.
+
+Generic type parameters.
+
+Type safety.
+
+String concatenation.
+
+Object references.
+
+Compiler-generated conversions.
+
+By the end of this chapter, you will understand what happens behind each of these operations.
+
+Our learning baseline remains Java 17, with relevant historical differences and HotSpot implementation details explained separately.
+
+### Integration with your original notes
+
+I reopened pages 9–12 of your `Java.BasicAdv.pdf` , which contain your detailed wrapper-class notes, including the original questions about primitive values, objects, memory allocation and the purpose of wrappers.
+
+| Original notes | Treatment in Chapter 5 |
+| --- | --- |
+| Is everything in Java an object? | Explained precisely |
+| `int a = 10` vs `Integer b = 10` | Original example preserved and visualized |
+| Primitive vs wrapper memory | Corrected and expanded |
+| All eight wrapper classes | Preserved |
+| `Integer.parseInt("123")` | Expanded into parsing and validation |
+| `Integer.MAX_VALUE` | Expanded into numeric limits and overflow |
+| `Integer x = 10; int y = x;` | Preserved with compiler and bytecode explanation |
+| `ArrayList<int>` is invalid | Explained through the generic type system |
+| `ArrayList<Integer>` | Connected to autoboxing |
+| Frameworks and wrapper classes | Expanded using DTOs and database entities |
+| Strings | Substantial new material |
+| Generics | Completed from the brief references in your notes |
+
+Your source correctly identifies the central reason wrapper classes exist, but several statements about new object creation, physical memory locations and automatic conversions need refinement. These corrections are identified throughout the chapter rather than silently replacing your original understanding.
+
+### PART I — STRINGS IN JAVA
+
+### Chapter connections
+
+Review [primitive types](/library/java/core-java/java-programming-fundamentals#section-2-3), [methods](/library/java/core-java/java-programming-fundamentals#section-2-12), [immutability](/library/java/core-java/object-oriented-programming#section-3-10), [polymorphism](/library/java/core-java/object-oriented-programming#section-3-15) and [interfaces](/library/java/core-java/object-oriented-programming#section-3-18). Chapter 4 covers the [heap](/library/java/core-java/memory-management-and-class-structure#section-4-4), [class metadata](/library/java/core-java/memory-management-and-class-structure#section-4-5) and [reference strengths](/library/java/core-java/memory-management-and-class-structure#section-4-12). See the roadmap for [exception handling](/library/java/roadmap#chapter-6), [collections](/library/java/roadmap#chapter-7), [lambdas](/library/java/roadmap#chapter-8), [Spring](/library/java/roadmap#spring-framework-and-boot) and [Hibernate](/library/java/roadmap#chapter-13).

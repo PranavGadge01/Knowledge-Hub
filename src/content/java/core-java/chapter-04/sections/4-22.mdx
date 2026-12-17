@@ -1,0 +1,336 @@
+An anonymous class is a class without an explicitly declared name, defined as part of an object creation expression.
+
+It is useful when a specialized implementation is needed at a particular location without defining a separate named class.
+
+#### 4.22.1 Implementing an interface using an anonymous class
+
+Consider:
+
+~~~java
+interface Greeting {
+
+    void greet();
+}
+~~~
+
+Normally, we could create a named implementation:
+
+~~~java
+class EnglishGreeting implements Greeting {
+
+    @Override
+    public void greet() {
+
+        System.out.println("Hello");
+    }
+}
+~~~
+
+Alternatively, we can define the implementation directly.
+
+~~~java
+Greeting greeting = new Greeting() {
+
+    @Override
+    public void greet() {
+
+        System.out.println("Hello");
+    }
+};
+~~~
+
+The Java expression does not instantiate the interface directly. It creates an object of an anonymous class implementing that interface.
+
+### Complete program
+
+<Download id="anonymous-demo" />
+
+~~~java filename=AnonymousDemo.java
+interface Greeting {
+
+    void greet();
+}
+
+public class AnonymousDemo {
+
+    public static void main(String[] args) {
+
+        Greeting greeting = new Greeting() {
+
+            @Override
+            public void greet() {
+
+                System.out.println("Hello Java");
+            }
+        };
+
+        greeting.greet();
+    }
+}
+~~~
+
+Expected output:
+
+~~~text
+Hello Java
+~~~
+
+#### 4.22.2 Extending a class anonymously
+
+Anonymous classes can also extend an applicable non-final class.
+
+<Download id="anonymous-animal" />
+
+~~~java filename=AnonymousAnimal.java
+class Animal {
+
+    void sound() {
+
+        System.out.println("Animal sound");
+    }
+}
+
+public class AnonymousAnimal {
+
+    public static void main(String[] args) {
+
+        Animal animal = new Animal() {
+
+            @Override
+            void sound() {
+
+                System.out.println("Custom sound");
+            }
+        };
+
+        animal.sound();
+    }
+}
+~~~
+
+Expected output:
+
+~~~text
+Custom sound
+~~~
+
+The anonymous object participates in ordinary runtime polymorphism.
+
+#### 4.22.3 Anonymous class constructors
+
+An anonymous class cannot declare an ordinary constructor using a class name because it has no explicit class name.
+
+However, it can invoke an applicable superclass constructor through the creation expression.
+
+~~~java
+class Animal {
+
+    Animal(String name) {
+
+        System.out.println(name);
+    }
+
+    void sound() {
+    }
+}
+~~~
+
+Usage:
+
+~~~java
+Animal animal = new Animal("Dog") {
+
+    {
+        System.out.println("Instance initializer");
+    }
+
+    @Override
+    void sound() {
+
+        System.out.println("Bark");
+    }
+};
+
+animal.sound();
+~~~
+
+Expected output:
+
+~~~text
+Dog
+Instance initializer
+Bark
+~~~
+
+An instance initializer can perform additional initialization within the anonymous class.
+
+#### 4.22.4 Anonymous class vs lambda
+
+Java 8 introduced lambda expressions, which can provide a concise implementation of a functional interface.
+
+Anonymous class:
+
+~~~java
+Runnable task = new Runnable() {
+
+    @Override
+    public void run() {
+
+        System.out.println("Task running");
+    }
+};
+~~~
+
+Lambda equivalent:
+
+~~~java
+Runnable task = () -> {
+
+    System.out.println("Task running");
+};
+~~~
+
+The observable operation in this example is equivalent, but the language and implementation mechanisms are not identical.
+
+| Anonymous class | Lambda |
+| --- | --- |
+| Defines an anonymous class | Provides a functional-interface implementation |
+| Has its own instance `this` | Uses the enclosing lexical meaning of `this` |
+| Can declare additional instance members | Cannot declare a new class body in the same way |
+| Can extend an applicable class | Requires a suitable functional-interface target |
+| More verbose | More concise for small behavior |
+
+Lambdas and their internal implementation will be explored in Chapter 8.
+
+#### 4.22.5 Complete comparison of all four nested-class types
+
+| Feature | Static nested | Member inner | Local | Anonymous |
+| --- | --- | --- | --- | --- |
+| Named class | Yes | Yes | Yes | No explicit name |
+| Declared as class member | Yes | Yes | No | No |
+| Requires enclosing object | No | Yes | Depends on context | Depends on context |
+| Can capture applicable local variables | Not from ordinary method scope | Not from ordinary method scope | Yes | Yes |
+| Can declare explicit constructor | Yes | Yes | Yes | No |
+| Typical use | Internal helper | Behavior tied to an outer object | Method- specific type | One-off implementatio |
+|  |  |  |  | n |
+
+### Complete combined nested-class program
+
+The following example combines all four categories in one runnable program.
+
+NestedLab.java
+
+<Download id="nested-lab" />
+
+~~~java filename=NestedLab.java
+public class NestedLab {
+
+    private int value = 10;
+
+    // Static nested class
+
+    static class Helper {
+
+        int doubleValue(int x) {
+            return x * 2;
+        }
+    }
+
+    // Non-static member inner class
+
+    class Inner {
+
+        int get() {
+
+            return value;
+        }
+    }
+
+    Runnable task(String name) {
+
+        // Local class
+
+        class Local {
+
+            String message() {
+
+                return "Hello " + name;
+            }
+        }
+
+        Local local = new Local();
+
+        // Anonymous class
+
+        return new Runnable() {
+
+            @Override
+            public void run() {
+
+                System.out.println(
+                    local.message()
+                );
+            }
+        };
+    }
+
+    public static void main(String[] args) {
+
+        NestedLab outer = new NestedLab();
+
+        System.out.println(
+            new Helper().doubleValue(5)
+        );
+
+        System.out.println(
+            outer.new Inner().get()
+        );
+
+        outer.task("Amit").run();
+    }
+}
+~~~
+
+Compile and execute:
+
+~~~bash
+javac --release 17 NestedLab.java
+
+java NestedLab
+~~~
+
+Verified output:
+
+~~~text
+10
+10
+Hello Amit
+~~~
+
+### What class files are generated?
+
+I compiled the combined program and inspected the actual output files.
+
+NestedLab.class Outer class
+
+NestedLab$Helper.class Static nested class
+
+NestedLab$Inner.class Member inner class
+
+NestedLab$1Local.class Local class
+
+NestedLab$1.class Anonymous class
+
+The numbering of local and anonymous class binary names follows compiler- generated naming patterns and should not be relied upon as a stable public API.
+
+### Which type should you prefer?
+
+Use a top-level class when it has an independent role across the application.
+
+Use a static nested class when it is tightly related to an outer class but does not need its enclosing instance.
+
+Use a member inner class when the object genuinely needs a relationship with its enclosing instance.
+
+Use a local or anonymous class when a specialized type is only required within a small scope.
+
+Use a lambda for concise functional-interface behavior where it is appropriate.

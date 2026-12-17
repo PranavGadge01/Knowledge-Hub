@@ -1,0 +1,55 @@
+## A directory is not yet a deployable web application
+
+Maven builds a project from declared sources and dependencies. A WAR is a Web Application Archive: a ZIP-format package with the layout a servlet container expects. The complete StudentWeb project uses this structure:
+
+~~~text
+student-web/
+  pom.xml
+  src/main/java/edu/knowledgehub/
+    jdbc/              # Chapter 10 model, DAO and service code
+    web/               # HTTP adapters and HTML rendering
+  src/main/resources/
+    schema.sql
+  src/main/webapp/
+    index.html
+    WEB-INF/web.xml
+  src/test/java/
+~~~
+
+Maven compiles Java into WEB-INF/classes in the WAR. Runtime dependency JARs go into WEB-INF/lib. WEB-INF content is protected from direct client retrieval by the servlet container; a resource there can still be used by server code. A WAR can also contain public HTML, CSS and images outside WEB-INF.
+
+~~~xml
+<packaging>war</packaging>
+<properties>
+  <maven.compiler.release>17</maven.compiler.release>
+</properties>
+<dependencies>
+  <dependency>
+    <groupId>jakarta.servlet</groupId>
+    <artifactId>jakarta.servlet-api</artifactId>
+    <version>6.1.0</version>
+    <scope>provided</scope>
+  </dependency>
+</dependencies>
+~~~
+
+The provided scope means the API is available to compile against but is supplied by Tomcat at runtime. Bundling a conflicting Servlet implementation in WEB-INF/lib is a common deployment error. The full POM also includes Chapter 10’s JDBC driver, connection pool and test dependencies.
+
+## Deploy deliberately
+
+Build with Maven, then copy target/student-app.war into a local Tomcat 11 webapps directory. Start Tomcat using bin/catalina.bat run on Windows or bin/catalina.sh run on Unix-like systems. Running in the foreground makes startup errors visible. Configure database environment variables before starting Tomcat. Visit the deployed application’s /hello endpoint first, then /students.
+
+~~~text
+mvn clean verify
+Tomcat webapps/student-app.war
+http://localhost:8080/student-app/hello
+http://localhost:8080/student-app/students
+~~~
+
+The WAR filename commonly determines /student-app. A configured Context can choose another path. Check startup logs rather than assuming an archive copied successfully is an application started successfully. Stop/redeploy consistently to avoid confusing an old expanded directory with a new archive.
+
+## Tomcat’s directories
+
+The source’s bin directory contains startup/shutdown scripts. conf contains server.xml, default web.xml, context.xml and related configuration. lib contains container libraries. logs contains configured log output. webapps holds applications in a conventional installation. work is used for generated work such as compiled JSP artifacts, and temp holds temporary files. Log filenames differ by launch mode and platform: catalina.out is not a universal Windows file.
+
+CATALINA_HOME identifies the installation; CATALINA_BASE can separate an instance’s configuration and runtime data. Do not edit the bundled Servlet API JAR or place application source in Tomcat lib to fix an application packaging problem.

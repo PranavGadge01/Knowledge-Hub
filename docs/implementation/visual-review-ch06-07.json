@@ -1,0 +1,2947 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-15",
+  "scope": {
+    "chapters": [
+      "java-core-6",
+      "java-core-7"
+    ],
+    "sectionCount": 58,
+    "sourcePdf": "ChatGPT-Structure Java Notes Plan-20261203-2107.pdf",
+    "sourcePages": {
+      "java-core-6": [
+        2,
+        146
+      ],
+      "java-core-7": [
+        147,
+        304
+      ]
+    }
+  },
+  "method": "Reviewed every registered section ID, title, page range and destination against its chapter registry; checked each MDX outline, opening/example content and embedded lab placement against the chapter visual inventory, corrections record and combined source-page audit.",
+  "verification": {
+    "content": "The 58 registry entries and page ranges were cross-checked against their MDX destinations and the chapter visual/correction audits. Specific lab IDs were checked against their host lesson and the Java lab registry.",
+    "build": "npm run build passed after the hierarchy edits: TypeScript and Vite completed; 2,587 modules transformed. Vite emitted the existing advisory that the SearchBox chunk exceeds 500 kB.",
+    "rendered": "Pass in the coordinated Chromium site review. See the site record for coverage and limits.",
+    "behavior": "The site record documents selected browser controls and the limits of behavioral coverage.",
+    "sourceVisuals": "The chapter visual inventories report a prior page-by-page render review of the supplied PDF; this audit relied on those records and did not repeat that render review.",
+    "siteRecord": "docs/implementation/visual-learning-verification.md"
+  },
+  "chapters": [
+    {
+      "id": "java-core-6",
+      "sectionCount": 28,
+      "sections": [
+        {
+          "id": "java-core-6:6-1",
+          "number": "6.1",
+          "title": "Introduction to exceptions",
+          "article": "src/content/java/core-java/chapter-06/sections/6-1.mdx",
+          "sourcePages": [
+            6,
+            8
+          ],
+          "originalConcepts": [
+            "Exception as a thrown object that interrupts normal execution",
+            "Original catch example and robustness observation",
+            "Programming-problem categories",
+            "Integer versus floating-point division"
+          ],
+          "representationDecision": "Use a short control-flow explanation, runnable snippets and a comparison of problem categories.",
+          "transformationsAndRetainedVisuals": "Retains the original Java robustness example and output, the arithmetic-failure snippet, and the corrected explanation of integer division versus floating-point behavior.",
+          "preservedTechnicalDetails": [
+            "ArithmeticException interrupts integer division by zero.",
+            "Floating-point division follows IEEE 754 rules and ordinarily yields Infinity or NaN rather than ArithmeticException.",
+            "Exception handling cannot fix compilation or logical errors."
+          ],
+          "redundancyRemoved": "No instructional content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Exception as a thrown object that interrupts normal execution",
+              "Original catch example and robustness observation",
+              "Programming-problem categories",
+              "Integer versus floating-point division"
+            ],
+            "representationDecision": "Use a short control-flow explanation, runnable snippets and a comparison of problem categories.",
+            "transformation": "Retains the original Java robustness example and output, the arithmetic-failure snippet, and the corrected explanation of integer division versus floating-point behavior.",
+            "visualization": "Use a short control-flow explanation, runnable snippets and a comparison of problem categories.",
+            "preservedTechnicalDetails": [
+              "ArithmeticException interrupts integer division by zero.",
+              "Floating-point division follows IEEE 754 rules and ordinarily yields Infinity or NaN rather than ArithmeticException.",
+              "Exception handling cannot fix compilation or logical errors."
+            ],
+            "redundancyRemoved": "No instructional content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [6, 8] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-6:6-2",
+          "number": "6.2",
+          "title": "Throwable hierarchy",
+          "article": "src/content/java/core-java/chapter-06/sections/6-2.mdx",
+          "sourcePages": [
+            9,
+            11
+          ],
+          "originalConcepts": [
+            "Object/Throwable inheritance",
+            "Exception and Error branches",
+            "Checked and unchecked classification",
+            "Throwable diagnostic information and methods"
+          ],
+          "representationDecision": "Represent inheritance as a nested semantic list with explicit extends labels; use a compact class-purpose table and retain the exception-object code example.",
+          "transformationsAndRetainedVisuals": "Replaced the flattened tree with nested lists; added VirtualMachineError between Error and OutOfMemoryError/StackOverflowError; restored the checked-exception caveat as prose and converted the class-purpose comparison to a Markdown table.",
+          "preservedTechnicalDetails": [
+            "RuntimeException extends Exception and is unchecked; other Exception subclasses are checked.",
+            "Error is a separate unchecked branch under Throwable.",
+            "Throwable carries message, cause, stack-trace and suppressed-exception information.",
+            "The example still demonstrates that catch(Exception) handles IOException and NullPointerException but not OutOfMemoryError."
+          ],
+          "redundancyRemoved": "Removed the malformed code fence and flattened branch labels; no technical explanation or example was removed.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Object/Throwable inheritance",
+              "Exception and Error branches",
+              "Checked and unchecked classification",
+              "Throwable diagnostic information and methods"
+            ],
+            "representationDecision": "Represent inheritance as a nested semantic list with explicit extends labels; use a compact class-purpose table and retain the exception-object code example.",
+            "transformation": "Replaced the flattened tree with nested lists; added VirtualMachineError between Error and OutOfMemoryError/StackOverflowError; restored the checked-exception caveat as prose and converted the class-purpose comparison to a Markdown table.",
+            "visualization": "Represent inheritance as a nested semantic list with explicit extends labels; use a compact class-purpose table and retain the exception-object code example.",
+            "preservedTechnicalDetails": [
+              "RuntimeException extends Exception and is unchecked; other Exception subclasses are checked.",
+              "Error is a separate unchecked branch under Throwable.",
+              "Throwable carries message, cause, stack-trace and suppressed-exception information.",
+              "The example still demonstrates that catch(Exception) handles IOException and NullPointerException but not OutOfMemoryError."
+            ],
+            "redundancyRemoved": "Removed the malformed code fence and flattened branch labels; no technical explanation or example was removed.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [9, 11] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-6:6-3",
+          "number": "6.3",
+          "title": "Checked and unchecked exceptions",
+          "article": "src/content/java/core-java/chapter-06/sections/6-3.mdx",
+          "sourcePages": [
+            12,
+            15
+          ],
+          "originalConcepts": [
+            "Compile-time catch-or-declare rules",
+            "Checked and unchecked exceptions",
+            "Common exception types"
+          ],
+          "representationDecision": "Use a semantic checked/unchecked comparison, a common-exception reference table, complete compile/catch/declare examples and the interactive classifier.",
+          "transformationsAndRetainedVisuals": "Restored complete Files.readString programs for the compile failure, catch solution and throws solution; retained the compiler diagnostic and explanation that declaration does not handle failure. Replaced both flattened comparisons with semantic tables for the category distinction and all common exception types. Kept the integer-division case and working classifier lab. Preserved the original 10 / 0 example; its ordinary statement form compiles and throws ArithmeticException when executed.",
+          "preservedTechnicalDetails": [
+            "The distinction is compiler-enforced handling obligation, not whether an exception occurs at runtime.",
+            "RuntimeException and Error branches are unchecked.",
+            "IOException and NullPointerException examples and the common type list remain present."
+          ],
+          "redundancyRemoved": "Removed extracted static classifier control labels duplicated by the functioning lab. No distinct exception type, code path or caveat was removed.",
+          "reviewStatus": "mdx-parsed-java-release17-verified-build-and-render-pending",
+          "review": {
+            "originalConcepts": [
+              "Compile-time catch-or-declare rules",
+              "Checked and unchecked exceptions",
+              "Common exception types"
+            ],
+            "representationDecision": "Use a semantic checked/unchecked comparison, a common-exception reference table, complete compile/catch/declare examples and the interactive classifier.",
+            "transformation": "Restored complete Files.readString programs for the compile failure, catch solution and throws solution; retained the compiler diagnostic and explanation that declaration does not handle failure. Replaced both flattened comparisons with semantic tables for the category distinction and all common exception types. Kept the integer-division case and working classifier lab. Preserved the original 10 / 0 example; its ordinary statement form compiles and throws ArithmeticException when executed.",
+            "visualization": "Use a semantic checked/unchecked comparison, a common-exception reference table, complete compile/catch/declare examples and the interactive classifier.",
+            "preservedTechnicalDetails": [
+              "The distinction is compiler-enforced handling obligation, not whether an exception occurs at runtime.",
+              "RuntimeException and Error branches are unchecked.",
+              "IOException and NullPointerException examples and the common type list remain present."
+            ],
+            "redundancyRemoved": "Removed extracted static classifier control labels duplicated by the functioning lab. No distinct exception type, code path or caveat was removed.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [12, 15] and the current section MDX. The prior chapter audit recorded mdx-parsed-java-release17-verified-build-and-render-pending; final coordinated checks remain pending. Java 17 compilation was recorded by the prior audit.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-6:6-4",
+          "number": "6.4",
+          "title": "Errors in Java",
+          "article": "src/content/java/core-java/chapter-06/sections/6-4.mdx",
+          "sourcePages": [
+            16,
+            16
+          ],
+          "originalConcepts": [
+            "Error as serious failure",
+            "Common Error subclasses",
+            "Catching versus recovering from Error"
+          ],
+          "representationDecision": "Use a compact taxonomy for common Error subclasses and an explicit do/don't explanation; retain the classifier lab as an exception-classification exercise.",
+          "transformationsAndRetainedVisuals": "Retains the Error examples and exception-classifier lab; converted the Error/name/meaning comparison into a semantic table.",
+          "preservedTechnicalDetails": [
+            "OutOfMemoryError, StackOverflowError, NoClassDefFoundError, ExceptionInInitializerError, AssertionError and LinkageError are distinguished.",
+            "Catching Error is technically possible but does not make the application healthy or guarantee recovery."
+          ],
+          "redundancyRemoved": "No instructional content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Error as serious failure",
+              "Common Error subclasses",
+              "Catching versus recovering from Error"
+            ],
+            "representationDecision": "Use a compact taxonomy for common Error subclasses and an explicit do/don't explanation; retain the classifier lab as an exception-classification exercise.",
+            "transformation": "Retains the Error examples and exception-classifier lab; converted the Error/name/meaning comparison into a semantic table.",
+            "visualization": "Use a compact taxonomy for common Error subclasses and an explicit do/don't explanation; retain the classifier lab as an exception-classification exercise.",
+            "preservedTechnicalDetails": [
+              "OutOfMemoryError, StackOverflowError, NoClassDefFoundError, ExceptionInInitializerError, AssertionError and LinkageError are distinguished.",
+              "Catching Error is technically possible but does not make the application healthy or guarantee recovery."
+            ],
+            "redundancyRemoved": "No instructional content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [16, 16] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-6:6-5",
+          "number": "6.5",
+          "title": "The try-catch mechanism",
+          "article": "src/content/java/core-java/chapter-06/sections/6-5.mdx",
+          "sourcePages": [
+            17,
+            21
+          ],
+          "originalConcepts": [
+            "Normal and exceptional paths",
+            "Non-resuming exception flow",
+            "JVM exception tables and bytecode handler transfer"
+          ],
+          "representationDecision": "Pair a branching execution model with a bytecode walkthrough and a stateful try/catch lab.",
+          "transformationsAndRetainedVisuals": "Retains division examples and outputs, exception-table fields, bytecode evidence, the try-catch-execution lab, and the explanation that exceptions propagate when no handler matches. Reformatted output into separate lines, the execution paths into explicit branches, and exception-table fields into a semantic table.",
+          "preservedTechnicalDetails": [
+            "Statements remaining in the try block are skipped after a throw.",
+            "The JVM matches an exception-table entry and transfers the exception reference to the handler.",
+            "The example is identified as compiled and inspected bytecode."
+          ],
+          "redundancyRemoved": "No instructional content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Normal and exceptional paths",
+              "Non-resuming exception flow",
+              "JVM exception tables and bytecode handler transfer"
+            ],
+            "representationDecision": "Pair a branching execution model with a bytecode walkthrough and a stateful try/catch lab.",
+            "transformation": "Retains division examples and outputs, exception-table fields, bytecode evidence, the try-catch-execution lab, and the explanation that exceptions propagate when no handler matches. Reformatted output into separate lines, the execution paths into explicit branches, and exception-table fields into a semantic table.",
+            "visualization": "Pair a branching execution model with a bytecode walkthrough and a stateful try/catch lab.",
+            "preservedTechnicalDetails": [
+              "Statements remaining in the try block are skipped after a throw.",
+              "The JVM matches an exception-table entry and transfers the exception reference to the handler.",
+              "The example is identified as compiled and inspected bytecode."
+            ],
+            "redundancyRemoved": "No instructional content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [17, 21] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-6:6-6",
+          "number": "6.6",
+          "title": "Multiple catch blocks and multi-catch",
+          "article": "src/content/java/core-java/chapter-06/sections/6-6.mdx",
+          "sourcePages": [
+            22,
+            25
+          ],
+          "originalConcepts": [
+            "Distinct handlers",
+            "Catch ordering by subtype",
+            "Multi-catch restrictions",
+            "Nested try/catch recovery boundaries"
+          ],
+          "representationDecision": "Use runnable code paths and a small subtype-order comparison; avoid a general flowchart because each behavior is best shown through compiler examples.",
+          "transformationsAndRetainedVisuals": "Retains valid and invalid source, output for numeric parse/division cases, nested-handler output, and the catch-order explanation.",
+          "preservedTechnicalDetails": [
+            "Only the first applicable catch executes.",
+            "A subclass catch after its superclass is unreachable.",
+            "Multi-catch alternatives cannot have a subtype/supertype relation, and its parameter is implicitly final."
+          ],
+          "redundancyRemoved": "No instructional content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Distinct handlers",
+              "Catch ordering by subtype",
+              "Multi-catch restrictions",
+              "Nested try/catch recovery boundaries"
+            ],
+            "representationDecision": "Use runnable code paths and a small subtype-order comparison; avoid a general flowchart because each behavior is best shown through compiler examples.",
+            "transformation": "Retains valid and invalid source, output for numeric parse/division cases, nested-handler output, and the catch-order explanation.",
+            "visualization": "Use runnable code paths and a small subtype-order comparison; avoid a general flowchart because each behavior is best shown through compiler examples.",
+            "preservedTechnicalDetails": [
+              "Only the first applicable catch executes.",
+              "A subclass catch after its superclass is unreachable.",
+              "Multi-catch alternatives cannot have a subtype/supertype relation, and its parameter is implicitly final."
+            ],
+            "redundancyRemoved": "No instructional content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [22, 25] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-6:6-7",
+          "number": "6.7",
+          "title": "The finally block",
+          "article": "src/content/java/core-java/chapter-06/sections/6-7.mdx",
+          "sourcePages": [
+            26,
+            29
+          ],
+          "originalConcepts": [
+            "Finally execution under normal and abrupt completion",
+            "Return value evaluation",
+            "Abrupt completion overriding",
+            "Valid try forms and final/finally/finalize distinctions"
+          ],
+          "representationDecision": "Use a condition matrix for when finally runs and paired runnable examples for return behavior.",
+          "transformationsAndRetainedVisuals": "Retains normal and exceptional outputs, the completion matrix, return override examples, valid try forms, and the final/finally/finalize comparison.",
+          "preservedTechnicalDetails": [
+            "finally is not guaranteed after forced JVM termination.",
+            "A return in finally can replace a prior return or suppress a pending exception.",
+            "finalize() is deprecated and not a resource-cleanup mechanism."
+          ],
+          "redundancyRemoved": "No instructional content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Finally execution under normal and abrupt completion",
+              "Return value evaluation",
+              "Abrupt completion overriding",
+              "Valid try forms and final/finally/finalize distinctions"
+            ],
+            "representationDecision": "Use a condition matrix for when finally runs and paired runnable examples for return behavior.",
+            "transformation": "Retains normal and exceptional outputs, the completion matrix, return override examples, valid try forms, and the final/finally/finalize comparison.",
+            "visualization": "Use a condition matrix for when finally runs and paired runnable examples for return behavior.",
+            "preservedTechnicalDetails": [
+              "finally is not guaranteed after forced JVM termination.",
+              "A return in finally can replace a prior return or suppress a pending exception.",
+              "finalize() is deprecated and not a resource-cleanup mechanism."
+            ],
+            "redundancyRemoved": "No instructional content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [26, 29] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-6:6-8",
+          "number": "6.8",
+          "title": "throw vs throws",
+          "article": "src/content/java/core-java/chapter-06/sections/6-8.mdx",
+          "sourcePages": [
+            30,
+            32
+          ],
+          "originalConcepts": [
+            "Throwing an object",
+            "Declaring an exception contract",
+            "Validation",
+            "Delegating recovery to a caller",
+            "Throwing null"
+          ],
+          "representationDecision": "Use a side-by-side keyword comparison with a validation example and a caller-handling example.",
+          "transformationsAndRetainedVisuals": "Retains throw/throws contrast, both runnable examples, the advanced throw-null case, and its resulting NullPointerException; the comparison is currently extracted as plain text.",
+          "preservedTechnicalDetails": [
+            "throw transfers control immediately; throws declares exception types and does not itself throw.",
+            "A caller may choose retry, creation, reporting or termination.",
+            "throw null compiles but fails at runtime with NullPointerException."
+          ],
+          "redundancyRemoved": "No instructional content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Throwing an object",
+              "Declaring an exception contract",
+              "Validation",
+              "Delegating recovery to a caller",
+              "Throwing null"
+            ],
+            "representationDecision": "Use a side-by-side keyword comparison with a validation example and a caller-handling example.",
+            "transformation": "Retains throw/throws contrast, both runnable examples, the advanced throw-null case, and its resulting NullPointerException; the comparison is currently extracted as plain text.",
+            "visualization": "Use a side-by-side keyword comparison with a validation example and a caller-handling example.",
+            "preservedTechnicalDetails": [
+              "throw transfers control immediately; throws declares exception types and does not itself throw.",
+              "A caller may choose retry, creation, reporting or termination.",
+              "throw null compiles but fails at runtime with NullPointerException."
+            ],
+            "redundancyRemoved": "No instructional content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [30, 32] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-6:6-9",
+          "number": "6.9",
+          "title": "Exception propagation and stack unwinding",
+          "article": "src/content/java/core-java/chapter-06/sections/6-9.mdx",
+          "sourcePages": [
+            33,
+            37
+          ],
+          "originalConcepts": [
+            "Propagation up caller frames",
+            "Stack unwinding and finally/resource cleanup",
+            "Exception object and reference",
+            "Stack-trace reading and uncaught handling"
+          ],
+          "representationDecision": "Combine a call-stack sequence, heap/reference explanation, annotated trace and stack-unwinding lab.",
+          "transformationsAndRetainedVisuals": "Retains a complete propagation program and output, the stack-unwinding lab, an exception-reference model and a stack-trace walkthrough; static extracted simulator controls remain beside the actual lab.",
+          "preservedTechnicalDetails": [
+            "Frames are discarded as an exception propagates and the search continues at caller invocation sites.",
+            "Throwable trace data remains inspectable after the throwing frame is gone.",
+            "An uncaught exception terminates its thread but does not necessarily terminate the JVM."
+          ],
+          "redundancyRemoved": "No instructional content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Propagation up caller frames",
+              "Stack unwinding and finally/resource cleanup",
+              "Exception object and reference",
+              "Stack-trace reading and uncaught handling"
+            ],
+            "representationDecision": "Combine a call-stack sequence, heap/reference explanation, annotated trace and stack-unwinding lab.",
+            "transformation": "Retains a complete propagation program and output, the stack-unwinding lab, an exception-reference model and a stack-trace walkthrough; static extracted simulator controls remain beside the actual lab.",
+            "visualization": "Combine a call-stack sequence, heap/reference explanation, annotated trace and stack-unwinding lab.",
+            "preservedTechnicalDetails": [
+              "Frames are discarded as an exception propagates and the search continues at caller invocation sites.",
+              "Throwable trace data remains inspectable after the throwing frame is gone.",
+              "An uncaught exception terminates its thread but does not necessarily terminate the JVM."
+            ],
+            "redundancyRemoved": "No instructional content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [33, 37] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-6:6-10",
+          "number": "6.10",
+          "title": "Custom exceptions and exception chaining",
+          "article": "src/content/java/core-java/chapter-06/sections/6-10.mdx",
+          "sourcePages": [
+            38,
+            43
+          ],
+          "originalConcepts": [
+            "Domain-specific failures",
+            "Checked and unchecked custom exceptions",
+            "Cause-preserving wrapping",
+            "Rethrowing"
+          ],
+          "representationDecision": "Use complete code examples and a choice table for checked/unchecked exception design.",
+          "transformationsAndRetainedVisuals": "Retains checked/unchecked class examples, decision guidance, a cause-chain model, incorrect cause loss, and rethrow guidance.",
+          "preservedTechnicalDetails": [
+            "A custom checked exception inherits Exception behavior and must be declared/handled.",
+            "Wrapping should preserve the original Throwable cause.",
+            "Repeated logging at every layer is discouraged; a layer may add context and rethrow."
+          ],
+          "redundancyRemoved": "No instructional content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Domain-specific failures",
+              "Checked and unchecked custom exceptions",
+              "Cause-preserving wrapping",
+              "Rethrowing"
+            ],
+            "representationDecision": "Use complete code examples and a choice table for checked/unchecked exception design.",
+            "transformation": "Retains checked/unchecked class examples, decision guidance, a cause-chain model, incorrect cause loss, and rethrow guidance.",
+            "visualization": "Use complete code examples and a choice table for checked/unchecked exception design.",
+            "preservedTechnicalDetails": [
+              "A custom checked exception inherits Exception behavior and must be declared/handled.",
+              "Wrapping should preserve the original Throwable cause.",
+              "Repeated logging at every layer is discouraged; a layer may add context and rethrow."
+            ],
+            "redundancyRemoved": "No instructional content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [38, 43] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-6:6-11",
+          "number": "6.11",
+          "title": "Exceptions in method overriding",
+          "article": "src/content/java/core-java/chapter-06/sections/6-11.mdx",
+          "sourcePages": [
+            44,
+            45
+          ],
+          "originalConcepts": [
+            "Checked exception contracts under overriding",
+            "Subtype and broader exception cases",
+            "Caller behavior through a parent reference"
+          ],
+          "representationDecision": "Use valid/invalid override snippets followed by a parent/child exception table.",
+          "transformationsAndRetainedVisuals": "Retains narrower, same and omitted throws cases, invalid broader and unrelated checked exceptions, and the polymorphic parent-reference example.",
+          "preservedTechnicalDetails": [
+            "An override cannot broaden the checked exception contract of the overridden method.",
+            "Unchecked exception declarations are not restricted the same way.",
+            "Constructors are not overridden; overloading is distinct from overriding."
+          ],
+          "redundancyRemoved": "No instructional content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Checked exception contracts under overriding",
+              "Subtype and broader exception cases",
+              "Caller behavior through a parent reference"
+            ],
+            "representationDecision": "Use valid/invalid override snippets followed by a parent/child exception table.",
+            "transformation": "Retains narrower, same and omitted throws cases, invalid broader and unrelated checked exceptions, and the polymorphic parent-reference example.",
+            "visualization": "Use valid/invalid override snippets followed by a parent/child exception table.",
+            "preservedTechnicalDetails": [
+              "An override cannot broaden the checked exception contract of the overridden method.",
+              "Unchecked exception declarations are not restricted the same way.",
+              "Constructors are not overridden; overloading is distinct from overriding."
+            ],
+            "redundancyRemoved": "No instructional content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [44, 45] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-6:6-12",
+          "number": "6.12",
+          "title": "Try-with-resources",
+          "article": "src/content/java/core-java/chapter-06/sections/6-12.mdx",
+          "sourcePages": [
+            46,
+            50
+          ],
+          "originalConcepts": [
+            "Deterministic cleanup",
+            "AutoCloseable and Closeable contracts",
+            "Multiple-resource ordering",
+            "Java 9 effectively final resource variables"
+          ],
+          "representationDecision": "Use an acquire/use/close sequence and a reverse-order resource list with complete runnable examples.",
+          "transformationsAndRetainedVisuals": "Retains traditional try/finally contrast, Java 7 syntax, custom resource, multiple-resource example, and Java 9 form.",
+          "preservedTechnicalDetails": [
+            "Resources close in reverse declaration order.",
+            "Already initialized resources close if a later resource initialization fails.",
+            "AutoCloseable and Closeable differ in their close exception contracts and repeated-close guarantees."
+          ],
+          "redundancyRemoved": "No instructional content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Deterministic cleanup",
+              "AutoCloseable and Closeable contracts",
+              "Multiple-resource ordering",
+              "Java 9 effectively final resource variables"
+            ],
+            "representationDecision": "Use an acquire/use/close sequence and a reverse-order resource list with complete runnable examples.",
+            "transformation": "Retains traditional try/finally contrast, Java 7 syntax, custom resource, multiple-resource example, and Java 9 form.",
+            "visualization": "Use an acquire/use/close sequence and a reverse-order resource list with complete runnable examples.",
+            "preservedTechnicalDetails": [
+              "Resources close in reverse declaration order.",
+              "Already initialized resources close if a later resource initialization fails.",
+              "AutoCloseable and Closeable differ in their close exception contracts and repeated-close guarantees."
+            ],
+            "redundancyRemoved": "No instructional content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [46, 50] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-6:6-13",
+          "number": "6.13",
+          "title": "Suppressed exceptions",
+          "article": "src/content/java/core-java/chapter-06/sections/6-13.mdx",
+          "sourcePages": [
+            51,
+            55
+          ],
+          "originalConcepts": [
+            "Primary processing failure",
+            "Close failures as suppressed exceptions",
+            "Cause versus suppressed",
+            "Conceptual compiler translation"
+          ],
+          "representationDecision": "Show the resource lifecycle as an ordered sequence, compare cause/suppressed fields, and provide an explicitly conceptual translation.",
+          "transformationsAndRetainedVisuals": "Retains verified resource demo/output and the resource-failures lab; static extracted lab-state labels remain in the article.",
+          "preservedTechnicalDetails": [
+            "Resources close in reverse order.",
+            "When the body fails, close failures are suppressed onto the primary exception.",
+            "If the body succeeds, the first close failure may become primary and later close failures suppressed.",
+            "The translation is explicitly incomplete/conceptual and not business-code guidance."
+          ],
+          "redundancyRemoved": "No instructional content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Primary processing failure",
+              "Close failures as suppressed exceptions",
+              "Cause versus suppressed",
+              "Conceptual compiler translation"
+            ],
+            "representationDecision": "Show the resource lifecycle as an ordered sequence, compare cause/suppressed fields, and provide an explicitly conceptual translation.",
+            "transformation": "Retains verified resource demo/output and the resource-failures lab; static extracted lab-state labels remain in the article.",
+            "visualization": "Show the resource lifecycle as an ordered sequence, compare cause/suppressed fields, and provide an explicitly conceptual translation.",
+            "preservedTechnicalDetails": [
+              "Resources close in reverse order.",
+              "When the body fails, close failures are suppressed onto the primary exception.",
+              "If the body succeeds, the first close failure may become primary and later close failures suppressed.",
+              "The translation is explicitly incomplete/conceptual and not business-code guidance."
+            ],
+            "redundancyRemoved": "No instructional content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [51, 55] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-6:6-14",
+          "number": "6.14",
+          "title": "Professional exception-handling practices",
+          "article": "src/content/java/core-java/chapter-06/sections/6-14.mdx",
+          "sourcePages": [
+            56,
+            57
+          ],
+          "originalConcepts": [
+            "Recovery versus report versus propagation",
+            "Logging ownership",
+            "Interrupt handling",
+            "Backend-layer failure translation"
+          ],
+          "representationDecision": "Use a bad-practice/better-practice comparison and a controller/service/repository propagation map.",
+          "transformationsAndRetainedVisuals": "Retains practice comparisons, interrupt-restoration example, backend-layer responsibilities and the boundary between current Java material and later Spring mechanisms.",
+          "preservedTechnicalDetails": [
+            "InterruptedException clears interrupt status for operations such as sleep; restoring the status can preserve cancellation.",
+            "Avoid empty/broad catches, lost causes, repeated logging, swallowed interruption and GC-based cleanup.",
+            "Spring exception advice/transaction behavior is deferred to later material."
+          ],
+          "redundancyRemoved": "No instructional content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Recovery versus report versus propagation",
+              "Logging ownership",
+              "Interrupt handling",
+              "Backend-layer failure translation"
+            ],
+            "representationDecision": "Use a bad-practice/better-practice comparison and a controller/service/repository propagation map.",
+            "transformation": "Retains practice comparisons, interrupt-restoration example, backend-layer responsibilities and the boundary between current Java material and later Spring mechanisms.",
+            "visualization": "Use a bad-practice/better-practice comparison and a controller/service/repository propagation map.",
+            "preservedTechnicalDetails": [
+              "InterruptedException clears interrupt status for operations such as sleep; restoring the status can preserve cancellation.",
+              "Avoid empty/broad catches, lost causes, repeated logging, swallowed interruption and GC-based cleanup.",
+              "Spring exception advice/transaction behavior is deferred to later material."
+            ],
+            "redundancyRemoved": "No instructional content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [56, 57] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-6:6-15",
+          "number": "6.15",
+          "title": "Introduction to files and streams",
+          "article": "src/content/java/core-java/chapter-06/sections/6-15.mdx",
+          "sourcePages": [
+            58,
+            59
+          ],
+          "originalConcepts": [
+            "Volatile memory versus persistent storage",
+            "Input/output",
+            "Stream abstraction"
+          ],
+          "representationDecision": "Use a before/after persistence model and a source-to-destination stream model, supported by a short Java example.",
+          "transformationsAndRetainedVisuals": "Retains the memory-loss motivation and introduces file, byte-stream and character-stream vocabulary; no dedicated lab is embedded.",
+          "preservedTechnicalDetails": [
+            "Ordinary in-memory objects do not persist after application termination.",
+            "Files support storage beyond process lifetime and exchange with other applications.",
+            "Stream direction and byte-versus-character distinction lead into later sections."
+          ],
+          "redundancyRemoved": "No instructional content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Volatile memory versus persistent storage",
+              "Input/output",
+              "Stream abstraction"
+            ],
+            "representationDecision": "Use a before/after persistence model and a source-to-destination stream model, supported by a short Java example.",
+            "transformation": "Retains the memory-loss motivation and introduces file, byte-stream and character-stream vocabulary; no dedicated lab is embedded.",
+            "visualization": "Use a before/after persistence model and a source-to-destination stream model, supported by a short Java example.",
+            "preservedTechnicalDetails": [
+              "Ordinary in-memory objects do not persist after application termination.",
+              "Files support storage beyond process lifetime and exchange with other applications.",
+              "Stream direction and byte-versus-character distinction lead into later sections."
+            ],
+            "redundancyRemoved": "No instructional content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [58, 59] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-6:6-16",
+          "number": "6.16",
+          "title": "The File class",
+          "article": "src/content/java/core-java/chapter-06/sections/6-16.mdx",
+          "sourcePages": [
+            60,
+            63
+          ],
+          "originalConcepts": [
+            "File object versus filesystem entry",
+            "Path metadata and operations",
+            "Legacy API limitations"
+          ],
+          "representationDecision": "Use a Java-object versus filesystem-entry comparison, a semantic method-purpose table and the complete legacy API example.",
+          "transformationsAndRetainedVisuals": "Converted the File-object/filesystem distinction and all File methods to semantic tables; restored LegacyFileDemo as one complete program with first-run and repeat-run output, and retained legacy failure-reporting caveats.",
+          "preservedTechnicalDetails": [
+            "Constructing File does not create or open the target.",
+            "File can represent a directory and is not a byte/text stream.",
+            "Some legacy methods return false without diagnostic detail; modern Files methods may throw informative IOException subtypes."
+          ],
+          "redundancyRemoved": "Removed repeated extraction header and split code/output formatting only; all listed methods, operations and caveats remain.",
+          "reviewStatus": "mdx-parsed-java-release17-verified-build-and-render-pending",
+          "review": {
+            "originalConcepts": [
+              "File object versus filesystem entry",
+              "Path metadata and operations",
+              "Legacy API limitations"
+            ],
+            "representationDecision": "Use a Java-object versus filesystem-entry comparison, a semantic method-purpose table and the complete legacy API example.",
+            "transformation": "Converted the File-object/filesystem distinction and all File methods to semantic tables; restored LegacyFileDemo as one complete program with first-run and repeat-run output, and retained legacy failure-reporting caveats.",
+            "visualization": "Use a Java-object versus filesystem-entry comparison, a semantic method-purpose table and the complete legacy API example.",
+            "preservedTechnicalDetails": [
+              "Constructing File does not create or open the target.",
+              "File can represent a directory and is not a byte/text stream.",
+              "Some legacy methods return false without diagnostic detail; modern Files methods may throw informative IOException subtypes."
+            ],
+            "redundancyRemoved": "Removed repeated extraction header and split code/output formatting only; all listed methods, operations and caveats remain.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [60, 63] and the current section MDX. The prior chapter audit recorded mdx-parsed-java-release17-verified-build-and-render-pending; final coordinated checks remain pending. Java 17 compilation was recorded by the prior audit.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-6:6-17",
+          "number": "6.17",
+          "title": "Path and Files — Modern Java file handling",
+          "article": "src/content/java/core-java/chapter-06/sections/6-17.mdx",
+          "sourcePages": [
+            64,
+            67
+          ],
+          "originalConcepts": [
+            "File/Path/Files responsibilities",
+            "Absolute and relative paths",
+            "Path operations",
+            "Lexical normalization versus real resolution"
+          ],
+          "representationDecision": "Use a File/Path/Files responsibility table, a complete Path method reference, complete portable examples and the working lexical path normalizer.",
+          "transformationsAndRetainedVisuals": "Converted the three-type comparison and all Path method descriptions to semantic tables; restored PathDemo and its output as complete blocks; retained separate Windows, Linux and relative examples. Kept normalize/toRealPath behavior and the real-path lab with its virtual Unix-style limitation.",
+          "preservedTechnicalDetails": [
+            "A relative path resolves against the applicable working directory.",
+            "normalize is lexical and does not access the filesystem.",
+            "toRealPath requires an existing path and ordinarily follows symbolic links; normalization alone is not a security check.",
+            "NIO.2 Path and Files arrived in Java 7; Path.of was added in Java 11, with Paths.get available for Java 7 code."
+          ],
+          "redundancyRemoved": "Removed static path-explorer labels that duplicated the working interactive normalizer. No path example, method or resolution caveat was removed.",
+          "reviewStatus": "mdx-parsed-java-release17-verified-build-and-render-pending",
+          "review": {
+            "originalConcepts": [
+              "File/Path/Files responsibilities",
+              "Absolute and relative paths",
+              "Path operations",
+              "Lexical normalization versus real resolution"
+            ],
+            "representationDecision": "Use a File/Path/Files responsibility table, a complete Path method reference, complete portable examples and the working lexical path normalizer.",
+            "transformation": "Converted the three-type comparison and all Path method descriptions to semantic tables; restored PathDemo and its output as complete blocks; retained separate Windows, Linux and relative examples. Kept normalize/toRealPath behavior and the real-path lab with its virtual Unix-style limitation.",
+            "visualization": "Use a File/Path/Files responsibility table, a complete Path method reference, complete portable examples and the working lexical path normalizer.",
+            "preservedTechnicalDetails": [
+              "A relative path resolves against the applicable working directory.",
+              "normalize is lexical and does not access the filesystem.",
+              "toRealPath requires an existing path and ordinarily follows symbolic links; normalization alone is not a security check.",
+              "NIO.2 Path and Files arrived in Java 7; Path.of was added in Java 11, with Paths.get available for Java 7 code."
+            ],
+            "redundancyRemoved": "Removed static path-explorer labels that duplicated the working interactive normalizer. No path example, method or resolution caveat was removed.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [64, 67] and the current section MDX. The prior chapter audit recorded mdx-parsed-java-release17-verified-build-and-render-pending; final coordinated checks remain pending. Java 17 compilation was recorded by the prior audit.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-6:6-18",
+          "number": "6.18",
+          "title": "File and directory operations",
+          "article": "src/content/java/core-java/chapter-06/sections/6-18.mdx",
+          "sourcePages": [
+            68,
+            73
+          ],
+          "originalConcepts": [
+            "Create/read/write/append",
+            "Copy/move/delete",
+            "Directory listing and traversal"
+          ],
+          "representationDecision": "Show the Files operation catalog and StandardOpenOption choices as semantic tables, the basic file path as a Flow sequence, and consequences in the in-memory file editor.",
+          "transformationsAndRetainedVisuals": "Converted the Files and open-option catalogs into semantic tables. Added a five-step operation flow and restored FileOperationsDemo plus output as complete blocks; restored intact overwrite/append, copy/move and delete examples. Kept directory traversal/resource-closing behavior, option limitations and concurrent-append caveat. Placed the working virtual editor by the options it demonstrates.",
+          "preservedTechnicalDetails": [
+            "Overwrite and append are distinct operations.",
+            "Directory traversal and file operations can fail and must be handled through their APIs.",
+            "The editor does not read or write the host filesystem."
+          ],
+          "redundancyRemoved": "Removed only inert exported editor controls duplicated by the working virtual editor. The distinct overwrite, append, create, delete, and in-memory-only behaviors remain in the lab.",
+          "reviewStatus": "mdx-parsed-java-release17-verified-runtime-output-and-size-build-and-render-pending",
+          "review": {
+            "originalConcepts": [
+              "Create/read/write/append",
+              "Copy/move/delete",
+              "Directory listing and traversal"
+            ],
+            "representationDecision": "Show the Files operation catalog and StandardOpenOption choices as semantic tables, the basic file path as a Flow sequence, and consequences in the in-memory file editor.",
+            "transformation": "Converted the Files and open-option catalogs into semantic tables. Added a five-step operation flow and restored FileOperationsDemo plus output as complete blocks; restored intact overwrite/append, copy/move and delete examples. Kept directory traversal/resource-closing behavior, option limitations and concurrent-append caveat. Placed the working virtual editor by the options it demonstrates.",
+            "visualization": "Show the Files operation catalog and StandardOpenOption choices as semantic tables, the basic file path as a Flow sequence, and consequences in the in-memory file editor.",
+            "preservedTechnicalDetails": [
+              "Overwrite and append are distinct operations.",
+              "Directory traversal and file operations can fail and must be handled through their APIs.",
+              "The editor does not read or write the host filesystem."
+            ],
+            "redundancyRemoved": "Removed only inert exported editor controls duplicated by the working virtual editor. The distinct overwrite, append, create, delete, and in-memory-only behaviors remain in the lab.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [68, 73] and the current section MDX. The prior chapter audit recorded mdx-parsed-java-release17-verified-runtime-output-and-size-build-and-render-pending; final coordinated checks remain pending. Java 17 compilation was recorded by the prior audit. The example runtime output was recorded by the prior audit.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-6:6-19",
+          "number": "6.19",
+          "title": "Byte input and output streams",
+          "article": "src/content/java/core-java/chapter-06/sections/6-19.mdx",
+          "sourcePages": [
+            74,
+            79
+          ],
+          "originalConcepts": [
+            "InputStream/OutputStream APIs",
+            "File streams",
+            "Buffered byte copy",
+            "Memory and EOF behavior"
+          ],
+          "representationDecision": "Use paired InputStream/OutputStream method tables, complete byte-stream examples and a data-flow sequence with the interactive bounded-buffer model.",
+          "transformationsAndRetainedVisuals": "Converted InputStream and OutputStream method inventories to semantic tables. Restored complete ByteWriteDemo and BinaryCopyDemo, preserved the byte-read example and output, and added the source → reusable buffer → destination flow. Kept the read return/EOF rules, UTF-8 warning, short-final-buffer/stale-byte explanation, trusted-path/partial-target caveat and working byte-copy lab.",
+          "preservedTechnicalDetails": [
+            "InputStream.read returns an unsigned byte value or -1 at EOF.",
+            "available is only an estimate of bytes readable without blocking, not a file length or general EOF test.",
+            "The educational model includes the final partial buffer."
+          ],
+          "redundancyRemoved": "Removed inert copied byte-copy controls duplicated by the functioning lab. Distinct simulator limits and the final partial-read case remain explained.",
+          "reviewStatus": "mdx-parsed-java-release17-verified-build-and-render-pending",
+          "review": {
+            "originalConcepts": [
+              "InputStream/OutputStream APIs",
+              "File streams",
+              "Buffered byte copy",
+              "Memory and EOF behavior"
+            ],
+            "representationDecision": "Use paired InputStream/OutputStream method tables, complete byte-stream examples and a data-flow sequence with the interactive bounded-buffer model.",
+            "transformation": "Converted InputStream and OutputStream method inventories to semantic tables. Restored complete ByteWriteDemo and BinaryCopyDemo, preserved the byte-read example and output, and added the source → reusable buffer → destination flow. Kept the read return/EOF rules, UTF-8 warning, short-final-buffer/stale-byte explanation, trusted-path/partial-target caveat and working byte-copy lab.",
+            "visualization": "Use paired InputStream/OutputStream method tables, complete byte-stream examples and a data-flow sequence with the interactive bounded-buffer model.",
+            "preservedTechnicalDetails": [
+              "InputStream.read returns an unsigned byte value or -1 at EOF.",
+              "available is only an estimate of bytes readable without blocking, not a file length or general EOF test.",
+              "The educational model includes the final partial buffer."
+            ],
+            "redundancyRemoved": "Removed inert copied byte-copy controls duplicated by the functioning lab. Distinct simulator limits and the final partial-read case remain explained.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [74, 79] and the current section MDX. The prior chapter audit recorded mdx-parsed-java-release17-verified-build-and-render-pending; final coordinated checks remain pending. Java 17 compilation was recorded by the prior audit.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-6:6-20",
+          "number": "6.20",
+          "title": "Character streams and encoding",
+          "article": "src/content/java/core-java/chapter-06/sections/6-20.mdx",
+          "sourcePages": [
+            80,
+            84
+          ],
+          "originalConcepts": [
+            "Bytes versus characters",
+            "Reader/Writer",
+            "UTF-8 encoding",
+            "Code points and UTF-16 code units"
+          ],
+          "representationDecision": "Use a byte-to-decoder-to-character flow and a concise encoding comparison alongside reader/writer examples.",
+          "transformationsAndRetainedVisuals": "Retains the UTF-8 example, byte/character stream comparisons, file reader/writer examples and explicit encoding guidance; there is no dedicated lab.",
+          "preservedTechnicalDetails": [
+            "The example A😀 uses five UTF-8 bytes and three UTF-16 code units.",
+            "InputStreamReader/OutputStreamWriter bridge bytes and characters.",
+            "Portable file formats should name an encoding such as UTF-8 rather than rely on an implicit default."
+          ],
+          "redundancyRemoved": "No instructional content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Bytes versus characters",
+              "Reader/Writer",
+              "UTF-8 encoding",
+              "Code points and UTF-16 code units"
+            ],
+            "representationDecision": "Use a byte-to-decoder-to-character flow and a concise encoding comparison alongside reader/writer examples.",
+            "transformation": "Retains the UTF-8 example, byte/character stream comparisons, file reader/writer examples and explicit encoding guidance; there is no dedicated lab.",
+            "visualization": "Use a byte-to-decoder-to-character flow and a concise encoding comparison alongside reader/writer examples.",
+            "preservedTechnicalDetails": [
+              "The example A😀 uses five UTF-8 bytes and three UTF-16 code units.",
+              "InputStreamReader/OutputStreamWriter bridge bytes and characters.",
+              "Portable file formats should name an encoding such as UTF-8 rather than rely on an implicit default."
+            ],
+            "redundancyRemoved": "No instructional content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [80, 84] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-6:6-21",
+          "number": "6.21",
+          "title": "Buffered streams, readers and writers",
+          "article": "src/content/java/core-java/chapter-06/sections/6-21.mdx",
+          "sourcePages": [
+            85,
+            91
+          ],
+          "originalConcepts": [
+            "Buffering and reduced call overhead",
+            "Buffered byte/character APIs",
+            "flush versus close",
+            "Scanner versus BufferedReader",
+            "PrintWriter"
+          ],
+          "representationDecision": "Compare unbuffered and buffered data flow, then demonstrate output-buffer state changes interactively.",
+          "transformationsAndRetainedVisuals": "Retains buffer explanations, stream/reader/writer examples and output-buffer lab; extracted static control labels remain in the text.",
+          "preservedTechnicalDetails": [
+            "Buffering groups transfers but does not promise durable-media storage.",
+            "flush pushes pending data to the next layer; close also releases the resource.",
+            "Scanner and BufferedReader have different parsing/convenience trade-offs."
+          ],
+          "redundancyRemoved": "No instructional content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Buffering and reduced call overhead",
+              "Buffered byte/character APIs",
+              "flush versus close",
+              "Scanner versus BufferedReader",
+              "PrintWriter"
+            ],
+            "representationDecision": "Compare unbuffered and buffered data flow, then demonstrate output-buffer state changes interactively.",
+            "transformation": "Retains buffer explanations, stream/reader/writer examples and output-buffer lab; extracted static control labels remain in the text.",
+            "visualization": "Compare unbuffered and buffered data flow, then demonstrate output-buffer state changes interactively.",
+            "preservedTechnicalDetails": [
+              "Buffering groups transfers but does not promise durable-media storage.",
+              "flush pushes pending data to the next layer; close also releases the resource.",
+              "Scanner and BufferedReader have different parsing/convenience trade-offs."
+            ],
+            "redundancyRemoved": "No instructional content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [85, 91] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-6:6-22",
+          "number": "6.22",
+          "title": "Data streams, random access and NIO",
+          "article": "src/content/java/core-java/chapter-06/sections/6-22.mdx",
+          "sourcePages": [
+            92,
+            97
+          ],
+          "originalConcepts": [
+            "Primitive binary data streams",
+            "RandomAccessFile positioning",
+            "NIO channels and ByteBuffer state"
+          ],
+          "representationDecision": "Separate the APIs by purpose and model ByteBuffer position/limit transitions as a stateful sequence.",
+          "transformationsAndRetainedVisuals": "Retains primitive read/write order examples, seek operations, channel/buffer notes and the byte-buffer state lab; static step controls remain in the source text.",
+          "preservedTechnicalDetails": [
+            "DataOutputStream/DataInputStream require matching value order and types.",
+            "RandomAccessFile supports positioned access.",
+            "ByteBuffer state remains subject to position/limit and flip/clear semantics in the lab."
+          ],
+          "redundancyRemoved": "No instructional content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Primitive binary data streams",
+              "RandomAccessFile positioning",
+              "NIO channels and ByteBuffer state"
+            ],
+            "representationDecision": "Separate the APIs by purpose and model ByteBuffer position/limit transitions as a stateful sequence.",
+            "transformation": "Retains primitive read/write order examples, seek operations, channel/buffer notes and the byte-buffer state lab; static step controls remain in the source text.",
+            "visualization": "Separate the APIs by purpose and model ByteBuffer position/limit transitions as a stateful sequence.",
+            "preservedTechnicalDetails": [
+              "DataOutputStream/DataInputStream require matching value order and types.",
+              "RandomAccessFile supports positioned access.",
+              "ByteBuffer state remains subject to position/limit and flip/clear semantics in the lab."
+            ],
+            "redundancyRemoved": "No instructional content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [92, 97] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-6:6-23",
+          "number": "6.23",
+          "title": "Serialization and deserialization",
+          "article": "src/content/java/core-java/chapter-06/sections/6-23.mdx",
+          "sourcePages": [
+            98,
+            103
+          ],
+          "originalConcepts": [
+            "Serializable object state",
+            "transient/static fields",
+            "serialVersionUID",
+            "object graphs",
+            "constructor behavior",
+            "custom hooks and Externalizable",
+            "deserialization security"
+          ],
+          "representationDecision": "Use an object-field table and object-graph model with a complete program and a field-selection lab.",
+          "transformationsAndRetainedVisuals": "Retains runnable round-trip code, transient/default fields, identity/reference explanations, hook comparisons and serialization-fields lab.",
+          "preservedTechnicalDetails": [
+            "Default serialization records eligible non-transient, non-static instance fields.",
+            "Transient fields restore to defaults; static fields belong to class state.",
+            "Serializable class constructors/initializers do not run during ordinary deserialization; superclass initialization follows a separate rule.",
+            "Untrusted serialized data requires an explicit filter/policy."
+          ],
+          "redundancyRemoved": "No instructional content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Serializable object state",
+              "transient/static fields",
+              "serialVersionUID",
+              "object graphs",
+              "constructor behavior",
+              "custom hooks and Externalizable",
+              "deserialization security"
+            ],
+            "representationDecision": "Use an object-field table and object-graph model with a complete program and a field-selection lab.",
+            "transformation": "Retains runnable round-trip code, transient/default fields, identity/reference explanations, hook comparisons and serialization-fields lab.",
+            "visualization": "Use an object-field table and object-graph model with a complete program and a field-selection lab.",
+            "preservedTechnicalDetails": [
+              "Default serialization records eligible non-transient, non-static instance fields.",
+              "Transient fields restore to defaults; static fields belong to class state.",
+              "Serializable class constructors/initializers do not run during ordinary deserialization; superclass initialization follows a separate rule.",
+              "Untrusted serialized data requires an explicit filter/policy."
+            ],
+            "redundancyRemoved": "No instructional content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [98, 103] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-6:6-24",
+          "number": "6.24",
+          "title": "Resource management and secure file handling",
+          "article": "src/content/java/core-java/chapter-06/sections/6-24.mdx",
+          "sourcePages": [
+            104,
+            109
+          ],
+          "originalConcepts": [
+            "Heap objects versus external resources",
+            "File reading strategy",
+            "Check-then-act races",
+            "Path traversal",
+            "Reliable file replacement"
+          ],
+          "representationDecision": "Use a risk/mitigation matrix and a bounded-memory file model with a memory-estimator lab.",
+          "transformationsAndRetainedVisuals": "Retains secure-path explanations, operation guidance, replacement flow, and file-memory estimator; source visual inventory confirms the source memory and security decision material is accounted for.",
+          "preservedTechnicalDetails": [
+            "Garbage collection does not deterministically release OS resources.",
+            "Avoid filesystem check-then-act assumptions.",
+            "User-controlled paths require traversal defenses.",
+            "Atomic move is provider-dependent and fallback behavior is documented."
+          ],
+          "redundancyRemoved": "No instructional content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Heap objects versus external resources",
+              "File reading strategy",
+              "Check-then-act races",
+              "Path traversal",
+              "Reliable file replacement"
+            ],
+            "representationDecision": "Use a risk/mitigation matrix and a bounded-memory file model with a memory-estimator lab.",
+            "transformation": "Retains secure-path explanations, operation guidance, replacement flow, and file-memory estimator; source visual inventory confirms the source memory and security decision material is accounted for.",
+            "visualization": "Use a risk/mitigation matrix and a bounded-memory file model with a memory-estimator lab.",
+            "preservedTechnicalDetails": [
+              "Garbage collection does not deterministically release OS resources.",
+              "Avoid filesystem check-then-act assumptions.",
+              "User-controlled paths require traversal defenses.",
+              "Atomic move is provider-dependent and fallback behavior is documented."
+            ],
+            "redundancyRemoved": "No instructional content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [104, 109] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-6:6-25",
+          "number": "6.25",
+          "title": "Integrated practical project — StudentFileApp",
+          "article": "src/content/java/core-java/chapter-06/sections/6-25.mdx",
+          "sourcePages": [
+            110,
+            121
+          ],
+          "originalConcepts": [
+            "Project structure and execution",
+            "UTF-8 input",
+            "Validation and custom exceptions",
+            "Report publication",
+            "No-valid-record edge case"
+          ],
+          "representationDecision": "Show the input-to-validation-to-report flow, project file tree, complete Java source, and deterministic accessible dashboard.",
+          "transformationsAndRetainedVisuals": "Retains the StudentFileApp project, compile/run commands, walkthrough, verified output, empty-record test and browser-local project lab; the textarea is replaced with an accessible virtual data editor.",
+          "preservedTechnicalDetails": [
+            "The file editor is virtual and does not access the host filesystem.",
+            "Input validation and custom checked failures are retained.",
+            "Atomic publication has a documented replace-existing fallback when unsupported."
+          ],
+          "redundancyRemoved": "No project code or technical details removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Project structure and execution",
+              "UTF-8 input",
+              "Validation and custom exceptions",
+              "Report publication",
+              "No-valid-record edge case"
+            ],
+            "representationDecision": "Show the input-to-validation-to-report flow, project file tree, complete Java source, and deterministic accessible dashboard.",
+            "transformation": "Retains the StudentFileApp project, compile/run commands, walkthrough, verified output, empty-record test and browser-local project lab; the textarea is replaced with an accessible virtual data editor.",
+            "visualization": "Show the input-to-validation-to-report flow, project file tree, complete Java source, and deterministic accessible dashboard.",
+            "preservedTechnicalDetails": [
+              "The file editor is virtual and does not access the host filesystem.",
+              "Input validation and custom checked failures are retained.",
+              "Atomic publication has a documented replace-existing fallback when unsupported."
+            ],
+            "redundancyRemoved": "No project code or technical details removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [110, 121] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-6:6-26",
+          "number": "6.26",
+          "title": "Chapter revision and interview preparation",
+          "article": "src/content/java/core-java/chapter-06/sections/6-26.mdx",
+          "sourcePages": [
+            122,
+            127
+          ],
+          "originalConcepts": [
+            "Exception/file-handling mental model",
+            "Quick reference and interview prompts"
+          ],
+          "representationDecision": "Use linked revision maps and concise reference tables with answers available in the practice experience.",
+          "transformationsAndRetainedVisuals": "Retains mental maps, summary matrices and 47 interview questions as a separate revision resource.",
+          "preservedTechnicalDetails": [
+            "Throwable branches, checked/unchecked rules, propagation, resource cleanup, streams and filesystem APIs remain represented.",
+            "Reconstructed answers are not attributed to hidden source-PDF answers."
+          ],
+          "redundancyRemoved": "No assessment or revision content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Exception/file-handling mental model",
+              "Quick reference and interview prompts"
+            ],
+            "representationDecision": "Use linked revision maps and concise reference tables with answers available in the practice experience.",
+            "transformation": "Retains mental maps, summary matrices and 47 interview questions as a separate revision resource.",
+            "visualization": "Use linked revision maps and concise reference tables with answers available in the practice experience.",
+            "preservedTechnicalDetails": [
+              "Throwable branches, checked/unchecked rules, propagation, resource cleanup, streams and filesystem APIs remain represented.",
+              "Reconstructed answers are not attributed to hidden source-PDF answers."
+            ],
+            "redundancyRemoved": "No assessment or revision content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [122, 127] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-6:6-27",
+          "number": "6.27",
+          "title": "Predict-the-output challenges and MCQs",
+          "article": "src/content/java/core-java/chapter-06/sections/6-27.mdx",
+          "sourcePages": [
+            128,
+            138
+          ],
+          "originalConcepts": [
+            "Output prediction",
+            "Exception semantics",
+            "File/I/O cases",
+            "MCQ assessment"
+          ],
+          "representationDecision": "Keep each prompt as an independent code challenge with a revealable answer and MCQ rationale.",
+          "transformationsAndRetainedVisuals": "Retains 18 output challenges and 25 MCQs in practice mode; answer reveals are reconstructed from visible snippets and Java 17 rules.",
+          "preservedTechnicalDetails": [
+            "Challenge snippets remain independent and state their import/class assumptions.",
+            "Stable assessment IDs and browser-local progress remain outside the lesson text."
+          ],
+          "redundancyRemoved": "No assessment content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Output prediction",
+              "Exception semantics",
+              "File/I/O cases",
+              "MCQ assessment"
+            ],
+            "representationDecision": "Keep each prompt as an independent code challenge with a revealable answer and MCQ rationale.",
+            "transformation": "Retains 18 output challenges and 25 MCQs in practice mode; answer reveals are reconstructed from visible snippets and Java 17 rules.",
+            "visualization": "Keep each prompt as an independent code challenge with a revealable answer and MCQ rationale.",
+            "preservedTechnicalDetails": [
+              "Challenge snippets remain independent and state their import/class assumptions.",
+              "Stable assessment IDs and browser-local progress remain outside the lesson text."
+            ],
+            "redundancyRemoved": "No assessment content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [128, 138] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-6:6-28",
+          "number": "6.28",
+          "title": "Practical coding assignments",
+          "article": "src/content/java/core-java/chapter-06/sections/6-28.mdx",
+          "sourcePages": [
+            139,
+            146
+          ],
+          "originalConcepts": [
+            "Exception practice",
+            "File and stream assignments",
+            "Project integration and progress tracking"
+          ],
+          "representationDecision": "Group assignments by increasing level with independent completion tracking.",
+          "transformationsAndRetainedVisuals": "Retains the 32 assignments, level groupings and lab tracker; assignment state uses stable browser-local IDs.",
+          "preservedTechnicalDetails": [
+            "Exercise requirements and difficulty progression remain available.",
+            "Progress is tracked independently from technical lesson content."
+          ],
+          "redundancyRemoved": "No assignment requirements removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Exception practice",
+              "File and stream assignments",
+              "Project integration and progress tracking"
+            ],
+            "representationDecision": "Group assignments by increasing level with independent completion tracking.",
+            "transformation": "Retains the 32 assignments, level groupings and lab tracker; assignment state uses stable browser-local IDs.",
+            "visualization": "Group assignments by increasing level with independent completion tracking.",
+            "preservedTechnicalDetails": [
+              "Exercise requirements and difficulty progression remain available.",
+              "Progress is tracked independently from technical lesson content."
+            ],
+            "redundancyRemoved": "No assignment requirements removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [139, 146] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "java-core-7",
+      "sectionCount": 30,
+      "sections": [
+        {
+          "id": "java-core-7:7-1",
+          "number": "7.1",
+          "title": "Why do we need collections?",
+          "article": "src/content/java/core-java/chapter-07/sections/7-1.mdx",
+          "sourcePages": [
+            151,
+            153
+          ],
+          "originalConcepts": [
+            "Fixed-length arrays",
+            "Resizable collections",
+            "Primitive/reference types and wrappers",
+            "Arrays versus collection trade-offs"
+          ],
+          "representationDecision": "Use an array-capacity comparison, code example and feature matrix.",
+          "transformationsAndRetainedVisuals": "Retains array overflow scenario, ArrayList replacement, before/after capacity model and comparison of size, primitive storage, type safety, duplicates and overhead.",
+          "preservedTechnicalDetails": [
+            "An array object cannot expand in place; accommodating more values requires another array and copy.",
+            "Collections may be fixed-size, mutable, unmodifiable or implementation-specific.",
+            "Generic collections store references, with autoboxing for primitive wrapper values."
+          ],
+          "redundancyRemoved": "No instructional content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Fixed-length arrays",
+              "Resizable collections",
+              "Primitive/reference types and wrappers",
+              "Arrays versus collection trade-offs"
+            ],
+            "representationDecision": "Use an array-capacity comparison, code example and feature matrix.",
+            "transformation": "Retains array overflow scenario, ArrayList replacement, before/after capacity model and comparison of size, primitive storage, type safety, duplicates and overhead.",
+            "visualization": "Use an array-capacity comparison, code example and feature matrix.",
+            "preservedTechnicalDetails": [
+              "An array object cannot expand in place; accommodating more values requires another array and copy.",
+              "Collections may be fixed-size, mutable, unmodifiable or implementation-specific.",
+              "Generic collections store references, with autoboxing for primitive wrapper values."
+            ],
+            "redundancyRemoved": "No instructional content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [151, 153] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-7:7-2",
+          "number": "7.2",
+          "title": "Collections Framework hierarchy",
+          "article": "src/content/java/core-java/chapter-07/sections/7-2.mdx",
+          "sourcePages": [
+            154,
+            157
+          ],
+          "originalConcepts": [
+            "Iterable/Collection/List/Set/Queue relationships",
+            "Separate Map hierarchy",
+            "Interface extension versus class implementation/inheritance",
+            "Concurrent types"
+          ],
+          "representationDecision": "Use nested semantic lists with explicit extends/implements labels; keep Map separate and disclose selected types and omitted helpers.",
+          "transformationsAndRetainedVisuals": "Replaced the flattened type cloud with nested hierarchies. Shows LinkedList under both List and Deque, Stack under Vector, linked collection subclasses, navigable interfaces and a separate Map branch.",
+          "preservedTechnicalDetails": [
+            "Map is in the framework but not a subtype of Collection.",
+            "LinkedList participates in both List and Deque.",
+            "ConcurrentHashMap, BlockingQueue and CopyOnWriteArrayList are retained with class/interface roles clarified.",
+            "Abstract helper classes and intermediate hierarchy types are explicitly noted as omitted where relevant."
+          ],
+          "redundancyRemoved": "Removed flattened repeated type labels; no listed type or source citation removed.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Iterable/Collection/List/Set/Queue relationships",
+              "Separate Map hierarchy",
+              "Interface extension versus class implementation/inheritance",
+              "Concurrent types"
+            ],
+            "representationDecision": "Use nested semantic lists with explicit extends/implements labels; keep Map separate and disclose selected types and omitted helpers.",
+            "transformation": "Replaced the flattened type cloud with nested hierarchies. Shows LinkedList under both List and Deque, Stack under Vector, linked collection subclasses, navigable interfaces and a separate Map branch.",
+            "visualization": "Use nested semantic lists with explicit extends/implements labels; keep Map separate and disclose selected types and omitted helpers.",
+            "preservedTechnicalDetails": [
+              "Map is in the framework but not a subtype of Collection.",
+              "LinkedList participates in both List and Deque.",
+              "ConcurrentHashMap, BlockingQueue and CopyOnWriteArrayList are retained with class/interface roles clarified.",
+              "Abstract helper classes and intermediate hierarchy types are explicitly noted as omitted where relevant."
+            ],
+            "redundancyRemoved": "Removed flattened repeated type labels; no listed type or source citation removed.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [154, 157] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-7:7-3",
+          "number": "7.3",
+          "title": "Common collection operations",
+          "article": "src/content/java/core-java/chapter-07/sections/7-3.mdx",
+          "sourcePages": [
+            158,
+            159
+          ],
+          "originalConcepts": [
+            "Core Collection operations",
+            "Interface-level programming",
+            "Selection by workload"
+          ],
+          "representationDecision": "Use a method-purpose reference table and collection-selector experiment.",
+          "transformationsAndRetainedVisuals": "Retains operation examples and the browser selector that compares workload needs and implementation trade-offs.",
+          "preservedTechnicalDetails": [
+            "Unsupported operations can throw UnsupportedOperationException.",
+            "Choosing Collection versus a specialized interface controls which operations are available.",
+            "The selector is educational advice, not a benchmark."
+          ],
+          "redundancyRemoved": "No instructional content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Core Collection operations",
+              "Interface-level programming",
+              "Selection by workload"
+            ],
+            "representationDecision": "Use a method-purpose reference table and collection-selector experiment.",
+            "transformation": "Retains operation examples and the browser selector that compares workload needs and implementation trade-offs.",
+            "visualization": "Use a method-purpose reference table and collection-selector experiment.",
+            "preservedTechnicalDetails": [
+              "Unsupported operations can throw UnsupportedOperationException.",
+              "Choosing Collection versus a specialized interface controls which operations are available.",
+              "The selector is educational advice, not a benchmark."
+            ],
+            "redundancyRemoved": "No instructional content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [158, 159] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-7:7-4",
+          "number": "7.4",
+          "title": "List in Java",
+          "article": "src/content/java/core-java/chapter-07/sections/7-4.mdx",
+          "sourcePages": [
+            160,
+            161
+          ],
+          "originalConcepts": [
+            "Positional access",
+            "Encounter order",
+            "Duplicates",
+            "List-specific operations"
+          ],
+          "representationDecision": "Use an indexed sequence model with method reference and complete example.",
+          "transformationsAndRetainedVisuals": "Retains List behavior explanation, indexed code, duplicate/order examples and List-specific method reference.",
+          "preservedTechnicalDetails": [
+            "List preserves sequence order and supports duplicate elements.",
+            "Sublist operations and positional methods use index boundaries and implementation capabilities."
+          ],
+          "redundancyRemoved": "No instructional content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Positional access",
+              "Encounter order",
+              "Duplicates",
+              "List-specific operations"
+            ],
+            "representationDecision": "Use an indexed sequence model with method reference and complete example.",
+            "transformation": "Retains List behavior explanation, indexed code, duplicate/order examples and List-specific method reference.",
+            "visualization": "Use an indexed sequence model with method reference and complete example.",
+            "preservedTechnicalDetails": [
+              "List preserves sequence order and supports duplicate elements.",
+              "Sublist operations and positional methods use index boundaries and implementation capabilities."
+            ],
+            "redundancyRemoved": "No instructional content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [160, 161] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-7:7-5",
+          "number": "7.5",
+          "title": "ArrayList — complete internal working",
+          "article": "src/content/java/core-java/chapter-07/sections/7-5.mdx",
+          "sourcePages": [
+            162,
+            168
+          ],
+          "originalConcepts": [
+            "Backing array",
+            "Size versus capacity",
+            "Lazy allocation/growth",
+            "Amortized append",
+            "Middle shifts",
+            "remove overloads"
+          ],
+          "representationDecision": "Use a backing-array growth sequence, code excerpts and separate capacity/shift experiments.",
+          "transformationsAndRetainedVisuals": "Retains simplified OpenJDK implementation, capacity-growth model, copied-reference and index-shift labs, and remove overload example.",
+          "preservedTechnicalDetails": [
+            "Capacity growth is implementation-specific; List guarantees amortized constant-time append rather than a fixed growth factor.",
+            "The lab labels its capacity curve as an OpenJDK 17 model.",
+            "Middle insertion/removal shifts references; remove(int) and remove(Object) differ."
+          ],
+          "redundancyRemoved": "No instructional content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Backing array",
+              "Size versus capacity",
+              "Lazy allocation/growth",
+              "Amortized append",
+              "Middle shifts",
+              "remove overloads"
+            ],
+            "representationDecision": "Use a backing-array growth sequence, code excerpts and separate capacity/shift experiments.",
+            "transformation": "Retains simplified OpenJDK implementation, capacity-growth model, copied-reference and index-shift labs, and remove overload example.",
+            "visualization": "Use a backing-array growth sequence, code excerpts and separate capacity/shift experiments.",
+            "preservedTechnicalDetails": [
+              "Capacity growth is implementation-specific; List guarantees amortized constant-time append rather than a fixed growth factor.",
+              "The lab labels its capacity curve as an OpenJDK 17 model.",
+              "Middle insertion/removal shifts references; remove(int) and remove(Object) differ."
+            ],
+            "redundancyRemoved": "No instructional content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [162, 168] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-7:7-6",
+          "number": "7.6",
+          "title": "LinkedList — internal working",
+          "article": "src/content/java/core-java/chapter-07/sections/7-6.mdx",
+          "sourcePages": [
+            169,
+            172
+          ],
+          "originalConcepts": [
+            "Doubly linked nodes",
+            "Insertion and unlinking",
+            "Traversal cost",
+            "ArrayList comparison"
+          ],
+          "representationDecision": "Use a node-link diagram, insertion sequence and traversal lab, with a workload comparison.",
+          "transformationsAndRetainedVisuals": "Retains conceptual node code, prev/next links, insertion behavior, complete program, List/Deque roles and linked-list traversal lab.",
+          "preservedTechnicalDetails": [
+            "OpenJDK uses a doubly linked chain.",
+            "Finding an index requires traversal from an end; a known node can be linked/unlinked without shifting an array.",
+            "Random indexed access is linear, so LinkedList is not a general faster ArrayList substitute."
+          ],
+          "redundancyRemoved": "No instructional content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Doubly linked nodes",
+              "Insertion and unlinking",
+              "Traversal cost",
+              "ArrayList comparison"
+            ],
+            "representationDecision": "Use a node-link diagram, insertion sequence and traversal lab, with a workload comparison.",
+            "transformation": "Retains conceptual node code, prev/next links, insertion behavior, complete program, List/Deque roles and linked-list traversal lab.",
+            "visualization": "Use a node-link diagram, insertion sequence and traversal lab, with a workload comparison.",
+            "preservedTechnicalDetails": [
+              "OpenJDK uses a doubly linked chain.",
+              "Finding an index requires traversal from an end; a known node can be linked/unlinked without shifting an array.",
+              "Random indexed access is linear, so LinkedList is not a general faster ArrayList substitute."
+            ],
+            "redundancyRemoved": "No instructional content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [169, 172] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-7:7-7",
+          "number": "7.7",
+          "title": "Vector and Stack",
+          "article": "src/content/java/core-java/chapter-07/sections/7-7.mdx",
+          "sourcePages": [
+            173,
+            175
+          ],
+          "originalConcepts": [
+            "Legacy resizable Vector",
+            "Synchronized individual methods",
+            "Stack inheritance and LIFO operations"
+          ],
+          "representationDecision": "Use a Vector/Stack relationship and legacy-versus-modern stack comparison.",
+          "transformationsAndRetainedVisuals": "Retains examples and notes that Stack extends Vector; contrast points to Deque/ArrayDeque for modern stack use.",
+          "preservedTechnicalDetails": [
+            "Per-method synchronization does not make multi-operation sequences atomic.",
+            "Stack inherits the Vector API, including operations broader than stack-only use."
+          ],
+          "redundancyRemoved": "No instructional content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Legacy resizable Vector",
+              "Synchronized individual methods",
+              "Stack inheritance and LIFO operations"
+            ],
+            "representationDecision": "Use a Vector/Stack relationship and legacy-versus-modern stack comparison.",
+            "transformation": "Retains examples and notes that Stack extends Vector; contrast points to Deque/ArrayDeque for modern stack use.",
+            "visualization": "Use a Vector/Stack relationship and legacy-versus-modern stack comparison.",
+            "preservedTechnicalDetails": [
+              "Per-method synchronization does not make multi-operation sequences atomic.",
+              "Stack inherits the Vector API, including operations broader than stack-only use."
+            ],
+            "redundancyRemoved": "No instructional content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [173, 175] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-7:7-8",
+          "number": "7.8",
+          "title": "Set and HashSet",
+          "article": "src/content/java/core-java/chapter-07/sections/7-8.mdx",
+          "sourcePages": [
+            176,
+            180
+          ],
+          "originalConcepts": [
+            "Uniqueness",
+            "equals/hashCode dependence",
+            "Hash buckets",
+            "Set operations"
+          ],
+          "representationDecision": "Use List-versus-Set and bucket models plus union/intersection/difference calculations.",
+          "transformationsAndRetainedVisuals": "Retains HashSet insertion example, bucket explanation, complete program, list-vs-set lab and set-operations lab.",
+          "preservedTechnicalDetails": [
+            "Set uniqueness follows applicable equality semantics.",
+            "HashSet does not promise insertion or sorted order.",
+            "Hash distribution and equals/hashCode affect correct lookup and duplicate handling."
+          ],
+          "redundancyRemoved": "No instructional content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Uniqueness",
+              "equals/hashCode dependence",
+              "Hash buckets",
+              "Set operations"
+            ],
+            "representationDecision": "Use List-versus-Set and bucket models plus union/intersection/difference calculations.",
+            "transformation": "Retains HashSet insertion example, bucket explanation, complete program, list-vs-set lab and set-operations lab.",
+            "visualization": "Use List-versus-Set and bucket models plus union/intersection/difference calculations.",
+            "preservedTechnicalDetails": [
+              "Set uniqueness follows applicable equality semantics.",
+              "HashSet does not promise insertion or sorted order.",
+              "Hash distribution and equals/hashCode affect correct lookup and duplicate handling."
+            ],
+            "redundancyRemoved": "No instructional content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [176, 180] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-7:7-9",
+          "number": "7.9",
+          "title": "LinkedHashSet",
+          "article": "src/content/java/core-java/chapter-07/sections/7-9.mdx",
+          "sourcePages": [
+            181,
+            182
+          ],
+          "originalConcepts": [
+            "Set uniqueness with predictable insertion traversal",
+            "Hash lookup plus linked encounter order"
+          ],
+          "representationDecision": "Use a small insertion-order sequence and implementation relationship to HashSet.",
+          "transformationsAndRetainedVisuals": "Retains the complete LinkedHashSet example and insertion-order explanation; no dedicated lab is embedded.",
+          "preservedTechnicalDetails": [
+            "LinkedHashSet retains Set uniqueness and has predictable insertion-order traversal.",
+            "Iteration order is an implementation property, not a general Set promise."
+          ],
+          "redundancyRemoved": "No instructional content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Set uniqueness with predictable insertion traversal",
+              "Hash lookup plus linked encounter order"
+            ],
+            "representationDecision": "Use a small insertion-order sequence and implementation relationship to HashSet.",
+            "transformation": "Retains the complete LinkedHashSet example and insertion-order explanation; no dedicated lab is embedded.",
+            "visualization": "Use a small insertion-order sequence and implementation relationship to HashSet.",
+            "preservedTechnicalDetails": [
+              "LinkedHashSet retains Set uniqueness and has predictable insertion-order traversal.",
+              "Iteration order is an implementation property, not a general Set promise."
+            ],
+            "redundancyRemoved": "No instructional content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [181, 182] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-7:7-10",
+          "number": "7.10",
+          "title": "TreeSet and red-black trees",
+          "article": "src/content/java/core-java/chapter-07/sections/7-10.mdx",
+          "sourcePages": [
+            183,
+            187
+          ],
+          "originalConcepts": [
+            "Sorted set behavior",
+            "Red-black invariants and balancing",
+            "NavigableSet operations",
+            "Comparator equality trap"
+          ],
+          "representationDecision": "Use a red-black tree and insertion/rotation experiment plus a navigable-query explorer.",
+          "transformationsAndRetainedVisuals": "Retains balancing rules, navigation example, comparator/equality caveat, red-black insertion lab and NavigableSet lab.",
+          "preservedTechnicalDetails": [
+            "The browser tree is a teaching model, not a line-by-line JDK implementation.",
+            "Comparator equivalence can make TreeSet treat values as duplicates even when equals differs.",
+            "Sorted/navigable operations depend on comparator order."
+          ],
+          "redundancyRemoved": "No instructional content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Sorted set behavior",
+              "Red-black invariants and balancing",
+              "NavigableSet operations",
+              "Comparator equality trap"
+            ],
+            "representationDecision": "Use a red-black tree and insertion/rotation experiment plus a navigable-query explorer.",
+            "transformation": "Retains balancing rules, navigation example, comparator/equality caveat, red-black insertion lab and NavigableSet lab.",
+            "visualization": "Use a red-black tree and insertion/rotation experiment plus a navigable-query explorer.",
+            "preservedTechnicalDetails": [
+              "The browser tree is a teaching model, not a line-by-line JDK implementation.",
+              "Comparator equivalence can make TreeSet treat values as duplicates even when equals differs.",
+              "Sorted/navigable operations depend on comparator order."
+            ],
+            "redundancyRemoved": "No instructional content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [183, 187] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-7:7-11",
+          "number": "7.11",
+          "title": "Queue interface",
+          "article": "src/content/java/core-java/chapter-07/sections/7-11.mdx",
+          "sourcePages": [
+            188,
+            189
+          ],
+          "originalConcepts": [
+            "Queue insertion/removal/inspection",
+            "FIFO convention",
+            "Exception versus special-value method pairs"
+          ],
+          "representationDecision": "Use an enqueue/dequeue state diagram and paired method table.",
+          "transformationsAndRetainedVisuals": "Retains queue labels, method pairs and FIFO example; explicitly notes PriorityQueue as a non-FIFO Queue implementation.",
+          "preservedTechnicalDetails": [
+            "Queue does not universally require FIFO ordering.",
+            "Offer/poll/peek provide special values on failure/emptiness, unlike add/remove/element exceptions."
+          ],
+          "redundancyRemoved": "No instructional content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Queue insertion/removal/inspection",
+              "FIFO convention",
+              "Exception versus special-value method pairs"
+            ],
+            "representationDecision": "Use an enqueue/dequeue state diagram and paired method table.",
+            "transformation": "Retains queue labels, method pairs and FIFO example; explicitly notes PriorityQueue as a non-FIFO Queue implementation.",
+            "visualization": "Use an enqueue/dequeue state diagram and paired method table.",
+            "preservedTechnicalDetails": [
+              "Queue does not universally require FIFO ordering.",
+              "Offer/poll/peek provide special values on failure/emptiness, unlike add/remove/element exceptions."
+            ],
+            "redundancyRemoved": "No instructional content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [188, 189] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-7:7-12",
+          "number": "7.12",
+          "title": "ArrayDeque — double-ended queue",
+          "article": "src/content/java/core-java/chapter-07/sections/7-12.mdx",
+          "sourcePages": [
+            190,
+            193
+          ],
+          "originalConcepts": [
+            "Deque operations at both ends",
+            "Circular-array indexing",
+            "Stack and queue usage"
+          ],
+          "representationDecision": "Use a circular-buffer state view and endpoint-operation reference with a queue lab.",
+          "transformationsAndRetainedVisuals": "Retains Deque methods, conceptual circular array, stack/queue examples and circular-queue lab.",
+          "preservedTechnicalDetails": [
+            "ArrayDeque is a resizable array-based Deque.",
+            "Queue and stack operations can use opposite ends.",
+            "The collection does not permit null elements."
+          ],
+          "redundancyRemoved": "No instructional content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Deque operations at both ends",
+              "Circular-array indexing",
+              "Stack and queue usage"
+            ],
+            "representationDecision": "Use a circular-buffer state view and endpoint-operation reference with a queue lab.",
+            "transformation": "Retains Deque methods, conceptual circular array, stack/queue examples and circular-queue lab.",
+            "visualization": "Use a circular-buffer state view and endpoint-operation reference with a queue lab.",
+            "preservedTechnicalDetails": [
+              "ArrayDeque is a resizable array-based Deque.",
+              "Queue and stack operations can use opposite ends.",
+              "The collection does not permit null elements."
+            ],
+            "redundancyRemoved": "No instructional content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [190, 193] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-7:7-13",
+          "number": "7.13",
+          "title": "PriorityQueue — binary heap internals",
+          "article": "src/content/java/core-java/chapter-07/sections/7-13.mdx",
+          "sourcePages": [
+            194,
+            199
+          ],
+          "originalConcepts": [
+            "Priority order",
+            "Binary heap array representation",
+            "Offer/poll sift operations",
+            "Comparator and custom objects"
+          ],
+          "representationDecision": "Use a heap tree plus array positions, stepwise insertion/removal and a priority-heap lab.",
+          "transformationsAndRetainedVisuals": "Retains min-heap states, comparator/max-heap example, custom jobs, lab and common traps.",
+          "preservedTechnicalDetails": [
+            "The head is least by the configured ordering.",
+            "Iteration is not sorted.",
+            "PriorityQueue rejects null elements; tie ordering is not generally stable."
+          ],
+          "redundancyRemoved": "No instructional content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Priority order",
+              "Binary heap array representation",
+              "Offer/poll sift operations",
+              "Comparator and custom objects"
+            ],
+            "representationDecision": "Use a heap tree plus array positions, stepwise insertion/removal and a priority-heap lab.",
+            "transformation": "Retains min-heap states, comparator/max-heap example, custom jobs, lab and common traps.",
+            "visualization": "Use a heap tree plus array positions, stepwise insertion/removal and a priority-heap lab.",
+            "preservedTechnicalDetails": [
+              "The head is least by the configured ordering.",
+              "Iteration is not sorted.",
+              "PriorityQueue rejects null elements; tie ordering is not generally stable."
+            ],
+            "redundancyRemoved": "No instructional content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [194, 199] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-7:7-14",
+          "number": "7.14",
+          "title": "Map in Java",
+          "article": "src/content/java/core-java/chapter-07/sections/7-14.mdx",
+          "sourcePages": [
+            200,
+            204
+          ],
+          "originalConcepts": [
+            "Key/value mappings",
+            "Duplicate-key replacement",
+            "Map methods and traversal",
+            "Backed entry/key/value views",
+            "Null ambiguity"
+          ],
+          "representationDecision": "Use a key-to-value mapping diagram and entry/view comparisons with code.",
+          "transformationsAndRetainedVisuals": "Retains roll-number mapping example, duplicate key behavior, method reference and backed-view caveat.",
+          "preservedTechnicalDetails": [
+            "Map is separate from Collection and associates one value per key.",
+            "Replacing an existing key changes its value rather than adding a second mapping.",
+            "Map views are backed views; get returning null can be ambiguous when null values are allowed."
+          ],
+          "redundancyRemoved": "No instructional content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Key/value mappings",
+              "Duplicate-key replacement",
+              "Map methods and traversal",
+              "Backed entry/key/value views",
+              "Null ambiguity"
+            ],
+            "representationDecision": "Use a key-to-value mapping diagram and entry/view comparisons with code.",
+            "transformation": "Retains roll-number mapping example, duplicate key behavior, method reference and backed-view caveat.",
+            "visualization": "Use a key-to-value mapping diagram and entry/view comparisons with code.",
+            "preservedTechnicalDetails": [
+              "Map is separate from Collection and associates one value per key.",
+              "Replacing an existing key changes its value rather than adding a second mapping.",
+              "Map views are backed views; get returning null can be ambiguous when null values are allowed."
+            ],
+            "redundancyRemoved": "No instructional content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [200, 204] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-7:7-15",
+          "number": "7.15",
+          "title": "HashMap — complete internal working",
+          "article": "src/content/java/core-java/chapter-07/sections/7-15.mdx",
+          "sourcePages": [
+            205,
+            215
+          ],
+          "originalConcepts": [
+            "Hash spread and bucket indexing",
+            "Collisions and node structure",
+            "put/get flow",
+            "Load factor, threshold and resize",
+            "Tree bins and complexity"
+          ],
+          "representationDecision": "Use a bucket diagram and operation sequence with separate hash, load-factor and resize experiments.",
+          "transformationsAndRetainedVisuals": "Retains complete HashMap internals, put/get explanations, Java 8 treeification notes and three labs.",
+          "preservedTechnicalDetails": [
+            "Expected O(1) is not a universal worst-case guarantee.",
+            "Correctness depends on stable keys and compatible equals/hashCode.",
+            "Threshold, resizing and treeification details are identified as OpenJDK implementation behavior."
+          ],
+          "redundancyRemoved": "No instructional content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Hash spread and bucket indexing",
+              "Collisions and node structure",
+              "put/get flow",
+              "Load factor, threshold and resize",
+              "Tree bins and complexity"
+            ],
+            "representationDecision": "Use a bucket diagram and operation sequence with separate hash, load-factor and resize experiments.",
+            "transformation": "Retains complete HashMap internals, put/get explanations, Java 8 treeification notes and three labs.",
+            "visualization": "Use a bucket diagram and operation sequence with separate hash, load-factor and resize experiments.",
+            "preservedTechnicalDetails": [
+              "Expected O(1) is not a universal worst-case guarantee.",
+              "Correctness depends on stable keys and compatible equals/hashCode.",
+              "Threshold, resizing and treeification details are identified as OpenJDK implementation behavior."
+            ],
+            "redundancyRemoved": "No instructional content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [205, 215] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-7:7-16",
+          "number": "7.16",
+          "title": "equals() and hashCode() contract",
+          "article": "src/content/java/core-java/chapter-07/sections/7-16.mdx",
+          "sourcePages": [
+            216,
+            222
+          ],
+          "originalConcepts": [
+            "Default identity equality",
+            "Hash collection lookup",
+            "equals/hashCode contract",
+            "Mutable keys and records"
+          ],
+          "representationDecision": "Use a contract checklist and before/after bucket lookup model with mutable-key lab.",
+          "transformationsAndRetainedVisuals": "Retains incorrect/correct class implementations, contract explanation, records, mutable key example and lab.",
+          "preservedTechnicalDetails": [
+            "Equal objects must have equal hashes; equal hashes do not imply equal objects.",
+            "Fields affecting equality must remain stable while a key is stored.",
+            "Overriding equals without a compatible hashCode breaks hash collections."
+          ],
+          "redundancyRemoved": "No instructional content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Default identity equality",
+              "Hash collection lookup",
+              "equals/hashCode contract",
+              "Mutable keys and records"
+            ],
+            "representationDecision": "Use a contract checklist and before/after bucket lookup model with mutable-key lab.",
+            "transformation": "Retains incorrect/correct class implementations, contract explanation, records, mutable key example and lab.",
+            "visualization": "Use a contract checklist and before/after bucket lookup model with mutable-key lab.",
+            "preservedTechnicalDetails": [
+              "Equal objects must have equal hashes; equal hashes do not imply equal objects.",
+              "Fields affecting equality must remain stable while a key is stored.",
+              "Overriding equals without a compatible hashCode breaks hash collections."
+            ],
+            "redundancyRemoved": "No instructional content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [216, 222] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-7:7-17",
+          "number": "7.17",
+          "title": "LinkedHashMap and LRU cache",
+          "article": "src/content/java/core-java/chapter-07/sections/7-17.mdx",
+          "sourcePages": [
+            223,
+            226
+          ],
+          "originalConcepts": [
+            "Insertion-order mode",
+            "Linked hash/table structure",
+            "Access-order mode",
+            "Least-recently-used eviction"
+          ],
+          "representationDecision": "Show the two-ordering behaviors and LRU state transitions, then connect them to removeEldestEntry and an interactive cache lab.",
+          "transformationsAndRetainedVisuals": "Moved the existing lru-cache lab to its matching LinkedHashMap/LRU lesson and replaced flattened pseudo-controls with the actual lab. Retains the A/B/C access/eviction sequence, complete implementation and limitations.",
+          "preservedTechnicalDetails": [
+            "Access order is enabled by the constructor flag.",
+            "The sample evicts the eldest entry when size exceeds the configured limit.",
+            "The browser model is a three-entry teaching cache without expiration, concurrency, weighted capacity or persistence."
+          ],
+          "redundancyRemoved": "Removed inert extracted button/state labels duplicated by the real lab; no explanation or Java example removed.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Insertion-order mode",
+              "Linked hash/table structure",
+              "Access-order mode",
+              "Least-recently-used eviction"
+            ],
+            "representationDecision": "Show the two-ordering behaviors and LRU state transitions, then connect them to removeEldestEntry and an interactive cache lab.",
+            "transformation": "Moved the existing lru-cache lab to its matching LinkedHashMap/LRU lesson and replaced flattened pseudo-controls with the actual lab. Retains the A/B/C access/eviction sequence, complete implementation and limitations.",
+            "visualization": "Show the two-ordering behaviors and LRU state transitions, then connect them to removeEldestEntry and an interactive cache lab.",
+            "preservedTechnicalDetails": [
+              "Access order is enabled by the constructor flag.",
+              "The sample evicts the eldest entry when size exceeds the configured limit.",
+              "The browser model is a three-entry teaching cache without expiration, concurrency, weighted capacity or persistence."
+            ],
+            "redundancyRemoved": "Removed inert extracted button/state labels duplicated by the real lab; no explanation or Java example removed.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [223, 226] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-7:7-18",
+          "number": "7.18",
+          "title": "TreeMap",
+          "article": "src/content/java/core-java/chapter-07/sections/7-18.mdx",
+          "sourcePages": [
+            227,
+            229
+          ],
+          "originalConcepts": [
+            "Sorted key storage",
+            "NavigableMap methods and range views",
+            "Comparison with HashMap/LinkedHashMap"
+          ],
+          "representationDecision": "Use complete navigable-key/range examples, a semantic NavigableMap method catalog and a comparison table for HashMap, LinkedHashMap and TreeMap.",
+          "transformationsAndRetainedVisuals": "Restored TreeMapDemo and the price-range example with complete source and outputs. Converted all NavigableMap method meanings and the map comparison to semantic tables. Preserved sorted ordering, range-view mutation/bounds, null/comparator behavior and logarithmic basic operations.",
+          "preservedTechnicalDetails": [
+            "Basic lookup, insertion and removal are logarithmic.",
+            "Natural order rejects null keys; comparator behavior may differ; null values are permitted.",
+            "SubMap/headMap/tailMap are views and reflect applicable backing-map changes."
+          ],
+          "redundancyRemoved": "Removed no distinct operation or technical caveat; replaced only duplicated flattened table labels.",
+          "reviewStatus": "mdx-parsed-java-release17-verified-runtime-output-build-and-render-pending",
+          "review": {
+            "originalConcepts": [
+              "Sorted key storage",
+              "NavigableMap methods and range views",
+              "Comparison with HashMap/LinkedHashMap"
+            ],
+            "representationDecision": "Use complete navigable-key/range examples, a semantic NavigableMap method catalog and a comparison table for HashMap, LinkedHashMap and TreeMap.",
+            "transformation": "Restored TreeMapDemo and the price-range example with complete source and outputs. Converted all NavigableMap method meanings and the map comparison to semantic tables. Preserved sorted ordering, range-view mutation/bounds, null/comparator behavior and logarithmic basic operations.",
+            "visualization": "Use complete navigable-key/range examples, a semantic NavigableMap method catalog and a comparison table for HashMap, LinkedHashMap and TreeMap.",
+            "preservedTechnicalDetails": [
+              "Basic lookup, insertion and removal are logarithmic.",
+              "Natural order rejects null keys; comparator behavior may differ; null values are permitted.",
+              "SubMap/headMap/tailMap are views and reflect applicable backing-map changes."
+            ],
+            "redundancyRemoved": "Removed no distinct operation or technical caveat; replaced only duplicated flattened table labels.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [227, 229] and the current section MDX. The prior chapter audit recorded mdx-parsed-java-release17-verified-runtime-output-build-and-render-pending; final coordinated checks remain pending. Java 17 compilation was recorded by the prior audit. The example runtime output was recorded by the prior audit.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-7:7-19",
+          "number": "7.19",
+          "title": "Hashtable and ConcurrentHashMap",
+          "article": "src/content/java/core-java/chapter-07/sections/7-19.mdx",
+          "sourcePages": [
+            230,
+            232
+          ],
+          "originalConcepts": [
+            "Legacy synchronized Hashtable",
+            "ConcurrentHashMap concurrency",
+            "Modern implementation overview"
+          ],
+          "representationDecision": "Compare synchronization scope and null behavior, with a high-level bucket/coordination model.",
+          "transformationsAndRetainedVisuals": "Retains Hashtable and ConcurrentHashMap examples, implementation notes and version caveats; no dedicated lab is embedded.",
+          "preservedTechnicalDetails": [
+            "Hashtable synchronizes individual methods and is legacy.",
+            "ConcurrentHashMap supports concurrent access but does not make arbitrary compound sequences atomic.",
+            "Use atomic operations such as compute/merge where an invariant spans an update."
+          ],
+          "redundancyRemoved": "No instructional content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Legacy synchronized Hashtable",
+              "ConcurrentHashMap concurrency",
+              "Modern implementation overview"
+            ],
+            "representationDecision": "Compare synchronization scope and null behavior, with a high-level bucket/coordination model.",
+            "transformation": "Retains Hashtable and ConcurrentHashMap examples, implementation notes and version caveats; no dedicated lab is embedded.",
+            "visualization": "Compare synchronization scope and null behavior, with a high-level bucket/coordination model.",
+            "preservedTechnicalDetails": [
+              "Hashtable synchronizes individual methods and is legacy.",
+              "ConcurrentHashMap supports concurrent access but does not make arbitrary compound sequences atomic.",
+              "Use atomic operations such as compute/merge where an invariant spans an update."
+            ],
+            "redundancyRemoved": "No instructional content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [230, 232] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-7:7-20",
+          "number": "7.20",
+          "title": "Specialized maps",
+          "article": "src/content/java/core-java/chapter-07/sections/7-20.mdx",
+          "sourcePages": [
+            233,
+            234
+          ],
+          "originalConcepts": [
+            "EnumMap",
+            "WeakHashMap",
+            "IdentityHashMap"
+          ],
+          "representationDecision": "Use a decision matrix comparing key constraints, equality and lifecycle behavior.",
+          "transformationsAndRetainedVisuals": "Retains examples for enum keys, weakly referenced keys and identity-based key comparison.",
+          "preservedTechnicalDetails": [
+            "WeakHashMap entry reachability depends on weak-key references and garbage collection.",
+            "IdentityHashMap compares references by identity rather than equals.",
+            "EnumMap is specialized for enum key types."
+          ],
+          "redundancyRemoved": "No instructional content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "EnumMap",
+              "WeakHashMap",
+              "IdentityHashMap"
+            ],
+            "representationDecision": "Use a decision matrix comparing key constraints, equality and lifecycle behavior.",
+            "transformation": "Retains examples for enum keys, weakly referenced keys and identity-based key comparison.",
+            "visualization": "Use a decision matrix comparing key constraints, equality and lifecycle behavior.",
+            "preservedTechnicalDetails": [
+              "WeakHashMap entry reachability depends on weak-key references and garbage collection.",
+              "IdentityHashMap compares references by identity rather than equals.",
+              "EnumMap is specialized for enum key types."
+            ],
+            "redundancyRemoved": "No instructional content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [233, 234] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-7:7-21",
+          "number": "7.21",
+          "title": "Iterator, ListIterator and fail-fast behavior",
+          "article": "src/content/java/core-java/chapter-07/sections/7-21.mdx",
+          "sourcePages": [
+            235,
+            241
+          ],
+          "originalConcepts": [
+            "Iterator traversal",
+            "Safe iterator removal",
+            "Fail-fast detection",
+            "ListIterator bidirectional operations",
+            "Enumeration and Spliterator"
+          ],
+          "representationDecision": "Use an iterator state sequence and a fail-fast stepper with method tables.",
+          "transformationsAndRetainedVisuals": "Retains Iterator/ListIterator examples, safe removal, structural-modification sequence, Enumeration/Spliterator overview and fail-fast lab.",
+          "preservedTechnicalDetails": [
+            "ConcurrentModificationException is best-effort bug detection, not synchronization or thread safety.",
+            "Use Iterator.remove or a suitable concurrent collection for applicable mutation cases.",
+            "Spliterator supports bulk traversal characteristics distinct from Iterator."
+          ],
+          "redundancyRemoved": "No instructional content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Iterator traversal",
+              "Safe iterator removal",
+              "Fail-fast detection",
+              "ListIterator bidirectional operations",
+              "Enumeration and Spliterator"
+            ],
+            "representationDecision": "Use an iterator state sequence and a fail-fast stepper with method tables.",
+            "transformation": "Retains Iterator/ListIterator examples, safe removal, structural-modification sequence, Enumeration/Spliterator overview and fail-fast lab.",
+            "visualization": "Use an iterator state sequence and a fail-fast stepper with method tables.",
+            "preservedTechnicalDetails": [
+              "ConcurrentModificationException is best-effort bug detection, not synchronization or thread safety.",
+              "Use Iterator.remove or a suitable concurrent collection for applicable mutation cases.",
+              "Spliterator supports bulk traversal characteristics distinct from Iterator."
+            ],
+            "redundancyRemoved": "No instructional content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [235, 241] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-7:7-22",
+          "number": "7.22",
+          "title": "Comparable and Comparator",
+          "article": "src/content/java/core-java/chapter-07/sections/7-22.mdx",
+          "sourcePages": [
+            242,
+            247
+          ],
+          "originalConcepts": [
+            "Natural ordering",
+            "External ordering strategies",
+            "Null handling",
+            "Comparator overflow trap",
+            "Sorting implementation"
+          ],
+          "representationDecision": "Use side-by-side interface roles, comparator traces and sorting experiment.",
+          "transformationsAndRetainedVisuals": "Retains implementations and comparisons, safe Integer.compare examples, null-order strategies, sorting behavior notes and sorting lab.",
+          "preservedTechnicalDetails": [
+            "Comparable defines a type's natural ordering; Comparator supplies external ordering.",
+            "Subtraction comparators can overflow.",
+            "Sorting implementation details are distinguished from API guarantees."
+          ],
+          "redundancyRemoved": "No instructional content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Natural ordering",
+              "External ordering strategies",
+              "Null handling",
+              "Comparator overflow trap",
+              "Sorting implementation"
+            ],
+            "representationDecision": "Use side-by-side interface roles, comparator traces and sorting experiment.",
+            "transformation": "Retains implementations and comparisons, safe Integer.compare examples, null-order strategies, sorting behavior notes and sorting lab.",
+            "visualization": "Use side-by-side interface roles, comparator traces and sorting experiment.",
+            "preservedTechnicalDetails": [
+              "Comparable defines a type's natural ordering; Comparator supplies external ordering.",
+              "Subtraction comparators can overflow.",
+              "Sorting implementation details are distinguished from API guarantees."
+            ],
+            "redundancyRemoved": "No instructional content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [242, 247] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-7:7-23",
+          "number": "7.23",
+          "title": "Collections utility methods",
+          "article": "src/content/java/core-java/chapter-07/sections/7-23.mdx",
+          "sourcePages": [
+            248,
+            251
+          ],
+          "originalConcepts": [
+            "Collections algorithms and wrappers",
+            "Binary search preconditions",
+            "Collections.copy capacity trap"
+          ],
+          "representationDecision": "Use a method-purpose table plus a binary-search interval stepper and a correct/incorrect copy comparison.",
+          "transformationsAndRetainedVisuals": "Retains utility method reference, sorted-search example, copy destination-capacity warning and binary-search lab.",
+          "preservedTechnicalDetails": [
+            "Binary search requires the list to be sorted under compatible ordering.",
+            "Collections.copy writes into an existing destination with sufficient size; it does not grow it."
+          ],
+          "redundancyRemoved": "No instructional content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Collections algorithms and wrappers",
+              "Binary search preconditions",
+              "Collections.copy capacity trap"
+            ],
+            "representationDecision": "Use a method-purpose table plus a binary-search interval stepper and a correct/incorrect copy comparison.",
+            "transformation": "Retains utility method reference, sorted-search example, copy destination-capacity warning and binary-search lab.",
+            "visualization": "Use a method-purpose table plus a binary-search interval stepper and a correct/incorrect copy comparison.",
+            "preservedTechnicalDetails": [
+              "Binary search requires the list to be sorted under compatible ordering.",
+              "Collections.copy writes into an existing destination with sufficient size; it does not grow it."
+            ],
+            "redundancyRemoved": "No instructional content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [248, 251] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-7:7-24",
+          "number": "7.24",
+          "title": "Immutable, unmodifiable and fixed-size collections",
+          "article": "src/content/java/core-java/chapter-07/sections/7-24.mdx",
+          "sourcePages": [
+            252,
+            256
+          ],
+          "originalConcepts": [
+            "Mutable collection",
+            "Arrays.asList fixed-size behavior",
+            "Unmodifiable live view",
+            "List.copyOf snapshot",
+            "Shallow versus deep immutability"
+          ],
+          "representationDecision": "Use a capability comparison and paired source/view/snapshot state model with an experiment.",
+          "transformationsAndRetainedVisuals": "Retains mutable/fixed-size/unmodifiable/snapshot examples, method comparison and view-vs-snapshot lab.",
+          "preservedTechnicalDetails": [
+            "An unmodifiable view rejects writes through the view but can reflect backing changes.",
+            "A copied snapshot is independent at the collection structure level and is usually shallow.",
+            "Factory collections have their own null and mutation rules."
+          ],
+          "redundancyRemoved": "No instructional content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Mutable collection",
+              "Arrays.asList fixed-size behavior",
+              "Unmodifiable live view",
+              "List.copyOf snapshot",
+              "Shallow versus deep immutability"
+            ],
+            "representationDecision": "Use a capability comparison and paired source/view/snapshot state model with an experiment.",
+            "transformation": "Retains mutable/fixed-size/unmodifiable/snapshot examples, method comparison and view-vs-snapshot lab.",
+            "visualization": "Use a capability comparison and paired source/view/snapshot state model with an experiment.",
+            "preservedTechnicalDetails": [
+              "An unmodifiable view rejects writes through the view but can reflect backing changes.",
+              "A copied snapshot is independent at the collection structure level and is usually shallow.",
+              "Factory collections have their own null and mutation rules."
+            ],
+            "redundancyRemoved": "No instructional content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [252, 256] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-7:7-25",
+          "number": "7.25",
+          "title": "Thread safety and concurrent collections",
+          "article": "src/content/java/core-java/chapter-07/sections/7-25.mdx",
+          "sourcePages": [
+            257,
+            262
+          ],
+          "originalConcepts": [
+            "Unsynchronized collection mutation",
+            "Synchronized wrappers",
+            "CopyOnWriteArrayList",
+            "ConcurrentHashMap iteration",
+            "BlockingQueue"
+          ],
+          "representationDecision": "Use a workload/concurrency comparison and producer-consumer state diagram where useful.",
+          "transformationsAndRetainedVisuals": "Retains synchronized wrappers, snapshot iteration, concurrent map and blocking queue explanations and common collection comparison; no dedicated lab is embedded.",
+          "preservedTechnicalDetails": [
+            "Synchronized wrappers require external synchronization during iteration.",
+            "CopyOnWriteArrayList favors reads and snapshots iterators, at a write-copy cost.",
+            "BlockingQueue coordinates producer/consumer operations; concurrent collection semantics differ."
+          ],
+          "redundancyRemoved": "No instructional content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Unsynchronized collection mutation",
+              "Synchronized wrappers",
+              "CopyOnWriteArrayList",
+              "ConcurrentHashMap iteration",
+              "BlockingQueue"
+            ],
+            "representationDecision": "Use a workload/concurrency comparison and producer-consumer state diagram where useful.",
+            "transformation": "Retains synchronized wrappers, snapshot iteration, concurrent map and blocking queue explanations and common collection comparison; no dedicated lab is embedded.",
+            "visualization": "Use a workload/concurrency comparison and producer-consumer state diagram where useful.",
+            "preservedTechnicalDetails": [
+              "Synchronized wrappers require external synchronization during iteration.",
+              "CopyOnWriteArrayList favors reads and snapshots iterators, at a write-copy cost.",
+              "BlockingQueue coordinates producer/consumer operations; concurrent collection semantics differ."
+            ],
+            "redundancyRemoved": "No instructional content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [257, 262] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-7:7-26",
+          "number": "7.26",
+          "title": "Time complexity and collection selection",
+          "article": "src/content/java/core-java/chapter-07/sections/7-26.mdx",
+          "sourcePages": [
+            263,
+            267
+          ],
+          "originalConcepts": [
+            "Big-O growth",
+            "Operation comparison",
+            "Null support",
+            "Workload-driven collection choice"
+          ],
+          "representationDecision": "Pair semantic Big-O and collection-operation tables with the interactive calculator; use a null-support table and a need-to-structure selection matrix.",
+          "transformationsAndRetainedVisuals": "Converted the extracted growth labels to a growth/example table and retained the unit-coefficient values at n=1,000 in a second table with their logarithmic/illustrative limits. Converted operation complexity, null support and selection guidance to semantic tables. Moved the existing complexity calculator under its own subsection; the lab still distinguishes models from measurements.",
+          "preservedTechnicalDetails": [
+            "HashMap expected costs depend on distribution and implementation.",
+            "Complexity is an asymptotic model rather than benchmark timing.",
+            "Implementation, comparator/equality cost and workload affect actual performance.",
+            "LinkedList insertion/removal is constant-time at an iterator cursor already at the node; locating an arbitrary index still costs O(n)."
+          ],
+          "redundancyRemoved": "Removed duplicated table headers and repeated cost/selection caveats, keeping their full meaning once. Replaced static pseudo-chart labels with labeled data tables; no complexity class, null rule, selection case or model boundary was removed.",
+          "reviewStatus": "mdx-parsed-build-and-render-pending",
+          "review": {
+            "originalConcepts": [
+              "Big-O growth",
+              "Operation comparison",
+              "Null support",
+              "Workload-driven collection choice"
+            ],
+            "representationDecision": "Pair semantic Big-O and collection-operation tables with the interactive calculator; use a null-support table and a need-to-structure selection matrix.",
+            "transformation": "Converted the extracted growth labels to a growth/example table and retained the unit-coefficient values at n=1,000 in a second table with their logarithmic/illustrative limits. Converted operation complexity, null support and selection guidance to semantic tables. Moved the existing complexity calculator under its own subsection; the lab still distinguishes models from measurements.",
+            "visualization": "Pair semantic Big-O and collection-operation tables with the interactive calculator; use a null-support table and a need-to-structure selection matrix.",
+            "preservedTechnicalDetails": [
+              "HashMap expected costs depend on distribution and implementation.",
+              "Complexity is an asymptotic model rather than benchmark timing.",
+              "Implementation, comparator/equality cost and workload affect actual performance.",
+              "LinkedList insertion/removal is constant-time at an iterator cursor already at the node; locating an arbitrary index still costs O(n)."
+            ],
+            "redundancyRemoved": "Removed duplicated table headers and repeated cost/selection caveats, keeping their full meaning once. Replaced static pseudo-chart labels with labeled data tables; no complexity class, null rule, selection case or model boundary was removed.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [263, 267] and the current section MDX. The prior chapter audit recorded mdx-parsed-build-and-render-pending; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-7:7-27",
+          "number": "7.27",
+          "title": "Integrated mini-project — PrintJobManager",
+          "article": "src/content/java/core-java/chapter-07/sections/7-27.mdx",
+          "sourcePages": [
+            268,
+            277
+          ],
+          "originalConcepts": [
+            "Job submission and validation",
+            "PriorityQueue scheduling",
+            "Active/completed state",
+            "Collection choice and complexity"
+          ],
+          "representationDecision": "Show job-state flow, project tree, complete Java implementation, walkthrough and deterministic dashboard.",
+          "transformationsAndRetainedVisuals": "Retains PrintJobManager source/project, queue and history structures, output, single-threaded dashboard lab and costs.",
+          "preservedTechnicalDetails": [
+            "Priority ties and ordering rules are explicit.",
+            "Browser model is deterministic and single-threaded; it does not start background threads.",
+            "The displayed model is distinguished from a real concurrent printer service."
+          ],
+          "redundancyRemoved": "No project code or technical details removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Job submission and validation",
+              "PriorityQueue scheduling",
+              "Active/completed state",
+              "Collection choice and complexity"
+            ],
+            "representationDecision": "Show job-state flow, project tree, complete Java implementation, walkthrough and deterministic dashboard.",
+            "transformation": "Retains PrintJobManager source/project, queue and history structures, output, single-threaded dashboard lab and costs.",
+            "visualization": "Show job-state flow, project tree, complete Java implementation, walkthrough and deterministic dashboard.",
+            "preservedTechnicalDetails": [
+              "Priority ties and ordering rules are explicit.",
+              "Browser model is deterministic and single-threaded; it does not start background threads.",
+              "The displayed model is distinguished from a real concurrent printer service."
+            ],
+            "redundancyRemoved": "No project code or technical details removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [268, 277] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-7:7-28",
+          "number": "7.28",
+          "title": "Chapter revision and interview preparation",
+          "article": "src/content/java/core-java/chapter-07/sections/7-28.mdx",
+          "sourcePages": [
+            278,
+            283
+          ],
+          "originalConcepts": [
+            "Collections mental model",
+            "Structure/ordering recap",
+            "Interview review"
+          ],
+          "representationDecision": "Use linked structure maps and quick-reference comparisons, with answers in revision mode.",
+          "transformationsAndRetainedVisuals": "Retains array/linked/hash/tree/queue summaries and 55 interview questions in separate revision data.",
+          "preservedTechnicalDetails": [
+            "The map connects implementations to their structural costs and ordering behavior.",
+            "Hidden source answers are reconstructed from visible material rather than attributed to the PDF."
+          ],
+          "redundancyRemoved": "No assessment or revision content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Collections mental model",
+              "Structure/ordering recap",
+              "Interview review"
+            ],
+            "representationDecision": "Use linked structure maps and quick-reference comparisons, with answers in revision mode.",
+            "transformation": "Retains array/linked/hash/tree/queue summaries and 55 interview questions in separate revision data.",
+            "visualization": "Use linked structure maps and quick-reference comparisons, with answers in revision mode.",
+            "preservedTechnicalDetails": [
+              "The map connects implementations to their structural costs and ordering behavior.",
+              "Hidden source answers are reconstructed from visible material rather than attributed to the PDF."
+            ],
+            "redundancyRemoved": "No assessment or revision content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [278, 283] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-7:7-29",
+          "number": "7.29",
+          "title": "Predict-the-output challenges and MCQs",
+          "article": "src/content/java/core-java/chapter-07/sections/7-29.mdx",
+          "sourcePages": [
+            284,
+            296
+          ],
+          "originalConcepts": [
+            "Collection output prediction",
+            "Ordering and duplicate behavior",
+            "Hashing, comparators, views and iteration",
+            "MCQ assessment"
+          ],
+          "representationDecision": "Keep each snippet as an independent prediction challenge and reveal answers after learner input.",
+          "transformationsAndRetainedVisuals": "Retains 20 output challenges and 30 MCQs in practice mode; answers are reconstructed from visible code and Java 17 API rules.",
+          "preservedTechnicalDetails": [
+            "Challenges state their import/class assumptions.",
+            "Hash and iteration order claims are not generalized beyond their implementation guarantees.",
+            "Stable assessment IDs and learner progress remain separately stored."
+          ],
+          "redundancyRemoved": "No assessment content removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Collection output prediction",
+              "Ordering and duplicate behavior",
+              "Hashing, comparators, views and iteration",
+              "MCQ assessment"
+            ],
+            "representationDecision": "Keep each snippet as an independent prediction challenge and reveal answers after learner input.",
+            "transformation": "Retains 20 output challenges and 30 MCQs in practice mode; answers are reconstructed from visible code and Java 17 API rules.",
+            "visualization": "Keep each snippet as an independent prediction challenge and reveal answers after learner input.",
+            "preservedTechnicalDetails": [
+              "Challenges state their import/class assumptions.",
+              "Hash and iteration order claims are not generalized beyond their implementation guarantees.",
+              "Stable assessment IDs and learner progress remain separately stored."
+            ],
+            "redundancyRemoved": "No assessment content removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [284, 296] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        },
+        {
+          "id": "java-core-7:7-30",
+          "number": "7.30",
+          "title": "Practical coding assignments",
+          "article": "src/content/java/core-java/chapter-07/sections/7-30.mdx",
+          "sourcePages": [
+            297,
+            304
+          ],
+          "originalConcepts": [
+            "Collection implementation exercises",
+            "Data-structure algorithms",
+            "Integrated workload practice"
+          ],
+          "representationDecision": "Group 39 practical tasks by level and track each assignment independently.",
+          "transformationsAndRetainedVisuals": "Retains progressive exercise groups and the browser-local lab tracker.",
+          "preservedTechnicalDetails": [
+            "Assignment requirements remain available rather than being collapsed into a summary.",
+            "Progress remains in independent stable records."
+          ],
+          "redundancyRemoved": "No assignment requirements removed in this review.",
+          "reviewStatus": "content-reviewed-build-passed-render-not-checked",
+          "review": {
+            "originalConcepts": [
+              "Collection implementation exercises",
+              "Data-structure algorithms",
+              "Integrated workload practice"
+            ],
+            "representationDecision": "Group 39 practical tasks by level and track each assignment independently.",
+            "transformation": "Retains progressive exercise groups and the browser-local lab tracker.",
+            "visualization": "Group 39 practical tasks by level and track each assignment independently.",
+            "preservedTechnicalDetails": [
+              "Assignment requirements remain available rather than being collapsed into a summary.",
+              "Progress remains in independent stable records."
+            ],
+            "redundancyRemoved": "No assignment requirements removed in this review.",
+            "verification": {
+              "content": "Reviewed against source coverage pages [297, 304] and the current section MDX. The prior chapter audit recorded content-reviewed-build-passed-render-not-checked; final coordinated checks remain pending.",
+              "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
+              "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+              "siteRender": "passed",
+              "siteRecord": "docs/implementation/visual-learning-verification.md"
+            },
+            "status": "content-reviewed"
+          }
+        }
+      ]
+    }
+  ],
+  "followUpReview": {
+    "reviewDate": "2026-12-15",
+    "sectionsUpdated": [
+      "java-core-6:6-3",
+      "java-core-6:6-16",
+      "java-core-6:6-17",
+      "java-core-6:6-18",
+      "java-core-6:6-19",
+      "java-core-7:7-18",
+      "java-core-7:7-26"
+    ],
+    "exactChanges": "Replaced flattened comparison/catalog material with 18 semantic tables, added two Flow visualizations, restored complete separated Java programs/output blocks, and moved existing working labs beside their instructional context. Removed duplicated inert control labels only.",
+    "verification": {
+      "mdx": "All seven updated MDX files parsed with remark-gfm after edits.",
+      "java": "All public-class examples in the selected sections compiled with javac 24.0.2 --release 17; the intentionally failing checked-exception example produced the expected unreported-exception diagnostic. The literal 10 / 0 statement and a zero-valued divisor variable both compile and throw ArithmeticException at runtime.",
+      "runtime": "FileOperationsDemo output and 19-byte UTF-8 file were checked in an isolated temporary folder; TreeMapDemo output was checked line by line.",
+      "app": "Full application build and browser rendering are pending parent validation."
+    },
+    "technicalCorrections": [
+      "Clarified that NIO.2 Path/Files were introduced in Java 7, Path.of was added in Java 11, and Paths.get is available to Java 7 code.",
+      "Clarified that LinkedList insertion/removal is constant-time when performed through an iterator already positioned at the node; locating an arbitrary position remains O(n)."
+    ],
+    "validationNotes": [
+      "The original ordinary statement int x = 10 / 0 compiles with javac 24.0.2 --release 17 and throws ArithmeticException at runtime."
+    ]
+  }
+}

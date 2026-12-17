@@ -1,0 +1,222 @@
+This topic is frequently overlooked in beginner Java courses, but it becomes important when developing applications that support multiple languages, emojis, international names and API data.
+
+#### 5.10.1 What is Unicode?
+
+Unicode is a standard that assigns numerical code points to textual characters and other textual elements.
+
+| Character | Unicode code point |
+| --- | --- |
+| A | U+0041 |
+| a | U+0061 |
+| é | U+00E9 |
+| अ | U+0905 |
+| 中 | U+4E2D |
+| 😀 | U+1F600 |
+
+A code point identifies a Unicode element. An encoding determines how it is represented using code units or bytes.
+
+#### 5.10.2 Character vs code point vs code unit
+
+These are not always the same thing.
+
+<SourceFigure src="/assets/java/memory-and-types/page-195-figure-1.webp" description={"Example: 😀; Unicode code point U+1F600; D83D; DE00; High surrogate; Low surrogate; Two UTF-16 code units; F0; 9F; 98; 80; Four UTF-8 bytes (hexadecimal)"} width={951} height={510} />
+
+Java's `char` is a 16-bit unsigned value representing one UTF-16 code unit.
+
+Some Unicode code points, including many emojis, require two UTF-16 code units. Together, they form a surrogate pair.
+
+#### 5.10.3 Why String.length() can be misleading
+
+~~~java
+String text = "A😀";
+~~~
+
+~~~java
+System.out.println(text.length());
+
+System.out.println(
+    text.codePointCount(0, text.length())
+);
+~~~
+
+Output:
+
+~~~text
+3
+2
+~~~
+
+The String contains:
+
+One UTF-16 code unit for `A` .
+
+Two UTF-16 code units for the emoji.
+
+Two Unicode code points in total.
+
+A human may also perceive multiple code points as one displayed character.
+
+For instance, `e` followed by a combining acute accent can appear as `é` , even though it consists of two code points.
+
+Such user-perceived units are called grapheme clusters.
+
+<JavaCoreLab id="unicode" />
+
+#### 5.10.4 UTF-8 vs UTF-16
+
+| Property | UTF-8 | UTF-16 |
+| --- | --- | --- |
+| Encoding unit | 8-bit byte | 16-bit code unit |
+| ASCII character size | 1 byte | 2 bytes |
+| Supplementary code point | 4 bytes | 2 code units / 4 bytes |
+| Common usage | HTTP, JSON, text files | Java String API's logical indexing model |
+
+Java's internal Compact Strings representation should not be confused with the UTF-8 encoding used for network transmission.
+
+### Complete Unicode program
+
+UnicodeDemo.java
+
+<Download id="unicode-demo" />
+
+~~~java filename=UnicodeDemo.java
+import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
+
+public class UnicodeDemo {
+
+    public static void main(String[] args) {
+
+        String text = "A😀";
+        System.out.println(text.length());
+
+        System.out.println(
+            text.codePointCount(0, text.length())
+        );
+
+        System.out.printf(
+            "U+%X%n",
+            text.codePointAt(1)
+        );
+
+        byte[] bytes =
+            text.getBytes(StandardCharsets.UTF_8);
+
+        System.out.println(bytes.length);
+
+        System.out.println(
+            Arrays.toString(bytes)
+        );
+
+        String decoded = new String(
+            bytes,
+            StandardCharsets.UTF_8
+        );
+
+        System.out.println(decoded);
+    }
+}
+~~~
+
+Compile source containing Unicode characters using an explicit source encoding:
+
+~~~bash
+javac --release 17 -encoding UTF-8 UnicodeDemo.java
+java UnicodeDemo
+~~~
+
+Expected output:
+
+~~~text
+3
+2
+U+1F600
+5
+[65, -16, -97, -104, -128]
+A😀
+~~~
+
+Why are some byte values negative?
+
+Java's byte type is signed, with values from -128 to 127.
+
+The underlying eight bits remain the same. For example, the UTF-8 byte `F0` is displayed as -16 when interpreted as a signed Java byte.
+
+#### 5.10.5 Iterating over Unicode text correctly
+
+The following loop operates on UTF-16 code units:
+
+~~~java
+for (int i = 0; i < text.length(); i++) {
+
+    System.out.println(text.charAt(i));
+}
+~~~
+
+It can split a surrogate pair.
+
+To iterate over Unicode code points:
+
+~~~java
+for (int i = 0; i < text.length();) {
+
+    int codePoint = text.codePointAt(i);
+
+    System.out.println(
+        new String(Character.toChars(codePoint))
+    );
+
+    i += Character.charCount(codePoint);
+}
+~~~
+
+For user-perceived character boundaries, consider an appropriate grapheme segmentation implementation, such as the regex `\X` supported by Java's Pattern API.
+
+#### 5.10.6 Unicode normalization
+
+Two Strings can appear visually identical while having different underlying sequences.
+
+~~~java
+String a = "\u00E9";
+
+String b = "e\u0301";
+
+System.out.println(a.equals(b));
+~~~
+
+Output:
+
+~~~text
+false
+~~~
+
+The first String contains the single code point U+00E9. The second contains U+0065 followed by U+0301.
+
+Normalize them when your application requires canonical text equivalence:
+
+~~~java
+import java.text.Normalizer;
+
+// Inside a method
+String normalizedA = Normalizer.normalize(
+    a,
+    Normalizer.Form.NFC
+);
+
+String normalizedB = Normalizer.normalize(
+    b,
+    Normalizer.Form.NFC
+);
+
+System.out.println(
+    normalizedA.equals(normalizedB)
+);
+~~~
+
+Output:
+
+~~~text
+true
+~~~
+
+Normalization policies should be chosen according to the application's requirements, especially for identifiers, authentication and multilingual user data.

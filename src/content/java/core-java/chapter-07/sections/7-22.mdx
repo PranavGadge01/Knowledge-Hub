@@ -1,0 +1,300 @@
+Sorting is an essential collection operation.
+
+Java provides two important interfaces for defining how objects should be ordered.
+
+#### 7.22.1 Comparable — natural ordering
+
+
+
+Comparable belongs to java.lang .
+
+Conceptually:
+
+```java
+
+ public interface Comparable<T> {
+ int compareTo(T other);
+ }
+
+```
+
+A class implementing Comparable defines its natural ordering.
+
+For a comparison between a and b:
+
+Result Meaning
+
+Negative a comes before b
+
+Zero a and b are equivalent for this ordering
+
+Positive a comes after b
+
+The result does not need to be exactly -1, 0 or 1.
+
+Complete Comparable program
+
+```java
+
+ import java.util.*;
+ public class ComparableDemo {
+ record Student(int id, String name)
+ implements Comparable<Student> {
+ @Override
+ public int compareTo(Student other) {
+ int byId = Integer.compare(
+
+```
+
+id, other.id
+
+```java
+
+ );
+ if (byId != 0) {
+ return byId;
+ }
+ return name.compareTo(other.name);
+ }
+ }
+ public static void main(String[] args) {
+
+```
+
+List&lt;Student&gt; students =
+
+```java
+
+ new ArrayList<>();
+ students.add(new Student(103, "Rahul"));
+ students.add(new Student(101, "Amit"));
+ students.add(new Student(102, "Neha"));
+ Collections.sort(students);
+ for (Student s : students) {
+ System.out.println(
+ s.id() + ": " + s.name()
+ );
+ }
+ }
+ }
+
+```
+
+**Output:**
+
+101: Amit 102: Neha 103: Rahul
+
+The natural ordering uses ID first and name as a tie-breaker, keeping comparison consistent with this record's generated equality for non-null names.
+
+#### 7.22.2 Comparator — external ordering
+
+
+
+What if the same Student class needs different sorting policies?
+
+For example:
+
+Sort by student ID.
+
+Sort alphabetically by name.
+
+Sort by marks in descending order.
+
+Instead of repeatedly changing the class's natural ordering, define independent Comparator objects.
+
+Comparator&lt;Student&gt; byName =
+
+```java
+
+ Comparator.comparing(Student::name);
+
+```
+
+Comparator&lt;Student&gt; byMarks =
+
+```java
+
+ Comparator.comparingInt(Student::marks)
+ .reversed();
+
+```
+
+Complete Comparator program
+
+```java
+
+ import java.util.*;
+ public class ComparatorDemo {
+ record Student(
+
+```
+
+int id, String name, int marks
+
+```java
+
+ ) {}
+ public static void main(String[] args) {
+
+```
+
+List&lt;Student&gt; students =
+
+```java
+
+ new ArrayList<>(List.of(
+ new Student(101, "Rahul", 85),
+ new Student(102, "Amit", 95),
+ new Student(103, "Neha", 85)
+ ));
+
+```
+
+Comparator&lt;Student&gt; ranking =
+
+```java
+
+ Comparator.comparingInt(Student::marks)
+ .reversed()
+ .thenComparing(Student::name)
+ .thenComparingInt(Student::id);
+ students.sort(ranking);
+ for (Student s : students) {
+ System.out.println(
+ s.name() + ": " + s.marks()
+ );
+ }
+ }
+ }
+
+```
+
+**Output:**
+
+Amit: 95 Neha: 85 Rahul: 85
+
+Marks are sorted descending. Students with equal marks are sorted by name, followed by ID if needed.
+
+Interactive collection sorting laboratory
+
+Sort by
+
+Marks Direction Ascending Descending Position ID Name Marks
+
+1 102 Amit 95
+
+2 105 Arjun 92
+
+3 103 Neha 85
+
+4 101 Rahul 85
+
+5 104 Priya 78
+
+```java
+
+   students.sort(
+   Comparator.comparingInt(Student::marks)
+   .reversed()
+   .thenComparing(Student::name)
+   .thenComparingInt(Student::id)
+   );
+
+```
+
+#### 7.22.3 Comparable vs Comparator
+
+
+
+Comparable Comparator
+
+Package java.lang Package java.util
+
+```java
+
+compareTo(other)
+            compare(a, b)
+
+```
+
+Natural ordering defined by the class Independent ordering policy
+
+Usually one natural ordering Many comparators possible
+
+Implemented by the element class Can be provided externally
+
+#### 7.22.4 Avoid subtraction-based comparators
+
+
+
+Incorrect:
+
+Comparator&lt;Integer&gt; comparator =
+
+```java
+
+ (a, b) -> a - b;
+
+```
+
+Subtraction may overflow. For example, subtracting -1 from Integer.MAX_VALUE produces Integer.MIN_VALUE through overflow.
+
+The comparator incorrectly reports a negative result.
+
+Correct:
+
+Comparator&lt;Integer&gt; comparator =
+
+```java
+
+ Integer::compare;
+
+```
+
+#### 7.22.5 Handling null in sorting
+
+
+
+Comparator&lt;String&gt; order =
+
+```java
+
+ Comparator.nullsLast(
+ Comparator.naturalOrder()
+ );
+
+```
+
+A list containing:
+
+[Java, null, Core]
+
+can then be sorted as:
+
+[Core, Java, null]
+
+Null handling must be explicitly supported by both the relevant collection and ordering policy.
+
+#### 7.22.6 Sorting algorithms used internally
+
+
+
+OpenJDK uses stable, adaptive sorting algorithms in many object-array sorting paths, commonly based on TimSort.
+
+A stable sort preserves the previous relative order of elements that compare equal.
+
+For example:
+
+Before sorting: Amit  — 85 Neha  — 90 Rahul — 85 After sorting by marks ascending:
+
+Amit  — 85 Rahul — 85 Neha  — 90
+
+Amit remains before Rahul because their marks compare equal.
+
+The List.sort() contract requires stability. The exact internal algorithm is an implementation choice.
+
+Sorting primitive arrays can involve different algorithms.
+
+## Interactive experiment
+
+<JavaNextLab chapter={7} id="collection-sorting" />

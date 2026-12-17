@@ -1,0 +1,161 @@
+Until now, our type parameter T could represent any applicable reference type.
+
+What if we need a generic class that accepts only numeric types?
+
+#### 5.21.1 The problem with an unbounded type
+
+~~~java
+class Calculator<T> {
+
+    double convert(T number) {
+
+        return number.doubleValue(); // Error
+    }
+}
+~~~
+
+An unbounded T does not guarantee that its value supports doubleValue().
+
+T could represent String, Boolean, Student or another unrelated type.
+
+#### 5.21.2 Upper-bounded type parameters
+
+We can restrict T using `extends` .
+
+~~~java
+class Calculator<T extends Number> {
+
+    double convert(T number) {
+
+        return number.doubleValue();
+    }
+}
+~~~
+
+Now the compiler knows that every valid T is Number or a subtype of Number.
+
+~~~java
+Calculator<Integer> a =
+    new Calculator<>();
+
+Calculator<Double> b =
+    new Calculator<>();
+~~~
+
+But:
+
+~~~java
+Calculator<String> c =
+~~~
+
+<SourceFigure src="/assets/java/memory-and-types/page-245-figure-1.webp" description={"new Calculator<>(); // Compilation error; T extends Number; Integer; Double; Long; String ×; Boolean ×; Character ×"} width={951} height={554} />
+
+The `extends` keyword is used for upper bounds even if the bound is an interface.
+
+### Complete bounded generic class program
+
+<Download id="bounded-demo" />
+
+~~~java filename=BoundedDemo.java
+class NumericBox<T extends Number> {
+
+    private final T value;
+
+    NumericBox(T value) {
+
+        this.value = value;
+    }
+
+    double square() {
+
+        double number = value.doubleValue();
+
+        return number * number;
+    }
+}
+
+public class BoundedDemo {
+
+    public static void main(String[] args) {
+
+        NumericBox<Integer> integerBox =
+            new NumericBox<>(5);
+
+        NumericBox<Double> doubleBox =
+            new NumericBox<>(2.5);
+
+        System.out.println(integerBox.square());
+
+        System.out.println(doubleBox.square());
+    }
+}
+~~~
+
+Output:
+
+~~~text
+25.0
+6.25
+~~~
+
+Note that using doubleValue() can lose precision for large integer or decimal values. A Number bound does not automatically provide exact generic arithmetic.
+
+#### 5.21.3 Multiple bounds
+
+A type parameter can require several capabilities.
+
+~~~text
+<T extends Number & Comparable<T>>
+~~~
+
+This requires T to be a subtype of Number and implement the applicable Comparable contract.
+
+If a class bound is present, it must appear first.
+
+~~~text
+<T extends Number & Comparable<T>> // Valid
+~~~
+
+A type parameter may have multiple interface bounds, but at most one class bound.
+
+#### 5.21.4 Generic maximum method
+
+Consider writing a reusable method to return the larger of two comparable values.
+
+<Download id="maximum-demo" />
+
+~~~java filename=MaximumDemo.java
+public class MaximumDemo {
+
+    static <T extends Comparable<? super T>>
+    T max(T a, T b) {
+
+        return a.compareTo(b) >= 0 ? a : b;
+    }
+
+    public static void main(String[] args) {
+
+        System.out.println(max(10, 20));
+
+        System.out.println(max(5.5, 2.5));
+
+        System.out.println(
+            max("Apple", "Banana")
+        );
+    }
+}
+~~~
+
+Output:
+
+~~~text
+20
+5.5
+Banana
+~~~
+
+The method works for types capable of comparing themselves with appropriate values.
+
+The bound `Comparable<? super T>` is more flexible than `Comparable<T>` because it can also accept types whose natural comparison contract was defined for a suitable supertype.
+
+We will understand `? super T` in Section 5.23.

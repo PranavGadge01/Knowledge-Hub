@@ -1,0 +1,98 @@
+A Java thread passes through several states during its lifetime.
+
+Java exposes these states through:
+
+#### 9.4.1 Six official Java thread states
+
+| State | Meaning |
+| --- | --- |
+| NEW | Thread created but not started |
+| RUNNABLE | Eligible to execute or currently executing |
+| BLOCKED | Waiting to acquire an intrinsic monitor lock |
+| WAITING | Waiting indefinitely for an applicable action |
+| TIMED_WAITING | Waiting for up to a specified time |
+| TERMINATED | Thread execution has ended |
+
+An important distinction: Java does not expose separate READY and RUNNING values in Thread.State. Both are covered by RUNNABLE.
+
+Also, a thread waiting for some native I/O operations can appear RUNNABLE even though it is not currently using the CPU.
+
+These are Java-level states, not an exact representation of every operating-system scheduling state. [Thread.State (Java SE 17 &amp; JDK 17)]
+
+#### 9.4.2 Lifecycle diagram
+
+<Diagram id="thread-lifecycle" />
+
+The diagram shows start, monitor contention, indefinite or timed waiting, and termination. Waiting can end after notification, interruption, timeout or another applicable event; reacquiring a monitor may require BLOCKED.
+
+After calling start(), a thread becomes eligible for execution.
+
+It may execute immediately, or the scheduler may allow another thread to execute first.
+
+A very short task may already have terminated before another thread inspects its state.
+
+BLOCKED
+
+Suppose Thread A owns an object's intrinsic monitor.
+
+Thread B attempts to enter a synchronized block guarded by that same monitor.
+
+Thread B may enter BLOCKED until the monitor becomes available.
+
+WAITING
+
+Common causes include:
+
+These operations have different purposes, but each can cause indefinite waiting under applicable conditions.
+
+TIMED_WAITING
+
+Common causes include:
+
+A thread may return from certain timed waits earlier than the specified timeout, for example because of notification or interruption.
+
+TERMINATED
+
+A thread reaches TERMINATED when its run() method finishes normally or ends because of an uncaught exception.
+
+#### 9.4.3 Complete lifecycle demonstration
+
+**Expected output:**
+
+We deliberately inspect only the states that this program can establish reliably.
+
+Calling getState() immediately after start() would not guarantee any single intermediate state.
+
+#### 9.4.4 Thread scheduling
+
+For ordinary platform threads, scheduling is managed by the underlying operating system in cooperation with the JVM.
+
+The scheduler decides when a runnable thread receives CPU time.
+
+Important consequences:
+
+Starting Thread A before Thread B does not guarantee that A finishes first.
+
+Thread output order can vary between executions.
+
+Threads can be preempted while executing.
+
+Scheduling does not guarantee fairness unless an applicable mechanism provides a relevant guarantee.
+
+Thread priorities
+
+Java platform-thread priorities range from:
+
+**Example:**
+
+A higher priority is not a reliable guarantee that the thread executes first or finishes first. Actual scheduling behavior depends on the JVM and operating system. Never implement business logic that depends on thread priority.
+
+Context switching
+
+A context switch occurs when execution changes from one thread to another.
+
+Relevant execution state must be preserved and restored.
+
+Context switching, scheduler activity and disrupted CPU-cache locality can create overhead.
+
+This is one reason that creating thousands of platform threads for small CPU-bound tasks may reduce performance.

@@ -1,0 +1,139 @@
+This section addresses one of the biggest sources of confusion in your original notes.
+
+#### 4.5.1 Method Area
+
+The Method Area is a logical runtime memory area defined by the JVM specification.
+
+It holds per-class structures such as:
+
+Runtime constant pools.
+
+Field and method information.
+
+Method and constructor code.
+
+Other class-related runtime information.
+
+The JVM specification does not mandate its exact physical location or memory- management implementation.
+
+#### 4.5.2 Metaspace
+
+Metaspace is a HotSpot-specific implementation mechanism used to store class metadata in native memory.
+
+Before Java 8, HotSpot used a memory area called Permanent Generation, or PermGen, for substantial class-related information.
+
+<SourceFigure src="/assets/java/memory-and-types/page-23-figure-1.webp" description={"HotSpot through Java 7 used PermGen. Java 8 and later use native-memory-based Metaspace for class metadata."} width={951} height={180} />
+
+Java 8 onward
+
+Java 7 and earlier
+
+Metaspace
+
+PermGen
+
+Native-memory-based class metadata
+
+Older HotSpot class metadata storage.
+
+storage.
+
+Metaspace can grow subject to available memory and JVM configuration.
+
+An application loading excessive numbers of classes, or retaining obsolete class loaders, may eventually encounter:
+
+~~~text
+java.lang.OutOfMemoryError: Metaspace
+~~~
+
+### What information is stored in Metaspace?
+
+In modern HotSpot, it contains substantial runtime information about loaded classes, including method metadata, class structure and internal runtime representations. It does not mean that every piece of information associated with a class must be physically stored there.
+
+For example, the `java.lang.Class` object representing a loaded class is itself a heap object.
+
+#### 4.5.3 Runtime constant pool
+
+Every loaded class or interface has a runtime constant pool derived from its class-file constant pool.
+
+Consider:
+
+~~~java
+class Demo {
+
+    void show() {
+
+        System.out.println("Hello Java");
+    }
+}
+~~~
+
+The compiled class file contains symbolic information referencing:
+
+~~~text
+java/lang/System
+System.out
+java/io/PrintStream.println
+"Hello Java"
+~~~
+
+During class linking and execution, the JVM uses and resolves these references as required.
+
+The runtime constant pool is not the same thing as the String intern pool.
+
+#### 4.5.4 String pool
+
+Consider:
+
+~~~java
+String a = "Java";
+
+String b = "Java";
+
+String c = new String("Java");
+System.out.println(a == b);
+
+System.out.println(a == c);
+
+System.out.println(a == c.intern());
+~~~
+
+Output:
+
+~~~text
+true
+false
+~~~
+
+<SourceFigure src="/assets/java/memory-and-types/page-25-figure-1.webp" description={"true; Heap; a; Interned String; \"Java\"; b; Separate String object; c; \"Java\""} width={951} height={579} />
+
+String literals refer to interned String objects. In modern HotSpot, these String objects reside on the heap.
+
+An explicit `new String("Java")` produces a distinct String instance, even though its text content is identical.
+
+The diagram illustrates object identity, not the internal character storage of each String.
+
+String pooling, StringBuilder, wrapper caches and immutability will be explored in more detail in Chapter 5.
+
+#### 4.5.5 Code Cache
+
+When the JVM identifies frequently executed methods or code paths, its JIT compiler may compile bytecode into native machine code.
+
+HotSpot stores generated executable code in its Code Cache.
+
+<SourceFigure src="/assets/java/memory-and-types/page-26-figure-1.webp" description={"A class method’s bytecode can be compiled by the JIT to machine code stored in the Code Cache."} width={951} height={197} />
+
+If you create 1,000 Student objects, the JVM does not normally create 1,000 independent copies of every Student method.
+
+Method implementations are associated with their defining class. The currently executing method receives its own invocation state through its frame.
+
+#### 4.5.6 Method Area vs Metaspace
+
+| Method Area | Metaspace |
+| --- | --- |
+| Defined by the JVM specification | HotSpot implementation mechanism |
+| Logical runtime area | Native-memory-based storage |
+| Describes required per-class structures | Stores substantial class metadata |
+| Physical layout not prescribed | Specific to JVM implementation |
+
+Interview answer: Metaspace is not a universal synonym for the Method Area. It is one implementation-specific mechanism used by HotSpot to store class metadata.

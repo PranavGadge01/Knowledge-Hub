@@ -1,0 +1,41 @@
+## Chapter 10 revision
+
+### Review in sequence
+
+1. Explain why an ArrayList and a text file do not solve every persistence problem.
+2. Draw the path from a Java call through JDBC and a database driver to a database row.
+3. Describe primary keys, foreign keys and unique constraints in the Student schema.
+4. Write an INSERT, SELECT, UPDATE and DELETE using a PreparedStatement.
+5. Explain why ResultSet.next() is needed before reading the first row.
+6. Distinguish SQL NULL from 0 and an empty string.
+7. Trace an enrollment transaction from auto-commit off through commit or rollback.
+8. Give one example each of a dirty read, non-repeatable read, phantom read and lost update.
+9. Explain what a connection pool reuses and what happens when a borrowed connection is closed.
+10. Describe which code belongs in Main, StudentService, StudentDao and Database.
+
+### Essential API map
+
+| Type or method | Job |
+| --- | --- |
+| DriverManager.getConnection | Obtain a JDBC Connection from a registered driver. |
+| DataSource.getConnection | Obtain a connection from a configured provider or pool. |
+| Connection.prepareStatement | Create a parameterized SQL statement. |
+| PreparedStatement.setString / setLong | Bind values at one-based parameter positions. |
+| PreparedStatement.executeQuery | Execute a query and return rows. |
+| PreparedStatement.executeUpdate | Execute a write and return an affected-row count. |
+| ResultSet.next | Move to the next row. |
+| ResultSet.wasNull | Check whether the last primitive getter read SQL NULL. |
+| Connection.commit / rollback | Finish or undo the current transaction. |
+| Statement.RETURN_GENERATED_KEYS | Request generated key values from an INSERT. |
+
+### Recall without notes
+
+Before opening the answer, explain why the following are all distinct:
+
+- The SQL query text.
+- The PreparedStatement object.
+- The ResultSet cursor.
+- The Student Java object.
+- The committed students table row.
+
+They are connected during a database operation, but they have different owners and lifetimes.

@@ -1,0 +1,241 @@
+Every ordinary Java class ultimately has `java.lang.Object` as its root superclass. Arrays are also objects and support applicable Object operations.
+
+If a class does not explicitly extend another class:
+
+~~~java
+class Student {
+}
+~~~
+
+Object is its implicit superclass.
+
+<OopFigure id="object-hierarchy" />
+
+### Important Object class methods
+
+| Method | Purpose |
+| --- | --- |
+| `toString()` | Textual representation of an object |
+| `equals(Object obj)` | Determines equality according to the implementation |
+| `hashCode()` | Produces an integer hash code |
+| `getClass()` | Returns the runtime Class representation |
+| `clone()` | Supports a controlled object-copying mechanism |
+| `wait()` | Supports monitor-based thread coordination |
+| `notify()` | Wakes a waiting thread |
+| `notifyAll()` | Wakes all threads waiting on that monitor |
+| `finalize()` | Deprecated historical finalization mechanism |
+
+We will cover wait, notify and notifyAll during multithreading.
+
+#### 3.20.1 toString()
+
+Suppose:
+
+~~~java
+class Student {
+
+    int rollNumber = 101;
+
+    String name = "Amit";
+}
+~~~
+
+When printing:
+
+~~~java
+Student student = new Student();
+
+System.out.println(student);
+~~~
+
+the default output may resemble:
+
+~~~java
+Student@2f92e0f4
+~~~
+
+This is not a reliable representation of a physical memory address. The default Object implementation produces the class name and a hexadecimal hash-code representation.
+
+We can provide more meaningful output.
+
+~~~java
+class Student {
+
+    int rollNumber = 101;
+
+    String name = "Amit";
+
+    @Override
+    public String toString() {
+
+        return "Student{rollNumber="
+            + rollNumber
+            + ", name=" + name + "}";
+    }
+}
+~~~
+
+Now:
+
+~~~java
+System.out.println(new Student());
+~~~
+
+prints:
+
+~~~text
+Student{rollNumber=101, name=Amit}
+~~~
+
+This is useful for logging and debugging.
+
+Avoid including passwords, secret tokens or other sensitive fields in `toString()` implementations.
+
+#### 3.20.2 equals() and hashCode()
+
+Consider two independently created Student objects with the same identifying data.
+
+~~~java
+Student a = new Student(101);
+
+Student b = new Student(101);
+~~~
+
+Should they be considered equal? There are two different questions:
+
+Are they literally the same object?
+
+Do they represent the same meaningful value according to our application?
+
+### Reference equality
+
+~~~java
+a == b
+~~~
+
+Returns false because the references point to distinct objects.
+
+### Logical equality
+
+~~~java
+a.equals(b)
+~~~
+
+Object's default implementation uses identity equality. A class can override this to define meaningful logical equality.
+
+### Complete equality implementation
+
+~~~java filename=EqualityDemo.java
+final class Student {
+
+    private final int rollNumber;
+
+    Student(int rollNumber) {
+
+        this.rollNumber = rollNumber;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+
+        if (this == obj) {
+
+            return true;
+        }
+
+        if (!(obj instanceof Student other)) {
+            return false;
+        }
+
+        return rollNumber == other.rollNumber;
+    }
+
+    @Override
+    public int hashCode() {
+
+        return Integer.hashCode(rollNumber);
+    }
+}
+
+public class EqualityDemo {
+
+    public static void main(String[] args) {
+
+        Student a = new Student(101);
+
+        Student b = new Student(101);
+
+        System.out.println(a == b);
+
+        System.out.println(a.equals(b));
+
+        System.out.println(
+            a.hashCode() == b.hashCode()
+        );
+    }
+}
+~~~
+
+<Download id="equality-demo" />
+
+Output:
+
+~~~text
+false
+true
+true
+~~~
+
+This example deliberately defines roll number as the Student's unique identity within the modeled system. In a real college system, the identifying key might also need to include the institution or class identifier.
+
+<JavaOop id="object-equality" />
+
+### equals() contract
+
+A correct implementation should satisfy:
+
+| Property | Meaning |
+| --- | --- |
+| Reflexive | An object equals itself |
+| Symmetric | If a equals b, then b equals a |
+| Transitive | If a equals b and b equals c, then a equals c |
+| Consistent | Repeated comparisons remain consistent while relevant state is unchanged |
+| Non-null | A non-null object does not equal null |
+
+### Why must hashCode() be overridden with equals()?
+
+Hash-based collections such as HashMap and HashSet use hash codes when organizing and locating objects.
+
+If two objects are equal according to `equals()`, they must have equal hash codes. However, the reverse is not necessarily true.
+
+Two unequal objects may have the same hash code. This is called a hash collision.
+
+We will explore the internal working of hash-based collections in Chapter 7.
+
+### Important warning
+
+Avoid using mutable fields in equality and hash-code calculations when objects are used as HashMap keys or HashSet elements.
+
+Changing those fields may make an existing entry difficult to locate correctly.
+
+#### 3.20.3 getClass()
+
+~~~java
+Animal animal = new Dog();
+
+System.out.println(
+    animal.getClass().getSimpleName()
+);
+~~~
+
+Output:
+
+~~~text
+Dog
+~~~
+
+`getClass()` identifies the actual runtime class.
+
+This differs from the compile-time reference type.
+
+We will revisit runtime class information, reflection and annotations when studying Spring.

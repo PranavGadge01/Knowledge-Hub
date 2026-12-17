@@ -1,0 +1,282 @@
+Chapter 3 introduced constructor chaining and superclass initialization.
+
+Now we will combine everything we know about class loading, static fields, instance fields, initializer blocks and object creation.
+
+There are two separate processes:
+
+Class initialization
+
+Instance initialization
+
+Static field initialization and static
+
+Instance field initialization, instance
+
+initializer blocks.
+
+initializer blocks and constructors.
+
+Normally occurs successfully once per
+
+Occurs for each ordinarily constructed
+
+loaded class de`fi`nition.
+
+object.
+
+#### 4.23.1 Initialization without inheritance
+
+<Download id="init-demo" />
+
+~~~java filename=InitDemo.java
+public class InitDemo {
+
+    static int shared = initializeStatic();
+
+    int value = initializeInstance();
+
+    static {
+
+        System.out.println("Static block");
+    }
+
+    {
+
+        System.out.println("Instance block");
+    }
+
+    InitDemo() {
+
+        System.out.println("Constructor");
+    }
+
+    static int initializeStatic() {
+
+        System.out.println("Static field");
+
+        return 100;
+    }
+
+    static int initializeInstance() {
+
+        System.out.println("Instance field");
+
+        return 50;
+    }
+
+    public static void main(String[] args) {
+
+        System.out.println("Main method");
+
+        new InitDemo();
+        System.out.println("--- Second object ---");
+
+        new InitDemo();
+    }
+}
+~~~
+
+Expected output:
+
+~~~text
+Static field
+Static block
+Main method
+Instance field
+Instance block
+Constructor
+--- Second object ---
+Instance field
+Instance block
+Constructor
+~~~
+
+### Why does the static block execute before main()?
+
+The JVM must initialize InitDemo before invoking its static main method.
+
+Ordinary static field initializers and static initializer blocks execute in their applicable textual order.
+
+Instance field initializers and instance initializer blocks execute during the construction of each object.
+
+Compile-time constants have special initialization rules and should not be treated as ordinary runtime initializer expressions.
+
+#### 4.23.2 Initialization with inheritance
+
+InheritanceInitDemo.java
+
+<Download id="inheritance-init-demo" />
+
+~~~java filename=InheritanceInitDemo.java
+class Parent {
+
+    static {
+
+        System.out.println("Parent static");
+    }
+    int a = initializeA();
+
+    {
+
+        System.out.println("Parent instance block");
+    }
+
+    Parent() {
+
+        System.out.println("Parent constructor");
+    }
+
+    static int initializeA() {
+
+        System.out.println("Parent field");
+
+        return 10;
+    }
+}
+
+class Child extends Parent {
+
+    static {
+
+        System.out.println("Child static");
+    }
+
+    int b = initializeB();
+
+    {
+
+        System.out.println("Child instance block");
+    }
+
+    Child() {
+
+        System.out.println("Child constructor");
+    }
+
+    static int initializeB() {
+        System.out.println("Child field");
+
+        return 20;
+    }
+}
+
+public class InheritanceInitDemo {
+
+    public static void main(String[] args) {
+
+        new Child();
+
+        System.out.println("--- Second object ---");
+
+        new Child();
+    }
+}
+~~~
+
+Expected output:
+
+~~~text
+Parent static
+Child static
+Parent field
+Parent instance block
+Parent constructor
+Child field
+Child instance block
+Child constructor
+--- Second object ---
+Parent field
+Parent instance block
+Parent constructor
+Child field
+Child instance block
+Child constructor
+~~~
+
+<JavaCoreLab id="initialization" />
+
+#### 4.23.3 Advanced doubt: Does initializing an outer class
+
+### initialize its nested class?
+
+Not automatically.
+
+<Download id="nested-init-demo" />
+
+~~~java filename=NestedInitDemo.java
+class Outer {
+
+    static {
+
+        System.out.println("Outer initialized");
+    }
+
+    static class Nested {
+
+        static {
+
+            System.out.println("Nested initialized");
+        }
+
+        static void show() {
+
+            System.out.println("Nested method");
+        }
+    }
+}
+
+public class NestedInitDemo {
+
+    public static void main(String[] args) {
+
+        Outer.Nested.show();
+    }
+}
+~~~
+
+Expected output:
+
+~~~text
+Nested initialized
+Nested method
+~~~
+
+Outer and Nested are separate class definitions.
+
+Invoking Nested's static method does not by itself require Outer to be initialized.
+
+If Nested's initialization or method execution accesses an applicable non-constant static field of Outer, that access may trigger Outer initialization.
+
+#### 4.23.4 What happens if static initialization fails?
+
+~~~java
+class Configuration {
+
+    static int value = initialize();
+
+    static int initialize() {
+
+        throw new IllegalStateException(
+            "Configuration failed"
+        );
+    }
+}
+~~~
+
+An active use of Configuration may initially fail with:
+
+~~~text
+ExceptionInInitializerError
+~~~
+
+Subsequent attempts to use the same erroneous class definition may fail with:
+
+~~~text
+NoClassDefFoundError: Could not initialize class Configuration
+~~~
+
+The latter message does not necessarily mean that the class file is missing.
+
+It may mean that class initialization previously failed.
+
+This is particularly important when diagnosing Java and Spring Boot startup errors.

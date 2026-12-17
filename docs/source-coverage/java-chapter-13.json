@@ -1,0 +1,86 @@
+{
+  "source": "6(2).pdf",
+  "sha256": "95765CE256FBE27091D57481A05E3883178AEFA8162C25E5BD9E6133AD73A84C",
+  "physicalPageCount": 6,
+  "reviewArtifacts": "tmp/pdfs/advanced-java-chapter-13",
+  "pages": [
+    {
+      "sourcePage": 1,
+      "description": "Java → Hibernate → JDBC → MySQL; Hibernate is not a database; component table; configuration, metadata and factory startup.",
+      "contentTypes": ["architecture diagram", "definition", "comparison table", "process flow"],
+      "embeddedImages": [],
+      "links": [],
+      "destinations": ["/library/java/advanced-java/hibernate-orm#section-13-1", "/library/java/advanced-java/hibernate-orm#section-13-2", "/library/java/advanced-java/hibernate-orm#section-13-5"],
+      "treatment": ["preserved", "reconstructed", "enhanced", "corrected"],
+      "verification": "Page render and extracted text compared; architecture and component responsibilities represented accessibly.",
+      "missingInformation": [],
+      "reconstruction": ["Roadmap-required supplements are identified in the chapter audit."],
+      "consolidation": "Architecture and startup responsibilities are taught across the introduction and sections 13.1, 13.2 and 13.5."
+    },
+    {
+      "sourcePage": 2,
+      "description": "Six-line Hibernate bootstrap program; Configuration, XML and annotation registration.",
+      "contentTypes": ["code", "configuration walkthrough", "explanation"],
+      "embeddedImages": [],
+      "links": [],
+      "destinations": ["/library/java/advanced-java/hibernate-orm#section-13-3", "/library/java/advanced-java/hibernate-orm#section-13-5"],
+      "treatment": ["preserved", "reconstructed", "enhanced", "corrected"],
+      "verification": "Page render and text compared; bootstrap is presented progressively and checked against the pinned project API.",
+      "missingInformation": [],
+      "reconstruction": ["Modern project configuration and secret handling are supplementary."],
+      "consolidation": "Original setup steps are joined into one explained bootstrap sequence."
+    },
+    {
+      "sourcePage": 3,
+      "description": "SessionFactory, Session and transaction explanations; Student entity annotations and relational mapping.",
+      "contentTypes": ["code", "object/table mapping", "definitions", "comparison"],
+      "embeddedImages": [],
+      "links": [],
+      "destinations": ["/library/java/advanced-java/hibernate-orm#section-13-3", "/library/java/advanced-java/hibernate-orm#section-13-5", "/library/java/advanced-java/hibernate-orm#section-13-6", "/library/java/advanced-java/hibernate-orm#section-13-8"],
+      "treatment": ["preserved", "reconstructed", "enhanced", "corrected"],
+      "verification": "Rendered mapping and code checked; transaction guidance is qualified for read-only work and application boundaries.",
+      "missingInformation": [],
+      "reconstruction": ["The runnable stage adapts the source singular table and int identifier to the existing plural-table schema and Long identifiers."],
+      "consolidation": "Entity mapping and session roles are separated into the lessons listed as destinations."
+    },
+    {
+      "sourcePage": 4,
+      "description": "Student/table mapping; save, get, update and delete examples; action queue and snapshot comparison.",
+      "contentTypes": ["code", "table mapping", "execution flow", "explanation"],
+      "embeddedImages": [],
+      "links": [],
+      "destinations": ["/library/java/advanced-java/hibernate-orm#section-13-3", "/library/java/advanced-java/hibernate-orm#section-13-7", "/library/java/advanced-java/hibernate-orm#section-13-9"],
+      "treatment": ["preserved", "reconstructed", "enhanced", "corrected", "consolidated"],
+      "verification": "Page render and text checked; historical API examples are identified and modern equivalents are distinguished.",
+      "missingInformation": [],
+      "reconstruction": ["SQL timing and transaction commit are explained separately from queued work and flush."],
+      "consolidation": "Write-behind, dirty checking and CRUD are connected across sections 13.7 and 13.9."
+    },
+    {
+      "sourcePage": 5,
+      "description": "Entity lifecycle state table; repeated-get cache; dialect table; create, update, validate and none schema modes; persistence flow begins and continues on page 6.",
+      "contentTypes": ["state table", "code", "comparison table", "process flow"],
+      "embeddedImages": [],
+      "links": [],
+      "destinations": ["/library/java/advanced-java/hibernate-orm#section-13-7", "/library/java/advanced-java/hibernate-orm#section-13-8", "/library/java/advanced-java/hibernate-orm#section-13-13", "/library/java/advanced-java/hibernate-orm#section-13-14", "/library/java/advanced-java/hibernate-orm#section-13-18"],
+      "treatment": ["preserved", "reconstructed", "enhanced", "corrected", "consolidated"],
+      "verification": "Page render and extracted text compared; lifecycle, cache and schema diagrams are represented in the article and simulations.",
+      "missingInformation": [],
+      "reconstruction": ["Unsafe claims about schema update are qualified; later relationships, fetching and performance lessons are marked as additions."],
+      "consolidation": "The flow that crosses the page boundary is reconstructed as one semantic sequence."
+    },
+    {
+      "sourcePage": 6,
+      "description": "Continuation of Java → save → SQL → JDBC → storage → commit flow; summary of Hibernate capabilities.",
+      "contentTypes": ["process flow continuation", "summary", "explanation"],
+      "embeddedImages": [],
+      "links": [],
+      "destinations": ["/library/java/advanced-java/hibernate-orm#section-13-9", "/library/java/advanced-java/hibernate-orm#section-13-18"],
+      "treatment": ["preserved", "reconstructed", "enhanced", "corrected", "consolidated"],
+      "verification": "Continued flow checked with the adjacent source page; SQL execution timing and optional services are clarified.",
+      "missingInformation": [],
+      "reconstruction": ["Roadmap additions are distinguished from original six-page source content in the human-readable audit."],
+      "consolidation": "The page 5–6 flow is presented as one ordered lifecycle model."
+    }
+  ]
+}

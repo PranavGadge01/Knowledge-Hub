@@ -1,0 +1,142 @@
+### destructors
+
+Your original PDF explains that Java does not provide a C++-style destructor and introduces the deprecated `finalize()` method.
+
+We need to distinguish object memory management from resource management.
+
+### Object lifecycle
+
+<Diagram id="gc" />
+
+<Simulation id="reachability" />
+
+<OopFigure id="object-lifecycle" />
+
+#### 3.21.1 Does Java have a destructor?
+
+Not in the deterministic C++ sense.
+
+Java does not normally require programmers to manually deallocate ordinary objects.
+
+The garbage collector reclaims memory belonging to unreachable objects.
+
+~~~java
+Student s = new Student();
+
+s = null;
+~~~
+
+If no other live reference path reaches that Student object, it becomes eligible for garbage collection.
+
+It is not guaranteed to be reclaimed immediately.
+
+#### 3.21.2 Why should we avoid finalize()?
+
+Historically, Object exposed:
+
+~~~java
+protected void finalize() throws Throwable
+~~~
+
+It was used in attempts to perform cleanup before reclamation.
+
+However, finalization is unreliable, can introduce performance and security problems, and is deprecated.
+
+Do not use it for important resource cleanup.
+
+#### 3.21.3 Garbage collection does not close every resource
+
+Suppose your object opens:
+
+A database connection.
+
+A file.
+
+A network socket.
+
+An external system handle.
+
+These resources may need deterministic cleanup even when Java manages the object's memory automatically.
+
+Java provides `AutoCloseable` and try-with-resources.
+
+### Complete resource-management example
+
+~~~java filename=ResourceDemo.java
+class Session implements AutoCloseable {
+
+    Session() {
+
+        System.out.println("Session opened");
+    }
+
+    void execute() {
+
+        System.out.println("Executing operation");
+    }
+
+    @Override
+    public void close() {
+
+        System.out.println("Session closed");
+    }
+}
+
+public class ResourceDemo {
+
+    public static void main(String[] args) {
+
+        try (Session session = new Session()) {
+
+            session.execute();
+        }
+    }
+}
+~~~
+
+<Download id="resource-demo" />
+
+Output:
+
+~~~text
+Session opened
+Executing operation
+Session closed
+~~~
+
+<OopFigure id="resources" />
+
+The try-with-resources statement invokes `close()` when leaving the applicable block after successful resource initialization, including when an exception occurs.
+
+This is directly relevant to JDBC, Hibernate and file handling.
+
+### Do not confuse these three terms
+
+final
+
+finally
+
+finalize()
+
+| Java modifier | Exception-handling construct | Deprecated Object method |
+| --- | --- | --- |
+| Restricts reassignment or extension | Executes cleanup-related code on applicable control paths | Historical finalization |
+| Used with variables, methods and classes | Used with try statements | Should not be relied on |
+
+#### 3.21.4 Other ways Java objects may be created
+
+Ordinary object creation uses `new`, but Java also provides or supports other creation mechanisms.
+
+| Approach | Example |
+| --- | --- |
+| Ordinary construction | `new Student()` |
+| Reflective construction | `type.getDeclaredConstructor().newInstance()` |
+| Cloning | Supported `clone()` implementation |
+| Deserialization | Reconstruction through supported serialization mechanisms |
+| Factory method | `Student.create()` |
+
+A factory method is an API design technique; internally, it may use `new`, return an existing object or delegate to another creation mechanism.
+
+Not every object-reconstruction mechanism executes the same ordinary constructor chain.
+
+Frameworks such as Spring may use reflective construction or generated infrastructure to create and manage application objects. We will examine these mechanisms later.

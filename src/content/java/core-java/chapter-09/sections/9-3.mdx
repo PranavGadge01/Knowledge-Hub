@@ -1,0 +1,82 @@
+Your notes identify two foundational approaches: extending Thread and implementing Runnable.
+
+We will begin with exactly those two approaches.
+
+## Reconstructed runnable examples
+
+The PDF export omitted several complete Java components in this section. The following downloadable suite provides compiled equivalents for extending `Thread`, implementing `Runnable`, using a lambda, calling `run()` directly, starting a thread, and waiting with `join()`. Its names and visible responsibilities follow the surrounding source explanation; it is not the missing original source.
+
+<Download id="reconstructed-concurrency" />
+
+#### 9.3.1 Method 1 — Extending the Thread class
+
+ThreadClassDemo.java
+
+**Expected output:**
+
+The run() method defines the work.
+
+The start() method initiates independent thread execution.
+
+The join() method waits for the started thread to terminate.
+
+#### 9.3.2 Method 2 — Implementing Runnable
+
+RunnableDemo.java
+
+**Expected output:**
+
+Runnable defines the work, while Thread represents the execution mechanism.
+
+#### 9.3.3 Method 3 — Runnable with a lambda
+
+This connects directly to Chapter 8.
+
+Runnable is a functional interface:
+
+Therefore, we can supply its implementation as a lambda.
+
+No separate task class is required for this simple example.
+
+#### 9.3.4 Reconstructing your original three-thread example
+
+ThreeThreadsDemo.java
+
+One possible output:
+
+The first three lines may appear in a different order.
+
+The final line appears after all three successful join() calls.
+
+This is a runnable reconstruction of the responsibilities listed in your original notes, not an actual file-downloading application.
+
+#### 9.3.5 Thread vs Runnable
+
+| Extending Thread | Implementing Runnable |
+| --- | --- |
+| Couples task behavior to a Thread subclass | Separates task behavior from execution |
+| Uses the class's single superclass relationship | Allows extension of another class |
+| Can customize Thread behavior | Focuses on the work to perform |
+| Less reusable with different task executors | Easily submitted to executors |
+| Useful for selected specialized cases | Generally preferred for ordinary tasks |
+
+For professional application code, prefer separating task logic from thread management.
+
+Runnable, Callable and executor services help achieve that separation.
+
+#### 9.3.6 start() vs run() — important interview topic
+
+| Call | Thread executing run() | What the caller does |
+| --- | --- | --- |
+| worker.run() | Calling thread | Executes the method body directly, then continues. No new thread starts. |
+| worker.start() | Independently started worker | Can continue while the worker executes. |
+
+Complete verification example
+
+**Expected output:**
+
+Directly calling run() did not start the Thread object, so the subsequent start() remains valid.
+
+However, a Thread object cannot be started twice.
+
+Even after the thread terminates, it cannot be restarted. Create another Thread instance instead.

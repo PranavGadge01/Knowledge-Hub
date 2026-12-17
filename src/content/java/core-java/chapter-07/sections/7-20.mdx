@@ -1,0 +1,116 @@
+Not every key-based problem requires a general-purpose HashMap.
+
+#### 7.20.1 EnumMap
+
+
+
+EnumMap is designed for enum keys.
+
+```java
+
+ import java.util.*;
+ public class EnumMapDemo {
+ enum Status {
+
+```
+
+PENDING, COMPLETED, CANCELLED
+
+```java
+
+ }
+ public static void main(String[] args) {
+
+```
+
+Map&lt;Status, Integer&gt; counts =
+
+```java
+
+ new EnumMap<>(Status.class);
+ counts.put(Status.PENDING, 10);
+ counts.put(Status.COMPLETED, 25);
+ counts.put(Status.CANCELLED, 2);
+ System.out.println(counts);
+ }
+ }
+
+```
+
+**Output:**
+
+```java
+
+ {PENDING=10, COMPLETED=25, CANCELLED=2}
+
+```
+
+EnumMap uses efficient enum-oriented storage and iterates keys in their declaration order.
+
+EnumSet is its useful counterpart for sets of enum constants:
+
+Set&lt;Status&gt; activeStatuses =
+
+```java
+
+ EnumSet.of(
+
+```
+
+Status.PENDING, Status.COMPLETED
+
+```java
+
+ );
+
+```
+
+#### 7.20.2 WeakHashMap
+
+
+
+WeakHashMap uses weakly referenced keys.
+
+An entry may disappear after its key is no longer strongly or softly reachable elsewhere and the applicable garbage-collection and map-cleanup processes occur.
+
+Map&lt;Object, String&gt; map =
+
+```java
+
+ new WeakHashMap<>();
+ Object key = new Object();
+ map.put(key, "Metadata");
+ key = null;
+
+```
+
+There is no guarantee about exactly when the mapping will disappear.
+
+Also, values are ordinarily held strongly. A value that strongly refers back to its own key can prevent the intended reclamation. WeakHashMap is useful for specialized object-associated metadata. It is not a predictable time-based or size-based cache.
+
+#### 7.20.3 IdentityHashMap
+
+
+
+IdentityHashMap compares keys using reference identity rather than ordinary equals() equality.
+
+Map&lt;String, Integer&gt; map =
+
+```java
+
+ new IdentityHashMap<>();
+ map.put(new String("Java"), 1);
+ map.put(new String("Java"), 2);
+ System.out.println(map.size());
+
+```
+
+**Output:**
+
+2
+
+It is intended for specialized identity-based algorithms, such as tracking object graphs during traversal.
+
+Do not replace ordinary HashMap with IdentityHashMap unless object identity is explicitly the required comparison policy.
+
+PART VI — ADVANCED COLLECTIONS

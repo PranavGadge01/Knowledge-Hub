@@ -1,0 +1,161 @@
+#### 5.2.1 Different ways to create strings
+
+### Using a string literal
+
+~~~java
+String a = "Java";
+~~~
+
+This refers to the canonical interned String corresponding to that literal.
+
+### Using the new keyword
+
+~~~java
+String b = new String("Java");
+~~~
+
+This explicitly creates a distinct String object.
+
+### Using a character array
+
+~~~java
+char[] letters = {'J', 'a', 'v', 'a'};
+
+String c = new String(letters);
+~~~
+
+### Using encoded bytes
+
+~~~java
+import java.nio.charset.StandardCharsets;
+
+// Inside a method
+
+byte[] bytes = {74, 97, 118, 97};
+
+String d = new String(
+    bytes,
+    StandardCharsets.UTF_8
+);
+~~~
+
+### Using String.valueOf()
+
+~~~java
+String e = String.valueOf(123);
+
+String f = String.valueOf(true);
+~~~
+
+`e` contains `"123"` and `f` contains `"true"` .
+
+### Complete runnable program
+
+StringCreationDemo.java
+
+<Download id="string-creation-demo" />
+
+~~~java filename=StringCreationDemo.java
+import java.nio.charset.StandardCharsets;
+
+public class StringCreationDemo {
+    public static void main(String[] args) {
+
+        String a = "Java";
+
+        String b = new String("Java");
+
+        char[] letters = {'J', 'a', 'v', 'a'};
+
+        String c = new String(letters);
+
+        byte[] bytes = {74, 97, 118, 97};
+
+        String d = new String(
+            bytes,
+            StandardCharsets.UTF_8
+        );
+
+        String e = String.valueOf(123);
+
+        System.out.println(a);
+        System.out.println(b);
+        System.out.println(c);
+        System.out.println(d);
+        System.out.println(e);
+    }
+}
+~~~
+
+Expected output:
+
+~~~text
+Java
+Java
+Java
+Java
+123
+~~~
+
+Although several strings contain identical text, their object identities may differ.
+
+#### 5.2.2 Internal structure of String
+
+A String object contains information that represents its textual value. The internal implementation changed significantly between Java 8 and Java 9.
+
+### Java 8 — traditional representation
+
+Java 8's String implementation used a `char[]` backing array.
+
+A Java char represents a 16-bit UTF-16 code unit.
+
+For the text `"Java"` , the character payload would occupy eight bytes, excluding headers and other object fields.
+
+### Java 9 onwards — Compact Strings
+
+Modern OpenJDK String implementations use a `byte[]` backing array along with encoding-related information, commonly represented by a field named `coder` .
+
+When all characters can be represented using Latin-1, one byte per code unit is sufficient. Otherwise, the implementation uses a UTF-16 representation.
+
+<SourceFigure src="/assets/java/memory-and-types/page-163-figure-1.webp" description={"The Java 8 char array model uses eight bytes of character payload for Java. The modern compact Latin-1 representation uses four payload bytes and records the encoding separately."} width={951} height={648} />
+
+Object headers and other fields are excluded.
+
+A simplified conceptual representation of modern OpenJDK String is:
+
+~~~java
+public final class String {
+
+    private final byte[] value;
+
+    private final byte coder;
+
+    // Hash-code caching and other internal details
+}
+~~~
+
+This is not the complete actual implementation.
+
+### Why Compact Strings?
+
+Many applications store large amounts of text consisting primarily of ASCII or other Latin-1 characters:
+
+API property names.
+
+Email addresses.
+
+URLs.
+
+JSON messages.
+
+Database identifiers.
+
+English text.
+
+Using fewer bytes for these characters can reduce memory usage and garbage collection pressure.
+
+If a String contains characters outside Latin-1, its backing representation uses UTF-16 when compact strings are enabled.
+
+Important: Compact Strings do not change the public String API. Methods such as
+
+`length()` and `charAt()` still operate according to Java's UTF-16 model.

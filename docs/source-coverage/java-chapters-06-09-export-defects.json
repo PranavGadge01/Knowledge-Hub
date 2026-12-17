@@ -1,0 +1,44 @@
+{
+  "source": "ChatGPT-Structure Java Notes Plan-20261203-2107.pdf",
+  "sha256": "7b924e4982091f4cfb19c60f1060cbba300218a81304a589b7b6b959605fdc9d",
+  "chapter9UnsupportedComponentManifest": "java-chapter-09-reconstruction.json",
+  "chapter9UnsupportedComponentOccurrenceCount": 211,
+  "additionalExportDefectCount": 5,
+  "additionalExportDefects": [
+    {
+      "sourcePage": 71,
+      "chapter": 6,
+      "defect": "unsupported textarea control",
+      "destination": "chapter-06/sections/6-18.mdx",
+      "reconstructionTarget": "JavaNextLab: accessible student-record input"
+    },
+    {
+      "sourcePage": 120,
+      "chapter": 6,
+      "defect": "unsupported textarea control",
+      "destination": "chapter-06/sections/6-25.mdx",
+      "reconstructionTarget": "JavaNextLab: accessible file-copy input"
+    },
+    {
+      "sourcePage": 401,
+      "chapter": 8,
+      "defect": "unsupported date-picker control",
+      "destination": "chapter-08/sections/8-16.mdx",
+      "reconstructionTarget": "JavaNextLab: accessible ISO date control and tested date model"
+    },
+    {
+      "sourcePage": 490,
+      "chapter": 9,
+      "defect": "unsupported embedded SVG thread-lifecycle diagram",
+      "destination": "chapter-09/sections/9-4.mdx",
+      "reconstructionTarget": "shared accessible Diagram component: thread-lifecycle"
+    },
+    {
+      "sourcePage": 506,
+      "chapter": 9,
+      "defect": "unsupported embedded SVG deadlock-cycle diagram",
+      "destination": "chapter-09/sections/9-8.mdx",
+      "reconstructionTarget": "shared accessible Diagram component: deadlock-cycle"
+    }
+  ]
+}

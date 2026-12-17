@@ -1,0 +1,129 @@
+Your original notes contain a copy constructor example that copies Student roll number and name.
+
+We will preserve that concept and extend it to understand what happens when objects contain references to mutable objects.
+
+#### 3.7.1 Copy constructor
+
+Java does not automatically generate copy constructors. A copy constructor is an ordinary constructor that we design to accept another object of the same class.
+
+~~~java filename=CopyDemo.java
+class Student {
+
+    int rollNumber;
+    String name;
+
+    Student(int rollNumber, String name) {
+
+        this.rollNumber = rollNumber;
+        this.name = name;
+    }
+
+    Student(Student other) {
+
+        this(other.rollNumber, other.name);
+    }
+}
+
+public class CopyDemo {
+
+    public static void main(String[] args) {
+
+        Student s1 = new Student(101, "Ram");
+
+        Student s2 = new Student(s1);
+
+        s2.name = "Rahul";
+
+        System.out.println(s1.name);
+        System.out.println(s2.name);
+        System.out.println(s1 == s2);
+    }
+}
+~~~
+
+<Download id="copy-demo" />
+
+Output:
+
+~~~text
+Ram
+Rahul
+false
+~~~
+
+The constructor creates a separate Student object.
+
+Although the name references may initially refer to the same String, Strings are immutable. Reassigning s2's name does not modify s1's name.
+
+#### 3.7.2 Shallow copy
+
+Suppose Student also contains an array of marks.
+
+~~~java
+class Student {
+
+    String name;
+    int[] marks;
+
+    Student(String name, int[] marks) {
+
+        this.name = name;
+        this.marks = marks;
+    }
+
+    Student(Student other) {
+
+        this.name = other.name;
+        this.marks = other.marks;
+    }
+}
+~~~
+
+Usage:
+
+~~~java
+Student a = new Student(
+    "Amit",
+    new int[]{80, 90}
+);
+Student b = new Student(a);
+
+b.marks[0] = 100;
+
+System.out.println(a.marks[0]);
+~~~
+
+Output:
+
+~~~text
+100
+~~~
+
+The Student objects are different, but their marks fields refer to the same array.
+
+#### 3.7.3 Deep copy
+
+To create an independent copy of this particular mutable array:
+
+~~~java
+Student(Student other) {
+
+    this.name = other.name;
+
+    this.marks = other.marks.clone();
+}
+~~~
+
+Now the two Student objects contain separate marks arrays.
+
+<JavaOop id="object-copying" />
+
+### Reference assignment vs shallow copy vs deep copy
+
+| Reference assignment | Shallow copy | Deep copy |
+| --- | --- | --- |
+| Same outer object | New outer object | New outer object |
+| Same nested state | Nested references may be shared | Relevant mutable nested state is independently copied |
+| `b = a` | Copy fields directly | Copy mutable objects recursively as required |
+
+Cloning a multidimensional array only clones the outer array unless its inner arrays are also copied. In real applications, define which objects should remain shared and which must be copied. A deep copy is not always desirable, particularly when objects represent shared database entities.

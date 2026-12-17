@@ -1,0 +1,259 @@
+#### 8.15.1 The traditional null problem
+
+
+
+Consider a method that finds a student:
+
+```java
+
+ Student student = repository.findById(101);
+ System.out.println(student.getName());
+
+```
+
+If the student does not exist and the method returns null, this can throw NullPointerException.
+
+We could explicitly check:
+
+```java
+
+ if (student != null) {
+ System.out.println(student.getName());
+ }
+
+```
+
+Java 8 introduced Optional as an abstraction for representing a value that may or may not be present.
+
+Optional&lt;Student&gt; student =
+
+```java
+
+ repository.findById(101);
+
+```
+
+The method's return type makes the possibility of absence explicit.
+
+#### 8.15.2 Optional internal concept
+
+| Optional state | Contained value | isPresent() |
+| --- | --- | --- |
+| Present Optional | "Java" | true |
+| Empty Optional | No value | false |
+
+An Optional is either empty or contains a non-null value. It cannot represent a present null value. The Optional reference itself can technically be null, but returning null in place of an Optional defeats the purpose of the API.
+
+#### 8.15.3 Creating Optional objects
+
+```java
+Optional<String> a = Optional.of("Java");
+Optional<String> b = Optional.ofNullable(null);
+Optional<String> c = Optional.empty();
+```
+
+Optional.of() creates a present Optional and throws NullPointerException for a null argument. Optional.ofNullable() creates an empty Optional for a null argument. Optional.empty() explicitly creates an empty Optional.
+
+| Method | Purpose |
+| --- | --- |
+| of() | Creates a present Optional from a non-null value |
+| ofNullable() | Accepts a potentially null value |
+| empty() | Creates an empty Optional |
+| isPresent() | Checks for a present value |
+| isEmpty() | Checks for absence — Java 11 |
+| get() | Returns a present value or throws if empty |
+| ifPresent() | Executes an action when a value exists |
+| ifPresentOrElse() | Present and absent actions — Java 9 |
+| orElse() | Returns value or supplied fallback |
+| orElseGet() | Returns value or evaluates fallback supplier |
+| orElseThrow(supplier) | Returns value or throws supplied exception |
+| orElseThrow() | No-argument overload — Java 10 |
+| map() | Transforms a present value |
+| flatMap() | Transforms using an Optional-returning function |
+| filter() | Retains value when predicate matches |
+| stream() | Converts into a zero-or-one-element stream — Java 9 |
+
+#### 8.15.4 Why get() should be used carefully
+
+
+
+```java
+
+ Optional<String> value = Optional.empty();
+ System.out.println(value.get());
+
+```
+
+This throws NoSuchElementException.
+
+Blindly calling get() simply replaces a potential NullPointerException with another potential failure.
+
+Prefer an operation that explicitly handles absence.
+
+```java
+
+ String name = value.orElse("Unknown");
+
+```
+
+Or, when absence is an application error:
+
+```java
+
+ String name = value.orElseThrow(
+ () -> new IllegalStateException("Name missing")
+ );
+
+```
+
+#### 8.15.5 orElse() vs orElseGet()
+
+This is one of the most frequently asked Java 8 interview questions.
+
+```java
+String eager = optional.orElse(loadDefault());
+String lazy = optional.orElseGet(() -> loadDefault());
+```
+
+Java evaluates loadDefault() before invoking orElse(), so it executes even when the Optional contains a value. The orElseGet() supplier is invoked only when the Optional is empty.
+
+| Call | When fallback evaluation occurs |
+| --- | --- |
+| orElse(loadDefault()) | Before the method call, for present and empty Optional values |
+| orElseGet(() -> loadDefault()) | Only when the Optional is empty |
+
+Complete runnable demonstration:
+
+```java
+import java.util.Optional;
+
+public class OptionalFallbackDemo {
+    static String loadDefault() {
+        System.out.println("Loading fallback");
+        return "Guest";
+    }
+
+    public static void main(String[] args) {
+        Optional<String> name = Optional.of("Amit");
+        System.out.println(name.orElse(loadDefault()));
+        System.out.println("---");
+        System.out.println(name.orElseGet(OptionalFallbackDemo::loadDefault));
+    }
+}
+```
+
+**Expected output:**
+
+```text
+Loading fallback
+Amit
+---
+Amit
+```
+
+Both calls return Amit, but only the first unnecessarily evaluates the fallback. In the interactive fallback simulator, the present value "Amit" with orElseGet() produces "Amit" without executing the fallback; switch the method or presence state to compare the console and result.
+
+#### 8.15.6 Optional.map() and flatMap()
+
+
+
+Suppose an Optional contains a student's name.
+
+```java
+Optional<String> name = Optional.of("Java");
+Optional<Integer> length = name.map(String::length);
+```
+
+**Result:** Optional[4]. If the original Optional is empty, the mapping function does not execute. If Optional.map() produces a null result, the result is empty.
+
+For an Optional&lt;Student&gt; named student and an Optional-returning method:
+
+```java
+Optional<String> findEmail(Student student)
+```
+
+Compare map() with flatMap():
+
+```java
+Optional<Optional<String>> nested = student.map(this::findEmail);
+Optional<String> flattened = student.flatMap(this::findEmail);
+```
+
+flatMap() avoids creating nested Optional containers. The supplied flatMap function must return a non-null Optional.
+
+#### 8.15.7 Optional in Spring Boot and database repositories
+
+
+
+Later, when studying Spring Data JPA, we will frequently encounter methods such as:
+
+```java
+
+ Optional<Student> findById(Long id);
+
+```
+
+An ordinary service-layer pattern is:
+
+```java
+
+ Student student = repository.findById(id)
+ .orElseThrow(
+ () -> new StudentNotFoundException(
+ "Student not found: " + id
+ )
+ );
+
+```
+
+This combines Optional, lambdas and the custom exceptions studied in Chapter 6.
+
+#### 8.15.8 Complete practical Optional program
+
+
+
+```java
+
+ import java.util.*;
+ public class OptionalStudentDemo {
+ record Student(int id, String name) {}
+ static Optional<Student> findStudent(int id) {
+ List<Student> students = List.of(
+ new Student(101, "Amit"),
+ new Student(102, "Neha")
+ );
+ return students.stream()
+ .filter(s -> s.id() == id)
+ .findFirst();
+ }
+ public static void main(String[] args) {
+ String found = findStudent(101)
+ .map(Student::name)
+ .orElse("Not found");
+ String missing = findStudent(999)
+ .map(Student::name)
+ .orElse("Not found");
+ System.out.println(found);
+ System.out.println(missing);
+ }
+ }
+
+```
+
+**Expected output:**
+
+Amit Not found
+
+Optional best practices
+
+Prefer Optional for method return values when absence is an expected and meaningful result.
+
+Avoid unnecessarily wrapping every field or parameter in Optional. It is not automatically suitable for serialization, JPA entity fields or every DTO design.
+
+Do not compare Optional instances using reference identity. Optional is a value-based class.
+
+Its purpose is to make the absence of a value explicit, not to eliminate all null-related errors automatically. [Optional (Java SE 17 &amp; JDK 17)]
+
+## Interactive experiment
+
+<JavaNextLab chapter={8} id="optional-fallback" />
