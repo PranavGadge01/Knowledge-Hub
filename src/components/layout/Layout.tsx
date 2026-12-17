@@ -62,7 +62,7 @@ export function Layout({ children }: { children: ReactNode }) {
     window.history.scrollRestoration = 'manual'
     return () => { window.history.scrollRestoration = previous }
   }, [])
-  const [effectiveDark, setEffectiveDark] = useState(() => document.documentElement.dataset.theme === 'dark')
+  const [effectiveDark, setEffectiveDark] = useState(() => typeof document !== 'undefined' && document.documentElement.dataset.theme === 'dark')
   useEffect(() => {
     const observer = new MutationObserver(() => setEffectiveDark(document.documentElement.dataset.theme === 'dark'))
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
@@ -86,7 +86,7 @@ export function Layout({ children }: { children: ReactNode }) {
   useLayoutEffect(() => {
     if (!chapters.some(chapter => chapter.path === pathname) && !hash) window.scrollTo(0, 0)
   }, [pathname, hash])
-  const mac = /Mac|iPhone|iPad/.test(navigator.platform)
+  const mac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform)
   const nextTheme = (data.theme === 'system' ? effectiveDark : data.theme === 'dark') ? 'light' : 'dark'
   return <div className={`app-shell ${compact ? 'rail-collapsed' : ''}`}>
     <a className="skip-link" href="#main-content">Skip to content</a>

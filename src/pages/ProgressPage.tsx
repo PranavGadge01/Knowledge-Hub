@@ -1,13 +1,11 @@
 import { useRef, useState } from 'react'
 import { Download, RotateCcw, Upload } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { usePageTitle } from '../app/usePageTitle'
 import { Breadcrumbs } from '../components/layout/Layout'
 import { chapterOf, chapters } from '../content/library'
 import { useProgress } from '../progress/context'
 
 export default function ProgressPage() {
-  usePageTitle('Learning progress')
   const { data, issue, resetChapter, resetAll, importBackup, setTheme } = useProgress()
   const [message, setMessage] = useState('')
   const fileInput = useRef<HTMLInputElement>(null)

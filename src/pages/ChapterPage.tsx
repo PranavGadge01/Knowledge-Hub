@@ -2,7 +2,6 @@ import { use, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { ArrowUp, BookOpen, Bookmark, Check, ChevronDown, ChevronRight, ClipboardPenLine, Clock3, Hash, Link2, List, NotebookPen } from 'lucide-react'
 import { NotFound } from '../app/App'
-import { usePageTitle } from '../app/usePageTitle'
 import { Article } from '../components/content/Article'
 import { ChapterAssessment } from '../components/assessment/Assessment'
 import { loadJavaFundamentals } from '../components/interactive/java-fundamentals/JavaFundamentals'
@@ -222,6 +221,5 @@ export default function ChapterPage() {
   const chapter = chapters.find(entry => entry.path === pathname.replace(/\/$/, ''))
   const requested = search.get('mode') as Mode
   const mode = chapter?.modes.includes(requested) ? requested : 'notes'
-  usePageTitle(chapter?.title)
   return chapter ? <ChapterBody key={`${chapter.id}-${mode}`} chapter={chapter} mode={mode} hash={hash} resume={search.get('resume') === '1'} /> : <NotFound />
 }

@@ -2,7 +2,6 @@ import { useEffect } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { ChevronDown, CircleCheck, Flag } from 'lucide-react'
 import { NotFound } from '../app/App'
-import { usePageTitle } from '../app/usePageTitle'
 import { Breadcrumbs } from '../components/layout/Layout'
 import { availableChapter, chapters, subjectOf, subjectPath } from '../content/library'
 import { useProgress } from '../progress/context'
@@ -11,7 +10,6 @@ export default function Roadmap() {
   const { hash } = useLocation()
   const subject = subjectOf(useParams().subject ?? '')
   const { data } = useProgress()
-  usePageTitle('Handbook roadmap')
   useEffect(() => {
     if (!hash) return
     const target = document.getElementById(hash.slice(1))

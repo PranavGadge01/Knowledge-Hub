@@ -1,7 +1,6 @@
 import { ArrowRight, BookOpen, Bookmark, ChevronRight, Clock3, CodeXml, Coffee, Cpu, FileCode2, LibraryBig, ListChecks, Map, NotebookText, TriangleRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { site } from '../app/config'
-import { usePageTitle } from '../app/usePageTitle'
 import { chapters, chapterOf, sectionsCount, subjectOf, subjectPath, subjects } from '../content/library'
 import { useProgress } from '../progress/context'
 import { Breadcrumbs } from '../components/layout/Layout'
@@ -18,7 +17,6 @@ export function PipelineArt() {
 
 export function LibraryHome({ catalog = false }: { catalog?: boolean }) {
   const { data } = useProgress()
-  usePageTitle(catalog ? 'Library' : undefined)
   const last = data.visits[0]
   const resume = last && chapterOf(last.chapterId)
   const first = chapters[0]

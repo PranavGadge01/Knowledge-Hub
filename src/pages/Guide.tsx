@@ -2,7 +2,6 @@ import { use } from 'react'
 import { useParams } from 'react-router-dom'
 import type { MDXContent } from 'mdx/types'
 import { NotFound } from '../app/App'
-import { usePageTitle } from '../app/usePageTitle'
 import { Article } from '../components/content/Article'
 import { Breadcrumbs } from '../components/layout/Layout'
 import { loadArticle } from '../content/articles'
@@ -12,7 +11,6 @@ const guides = new Map<string, Promise<MDXContent>>()
 
 export default function Guide() {
   const subject = subjectOf(useParams().subject ?? '')
-  usePageTitle('Handbook Guide')
   if (!subject) return <NotFound />
   if (!guides.has(subject.guide)) guides.set(subject.guide, loadArticle(subject.guide))
   const Content = use(guides.get(subject.guide)!)

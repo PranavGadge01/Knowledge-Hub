@@ -1,13 +1,11 @@
 import { BookOpen, Coffee, Layers3, Map, NotebookText } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import { NotFound } from '../app/App'
-import { usePageTitle } from '../app/usePageTitle'
 import { Breadcrumbs } from '../components/layout/Layout'
 import { chapters, subjectOf, subjectPath } from '../content/library'
 
 export default function SubjectPage() {
   const subject = subjectOf(useParams().subject ?? '')
-  usePageTitle(subject?.name)
   if (!subject) return <NotFound />
   const path = subjectPath(subject.id)
   const live = chapters.filter(chapter => chapter.subjectId === subject.id)

@@ -2,6 +2,7 @@ import { Component, Suspense, lazy, type ReactNode } from 'react'
 import { Link, Route, Routes, useLocation } from 'react-router-dom'
 import { Layout } from '../components/layout/Layout'
 import { LibraryHome } from '../pages/LibraryHome'
+import { usePageTitle } from './usePageTitle'
 
 const SubjectPage = lazy(() => import('../pages/SubjectPage'))
 const Roadmap = lazy(() => import('../pages/Roadmap'))
@@ -48,5 +49,6 @@ function RouteContent() {
 }
 
 export function App() {
+  usePageTitle()
   return <Layout><RouteContent /></Layout>
 }

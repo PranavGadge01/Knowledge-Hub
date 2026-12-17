@@ -1,12 +1,10 @@
 import { Bookmark, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { usePageTitle } from '../app/usePageTitle'
 import { Breadcrumbs } from '../components/layout/Layout'
 import { chapters, sectionHref, subjectOf } from '../content/library'
 import { useProgress } from '../progress/context'
 
 export default function Bookmarks() {
-  usePageTitle('Bookmarks')
   const { data, toggle } = useProgress()
   const items = chapters.flatMap(chapter => {
     const subject = subjectOf(chapter.subjectId)

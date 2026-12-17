@@ -4,6 +4,7 @@ import { decodeProgress, empty, readProgress, withoutChapter, writeProgress } fr
 
 export function ProgressProvider({ children }: { children: ReactNode }) {
   const [initial] = useState(() => {
+    if (typeof window === 'undefined') return { progress: empty(), issue: '' }
     try { return readProgress(window.localStorage) }
     catch { return { progress: empty(), issue: 'Browser storage is unavailable.' } }
   })
