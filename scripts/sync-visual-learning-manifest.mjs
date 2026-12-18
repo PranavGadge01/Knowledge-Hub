@@ -78,7 +78,7 @@ try {
 
   const next = {
     title: 'Java Master Notes visual-learning transformation',
-    standard: 'Information-preserving, visual-first teaching across Chapters 1–13.',
+    standard: 'Information-preserving, visual-first teaching across Chapters 1–14.',
     chapters: await Promise.all(chapters.map(async chapter => {
       const number = String(chapter.number).padStart(2, '0')
       const existing = previous.chapters.find(item => item.id === chapter.id)

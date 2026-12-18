@@ -1,0 +1,12 @@
+### From a choice to a call
+
+In `Garage.main`, input selects an implementation. Passing its reference gives `Car` what it needs to dispatch `start()`. Building the program introduces a different requirement. Maven resolves Spring so a separate probe can compile. The launcher must still see those classes when the probe runs. Only a running container configured to manage our objects could take over their assembly.
+
+| Distinction | Test your explanation against Garage |
+| --- | --- |
+| [Interface and implementation](/library/java/spring-framework-and-boot/introduction-to-spring-and-maven#section-14-3) | `Engine` promises an operation. `ElectricEngine` supplies its body. |
+| [Reference and object](/library/java/spring-framework-and-boot/introduction-to-spring-and-maven#section-14-3) | Two variables can refer to one engine. Reassigning one variable leaves the other unchanged. |
+| [Object injection and artifact resolution](/library/java/spring-framework-and-boot/introduction-to-spring-and-maven#section-14-4) | A constructor receives E1. Maven obtains a library artifact. |
+| [Dependency and plugin](/library/java/spring-framework-and-boot/introduction-to-spring-and-maven#section-14-6) | The probe needs Spring classes. The build uses the compiler plugin. |
+| [Phase and goal](/library/java/spring-framework-and-boot/introduction-to-spring-and-maven#section-14-7) | `test` names a point in the lifecycle. `surefire:test` executes tests there. |
+| [Compile and runtime classpaths](/library/java/spring-framework-and-boot/introduction-to-spring-and-maven#section-14-8) | `javac` must resolve the import. The separate launch must resolve the compiled reference. |

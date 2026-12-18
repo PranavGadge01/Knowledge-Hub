@@ -1,0 +1,60 @@
+### Who assembles the service?
+
+Read the startup code from [13.16](/library/java/advanced-java/hibernate-orm#section-13-16) in execution order. Here the original nested expression is split into locals so you can put a breakpoint after each decision. The listener has already configured the database connection settings.
+
+```java filename="AppListener.java · expanded successful path" lines=3-4
+pool = new HikariDataSource(config);
+factory = HibernateBootstrap.build(pool, "validate");
+Store store = new HibernateStore(factory);
+StudentService service = new StudentService(store);
+event.getServletContext().setAttribute("studentService", service);
+```
+
+The pool supplies connections. The Hibernate factory uses that pool to open sessions. The store needs the factory, and the service saves a reference to its `Store`. An **object graph** is this set of particular instances and the references between them. A class diagram can tell us a service accepts a store. It cannot tell us whether two services received the *same* store.
+
+Suppose we add a reporting service that counts students and timestamps each report. This is a proposed extension. It needs an extra input, a clock, so that tests can fix the time.
+
+```java filename="Startup extension · illustrative fragment"
+java.time.Clock clock = java.time.Clock.systemUTC();
+ReportService reports = new ReportService(store, clock);
+```
+
+Now compare two ways to build that graph. Follow the creation order first, then read the field references below it.
+
+<figure className="diagram">
+  <h4>Manual assembly · the listener creates or obtains each object</h4>
+  <Flow steps={['AppListener reads settings', 'Creates pool and factory', 'Creates store S1 and obtains clock', 'Supplies S1 to both services']} />
+  <h4>Managed assembly · a possible Spring configuration</h4>
+  <Flow steps={['Application supplies definitions, settings and sharing rules', 'Container obtains pool and factory', 'Creates one shared S1 and obtains clock', 'Injects S1 into both services']} />
+  <h4>References held in either design</h4>
+  <Flow steps={['StudentService', 'store → S1', 'factory → F1']} />
+  <Flow steps={['ReportService', 'store → same S1', 'factory → same F1']} />
+  <figcaption>S1 is one HibernateStore. Both paths reach the same factory. ReportService also holds the clock. These labels identify objects within this example.</figcaption>
+</figure>
+
+In a test of the service, pass a fake `Store` and omit the database branch altogether. That is the payoff of the [DAO boundary in 10.7](/library/java/advanced-java/jdbc-and-databases#section-10-7) and the [MVC split in 12.9](/library/java/advanced-java/advanced-servlets-and-jsp#section-12-9). The service can keep its validation rules while the storage changes.
+
+For a small graph, keep the construction together just as the listener does. Its shutdown callback closes the factory before the pool. Imagine copying startup into three controllers. Changing a pool limit now means finding every copy. Each copy might create another pool. A failure midway leaves a question about which resources need closing. The number of places making the same decision matters more than the number of `new` expressions.
+
+### Which part could Spring take over?
+
+With a **library** you call a function when you need its behavior. A **framework** also defines points at which it calls your code. You saw this when Tomcat invoked the listener. This shift in who directs some part of the work is **inversion of control** (IoC).
+
+**Spring Framework** includes an IoC container, a running part of the application that reads configuration, creates or obtains selected objects, supplies collaborators and manages their configured lifetimes. An object it manages is a **Spring bean**. You can write `new` inside a factory method and have Spring manage the returned object. JavaBean naming and property conventions answer a separate question about how tools inspect classes.
+
+Supplying a collaborator from outside its consumer is **dependency injection** (DI). The original listener already injects the store through the constructor. Spring can perform that operation once we specify which objects it should manage. If the service constructs its own store internally, starting a container leaves that choice in the service.
+
+XML definitions, annotated classes found by scanning and Java configuration methods can coexist. An annotation supplies information to a running mechanism. Merely writing one starts nothing. Spring Core supplies the container, Web MVC routes requests to controllers, data access support coordinates work such as transactions, and aspect-oriented programming (AOP) can apply behavior around selected calls. Spring Boot builds on Spring with starters, conventional startup and conditional auto-configuration. In Chapter 17 we’ll follow that startup into the application context.
+
+### Who is responsible?
+
+| Tool or component | Input | Job | Result | Common wrong assumption |
+| --- | --- | --- | --- | --- |
+| JDK tools | Source and classpath | `javac` compiles, `jar` packages | Classes or an archive | Installing Java supplies Spring |
+| JVM | Launch configuration and class files | Load, link and execute code | Running program | Every available class becomes an object |
+| Maven | POM and requested work | Resolve artifacts and invoke build tools | Classpaths, reports, package | It chooses the engine |
+| Application code | Arguments and configuration | Select, create and call objects | A connected car | An import creates a collaborator |
+| Spring container | Bean definitions and dependencies | Construct and wire selected objects | Managed instances | It manages every object on the heap |
+| Spring Boot | Application entry point, libraries and settings | Bootstrap Spring and apply defaults | Configured context | Its parent POM starts the program |
+
+Maven itself runs on a JVM. Launching your program with `java` starts another process with its own inputs. Before we delegate construction, let’s find the exact line that makes a choice expensive to change.

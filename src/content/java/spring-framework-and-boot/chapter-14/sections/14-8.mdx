@@ -1,0 +1,252 @@
+import { Project } from '../GarageLab'
+
+### One build, two entry points
+
+Use JDK 17. Extract the project and run the commands from `garage` beside `pom.xml`. The wrapper selects Maven 3.9.16. Use the file selector to inspect the exact sources in the ZIP. For the incremental exercise, keep an untouched copy of the complete POM to restore later.
+
+<Project />
+
+### 1 · Run the car with the JDK alone
+
+Check the toolchain first. Compare Maven’s reported Java home with the JDK you intend to use.
+
+<CodeTabs tabs={['PowerShell', 'macOS / Linux']}>
+
+<div>
+
+```powershell
+java -version
+.\mvnw.cmd -v
+```
+
+</div>
+
+<div>
+
+```bash
+chmod +x mvnw
+java -version
+./mvnw -v
+```
+
+</div>
+
+</CodeTabs>
+
+The checkout already contains the finished project. For the first run, compile **only** the five car files into `plain`. Neither the probe nor any Maven dependency participates. A shorter relative path keeps all five inputs visible.
+
+<CodeTabs tabs={['PowerShell', 'macOS / Linux']}>
+
+<div>
+
+```powershell
+$src = "src/main/java/com/knowledgehub/garage"
+javac --release 17 -d plain "$src/Engine.java" "$src/PetrolEngine.java" "$src/ElectricEngine.java" "$src/Car.java" "$src/Garage.java"
+java -cp plain com.knowledgehub.garage.Garage
+java -cp plain com.knowledgehub.garage.Garage electric
+```
+
+</div>
+
+<div>
+
+```bash
+src="src/main/java/com/knowledgehub/garage"
+javac --release 17 -d plain "$src/Engine.java" "$src/PetrolEngine.java" "$src/ElectricEngine.java" "$src/Car.java" "$src/Garage.java"
+java -cp plain com.knowledgehub.garage.Garage
+java -cp plain com.knowledgehub.garage.Garage electric
+```
+
+</div>
+
+</CodeTabs>
+
+```text filename="Captured output · two runs"
+Petrol engine started
+Electric engine started
+```
+
+Find the two assignments in `Garage.java`. With zero arguments the first branch supplies petrol. The single case-sensitive word `electric` supplies an electric engine. Any other input throws `IllegalArgumentException` before a car is built. Java dispatches through the same `Car.start()` in both successful runs.
+
+### 2 · Let Maven compile the probe too
+
+In an exercise copy, replace `pom.xml` with the **Project** tab from [14.5](/library/java/spring-framework-and-boot/introduction-to-spring-and-maven#section-14-5). Leave the full source tree in place. This time Maven scans `src/main/java`, including `LibraryProbe.java`. Predict the result before compiling.
+
+<CodeTabs tabs={['PowerShell', 'macOS / Linux']}>
+
+<div>
+
+```powershell
+.\mvnw.cmd clean compile
+```
+
+</div>
+
+<div>
+
+```bash
+./mvnw clean compile
+```
+
+</div>
+
+</CodeTabs>
+
+```text filename="Captured compiler diagnostic · shortened path"
+LibraryProbe.java:[3,35] package org.springframework.context does not exist
+```
+
+The root cause is visible in the missing package name. This compiler has no path to Spring. Use the **Add Spring** POM and repeat `clean compile`. To run the tests as well, restore the **Complete POM** from the ZIP, which adds JUnit and the pinned plugins. Check the selected dependencies before making the package.
+
+<CodeTabs tabs={['PowerShell', 'macOS / Linux']}>
+
+<div>
+
+```powershell
+.\mvnw.cmd dependency:tree
+.\mvnw.cmd clean package
+jar tf target/garage-1.0.0.jar
+```
+
+</div>
+
+<div>
+
+```bash
+./mvnw dependency:tree
+./mvnw clean package
+jar tf target/garage-1.0.0.jar
+```
+
+</div>
+
+</CodeTabs>
+
+### 3 · Inspect what passed and what got packaged
+
+```text filename="Captured build and archive · selected lines"
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS
+META-INF/MANIFEST.MF
+com/knowledgehub/garage/Car.class
+com/knowledgehub/garage/ElectricEngine.class
+com/knowledgehub/garage/Engine.class
+com/knowledgehub/garage/Garage.class
+com/knowledgehub/garage/LibraryProbe.class
+com/knowledgehub/garage/PetrolEngine.class
+```
+
+Open `CarTest.java` in the project selector. The recording engine starts at zero calls. Construction leaves it at zero. One call to `car.start()` must return `"recorded"` and leave the count at one. Hard-coding the string fails the counter assertion. Calling the engine twice fails it too. The second test supplies `null` and checks the failure at construction.
+
+Inspect `target/classes`, `target/test-classes` and `target/surefire-reports` separately. The full JAR listing has application classes and Maven metadata. It has neither `CarTest.class` nor `ApplicationContext.class` nor nested Spring JARs. This ordinary **thin JAR** relies on separately supplied libraries.
+
+### 4 · Keep the build fixed and change only the main class
+
+Both programs came from the same successful build. Give them exactly the same launch classpath. The final command is an intentional failure.
+
+<CodeTabs tabs={['PowerShell', 'macOS / Linux']}>
+
+<div>
+
+```powershell
+java -cp target/classes com.knowledgehub.garage.Garage
+java -cp target/classes com.knowledgehub.garage.Garage electric
+java -cp target/classes com.knowledgehub.garage.LibraryProbe
+```
+
+</div>
+
+<div>
+
+```bash
+java -cp target/classes com.knowledgehub.garage.Garage
+java -cp target/classes com.knowledgehub.garage.Garage electric
+java -cp target/classes com.knowledgehub.garage.LibraryProbe
+```
+
+</div>
+
+</CodeTabs>
+
+```text filename="Captured results · stack trace shortened"
+Petrol engine started
+Electric engine started
+Exception in thread "main" java.lang.NoClassDefFoundError: org/springframework/context/ApplicationContext
+    at com.knowledgehub.garage.LibraryProbe.main(LibraryProbe.java:7)
+Caused by: java.lang.ClassNotFoundException: org.springframework.context.ApplicationContext
+```
+
+We reached line 7 of `LibraryProbe.main`. That rules out a misspelled main class. `Garage` runs because the engine path never needs Spring. The probe asks the JVM to resolve a type outside `target/classes`.
+
+
+**Predict the smallest repair.** Which input to the last command should change?
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Keep the bytecode and the POM. Make the resolved library files visible to this Java process by adding a second classpath entry. The local Maven repository is not automatically searched by `java`. [Review the two searches](/library/java/spring-framework-and-boot/introduction-to-spring-and-maven#section-14-4).
+
+</details>
+
+### 5 · Supply the runtime libraries
+
+Ask the dependency plugin to copy compile and runtime libraries into `target/dependency`. The quoted wildcard includes the JARs directly inside it. Keep the directory of application classes for the probe. For the last run, replace that directory with the packaged JAR.
+
+<CodeTabs tabs={['PowerShell', 'macOS / Linux']}>
+
+<div>
+
+```powershell
+.\mvnw.cmd dependency:copy-dependencies "-DincludeScope=runtime"
+java -cp "target/classes;target/dependency/*" com.knowledgehub.garage.LibraryProbe
+java -cp "target/garage-1.0.0.jar;target/dependency/*" com.knowledgehub.garage.Garage electric
+```
+
+</div>
+
+<div>
+
+```bash
+./mvnw dependency:copy-dependencies "-DincludeScope=runtime"
+java -cp "target/classes:target/dependency/*" com.knowledgehub.garage.LibraryProbe
+java -cp "target/garage-1.0.0.jar:target/dependency/*" com.knowledgehub.garage.Garage electric
+```
+
+</div>
+
+</CodeTabs>
+
+```text filename="Captured output · repaired probe and packaged car"
+Available type: ApplicationContext
+Electric engine started
+```
+
+The probe can now obtain the type’s simple name. The packaged car still follows the argument in `main`. This JAR has no `Main-Class` entry selecting an entry point for `java -jar`. A missing entry point means the launcher does not know which main to call. A missing dependency can occur after the right main has already begun.
+
+### 6 · Restore a known build
+
+Confirm that you have restored the complete POM and unmodified sources. Run a clean verification and repeat the copy goal because cleaning removes the copied JARs. The separate `plain` directory plays no part.
+
+<CodeTabs tabs={['PowerShell', 'macOS / Linux']}>
+
+<div>
+
+```powershell
+.\mvnw.cmd clean verify
+.\mvnw.cmd dependency:copy-dependencies "-DincludeScope=runtime"
+```
+
+</div>
+
+<div>
+
+```bash
+./mvnw clean verify
+./mvnw dependency:copy-dependencies "-DincludeScope=runtime"
+```
+
+</div>
+
+</CodeTabs>
+
+Return to the puzzle. The resolved Spring library made an interface visible. `Garage.main` still reads the argument, constructs the engine and passes it into `new Car(engine)`. Nothing here starts a Spring container. In Chapter 15 we will give one configuration for those choices and ask the container to build and connect the selected objects.

@@ -74,8 +74,8 @@ test('the syllabus keeps both original Week 7 rows and filters source coverage',
 
 test('a direct roadmap chapter link opens volume six with availability and completion separate', async ({ page }) => {
   await page.goto('/library/java/roadmap#chapter-36')
-  await expect(page.getByText('13 / 36 chapters', { exact: true })).toBeVisible()
-  await expect(page.getByText('0 / 13 available', { exact: true })).toBeVisible()
+  await expect(page.getByText('14 / 36 chapters', { exact: true })).toBeVisible()
+  await expect(page.getByText('0 / 14 available', { exact: true })).toBeVisible()
   const upcomingChapter = page.locator('#chapter-36')
   await expect(upcomingChapter.getByRole('heading', { name: 'Complete Production-Level Food Delivery Application' })).toBeVisible()
   await expect(upcomingChapter.getByText('Upcoming', { exact: true })).toBeVisible()

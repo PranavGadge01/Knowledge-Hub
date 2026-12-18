@@ -1,0 +1,95 @@
+### Make the car start
+
+Give the engine one operation. Its return value lets a caller print the message, show it in a screen or assert it in a test. The car has no reason to decide where output goes.
+
+<CodeTabs tabs={['Car.java', 'PetrolEngine.java', 'Engine.java', 'Garage.java']}>
+
+<div>
+
+```java filename=Car.java lines=4
+package com.knowledgehub.garage;
+
+public final class Car {
+    private final PetrolEngine engine = new PetrolEngine();
+
+    public String start() {
+        return engine.start();
+    }
+}
+```
+
+</div>
+
+<div>
+
+```java filename=PetrolEngine.java
+package com.knowledgehub.garage;
+
+public final class PetrolEngine implements Engine {
+    public String start() {
+        return "Petrol engine started";
+    }
+}
+```
+
+</div>
+
+<div>
+
+```java filename=Engine.java
+package com.knowledgehub.garage;
+
+public interface Engine {
+    String start();
+}
+```
+
+</div>
+
+<div>
+
+```java filename=Garage.java lines=5-6
+package com.knowledgehub.garage;
+
+public final class Garage {
+    public static void main(String[] args) {
+        Car car = new Car();
+        System.out.println(car.start());
+    }
+}
+```
+
+</div>
+
+</CodeTabs>
+
+This is snapshot A. Keep these files together, separate from the later versions. Follow the call from the last tab.
+
+1. `new Car()` begins construction. After the superclass constructor runs, the field initializer evaluates `new PetrolEngine()`. A reference to the new instance goes into the field.
+2. The constructor finishes. The local variable `car` receives a reference to the car. A second `new Car()` would run the initializer again and get a separate engine.
+3. Java evaluates the argument to `println` first. `car.start()` calls `engine.start()`, passes the returned string back unchanged and gives the caller this line to print.
+
+```text filename="Garage · output"
+Petrol engine started
+```
+
+### Two decisions on one line
+
+| Read the field from left to right | Decision | Cost of changing it |
+| --- | --- | --- |
+| `PetrolEngine engine` | The declared type limits what the field can hold | An unrelated ElectricEngine cannot be assigned |
+| `new PetrolEngine()` | The initializer chooses and constructs a particular implementation | Every caller gets petrol, even a test that wants to count calls |
+
+If an independent `ElectricEngine` implements the same operation, the smallest replacement inside this design changes both names. A test double, a substitute that lets us observe what the car does, would need another edit to production code.
+
+```java filename="Car.java · alternative field declarations"
+// Electric build
+private final ElectricEngine engine = new ElectricEngine();
+
+// Test build instead of the line above
+private final RecordingEngine engine = new RecordingEngine();
+```
+
+One fixed choice can be reasonable for an internal detail with no independent variation. Here a real caller needs to switch engines and a test needs to observe delegation. Shipping different versions of `Car` for each need makes the cost concrete.
+
+**Predict before opening B.** If I change only the field type to `Engine`, can the caller now choose an electric engine? Keep your eye on the expression to the right of `=`.

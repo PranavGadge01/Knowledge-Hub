@@ -1,0 +1,72 @@
+import { PomSteps } from '../GarageLab'
+
+### Start with the build you already used
+
+In [11.8](/library/java/advanced-java/web-fundamentals-and-servlets#section-11-8), Maven compiled StudentWeb and assembled a WAR for Tomcat. Garage needs a console JAR instead. Both builds begin with a **Project Object Model** (POM). Maven normally looks for `pom.xml` in the current directory. You can select another descriptor with `-f`.
+
+[Download Garage](/assets/java/spring-framework-and-boot/chapter-14/garage.zip) and extract it. Open the folder containing `pom.xml`. The tree below shows both the files you receive and what a later build generates. Collapse `target` to picture the project after `clean`.
+
+<FileTree entries={['garage/', '  pom.xml · authored build descriptor', '  README.md · commands and results', '  src/main/java/com/knowledgehub/garage/ · six application source files', '  src/main/resources/ · optional, absent here', '  src/test/java/com/knowledgehub/garage/CarTest.java · two tests', '  src/test/resources/ · optional, absent here', '  mvnw · Unix wrapper', '  mvnw.cmd · Windows wrapper', '  .mvn/wrapper/maven-wrapper.properties · distribution selection', '  target/ · generated, removed by clean', '    classes/ · main bytecode', '    test-classes/ · test bytecode', '    surefire-reports/ · test evidence', '    garage-1.0.0.jar · package result', '    dependency/ · only after the copy goal']} />
+
+Maven leaves the sources, POM, README and wrapper in place. The default local repository, `~/.m2/repository`, lives outside this tree. The hand-compiled `manual` directory from the previous experiment is outside `target` too.
+
+### Build one POM in three steps
+
+<PomSteps />
+
+Read the first coordinate as `com.knowledgehub:garage:1.0.0`. The group identifies the publisher’s namespace, the artifact identifies this project within the group, and the version identifies its release. With `jar` packaging, the default output is `target/garage-1.0.0.jar`. The Spring dependency has its own three coordinates nested under `dependencies`.
+
+Three version numbers answer different questions. `modelVersion` 4.0.0 identifies the POM model. `1.0.0` identifies our application release. Maven 3.9.16 is the executable interpreting the model. `maven.compiler.release` asks the compiler to target Java 17 language rules, bytecode and supported platform API. It does not install that JDK. `project.build.sourceEncoding` specifies UTF-8 for build tools that read the setting.
+
+<details className="technical-details">
+<summary>Where did Maven get settings I never wrote?</summary>
+
+A project POM is one input. It can inherit settings from a parent. All Maven projects also inherit defaults from the Super POM. The **effective POM** combines the project, inherited settings, active profiles and defaults. Garage has no explicit parent or repository declaration. Run `.\mvnw.cmd help:effective-pom` or `./mvnw help:effective-pom` and find the inherited Central entry. User settings can redirect repository traffic through a mirror.
+
+</details>
+
+### Where did the Spring JAR come from?
+
+<figure className="diagram">
+<h4>First resolution of a fixed release · simplified</h4>
+<Flow steps={['Effective POM', 'org.springframework:spring-context:7.0.12', 'Check local repository', 'On a miss, consult configured remotes such as Central']} />
+<Flow steps={['Read published POM and dependency metadata', 'Resolve required JARs', 'Cache artifacts locally', 'Build task selects classpath']} />
+<h4>Cached run</h4>
+<Flow steps={['Same release requested', 'Usable local POMs and JARs', 'Reuse for this task']} />
+<figcaption>Follow one coordinate into the repository below. Dependencies and plugins can require further lookups.</figcaption>
+</figure>
+
+```text filename="Inside the default local repository"
+org/springframework/spring-context/7.0.12/
+  spring-context-7.0.12.pom
+  spring-context-7.0.12.jar
+```
+
+A cached release saves downloads. Other plugins, missing metadata or update policies may still require the network. Running the lifecycle through `install` also puts *your own* project’s POM and artifact in the local repository for another project to consume.
+
+### Which Maven and which Java?
+
+<CodeTabs tabs={['PowerShell', 'macOS / Linux']}>
+
+<div>
+
+```powershell
+java -version
+.\mvnw.cmd -v
+```
+
+</div>
+
+<div>
+
+```bash
+java -version
+chmod +x mvnw
+./mvnw -v
+```
+
+</div>
+
+</CodeTabs>
+
+The wrapper scripts read `.mvn/wrapper/maven-wrapper.properties` and fetch the selected Maven distribution if it is missing. Teammates get the same Maven version. They still need a JDK and network access for uncached downloads. Check the Java version and Java home in the Maven output too. If you use installed Maven, check `mvn -v` and substitute `mvn` for the wrapper. The next command will show why a single Spring declaration brought along several JARs.

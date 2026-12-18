@@ -12,7 +12,7 @@ import { Breadcrumbs } from '../components/layout/Layout'
 import { loadAssessment } from '../content/article-modules'
 import { loadArticle } from '../content/articles'
 import { availableChapter, chapters, subjectOf, subjectPath } from '../content/library'
-import type { Chapter, Mode, Section } from '../content/types'
+import type { Chapter, Mode, Section, SourceReference } from '../content/types'
 import { useProgress } from '../progress/context'
 
 const modeLabels = { notes: 'Detailed notes', revision: 'Quick revision', practice: 'Practice & interview' }
@@ -146,6 +146,14 @@ function SectionTitle({ section, path }: { section: Section; path: string }) {
   </header>
 }
 
+function sourceCaption(source: SourceReference, footer = false) {
+  const name = source.label ?? source.file
+  if (!source.pages) return name
+  const [first, last] = source.pages
+  const single = first === last && (!footer || source.label)
+  return name + (single ? ' · p. ' + first : ' · pp. ' + first + '–' + last)
+}
+
 function ChapterBody({ chapter, mode, hash, resume }: { chapter: Chapter; mode: Mode; hash: string; resume: boolean }) {
   prepare(chapter, mode)
   const page = useRef<HTMLDivElement>(null)
@@ -194,7 +202,7 @@ function ChapterBody({ chapter, mode, hash, resume }: { chapter: Chapter; mode: 
           <SectionTitle section={section} path={chapter.path} />
           <Article Content={Contents[index + 1]} folder={folder} extra={Revision ? { Revision: () => <Article Content={Revision} folder={folder} /> } : undefined} />
           {index === chapter.sections.length - 1 && Assessment && <ChapterAssessment chapterId={chapter.id} assessment={Assessment} ChallengeContent={ChallengeContent ?? undefined} />}
-          {section.sources?.length ? <div className="source-page">{section.sources.map(source => `${source.file}${source.pages ? ` · ${source.pages[0] === source.pages[1] ? `p. ${source.pages[0]}` : `pp. ${source.pages[0]}–${source.pages[1]}`}` : ''}`).join(' · ')}</div> : section.pages && <div className="source-page">Source PDF · {section.pages[0] === section.pages[1] ? `p. ${section.pages[0]}` : `pp. ${section.pages[0]}–${section.pages[1]}`}</div>}
+          {section.sources?.length ? <div className="source-page">{section.sources.map(source => sourceCaption(source)).join(' · ')}</div> : section.pages && <div className="source-page">Source PDF · {section.pages[0] === section.pages[1] ? `p. ${section.pages[0]}` : `pp. ${section.pages[0]}–${section.pages[1]}`}</div>}
         </section>)}
       </>}
       {mode === 'revision' && <section className="learning-view" id="revision"><h2>Quick revision</h2>{Revision && <Article Content={Revision} folder={folder} />}</section>}
@@ -204,7 +212,7 @@ function ChapterBody({ chapter, mode, hash, resume }: { chapter: Chapter; mode: 
       </section>}
       <footer className="chapter-footer">
         <button type="button" className={`button ${done ? 'selected' : 'primary'}`} aria-pressed={done} onClick={() => progress.toggle('chapters', chapter.id)}><Check size={17} /> {done ? 'Chapter completed' : 'Mark chapter complete'}</button>
-        <p>Sources · {[chapter.source, ...(chapter.additionalSources ?? [])].map(source => `${source.file}${source.pages ? ` · pp. ${source.pages.join('–')}` : ''}`).join('; ')}</p>
+        <p>Sources · {[chapter.source, ...(chapter.additionalSources ?? [])].map(source => sourceCaption(source, true)).join('; ')}</p>
         <nav aria-label="Chapter navigation">{previous && <Link className="button" to={previous.path}>Previous chapter</Link>}
           {next ? <Link className="button" to={next.path}>Next · {next.title}<ChevronRight size={16} /></Link> : upcoming && <Link className="button" to={`${subjectPath(subject.id)}/roadmap#chapter-${upcoming.number}`}>Upcoming · {upcoming.title}<ChevronRight size={16} /></Link>}
         </nav>

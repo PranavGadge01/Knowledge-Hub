@@ -32,7 +32,9 @@ function Quiz({ questions, chapterId }: { questions: Question[]; chapterId: stri
         {question.options.map((option, index) => <label key={option} className={`quiz-option ${submitted && index === question.correct ? 'correct' : ''} ${submitted && answers[question.id] === index && index !== question.correct ? 'incorrect' : ''}`}>
           <input type="radio" name={`quiz-${chapterId}-${question.id}`} checked={answers[question.id] === index} onChange={() => setAnswers(previous => ({ ...previous, [question.id]: index }))} /> {option}
         </label>)}
-        {submitted && <p className="answer-explanation"><strong>{result.rows[i].correct ? 'Correct. ' : 'Correct answer. '}</strong>{!result.rows[i].correct && <>{question.options[question.correct]}. </>}{question.explanation}</p>}
+        {submitted && <p className="answer-explanation"><strong>{result.rows[i].correct ? 'Correct. ' : 'Correct answer. '}</strong>{!result.rows[i].correct && <>{question.options[question.correct]}. </>}{question.explanation}
+          {question.sectionAnchor && <> <Link to={{ search: '', hash: '#' + question.sectionAnchor }}>Review the related concept</Link></>}
+        </p>}
       </fieldset>)}
       {!submitted ? <button type="submit" className="button primary" disabled={result.answered !== result.total}>Submit quiz</button> :
         <button type="button" className="button" onClick={() => { setAnswers({}); setMistakesOnly(false); setSubmitted(false); document.getElementById('quiz')?.scrollIntoView() }}><RotateCcw size={16} /> Retry quiz</button>}

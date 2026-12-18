@@ -1,0 +1,135 @@
+### What was the last operation that succeeded?
+
+Start there and open the next stage. Keep the first relevant error in view. For Maven commands below, use the project wrapper or equivalent installed Maven.
+
+<details className="technical-details">
+<summary>The shell opened, but the build tool did not start</summary>
+
+| Evidence | Smallest check and likely cause | Repair and verification |
+| --- | --- | --- |
+| `mvn` is not recognized | Try `mvn -v`. Installed Maven is missing from PATH. | Use the supplied wrapper. Confirm `.\mvnw.cmd -v` reports 3.9.16. |
+| Wrapper command not found | List the current folder. You may be above `garage` or missing the scripts. | Open the extracted root with `.mvn/wrapper`. Restore missing files from the ZIP and check the wrapper version. |
+| JAVA_HOME is not defined correctly | Compare `java -version` and the Java home from the wrapper if it starts. | Point JAVA_HOME at the JDK root. Run both version checks again. |
+
+</details>
+
+<details className="technical-details">
+<summary>Maven started, but it could not read the project</summary>
+
+| Evidence | Smallest check and likely cause | Repair and verification |
+| --- | --- | --- |
+| No POM in this directory | Locate `pom.xml`. The current folder may be `src` or the ZIP parent. | Run from the folder containing the POM. Check `mvn validate`. |
+| Non-parseable POM | Read the XML line and column in the first error. Check for a mismatched closing tag. | Repair that pair or restore the complete POM. Validate again. |
+
+</details>
+
+<details className="technical-details">
+<summary>The POM loaded, but an artifact did not resolve</summary>
+
+| Evidence | Smallest check and likely cause | Repair and verification |
+| --- | --- | --- |
+| Could not find artifact | Read the exact group, artifact and version. Compare spelling and published releases with the complete POM. | Correct the coordinate or unavailable version. Repeat `dependency:tree`. |
+| Cannot access Central in offline mode | Look for `-o` or offline settings and a missing local artifact. | Use an online build when permitted and confirm that the requested coordinate resolves. |
+| Could not transfer artifact | Read the first repository URL and response. A timeout or 403 can implicate connectivity or mirror access. | Check the configured network or authorized mirror. Retry the same goal and confirm the transfer succeeds. |
+
+</details>
+
+<details className="technical-details">
+<summary>Resolution succeeded, but the compiler stopped</summary>
+
+| Evidence | Smallest check and likely cause | Repair and verification |
+| --- | --- | --- |
+| package … does not exist | Find the failing import and check the tree. Is Spring missing or marked test? | Restore the direct compile dependency and run `clean compile`. |
+| release version 17 not supported | The compiler selected by Maven or a configured toolchain may be older than 17. Read `mvn -v` and the compiler log. | Select a compatible JDK for compilation and confirm the release 17 build. |
+
+</details>
+
+<details className="technical-details">
+<summary>Main classes exist, but tests or packaging look wrong</summary>
+
+| Evidence | Smallest check and likely cause | Repair and verification |
+| --- | --- | --- |
+| Failures: 1 | Open `target/surefire-reports`. Read the first expected and actual values. | Correct the delegation or a faulty expectation. Run `test` and check both tests pass. |
+| No tests to run | Check `src/test/java`, the CarTest name, JUnit import and test dependency. | Restore the supplied test and POM. Confirm two tests ran. |
+| No new garage-1.0.0.jar | Find the last requested phase and first failed goal. `test` alone stops early. | Resolve any failure and run `clean package`. Check the new JAR with `jar tf`. |
+
+</details>
+
+<details className="technical-details">
+<summary>The build finished, but Java could not launch or link</summary>
+
+| Evidence | Smallest check and likely cause | Repair and verification |
+| --- | --- | --- |
+| Could not find or load main class | Compare the package in `Garage.java` with the class path inside the JAR. | Use `-cp target/classes com.knowledgehub.garage.Garage` after `java`. Expect petrol. |
+| no main manifest attribute | Check whether the command used `-jar`. This archive has no selected main. | Use `-cp` with the JAR and full class name. Verify the electric run. |
+| NoClassDefFoundError for ApplicationContext | Read the missing name and actual `-cp`. Did clean remove the dependency directory? | Copy runtime dependencies and add the wildcard. Verify the probe prints the type. |
+| NoSuchMethodError | Compare the runtime JAR versions with the compile tree. A different class version may lack the compiled signature. | Align versions, discard stale project output with `clean`, rebuild and recopy. Repeat the failing call. |
+
+</details>
+
+<details className="technical-details">
+<summary>The program ran, but the behavior is wrong</summary>
+
+| Evidence | Smallest check and likely cause | Repair and verification |
+| --- | --- | --- |
+| Petrol printed unexpectedly | Trace the argument array. An empty array selects the default. | Pass `electric` after the main class. Verify electric output. |
+| IllegalArgumentException | Check spelling, case and argument count. Additional words are rejected. | Pass just `electric` or no arguments. Confirm the corresponding message. |
+| NullPointerException: engine | Find the constructor frame and inspect the supplied reference. | Supply an actual engine. Verify one delegated call and keep the null-rejection test. |
+
+</details>
+
+### Case file 1 · The library is on disk
+
+A teammate sees Spring in the local repository. After moving Spring to test scope, a clean build reports `package org.springframework.context does not exist`. Read the file path before looking at the cache. It points to `src/main/java/.../LibraryProbe.java`. The tree still lists `spring-context`, but the last field says `test`.
+
+
+**What single edit restores compilation without changing the probe?**
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Remove the test scope from Spring alone. The default compile scope includes main compilation. Leave JUnit at test scope. A clean compile now succeeds and the tree ends the Spring line with `compile`. [Check the scope matrix](/library/java/spring-framework-and-boot/introduction-to-spring-and-maven#section-14-6).
+
+</details>
+
+### Case file 2 · The build is green
+
+A second teammate has two passing tests. Launching `Garage` succeeds. Launching `LibraryProbe` reaches its main method and fails with `NoClassDefFoundError`. Both launch commands specify only `target/classes`. Read the name after the error. It belongs to the Spring JAR, which is absent from that directory.
+
+
+**Should we change the POM again?**
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The compiler has already resolved Spring. Keep the POM intact. Run the runtime copy goal and add `target/dependency/*` alongside the classes in the launch command. The probe now prints `Available type: ApplicationContext`. [Repeat the controlled failure and repair](/library/java/spring-framework-and-boot/introduction-to-spring-and-maven#section-14-8).
+
+</details>
+
+<Revision />
+
+### Optional practice
+
+Try the six questions and four interviews below. [Open the two university questions and coding workshops](/library/java/spring-framework-and-boot/introduction-to-spring-and-maven?mode=practice#experiments) for progressive hints and worked solutions. Mark a task complete after you can explain its result.
+
+### Go back to the primary references
+
+- Trace [Spring’s container](https://docs.spring.io/spring-framework/reference/core/beans/introduction.html) and [constructor injection](https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-collaborators.html).
+- Inspect the [POM](https://maven.apache.org/pom.html), [standard layout](https://maven.apache.org/guides/introduction/introduction-to-the-standard-directory-layout.html), [repositories](https://maven.apache.org/guides/introduction/introduction-to-repositories.html) and [dependency rules](https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html).
+- Check the [lifecycle](https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html), [wrapper](https://maven.apache.org/tools/wrapper/), [copy goal](https://maven.apache.org/plugins/maven-dependency-plugin/copy-dependencies-mojo.html) and [Java 17 launcher](https://docs.oracle.com/en/java/javase/17/docs/specs/man/java.html).
+
+### Explain it aloud
+
+Return to `new StudentService(new HibernateStore(factory))`. For a test, a caller can pass a fake store here and leave the service alone. Its constructor needs an actual collaborator just as the car does.
+
+
+**If every Spring JAR stays on disk and I remove the line that creates the engine, which code will now create it?**
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+None takes over automatically. Delete the local declaration and the use cannot resolve its name. Remove one assignment from Garage and a path may reach `new Car(engine)` with an uninitialized local, which fails compilation. Supply `null` and compilation can succeed, but construction fails at the guard. Remove the whole assembly and its uses and the program may compile without building a car. [Follow C again](/library/java/spring-framework-and-boot/introduction-to-spring-and-maven#section-14-3).
+
+</details>
+
+**How can Spring know which objects to create and how to connect them?** That is the starting point for Chapter 15.

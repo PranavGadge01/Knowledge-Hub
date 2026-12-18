@@ -1,0 +1,188 @@
+{
+  "chapter": "java-spring-14",
+  "route": "/library/java/spring-framework-and-boot/introduction-to-spring-and-maven",
+  "scope": "Chapter 14 only",
+  "sources": [
+    {
+      "file": "7.pdf",
+      "sha256": "527b04e5590acb127a79d233a74052723389066b4ec1bab9d1dfa21513d5cec7",
+      "pages": [
+        {
+          "page": 1,
+          "images": 0,
+          "links": 0,
+          "characters": 1427,
+          "content": "Coupling, IoC, managed objects, configuration alternatives, JARs and manual installation, POM",
+          "treatment": "14.1–14.6. Separate bean management from JavaBean conventions and correct the JDK, import and POM assumptions."
+        }
+      ]
+    },
+    {
+      "file": "8.pdf",
+      "sha256": "38d7fd1c5eedad31666ec544cf05aa7f9cbeaf7de6a95b120ebabc42050246ae",
+      "pages": [
+        {
+          "page": 1,
+          "images": 1,
+          "links": 0,
+          "characters": 772,
+          "content": "Boot main screenshot, Initializr, IDE, context, scanning and settings",
+          "treatment": "14.1 and 14.4 contrast startup with a type probe. Setup and package/configuration details remain for 17."
+        }
+      ]
+    },
+    {
+      "file": "9.pdf",
+      "sha256": "be08fc5b6df48e37438368220276b83f9d787ce1252ab839e82e59eace81ba14",
+      "pages": [
+        {
+          "page": 1,
+          "images": 2,
+          "links": 0,
+          "characters": 1167,
+          "content": "Framework areas and runtime diagrams, DI, Car and Engine, growing dependency lists, configuration and factory-created beans",
+          "treatment": "14.1–14.3. Show required constructor arguments in plain Java. Container wiring and alternate injection styles belong in 15."
+        },
+        {
+          "page": 2,
+          "images": 2,
+          "links": 0,
+          "characters": 434,
+          "content": "ColdDrink diagram, competing implementations, qualifier, field injection and best-practice slide",
+          "treatment": "Reserved for 15–16. The current caller selects explicitly."
+        },
+        {
+          "page": 3,
+          "images": 1,
+          "links": 0,
+          "characters": 178,
+          "content": "Repeated injection guidance and incomplete lifecycle list",
+          "treatment": "Reserve lifecycle callbacks and shutdown details for 16. The abbreviated list is not a complete callback order."
+        }
+      ]
+    },
+    {
+      "file": "10.pdf",
+      "sha256": "03da7e6d9241b4768c4dbb5a95e63fcb7332d31e5871e52a7907d6f46f428851",
+      "pages": [
+        {
+          "page": 1,
+          "images": 4,
+          "links": 0,
+          "characters": 559,
+          "content": "Manual setup vs Boot, project and dependency sketches, POM parent and plugins, annotated project screenshot continuing on p. 2",
+          "treatment": "14.1 and 14.5–14.7 cover orientation, layout, management and plugins. Boot project setup remains for 17."
+        },
+        {
+          "page": 2,
+          "images": 1,
+          "links": 0,
+          "characters": 1224,
+          "content": "Main class screenshot and context interface assignment continued on p. 3",
+          "treatment": "14.3–14.4 teach interface references. Boot return types remain for 17."
+        },
+        {
+          "page": 3,
+          "images": 0,
+          "links": 0,
+          "characters": 1925,
+          "content": "Context comparison and application annotation composition, example continues on p. 4",
+          "treatment": "14.1 and 14.4 distinguish metadata and startup. Reserve context hierarchy and scanning for 17."
+        },
+        {
+          "page": 4,
+          "images": 1,
+          "links": 0,
+          "characters": 163,
+          "content": "Main-package and outside-package example and startup failure",
+          "treatment": "Reserved for 17, scanning boundaries."
+        },
+        {
+          "page": 5,
+          "images": 1,
+          "links": 0,
+          "characters": 38,
+          "content": "First package scan repair and next solution heading",
+          "treatment": "Reserved for 17, alongside the examples on pp. 4 and 6."
+        },
+        {
+          "page": 6,
+          "images": 2,
+          "links": 0,
+          "characters": 412,
+          "content": "Alternate scan configuration and stereotype diagram",
+          "treatment": "Reserved for 16–17, registration and scanning."
+        },
+        {
+          "page": 7,
+          "images": 2,
+          "links": 0,
+          "characters": 78,
+          "content": "Controller return values, response bodies and HTTP drawing",
+          "treatment": "Reserved for the web lessons. No HTTP server in Garage."
+        },
+        {
+          "page": 8,
+          "images": 3,
+          "links": 0,
+          "characters": 496,
+          "content": "Request mapping, MVC diagram and transition to cross-cutting concerns",
+          "treatment": "14.1 gives MVC and AOP orientation only. Keep concrete web and AOP examples for their lessons."
+        },
+        {
+          "page": 9,
+          "images": 5,
+          "links": 0,
+          "characters": 490,
+          "content": "Core operations vs cross-cutting work, aspect, join point, advice and example",
+          "treatment": "Reserved for 18."
+        },
+        {
+          "page": 10,
+          "images": 5,
+          "links": 0,
+          "characters": 830,
+          "content": "Pointcut syntax breakdown, advice examples, execution trace and advice kinds",
+          "treatment": "Reserved for 18."
+        },
+        {
+          "page": 11,
+          "images": 2,
+          "links": 0,
+          "characters": 28,
+          "content": "Pointcut and bean matcher screenshots continuing p. 10",
+          "treatment": "Reserved for 18. Sparse extraction checked against the images."
+        }
+      ]
+    }
+  ],
+  "artifacts": {
+    "project": "src/content/java/spring-framework-and-boot/chapter-14/examples/garage",
+    "archive": "public/assets/java/spring-framework-and-boot/chapter-14/garage.zip",
+    "java": "Temurin 17.0.21.1+2",
+    "release": 17,
+    "maven": "3.9.16",
+    "springContext": "7.0.12",
+    "junit": "5.13.4"
+  },
+  "capturedTree": [
+    "com.knowledgehub:garage:jar:1.0.0",
+    "+- org.springframework:spring-context:jar:7.0.12:compile",
+    "|  +- org.springframework:spring-aop:jar:7.0.12:compile",
+    "|  +- org.springframework:spring-beans:jar:7.0.12:compile",
+    "|  +- org.springframework:spring-core:jar:7.0.12:compile",
+    "|  |  +- commons-logging:commons-logging:jar:1.3.5:compile",
+    "|  |  \\- org.jspecify:jspecify:jar:1.0.1:compile",
+    "|  +- org.springframework:spring-expression:jar:7.0.12:compile",
+    "|  \\- io.micrometer:micrometer-observation:jar:1.16.10:compile",
+    "|     \\- io.micrometer:micrometer-commons:jar:1.16.10:compile",
+    "\\- org.junit.jupiter:junit-jupiter:jar:5.13.4:test",
+    "   +- org.junit.jupiter:junit-jupiter-api:jar:5.13.4:test",
+    "   |  +- org.opentest4j:opentest4j:jar:1.3.0:test",
+    "   |  +- org.junit.platform:junit-platform-commons:jar:1.13.4:test",
+    "   |  \\- org.apiguardian:apiguardian-api:jar:1.1.2:test",
+    "   +- org.junit.jupiter:junit-jupiter-params:jar:5.13.4:test",
+    "   \\- org.junit.jupiter:junit-jupiter-engine:jar:5.13.4:test",
+    "      \\- org.junit.platform:junit-platform-engine:jar:1.13.4:test"
+  ]
+}

@@ -1,0 +1,94 @@
+.chapter-page:has(.garage-lab) :is(#experiments, .assessment [id]) { scroll-margin-top: 64px; }
+@media (max-width: 520px) {
+  .reading-section[id^="section-14-"] { scroll-margin-top: 34px; }
+  .garage-lab .garage-tree ul { padding-left: .45rem; }
+  .garage-tree li > details[class] { padding-inline: .4rem; }
+}
+.garage-lab {
+  container-type: inline-size;
+  min-width: 0;
+  margin-block: 1.25rem;
+  overflow-wrap: anywhere;
+}
+.garage-lab .code-block { margin-block: .7rem; }
+.garage-lab .code-scroll { font-size: .78rem; }
+.garage-lab .code-scroll pre { overflow-wrap: normal; }
+.garage-lab .garage-running {
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  box-shadow: inset 3px 0 var(--accent);
+  font-weight: 650;
+}
+.garage-toolbar {
+  display: flex;
+  gap: .75rem;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  margin-block: .75rem;
+}
+.garage-toolbar select {
+  padding: .47rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+}
+.garage-lab .garage-trace {
+  display: grid;
+  background: var(--soft);
+  color: var(--ink);
+  padding: .9rem;
+  border-radius: .75rem;
+  min-height: 6.2rem;
+  align-content: center;
+  font-size: .9rem;
+  gap: .4rem;
+}
+.garage-trace > span { color: var(--accent-strong); font-size: .8rem; }
+.garage-split { display: grid; gap: 1rem; }
+.garage-split > * { min-width: 0; }
+.garage-objects {
+  display: grid;
+  align-self: start;
+  gap: .6rem;
+  text-align: center;
+  font-size: .85rem;
+  padding-top: .7rem;
+}
+.garage-objects > div {
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--surface);
+  padding: .65rem;
+}
+.garage-objects > span { display: flex; gap: .4rem; justify-content: center; align-items: center; }
+.garage-objects .garage-result, .garage-track .ran { background: var(--accent-soft); color: var(--accent-strong); }
+.garage-objects .garage-error, .garage-track .garage-error { background: var(--danger-soft); color: var(--danger); }
+.garage-lab .garage-tree, .garage-lab .garage-tree ul {
+  padding-left: .8rem;
+  list-style: none;
+  border-left: 2px solid var(--line);
+  margin: .7rem 0;
+}
+.garage-tree li > details { margin-block: .4rem; padding: .3rem .7rem; background: var(--soft); border-radius: .55rem; }
+.garage-tree details > summary { cursor: pointer; color: var(--accent-strong); font-weight: 600; padding-block: .35rem; }
+.garage-tree small { color: var(--muted); }
+.garage-tree code { white-space: normal; }
+.garage-track { display: flex; gap: .4rem; align-items: center; flex-wrap: wrap; margin-block: .7rem; font-size: .8rem; }
+.garage-track > strong { width: 4rem; }
+.garage-track > span {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  background: var(--soft);
+  color: var(--muted);
+  padding: .35rem .5rem;
+  border-radius: .5rem;
+}
+.garage-track svg { width: 1rem; height: 1rem; }
+@container (min-width: 610px) {
+  .garage-split { grid-template-columns: minmax(0, 1fr) 12rem; }
+}

@@ -1,0 +1,112 @@
+import { DependencyTree } from '../BuildLab'
+
+### Why is spring-core here?
+
+Open Garage’s complete `pom.xml`. This is the only Spring dependency that we wrote.
+
+```xml filename="pom.xml · dependency fragment"
+<dependency>
+  <groupId>org.springframework</groupId>
+  <artifactId>spring-context</artifactId>
+  <version>7.0.12</version>
+</dependency>
+```
+
+Ask Maven which paths led to the selected artifacts.
+
+<CodeTabs tabs={['PowerShell', 'macOS / Linux']}>
+
+<div>
+
+```powershell
+.\mvnw.cmd dependency:tree
+```
+
+</div>
+
+<div>
+
+```bash
+./mvnw dependency:tree
+```
+
+</div>
+
+</CodeTabs>
+
+```text filename="Captured tree · selected branch"
+com.knowledgehub:garage:jar:1.0.0
++- org.springframework:spring-context:jar:7.0.12:compile
+|  +- org.springframework:spring-core:jar:7.0.12:compile
+|  |  +- commons-logging:commons-logging:jar:1.3.5:compile
+```
+
+1. The root identifies our project. `jar` gives the artifact type.
+2. The first indentation is a **direct** dependency. `LibraryProbe` uses an API from `spring-context`. We declare that requirement ourselves.
+3. The next level comes from Spring’s published dependency information. `spring-core` is **transitive** for Garage. Maven can discover it by reading POMs.
+4. Follow the next indentation to `commons-logging`. The final field, `compile`, tells us where the selected artifact is available.
+
+<DependencyTree />
+
+Suppose you begin using a `spring-core` class directly in your own code. Declare that dependency explicitly too. Otherwise an upgrade that removes the transitive path could silently remove a requirement of your own source.
+
+<details className="technical-details">
+<summary>What if two paths request different versions?</summary>
+
+In this hypothetical diamond, Library A and Library B are direct dependencies. Neither version is managed.
+
+<Flow steps={['Garage', 'Library A (first)', 'Parser 1.0']} />
+<Flow steps={['Garage', 'Library B (second)', 'Parser 2.0']} />
+
+Ordinary Maven mediation favors the nearest definition. At equal depth, the first declaration wins here, so Parser 1.0 is selected. Declaring Parser 2.0 directly makes it nearer. Managing its version in this project can also control the transitive choice. Maven does not simply select the newest number. Inspect the resulting tree and test the callers against that API.
+
+An exclusion on A can remove the Parser path through A. If B later disappears, A may lose a class it requires. Check the remaining paths before excluding anything.
+
+</details>
+
+### Where is the selected artifact visible?
+
+Scope affects classpath selection and whether a dependency propagates to a consumer. This table follows a **direct** dependency in a conventional Maven project. A separately launched `java` process still needs its own classpath.
+
+| Scope | Main compile | Test compile and run | Maven application runtime | Example |
+| --- | --- | --- | --- | --- |
+| `compile` (default) | Yes | Yes | Yes | Spring interface used by LibraryProbe |
+| `provided` | Yes | Yes | No | Servlet API supplied by external Tomcat |
+| `runtime` | No | Yes | Yes | JDBC driver when only JDBC interfaces appear in source |
+| `test` | No | Yes | No | JUnit used by CarTest |
+
+In a scratch copy add `<scope>test</scope>` inside the **Spring** dependency. Predict whether compilation reaches `CarTest`. Then run a clean compile.
+
+<CodeTabs tabs={['PowerShell', 'macOS / Linux']}>
+
+<div>
+
+```powershell
+.\mvnw.cmd clean compile
+```
+
+</div>
+
+<div>
+
+```bash
+./mvnw clean compile
+```
+
+</div>
+
+</CodeTabs>
+
+Main compilation fails first at the import in `LibraryProbe.java`. Maven may already have the JAR on disk, but this scope keeps it off the main compile classpath. Remove that scope from Spring, keep it on JUnit and repeat the command. A missing JAR at launch is a different experiment because compilation has already finished.
+
+### Which declaration changes the classpath?
+
+| Declaration | What it controls | Adds a project library by itself? | Garage example |
+| --- | --- | --- | --- |
+| `dependencies` | A library requirement and scope | Yes, on the selected paths | Spring for the probe |
+| `dependencyManagement` | Defaults such as versions for dependencies when used | No | Supply 7.0.12 if spring-context is requested |
+| `build/plugins` | Build tasks and their configuration | No | Compile Java with the compiler plugin |
+
+Move the only Spring declaration under `dependencyManagement` and leave no path to it in `dependencies`. Maven has a version rule with no request to apply it to. The tree loses the branch and the import fails. Adding a dependency on the managed group and artifact restores it even if the version is inherited.
+
+Spring modules cooperate through one another’s APIs. Aligning versions reduces the risk of a module calling a method that its neighbor lacks. A Boot parent or imported bill of materials (BOM) can supply those coordinated versions. The next question is which tasks actually *use* the build configuration.

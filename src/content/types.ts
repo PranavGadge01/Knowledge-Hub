@@ -1,5 +1,5 @@
 export type PageRange = readonly [number, number]
-export type SourceReference = { file: string; pages?: PageRange }
+export type SourceReference = { file: string; label?: string; pages?: PageRange }
 export type Mode = 'notes' | 'revision' | 'practice'
 export type Section = {
   id: string; number: string; title: string; anchor: string; file: string; pages?: PageRange; sources?: SourceReference[]
@@ -22,7 +22,7 @@ export type Subject = {
   collection: { id: string; title: string }
   volumes: Volume[]
 }
-export type Question = { id: string; question: string; options: string[]; correct: number; explanation: string }
+export type Question = { id: string; question: string; options: string[]; correct: number; explanation: string; sectionAnchor?: string }
 export type InterviewQuestion = {
   id: string
   question: string

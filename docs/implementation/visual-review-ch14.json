@@ -1,0 +1,285 @@
+{
+  "sections": [
+    {
+      "id": "java-spring-14:14-1",
+      "review": {
+        "originalConcepts": [
+          "Startup, shared instances, IoC and configuration"
+        ],
+        "representationDecision": "Paired creation flows followed by the retained reference paths and responsibility matrix",
+        "transformation": "Connect the explanation to observable evidence. Both services use S1. Factory cleanup precedes pool shutdown. ReportService is a proposed extension.",
+        "visualization": "Paired creation flows followed by the retained reference paths and responsibility matrix",
+        "preservedTechnicalDetails": [
+          "Both services use S1. Factory cleanup precedes pool shutdown. ReportService is a proposed extension."
+        ],
+        "redundancyRemoved": "Shared examples and links replace repeated setup.",
+        "verification": {
+          "siteRender": "passed",
+          "content": "Checked against the chapter source map and project files.",
+          "rendered": "Chromium at 375 and 1440 CSS pixels, light and dark chapter views.",
+          "behavior": "See Chapter 14 verification for tested states and platform limits.",
+          "siteRecord": "docs/source-coverage/java-chapter-14.md"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-spring-14:14-2",
+      "review": {
+        "originalConcepts": [
+          "Concrete field and construction choice"
+        ],
+        "representationDecision": "Four source tabs with one call trace and a two-row comparison",
+        "transformation": "Connect the explanation to observable evidence. The initializer runs once per car. Both concrete names would have to change.",
+        "visualization": "Four source tabs with one call trace and a two-row comparison",
+        "preservedTechnicalDetails": [
+          "The initializer runs once per car. Both concrete names would have to change."
+        ],
+        "redundancyRemoved": "Shared examples and links replace repeated setup.",
+        "verification": {
+          "siteRender": "passed",
+          "content": "Checked against the chapter source map and project files.",
+          "rendered": "Chromium at 375 and 1440 CSS pixels, light and dark chapter views.",
+          "behavior": "See Chapter 14 verification for tested states and platform limits.",
+          "siteRecord": "docs/source-coverage/java-chapter-14.md"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-spring-14:14-3",
+      "review": {
+        "originalConcepts": [
+          "Interfaces, constructor injection, reference values, dispatch"
+        ],
+        "representationDecision": "Step through the changed line, owner, object IDs, calls and exact result",
+        "transformation": "Connect the explanation to observable evidence. A and B construct petrol inside Car. C accepts a supplied reference and rejects null before assignment.",
+        "visualization": "Step through the changed line, owner, object IDs, calls and exact result",
+        "preservedTechnicalDetails": [
+          "A and B construct petrol inside Car. C accepts a supplied reference and rejects null before assignment."
+        ],
+        "redundancyRemoved": "Shared examples and links replace repeated setup.",
+        "verification": {
+          "siteRender": "passed",
+          "content": "Checked against the chapter source map and project files.",
+          "rendered": "Chromium at 375 and 1440 CSS pixels, light and dark chapter views.",
+          "behavior": "See Chapter 14 verification for tested states and platform limits.",
+          "siteRecord": "docs/source-coverage/java-chapter-14.md"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-spring-14:14-4",
+      "review": {
+        "originalConcepts": [
+          "Class availability and type lookup"
+        ],
+        "representationDecision": "Two classpath flows, an archive excerpt and a failure matrix",
+        "transformation": "Connect the explanation to observable evidence. An import is a naming convenience. The type probe creates no context.",
+        "visualization": "Two classpath flows, an archive excerpt and a failure matrix",
+        "preservedTechnicalDetails": [
+          "An import is a naming convenience. The type probe creates no context."
+        ],
+        "redundancyRemoved": "Shared examples and links replace repeated setup.",
+        "verification": {
+          "siteRender": "passed",
+          "content": "Checked against the chapter source map and project files.",
+          "rendered": "Chromium at 375 and 1440 CSS pixels, light and dark chapter views.",
+          "behavior": "See Chapter 14 verification for tested states and platform limits.",
+          "siteRecord": "docs/source-coverage/java-chapter-14.md"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-spring-14:14-5",
+      "review": {
+        "originalConcepts": [
+          "Coordinates, wrapper, POM and repositories"
+        ],
+        "representationDecision": "Expandable tree, three copyable POM states and first vs cached resolution",
+        "transformation": "Connect the explanation to observable evidence. Build output is disposable. The local repository and wrapper files survive clean.",
+        "visualization": "Expandable tree, three copyable POM states and first vs cached resolution",
+        "preservedTechnicalDetails": [
+          "Build output is disposable. The local repository and wrapper files survive clean."
+        ],
+        "redundancyRemoved": "Shared examples and links replace repeated setup.",
+        "verification": {
+          "siteRender": "passed",
+          "content": "Checked against the chapter source map and project files.",
+          "rendered": "Chromium at 375 and 1440 CSS pixels, light and dark chapter views.",
+          "behavior": "See Chapter 14 verification for tested states and platform limits.",
+          "siteRecord": "docs/source-coverage/java-chapter-14.md"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-spring-14:14-6",
+      "review": {
+        "originalConcepts": [
+          "Transitive paths, conflicts, scope and management"
+        ],
+        "representationDecision": "Expandable actual dependency paths, hypothetical diamond, scope and declaration tables",
+        "transformation": "Connect the explanation to observable evidence. Ordinary mediation considers distance and then order. Managed versions need a dependency path.",
+        "visualization": "Expandable actual dependency paths, hypothetical diamond, scope and declaration tables",
+        "preservedTechnicalDetails": [
+          "Ordinary mediation considers distance and then order. Managed versions need a dependency path."
+        ],
+        "redundancyRemoved": "Shared examples and links replace repeated setup.",
+        "verification": {
+          "siteRender": "passed",
+          "content": "Checked against the chapter source map and project files.",
+          "rendered": "Chromium at 375 and 1440 CSS pixels, light and dark chapter views.",
+          "behavior": "See Chapter 14 verification for tested states and platform limits.",
+          "siteRecord": "docs/source-coverage/java-chapter-14.md"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-spring-14:14-7",
+      "review": {
+        "originalConcepts": [
+          "Phases and plugin goals"
+        ],
+        "representationDecision": "Three tracks, six commands, optional test failure and static command table",
+        "transformation": "Connect the explanation to observable evidence. A direct tree goal does not request the default sequence. Failure prevents a fresh package.",
+        "visualization": "Three tracks, six commands, optional test failure and static command table",
+        "preservedTechnicalDetails": [
+          "A direct tree goal does not request the default sequence. Failure prevents a fresh package."
+        ],
+        "redundancyRemoved": "Shared examples and links replace repeated setup.",
+        "verification": {
+          "siteRender": "passed",
+          "content": "Checked against the chapter source map and project files.",
+          "rendered": "Chromium at 375 and 1440 CSS pixels, light and dark chapter views.",
+          "behavior": "See Chapter 14 verification for tested states and platform limits.",
+          "siteRecord": "docs/source-coverage/java-chapter-14.md"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-spring-14:14-8",
+      "review": {
+        "originalConcepts": [
+          "Object assembly and library resolution in one project"
+        ],
+        "representationDecision": "File explorer tied to source, downloadable ZIP, command tabs and captured output",
+        "transformation": "Connect the explanation to observable evidence. Actual JUnit execution and a deliberately failing launch isolate distinct classpaths.",
+        "visualization": "File explorer tied to source, downloadable ZIP, command tabs and captured output",
+        "preservedTechnicalDetails": [
+          "Actual JUnit execution and a deliberately failing launch isolate distinct classpaths."
+        ],
+        "redundancyRemoved": "Shared examples and links replace repeated setup.",
+        "verification": {
+          "siteRender": "passed",
+          "content": "Checked against the chapter source map and project files.",
+          "rendered": "Chromium at 375 and 1440 CSS pixels, light and dark chapter views.",
+          "behavior": "See Chapter 14 verification for tested states and platform limits.",
+          "siteRecord": "docs/source-coverage/java-chapter-14.md"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-spring-14:14-9",
+      "review": {
+        "originalConcepts": [
+          "Troubleshooting and recall"
+        ],
+        "representationDecision": "Seven symptom groups, two diagnosis reveals, revision and assessment links",
+        "transformation": "Connect the explanation to observable evidence. Distinguish absent main, wrong launch form, missing type, linkage conflict and null collaborator.",
+        "visualization": "Seven symptom groups, two diagnosis reveals, revision and assessment links",
+        "preservedTechnicalDetails": [
+          "Distinguish absent main, wrong launch form, missing type, linkage conflict and null collaborator."
+        ],
+        "redundancyRemoved": "Shared examples and links replace repeated setup.",
+        "verification": {
+          "siteRender": "passed",
+          "content": "Checked against the chapter source map and project files.",
+          "rendered": "Chromium at 375 and 1440 CSS pixels, light and dark chapter views.",
+          "behavior": "See Chapter 14 verification for tested states and platform limits.",
+          "siteRecord": "docs/source-coverage/java-chapter-14.md"
+        },
+        "status": "reviewed"
+      }
+    }
+  ],
+  "supplementalArticles": [
+    {
+      "chapterId": "java-spring-14",
+      "kind": "intro",
+      "review": {
+        "originalConcepts": [
+          "Opening problem"
+        ],
+        "representationDecision": "Verified nested service expression and question",
+        "transformation": "Connect the explanation to observable evidence. The original listener supplies HibernateStore.",
+        "visualization": "Verified nested service expression and question",
+        "preservedTechnicalDetails": [
+          "The original listener supplies HibernateStore."
+        ],
+        "redundancyRemoved": "Shared examples and links replace repeated setup.",
+        "verification": {
+          "siteRender": "passed",
+          "content": "Checked against the chapter source map and project files.",
+          "rendered": "Chromium at 375 and 1440 CSS pixels, light and dark chapter views.",
+          "behavior": "See Chapter 14 verification for tested states and platform limits.",
+          "siteRecord": "docs/source-coverage/java-chapter-14.md"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "chapterId": "java-spring-14",
+      "kind": "revision",
+      "review": {
+        "originalConcepts": [
+          "Revision"
+        ],
+        "representationDecision": "Six comparisons with return links",
+        "transformation": "Connect the explanation to observable evidence. Decisions can be traced to a constructor, build task or launch.",
+        "visualization": "Six comparisons with return links",
+        "preservedTechnicalDetails": [
+          "Decisions can be traced to a constructor, build task or launch."
+        ],
+        "redundancyRemoved": "Shared examples and links replace repeated setup.",
+        "verification": {
+          "siteRender": "passed",
+          "content": "Checked against the chapter source map and project files.",
+          "rendered": "Chromium at 375 and 1440 CSS pixels, light and dark chapter views.",
+          "behavior": "See Chapter 14 verification for tested states and platform limits.",
+          "siteRecord": "docs/source-coverage/java-chapter-14.md"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "chapterId": "java-spring-14",
+      "kind": "practice",
+      "review": {
+        "originalConcepts": [
+          "Practice"
+        ],
+        "representationDecision": "Reader-controlled solutions, progressive hints and simulations",
+        "transformation": "Connect the explanation to observable evidence. Both model programs were run in isolation. Quiz and interview state use existing progress services.",
+        "visualization": "Reader-controlled solutions, progressive hints and simulations",
+        "preservedTechnicalDetails": [
+          "Both model programs were run in isolation. Quiz and interview state use existing progress services."
+        ],
+        "redundancyRemoved": "Shared examples and links replace repeated setup.",
+        "verification": {
+          "siteRender": "passed",
+          "content": "Checked against the chapter source map and project files.",
+          "rendered": "Chromium at 375 and 1440 CSS pixels, light and dark chapter views.",
+          "behavior": "See Chapter 14 verification for tested states and platform limits.",
+          "siteRecord": "docs/source-coverage/java-chapter-14.md"
+        },
+        "status": "reviewed"
+      }
+    }
+  ]
+}

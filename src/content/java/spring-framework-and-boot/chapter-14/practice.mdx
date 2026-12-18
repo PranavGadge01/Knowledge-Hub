@@ -1,0 +1,157 @@
+import { EngineLab } from './GarageLab'
+import { BuildLab } from './BuildLab'
+
+### University question 1 · Draw both dependency graphs
+
+Use three nodes on each side and label each arrow. Indicate which side changes when the user passes `electric` and which changes if Spring is removed.
+
+
+
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Draw Garage project → spring-context → spring-core. Label the arrows “declares” and “requires transitively”. Draw main → Car C1 → ElectricEngine E1. Label the first “creates with E1” and the second “holds a reference to”. Show main creating E1 before C1. Switching the argument changes E1’s type. Removing Spring breaks probe compilation. Giving Engine its own instance box or drawing Maven creating E1 confuses the two graphs. [Review 14.4](/library/java/spring-framework-and-boot/introduction-to-spring-and-maven#section-14-4).
+
+</details>
+
+### University question 2 · Trace a build
+
+Explain why `clean package` can report a failed test without producing a JAR. Show each lifecycle boundary and name the goals responsible for the files or reports.
+
+
+
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Start in the clean lifecycle with `clean:clean`. In the default lifecycle, label resource processing, `compiler:compile`, test resource processing, `compiler:testCompile` and `surefire:test`. The report records the failure. With passing tests, `jar:jar` packages the main classes. Do not draw clean as the first default phase or add install after package. [Review 14.7](/library/java/spring-framework-and-boot/introduction-to-spring-and-maven#section-14-7).
+
+</details>
+
+### Workshop 1 · Add a hybrid engine
+
+In a copy of [Garage](/assets/java/spring-framework-and-boot/chapter-14/garage.zip), accept the single argument `hybrid`. Keep both original behaviors, the invalid-input guard, the two passing tests and every line of `Car`. Check the result by comparing the old and new sources of Car and running all three inputs.
+
+<details className="answer-reveal">
+<summary>Hint 1 · Find the contract</summary>
+
+Implement the operation that `Car.start()` already calls. Let `main` own the printing.
+
+</details>
+
+<details className="answer-reveal">
+<summary>Hint 2 · Find the selection point</summary>
+
+Add the new branch in `Garage.main` before the rejection branch. Check the argument count before indexing the array.
+
+</details>
+
+<details className="answer-reveal">
+<summary>Worked solution · HybridEngine and Garage</summary>
+
+Add this file beside the other engines.
+
+```java filename=HybridEngine.java
+package com.knowledgehub.garage;
+
+public final class HybridEngine implements Engine {
+    public String start() {
+        return "Hybrid engine started";
+    }
+}
+```
+
+```java filename=Garage.java lines=10-11
+package com.knowledgehub.garage;
+
+public final class Garage {
+    public static void main(String[] args) {
+        Engine engine;
+        if (args.length == 0) {
+            engine = new PetrolEngine();
+        } else if (args.length == 1 && "electric".equals(args[0])) {
+            engine = new ElectricEngine();
+        } else if (args.length == 1 && "hybrid".equals(args[0])) {
+            engine = new HybridEngine();
+        } else {
+            throw new IllegalArgumentException("Use no arguments or electric");
+        }
+
+        Car car = new Car(engine);
+        System.out.println(car.start());
+    }
+}
+```
+
+Build with `.\mvnw.cmd clean package` or `./mvnw clean package`. Run `java -cp target/classes com.knowledgehub.garage.Garage hybrid`. Expect `Hybrid engine started`. The new selection lives in `Garage`. The call site in `Car` still knows only the [contract from 14.3](/library/java/spring-framework-and-boot/introduction-to-spring-and-maven#section-14-3).
+
+</details>
+
+### Workshop 2 · Test the service without Hibernate
+
+Reconstruct only the count operation from Student Management in a standalone Java file. Give the service a store through its constructor. Use in-memory names and count matches for `"Ada"` and `"Lin"`. Expect 2 and 0. A passing solution keeps storage out of the service, demonstrates both results and runs without database settings.
+
+<details className="answer-reveal">
+<summary>Hint 1 · Reduce the boundary</summary>
+
+The original store covers more than one operation. Keep a small interface that returns a count for a name. Let the service trim the query.
+
+</details>
+
+<details className="answer-reveal">
+<summary>Hint 2 · Choose a fake at startup</summary>
+
+Store the names in a list in a class implementing your interface. Supply that instance on the line where the listener would have supplied the Hibernate store.
+
+</details>
+
+<details className="answer-reveal">
+<summary>Worked solution · StudentCount.java</summary>
+
+```java filename=StudentCount.java
+public class StudentCount {
+    interface Store {
+        long count(String name);
+    }
+
+    static final class MemoryStore implements Store {
+        private final java.util.List<String> names =
+            java.util.List.of("Ada", "Grace", "Ada");
+
+        public long count(String name) {
+            return names.stream().filter(name::equals).count();
+        }
+    }
+
+    static final class StudentService {
+        private final Store store;
+
+        StudentService(Store store) {
+            this.store = java.util.Objects.requireNonNull(store);
+        }
+
+        long count(String query) {
+            return store.count(query.trim());
+        }
+    }
+
+    public static void main(String[] args) {
+        StudentService service = new StudentService(new MemoryStore());
+        System.out.println(service.count(" Ada "));
+        System.out.println(service.count("Lin"));
+    }
+}
+```
+
+Run `java StudentCount.java` with JDK 17. The service trims the first input and the fake finds two equal names. The second input matches none. `main` selects `MemoryStore`. This smaller interface illustrates the same choice as [the production listener in 14.1](/library/java/spring-framework-and-boot/introduction-to-spring-and-maven#section-14-1). It does not implement the full database contract.
+
+</details>
+
+### Try a different prediction
+
+Choose B and explain why there is no selector. Try passing null in C. Then fail a test during a clean package and compare the last successful operation with a compile-only build.
+
+<EngineLab />
+
+<BuildLab />

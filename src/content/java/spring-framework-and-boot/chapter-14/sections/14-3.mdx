@@ -1,0 +1,54 @@
+import { EngineLab } from '../GarageLab'
+
+### Change the contract, then move the choice
+
+In B, `private final Engine engine = new PetrolEngine();` is legal because `PetrolEngine` implements `Engine`. The caller still writes `new Car()`. Where could it pass its electric engine? There is no parameter. That is why changing just the type leaves the selection inside the car.
+
+In C, give the caller a place to pass an engine. Read the assignment and the constructor call separately.
+
+```java filename="Garage.java · main fragment"
+Engine engine = new PetrolEngine();
+Car car = new Car(engine);
+System.out.println(car.start());
+```
+
+The type on the left determines which operations the compiler permits through `engine`. The expression on the right creates the particular object that will receive those calls. Java passes arguments **by value**. The value copied into the constructor parameter is a reference. Storing it in `this.engine` gives the car its own copy of that reference. There is still only one engine.
+
+Try B and then C. In C, choose Electric and watch when E1 first exists. The car’s source stays fixed. The simulator uses a single selected line in `main` so you can see the change. The downloadable version chooses that same line from a command-line argument.
+
+<EngineLab />
+
+### Which method actually runs?
+
+The compiler checks that `Engine` declares `String start()`. At runtime Java dispatches that call to the implementation on the receiver. If E1 is an `ElectricEngine`, its method returns `"Electric engine started"`. An interface describes the contract. No extra “interface object” sits between the car and E1.
+
+The constructor uses `java.util.Objects.requireNonNull(engine, "engine")`. For a real engine it returns that same reference. For `null` it throws immediately, before a caller can receive a broken car. Without the guard, storing `null` would succeed and the first dereference during `start()` would fail later. The field is `final`, so its reference cannot be replaced after initialization. A recording engine can still increment an internal counter.
+
+
+**What if we reassign the local?** Insert `engine = new ElectricEngine();` just after constructing a petrol car. What will the existing car print?
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+`Petrol engine started`. The assignment changes the local to reference E2. C1 still holds E1. To get an electric car, construct a second car with the new local value. [Trace the copy again](/library/java/spring-framework-and-boot/introduction-to-spring-and-maven#section-14-3).
+
+</details>
+
+### What changed?
+
+| Snapshot | Declared field | Who chooses? | Who creates the engine? | Edit Car to switch? | Test with a fake |
+| --- | --- | --- | --- | --- | --- |
+| A | PetrolEngine | Car | Field initializer | Yes, both names | Replace the field type and expression |
+| B | Engine | Car | Field initializer | Yes, the expression | Edit the initializer |
+| C | Engine | Caller | `main` here | No | Pass a recording instance |
+
+Compare [interfaces in 3.18](/library/java/core-java/object-oriented-programming#section-3-18), [composition in 3.19](/library/java/core-java/object-oriented-programming#section-3-19) and [loose coupling in 3.22](/library/java/core-java/object-oriented-programming#section-3-22). `Car` plays the service’s role. `Engine` plays the repository or store contract’s role. A new interface costs another name and an extra place to look. Introduce one where the caller genuinely benefits from variation.
+
+<details className="technical-details">
+<summary>What do we call the place that connects everything?</summary>
+
+The application entry point where you assemble the graph is sometimes called the **composition root**. Here it is `main`. In Student Management the startup listener plays that role. Both keep implementation choices near startup.
+
+</details>
+
+We just used dependency injection with ordinary Java. Now try referring to a type that the JDK does not supply. What must change before Java can even compile that line?

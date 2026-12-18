@@ -1,6 +1,6 @@
 # Knowledge Hub
 
-Knowledge Hub is a database-free technical handbook. The first collection is Java Master Notes, with a six-volume, 36-chapter roadmap, a Handbook Guide, and thirteen available chapters: nine Core Java chapters and four Advanced Java chapters. Chapters 14–36 are upcoming.
+Knowledge Hub is a database-free technical handbook. The first collection is Java Master Notes, with a six-volume, 36-chapter roadmap, a Handbook Guide, and fourteen available chapters across Core Java, Advanced Java and Spring. Chapters 15–36 are upcoming.
 
 Chapter 1 offers detailed notes, quick revision, and practice. Its hands-on lessons cover command-line arguments, compilation, object reachability, stack frames, the operand stack, and Java version compatibility. The Handbook Guide includes the dependency injection sample. Chapter 1 includes the original 16 interview questions, 10 multiple-choice questions, and nine practical assignments. The guide and chapter explain where behavior, answers, or code were reconstructed.
 
@@ -27,6 +27,8 @@ Chapter 11 follows browser requests through HTTP, Servlet containers and Tomcat,
 Chapter 12 teaches request dispatching, redirects, cookies, sessions, scopes, filters, listeners, JSP, EL/JSTL and MVC. It evolves the same Student Management System into a complete Servlet/JSP application; additions beyond the supplied Servlet PDFs are labeled in the source audit.
 
 Chapter 13 moves that application from JDBC to Hibernate. It explains entity mapping, persistence-context state, queries, relationships, fetching, performance and locking, with a runnable Hibernate project and local database setup.
+
+Chapter 14 opens Volume 03 with Spring and Maven. Nine sections trace object construction, dependency resolution, build phases and launch failures. The [Garage project](public/assets/java/spring-framework-and-boot/chapter-14/garage.zip) includes the Maven wrapper and two JUnit tests. See the [source and verification report](docs/source-coverage/java-chapter-14.md) for the Windows checks and the [page manifest](docs/source-coverage/java-chapter-14.json) for the source mapping.
 
 ## Start the application
 
@@ -59,6 +61,7 @@ Open [the local development site](http://127.0.0.1:5173). Adjust the URL if Vite
 | Chapter 11 notes | `/library/java/advanced-java/web-fundamentals-and-servlets` |
 | Chapter 12 notes | `/library/java/advanced-java/advanced-servlets-and-jsp` |
 | Chapter 13 notes | `/library/java/advanced-java/hibernate-orm` |
+| Chapter 14 notes | `/library/java/spring-framework-and-boot/introduction-to-spring-and-maven` |
 | Revision and practice | Append `?mode=revision` or `?mode=practice` to the chapter route |
 | Search | `/search` or Ctrl+K / Cmd+K |
 | Bookmarks and learning progress | `/bookmarks` and `/progress` |

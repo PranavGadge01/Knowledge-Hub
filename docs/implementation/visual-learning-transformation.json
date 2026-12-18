@@ -1,6 +1,6 @@
 {
   "title": "Java Master Notes visual-learning transformation",
-  "standard": "Information-preserving, visual-first teaching across Chapters 1–13.",
+  "standard": "Information-preserving, visual-first teaching across Chapters 1–14.",
   "chapters": [
     {
       "id": "java-core-01",
@@ -29202,6 +29202,804 @@
             },
             "status": "content-reviewed",
             "record": "docs/implementation/visual-review-ch10-13-supplemental.json"
+          }
+        }
+      ]
+    },
+    {
+      "id": "java-spring-14",
+      "number": 14,
+      "title": "Introduction to Spring and Maven",
+      "route": "/library/java/spring-framework-and-boot/introduction-to-spring-and-maven",
+      "milestone": "E",
+      "sourceCoverage": "docs/source-coverage/java-chapter-14.md",
+      "visualInventory": "docs/source-coverage/java-chapter-14.md",
+      "sectionCount": 9,
+      "status": "reviewed",
+      "sections": [
+        {
+          "id": "java-spring-14:14-1",
+          "number": "14.1",
+          "title": "Why Spring exists",
+          "anchor": "section-14-1",
+          "article": "src/content/java/spring-framework-and-boot/chapter-14/sections/14-1.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "7.pdf",
+              "label": "Spring fundamentals",
+              "pages": [
+                1,
+                1
+              ]
+            },
+            {
+              "file": "9.pdf",
+              "label": "Dependency injection",
+              "pages": [
+                1,
+                1
+              ]
+            },
+            {
+              "file": "8.pdf",
+              "label": "Boot startup",
+              "pages": [
+                1,
+                1
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "Who assembles the service?",
+            "headings": [
+              {
+                "level": 3,
+                "title": "Who assembles the service?"
+              },
+              {
+                "level": 3,
+                "title": "Which part could Spring take over?"
+              },
+              {
+                "level": 3,
+                "title": "Who is responsible?"
+              }
+            ],
+            "words": 879,
+            "fencedBlocks": 2,
+            "tableRows": 8,
+            "imageFigures": 0,
+            "components": [
+              "Flow"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Startup, shared instances, IoC and configuration"
+            ],
+            "representationDecision": "Paired creation flows followed by the retained reference paths and responsibility matrix",
+            "transformation": "Connect the explanation to observable evidence. Both services use S1. Factory cleanup precedes pool shutdown. ReportService is a proposed extension.",
+            "visualization": "Paired creation flows followed by the retained reference paths and responsibility matrix",
+            "preservedTechnicalDetails": [
+              "Both services use S1. Factory cleanup precedes pool shutdown. ReportService is a proposed extension."
+            ],
+            "redundancyRemoved": "Shared examples and links replace repeated setup.",
+            "verification": {
+              "siteRender": "passed",
+              "content": "Checked against the chapter source map and project files.",
+              "rendered": "Chromium at 375 and 1440 CSS pixels, light and dark chapter views.",
+              "behavior": "See Chapter 14 verification for tested states and platform limits.",
+              "siteRecord": "docs/source-coverage/java-chapter-14.md"
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch14.json"
+          }
+        },
+        {
+          "id": "java-spring-14:14-2",
+          "number": "14.2",
+          "title": "Tight coupling and its maintenance cost",
+          "anchor": "section-14-2",
+          "article": "src/content/java/spring-framework-and-boot/chapter-14/sections/14-2.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "7.pdf",
+              "label": "Spring fundamentals",
+              "pages": [
+                1,
+                1
+              ]
+            },
+            {
+              "file": "9.pdf",
+              "label": "Dependency injection",
+              "pages": [
+                1,
+                1
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "Make the car start",
+            "headings": [
+              {
+                "level": 3,
+                "title": "Make the car start"
+              },
+              {
+                "level": 3,
+                "title": "Two decisions on one line"
+              }
+            ],
+            "words": 449,
+            "fencedBlocks": 6,
+            "tableRows": 4,
+            "imageFigures": 0,
+            "components": [
+              "CodeTabs"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Concrete field and construction choice"
+            ],
+            "representationDecision": "Four source tabs with one call trace and a two-row comparison",
+            "transformation": "Connect the explanation to observable evidence. The initializer runs once per car. Both concrete names would have to change.",
+            "visualization": "Four source tabs with one call trace and a two-row comparison",
+            "preservedTechnicalDetails": [
+              "The initializer runs once per car. Both concrete names would have to change."
+            ],
+            "redundancyRemoved": "Shared examples and links replace repeated setup.",
+            "verification": {
+              "siteRender": "passed",
+              "content": "Checked against the chapter source map and project files.",
+              "rendered": "Chromium at 375 and 1440 CSS pixels, light and dark chapter views.",
+              "behavior": "See Chapter 14 verification for tested states and platform limits.",
+              "siteRecord": "docs/source-coverage/java-chapter-14.md"
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch14.json"
+          }
+        },
+        {
+          "id": "java-spring-14:14-3",
+          "number": "14.3",
+          "title": "Interfaces and loose coupling",
+          "anchor": "section-14-3",
+          "article": "src/content/java/spring-framework-and-boot/chapter-14/sections/14-3.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "9.pdf",
+              "label": "Dependency injection",
+              "pages": [
+                1,
+                1
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "Change the contract, then move the choice",
+            "headings": [
+              {
+                "level": 3,
+                "title": "Change the contract, then move the choice"
+              },
+              {
+                "level": 3,
+                "title": "Which method actually runs?"
+              },
+              {
+                "level": 3,
+                "title": "What changed?"
+              }
+            ],
+            "words": 619,
+            "fencedBlocks": 1,
+            "tableRows": 5,
+            "imageFigures": 0,
+            "components": [
+              "EngineLab"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Interfaces, constructor injection, reference values, dispatch"
+            ],
+            "representationDecision": "Step through the changed line, owner, object IDs, calls and exact result",
+            "transformation": "Connect the explanation to observable evidence. A and B construct petrol inside Car. C accepts a supplied reference and rejects null before assignment.",
+            "visualization": "Step through the changed line, owner, object IDs, calls and exact result",
+            "preservedTechnicalDetails": [
+              "A and B construct petrol inside Car. C accepts a supplied reference and rejects null before assignment."
+            ],
+            "redundancyRemoved": "Shared examples and links replace repeated setup.",
+            "verification": {
+              "siteRender": "passed",
+              "content": "Checked against the chapter source map and project files.",
+              "rendered": "Chromium at 375 and 1440 CSS pixels, light and dark chapter views.",
+              "behavior": "See Chapter 14 verification for tested states and platform limits.",
+              "siteRecord": "docs/source-coverage/java-chapter-14.md"
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch14.json"
+          }
+        },
+        {
+          "id": "java-spring-14:14-4",
+          "number": "14.4",
+          "title": "JAR files, classpaths and reusable libraries",
+          "anchor": "section-14-4",
+          "article": "src/content/java/spring-framework-and-boot/chapter-14/sections/14-4.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "7.pdf",
+              "label": "Spring fundamentals",
+              "pages": [
+                1,
+                1
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "Can Java see the class?",
+            "headings": [
+              {
+                "level": 3,
+                "title": "Can Java see the class?"
+              },
+              {
+                "level": 3,
+                "title": "Why can the same file work once and fail later?"
+              },
+              {
+                "level": 3,
+                "title": "Two different dependencies"
+              }
+            ],
+            "words": 771,
+            "fencedBlocks": 5,
+            "tableRows": 9,
+            "imageFigures": 0,
+            "components": [
+              "Flow",
+              "CodeTabs"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Class availability and type lookup"
+            ],
+            "representationDecision": "Two classpath flows, an archive excerpt and a failure matrix",
+            "transformation": "Connect the explanation to observable evidence. An import is a naming convenience. The type probe creates no context.",
+            "visualization": "Two classpath flows, an archive excerpt and a failure matrix",
+            "preservedTechnicalDetails": [
+              "An import is a naming convenience. The type probe creates no context."
+            ],
+            "redundancyRemoved": "Shared examples and links replace repeated setup.",
+            "verification": {
+              "siteRender": "passed",
+              "content": "Checked against the chapter source map and project files.",
+              "rendered": "Chromium at 375 and 1440 CSS pixels, light and dark chapter views.",
+              "behavior": "See Chapter 14 verification for tested states and platform limits.",
+              "siteRecord": "docs/source-coverage/java-chapter-14.md"
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch14.json"
+          }
+        },
+        {
+          "id": "java-spring-14:14-5",
+          "number": "14.5",
+          "title": "Maven and pom.xml",
+          "anchor": "section-14-5",
+          "article": "src/content/java/spring-framework-and-boot/chapter-14/sections/14-5.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "7.pdf",
+              "label": "Spring fundamentals",
+              "pages": [
+                1,
+                1
+              ]
+            },
+            {
+              "file": "10.pdf",
+              "label": "Project setup",
+              "pages": [
+                1,
+                3
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "Start with the build you already used",
+            "headings": [
+              {
+                "level": 3,
+                "title": "Start with the build you already used"
+              },
+              {
+                "level": 3,
+                "title": "Build one POM in three steps"
+              },
+              {
+                "level": 3,
+                "title": "Where did the Spring JAR come from?"
+              },
+              {
+                "level": 3,
+                "title": "Which Maven and which Java?"
+              }
+            ],
+            "words": 711,
+            "fencedBlocks": 3,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "FileTree",
+              "PomSteps",
+              "Flow",
+              "CodeTabs"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Coordinates, wrapper, POM and repositories"
+            ],
+            "representationDecision": "Expandable tree, three copyable POM states and first vs cached resolution",
+            "transformation": "Connect the explanation to observable evidence. Build output is disposable. The local repository and wrapper files survive clean.",
+            "visualization": "Expandable tree, three copyable POM states and first vs cached resolution",
+            "preservedTechnicalDetails": [
+              "Build output is disposable. The local repository and wrapper files survive clean."
+            ],
+            "redundancyRemoved": "Shared examples and links replace repeated setup.",
+            "verification": {
+              "siteRender": "passed",
+              "content": "Checked against the chapter source map and project files.",
+              "rendered": "Chromium at 375 and 1440 CSS pixels, light and dark chapter views.",
+              "behavior": "See Chapter 14 verification for tested states and platform limits.",
+              "siteRecord": "docs/source-coverage/java-chapter-14.md"
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch14.json"
+          }
+        },
+        {
+          "id": "java-spring-14:14-6",
+          "number": "14.6",
+          "title": "Direct, transitive and scoped dependencies",
+          "anchor": "section-14-6",
+          "article": "src/content/java/spring-framework-and-boot/chapter-14/sections/14-6.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "7.pdf",
+              "label": "Spring fundamentals",
+              "pages": [
+                1,
+                1
+              ]
+            },
+            {
+              "file": "10.pdf",
+              "label": "Project setup",
+              "pages": [
+                1,
+                3
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "Why is spring-core here?",
+            "headings": [
+              {
+                "level": 3,
+                "title": "Why is spring-core here?"
+              },
+              {
+                "level": 3,
+                "title": "Where is the selected artifact visible?"
+              },
+              {
+                "level": 3,
+                "title": "Which declaration changes the classpath?"
+              }
+            ],
+            "words": 714,
+            "fencedBlocks": 6,
+            "tableRows": 13,
+            "imageFigures": 0,
+            "components": [
+              "CodeTabs",
+              "DependencyTree",
+              "Flow"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Transitive paths, conflicts, scope and management"
+            ],
+            "representationDecision": "Expandable actual dependency paths, hypothetical diamond, scope and declaration tables",
+            "transformation": "Connect the explanation to observable evidence. Ordinary mediation considers distance and then order. Managed versions need a dependency path.",
+            "visualization": "Expandable actual dependency paths, hypothetical diamond, scope and declaration tables",
+            "preservedTechnicalDetails": [
+              "Ordinary mediation considers distance and then order. Managed versions need a dependency path."
+            ],
+            "redundancyRemoved": "Shared examples and links replace repeated setup.",
+            "verification": {
+              "siteRender": "passed",
+              "content": "Checked against the chapter source map and project files.",
+              "rendered": "Chromium at 375 and 1440 CSS pixels, light and dark chapter views.",
+              "behavior": "See Chapter 14 verification for tested states and platform limits.",
+              "siteRecord": "docs/source-coverage/java-chapter-14.md"
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch14.json"
+          }
+        },
+        {
+          "id": "java-spring-14:14-7",
+          "number": "14.7",
+          "title": "Maven lifecycle and plugins",
+          "anchor": "section-14-7",
+          "article": "src/content/java/spring-framework-and-boot/chapter-14/sections/14-7.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "10.pdf",
+              "label": "Project setup",
+              "pages": [
+                1,
+                3
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "Why does `mvn clean package` run tests?",
+            "headings": [
+              {
+                "level": 3,
+                "title": "Why does `mvn clean package` run tests?"
+              },
+              {
+                "level": 3,
+                "title": "Reconstruct the command in order"
+              }
+            ],
+            "words": 542,
+            "fencedBlocks": 0,
+            "tableRows": 10,
+            "imageFigures": 0,
+            "components": [
+              "BuildLab"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Phases and plugin goals"
+            ],
+            "representationDecision": "Three tracks, six commands, optional test failure and static command table",
+            "transformation": "Connect the explanation to observable evidence. A direct tree goal does not request the default sequence. Failure prevents a fresh package.",
+            "visualization": "Three tracks, six commands, optional test failure and static command table",
+            "preservedTechnicalDetails": [
+              "A direct tree goal does not request the default sequence. Failure prevents a fresh package."
+            ],
+            "redundancyRemoved": "Shared examples and links replace repeated setup.",
+            "verification": {
+              "siteRender": "passed",
+              "content": "Checked against the chapter source map and project files.",
+              "rendered": "Chromium at 375 and 1440 CSS pixels, light and dark chapter views.",
+              "behavior": "See Chapter 14 verification for tested states and platform limits.",
+              "siteRecord": "docs/source-coverage/java-chapter-14.md"
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch14.json"
+          }
+        },
+        {
+          "id": "java-spring-14:14-8",
+          "number": "14.8",
+          "title": "Garage, a small Maven project",
+          "anchor": "section-14-8",
+          "article": "src/content/java/spring-framework-and-boot/chapter-14/sections/14-8.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "9.pdf",
+              "label": "Dependency injection",
+              "pages": [
+                1,
+                1
+              ]
+            },
+            {
+              "file": "10.pdf",
+              "label": "Project setup",
+              "pages": [
+                1,
+                3
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "One build, two entry points",
+            "headings": [
+              {
+                "level": 3,
+                "title": "One build, two entry points"
+              },
+              {
+                "level": 3,
+                "title": "1 · Run the car with the JDK alone"
+              },
+              {
+                "level": 3,
+                "title": "2 · Let Maven compile the probe too"
+              },
+              {
+                "level": 3,
+                "title": "3 · Inspect what passed and what got packaged"
+              },
+              {
+                "level": 3,
+                "title": "4 · Keep the build fixed and change only the main class"
+              },
+              {
+                "level": 3,
+                "title": "5 · Supply the runtime libraries"
+              },
+              {
+                "level": 3,
+                "title": "6 · Restore a known build"
+              }
+            ],
+            "words": 1218,
+            "fencedBlocks": 19,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "Project",
+              "CodeTabs"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Object assembly and library resolution in one project"
+            ],
+            "representationDecision": "File explorer tied to source, downloadable ZIP, command tabs and captured output",
+            "transformation": "Connect the explanation to observable evidence. Actual JUnit execution and a deliberately failing launch isolate distinct classpaths.",
+            "visualization": "File explorer tied to source, downloadable ZIP, command tabs and captured output",
+            "preservedTechnicalDetails": [
+              "Actual JUnit execution and a deliberately failing launch isolate distinct classpaths."
+            ],
+            "redundancyRemoved": "Shared examples and links replace repeated setup.",
+            "verification": {
+              "siteRender": "passed",
+              "content": "Checked against the chapter source map and project files.",
+              "rendered": "Chromium at 375 and 1440 CSS pixels, light and dark chapter views.",
+              "behavior": "See Chapter 14 verification for tested states and platform limits.",
+              "siteRecord": "docs/source-coverage/java-chapter-14.md"
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch14.json"
+          }
+        },
+        {
+          "id": "java-spring-14:14-9",
+          "number": "14.9",
+          "title": "Troubleshooting, revision and practice",
+          "anchor": "section-14-9",
+          "article": "src/content/java/spring-framework-and-boot/chapter-14/sections/14-9.mdx",
+          "sourcePages": [],
+          "sources": [],
+          "existingInventory": {
+            "heading": "What was the last operation that succeeded?",
+            "headings": [
+              {
+                "level": 3,
+                "title": "What was the last operation that succeeded?"
+              },
+              {
+                "level": 3,
+                "title": "Case file 1 · The library is on disk"
+              },
+              {
+                "level": 3,
+                "title": "Case file 2 · The build is green"
+              },
+              {
+                "level": 3,
+                "title": "Optional practice"
+              },
+              {
+                "level": 3,
+                "title": "Go back to the primary references"
+              },
+              {
+                "level": 3,
+                "title": "Explain it aloud"
+              }
+            ],
+            "words": 1408,
+            "fencedBlocks": 0,
+            "tableRows": 34,
+            "imageFigures": 0,
+            "components": [
+              "Revision"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Troubleshooting and recall"
+            ],
+            "representationDecision": "Seven symptom groups, two diagnosis reveals, revision and assessment links",
+            "transformation": "Connect the explanation to observable evidence. Distinguish absent main, wrong launch form, missing type, linkage conflict and null collaborator.",
+            "visualization": "Seven symptom groups, two diagnosis reveals, revision and assessment links",
+            "preservedTechnicalDetails": [
+              "Distinguish absent main, wrong launch form, missing type, linkage conflict and null collaborator."
+            ],
+            "redundancyRemoved": "Shared examples and links replace repeated setup.",
+            "verification": {
+              "siteRender": "passed",
+              "content": "Checked against the chapter source map and project files.",
+              "rendered": "Chromium at 375 and 1440 CSS pixels, light and dark chapter views.",
+              "behavior": "See Chapter 14 verification for tested states and platform limits.",
+              "siteRecord": "docs/source-coverage/java-chapter-14.md"
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch14.json"
+          }
+        }
+      ],
+      "supplementalArticles": [
+        {
+          "kind": "intro",
+          "article": "src/content/java/spring-framework-and-boot/chapter-14/sections/intro.mdx",
+          "existingInventory": {
+            "heading": "",
+            "headings": [],
+            "words": 149,
+            "fencedBlocks": 1,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "Callout"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Opening problem"
+            ],
+            "representationDecision": "Verified nested service expression and question",
+            "transformation": "Connect the explanation to observable evidence. The original listener supplies HibernateStore.",
+            "visualization": "Verified nested service expression and question",
+            "preservedTechnicalDetails": [
+              "The original listener supplies HibernateStore."
+            ],
+            "redundancyRemoved": "Shared examples and links replace repeated setup.",
+            "verification": {
+              "siteRender": "passed",
+              "content": "Checked against the chapter source map and project files.",
+              "rendered": "Chromium at 375 and 1440 CSS pixels, light and dark chapter views.",
+              "behavior": "See Chapter 14 verification for tested states and platform limits.",
+              "siteRecord": "docs/source-coverage/java-chapter-14.md"
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch14.json"
+          }
+        },
+        {
+          "kind": "revision",
+          "article": "src/content/java/spring-framework-and-boot/chapter-14/revision.mdx",
+          "existingInventory": {
+            "heading": "From a choice to a call",
+            "headings": [
+              {
+                "level": 3,
+                "title": "From a choice to a call"
+              }
+            ],
+            "words": 243,
+            "fencedBlocks": 0,
+            "tableRows": 8,
+            "imageFigures": 0,
+            "components": [],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Revision"
+            ],
+            "representationDecision": "Six comparisons with return links",
+            "transformation": "Connect the explanation to observable evidence. Decisions can be traced to a constructor, build task or launch.",
+            "visualization": "Six comparisons with return links",
+            "preservedTechnicalDetails": [
+              "Decisions can be traced to a constructor, build task or launch."
+            ],
+            "redundancyRemoved": "Shared examples and links replace repeated setup.",
+            "verification": {
+              "siteRender": "passed",
+              "content": "Checked against the chapter source map and project files.",
+              "rendered": "Chromium at 375 and 1440 CSS pixels, light and dark chapter views.",
+              "behavior": "See Chapter 14 verification for tested states and platform limits.",
+              "siteRecord": "docs/source-coverage/java-chapter-14.md"
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch14.json"
+          }
+        },
+        {
+          "kind": "practice",
+          "article": "src/content/java/spring-framework-and-boot/chapter-14/practice.mdx",
+          "existingInventory": {
+            "heading": "University question 1 · Draw both dependency graphs",
+            "headings": [
+              {
+                "level": 3,
+                "title": "University question 1 · Draw both dependency graphs"
+              },
+              {
+                "level": 3,
+                "title": "University question 2 · Trace a build"
+              },
+              {
+                "level": 3,
+                "title": "Workshop 1 · Add a hybrid engine"
+              },
+              {
+                "level": 3,
+                "title": "Workshop 2 · Test the service without Hibernate"
+              },
+              {
+                "level": 3,
+                "title": "Try a different prediction"
+              }
+            ],
+            "words": 886,
+            "fencedBlocks": 3,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "String",
+              "EngineLab",
+              "BuildLab"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Practice"
+            ],
+            "representationDecision": "Reader-controlled solutions, progressive hints and simulations",
+            "transformation": "Connect the explanation to observable evidence. Both model programs were run in isolation. Quiz and interview state use existing progress services.",
+            "visualization": "Reader-controlled solutions, progressive hints and simulations",
+            "preservedTechnicalDetails": [
+              "Both model programs were run in isolation. Quiz and interview state use existing progress services."
+            ],
+            "redundancyRemoved": "Shared examples and links replace repeated setup.",
+            "verification": {
+              "siteRender": "passed",
+              "content": "Checked against the chapter source map and project files.",
+              "rendered": "Chromium at 375 and 1440 CSS pixels, light and dark chapter views.",
+              "behavior": "See Chapter 14 verification for tested states and platform limits.",
+              "siteRecord": "docs/source-coverage/java-chapter-14.md"
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch14.json"
           }
         }
       ]

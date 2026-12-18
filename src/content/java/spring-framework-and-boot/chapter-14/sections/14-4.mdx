@@ -1,0 +1,92 @@
+### Can Java see the class?
+
+A `.java` file contains source. A compiler translates a type into bytecode in a `.class` file and may generate additional class files. A Java archive (JAR) groups files under paths, including package directories and metadata. A **dependency** is something the project needs. A **classpath entry** is a place, such as a directory or a JAR, where tools can search for types. [Section 1.12](/library/java/core-java/introduction-to-java#section-1-12) distinguishes that search from how the shell finds `java` itself.
+
+Here is the entire second program in Garage. It deliberately shares no application objects with the first.
+
+```java filename=LibraryProbe.java lines=3,7
+package com.knowledgehub.garage;
+
+import org.springframework.context.ApplicationContext;
+
+public final class LibraryProbe {
+    public static void main(String[] args) {
+        System.out.println("Available type: " + ApplicationContext.class.getSimpleName());
+    }
+}
+```
+
+`import` lets this file use a short name for `org.springframework.context.ApplicationContext`. The JDK does not include that Spring interface. The import downloads nothing. How could we verify which archive contains it?
+
+After the [copy step in 14.8](/library/java/spring-framework-and-boot/introduction-to-spring-and-maven#section-14-8), use the local copy. The `t` option lists entries and `f` names the file.
+
+```bash
+jar tf target/dependency/spring-context-7.0.12.jar
+```
+
+```text filename="Captured entries · selected lines"
+META-INF/MANIFEST.MF
+org/springframework/context/ApplicationContext.class
+```
+
+The dots in the package name correspond to directories inside the archive. The manifest contains archive metadata. The second entry is the compiled interface. Compare the [web archive in 11.8](/library/java/advanced-java/web-fundamentals-and-servlets#section-11-8), where a servlet container expects a layout including `WEB-INF`. Our ordinary JAR puts application packages at its root.
+
+### Why can the same file work once and fail later?
+
+<figure className="diagram">
+<h4>1 · Compile classpath</h4>
+<Flow steps={['LibraryProbe.java', 'javac searches target/dependency/*', 'Type checked', 'LibraryProbe.class']} />
+<h4>2 · Runtime classpath</h4>
+<Flow steps={['java starts a JVM', 'Load LibraryProbe from manual/', 'Resolve ApplicationContext from a JAR', 'Print its simple name']} />
+<figcaption>Each command gets its own search path. Remove the external JAR from the second and the first can still succeed.</figcaption>
+</figure>
+
+To reproduce this by hand from Garage after copying the dependencies, compile into a separate directory called `manual`. The wildcard supplies the JARs here. It does not include our newly compiled class, so add `manual` on launch too.
+
+<CodeTabs tabs={['PowerShell', 'macOS / Linux']}>
+
+<div>
+
+```powershell
+javac --release 17 -cp "target/dependency/*" -d manual src/main/java/com/knowledgehub/garage/LibraryProbe.java
+java -cp "manual;target/dependency/*" com.knowledgehub.garage.LibraryProbe
+```
+
+</div>
+
+<div>
+
+```bash
+javac --release 17 -cp "target/dependency/*" -d manual src/main/java/com/knowledgehub/garage/LibraryProbe.java
+java -cp "manual:target/dependency/*" com.knowledgehub.garage.LibraryProbe
+```
+
+</div>
+
+</CodeTabs>
+
+Windows separates classpath entries with a semicolon. macOS and Linux use a colon. Quotes keep the wildcard and separator together for the Java tool. The launcher starts the JVM and locates the main class. A class loader obtains class definitions as needed. Resolution can be deferred, so running `Garage` does not require loading every class beside it.
+
+`ApplicationContext.class` evaluates to the `Class` object representing the interface. `getSimpleName()` asks for its short name. This inspects a type without creating a Spring application context. The captured line is `Available type: ApplicationContext`.
+
+| What is missing? | Last successful step | Representative evidence | Smallest repair |
+| --- | --- | --- | --- |
+| Compile dependency | Source saved | `package org.springframework.context does not exist` | Supply Spring to `javac` or correct the main dependency |
+| Runtime library | Compilation | `NoClassDefFoundError: org/springframework/context/ApplicationContext` | Supply the library set to this launch |
+| Neither | Probe ran | `Available type: ApplicationContext` | Keep both paths reproducible |
+
+<details className="technical-details">
+<summary>Why might the stack trace also say ClassNotFoundException?</summary>
+
+A call such as `Class.forName("org.springframework.context.ApplicationContext")` explicitly requests a named class and can throw the checked `ClassNotFoundException`. Resolving a compiled reference can instead surface `NoClassDefFoundError` with a loader exception as its cause. A previous initialization failure can also make a class unusable. Read the first cause and the missing binary name before changing the build.
+
+</details>
+
+### Two different dependencies
+
+| Relationship | Who makes it happen? | What can we inspect? |
+| --- | --- | --- |
+| Garage project → library artifacts | Maven resolves the declared coordinates and supplies build classpaths | POM, tree, repository and launch command |
+| Car C1 → engine E1 | `main` chooses, constructs and passes a reference | Constructor, field, dispatch and printed result |
+
+Hand-maintaining a folder of JARs means discovering which other libraries each release needs and removing incompatible old copies. How can the next developer reproduce the set without receiving your entire folder?

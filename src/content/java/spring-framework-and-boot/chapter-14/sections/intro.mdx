@@ -1,0 +1,15 @@
+In [Student Management, 13.16](/library/java/advanced-java/hibernate-orm#section-13-16), open `config/AppListener.java` and find the expression inside `contextInitialized`.
+
+```java filename="AppListener.java · excerpt"
+new StudentService(new HibernateStore(factory))
+```
+
+The service uses a store. Someone else has already decided which store it gets. Remember that line when we replace the database with a fake.
+
+<Callout kind="doubt" title="I added Spring. Why am I still writing new PetrolEngine()?">
+
+My IDE recognizes the Spring classes and the project builds. Who chooses the engine, who creates it, and how does the car get it?
+
+</Callout>
+
+First follow the references in a running program. Then follow a library from a Maven declaration to the Java launcher. In the [Garage lab](/library/java/spring-framework-and-boot/introduction-to-spring-and-maven#section-14-8) you’ll change one input at a time and see which relationship breaks.

@@ -1,0 +1,47 @@
+import { BuildLab } from '../BuildLab'
+
+### Why does `mvn clean package` run tests?
+
+Neither `compile` nor `test` appears in that command. Maven knows an ordered sequence of **phases** called a **lifecycle**. Requesting a phase asks Maven to traverse that lifecycle through the requested point. A **plugin** contains executable build code. Each operation it offers is a **goal**. A phase can have zero, one or several goals bound to it.
+
+With `jar` packaging, Maven binds standard tasks such as `compiler:compile` to `compile` and `jar:jar` to `package`. The POM can configure these plugins or bind additional goals. Try `package` with a failing test, then select `dependency:tree`. Look for the point where a new JAR becomes possible.
+
+<BuildLab />
+
+### Reconstruct the command in order
+
+1. `clean` belongs to the clean lifecycle. Maven reaches its clean phase and the clean plugin removes `target`. The local repository remains available.
+2. `package` belongs to the default lifecycle. Maven starts that lifecycle at `validate`. It checks resources, compiles main code, checks test resources and compiles tests before reaching `test`.
+3. Surefire discovers and executes the JUnit tests. In Garage a failed assertion stops this build. After success the JAR plugin packages the main output. The separate site lifecycle for project documentation stays idle.
+
+The command `mvn compile` includes the earlier `process-resources` phase. A direct `mvn compiler:compile` asks for the compiler goal. It does not request that sequence. If you add `src/main/resources/banner.txt` to a fresh project, the first command copies it to `target/classes`. The compiler goal alone leaves that copying work undone. Likewise, the dependency plugin can print a tree without starting the car. Plugin code runs as build tooling and is separate from your application’s runtime libraries.
+
+<details className="technical-details">
+<summary>Command reference · what evidence should I expect?</summary>
+
+Assume a fresh Garage checkout, successful tests and the configured tools. Use the wrapper in place of `mvn`.
+
+| Command | Last phase or goal | Work and evidence | Still undone |
+| --- | --- | --- | --- |
+| `mvn compile` | compile | Main compilation → `target/classes` | Tests |
+| `mvn test` | test | Test compilation and execution → Surefire reports | Packaging |
+| `mvn package` | package | Earlier phases and JAR creation → `target/garage-1.0.0.jar` | Clean and install |
+| `mvn verify` | verify | Reaches later checks after packaging → same JAR here | Install |
+| `mvn clean package` | clean, then package | Removes target and builds a fresh JAR | Application launch |
+| `mvn dependency:tree` | tree goal | Prints dependency paths | Compilation |
+| `mvn install` (reference) | install | Adds project POM and JAR to local repository | Remote publication |
+| `mvn deploy` (reference) | deploy | Publishes artifacts to a configured remote repository with appropriate access | Starting a server |
+
+</details>
+
+When `package` is run without `clean`, a failed build can leave yesterday’s JAR in place. Look at the first failed goal and current test summary before trusting the file.
+
+
+**Can BUILD SUCCESS mean no tests ran?**
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Yes. A project may have no matching tests and allow that outcome. In Garage look for `Running com.knowledgehub.garage.CarTest` and `Tests run: 2, Failures: 0, Errors: 0, Skipped: 0`. A successful run with zero discovered tests proves neither delegation nor null rejection. [Inspect the tests](/library/java/spring-framework-and-boot/introduction-to-spring-and-maven#section-14-8).
+
+</details>
