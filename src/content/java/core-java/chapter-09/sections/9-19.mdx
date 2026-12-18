@@ -130,3 +130,10 @@ The visible lesson notes that amounts are represented in integer paise during ca
 CompletableFuture's documented execution policies and completion contracts are important when designing these dependency chains. [CompletableFuture (Java SE 17 &amp; JDK 17)]
 
 <Download id="reconstructed-concurrency" />
+
+
+### Understand the why and how
+
+CompletableFuture represents an eventual result and supports composing dependent stages. A later stage receives the preceding result when its triggering condition is met. Different variants control whether execution can occur asynchronously through an executor.
+
+Start a stage returning 2, then apply a function multiplying it by 3. The derived future completes with 6. Explain how thenApply differs from thenCompose when the callback itself returns another future.

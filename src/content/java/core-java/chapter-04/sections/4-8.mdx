@@ -110,3 +110,10 @@ Runtime.getRuntime().gc();
 These request garbage collection. They do not guarantee immediate reclamation of a particular object or completion of all possible collection work.
 
 A JVM may also be configured to ignore explicit GC requests. Avoid using `System.gc()` as a normal memory-management strategy in production applications.
+
+
+### Understand the why and how
+
+A GC root is a starting point from which a collector can discover reachable objects, for example references associated with executing threads or loaded classes. The collector follows reference edges to discover live objects.
+
+Suppose a root reaches A, A reaches B, and B reaches A. Removing the only root path makes the cycle unreachable even though A and B still refer to each other. Explain why a tracing collector can reclaim cycles.

@@ -86,3 +86,10 @@ BiFunction<Integer, Integer, Integer> add = (var a, var b) -> a + b;
 ```
 
 Java 11 allows var in implicitly typed lambda parameter declarations. You cannot arbitrarily mix var, explicitly declared parameter types and ordinary inferred parameter syntax in the same lambda parameter list. Its main practical benefit is allowing annotations and modifiers in a consistent inferred parameter declaration.
+
+
+### Understand the why and how
+
+`var` lets javac infer a local variable's static type from the initializer. It is a source-level convenience with ordinary compile-time typing afterward.
+
+`var names = new ArrayList<String>();` infers `ArrayList<String>`. Code can call its compatible methods, but cannot assign an unrelated value to names later. Explain why the compiler needs an initializer that provides sufficient type information.

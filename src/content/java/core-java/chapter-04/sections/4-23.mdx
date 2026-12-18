@@ -280,3 +280,10 @@ The latter message does not necessarily mean that the class file is missing.
 It may mean that class initialization previously failed.
 
 This is particularly important when diagnosing Java and Spring Boot startup errors.
+
+
+### Understand the why and how
+
+Initialization has both class-level and instance-level steps. Class initialization runs when required and follows its ordering rules. Each new object gets default field values, the superclass construction chain, and the class's own instance initialization actions and constructor body.
+
+If both a static initializer and an instance initializer print a message, creating two instances after the class is initialized prints the instance message twice but the class message only once for that initialization. Explain which state is shared.

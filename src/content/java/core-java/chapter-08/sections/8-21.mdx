@@ -82,3 +82,10 @@ String b = """
 ```
 
 Text blocks also support the `\s` escape sequence for explicit spaces and a line-continuation escape for suppressing an applicable newline.
+
+
+### Understand the why and how
+
+A text block makes multiline string literals easier to write. The compiler processes its line endings, incidental indentation and escape sequences according to language rules, producing an ordinary String value.
+
+Represent a short JSON document as a text block rather than concatenating lines. Explain where the text content is determined and why text-block syntax does not automatically parse or validate JSON.

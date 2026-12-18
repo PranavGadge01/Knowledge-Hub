@@ -76,3 +76,12 @@ An **IDE** is an **Integrated Development Environment**. The original notes show
 </figure>
 
 Compile and run a few programs manually in the terminal first. That makes it easier to recognize what the IDE later does on your behalf.
+
+
+### Understand the why and how
+
+The operating system must locate an executable before Java can start. When you type java, your shell searches its command lookup locations, including Path. JAVA_HOME is a directory value often read by development tools. Setting it by itself does not guarantee that your shell will find java.
+
+Open a terminal, run where.exe java and where.exe javac on Windows, and compare their directories. Then compare the version outputs. A disagreement points to executable selection rather than a problem with the Java source.
+
+Explain why opening a new terminal matters after changing environment variables.

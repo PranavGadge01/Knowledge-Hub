@@ -248,3 +248,10 @@ The enclosing method must still obey the applicable exception-checking rules.
 Rethrowing is useful when a layer needs to perform cleanup or add contextual diagnostics but cannot recover.
 
 Avoid logging the same exception repeatedly at every application layer.
+
+
+### Understand the why and how
+
+A custom exception gives a domain-specific name to a meaningful failure, such as invalid marks. It can carry a message, a cause or additional context. Exception chaining preserves the lower-level cause when an abstraction translates the failure.
+
+A file parser can catch an IOException and throw a StudentLoadException with that exception as its cause. Explain which failure the caller needs to know about and how the diagnostic chain preserves the underlying event.

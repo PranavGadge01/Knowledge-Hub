@@ -140,3 +140,10 @@ A factory method is an API design technique; internally, it may use `new`, retur
 Not every object-reconstruction mechanism executes the same ordinary constructor chain.
 
 Frameworks such as Spring may use reflective construction or generated infrastructure to create and manage application objects. We will examine these mechanisms later.
+
+
+### Understand the why and how
+
+An instance remains available while reachable through ordinary strong-reference paths from live roots such as active threads and static fields. Once unreachable, its storage may be reclaimed by garbage collection. External resources have independent lifetimes.
+
+Creating a file stream can acquire an operating-system handle. Even after the Java reference becomes unreachable, relying on collection for timely release is unsafe. Use try-with-resources to express when close should be called. Explain the difference between memory reclamation and resource release.

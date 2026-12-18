@@ -92,3 +92,10 @@ However, evacuation requires sufficient destination space and appropriate refere
 | Copying | Efficient when few objects survive | Requires destination capacity |
 
 Real HotSpot collectors combine these ideas rather than implementing only one textbook algorithm.
+
+
+### Understand the why and how
+
+Garbage collection algorithms perform the shared task of distinguishing live from reclaimable objects. Marking discovers live objects. Sweeping recovers unused locations. Compacting moves objects where appropriate to create larger contiguous free regions, and copying moves live objects between regions.
+
+If two small live objects sit between unused spaces, compaction can gather the live objects closer together. A collector also maintains valid references to moved objects. Explain why free space can exist while a large contiguous allocation is difficult.

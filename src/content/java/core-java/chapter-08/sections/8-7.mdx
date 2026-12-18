@@ -79,3 +79,10 @@ Stream.iterate(1, n -> n + 1)
 | takeWhile() / dropWhile() (Java 9) | toArray() / toList() (toList() is Java 16) |
 
 Intermediate operations produce another stream stage. Terminal operations consume the pipeline to obtain a result or perform an action.
+
+
+### Understand the why and how
+
+A Stream represents a sequence-processing abstraction. In a typical collection-backed stream, the source supplies element values, intermediate stages describe transformations, and a terminal operation requests a result or side effect.
+
+With a list of marks, filter specifies which values pass and count requests how many. The stream traversal evaluates the predicate on elements as needed. Explain why creating a stream pipeline generally does not create a second collection of all transformed elements.

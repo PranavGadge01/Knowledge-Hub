@@ -257,3 +257,10 @@ NIO includes multiple abstractions, some of which support non-blocking operation
 ## Interactive experiment
 
 <JavaNextLab chapter={6} id="byte-buffer" />
+
+
+### Understand the why and how
+
+A data stream provides typed binary operations, while random-access and NIO facilities can support seeking or working with explicit buffers. Choose the abstraction based on how the data is organized and accessed.
+
+Writing an integer followed by a double creates a format the reader must follow in the same order and representation. Explain why consuming the bytes with different type methods changes interpretation.

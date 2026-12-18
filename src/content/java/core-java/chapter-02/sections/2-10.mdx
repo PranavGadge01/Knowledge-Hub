@@ -513,3 +513,10 @@ for (int i = 0; i < arr.length; i++) {
 Arrays have a fixed length. ArrayList provides a resizable list abstraction with convenient operations such as adding and removing elements.
 
 We will explore its internal working in [Chapter 7](/library/java/roadmap#chapter-7).
+
+
+### Understand the why and how
+
+An array is an object containing indexed elements of a fixed length. `int[] a = new int[3];` allocates storage for three int elements initialized to zero and returns a reference. Reading `a[1]` accesses the second element; the JVM checks the index before access.
+
+`int[] b = a; b[1] = 9;` mutates that same array. Predict the value printed by `System.out.println(a[1]);` and explain why the length remains three.

@@ -41,3 +41,10 @@ Choosing 200 for every result forces clients to guess from text. Choosing 500 fo
 The source ProductServlet uses doGet, doPost, doPut and doDelete to illustrate dispatch. Its “Save to database logic here” comments are outlines, not implemented persistence. Our downloadable StudentWeb project supplies real DAO operations and validation. GET is read-only; insert, update and delete use POST form actions for a simple browser interface. An API can later give them resource-oriented PUT/DELETE routes.
 
 **Version addition:** Servlet 6.1 also provides doPatch for HTTP PATCH. PATCH requests describe partial changes and are not inherently safe or idempotent; the semantics of a particular patch format and operation matter. The original source table predates this addition. See the [Servlet 6.1 HttpServlet API](https://jakarta.ee/specifications/servlet/6.1/apidocs/jakarta.servlet/jakarta/servlet/http/HttpServlet.html).
+
+
+### Understand the why and how
+
+An HTTP method describes the request's intended semantics. GET is used for retrieval and POST commonly submits data for processing. A status code communicates the result at the HTTP protocol level. Content-Type describes the representation sent in a body.
+
+A POST creating a student may succeed with a creation status or fail because the input is invalid. Explain why a successful response, a response body and a successful business operation have related but distinct meanings.

@@ -34,3 +34,10 @@ A factory can use an externally managed `DataSource`; it does not necessarily cr
 The formal names are useful once the responsibilities are clear. Keep asking two practical questions: **who owns this object’s lifetime, and what work reaches the database?**
 
 Reference: [Hibernate ORM introduction](https://docs.hibernate.org/orm/7.4/introduction/html_single/Hibernate_Introduction.html) and [Jakarta Persistence 3.2 specification](https://jakarta.ee/specifications/persistence/3.2/jakarta-persistence-spec-3.2).
+
+
+### Understand the why and how
+
+ORM is the general mapping approach. JPA, now Jakarta Persistence, specifies a Java persistence API and mapping contract. Hibernate supplies an implementation and additional native APIs.
+
+An application may call EntityManager methods defined by the persistence API while the Hibernate provider performs object management and database communication. Explain why the interface contract and the runtime provider are distinct.

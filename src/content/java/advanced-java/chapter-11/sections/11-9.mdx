@@ -58,3 +58,10 @@ ServletConfig belongs to one servlet registration. Read an init-param using getS
 <JavaAdvancedLab chapter={11} id="init-config" />
 
 The source reads email during init and reuses it in doGet. This is appropriate for immutable configuration published by initialization. Do not put credentials in source-controlled annotations. Use isolated local environment/configuration and keep secret values out of response output and logs.
+
+
+### Understand the why and how
+
+A servlet mapping associates allowed request paths with a servlet declaration. The container interprets mapping metadata and determines which servlet is responsible for an incoming request based on its application context and matching rules.
+
+If a web application is deployed under `/school` and a servlet maps to `/students`, the browser uses the combined application path. Explain why the servlet mapping alone does not identify the entire external URL.

@@ -84,3 +84,10 @@ return;
 ~~~
 
 The original header fragment says “Website Header / Welcome to our website!”; the footer shows a copyright line and a generated date. They are reconstructed as separate response fragments in the include model. Request attributes remain available to both fragments. Keep output encoding in mind when replacing fixed strings with a user’s name.
+
+
+### Understand the why and how
+
+RequestDispatcher transfers server-side execution to a resource within the container. A forward asks the target to handle the same request and response exchange, while an include lets the target contribute output to a response controlled by the caller.
+
+The target sees request information and attributes under the dispatch contract. A forward requires an uncommitted response, and the include target has restrictions on modifying response status and headers. Explain who sends the eventual response to the browser.

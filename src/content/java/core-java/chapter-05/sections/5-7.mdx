@@ -113,3 +113,10 @@ A mutable builder avoids repeatedly recreating the entire accumulated String.
 <JavaCoreLab id="concatenation" />
 
 Repeated accumulation using immutable concatenation can have quadratic copying costs, while a geometrically growing builder generally supports amortized linear accumulation.
+
+
+### Understand the why and how
+
+Concatenation produces a string representing combined text. The compiler and runtime can optimize a concatenation expression, but repeatedly building a growing immutable result in a loop can require copying cumulative content.
+
+Imagine appending one character a thousand times. A StringBuilder can grow mutable storage and create the final String when requested. Explain which results must remain immutable and why performance should be measured on the actual workload.

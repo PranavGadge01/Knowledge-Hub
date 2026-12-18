@@ -141,3 +141,10 @@ Collection&lt;Integer&gt; numbers =
 ```
 
 These two names are not interchangeable.
+
+
+### Understand the why and how
+
+The collection interfaces describe supported operations and contracts, and concrete classes implement them with particular data structures. Map is a related framework interface for key-value associations and does not extend Collection.
+
+A List reference can point to an ArrayList instance which performs its add operation. A Set reference exposes uniqueness semantics. Explain how the declared type restricts available operations while the concrete instance determines implementation behavior.

@@ -138,3 +138,10 @@ This connects exception handling directly with Chapter 4's stack frames, operand
 ## Interactive experiment
 
 <JavaNextLab chapter={6} id="try-catch-execution" />
+
+
+### Understand the why and how
+
+A try block marks code whose abrupt completion may be handled. If an exception is thrown, the JVM searches for a compatible catch clause covering the failing execution point. When one matches, its parameter receives a reference to the exception object and the handler runs.
+
+If a try block parses a number and then prints it, malformed input skips the print and transfers to a matching NumberFormatException handler. Explain why execution does not resume at the failing parse.

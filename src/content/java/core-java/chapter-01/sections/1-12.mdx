@@ -105,3 +105,12 @@ An application might depend on MySQL Connector/J, Hibernate, Spring Framework, J
 | Build the application. | Maven builds the application. |
 
 Modern Java projects generally use a build and dependency management tool. Chapter 14 covers Maven in depth.
+
+
+### Understand the why and how
+
+A class loader needs a mapping from binary class names to definitions. If the name is com.example.Home, its conventional classpath location is com/example/Home.class underneath a classpath root or in a JAR. A JAR is an archive that collects class files and other resources.
+
+With java -cp app.jar com.example.Home, the shell first finds java through its executable lookup. The JVM then uses the given classpath to locate Home. PATH handles executable lookup, while the classpath handles class and resource lookup.
+
+Predict which setting to inspect when java itself is missing versus when java runs but cannot find your named class.

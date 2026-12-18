@@ -142,3 +142,10 @@ addSuppressed()
 ```
 
 Attaches a secondary exception
+
+
+### Understand the why and how
+
+Throwable is the root of Java's throwable-object hierarchy. Exception represents many recoverable or reportable conditions, while Error denotes serious conditions usually outside ordinary recovery. RuntimeException identifies unchecked exceptions within Exception.
+
+If an invalid array index throws ArrayIndexOutOfBoundsException, a catch for IndexOutOfBoundsException can match its superclass. Explain how the exception object's actual type determines handler compatibility.

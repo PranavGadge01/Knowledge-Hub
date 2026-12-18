@@ -390,3 +390,10 @@ Do not call trimToSize() repeatedly during growth, as doing so may create unnece
 <JavaNextLab chapter={7} id="arraylist-growth" />
 
 <JavaNextLab chapter={7} id="list-shifts" />
+
+
+### Understand the why and how
+
+ArrayList maintains an array of element references and a logical size. When there is insufficient capacity, it can allocate a larger backing array and copy the stored references. This preserves the elements themselves.
+
+Adding at the end can often fill an unused slot. Inserting near the beginning usually shifts later references. Explain why indexed access is quick and why a single resize can cost more than a typical append.

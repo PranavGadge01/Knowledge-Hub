@@ -174,3 +174,12 @@ Java provides classes and APIs for common tasks. The number of classes depends o
 | `Files` | File operations. |
 | `HttpClient` | HTTP communication. |
 | JDBC API | Database connectivity. |
+
+
+### Understand the why and how
+
+A feature has value when it solves a real problem. Type checking catches incompatible operations before they execute. Automatic memory management recovers unreachable objects. Exceptions carry failure information to a caller. Each feature operates at a different stage of the program.
+
+Consider a variable declared as int. javac can reject assigning a String to it. A legal array access with an invalid index is different because the runtime must check the index when the expression executes.
+
+Explain which mechanism catches each failure and why portability still depends on a compatible runtime.

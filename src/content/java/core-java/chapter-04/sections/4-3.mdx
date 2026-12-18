@@ -177,3 +177,10 @@ Eliminated because its value is unnecessary.
 Represented through other optimization mechanisms.
 
 For learning purposes, the stack-frame model remains correct and useful. Just avoid treating the diagram as an exact physical memory layout.
+
+
+### Understand the why and how
+
+A stack frame represents one method invocation. It contains local variables, intermediate values used by bytecode, and information needed for invoking and returning. Every Java thread has its own logical stack.
+
+Suppose main calls add(2, 5). The new frame has its own parameter values and executes the addition. The return transfers 7 to the caller before the callee frame is removed. Explain why two recursive calls to add would have separate local values.

@@ -71,3 +71,10 @@ System.out.println(value instanceof String);
 ```
 
 **Output:** `false`. An instanceof type pattern also does not match null.
+
+
+### Understand the why and how
+
+A type pattern combines an instanceof test with a variable binding when the test succeeds. It lets a branch use the narrower type without repeating an explicit cast.
+
+If an Object o actually refers to a String, `o instanceof String text` can bind text to that same object for use where the pattern is in scope. Explain why the object is not converted into a new String and what happens when o is null.

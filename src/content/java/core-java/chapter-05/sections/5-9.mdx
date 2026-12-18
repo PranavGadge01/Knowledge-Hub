@@ -43,3 +43,10 @@ Another thread might modify the buffer between the check and deletion.
 Thread safety of individual methods does not automatically make this entire check- then-act sequence atomic.
 
 We will study these synchronization issues in Chapter 9.
+
+
+### Understand the why and how
+
+StringBuffer offers synchronized operations to coordinate access to a shared buffer. The lock protects individual operations according to its contract. A series of calls may still need additional coordination to protect a business-level invariant.
+
+If two threads both check a buffer length and then append, another thread can act between separate calls. Explain why an atomic operation and an atomic sequence of operations are different.

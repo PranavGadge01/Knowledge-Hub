@@ -310,3 +310,10 @@ static void greet(String name) {
 ```
 
 This approach is commonly used for early exits and guard clauses.
+
+
+### Understand the why and how
+
+A method packages a reusable operation with parameters and an optional return value. For `static int square(int n)`, the caller evaluates an argument, the invocation creates execution state for the parameter n, the method computes a value and returns it. The caller can store that value or use it in another expression.
+
+The Java method signature includes its name and parameter types. A different return type alone cannot distinguish two ordinary overloads with the same parameter list. Explain where the argument 4 goes when calling `square(4)`.

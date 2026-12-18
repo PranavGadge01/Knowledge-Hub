@@ -32,3 +32,10 @@ The context retains managed objects and tracking state. Loading a million rows i
 Identity reuse also means another database transaction can change the row while our Java object retains the earlier value. A context is not a live subscription to database changes. `refresh()` can reload an appropriate managed object, subject to transaction visibility and locking rules. A new transaction/context is often the simpler boundary.
 
 **Check yourself:** first and second are the same Java reference in one context. Does that prove the database was never contacted twice anywhere in the application? No. It proves identity reuse in that context; other queries, sessions and refresh operations have their own work.
+
+
+### Understand the why and how
+
+The persistence context tracks managed entities by persistent identity and supports consistent object references within that context. Loading the same entity again can return its already managed instance rather than constructing another one and querying again for that identity.
+
+Retrieve Student with ID 7 twice through the same session. Both lookups can identify the same managed object. Explain why closing the session ends that context and why a first-level cache is different from a shared second-level cache.

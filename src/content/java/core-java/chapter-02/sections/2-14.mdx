@@ -204,3 +204,10 @@ The setter mutates the object referred to by the patient reference.
 If that entity is managed in a suitable Hibernate persistence context and transaction, Hibernate's dirty-checking mechanism may detect the change and synchronize it with the database.
 
 Understanding Java references first makes this behavior much easier to understand.
+
+
+### Understand the why and how
+
+A parameter is a local variable initialized from an argument value. When an int is passed, a copy of the number is used. When an array or object is passed, a copy of the reference value is used.
+
+Suppose a method receives `int[] values`, changes `values[0]` to 7, and then assigns `values = new int[1];`. The first action mutates the shared array. The second changes only the method's own copy of the reference. Explain why the caller retains its original array reference.

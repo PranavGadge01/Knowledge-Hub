@@ -113,3 +113,10 @@ static int count(int n) {
 ```
 
 A recursive method must ensure its recursive calls progress toward termination for valid input.
+
+
+### Understand the why and how
+
+Recursion solves a problem by invoking the same operation with a smaller problem and stopping at a base case. For factorial(3), the calls conceptually compute 3 times factorial(2), then 2 times factorial(1), then return 1. Each invocation retains its own parameter and the continuation needed to return.
+
+As frames complete, the values unwind to 2 and then 6. If the argument never approaches a base case, frames accumulate until execution fails. Explain which call completes first and how its returned value reaches the original caller.

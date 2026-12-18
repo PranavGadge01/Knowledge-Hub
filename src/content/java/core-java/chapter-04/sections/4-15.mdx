@@ -367,3 +367,10 @@ The diagnostic commands and options in this section are based on the Java 17 tro
 We have completed the memory-management portion of the chapter.
 
 Now we will understand how Java organizes classes, files, packages and nested types, including how those structures influence object creation and memory retention.
+
+
+### Understand the why and how
+
+Diagnostic tools observe different kinds of runtime state. A thread dump helps locate execution and blocking, a heap dump can show retained object graphs, and garbage-collection logs show collection events and timing.
+
+If a server slows while memory grows, compare retained object paths and GC activity over time. A large heap at one moment alone cannot establish a leak. Explain what evidence would demonstrate that unused objects remain reachable.

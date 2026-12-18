@@ -83,3 +83,10 @@ The application must still preserve its business invariants.
 <Download id="reconstructed-concurrency" />
 
 PART V — PROFESSIONAL CONCURRENT PROGRAMMING
+
+
+### Understand the why and how
+
+Concurrent collections provide specific operations that coordinate concurrent access. Their iteration consistency and atomicity contracts can differ from ordinary collections.
+
+A concurrent map can compute a value for a missing key using an atomic map operation, while a blocking queue coordinates task handoff. Explain which shared-state problem each contract solves.

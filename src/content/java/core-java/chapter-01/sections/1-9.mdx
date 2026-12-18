@@ -134,3 +134,12 @@ Spring component scanning and Hibernate entity inspection rely on the runtime's 
 @Entity
 @Service
 ```
+
+
+### Understand the why and how
+
+When code first requires a class, the runtime must obtain its binary definition, establish that its structure is valid, resolve needed references, prepare static storage, and perform initialization when required. Loading and initialization are distinct phases.
+
+Imagine class Counter with static int total = 7. The prepared field begins with its default value before class initialization assigns 7. Invoking a static method that actively uses Counter can trigger initialization. Afterward, other threads observe the initialized class under the Java initialization rules.
+
+Explain why loading a class definition does not automatically mean that all of its initialization code has executed.

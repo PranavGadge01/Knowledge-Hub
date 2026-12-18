@@ -220,3 +220,10 @@ true
 ~~~
 
 Normalization policies should be chosen according to the application's requirements, especially for identifiers, authentication and multilingual user data.
+
+
+### Understand the why and how
+
+A Unicode code point identifies a character or other code-point value. UTF-16 represents code points with one or two 16-bit code units, while UTF-8 encodes them with varying numbers of bytes. Java String indexes its UTF-16 units.
+
+A smiling emoji can occupy two Java char positions and four UTF-8 bytes. Explain why `length()`, code point count and encoded byte length can differ for the same text.

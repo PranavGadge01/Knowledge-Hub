@@ -360,3 +360,10 @@ The source preset is preserved: [5,2,8,3,2,10,7] → even values [2,8,2,10] → 
 | dropWhile | Drop matching prefix | Yes; Java 9 |
 
 Stateless describes the operation category; user-supplied lambdas can still capture mutable state. See the lazy-evaluation lab in 8.8 for the element-by-element trace and its optimization caveats.
+
+
+### Understand the why and how
+
+Intermediate operations transform a stream into another stream. Filter selects elements, map transforms individual elements, flatMap can replace one element with zero or more values, and distinct uses equality to remove duplicates. Some operations need to retain state.
+
+Map names to their lengths, then filter lengths greater than three. Trace one short and one long name through both stages. Explain why stage order changes the values being tested.

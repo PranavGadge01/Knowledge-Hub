@@ -359,3 +359,10 @@ for (int i = 0; i < 5; i++); {
 ```
 
 The semicolon creates an empty loop body. The following block executes separately, printing Hello once.
+
+
+### Understand the why and how
+
+A loop repeats a body under a condition or for each element. In `for (int i = 0; i < 3; i++)`, initialization runs once, the condition is checked before each body, and the update takes place after each normal iteration. The body sees 0, 1 and 2.
+
+`continue` skips the remainder of the current iteration, while `break` leaves the loop. Explain which code runs after each statement in this particular for loop and why a missing update can create an infinite loop.

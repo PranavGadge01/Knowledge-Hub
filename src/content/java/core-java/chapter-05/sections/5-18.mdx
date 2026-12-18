@@ -134,3 +134,10 @@ Box<String> box = new Box<>();
 | Parameterized type | `Box<String>` |
 | Raw type | `Box` used without type arguments |
 | Diamond operator | `<>` , used to infer applicable type arguments |
+
+
+### Understand the why and how
+
+Generics allow one type or method definition to work with many reference types while preserving compile-time checks. Before generics, a collection accepting Object required callers to cast values back to the expected type.
+
+`List<String> names` constrains the list operations to strings and allows getting an element as String. javac checks those expressions and inserts necessary casts after erasure. Explain which mistake is detected earlier because of the type parameter.

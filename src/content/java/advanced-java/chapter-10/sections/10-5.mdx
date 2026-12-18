@@ -96,3 +96,10 @@ The downloadable `source-original` folder is a faithful transcription for compar
 We improve it in the project by using PreparedStatement for values, selecting explicit columns, mapping whole rows, asking for generated keys, validating update counts, and wrapping Connection, Statement and ResultSet in try-with-resources. We also replace manual root credentials with environment configuration and replace System.out stack traces with a controlled error boundary.
 
 Official references: [ResultSet](https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/ResultSet.html), [ResultSetMetaData](https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/ResultSetMetaData.html), and [Statement generated keys](https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/Statement.html).
+
+
+### Understand the why and how
+
+A ResultSet represents query-result access through a cursor. Initially it is positioned before the first row. Calling next advances it and reports whether another row is available. Java code reads named or indexed columns and maps them to application objects.
+
+Trace a query returning two students. Each successful next permits reading that row and constructing or filling its Student object. Explain why next is needed before the first column read.

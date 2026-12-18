@@ -90,3 +90,10 @@ A fair ReentrantLock can help reduce some lock-acquisition starvation patterns, 
 ## Interactive experiment
 
 <JavaNextLab chapter={9} id="deadlock" />
+
+
+### Understand the why and how
+
+A deadlock is a situation where progress stops because participants wait on dependencies that cannot resolve, often a lock cycle. Livelock involves continued actions with little useful progress. Starvation occurs when a participant repeatedly fails to obtain needed execution or resources.
+
+If A holds lock X and needs Y while B holds Y and needs X, neither can release through its normal path. Explain how choosing a consistent lock order prevents that cycle.

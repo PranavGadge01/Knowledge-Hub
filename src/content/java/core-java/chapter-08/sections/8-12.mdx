@@ -129,3 +129,10 @@ int sum = IntStream.of(Integer.MAX_VALUE, 1).sum();
 The result wraps according to Java int arithmetic.
 
 Use an appropriate wider type or checked arithmetic when overflow must be detected.
+
+
+### Understand the why and how
+
+Primitive streams such as IntStream move primitive values through numeric operations and can reduce the need for wrapper objects. Their APIs provide specialized numeric methods.
+
+Mapping student records to int marks with mapToInt lets sum combine ints directly. A stream of Integer objects instead has reference values and may require unboxing. Explain why the result can be the same and how the representation differs.

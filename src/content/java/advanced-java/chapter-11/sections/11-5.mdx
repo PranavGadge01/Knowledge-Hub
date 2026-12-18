@@ -35,3 +35,10 @@ Do not infer that every dynamic page is slower or uncacheable, or that every sta
 An HTML file can describe a form, but it does not itself execute Java/JDBC on the server. A servlet can read fields, validate them, call a service and DAO, and select a response. This does not automatically create authentication or authorization. Those policies must be implemented; Chapter 12 introduces sessions and later Spring Security develops the framework treatment.
 
 The source’s dynamic greeting interpolates session text into HTML. That is an output-encoding risk if the value can contain markup. We escape untrusted text in the complete examples. Server-side execution is not permission to trust every input.
+
+
+### Understand the why and how
+
+A static file already exists as a resource that a server can send. A dynamic response is produced through application logic at request time. It may be calculated from input, business rules or persistent data.
+
+A stylesheet can often be served unchanged. `/students?id=7` can cause the application to query a database and format a result. Explain why two requests to the dynamic endpoint can produce different bodies even when they use the same code.

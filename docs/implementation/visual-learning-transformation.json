@@ -42,9 +42,13 @@
               {
                 "level": 3,
                 "title": "Java's solution with bytecode and the JVM"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 243,
+            "words": 353,
             "fencedBlocks": 0,
             "tableRows": 0,
             "imageFigures": 0,
@@ -133,9 +137,13 @@
               {
                 "level": 3,
                 "title": "Where Spring fits"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 728,
+            "words": 835,
             "fencedBlocks": 2,
             "tableRows": 10,
             "imageFigures": 4,
@@ -248,9 +256,13 @@
               {
                 "level": 3,
                 "title": "11. Rich standard library"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 1365,
+            "words": 1461,
             "fencedBlocks": 8,
             "tableRows": 39,
             "imageFigures": 1,
@@ -341,9 +353,13 @@
               {
                 "level": 3,
                 "title": "Comparing JDK, JRE, and JVM"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 560,
+            "words": 677,
             "fencedBlocks": 2,
             "tableRows": 22,
             "imageFigures": 1,
@@ -430,9 +446,13 @@
               {
                 "level": 3,
                 "title": "Step 5. Choose an IDE"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 465,
+            "words": 564,
             "fencedBlocks": 5,
             "tableRows": 0,
             "imageFigures": 3,
@@ -519,11 +539,31 @@
               },
               {
                 "level": 3,
+                "title": "Understand the why and how"
+              },
+              {
+                "level": 4,
+                "title": "Who creates `System.out`?"
+              },
+              {
+                "level": 4,
+                "title": "What exactly runs when we call `println()`?"
+              },
+              {
+                "level": 4,
+                "title": "How does it know where to print?"
+              },
+              {
+                "level": 4,
+                "title": "Check your understanding"
+              },
+              {
+                "level": 3,
                 "title": "Java file naming rules"
               }
             ],
-            "words": 804,
-            "fencedBlocks": 14,
+            "words": 1320,
+            "fencedBlocks": 16,
             "tableRows": 18,
             "imageFigures": 0,
             "components": [
@@ -636,9 +676,13 @@
               {
                 "level": 3,
                 "title": "Is Java compiled or interpreted?"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 695,
+            "words": 798,
             "fencedBlocks": 5,
             "tableRows": 12,
             "imageFigures": 0,
@@ -763,9 +807,13 @@
               {
                 "level": 3,
                 "title": "5. JNI · Java Native Interface"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 728,
+            "words": 842,
             "fencedBlocks": 4,
             "tableRows": 7,
             "imageFigures": 0,
@@ -876,9 +924,13 @@
               {
                 "level": 3,
                 "title": "Connection to Spring and Hibernate"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 712,
+            "words": 815,
             "fencedBlocks": 9,
             "tableRows": 5,
             "imageFigures": 0,
@@ -975,9 +1027,13 @@
               {
                 "level": 3,
                 "title": "Why can a Java application become faster after running for some time?"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 608,
+            "words": 711,
             "fencedBlocks": 6,
             "tableRows": 13,
             "imageFigures": 0,
@@ -1054,9 +1110,13 @@
               {
                 "level": 3,
                 "title": "Compile for an older Java version"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 283,
+            "words": 374,
             "fencedBlocks": 3,
             "tableRows": 7,
             "imageFigures": 0,
@@ -1138,9 +1198,13 @@
               {
                 "level": 3,
                 "title": "Connection to Maven"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 515,
+            "words": 627,
             "fencedBlocks": 8,
             "tableRows": 19,
             "imageFigures": 0,
@@ -1233,9 +1297,13 @@
               {
                 "level": 3,
                 "title": "Supplementary debugging checks"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 625,
+            "words": 725,
             "fencedBlocks": 3,
             "tableRows": 18,
             "imageFigures": 0,
@@ -1320,9 +1388,13 @@
               {
                 "level": 3,
                 "title": "Up next · Chapter 2 — Java Programming Fundamentals"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 494,
+            "words": 577,
             "fencedBlocks": 0,
             "tableRows": 14,
             "imageFigures": 1,
@@ -1567,9 +1639,13 @@
               {
                 "level": 3,
                 "title": "Comments in Java"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 512,
+            "words": 602,
             "fencedBlocks": 5,
             "tableRows": 26,
             "imageFigures": 0,
@@ -1674,9 +1750,13 @@
               {
                 "level": 3,
                 "title": "Variable scope and shadowing"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 1082,
+            "words": 1196,
             "fencedBlocks": 13,
             "tableRows": 8,
             "imageFigures": 0,
@@ -1799,9 +1879,13 @@
               {
                 "level": 3,
                 "title": "Introduction to wrapper classes"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 1807,
+            "words": 1909,
             "fencedBlocks": 18,
             "tableRows": 34,
             "imageFigures": 0,
@@ -1901,9 +1985,13 @@
               {
                 "level": 3,
                 "title": "Local variable type inference with var"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 532,
+            "words": 616,
             "fencedBlocks": 11,
             "tableRows": 15,
             "imageFigures": 0,
@@ -1991,9 +2079,13 @@
               {
                 "level": 3,
                 "title": "2.5.4 Parsing vs casting"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 873,
+            "words": 961,
             "fencedBlocks": 13,
             "tableRows": 16,
             "imageFigures": 0,
@@ -2132,9 +2224,13 @@
               {
                 "level": 4,
                 "title": "String concatenation"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 1663,
+            "words": 1742,
             "fencedBlocks": 27,
             "tableRows": 71,
             "imageFigures": 0,
@@ -2281,9 +2377,13 @@
               {
                 "level": 3,
                 "title": "2.7.5 BufferedReader"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 879,
+            "words": 982,
             "fencedBlocks": 16,
             "tableRows": 32,
             "imageFigures": 0,
@@ -2409,9 +2509,13 @@
               {
                 "level": 4,
                 "title": "if-else vs switch"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 569,
+            "words": 639,
             "fencedBlocks": 12,
             "tableRows": 6,
             "imageFigures": 0,
@@ -2564,9 +2668,13 @@
               {
                 "level": 3,
                 "title": "2.9.7 Infinite loops and common mistakes"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 961,
+            "words": 1047,
             "fencedBlocks": 24,
             "tableRows": 28,
             "imageFigures": 0,
@@ -2752,9 +2860,13 @@
               {
                 "level": 4,
                 "title": "Why do we need ArrayList if arrays already exist?"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 1560,
+            "words": 1636,
             "fencedBlocks": 30,
             "tableRows": 24,
             "imageFigures": 0,
@@ -2883,9 +2995,13 @@
               {
                 "level": 3,
                 "title": "2.11.6 Three-dimensional arrays"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 691,
+            "words": 764,
             "fencedBlocks": 16,
             "tableRows": 20,
             "imageFigures": 0,
@@ -3016,9 +3132,13 @@
               {
                 "level": 3,
                 "title": "2.12.7 Return statement rules"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 789,
+            "words": 882,
             "fencedBlocks": 21,
             "tableRows": 20,
             "imageFigures": 0,
@@ -3135,9 +3255,13 @@
               {
                 "level": 4,
                 "title": "Rules of varargs"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 689,
+            "words": 778,
             "fencedBlocks": 19,
             "tableRows": 5,
             "imageFigures": 0,
@@ -3244,9 +3368,13 @@
               {
                 "level": 4,
                 "title": "Connection to Hibernate and Spring"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 520,
+            "words": 609,
             "fencedBlocks": 13,
             "tableRows": 11,
             "imageFigures": 0,
@@ -3339,9 +3467,13 @@
               {
                 "level": 3,
                 "title": "2.15.3 Common recursion mistakes"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 350,
+            "words": 443,
             "fencedBlocks": 5,
             "tableRows": 11,
             "imageFigures": 0,
@@ -3443,9 +3575,13 @@
               {
                 "level": 3,
                 "title": "Application testing"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 878,
+            "words": 955,
             "fencedBlocks": 3,
             "tableRows": 29,
             "imageFigures": 0,
@@ -3535,9 +3671,13 @@
               {
                 "level": 3,
                 "title": "Up next"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 380,
+            "words": 449,
             "fencedBlocks": 0,
             "tableRows": 17,
             "imageFigures": 1,
@@ -3786,9 +3926,13 @@
               {
                 "level": 3,
                 "title": "The four pillars of OOP"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 229,
+            "words": 323,
             "fencedBlocks": 1,
             "tableRows": 5,
             "imageFigures": 0,
@@ -3877,9 +4021,13 @@
               {
                 "level": 3,
                 "title": "Does a class occupy memory?"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 356,
+            "words": 433,
             "fencedBlocks": 4,
             "tableRows": 13,
             "imageFigures": 0,
@@ -3960,9 +4108,13 @@
               {
                 "level": 3,
                 "title": "Declaration does not mean object creation"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 254,
+            "words": 334,
             "fencedBlocks": 4,
             "tableRows": 0,
             "imageFigures": 0,
@@ -4071,9 +4223,13 @@
               {
                 "level": 3,
                 "title": "Common mistake"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 629,
+            "words": 715,
             "fencedBlocks": 14,
             "tableRows": 18,
             "imageFigures": 0,
@@ -4177,9 +4333,13 @@
               {
                 "level": 3,
                 "title": "Can we use this inside a static method?"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 269,
+            "words": 348,
             "fencedBlocks": 9,
             "tableRows": 0,
             "imageFigures": 0,
@@ -4274,9 +4434,13 @@
               {
                 "level": 4,
                 "title": "3.6.4 Complete initialization order"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 697,
+            "words": 788,
             "fencedBlocks": 9,
             "tableRows": 4,
             "imageFigures": 0,
@@ -4365,9 +4529,13 @@
               {
                 "level": 3,
                 "title": "Reference assignment vs shallow copy vs deep copy"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 390,
+            "words": 478,
             "fencedBlocks": 6,
             "tableRows": 5,
             "imageFigures": 0,
@@ -4468,9 +4636,13 @@
               {
                 "level": 3,
                 "title": "Where are static variables stored?"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 707,
+            "words": 789,
             "fencedBlocks": 13,
             "tableRows": 0,
             "imageFigures": 0,
@@ -4563,14 +4735,19 @@
               {
                 "level": 4,
                 "title": "3.9.5 Does final mean immutable?"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 349,
+            "words": 421,
             "fencedBlocks": 7,
             "tableRows": 5,
             "imageFigures": 0,
             "components": [
-              "OopFigure"
+              "OopFigure",
+              "String"
             ],
             "embeddedLabs": []
           },
@@ -4684,9 +4861,13 @@
               {
                 "level": 4,
                 "title": "3.10.5 Immutable classes"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 868,
+            "words": 949,
             "fencedBlocks": 18,
             "tableRows": 6,
             "imageFigures": 0,
@@ -4798,9 +4979,13 @@
               {
                 "level": 4,
                 "title": "3.11.5 Why Java does not support multiple class inheritance"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 557,
+            "words": 643,
             "fencedBlocks": 5,
             "tableRows": 10,
             "imageFigures": 0,
@@ -4887,9 +5072,13 @@
               {
                 "level": 3,
                 "title": "this vs super"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 330,
+            "words": 406,
             "fencedBlocks": 5,
             "tableRows": 7,
             "imageFigures": 0,
@@ -4984,9 +5173,13 @@
               {
                 "level": 4,
                 "title": "3.13.3 Widening, boxing and varargs"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 472,
+            "words": 545,
             "fencedBlocks": 7,
             "tableRows": 10,
             "imageFigures": 0,
@@ -5092,9 +5285,13 @@
               {
                 "level": 3,
                 "title": "Overloading vs overriding vs hiding"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 767,
+            "words": 845,
             "fencedBlocks": 11,
             "tableRows": 18,
             "imageFigures": 0,
@@ -5198,9 +5395,13 @@
               {
                 "level": 4,
                 "title": "3.15.6 Overloading and overriding together"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 635,
+            "words": 711,
             "fencedBlocks": 10,
             "tableRows": 10,
             "imageFigures": 0,
@@ -5298,9 +5499,13 @@
               {
                 "level": 3,
                 "title": "Important design advice"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 228,
+            "words": 306,
             "fencedBlocks": 5,
             "tableRows": 0,
             "imageFigures": 0,
@@ -5431,9 +5636,13 @@
               {
                 "level": 4,
                 "title": "3.17.4 Important constructor trap: Calling overridable methods"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 1088,
+            "words": 1164,
             "fencedBlocks": 20,
             "tableRows": 14,
             "imageFigures": 0,
@@ -5603,9 +5812,13 @@
               {
                 "level": 3,
                 "title": "When should you use each?"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 1789,
+            "words": 1877,
             "fencedBlocks": 40,
             "tableRows": 32,
             "imageFigures": 0,
@@ -5726,9 +5939,13 @@
               {
                 "level": 4,
                 "title": "3.19.5 Favor composition over inheritance"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 905,
+            "words": 988,
             "fencedBlocks": 14,
             "tableRows": 6,
             "imageFigures": 0,
@@ -5844,9 +6061,13 @@
               {
                 "level": 4,
                 "title": "3.20.3 getClass()"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 664,
+            "words": 752,
             "fencedBlocks": 14,
             "tableRows": 18,
             "imageFigures": 0,
@@ -5954,9 +6175,13 @@
               {
                 "level": 4,
                 "title": "3.21.4 Other ways Java objects may be created"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 451,
+            "words": 537,
             "fencedBlocks": 4,
             "tableRows": 11,
             "imageFigures": 0,
@@ -6055,9 +6280,13 @@
               {
                 "level": 3,
                 "title": "How all of this connects to Spring Boot"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 557,
+            "words": 644,
             "fencedBlocks": 10,
             "tableRows": 12,
             "imageFigures": 0,
@@ -6165,9 +6394,13 @@
               {
                 "level": 3,
                 "title": "Current project limitations"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 1449,
+            "words": 1517,
             "fencedBlocks": 14,
             "tableRows": 9,
             "imageFigures": 0,
@@ -6267,9 +6500,13 @@
               {
                 "level": 3,
                 "title": "Handbook and next chapter"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 561,
+            "words": 636,
             "fencedBlocks": 0,
             "tableRows": 29,
             "imageFigures": 0,
@@ -6569,9 +6806,13 @@
               {
                 "level": 3,
                 "title": "Important correction from your original notes"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 354,
+            "words": 438,
             "fencedBlocks": 3,
             "tableRows": 7,
             "imageFigures": 1,
@@ -6648,9 +6889,13 @@
               {
                 "level": 4,
                 "title": "4.2.2 Native method stack"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 385,
+            "words": 473,
             "fencedBlocks": 1,
             "tableRows": 8,
             "imageFigures": 2,
@@ -6743,9 +6988,13 @@
               {
                 "level": 4,
                 "title": "4.3.4 Is every local variable stored on the physical stack?"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 602,
+            "words": 681,
             "fencedBlocks": 6,
             "tableRows": 8,
             "imageFigures": 1,
@@ -6851,9 +7100,13 @@
               {
                 "level": 4,
                 "title": "4.4.5 Escape analysis and scalar replacement"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 753,
+            "words": 832,
             "fencedBlocks": 6,
             "tableRows": 15,
             "imageFigures": 3,
@@ -6952,9 +7205,13 @@
               {
                 "level": 4,
                 "title": "4.5.6 Method Area vs Metaspace"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 642,
+            "words": 722,
             "fencedBlocks": 5,
             "tableRows": 6,
             "imageFigures": 3,
@@ -7039,9 +7296,13 @@
               {
                 "level": 3,
                 "title": "Important correction"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 493,
+            "words": 568,
             "fencedBlocks": 7,
             "tableRows": 10,
             "imageFigures": 1,
@@ -7130,9 +7391,13 @@
               {
                 "level": 4,
                 "title": "4.7.4 Class unloading"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 583,
+            "words": 658,
             "fencedBlocks": 4,
             "tableRows": 17,
             "imageFigures": 1,
@@ -7227,9 +7492,13 @@
               {
                 "level": 4,
                 "title": "4.8.5 Can we force garbage collection?"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 452,
+            "words": 530,
             "fencedBlocks": 5,
             "tableRows": 8,
             "imageFigures": 1,
@@ -7333,9 +7602,13 @@
               {
                 "level": 3,
                 "title": "Algorithm comparison"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 545,
+            "words": 628,
             "fencedBlocks": 0,
             "tableRows": 6,
             "imageFigures": 4,
@@ -7444,9 +7717,13 @@
               {
                 "level": 3,
                 "title": "objects?"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 487,
+            "words": 563,
             "fencedBlocks": 1,
             "tableRows": 6,
             "imageFigures": 2,
@@ -7556,9 +7833,13 @@
               {
                 "level": 3,
                 "title": "Garbage collector comparison"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 755,
+            "words": 824,
             "fencedBlocks": 7,
             "tableRows": 20,
             "imageFigures": 2,
@@ -7668,9 +7949,13 @@
               {
                 "level": 4,
                 "title": "4.12.6 Reference comparison"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 931,
+            "words": 1005,
             "fencedBlocks": 15,
             "tableRows": 6,
             "imageFigures": 2,
@@ -7778,9 +8063,13 @@
               {
                 "level": 4,
                 "title": "4.13.6 Normal heap behavior vs suspected memory leak"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 831,
+            "words": 899,
             "fencedBlocks": 7,
             "tableRows": 9,
             "imageFigures": 4,
@@ -7875,9 +8164,13 @@
               {
                 "level": 4,
                 "title": "4.14.5 Why -Xmx is not the entire application's RAM usage"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 463,
+            "words": 537,
             "fencedBlocks": 6,
             "tableRows": 19,
             "imageFigures": 0,
@@ -8023,9 +8316,13 @@
               {
                 "level": 3,
                 "title": "PART II — JAVA CLASS STRUCTURE"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 1651,
+            "words": 1726,
             "fencedBlocks": 18,
             "tableRows": 30,
             "imageFigures": 6,
@@ -8143,9 +8440,13 @@
               {
                 "level": 4,
                 "title": "4.16.7 Package naming convention"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 727,
+            "words": 804,
             "fencedBlocks": 12,
             "tableRows": 11,
             "imageFigures": 0,
@@ -8261,9 +8562,13 @@
               {
                 "level": 4,
                 "title": "4.17.7 Packages vs modules"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 757,
+            "words": 840,
             "fencedBlocks": 16,
             "tableRows": 12,
             "imageFigures": 1,
@@ -8353,9 +8658,13 @@
               {
                 "level": 4,
                 "title": "4.18.4 How many classes can one Java file contain?"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 389,
+            "words": 467,
             "fencedBlocks": 8,
             "tableRows": 12,
             "imageFigures": 0,
@@ -8449,9 +8758,13 @@
               {
                 "level": 3,
                 "title": "static?"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 418,
+            "words": 491,
             "fencedBlocks": 5,
             "tableRows": 0,
             "imageFigures": 2,
@@ -8545,9 +8858,13 @@
               {
                 "level": 3,
                 "title": "One more detail about your class names"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 616,
+            "words": 694,
             "fencedBlocks": 12,
             "tableRows": 5,
             "imageFigures": 1,
@@ -8635,9 +8952,13 @@
               {
                 "level": 3,
                 "title": "Can we modify an object through a captured final reference?"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 450,
+            "words": 529,
             "fencedBlocks": 9,
             "tableRows": 0,
             "imageFigures": 1,
@@ -8740,9 +9061,13 @@
               {
                 "level": 3,
                 "title": "Which type should you prefer?"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 821,
+            "words": 888,
             "fencedBlocks": 15,
             "tableRows": 16,
             "imageFigures": 0,
@@ -8837,9 +9162,13 @@
               {
                 "level": 4,
                 "title": "4.23.4 What happens if static initialization fails?"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 574,
+            "words": 659,
             "fencedBlocks": 9,
             "tableRows": 0,
             "imageFigures": 0,
@@ -8954,9 +9283,13 @@
               {
                 "level": 3,
                 "title": "Project limitations"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 1065,
+            "words": 1135,
             "fencedBlocks": 9,
             "tableRows": 17,
             "imageFigures": 1,
@@ -9049,9 +9382,13 @@
               {
                 "level": 3,
                 "title": "Official reference material"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 350,
+            "words": 418,
             "fencedBlocks": 0,
             "tableRows": 32,
             "imageFigures": 0,
@@ -9340,9 +9677,13 @@
               {
                 "level": 4,
                 "title": "5.1.2 Is String a primitive type?"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 250,
+            "words": 323,
             "fencedBlocks": 7,
             "tableRows": 7,
             "imageFigures": 0,
@@ -9450,9 +9791,13 @@
               {
                 "level": 3,
                 "title": "Why Compact Strings?"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 508,
+            "words": 587,
             "fencedBlocks": 8,
             "tableRows": 0,
             "imageFigures": 1,
@@ -9546,9 +9891,13 @@
               {
                 "level": 3,
                 "title": "Is final the same as immutable?"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 376,
+            "words": 446,
             "fencedBlocks": 9,
             "tableRows": 7,
             "imageFigures": 2,
@@ -9642,9 +9991,13 @@
               {
                 "level": 4,
                 "title": "5.4.5 Compile-time vs runtime concatenation"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 491,
+            "words": 560,
             "fencedBlocks": 12,
             "tableRows": 0,
             "imageFigures": 1,
@@ -9743,9 +10096,13 @@
               {
                 "level": 4,
                 "title": "5.5.7 String hashCode()"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 474,
+            "words": 551,
             "fencedBlocks": 16,
             "tableRows": 5,
             "imageFigures": 0,
@@ -9866,9 +10223,13 @@
               {
                 "level": 3,
                 "title": "Complete String methods program"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 893,
+            "words": 966,
             "fencedBlocks": 21,
             "tableRows": 27,
             "imageFigures": 2,
@@ -9964,9 +10325,13 @@
               {
                 "level": 4,
                 "title": "5.7.3 The problem with repeated concatenation"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 387,
+            "words": 459,
             "fencedBlocks": 8,
             "tableRows": 0,
             "imageFigures": 1,
@@ -10056,9 +10421,13 @@
               {
                 "level": 4,
                 "title": "5.8.4 StringBuilder equality trap"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 427,
+            "words": 495,
             "fencedBlocks": 13,
             "tableRows": 10,
             "imageFigures": 1,
@@ -10133,9 +10502,13 @@
               {
                 "level": 3,
                 "title": "String vs StringBuilder vs StringBuffer"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 184,
+            "words": 255,
             "fencedBlocks": 3,
             "tableRows": 7,
             "imageFigures": 0,
@@ -10224,9 +10597,13 @@
               {
                 "level": 4,
                 "title": "5.10.6 Unicode normalization"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 718,
+            "words": 795,
             "fencedBlocks": 12,
             "tableRows": 14,
             "imageFigures": 1,
@@ -10327,9 +10704,13 @@
               {
                 "level": 3,
                 "title": "PART II — WRAPPER CLASSES"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 461,
+            "words": 544,
             "fencedBlocks": 17,
             "tableRows": 21,
             "imageFigures": 0,
@@ -10437,9 +10818,13 @@
               {
                 "level": 4,
                 "title": "5.12.4 Primitive vs wrapper comparison"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 547,
+            "words": 614,
             "fencedBlocks": 9,
             "tableRows": 11,
             "imageFigures": 1,
@@ -10529,9 +10914,13 @@
               {
                 "level": 4,
                 "title": "5.13.4 Useful wrapper APIs"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 450,
+            "words": 523,
             "fencedBlocks": 7,
             "tableRows": 10,
             "imageFigures": 1,
@@ -10634,9 +11023,13 @@
               {
                 "level": 4,
                 "title": "5.14.7 Floating-point special values"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 696,
+            "words": 764,
             "fencedBlocks": 23,
             "tableRows": 8,
             "imageFigures": 1,
@@ -10739,9 +11132,13 @@
               {
                 "level": 4,
                 "title": "5.15.6 Widening and boxing rules"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 515,
+            "words": 579,
             "fencedBlocks": 13,
             "tableRows": 9,
             "imageFigures": 1,
@@ -10824,9 +11221,13 @@
               {
                 "level": 4,
                 "title": "5.16.4 Comparing wrappers and primitives"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 338,
+            "words": 414,
             "fencedBlocks": 8,
             "tableRows": 14,
             "imageFigures": 1,
@@ -10922,9 +11323,13 @@
               {
                 "level": 3,
                 "title": "PART III — GENERICS IN JAVA"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 448,
+            "words": 513,
             "fencedBlocks": 14,
             "tableRows": 10,
             "imageFigures": 1,
@@ -11012,9 +11417,13 @@
               {
                 "level": 4,
                 "title": "5.18.3 Generic terminology"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 392,
+            "words": 468,
             "fencedBlocks": 11,
             "tableRows": 12,
             "imageFigures": 1,
@@ -11099,9 +11508,13 @@
               {
                 "level": 4,
                 "title": "5.19.3 Generic interfaces"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 356,
+            "words": 431,
             "fencedBlocks": 8,
             "tableRows": 8,
             "imageFigures": 0,
@@ -11200,9 +11613,13 @@
               {
                 "level": 4,
                 "title": "5.20.5 Generic constructors"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 483,
+            "words": 550,
             "fencedBlocks": 13,
             "tableRows": 6,
             "imageFigures": 0,
@@ -11294,9 +11711,13 @@
               {
                 "level": 4,
                 "title": "5.21.4 Generic maximum method"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 459,
+            "words": 526,
             "fencedBlocks": 10,
             "tableRows": 0,
             "imageFigures": 1,
@@ -11384,9 +11805,13 @@
               {
                 "level": 4,
                 "title": "5.22.4 What generic inheritance is allowed?"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 427,
+            "words": 504,
             "fencedBlocks": 12,
             "tableRows": 6,
             "imageFigures": 2,
@@ -11484,9 +11909,13 @@
               {
                 "level": 3,
                 "title": "Complete wildcard comparison"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 657,
+            "words": 736,
             "fencedBlocks": 17,
             "tableRows": 8,
             "imageFigures": 0,
@@ -11583,9 +12012,13 @@
               {
                 "level": 4,
                 "title": "5.24.5 Wildcard capture"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 535,
+            "words": 608,
             "fencedBlocks": 8,
             "tableRows": 0,
             "imageFigures": 1,
@@ -11684,9 +12117,13 @@
               {
                 "level": 3,
                 "title": "Actual bytecode inspection"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 739,
+            "words": 812,
             "fencedBlocks": 14,
             "tableRows": 0,
             "imageFigures": 2,
@@ -11813,9 +12250,13 @@
               {
                 "level": 3,
                 "title": "Generic restrictions cheat sheet"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 1169,
+            "words": 1250,
             "fencedBlocks": 28,
             "tableRows": 15,
             "imageFigures": 1,
@@ -11913,9 +12354,13 @@
               {
                 "level": 4,
                 "title": "5.27.4 Framework connection summary"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 379,
+            "words": 455,
             "fencedBlocks": 5,
             "tableRows": 13,
             "imageFigures": 1,
@@ -12045,9 +12490,13 @@
               {
                 "level": 3,
                 "title": "Project limitations"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 1036,
+            "words": 1099,
             "fencedBlocks": 13,
             "tableRows": 15,
             "imageFigures": 1,
@@ -12149,14 +12598,19 @@
               {
                 "level": 3,
                 "title": "Official reference material"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 438,
+            "words": 495,
             "fencedBlocks": 0,
             "tableRows": 39,
             "imageFigures": 0,
             "components": [
-              "Revision"
+              "Revision",
+              "Integer"
             ],
             "embeddedLabs": []
           },
@@ -12440,9 +12894,13 @@
               {
                 "level": 4,
                 "title": "6.1.3 Integer division vs floating-point division"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 379,
+            "words": 463,
             "fencedBlocks": 5,
             "tableRows": 0,
             "imageFigures": 0,
@@ -12501,9 +12959,13 @@
               {
                 "level": 4,
                 "title": "6.2.1 Exception objects contain information"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 289,
+            "words": 352,
             "fencedBlocks": 11,
             "tableRows": 4,
             "imageFigures": 0,
@@ -12579,9 +13041,13 @@
               {
                 "level": 2,
                 "title": "Interactive experiment"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 543,
+            "words": 624,
             "fencedBlocks": 6,
             "tableRows": 23,
             "imageFigures": 0,
@@ -12643,9 +13109,13 @@
               {
                 "level": 4,
                 "title": "6.4.1 Common Error subclasses"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 153,
+            "words": 228,
             "fencedBlocks": 1,
             "tableRows": 8,
             "imageFigures": 0,
@@ -12710,9 +13180,13 @@
               {
                 "level": 2,
                 "title": "Interactive experiment"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 473,
+            "words": 556,
             "fencedBlocks": 3,
             "tableRows": 6,
             "imageFigures": 0,
@@ -12786,9 +13260,13 @@
               {
                 "level": 4,
                 "title": "6.6.4 Nested try-catch blocks"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 362,
+            "words": 430,
             "fencedBlocks": 6,
             "tableRows": 0,
             "imageFigures": 0,
@@ -12859,9 +13337,13 @@
               {
                 "level": 4,
                 "title": "6.7.4 Valid try statement combinations"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 446,
+            "words": 525,
             "fencedBlocks": 8,
             "tableRows": 0,
             "imageFigures": 0,
@@ -12924,9 +13406,13 @@
               {
                 "level": 4,
                 "title": "6.8.2 Using throws to delegate responsibility"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 278,
+            "words": 347,
             "fencedBlocks": 6,
             "tableRows": 0,
             "imageFigures": 0,
@@ -12998,10 +13484,14 @@
               {
                 "level": 2,
                 "title": "Interactive experiment"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 474,
-            "fencedBlocks": 2,
+            "words": 547,
+            "fencedBlocks": 3,
             "tableRows": 0,
             "imageFigures": 0,
             "components": [
@@ -13075,9 +13565,13 @@
               {
                 "level": 4,
                 "title": "6.10.4 Rethrowing an exception"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 619,
+            "words": 698,
             "fencedBlocks": 12,
             "tableRows": 0,
             "imageFigures": 0,
@@ -13140,9 +13634,13 @@
               {
                 "level": 4,
                 "title": "6.11.2 Invalid overriding"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 221,
+            "words": 291,
             "fencedBlocks": 6,
             "tableRows": 0,
             "imageFigures": 0,
@@ -13220,9 +13718,13 @@
               {
                 "level": 4,
                 "title": "6.12.6 Java 9 effectively final resource variables"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 586,
+            "words": 662,
             "fencedBlocks": 9,
             "tableRows": 0,
             "imageFigures": 0,
@@ -13293,9 +13795,13 @@
               {
                 "level": 2,
                 "title": "Interactive experiment"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 493,
+            "words": 563,
             "fencedBlocks": 3,
             "tableRows": 0,
             "imageFigures": 0,
@@ -13354,9 +13860,14 @@
             }
           ],
           "existingInventory": {
-            "heading": "",
-            "headings": [],
-            "words": 261,
+            "heading": "Understand the why and how",
+            "headings": [
+              {
+                "level": 3,
+                "title": "Understand the why and how"
+              }
+            ],
+            "words": 335,
             "fencedBlocks": 1,
             "tableRows": 0,
             "imageFigures": 0,
@@ -13423,9 +13934,13 @@
               {
                 "level": 4,
                 "title": "6.15.3 What is an I/O stream?"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 374,
+            "words": 453,
             "fencedBlocks": 1,
             "tableRows": 0,
             "imageFigures": 0,
@@ -13491,9 +14006,13 @@
               {
                 "level": 4,
                 "title": "6.16.3 Limitations of the legacy File API"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 467,
+            "words": 532,
             "fencedBlocks": 5,
             "tableRows": 21,
             "imageFigures": 0,
@@ -13563,9 +14082,13 @@
               {
                 "level": 4,
                 "title": "Interactive experiment"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 448,
+            "words": 516,
             "fencedBlocks": 7,
             "tableRows": 23,
             "imageFigures": 0,
@@ -13653,9 +14176,13 @@
               {
                 "level": 4,
                 "title": "6.18.5 Listing and traversing directories"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 704,
+            "words": 784,
             "fencedBlocks": 11,
             "tableRows": 26,
             "imageFigures": 0,
@@ -13743,9 +14270,13 @@
               {
                 "level": 4,
                 "title": "6.19.6 Simpler copying alternatives"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 848,
+            "words": 920,
             "fencedBlocks": 6,
             "tableRows": 18,
             "imageFigures": 0,
@@ -13829,9 +14360,13 @@
               {
                 "level": 4,
                 "title": "6.20.6 Character encoding best practices"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 508,
+            "words": 582,
             "fencedBlocks": 10,
             "tableRows": 0,
             "imageFigures": 0,
@@ -13918,9 +14453,13 @@
               {
                 "level": 2,
                 "title": "Interactive experiment"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 759,
+            "words": 842,
             "fencedBlocks": 13,
             "tableRows": 0,
             "imageFigures": 0,
@@ -13996,9 +14535,13 @@
               {
                 "level": 2,
                 "title": "Interactive experiment"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 609,
+            "words": 678,
             "fencedBlocks": 9,
             "tableRows": 0,
             "imageFigures": 0,
@@ -14096,9 +14639,13 @@
               {
                 "level": 2,
                 "title": "Interactive experiment"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 911,
+            "words": 993,
             "fencedBlocks": 12,
             "tableRows": 0,
             "imageFigures": 0,
@@ -14185,9 +14732,13 @@
               {
                 "level": 2,
                 "title": "Interactive experiment"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 778,
+            "words": 856,
             "fencedBlocks": 11,
             "tableRows": 0,
             "imageFigures": 0,
@@ -14272,9 +14823,13 @@
               {
                 "level": 2,
                 "title": "Interactive experiment"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 1280,
+            "words": 1348,
             "fencedBlocks": 20,
             "tableRows": 1,
             "imageFigures": 0,
@@ -14333,9 +14888,14 @@
             }
           ],
           "existingInventory": {
-            "heading": "",
-            "headings": [],
-            "words": 664,
+            "heading": "Understand the why and how",
+            "headings": [
+              {
+                "level": 3,
+                "title": "Understand the why and how"
+              }
+            ],
+            "words": 722,
             "fencedBlocks": 4,
             "tableRows": 0,
             "imageFigures": 0,
@@ -14386,9 +14946,14 @@
             }
           ],
           "existingInventory": {
-            "heading": "",
-            "headings": [],
-            "words": 889,
+            "heading": "Understand the why and how",
+            "headings": [
+              {
+                "level": 3,
+                "title": "Understand the why and how"
+              }
+            ],
+            "words": 947,
             "fencedBlocks": 18,
             "tableRows": 0,
             "imageFigures": 0,
@@ -14441,9 +15006,14 @@
             }
           ],
           "existingInventory": {
-            "heading": "",
-            "headings": [],
-            "words": 1196,
+            "heading": "Understand the why and how",
+            "headings": [
+              {
+                "level": 3,
+                "title": "Understand the why and how"
+              }
+            ],
+            "words": 1252,
             "fencedBlocks": 9,
             "tableRows": 0,
             "imageFigures": 0,
@@ -14687,9 +15257,13 @@
               {
                 "level": 4,
                 "title": "7.1.4 Your original wrapper-class example revisited"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 375,
+            "words": 439,
             "fencedBlocks": 6,
             "tableRows": 0,
             "imageFigures": 0,
@@ -14758,9 +15332,13 @@
               {
                 "level": 4,
                 "title": "7.2.3 Collection vs Collections vs Collections Framework"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 548,
+            "words": 620,
             "fencedBlocks": 6,
             "tableRows": 0,
             "imageFigures": 0,
@@ -14824,9 +15402,13 @@
               {
                 "level": 2,
                 "title": "Interactive experiment"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 241,
+            "words": 321,
             "fencedBlocks": 15,
             "tableRows": 0,
             "imageFigures": 0,
@@ -14892,9 +15474,13 @@
               {
                 "level": 4,
                 "title": "7.4.2 Complete List example"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 222,
+            "words": 290,
             "fencedBlocks": 13,
             "tableRows": 0,
             "imageFigures": 0,
@@ -14986,9 +15572,13 @@
               {
                 "level": 2,
                 "title": "Interactive experiment"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 911,
+            "words": 985,
             "fencedBlocks": 18,
             "tableRows": 0,
             "imageFigures": 0,
@@ -15077,9 +15667,13 @@
               {
                 "level": 2,
                 "title": "Interactive experiment"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 514,
+            "words": 584,
             "fencedBlocks": 11,
             "tableRows": 0,
             "imageFigures": 0,
@@ -15147,9 +15741,13 @@
               {
                 "level": 4,
                 "title": "7.7.2 Stack"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 269,
+            "words": 338,
             "fencedBlocks": 8,
             "tableRows": 0,
             "imageFigures": 0,
@@ -15224,9 +15822,13 @@
               {
                 "level": 2,
                 "title": "Interactive experiment"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 452,
+            "words": 525,
             "fencedBlocks": 9,
             "tableRows": 0,
             "imageFigures": 0,
@@ -15288,9 +15890,14 @@
             }
           ],
           "existingInventory": {
-            "heading": "",
-            "headings": [],
-            "words": 133,
+            "heading": "Understand the why and how",
+            "headings": [
+              {
+                "level": 3,
+                "title": "Understand the why and how"
+              }
+            ],
+            "words": 189,
             "fencedBlocks": 3,
             "tableRows": 0,
             "imageFigures": 0,
@@ -15366,9 +15973,13 @@
               {
                 "level": 2,
                 "title": "Interactive experiment"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 659,
+            "words": 726,
             "fencedBlocks": 12,
             "tableRows": 0,
             "imageFigures": 0,
@@ -15434,9 +16045,13 @@
               {
                 "level": 4,
                 "title": "7.11.1 Queue method pairs"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 206,
+            "words": 278,
             "fencedBlocks": 5,
             "tableRows": 0,
             "imageFigures": 0,
@@ -15507,9 +16122,13 @@
               {
                 "level": 2,
                 "title": "Interactive experiment"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 364,
+            "words": 433,
             "fencedBlocks": 9,
             "tableRows": 0,
             "imageFigures": 0,
@@ -15597,9 +16216,13 @@
               {
                 "level": 2,
                 "title": "Interactive experiment"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 677,
+            "words": 756,
             "fencedBlocks": 8,
             "tableRows": 0,
             "imageFigures": 0,
@@ -15678,9 +16301,13 @@
               {
                 "level": 4,
                 "title": "7.14.5 Null ambiguity"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 519,
+            "words": 587,
             "fencedBlocks": 23,
             "tableRows": 0,
             "imageFigures": 0,
@@ -15777,7 +16404,7 @@
               },
               {
                 "level": 4,
-                "title": "7.15.10 Treeification — Java 8 and later"
+                "title": "7.15.10 Turning a crowded bucket into a tree (treeification) — Java 8 and later"
               },
               {
                 "level": 4,
@@ -15786,14 +16413,19 @@
               {
                 "level": 2,
                 "title": "Interactive experiment"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 1541,
-            "fencedBlocks": 16,
-            "tableRows": 0,
+            "words": 1836,
+            "fencedBlocks": 11,
+            "tableRows": 43,
             "imageFigures": 0,
             "components": [
               "K",
+              "Flow",
               "JavaNextLab"
             ],
             "embeddedLabs": [
@@ -15883,9 +16515,13 @@
               {
                 "level": 2,
                 "title": "Interactive experiment"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 822,
+            "words": 894,
             "fencedBlocks": 14,
             "tableRows": 0,
             "imageFigures": 0,
@@ -15966,9 +16602,13 @@
               {
                 "level": 2,
                 "title": "Interactive experiment"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 400,
+            "words": 473,
             "fencedBlocks": 7,
             "tableRows": 0,
             "imageFigures": 0,
@@ -16040,9 +16680,13 @@
               {
                 "level": 4,
                 "title": "HashMap vs LinkedHashMap vs TreeMap"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 371,
+            "words": 441,
             "fencedBlocks": 5,
             "tableRows": 22,
             "imageFigures": 0,
@@ -16111,9 +16755,13 @@
               {
                 "level": 4,
                 "title": "7.19.3 Modern ConcurrentHashMap internals"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 389,
+            "words": 448,
             "fencedBlocks": 4,
             "tableRows": 7,
             "imageFigures": 0,
@@ -16179,9 +16827,13 @@
               {
                 "level": 4,
                 "title": "7.20.3 IdentityHashMap"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 295,
+            "words": 357,
             "fencedBlocks": 8,
             "tableRows": 0,
             "imageFigures": 0,
@@ -16263,9 +16915,13 @@
               {
                 "level": 2,
                 "title": "Interactive experiment"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 703,
+            "words": 780,
             "fencedBlocks": 18,
             "tableRows": 0,
             "imageFigures": 0,
@@ -16354,9 +17010,13 @@
               {
                 "level": 2,
                 "title": "Interactive experiment"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 661,
+            "words": 738,
             "fencedBlocks": 15,
             "tableRows": 0,
             "imageFigures": 0,
@@ -16430,9 +17090,13 @@
               {
                 "level": 2,
                 "title": "Interactive experiment"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 476,
+            "words": 541,
             "fencedBlocks": 21,
             "tableRows": 0,
             "imageFigures": 0,
@@ -16521,9 +17185,13 @@
               {
                 "level": 2,
                 "title": "Interactive experiment"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 566,
+            "words": 640,
             "fencedBlocks": 24,
             "tableRows": 0,
             "imageFigures": 0,
@@ -16605,9 +17273,13 @@
               {
                 "level": 4,
                 "title": "7.25.5 Common concurrent collections"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 778,
+            "words": 838,
             "fencedBlocks": 13,
             "tableRows": 20,
             "imageFigures": 0,
@@ -16683,9 +17355,13 @@
               {
                 "level": 4,
                 "title": "7.26.5 Collection selection decisions"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 726,
+            "words": 800,
             "fencedBlocks": 0,
             "tableRows": 48,
             "imageFigures": 0,
@@ -16773,9 +17449,13 @@
               {
                 "level": 2,
                 "title": "Interactive experiment"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 1042,
+            "words": 1106,
             "fencedBlocks": 18,
             "tableRows": 0,
             "imageFigures": 0,
@@ -16836,9 +17516,14 @@
             }
           ],
           "existingInventory": {
-            "heading": "",
-            "headings": [],
-            "words": 777,
+            "heading": "Understand the why and how",
+            "headings": [
+              {
+                "level": 3,
+                "title": "Understand the why and how"
+              }
+            ],
+            "words": 830,
             "fencedBlocks": 3,
             "tableRows": 0,
             "imageFigures": 0,
@@ -16890,9 +17575,14 @@
             }
           ],
           "existingInventory": {
-            "heading": "",
-            "headings": [],
-            "words": 1068,
+            "heading": "Understand the why and how",
+            "headings": [
+              {
+                "level": 3,
+                "title": "Understand the why and how"
+              }
+            ],
+            "words": 1119,
             "fencedBlocks": 20,
             "tableRows": 0,
             "imageFigures": 0,
@@ -16949,9 +17639,14 @@
             }
           ],
           "existingInventory": {
-            "heading": "",
-            "headings": [],
-            "words": 1251,
+            "heading": "Understand the why and how",
+            "headings": [
+              {
+                "level": 3,
+                "title": "Understand the why and how"
+              }
+            ],
+            "words": 1314,
             "fencedBlocks": 9,
             "tableRows": 0,
             "imageFigures": 0,
@@ -17191,9 +17886,13 @@
               {
                 "level": 4,
                 "title": "8.1.3 Pure calculation and changing state"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 611,
+            "words": 689,
             "fencedBlocks": 6,
             "tableRows": 8,
             "imageFigures": 0,
@@ -17283,9 +17982,13 @@
               {
                 "level": 4,
                 "title": "8.2.7 Lambda and anonymous class comparison"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 1060,
+            "words": 1144,
             "fencedBlocks": 11,
             "tableRows": 26,
             "imageFigures": 0,
@@ -17368,9 +18071,13 @@
               {
                 "level": 4,
                 "title": "8.3.3 Built-in functional interfaces"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 679,
+            "words": 750,
             "fencedBlocks": 5,
             "tableRows": 21,
             "imageFigures": 0,
@@ -17464,9 +18171,13 @@
               {
                 "level": 4,
                 "title": "Interactive experiment"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 732,
+            "words": 813,
             "fencedBlocks": 16,
             "tableRows": 18,
             "imageFigures": 0,
@@ -17550,9 +18261,13 @@
               {
                 "level": 4,
                 "title": "8.5.3 Method references vs lambdas"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 405,
+            "words": 477,
             "fencedBlocks": 11,
             "tableRows": 6,
             "imageFigures": 0,
@@ -17641,9 +18356,13 @@
               {
                 "level": 4,
                 "title": "8.6.6 Private interface methods — Java 9"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 588,
+            "words": 670,
             "fencedBlocks": 8,
             "tableRows": 18,
             "imageFigures": 0,
@@ -17724,9 +18443,13 @@
               {
                 "level": 4,
                 "title": "8.7.4 Intermediate vs terminal operations"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 441,
+            "words": 520,
             "fencedBlocks": 3,
             "tableRows": 28,
             "imageFigures": 0,
@@ -17810,9 +18533,13 @@
               {
                 "level": 4,
                 "title": "8.8.5 Step through the pipeline"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 622,
+            "words": 699,
             "fencedBlocks": 4,
             "tableRows": 14,
             "imageFigures": 0,
@@ -17920,9 +18647,13 @@
               {
                 "level": 4,
                 "title": "8.9.10 Intermediate operations at a glance"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 1107,
+            "words": 1180,
             "fencedBlocks": 21,
             "tableRows": 17,
             "imageFigures": 0,
@@ -18038,9 +18769,13 @@
               {
                 "level": 2,
                 "title": "Interactive experiment"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 765,
+            "words": 834,
             "fencedBlocks": 17,
             "tableRows": 10,
             "imageFigures": 0,
@@ -18151,9 +18886,13 @@
               {
                 "level": 2,
                 "title": "Interactive experiment"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 1273,
+            "words": 1353,
             "fencedBlocks": 18,
             "tableRows": 36,
             "imageFigures": 0,
@@ -18240,9 +18979,13 @@
               {
                 "level": 4,
                 "title": "8.12.3 Numeric terminal operations"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 377,
+            "words": 446,
             "fencedBlocks": 8,
             "tableRows": 6,
             "imageFigures": 0,
@@ -18332,9 +19075,13 @@
               {
                 "level": 2,
                 "title": "Interactive experiment"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 540,
+            "words": 614,
             "fencedBlocks": 6,
             "tableRows": 16,
             "imageFigures": 0,
@@ -18428,9 +19175,13 @@
               {
                 "level": 4,
                 "title": "8.14.6 When an ordinary loop is better"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 431,
+            "words": 504,
             "fencedBlocks": 8,
             "tableRows": 0,
             "imageFigures": 0,
@@ -18534,9 +19285,13 @@
               {
                 "level": 2,
                 "title": "Interactive experiment"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 907,
+            "words": 987,
             "fencedBlocks": 16,
             "tableRows": 26,
             "imageFigures": 0,
@@ -18646,9 +19401,13 @@
               {
                 "level": 2,
                 "title": "Interactive experiment"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 1078,
+            "words": 1153,
             "fencedBlocks": 12,
             "tableRows": 40,
             "imageFigures": 0,
@@ -18742,9 +19501,13 @@
               {
                 "level": 4,
                 "title": "8.17.6 Other Java 8 additions"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 250,
+            "words": 330,
             "fencedBlocks": 5,
             "tableRows": 10,
             "imageFigures": 0,
@@ -18822,9 +19585,13 @@
               {
                 "level": 1,
                 "title": "Or target Java 17"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 306,
+            "words": 377,
             "fencedBlocks": 1,
             "tableRows": 10,
             "imageFigures": 0,
@@ -18900,9 +19667,13 @@
               {
                 "level": 4,
                 "title": "8.19.4 var in lambda parameters — Java 11"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 416,
+            "words": 481,
             "fencedBlocks": 9,
             "tableRows": 11,
             "imageFigures": 0,
@@ -18991,9 +19762,13 @@
               {
                 "level": 2,
                 "title": "Interactive experiment"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 354,
+            "words": 429,
             "fencedBlocks": 4,
             "tableRows": 10,
             "imageFigures": 0,
@@ -19080,9 +19855,13 @@
               {
                 "level": 4,
                 "title": "8.21.5 Whitespace behavior"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 255,
+            "words": 322,
             "fencedBlocks": 6,
             "tableRows": 0,
             "imageFigures": 0,
@@ -19168,9 +19947,13 @@
               {
                 "level": 4,
                 "title": "8.22.6 Records vs traditional classes"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 547,
+            "words": 630,
             "fencedBlocks": 8,
             "tableRows": 9,
             "imageFigures": 0,
@@ -19247,9 +20030,13 @@
               {
                 "level": 4,
                 "title": "8.23.3 Null behavior"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 255,
+            "words": 334,
             "fencedBlocks": 6,
             "tableRows": 0,
             "imageFigures": 0,
@@ -19327,9 +20114,13 @@
               {
                 "level": 2,
                 "title": "Interactive experiment"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 573,
+            "words": 647,
             "fencedBlocks": 5,
             "tableRows": 18,
             "imageFigures": 0,
@@ -19418,9 +20209,13 @@
               {
                 "level": 2,
                 "title": "Interactive experiment"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 1398,
+            "words": 1458,
             "fencedBlocks": 12,
             "tableRows": 40,
             "imageFigures": 0,
@@ -19504,9 +20299,13 @@
               {
                 "level": 3,
                 "title": "Important interview questions"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 954,
+            "words": 1013,
             "fencedBlocks": 0,
             "tableRows": 51,
             "imageFigures": 0,
@@ -19567,9 +20366,14 @@
             }
           ],
           "existingInventory": {
-            "heading": "",
-            "headings": [],
-            "words": 1166,
+            "heading": "Understand the why and how",
+            "headings": [
+              {
+                "level": 3,
+                "title": "Understand the why and how"
+              }
+            ],
+            "words": 1225,
             "fencedBlocks": 25,
             "tableRows": 0,
             "imageFigures": 0,
@@ -19698,9 +20502,13 @@
               {
                 "level": 3,
                 "title": "Continue with Chapter 9"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 1495,
+            "words": 1561,
             "fencedBlocks": 0,
             "tableRows": 143,
             "imageFigures": 0,
@@ -19965,9 +20773,13 @@
               {
                 "level": 4,
                 "title": "9.1.4 Multitasking vs multiprocessing vs multithreading"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 385,
+            "words": 468,
             "fencedBlocks": 0,
             "tableRows": 21,
             "imageFigures": 0,
@@ -20036,9 +20848,13 @@
               {
                 "level": 2,
                 "title": "Interactive experiment"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 265,
+            "words": 335,
             "fencedBlocks": 0,
             "tableRows": 10,
             "imageFigures": 0,
@@ -20123,9 +20939,13 @@
               {
                 "level": 4,
                 "title": "9.3.6 start() vs run() — important interview topic"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 397,
+            "words": 473,
             "fencedBlocks": 0,
             "tableRows": 11,
             "imageFigures": 0,
@@ -20197,9 +21017,13 @@
               {
                 "level": 4,
                 "title": "9.4.4 Thread scheduling"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 500,
+            "words": 580,
             "fencedBlocks": 0,
             "tableRows": 8,
             "imageFigures": 0,
@@ -20283,9 +21107,13 @@
               {
                 "level": 4,
                 "title": "9.5.7 Uncaught exceptions in threads"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 697,
+            "words": 767,
             "fencedBlocks": 0,
             "tableRows": 23,
             "imageFigures": 0,
@@ -20367,10 +21195,14 @@
               {
                 "level": 2,
                 "title": "Interactive experiment"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 507,
-            "fencedBlocks": 0,
+            "words": 724,
+            "fencedBlocks": 4,
             "tableRows": 11,
             "imageFigures": 0,
             "components": [
@@ -20452,9 +21284,13 @@
               {
                 "level": 4,
                 "title": "9.7.6 Bytecode and internal implementation"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 509,
+            "words": 586,
             "fencedBlocks": 0,
             "tableRows": 7,
             "imageFigures": 0,
@@ -20542,9 +21378,13 @@
               {
                 "level": 2,
                 "title": "Interactive experiment"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 493,
+            "words": 571,
             "fencedBlocks": 0,
             "tableRows": 18,
             "imageFigures": 0,
@@ -20627,9 +21467,13 @@
               {
                 "level": 4,
                 "title": "9.9.6 Unsafe publication"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 740,
+            "words": 824,
             "fencedBlocks": 0,
             "tableRows": 19,
             "imageFigures": 0,
@@ -20713,9 +21557,13 @@
               {
                 "level": 2,
                 "title": "Interactive experiment"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 671,
+            "words": 744,
             "fencedBlocks": 0,
             "tableRows": 17,
             "imageFigures": 0,
@@ -20798,9 +21646,13 @@
               {
                 "level": 4,
                 "title": "9.11.6 Internal working"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 433,
+            "words": 503,
             "fencedBlocks": 0,
             "tableRows": 19,
             "imageFigures": 0,
@@ -20878,9 +21730,13 @@
               {
                 "level": 4,
                 "title": "9.12.6 Condition with ReentrantLock"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 543,
+            "words": 622,
             "fencedBlocks": 4,
             "tableRows": 8,
             "imageFigures": 0,
@@ -20948,9 +21804,13 @@
               {
                 "level": 2,
                 "title": "Interactive experiment"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 376,
+            "words": 453,
             "fencedBlocks": 0,
             "tableRows": 4,
             "imageFigures": 0,
@@ -21026,9 +21886,13 @@
               {
                 "level": 2,
                 "title": "Interactive experiments"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 514,
+            "words": 589,
             "fencedBlocks": 0,
             "tableRows": 8,
             "imageFigures": 0,
@@ -21099,9 +21963,13 @@
               {
                 "level": 4,
                 "title": "9.15.3 Important limitations"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 274,
+            "words": 345,
             "fencedBlocks": 1,
             "tableRows": 4,
             "imageFigures": 0,
@@ -21175,9 +22043,13 @@
               {
                 "level": 4,
                 "title": "9.16.5 Executor shutdown lifecycle"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 567,
+            "words": 639,
             "fencedBlocks": 0,
             "tableRows": 35,
             "imageFigures": 0,
@@ -21265,9 +22137,13 @@
               {
                 "level": 2,
                 "title": "Interactive experiment"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 988,
+            "words": 1057,
             "fencedBlocks": 0,
             "tableRows": 40,
             "imageFigures": 0,
@@ -21350,9 +22226,13 @@
               {
                 "level": 4,
                 "title": "9.18.6 Submitting multiple tasks"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 427,
+            "words": 503,
             "fencedBlocks": 0,
             "tableRows": 24,
             "imageFigures": 0,
@@ -21460,9 +22340,13 @@
               {
                 "level": 4,
                 "title": "9.19.12 Complete asynchronous invoice program"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 919,
+            "words": 990,
             "fencedBlocks": 2,
             "tableRows": 20,
             "imageFigures": 0,
@@ -21542,9 +22426,13 @@
               {
                 "level": 4,
                 "title": "9.20.4 Work stealing"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 391,
+            "words": 458,
             "fencedBlocks": 0,
             "tableRows": 19,
             "imageFigures": 0,
@@ -21624,9 +22512,13 @@
               {
                 "level": 3,
                 "title": "Thread-safe vs atomic compound operations"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 458,
+            "words": 514,
             "fencedBlocks": 0,
             "tableRows": 13,
             "imageFigures": 0,
@@ -21710,9 +22602,13 @@
               {
                 "level": 2,
                 "title": "Interactive experiment"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 636,
+            "words": 709,
             "fencedBlocks": 0,
             "tableRows": 19,
             "imageFigures": 0,
@@ -21790,9 +22686,13 @@
               {
                 "level": 4,
                 "title": "9.23.5 When should we use each mechanism?"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 420,
+            "words": 487,
             "fencedBlocks": 0,
             "tableRows": 22,
             "imageFigures": 0,
@@ -21882,9 +22782,13 @@
               {
                 "level": 4,
                 "title": "9.24.9 Virtual-thread limitations and best practices"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 1243,
+            "words": 1327,
             "fencedBlocks": 2,
             "tableRows": 20,
             "imageFigures": 0,
@@ -21973,9 +22877,13 @@
               {
                 "level": 2,
                 "title": "Interactive experiment"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 1159,
+            "words": 1220,
             "fencedBlocks": 0,
             "tableRows": 42,
             "imageFigures": 0,
@@ -22042,9 +22950,13 @@
               {
                 "level": 2,
                 "title": "Important interview questions"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 1219,
+            "words": 1282,
             "fencedBlocks": 0,
             "tableRows": 62,
             "imageFigures": 0,
@@ -22097,9 +23009,14 @@
             }
           ],
           "existingInventory": {
-            "heading": "",
-            "headings": [],
-            "words": 1445,
+            "heading": "Understand the why and how",
+            "headings": [
+              {
+                "level": 3,
+                "title": "Understand the why and how"
+              }
+            ],
+            "words": 1506,
             "fencedBlocks": 24,
             "tableRows": 0,
             "imageFigures": 0,
@@ -22155,9 +23072,14 @@
             }
           ],
           "existingInventory": {
-            "heading": "",
-            "headings": [],
-            "words": 1052,
+            "heading": "Understand the why and how",
+            "headings": [
+              {
+                "level": 3,
+                "title": "Understand the why and how"
+              }
+            ],
+            "words": 1117,
             "fencedBlocks": 9,
             "tableRows": 0,
             "imageFigures": 0,
@@ -22410,9 +23332,13 @@
               {
                 "level": 3,
                 "title": "Technical name: persistence"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 461,
+            "words": 540,
             "fencedBlocks": 0,
             "tableRows": 7,
             "imageFigures": 0,
@@ -22491,9 +23417,13 @@
               {
                 "level": 3,
                 "title": "Types and indexes"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 838,
+            "words": 917,
             "fencedBlocks": 5,
             "tableRows": 0,
             "imageFigures": 0,
@@ -22577,9 +23507,13 @@
               {
                 "level": 3,
                 "title": "Safe configuration"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 882,
+            "words": 956,
             "fencedBlocks": 2,
             "tableRows": 6,
             "imageFigures": 0,
@@ -22672,9 +23606,13 @@
               {
                 "level": 3,
                 "title": "First complete program before the final architecture"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 915,
+            "words": 997,
             "fencedBlocks": 5,
             "tableRows": 5,
             "imageFigures": 0,
@@ -22764,9 +23702,13 @@
               {
                 "level": 3,
                 "title": "Original source walkthrough and technical fixes"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 983,
+            "words": 1059,
             "fencedBlocks": 5,
             "tableRows": 0,
             "imageFigures": 0,
@@ -22862,9 +23804,13 @@
               {
                 "level": 3,
                 "title": "Reading a database failure"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 1148,
+            "words": 1224,
             "fencedBlocks": 3,
             "tableRows": 12,
             "imageFigures": 0,
@@ -22955,9 +23901,13 @@
               {
                 "level": 3,
                 "title": "JDBC tradeoffs"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 965,
+            "words": 1044,
             "fencedBlocks": 2,
             "tableRows": 7,
             "imageFigures": 0,
@@ -23038,9 +23988,13 @@
               {
                 "level": 3,
                 "title": "What changed from the source PDF?"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 764,
+            "words": 831,
             "fencedBlocks": 1,
             "tableRows": 0,
             "imageFigures": 0,
@@ -23120,9 +24074,13 @@
               {
                 "level": 3,
                 "title": "From JDBC to the next chapters"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 438,
+            "words": 490,
             "fencedBlocks": 0,
             "tableRows": 0,
             "imageFigures": 0,
@@ -23436,9 +24394,13 @@
               {
                 "level": 2,
                 "title": "Internet and web"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 424,
+            "words": 515,
             "fencedBlocks": 0,
             "tableRows": 8,
             "imageFigures": 0,
@@ -23512,9 +24474,13 @@
               {
                 "level": 2,
                 "title": "Encode values, not an assembled URL blindly"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 506,
+            "words": 597,
             "fencedBlocks": 1,
             "tableRows": 8,
             "imageFigures": 0,
@@ -23588,9 +24554,13 @@
               {
                 "level": 2,
                 "title": "HTTP is stateless"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 430,
+            "words": 503,
             "fencedBlocks": 2,
             "tableRows": 0,
             "imageFigures": 0,
@@ -23658,9 +24628,13 @@
               {
                 "level": 2,
                 "title": "Status codes are part of the API"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 509,
+            "words": 591,
             "fencedBlocks": 0,
             "tableRows": 22,
             "imageFigures": 0,
@@ -23736,9 +24710,13 @@
               {
                 "level": 2,
                 "title": "A servlet provides a controlled place for server logic"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 397,
+            "words": 478,
             "fencedBlocks": 1,
             "tableRows": 7,
             "imageFigures": 0,
@@ -23812,9 +24790,13 @@
               {
                 "level": 2,
                 "title": "Web server, servlet container, application server"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 417,
+            "words": 501,
             "fencedBlocks": 1,
             "tableRows": 0,
             "imageFigures": 0,
@@ -23884,9 +24866,13 @@
               {
                 "level": 2,
                 "title": "Run the right kind of program"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 335,
+            "words": 419,
             "fencedBlocks": 1,
             "tableRows": 0,
             "imageFigures": 0,
@@ -23954,9 +24940,13 @@
               {
                 "level": 2,
                 "title": "Tomcat’s directories"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 451,
+            "words": 530,
             "fencedBlocks": 3,
             "tableRows": 0,
             "imageFigures": 0,
@@ -24024,9 +25014,13 @@
               {
                 "level": 2,
                 "title": "Configuration has a scope"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 408,
+            "words": 481,
             "fencedBlocks": 3,
             "tableRows": 0,
             "imageFigures": 0,
@@ -24095,9 +25089,13 @@
               {
                 "level": 2,
                 "title": "Reading the original observations correctly"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 424,
+            "words": 501,
             "fencedBlocks": 1,
             "tableRows": 0,
             "imageFigures": 0,
@@ -24173,9 +25171,13 @@
               {
                 "level": 2,
                 "title": "Query parameters, form bodies and JSON are different"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 409,
+            "words": 491,
             "fencedBlocks": 3,
             "tableRows": 0,
             "imageFigures": 0,
@@ -24251,9 +25253,13 @@
               {
                 "level": 2,
                 "title": "JSON is serialized data"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 343,
+            "words": 425,
             "fencedBlocks": 3,
             "tableRows": 0,
             "imageFigures": 0,
@@ -24318,9 +25324,13 @@
               {
                 "level": 2,
                 "title": "Why this matters for errors and dispatching"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 346,
+            "words": 432,
             "fencedBlocks": 1,
             "tableRows": 0,
             "imageFigures": 0,
@@ -24388,9 +25398,13 @@
               {
                 "level": 2,
                 "title": "Request threads are resources"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 388,
+            "words": 509,
             "fencedBlocks": 0,
             "tableRows": 0,
             "imageFigures": 0,
@@ -24463,9 +25477,13 @@
               {
                 "level": 2,
                 "title": "Connections have an owner and a boundary"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 407,
+            "words": 483,
             "fencedBlocks": 2,
             "tableRows": 0,
             "imageFigures": 0,
@@ -24534,9 +25552,13 @@
               {
                 "level": 2,
                 "title": "Why include is different"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 462,
+            "words": 550,
             "fencedBlocks": 6,
             "tableRows": 0,
             "imageFigures": 0,
@@ -24608,9 +25630,13 @@
               {
                 "level": 2,
                 "title": "Diagnose in layers"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 369,
+            "words": 443,
             "fencedBlocks": 0,
             "tableRows": 0,
             "imageFigures": 0,
@@ -24689,9 +25715,13 @@
               {
                 "level": 2,
                 "title": "Why JSP comes next"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 482,
+            "words": 544,
             "fencedBlocks": 0,
             "tableRows": 7,
             "imageFigures": 0,
@@ -24774,9 +25804,13 @@
               {
                 "level": 2,
                 "title": "Continue to Chapter 12"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 383,
+            "words": 440,
             "fencedBlocks": 0,
             "tableRows": 0,
             "imageFigures": 0,
@@ -25085,9 +26119,13 @@
               {
                 "level": 3,
                 "title": "Retained details from the original two-servlet walkthrough"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 900,
+            "words": 982,
             "fencedBlocks": 4,
             "tableRows": 0,
             "imageFigures": 0,
@@ -25164,9 +26202,13 @@
               {
                 "level": 3,
                 "title": "Original login example, corrected beside the source"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 621,
+            "words": 695,
             "fencedBlocks": 2,
             "tableRows": 8,
             "imageFigures": 0,
@@ -25234,9 +26276,13 @@
               {
                 "level": 3,
                 "title": "Preserve the handwritten URL example"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 548,
+            "words": 638,
             "fencedBlocks": 2,
             "tableRows": 0,
             "imageFigures": 0,
@@ -25307,9 +26353,13 @@
               {
                 "level": 3,
                 "title": "Sessions can be used concurrently"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 521,
+            "words": 597,
             "fencedBlocks": 2,
             "tableRows": 0,
             "imageFigures": 0,
@@ -25376,9 +26426,13 @@
               {
                 "level": 3,
                 "title": "ServletConfig versus ServletContext"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 349,
+            "words": 433,
             "fencedBlocks": 1,
             "tableRows": 6,
             "imageFigures": 0,
@@ -25449,9 +26503,13 @@
               {
                 "level": 3,
                 "title": "Errors, uploads and asynchronous work"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 605,
+            "words": 692,
             "fencedBlocks": 2,
             "tableRows": 0,
             "imageFigures": 0,
@@ -25523,9 +26581,13 @@
               {
                 "level": 3,
                 "title": "Objects available to the page"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 498,
+            "words": 574,
             "fencedBlocks": 1,
             "tableRows": 8,
             "imageFigures": 0,
@@ -25588,9 +26650,13 @@
               {
                 "level": 2,
                 "title": "Read data in the view without writing Java control flow"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 421,
+            "words": 510,
             "fencedBlocks": 1,
             "tableRows": 0,
             "imageFigures": 0,
@@ -25666,9 +26732,13 @@
               {
                 "level": 3,
                 "title": "Complete source project"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 536,
+            "words": 611,
             "fencedBlocks": 2,
             "tableRows": 0,
             "imageFigures": 0,
@@ -25965,9 +27035,13 @@
               {
                 "level": 3,
                 "title": "Where JDBC remains useful"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 388,
+            "words": 479,
             "fencedBlocks": 3,
             "tableRows": 0,
             "imageFigures": 0,
@@ -26039,9 +27113,13 @@
               {
                 "level": 3,
                 "title": "Architecture after the first successful example"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 429,
+            "words": 492,
             "fencedBlocks": 1,
             "tableRows": 6,
             "imageFigures": 0,
@@ -26109,9 +27187,13 @@
               {
                 "level": 3,
                 "title": "Values that should stay in memory"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 474,
+            "words": 558,
             "fencedBlocks": 2,
             "tableRows": 0,
             "imageFigures": 0,
@@ -26181,9 +27263,13 @@
               {
                 "level": 3,
                 "title": "A first look at inheritance"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 443,
+            "words": 517,
             "fencedBlocks": 2,
             "tableRows": 8,
             "imageFigures": 0,
@@ -26254,9 +27340,13 @@
               {
                 "level": 3,
                 "title": "Dependencies and settings"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 567,
+            "words": 640,
             "fencedBlocks": 2,
             "tableRows": 0,
             "imageFigures": 0,
@@ -26324,9 +27414,13 @@
               {
                 "level": 3,
                 "title": "Do reads need a transaction?"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 399,
+            "words": 468,
             "fencedBlocks": 1,
             "tableRows": 0,
             "imageFigures": 0,
@@ -26394,9 +27488,13 @@
               {
                 "level": 3,
                 "title": "Detached objects and merge"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 460,
+            "words": 551,
             "fencedBlocks": 5,
             "tableRows": 5,
             "imageFigures": 0,
@@ -26468,9 +27566,13 @@
               {
                 "level": 3,
                 "title": "Memory and freshness"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 400,
+            "words": 484,
             "fencedBlocks": 2,
             "tableRows": 0,
             "imageFigures": 0,
@@ -26543,9 +27645,13 @@
               {
                 "level": 3,
                 "title": "Errors can appear at the boundary"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 406,
+            "words": 486,
             "fencedBlocks": 2,
             "tableRows": 0,
             "imageFigures": 0,
@@ -26614,9 +27720,13 @@
               {
                 "level": 3,
                 "title": "Bulk changes are different"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 465,
+            "words": 533,
             "fencedBlocks": 3,
             "tableRows": 0,
             "imageFigures": 0,
@@ -26688,9 +27798,13 @@
               {
                 "level": 3,
                 "title": "Cascade and orphan removal"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 562,
+            "words": 647,
             "fencedBlocks": 4,
             "tableRows": 0,
             "imageFigures": 0,
@@ -26761,9 +27875,13 @@
               {
                 "level": 3,
                 "title": "Pagination and boundaries"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 485,
+            "words": 567,
             "fencedBlocks": 2,
             "tableRows": 0,
             "imageFigures": 0,
@@ -26838,9 +27956,13 @@
               {
                 "level": 3,
                 "title": "Observe before tuning"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 443,
+            "words": 532,
             "fencedBlocks": 1,
             "tableRows": 0,
             "imageFigures": 0,
@@ -26909,9 +28031,13 @@
               {
                 "level": 3,
                 "title": "Versioned migrations"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 379,
+            "words": 451,
             "fencedBlocks": 1,
             "tableRows": 7,
             "imageFigures": 0,
@@ -26981,9 +28107,13 @@
               {
                 "level": 3,
                 "title": "One transaction per business decision"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 451,
+            "words": 534,
             "fencedBlocks": 2,
             "tableRows": 0,
             "imageFigures": 0,
@@ -27058,9 +28188,13 @@
               {
                 "level": 3,
                 "title": "Read the files in order"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 492,
+            "words": 568,
             "fencedBlocks": 2,
             "tableRows": 0,
             "imageFigures": 0,
@@ -27129,9 +28263,13 @@
               {
                 "level": 3,
                 "title": "Recovering after failure"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 426,
+            "words": 503,
             "fencedBlocks": 0,
             "tableRows": 11,
             "imageFigures": 0,
@@ -27201,9 +28339,13 @@
               {
                 "level": 3,
                 "title": "Volume 02 is the completed stage"
+              },
+              {
+                "level": 3,
+                "title": "Understand the why and how"
               }
             ],
-            "words": 350,
+            "words": 431,
             "fencedBlocks": 0,
             "tableRows": 8,
             "imageFigures": 0,

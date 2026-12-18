@@ -341,3 +341,10 @@ This class is immutable because its fields cannot be reassigned, String is immut
 For classes containing mutable objects, additional precautions such as defensive copying may be necessary.
 
 Backend connection: Immutable DTOs, identifiers, configuration values and value objects make application behavior more predictable.
+
+
+### Understand the why and how
+
+Encapsulation gives an object responsibility for maintaining its own valid state. Private fields restrict access from other classes. Public methods can enforce rules before modifying those fields.
+
+A BankAccount method deposit(amount) can reject nonpositive amounts before altering balance. A caller passes an argument and the invoked method, running with the receiver's reference, performs the check and update. Explain why a setter that accepts every value can still fail to protect the object's rules.

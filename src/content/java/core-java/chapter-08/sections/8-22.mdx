@@ -133,3 +133,10 @@ This creates an unmodifiable shallow snapshot of the element sequence. For mutab
 | Suitable for transparent data carriers | Suitable for general state and behavior models |
 
 Records are useful for API request/response models, query results, immutable composite keys and value objects. They are not a drop-in replacement for every JPA entity class, because traditional JPA entity requirements and lifecycle mechanisms differ from the final, component-based record model.
+
+
+### Understand the why and how
+
+A record declares a class whose components describe its state. Java supplies component accessors, a canonical constructor and value-oriented methods by default. A record instance remains an ordinary Java object and its reference components may point to mutable objects.
+
+`record Point(int x, int y) {}` defines a Point with two components. `new Point(2, 3)` initializes one object. Explain why the generated accessor `x()` returns a component and why records provide shallow immutability of their component fields.

@@ -113,3 +113,10 @@ Modern code can use:
 ```
 
 This can report an IOException subtype indicating a relevant failure.
+
+
+### Understand the why and how
+
+The File class represents a pathname and offers older file-system operations. The corresponding file may exist or be absent, so creating a File instance does not create data.
+
+`File f = new File("students.txt");` creates a Java object describing a path. `f.exists()` asks the filesystem about that path when invoked. Explain why existence can change after checking it.

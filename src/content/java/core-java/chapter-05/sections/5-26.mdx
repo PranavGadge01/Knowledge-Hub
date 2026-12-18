@@ -384,3 +384,10 @@ Avoid inserting incompatible values into such arrays, exposing them in unsafe wa
 | Overloads with colliding erased signatures | No |
 
 These restrictions and the underlying type-erasure rules are described in the Java Language Specification and generics documentation. \[Chapter 4. Types, Values, and Variables; Restrictions on Generics (The Java™ Tutorials \> Learning the Java Language \> Generics (Updated))\]
+
+
+### Understand the why and how
+
+Heap pollution occurs when a reference with a parameterized type reaches state that violates its claimed generic element type. Raw types, unchecked casts and some generic varargs uses can create that inconsistency.
+
+A raw List alias can insert an Integer into a `List<String>`. The compiler may skip the usual type safety check with a warning, and later retrieval as String can throw ClassCastException. Explain why the failure may occur far from the original invalid insertion.

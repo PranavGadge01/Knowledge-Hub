@@ -107,3 +107,9 @@ These limitations keep the example focused on concurrency. Database transactions
 ## Interactive experiment
 
 <JavaNextLab chapter={9} id="concurrent-print-manager" />
+
+### Understand the why and how
+
+Trace one print job from admission through scheduling, processing and completion. Identify the shared queue, the worker that receives a job, and how the job's status reaches other threads.
+
+Submit two jobs simultaneously and predict what happens if the manager is at capacity. Explain how its synchronization and admission rules prevent duplicate or inconsistent work.

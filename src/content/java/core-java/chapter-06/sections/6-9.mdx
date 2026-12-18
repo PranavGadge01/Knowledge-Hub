@@ -141,3 +141,10 @@ That distinction becomes important in multithreaded applications.
 ## Interactive experiment
 
 <JavaNextLab chapter={6} id="stack-unwinding" />
+
+
+### Understand the why and how
+
+Each active method invocation has a frame. When an exception leaves a frame without a matching handler, execution unwinds that frame and continues searching the caller, performing applicable cleanup along the way.
+
+If main calls parseStudent, which calls parseInt, malformed text may throw from parseInt. A handler in main can receive the original exception object. Explain how the stack trace helps reconstruct this path.

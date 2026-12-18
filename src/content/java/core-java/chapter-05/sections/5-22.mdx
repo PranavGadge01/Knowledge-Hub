@@ -136,3 +136,10 @@ class IntegerChild extends Parent<Integer> {
 ~~~
 
 The issue is not that generics prohibit inheritance. The issue is that a relationship between type arguments does not automatically produce the corresponding subtype relationship between parameterized types.
+
+
+### Understand the why and how
+
+Generic invariance keeps mutable containers safe. A `List<Integer>` supports adding Integer values. If it were freely assignable to `List<Number>`, code could add a Double using the broader contract, which would violate the original list's promise.
+
+Use a bounded wildcard when an operation needs to read values as Number without adding arbitrary Number objects. Explain why Integer extending Number does not establish the same relationship between those two list types.

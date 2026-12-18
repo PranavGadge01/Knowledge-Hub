@@ -59,3 +59,10 @@ A thread's stack is logically private to that thread, but local references on it
 | Parallelism | Multiple tasks actually executing simultaneously |
 
 These concepts overlap. Multithreading is not exclusive to Java, and multitasking is not restricted to entirely separate programs.
+
+
+### Understand the why and how
+
+A process is a running program with its own execution resources and address space. A thread is an execution path within a process. Java threads have their own logical call stacks while sharing the process's heap objects.
+
+Two threads can invoke a method at the same time with independent local parameters. If both reach the same mutable object through references, they can access shared state. Explain why local variables and shared object fields have different coordination needs.

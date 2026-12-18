@@ -95,3 +95,10 @@ The JVM releases an intrinsic monitor when synchronized code exits, including ap
 The precise implementation of fast locking, contention handling and monitor inflation is JVM- and version-dependent.
 
 Do not treat older explanations of biased locking as a universal description of modern JVMs. Biased locking was disabled by default beginning in JDK 15.
+
+
+### Understand the why and how
+
+Every Java object has an associated intrinsic monitor that synchronized code can acquire. Only one thread can hold the relevant lock at a time, except reentrant acquisition by the owning thread. Lock release and later acquisition of the same monitor also establish visibility rules.
+
+Put a shared count increment under synchronization on one common lock. Explain why synchronizing on two separate objects would allow both threads into their own critical sections concurrently.

@@ -163,3 +163,10 @@ LruCache&lt;String, Integer&gt; cache =
 Three-entry educational cache. The demonstration does not implement expiration, concurrency, weighted capacity or persistence.
 
 This is a useful foundation for understanding application caching. For production caches, additional concerns include concurrency, maximum memory, expiration and invalidation.
+
+
+### Understand the why and how
+
+LinkedHashMap maintains a linked iteration order in addition to hash lookup. With access-order enabled, reading an entry can move it toward the most recently accessed end. A bounded cache can evict entries according to that order.
+
+In a capacity-two LRU cache, access A after inserting A and B, then insert C. B is the least recently used. Explain why tracking access order changes the eviction decision.

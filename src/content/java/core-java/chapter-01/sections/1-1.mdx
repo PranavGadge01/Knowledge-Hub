@@ -13,3 +13,12 @@ When `javac` compiles `Main.java`, it generates a class file containing **byteco
 <Callout kind="important" title="Write Once, Run Anywhere (WORA)">
   Java class files are designed to be portable. Each JVM implementation is built for its host platform. The application still needs a compatible runtime, its required libraries, and any native dependencies built for the target OS and architecture. Filesystem conventions and other platform-specific behavior can also affect the program.
 </Callout>
+
+
+### Understand the why and how
+
+Why does the JVM exist? Imagine distributing the same calculator to Windows and Linux. The compiler translates the Java source into instructions for a virtual machine, and each platform's JVM adapts those instructions to its own machine. The source, class file, and running process are three different things.
+
+Follow one program. javac reads the source and writes a class file. java starts a JVM, which loads that class, verifies its bytecode and invokes the program. The JVM executes it using the actual processor and operating system.
+
+Explain why moving a compatible class file can work even when copying a Windows executable to Linux fails.

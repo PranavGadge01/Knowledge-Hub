@@ -159,3 +159,10 @@ The method works for types capable of comparing themselves with appropriate valu
 The bound `Comparable<? super T>` is more flexible than `Comparable<T>` because it can also accept types whose natural comparison contract was defined for a suitable supertype.
 
 We will understand `? super T` in Section 5.23.
+
+
+### Understand the why and how
+
+A bound constrains the types that a type parameter may represent. With `T extends Number`, code can rely on Number operations even though the actual type argument may be Integer or Double.
+
+A generic method using `value.doubleValue()` works because the compiler knows every permitted T is a Number subtype. Explain why the same method would reject String as a type argument.

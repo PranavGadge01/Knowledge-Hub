@@ -131,3 +131,10 @@ Use a deliberate error-handling and observability strategy, and shut down the sc
 <JavaNextLab chapter={9} id="thread-pool" />
 
 <JavaNextLab chapter={9} id="pool-sizing" />
+
+
+### Understand the why and how
+
+A thread pool reuses execution threads and can queue pending tasks. Its thread counts, queue capacity and rejection policy determine what happens when submitted work exceeds current processing capacity.
+
+If all workers are busy and a bounded queue is full, another submission may be rejected depending on configuration. Explain how a bounded queue exposes overload and why an unbounded queue can accumulate memory pressure.

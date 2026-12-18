@@ -38,3 +38,10 @@ Synchronizing the entire servlet service method serializes requests and can crea
 Borrow a JDBC Connection for a unit of work, perform operations, commit or roll back, and close the logical connection with try-with-resources. With a pool, close normally returns it to the pool. Do not retain a request-owned connection in a servlet field or assume Connection is safely shared between threads. Do not leak a connection when validation or output fails.
 
 **Interview corner:** can a servlet instance serve several users? Yes, concurrent calls are normal. Its request-local variables can remain independent while its instance fields are shared. Design with this distinction visible.
+
+
+### Understand the why and how
+
+Servlet containers can invoke the same servlet instance concurrently. Invocation-local references belong to each executing request, but fields of a shared servlet instance can be accessed by many request threads.
+
+If a servlet stores the current user's name in a mutable field, another request can overwrite it before the first reads it. Use request-local variables and appropriately coordinated shared collaborators. Explain exactly which object contains the shared field.

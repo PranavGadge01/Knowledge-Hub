@@ -121,3 +121,10 @@ These legacy methods have unsafe behavior or serious coordination limitations. U
 The Thread API documents interruption, priority, lifecycle and daemon behavior in detail. [Thread (Java SE 17 &amp; JDK 17)]
 
 PART II — SHARED MEMORY AND SYNCHRONIZATION
+
+
+### Understand the why and how
+
+Thread methods communicate with executing tasks in different ways. join lets one thread await another's termination, interrupt requests cooperative attention, and sleep pauses the current thread subject to interruption and scheduling.
+
+After starting a worker that computes a value, joining it lets the caller wait for completion with the specified memory-order guarantees. Explain why interrupt alone does not forcibly stop arbitrary Java code.

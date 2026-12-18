@@ -24,3 +24,10 @@ The revision mode condenses the important distinctions. Practice provides supple
 You have evolved one Student Management System from Java objects to JDBC, HTTP, Servlet/JSP MVC and Hibernate persistence. The Knowledge Hub itself remains a static, database-free learning application; browser simulations are local models. The downloadable Java applications are the part that connects to a database.
 
 Spring and later course topics stay in the roadmap. Do not skip to them until you can explain this application’s request, transaction and persistence lifecycles in your own words.
+
+
+### Understand the why and how
+
+Explain ORM as a complete state transition: a new Student object is associated with a persistence context, its state is synchronized through SQL, the database transaction commits, and the object may become detached when the context closes.
+
+Then describe how a second context reads the row into its own managed state, how dirty checking detects a change, and how version checks can protect concurrent updates. Connect these steps to the JDBC and OOP concepts established earlier.

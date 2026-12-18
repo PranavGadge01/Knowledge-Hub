@@ -114,3 +114,10 @@ Do not replace a lock protecting multiple related variables with separate atomic
 ## Interactive experiment
 
 <JavaNextLab chapter={9} id="compare-and-set" />
+
+
+### Understand the why and how
+
+Volatile gives specified visibility and ordering for reads and writes of a field. It does not combine a multi-step calculation into one atomic action. AtomicInteger exposes operations that can perform a coordinated update.
+
+Two threads incrementing a volatile int may still lose an update. Using incrementAndGet on one AtomicInteger makes the increment a single atomic operation under its contract. Explain why the two mechanisms address different needs.

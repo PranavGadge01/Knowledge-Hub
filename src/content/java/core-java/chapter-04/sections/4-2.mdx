@@ -50,3 +50,10 @@ Such a declaration does not contain an ordinary Java method body. Its implementa
 Native execution can be used for operating-system services, existing native libraries and lower-level operations.
 
 Native memory problems are particularly important because they may occur even when the Java heap is not full.
+
+
+### Understand the why and how
+
+The JVM specification defines logical memory areas because classes, active method calls and objects need different kinds of state. A frame tracks one invocation, the heap contains logical object and array storage, and class-related structures support method and class resolution.
+
+In `main` calling `calculate`, both frames can remain active until calculate returns. If calculate creates an object and returns its reference, the caller can still reach the object after the callee's frame is gone. Explain why the model separates these lifetimes.

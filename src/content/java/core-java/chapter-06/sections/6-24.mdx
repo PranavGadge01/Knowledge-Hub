@@ -253,3 +253,10 @@ We will use temporary-file publication in the practical project, without claimin
 ## Interactive experiment
 
 <JavaNextLab chapter={6} id="file-memory-estimator" />
+
+
+### Understand the why and how
+
+File operations cross an application boundary into external storage. Validate requested locations and choose a clear owner for each opened resource. A path supplied by a user can reference unexpected locations if the application treats it as trusted.
+
+For an upload, resolve the permitted destination under an intended directory and verify applicable containment and filesystem rules. Close streams on every outcome. Explain why filename validation, access control and resource cleanup solve separate problems.

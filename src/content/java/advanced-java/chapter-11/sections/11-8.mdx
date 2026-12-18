@@ -53,3 +53,10 @@ The WAR filename commonly determines /student-app. A configured Context can choo
 The source’s bin directory contains startup/shutdown scripts. conf contains server.xml, default web.xml, context.xml and related configuration. lib contains container libraries. logs contains configured log output. webapps holds applications in a conventional installation. work is used for generated work such as compiled JSP artifacts, and temp holds temporary files. Log filenames differ by launch mode and platform: catalina.out is not a universal Windows file.
 
 CATALINA_HOME identifies the installation; CATALINA_BASE can separate an instance’s configuration and runtime data. Do not edit the bundled Servlet API JAR or place application source in Tomcat lib to fix an application packaging problem.
+
+
+### Understand the why and how
+
+A WAR is a web application archive containing compiled classes, resources, configuration and relevant dependencies in the expected structure. Maven can compile, test and package the project according to its build configuration. Tomcat loads the deployed application and reads its configuration.
+
+If a servlet compiles but its mapping is unavailable, inspect deployment and context paths as well as source code. Explain why Maven's successful packaging and Tomcat's successful deployment are distinct events.

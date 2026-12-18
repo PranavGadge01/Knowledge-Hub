@@ -281,3 +281,10 @@ Java's `Cleaner` API builds upon related reference-processing mechanisms, but ex
 The Java API distinguishes these reference categories and provides `ReferenceQueue` for notification of relevant reachability transitions. \[java.lang.ref (Java SE 17 & JDK 17)\]
 
 <JavaCoreLab id="references" />
+
+
+### Understand the why and how
+
+Reference strengths allow different interactions with garbage collection. A weak reference can become cleared when its referent is weakly reachable. Soft and phantom references have different specified clearing and notification uses. Ordinary references remain strong by default.
+
+Imagine a map storing weak keys. When a key is no longer strongly reachable elsewhere, a collector may clear the weak reference. Explain why the program cannot predict an exact collection time.

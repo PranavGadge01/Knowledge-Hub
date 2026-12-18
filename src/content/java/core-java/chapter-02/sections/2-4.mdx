@@ -125,3 +125,10 @@ var y = null;    // Invalid: cannot infer a type
 ~~~
 
 `var` cannot serve as an ordinary field type, method return type, or ordinary method parameter type. Use it where the inferred type is clear from the initializer. [Java 17 Language Specification `14.4](https://docs.oracle.com/javase/specs/jls/se17/html/jls-14.html#jls-14.4)
+
+
+### Understand the why and how
+
+A literal is a value written directly in source code. A variable can receive a literal, an expression result or a method's result. In `final int LIMIT = 10;`, final prevents assigning another value to LIMIT. In `var count = 10;`, javac infers the local variable's compile-time type as int.
+
+Change the initializer to `10L` and the inferred type becomes long. After inference it has an ordinary fixed type. Explain why `var count = 10; count = "ten";` cannot compile.

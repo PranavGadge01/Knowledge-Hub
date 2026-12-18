@@ -93,3 +93,12 @@ Java commonly uses source compilation together with interpretation and runtime c
 | JVM interpreter | Executes bytecode instructions. |
 | JIT compiler | Compiles selected bytecode into native machine code. |
 | CPU | Executes machine instructions. |
+
+
+### Understand the why and how
+
+A source file contains text for humans and the compiler. A class file contains binary structures for Java's virtual machine, including metadata and method instructions. While compiling a call, javac checks types and records the referenced class and method. It does not normally execute that method.
+
+Run javac Home.java, then javap -c Home. The disassembly is a readable view of the bytecode. When java Home starts, the runtime resolves the needed class and method references, creates a frame for main and executes its instructions.
+
+Distinguish compile-time rejection, class loading failure, and an exception during execution.

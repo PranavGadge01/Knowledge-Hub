@@ -34,3 +34,10 @@ Standard actions such as `<jsp:include page="..."/>` and `<jsp:forward page="...
 <JavaAdvancedLab chapter={12} id="jsp-lifecycle" />
 
 The following JSP lesson is a roadmap-required teaching supplement. The supplied servlet PDFs do not contain JSP instruction; the implementation follows the official Jakarta Pages and Tags specifications for the named baseline.
+
+
+### Understand the why and how
+
+A JSP is a view template that the servlet container can translate and compile into servlet code. When handling a request, the generated code writes static template content and evaluates supported dynamic elements into the response.
+
+If the JSP displays a student name, the generated servlet obtains the relevant value and writes its representation. Explain why the JSP page is processed on the server while the browser receives rendered response content.

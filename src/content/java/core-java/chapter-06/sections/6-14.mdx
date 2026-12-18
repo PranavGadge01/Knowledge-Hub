@@ -66,3 +66,10 @@ For instance, a missing database record might become a meaningful StudentNotFoun
 The exact Spring mechanisms, including @ExceptionHandler , @ControllerAdvice and transaction rollback behavior, belong to later chapters.
 
 PART II — FILE HANDLING AND JAVA I/O
+
+
+### Understand the why and how
+
+Exception handling should occur where an operation can recover, translate the failure or report it meaningfully. Catching a broad type and silently continuing can leave the caller believing a failed action succeeded.
+
+Suppose saving a student record fails. The caller must know the record was not saved, rather than receiving a misleading success message. Explain which layer can retry, which can provide context and which should inform the user.

@@ -41,3 +41,10 @@ Use getReader for a character body or getInputStream for bytes, following API ru
 <JavaAdvancedLab chapter={11} id="http-inspector" />
 
 **Common confusion:** POST is neither authentication nor encryption. Hidden inputs are user-controlled. Client validation can be bypassed. Server validation, authorization, CSRF defenses where ambient credentials are used, parameter binding and output encoding solve different problems.
+
+
+### Understand the why and how
+
+A parameter is a name-value input supplied as part of a request. Depending on content type and method, the servlet container may parse query strings or supported form bodies into parameters. The body itself can be read as a stream where appropriate.
+
+Submit a form containing name=Neha. Retrieving the parameter yields text, which application code validates before constructing a Student. Explain why receiving a parameter does not establish that its value is safe or valid.

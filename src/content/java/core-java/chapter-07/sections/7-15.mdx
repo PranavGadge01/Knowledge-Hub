@@ -336,3 +336,10 @@ Here, `O(1)` means roughly constant work, while `O(n)` grows with the number of 
 <JavaNextLab chapter={7} id="load-factor" />
 
 <JavaNextLab chapter={7} id="hash-resize" />
+
+
+### Understand the why and how
+
+HashMap computes a hash-based bucket position and uses key equality to locate the matching entry among candidates. Collisions occur when different keys map to the same bucket. The implementation can resize and may use tree bins under specific conditions.
+
+Insert two keys with equal hash codes but unequal content. Both mappings can coexist. Explain the role of hashCode in candidate selection and equals in determining the matching key.

@@ -303,3 +303,10 @@ public class ReaderDemo {
 | Convenient for learning | Useful for high-volume text input |
 
 We will study Java I/O in depth in [Chapter 6](/library/java/roadmap#chapter-6).
+
+
+### Understand the why and how
+
+Input requires an external source to supply bytes or characters. Scanner gives Java code a convenient way to parse input according to a delimiter and expected type. In `Scanner s = new Scanner(System.in); int age = s.nextInt();`, the Scanner wraps the existing standard input stream, waits for a token if needed, parses it, and returns an int.
+
+If the token is `abc`, it cannot be parsed as an int and Scanner reports a mismatch. Closing a Scanner that wraps System.in also closes its underlying input. Explain the difference between reading input and validating the resulting value.

@@ -172,3 +172,10 @@ A useful simplified model is:
 The compiler then selects the most specific applicable method within the successful phase, or reports ambiguity.
 
 Compare the [overload-resolution experiment in Chapter 2](/library/java/core-java/java-programming-fundamentals#section-2-13).
+
+
+### Understand the why and how
+
+Overloading gives one method name several parameter signatures. javac examines the arguments' compile-time types and applicable methods, then chooses the most specific applicable signature under the language rules.
+
+For overloads `show(Object o)` and `show(String s)`, an Object variable containing a String selects the Object signature. If that selected signature is virtual and overridden, runtime dispatch can choose its overriding implementation. Explain the two separate decisions.

@@ -118,3 +118,10 @@ builder.append(" Rocks"); // Valid
 ~~~
 
 The reference is final, but the object is mutable.
+
+
+### Understand the why and how
+
+Immutability means the state representing a String's text cannot change after construction. Sharing becomes safer because one reference cannot silently alter text observed by another.
+
+For `String a = "Hi"; String b = a; a = a.concat("!");`, a refers to the result and b still represents Hi. Explain why String operations return values that must be used and why a final variable is a separate idea.

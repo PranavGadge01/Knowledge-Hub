@@ -42,3 +42,10 @@ The source shows requests handled by http-nio-8080-exec-1, -2 and -3, a constant
 Do not open one JDBC Connection in init and share it across every request. Configure a DataSource/pool and borrow a connection per unit of work. Return it in try-with-resources. The application closes an application-owned pool at shutdown; it must not close a container-owned resource just because it obtained a reference.
 
 **What happens if init fails?** The servlet is not ready to serve. Log the configuration failure and fail initialization rather than leaving partially initialized fields. destroy is not a universal recovery callback for failed construction/initialization, and abrupt JVM termination cannot guarantee cleanup callbacks.
+
+
+### Understand the why and how
+
+The servlet lifecycle defines who controls the object over time. The container creates the servlet instance, initializes it, invokes request-handling methods when requests arrive, and eventually destroys it. An initialization callback can arrange shared resources needed during service.
+
+A single initialized servlet can handle many requests. Each invocation receives request-specific objects. Explain why storing a request-specific ID in an instance field can allow requests to interfere with each other.

@@ -96,3 +96,10 @@ Relevant execution state must be preserved and restored.
 Context switching, scheduler activity and disrupted CPU-cache locality can create overhead.
 
 This is one reason that creating thousands of platform threads for small CPU-bound tasks may reduce performance.
+
+
+### Understand the why and how
+
+A thread's state reflects whether it has been started, can run, is waiting for a monitor, is waiting for another action, or has terminated. The scheduler controls which runnable platform threads receive processing time.
+
+A thread calling sleep enters timed waiting for at least the requested scheduling conditions, while a thread blocked by another thread's intrinsic lock waits to acquire that monitor. Explain why a runnable state does not guarantee immediate CPU execution.

@@ -181,3 +181,10 @@ Java does not permit every imaginable combination of numeric conversion and boxi
 | `long y = Integer.valueOf(10);` | Yes | Unboxing followed by widening |
 
 These behaviors follow the Java conversion rules rather than a general assumption that any numeric types can be automatically converted into one another. \[Chapter 5. Conversions and Contexts\]
+
+
+### Understand the why and how
+
+Autoboxing is compiler-supported conversion of a primitive to its wrapper type. Unboxing extracts the corresponding primitive value from a wrapper reference. Library factory methods can reuse wrapper instances where permitted.
+
+`Integer n = 3; int total = n + 2;` boxes three, unboxes the stored value during addition and produces five. Explain the role of javac in inserting the appropriate conversions.

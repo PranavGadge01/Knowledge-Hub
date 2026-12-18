@@ -28,3 +28,10 @@ Tomcat can provide TLS connectors, sessions, configured authentication realms, t
 **Who creates the request objects?** The container supplies HttpServletRequest and HttpServletResponse implementations for the interaction. Your code uses their interfaces. This is the same interface/implementation separation we saw when a JDBC driver supplied a Connection implementation.
 
 **Interview corner:** why no main()? The container already owns execution and calls the servlet through lifecycle and request callbacks. This callback architecture is an early example of inversion of control.
+
+
+### Understand the why and how
+
+A servlet is a Java component whose lifecycle and request handling are managed by a servlet container. The Servlet API supplies contracts, and a container implementation such as Tomcat provides the machinery that receives HTTP requests and invokes servlet code.
+
+A servlet class defines methods, and the container creates instances according to its lifecycle rules. Explain why running the container is what enables a browser to communicate with the servlet and why the servlet can focus on application behavior.

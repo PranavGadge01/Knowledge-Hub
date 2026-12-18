@@ -31,3 +31,10 @@ Tomcat 11 provides Servlet 6.1 and Pages 4.0, but it does not automatically prov
 <JavaAdvancedLab chapter={12} id="el-jstl" />
 
 This EL/JSTL section is a roadmap-required teaching supplement, verified against Jakarta Pages/Expression Language and Jakarta Tags documentation; it is not attributed to the supplied servlet pages.
+
+
+### Understand the why and how
+
+Expression Language evaluates values in a page's context, including scoped attributes and properties. JSTL supplies reusable tag operations such as iteration and conditional output. Output encoding is the separate process of representing values safely in the target output context.
+
+A JSP iterates a collection of students and displays each name. The iteration supplies the current student to the template, and appropriate encoding prevents markup in a name from being interpreted as unintended page structure. Explain who prepares the list and who renders it.

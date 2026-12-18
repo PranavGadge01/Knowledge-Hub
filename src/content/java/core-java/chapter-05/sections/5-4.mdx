@@ -166,3 +166,10 @@ initialized with a constant expression.
 Not every final variable is a compile-time constant.
 
 <JavaCoreLab id="string-identity" />
+
+
+### Understand the why and how
+
+Interning provides a canonical representative for equal string content. String literals and constant string expressions use interned instances. Calling intern returns the representative for that text.
+
+With `String a = "Java"; String b = new String("Java");`, the contents are equal while the instances have distinct identities. After `b = b.intern();`, the reference identifies the canonical instance. Explain why equals remains correct for arbitrary text comparison.

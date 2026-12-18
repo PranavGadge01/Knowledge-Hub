@@ -92,3 +92,12 @@ A long-running application may experience a **warm-up** period. During that peri
 <Diagram id="jit-warmup" />
 
 The sketch is conceptual. Its horizontal axis represents time or repeated execution, and the vertical axis represents performance. In Java backend benchmarks, consider warm-up and steady behavior separately. The curve provides no measured benchmark result.
+
+
+### Understand the why and how
+
+An interpreter repeatedly reads bytecode instructions and performs their operations. A just-in-time compiler translates selected methods or hot code into native machine instructions during execution. The runtime may collect information about repeated calls and frequently taken branches to improve generated code.
+
+Think of a loop that adds numbers thousands of times. A runtime can initially interpret its instructions, then execute compiled machine code after the loop becomes hot. The required Java result stays the same.
+
+Explain why timing the first invocation may differ from timing a warmed-up program and why interpretation and compilation can coexist.

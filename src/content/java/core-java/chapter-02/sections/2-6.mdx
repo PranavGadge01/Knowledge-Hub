@@ -356,3 +356,10 @@ Java30
 ~~~
 
 `+` adds numeric operands and concatenates eligible operands when either operand is a `String`. Without parentheses the additions group left to right. In the first case the numeric sum is computed first. In the second case concatenation starts immediately. In the third case parentheses make `10 + 20` a separate numeric expression.
+
+
+### Understand the why and how
+
+An expression combines operands and operators to produce a value. In `2 + 3 * 4`, multiplication groups first; in `(2 + 3) * 4`, the parentheses make addition group first. Precedence determines grouping, while Java's evaluation rules determine the order in which operands are evaluated.
+
+With `boolean ok = value != 0 && 100 / value > 2;`, Java evaluates the right side only when the left side is true. Explain why the guard can prevent an attempted division by zero.

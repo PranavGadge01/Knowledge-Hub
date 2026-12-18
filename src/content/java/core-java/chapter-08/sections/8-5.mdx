@@ -116,3 +116,10 @@ Use a lambda when additional logic or contextual arguments are needed:
 ~~~
 
 Neither form is universally faster. Choose the clearer representation. Both commonly use the runtime linkage mechanism involving invokedynamic discussed earlier. [LambdaMetafactory (Java SE 17 & JDK 17)]
+
+
+### Understand the why and how
+
+A method reference supplies an existing method as the behavior required by a compatible functional interface. The target type determines which parameters and return value are expected.
+
+`Function<String, Integer> length = String::length;` supplies an instance-method invocation where the given String becomes the receiver. `length.apply("Java")` returns four. Explain which object receives the call and why the method reference alone does not calculate a length.

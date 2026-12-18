@@ -56,3 +56,10 @@ This table is the relational equivalent of the first class. A constraint annotat
 `@Transient` excludes a field/property from persistence. A derived display label might combine a student’s ID and name and should be recalculated rather than stored. This annotation differs from Java’s `transient` keyword, whose serialization meaning was taught in Chapter 6. Both can affect persistence defaults, but their purposes differ. Choose explicit mapping when the intent matters.
 
 **Exercise:** explain why changing `@Table` cannot rename an existing production table by itself when automatic schema mutation is disabled. Mapping tells Hibernate what to expect; migrations change the actual schema.
+
+
+### Understand the why and how
+
+An entity is a class mapped to persistent data and recognized by the persistence provider. Mapping metadata communicates how fields or properties, identifiers and relationships correspond to relational structures. A newly instantiated ordinary Java object becomes managed only through the persistence lifecycle.
+
+Creating Student with new initializes instance state. Passing that instance to a suitable persistence operation allows the provider to associate its identity and changes with persistent state. Explain why an annotation alone does not save the object.

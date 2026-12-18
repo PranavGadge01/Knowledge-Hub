@@ -92,3 +92,10 @@ Even when a collection permits null, consider whether null is meaningful within 
 This selection is a starting point. Also consider memory overhead, concurrency, mutability, ordering requirements and the relative frequency of each operation.
 
 PART VII — PRACTICAL APPLICATION
+
+
+### Understand the why and how
+
+Time complexity expresses how the amount of work grows with input size. It is useful for comparing access by index, membership tests, sorted iteration and insertion behavior. Constants, allocation, data distribution and the actual workload also matter.
+
+A hash map is often a good fit for frequent exact-key lookups, while a tree map supports ordered ranges. Explain which operation dominates a student-record feature before choosing its structure.

@@ -66,3 +66,12 @@ The following tool purposes are documented in the [Java Development Kit 17 Tool 
   <img src="/assets/java/restaurant-kitchen.webp" width="360" height="246" loading="lazy" alt="A restaurant kitchen with preparation counters and equipment, illustrating the difference between preparation and cooking." />
   <figcaption>The restaurant kitchen illustrates the three responsibilities.</figcaption>
 </figure>
+
+
+### Understand the why and how
+
+Start with an empty computer and a Java source file. You need a compiler to translate it, a virtual machine to execute the result, and standard library classes for operations such as printing. A JDK distribution provides the runtime plus development tools. The runtime environment consists of the JVM together with the libraries and support needed to execute Java code.
+
+When javac runs, it produces a class file on disk. When java runs, it creates a new process and starts the virtual machine. The library code called by your program executes inside that process.
+
+Explain why javac and java have separate jobs and what happens if only a compatible runtime is installed.

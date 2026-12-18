@@ -27,3 +27,10 @@ Roll back the active transaction, discard the session, release resources and pro
 Keep a failed operation’s error response separate from the successful redirect path. In particular, do not report registration success before both Account and Student rows have committed. Our register method writes both in one transaction; a failure rolls both back.
 
 **Debugging exercise:** intentionally use an unmigrated training database with schema validation enabled. Identify the first clear error and fix the schema through the migration, rather than disabling validation and letting the first user request fail later.
+
+
+### Understand the why and how
+
+Diagnose ORM failures by locating the stage. Bootstrap can fail because configuration or mappings are invalid. An operation can fail due to entity state, query syntax or constraint errors. Lazy loading can fail when the required persistence context is unavailable.
+
+Reproduce one failure and inspect the exception cause chain and relevant SQL or mapping information. Explain which component detects it and whether a rollback and a new unit of work are required.

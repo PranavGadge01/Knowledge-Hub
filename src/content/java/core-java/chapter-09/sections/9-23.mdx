@@ -78,3 +78,10 @@ A faster implementation is not useful if it loses records or violates business r
 | Problem | Recommended starting point | Use when |
 | --- | --- | --- |
 | Concurrent counter | AtomicInteger or AtomicLong | One independently updated counter needs atomic operations. |
+
+
+### Understand the why and how
+
+Performance and concurrency behavior require observations under representative conditions. Thread dumps can reveal blocked or waiting execution, and controlled tests can explore interleavings. Measuring latency and throughput answers separate questions.
+
+If requests stall, inspect where threads wait and which thread holds a required lock. Explain why a passing single-thread test cannot establish that all concurrent executions preserve the application's invariants.

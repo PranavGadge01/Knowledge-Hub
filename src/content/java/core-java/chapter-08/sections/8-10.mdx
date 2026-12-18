@@ -254,3 +254,10 @@ Avoid using reduce() to repeatedly mutate and return the same shared ArrayList o
 ## Interactive experiment
 
 <JavaNextLab chapter={8} id="reduction" />
+
+
+### Understand the why and how
+
+Terminal operations initiate traversal and produce an outcome, such as a count, an optional result, a collected container or side effects. Reduction combines values using an operation and possibly an identity value.
+
+Sum 2, 3 and 4 with identity zero and addition. Sequentially the accumulator becomes 2, 5 and 9. Explain why an associative combination is important when parallel execution can group values differently.

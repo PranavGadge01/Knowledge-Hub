@@ -245,3 +245,10 @@ class Student {
 This is a valid method declaration, but it is not a constructor because it has the return type `void`.
 
 Creating a Student object does not automatically invoke this method.
+
+
+### Understand the why and how
+
+A constructor establishes the initial state of an instance. The new expression allocates and initializes the object and invokes the selected constructor; the constructor body supplies initialization behavior. It has no return type and is selected through overload resolution.
+
+For `new Student("Neha")`, the argument initializes the constructor parameter and the body can assign it to the object's name field. Explain why the object is already being constructed when the assignment runs and why the new expression yields a reference.

@@ -173,3 +173,10 @@ Actual compiler translation also accounts for initialization, resource scope and
 ## Interactive experiment
 
 <JavaNextLab chapter={6} id="resource-failures" />
+
+
+### Understand the why and how
+
+If both a try body and resource close fail, preserving both exception objects provides more diagnostic information. Try-with-resources generally propagates the body exception and records the close exception as suppressed.
+
+Imagine a read throws IOException and the close also throws IOException. Inspect the primary and suppressed failures rather than losing the original read error. Explain which failure caused the operation to stop first.

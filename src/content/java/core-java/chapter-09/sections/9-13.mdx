@@ -58,3 +58,10 @@ A poison pill alone also does not solve every failure or interruption scenario.
 <JavaNextLab chapter={9} id="bounded-buffer" />
 
 <Download id="reconstructed-concurrency" />
+
+
+### Understand the why and how
+
+The producer-consumer problem separates generating work from processing work. A shared buffer holds tasks temporarily and requires a policy for empty and full states. BlockingQueue combines storage and waiting behavior so callers can coordinate safely.
+
+If a bounded queue is full, a blocking put waits for capacity until its conditions allow progress. A take removes an available item or waits. Explain how capacity limits prevent unrestricted growth when producers outpace consumers.

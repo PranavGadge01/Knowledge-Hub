@@ -118,3 +118,10 @@ The accurate explanation is that a loaded class requires runtime class informati
 Java does not generally duplicate an entire method's implementation separately for every object.
 
 Therefore, creating 100 Student objects does not normally create 100 independent copies of the `study()` method's code.
+
+
+### Understand the why and how
+
+The class Student describes the fields and methods for student instances. Evaluating `Student first = new Student();` requests an instance, initializes it and stores the resulting reference in first. A second new expression creates a distinct instance.
+
+When calling `first.study()`, the receiver is the first object, so an instance method can read or change its fields. Explain why declaring `Student second;` alone creates neither a Student object nor an initialized local reference.

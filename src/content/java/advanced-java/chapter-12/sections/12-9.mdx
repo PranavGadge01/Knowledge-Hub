@@ -68,3 +68,10 @@ The project is separate from the Knowledge Hub runtime. Set `STUDENT_DB_URL`, `S
 [Download the complete Servlet/JSP MVC Student Management project](/assets/java/advanced-java/chapter-12/student-mvc.zip)
 
 The ZIP contains every Java source, JSP view, configuration, schema, migration, Maven build and verification test. Start with the included README. This is a supplement built from the chapter’s concepts rather than an original PDF code listing.
+
+
+### Understand the why and how
+
+MVC separates request handling, application model and presentation. The controller obtains and validates input, invokes service behavior, prepares model attributes and chooses a view or response. A JSP can render the prepared model.
+
+For a valid create-student request, the service saves the student and the controller redirects or forwards according to the intended flow. Explain which object holds request data and why persistence logic belongs outside the JSP template.

@@ -140,3 +140,10 @@ class Outer {
 ~~~
 
 Every Nested object can have its own instance state.
+
+
+### Understand the why and how
+
+Nested classes organize types inside another class's declaration. A static nested class has no implicit enclosing instance. An inner class instance associated with an enclosing instance can access that instance's members under Java's rules.
+
+Compare creating `new Outer.Nested()` with `outer.new Inner()`. The second requires an enclosing receiver. Explain which object references the code needs and why nesting can express a relationship between types.

@@ -123,3 +123,10 @@ Select a terminal operation, then use Next step to follow the current Java line,
 <JavaNextLab chapter={8} id="stream-execution" />
 
 The trace is a predefined sequential teaching model. Actual implementation optimizations and parallel evaluation can change internal execution. No arbitrary Java runs in the browser.
+
+
+### Understand the why and how
+
+Laziness means intermediate stream operations describe work whose execution is usually postponed until a terminal operation runs. A pipeline may process an element through several stages before advancing to another, and short-circuit operations can stop early.
+
+For filter followed by findFirst, once a matching element is found, later elements may be skipped. Explain why adding a print inside a predicate is a poor way to rely on all elements being visited.

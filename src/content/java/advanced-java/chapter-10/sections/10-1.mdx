@@ -38,3 +38,10 @@ JDBC does not store the data. MySQL does not create Java Student objects. Our Ja
 Persistence means that data can remain available after the current program execution ends. A committed database change is durable under the database's configured durability guarantees. A change sitting only in an uncommitted transaction is not yet the same as a committed database value.
 
 **Remember:** an ArrayList is a data structure inside one JVM process; a database is a separate persistence service that can coordinate durable shared records.
+
+
+### Understand the why and how
+
+A Java object is state in the running process. A database row is state managed by a separate persistence service. A driver and database protocol connect a Java application to that service.
+
+Creating a Student with new only creates the object. Inserting its field values and committing through a database connection creates durable database state under the database's guarantees. Explain why restarting the Java process removes its heap while committed rows can remain.

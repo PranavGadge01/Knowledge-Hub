@@ -118,3 +118,10 @@ Infinity NaN
 Unlike integer division by zero, floating-point division by zero follows IEEE 754 floating- point rules and does not ordinarily throw ArithmeticException.
 
 This is an important interview distinction.
+
+
+### Understand the why and how
+
+An exception is an object describing an abnormal condition encountered during execution. Without an exception mechanism, a failing method would have to return ordinary values and failure signals through the same channel or rely on external flags. Exceptions separate the normal return path from failure handling.
+
+If a method cannot open a file, it can throw an IOException. Execution transfers toward a compatible handler along the active call chain. Explain why statements after the failing operation may be skipped.

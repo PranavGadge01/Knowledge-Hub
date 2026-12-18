@@ -314,3 +314,10 @@ Remember that a record can still contain a reference to a mutable object. Record
 ## Interactive experiment
 
 <JavaNextLab chapter={7} id="mutable-key" />
+
+
+### Understand the why and how
+
+The equals contract identifies logical equality. Compatibility requires objects that are equal to return equal hash codes. Different objects can still have equal hash codes, requiring an equality check to resolve the collision.
+
+If a Student key's mutable ID determines equality and hashing, changing that ID after insertion may make lookup unreliable. Explain why stable key equality information matters while a key is in a HashMap.

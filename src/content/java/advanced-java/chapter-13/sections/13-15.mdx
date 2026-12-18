@@ -30,3 +30,10 @@ An entity’s `equals`/`hashCode` design needs care. A generated ID changes from
 ### One transaction per business decision
 
 Enrollment should check the course, student and available seats and write the enrollment within one appropriate transaction, protected by constraints/locking. Checking availability in one transaction and inserting in another creates a race. Every additional pool connection or request thread can increase concurrency; it does not fix an invalid transaction boundary.
+
+
+### Understand the why and how
+
+Concurrency control protects persistent updates when multiple transactions access related rows. Optimistic locking typically uses version information to detect conflicting changes. Pessimistic locking requests database locks under its transaction and locking rules. A Hibernate session should be confined according to its thread-safety contract.
+
+Two transactions read the same student version and attempt changes. One commits first, and the stale update can fail its version check. Explain why a retry requires renewed state and business-level decision making.

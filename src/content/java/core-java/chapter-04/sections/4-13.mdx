@@ -234,3 +234,10 @@ Heap used
 Illustrative data: the post-collection baseline continues rising.
 
 A rising post-GC live set under a stable workload is a useful warning sign, but not proof of a leak. Legitimate cache warming, additional application data or changes in workload may also increase memory usage.
+
+
+### Understand the why and how
+
+A leak in Java can happen when an object is still reachable but the application no longer needs it. Automatic garbage collection cannot infer that business-level fact.
+
+A static list accumulating every request retains those objects through a live reference path. Removing completed entries or bounding the list changes that graph. Explain how the growing reachable set differs from genuinely unreachable garbage.

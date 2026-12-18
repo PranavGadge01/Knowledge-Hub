@@ -141,3 +141,10 @@ int number = (int) input; // Invalid
 Invalid numeric input, for example `Integer.parseInt("abc")`, throws `NumberFormatException`. `Boolean.parseBoolean` instead returns `true` for a case-insensitive match of `"true"` and returns `false` otherwise, including for `null`. [Java 17 Integer.parseInt](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html#parseInt(java.lang.String)) · [Java 17 Boolean.parseBoolean](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Boolean.html#parseBoolean(java.lang.String))
 
 In Spring MVC, a query parameter arrives as text. The framework's conversion mechanisms can bind the supplied text to a typed Java parameter.
+
+
+### Understand the why and how
+
+A conversion changes how a value is represented or the type through which a reference is viewed. A widening primitive conversion often permits a larger value range automatically, while narrowing can lose bits or precision. `int n = (int) 4.9;` produces 4 because conversion to int truncates toward zero.
+
+In reference casting, the referenced object stays the same. The runtime can check whether that object is compatible with the requested type. Explain why a cast cannot transform a String object into an Integer.

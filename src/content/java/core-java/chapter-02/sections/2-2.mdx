@@ -229,3 +229,10 @@ public class ScopeDemo {
 <Download id="scope-demo" />
 
 Scope and shadowing matter when constructor parameters and instance fields share names, as they often do in classes using dependency injection in Spring. The [Handbook Guide](/library/java/handbook-guide) includes a dependency injection example.
+
+
+### Understand the why and how
+
+Variables let us give values names. Scope controls where the name can be used, while lifetime concerns the period during which its storage or referenced object exists. A local variable is available in its declaring scope and must be definitely assigned before it is read.
+
+Suppose `int marks = 50;` is declared inside a method, and a nested block declares `int bonus = 5;`. Code in the block can access marks and bonus; outside that block only marks remains accessible. If a local holds an object reference, the runtime may keep the object alive through another reachable reference. Explain why leaving a block and garbage collecting an object are separate events.

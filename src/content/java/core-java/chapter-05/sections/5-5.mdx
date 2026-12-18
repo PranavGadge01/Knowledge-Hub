@@ -181,3 +181,10 @@ Equal Strings have equal hash codes. Unequal Strings can still produce the same 
 For example, `"FB"` and `"Ea"` both produce 2236.
 
 This is important when we study HashMap in Chapter 7.
+
+
+### Understand the why and how
+
+Two references can identify the same object, or different objects containing the same sequence of characters. The `==` expression compares reference identity. String.equals checks text equality, and compareTo orders strings lexicographically by their UTF-16 code units.
+
+Compare a literal with a String created from the same literal using new. Predict the boolean results of identity and content comparisons, then explain why a numeric comparison result from compareTo has a different purpose.

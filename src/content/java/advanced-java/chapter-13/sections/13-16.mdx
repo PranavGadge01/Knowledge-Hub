@@ -51,3 +51,10 @@ Automated persistence tests use a disposable H2 database, so the project can ver
 ### Read the files in order
 
 Start with an entity and its table, then `HibernateStore` and its transaction helper. Follow one controller call to `StudentService`, store query, row DTO and JSP. Finally inspect factory startup and shutdown. You can explain the entire request without beginning Spring or Volume 03.
+
+
+### Understand the why and how
+
+Trace a student operation using Hibernate from creation of an application request and opening the unit of work to an entity lookup or mutation, flush, commit and resource closure. Identify the Java object, its persistent ID, the associated session and the database row.
+
+Compare the trace to the earlier JDBC project. Explain which mapping and statement-generation steps Hibernate handles, and which validation and transaction decisions the service must still make.

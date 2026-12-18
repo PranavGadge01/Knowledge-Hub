@@ -250,3 +250,10 @@ Jav
 ~~~
 
 Your code is preserved because understanding its actual behavior matters more than changing its names.
+
+
+### Understand the why and how
+
+A member inner class is associated with a particular enclosing object. Its methods can use members of that enclosing instance. The relationship is especially useful when the inner behavior depends on the surrounding object's state.
+
+Create two Outer instances with different names and one Inner from each. Calling an inner method that reads the outer name reads the corresponding enclosing object, not a global value. Explain the hidden relationship each instance needs.

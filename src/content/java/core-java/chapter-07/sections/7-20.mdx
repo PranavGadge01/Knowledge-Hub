@@ -114,3 +114,10 @@ It is intended for specialized identity-based algorithms, such as tracking objec
 Do not replace ordinary HashMap with IdentityHashMap unless object identity is explicitly the required comparison policy.
 
 PART VI — ADVANCED COLLECTIONS
+
+
+### Understand the why and how
+
+Specialized maps are useful when their key representation or lifecycle matches the problem. EnumMap uses enum keys, IdentityHashMap compares reference identity, and WeakHashMap has weak-key behavior. Each has distinct contracts.
+
+Two separate equal String instances can be distinct keys in IdentityHashMap. Explain why choosing that map changes the meaning of equality instead of only changing speed.

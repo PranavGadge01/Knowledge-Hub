@@ -284,3 +284,10 @@ Field access is determined using the compile-time type of the qualifying express
 | Selection | Compile-time overload resolution | Runtime implementation dispatch | Compile-time selection |
 | Return type | May differ if signatures differ | Must be compatible | Must be compatible |
 | Static methods | Supported | Not supported | Supported |
+
+
+### Understand the why and how
+
+Overriding changes an inherited instance method's implementation for a subclass. When a virtual method is called through a superclass reference, dispatch uses the receiver's runtime class. A static method can instead be hidden by another static method and is selected using compile-time qualification.
+
+If `Animal a = new Dog();`, `a.sound()` can invoke Dog's override. Explain why the result differs from a hidden static method selected through the Animal type.

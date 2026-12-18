@@ -440,3 +440,10 @@ A production implementation would need additional state-management guarantees ac
 ## Interactive experiment
 
 <JavaNextLab chapter={7} id="print-job-manager" />
+
+
+### Understand the why and how
+
+Trace a submitted print job from its object creation to queue insertion, selection and removal. Identify where unique IDs are tracked, how priority or FIFO policy selects the next job, and how the running state changes.
+
+Submit two equal-priority jobs and explain the expected ordering according to the project's comparator. Identify the structure that enforces each decision.

@@ -109,3 +109,10 @@ catch (SQLException failure) {
 ~~~
 
 This diagnostic fragment assumes a configured java.util.logging.Logger. An application log can record sanitized technical details; the UI should translate them to an actionable message. A duplicate email is different from an unreachable server. Do not log credentials or blindly expose the driver's full message, because it may include SQL or submitted values. In a transaction, try rollback, keep the original exception if rollback also fails, and stop using a connection whose state is uncertain. The complete EnrollmentService preserves rollback/reset failures as suppressed exceptions.
+
+
+### Understand the why and how
+
+A transaction groups related database operations so their effects can be committed together or rolled back on failure. ACID identifies atomicity, consistency, isolation and durability properties, with the database's specific guarantees depending on configuration.
+
+During a transfer, update the two balances in the same transaction. If the second operation fails before commit, roll back the transaction to avoid committing only the first half. Explain which component enforces the transaction boundary.

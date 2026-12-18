@@ -177,3 +177,10 @@ Some languages define rules to resolve such cases. Java instead restricts ordina
 However, it allows multiple interface inheritance, with specific rules for resolving default-method conflicts.
 
 We will explore those rules in Section 3.18.
+
+
+### Understand the why and how
+
+Inheritance lets a subclass reuse accessible behavior and participate in the superclass type's contract. When `Dog` extends Animal, constructing a Dog creates one object whose initialization includes Animal's instance state. Java can treat its reference as an Animal where that type is expected.
+
+Consider Animal declaring eat and Dog inheriting it. The call `dog.eat()` uses the available inherited method on the Dog receiver. Explain how a subclass relationship differs from one object merely holding a reference to another.

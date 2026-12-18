@@ -412,3 +412,10 @@ What will be printed?
 Java's runtime dispatch remains active during construction. A subclass's fields may not yet have completed initialization when its overriding method is invoked. [Chapter 12. Execution](https://docs.oracle.com/javase/specs/jls/se17/html/jls-12.html)
 
 Best practice: Avoid calling overridable instance methods from constructors. Prefer private or final helper methods, or perform such operations after object construction.
+
+
+### Understand the why and how
+
+Abstraction exposes operations that callers need and allows concrete implementation details to vary. An abstract class can declare abstract methods without bodies and also supply state, constructors and concrete methods.
+
+A Shape class can require area(), while Circle and Rectangle implement their own calculation. A call through a Shape reference uses the concrete receiver. Explain why constructing an abstract Shape directly is disallowed while constructing Circle can run Shape's constructor.

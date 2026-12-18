@@ -46,3 +46,10 @@ int changed = session.createMutationQuery(
 Bulk DML changes matching database rows directly; it does not walk every managed object, invoke normal per-entity cascading, or automatically refresh the context’s old field values. Flush pending changes first as appropriate, then clear or refresh affected managed data. Bulk version handling is also different from ordinary `@Version` updates. Use an explicit transaction and understand affected-row counts.
 
 **Exercise:** compare a paged student list, an aggregate count and a department fetch join. Explain both the result type and the SQL row volume before optimizing.
+
+
+### Understand the why and how
+
+HQL and JPQL query entity types and mapped attributes. Hibernate translates supported queries to SQL appropriate for the relational database. Native SQL refers directly to database structures.
+
+A query selecting Student by its name refers to the entity's mapped property in an object query, while SQL filters the actual column. Explain where the ORM performs translation and why bound parameters remain important.

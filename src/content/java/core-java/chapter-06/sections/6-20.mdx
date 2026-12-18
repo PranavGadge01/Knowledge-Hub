@@ -198,3 +198,10 @@ StandardCharsets.UTF_8
 On the Java 17 baseline, the default charset can depend on the platform and environment. Starting with Java 18, UTF-8 became the default for most standard Java APIs, with certain exceptions and compatibility options. Explicit encoding is still useful because it documents the data format.
 
 For strict validation of malformed byte sequences, a CharsetDecoder configured with CodingErrorAction.REPORT can be used. Some simpler reader constructors may replace malformed input instead of rejecting it.
+
+
+### Understand the why and how
+
+Bytes in a file need an encoding to be interpreted as text. A Reader produces characters, while an InputStream supplies bytes. An InputStreamReader performs decoding from bytes to characters with a charset.
+
+Reading UTF-8 bytes using an incompatible charset can produce different characters or decoding errors. Explain why a text file is still stored as bytes and why the encoding must be agreed when writing and reading it.

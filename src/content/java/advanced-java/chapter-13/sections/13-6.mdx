@@ -36,3 +36,10 @@ Do not keep a transaction open while the user thinks, fills a form or moves to t
 Try this sequence: create A → begin → persist → modify → flush. Inspect the SQL and transaction-visible row. The committed row is still absent. Roll back and see that SQL history remains as evidence while committed storage remains unchanged. The Java object may still contain “Updated”; database rollback does not rewind arbitrary Java fields.
 
 **Connection to Chapter 10:** auto-commit, isolation, deadlocks and connection limits remain relevant. Hibernate does not make a long-running transaction inexpensive or protect an unbounded connection pool.
+
+
+### Understand the why and how
+
+A Session represents a persistence context and operations on managed entities. A transaction establishes a database unit of work. The session cooperates with transaction and connection management to execute database actions.
+
+Open a session, begin a transaction, perform a change, commit or roll back, and close resources according to ownership rules. Explain which object tracks managed entity state and which component determines database durability.

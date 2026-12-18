@@ -101,3 +101,10 @@ This distinction becomes extremely important when implementing immutable classes
 | An immutable value that owns its data | Its design prevents changes to observable state after construction | Other references can point to new values |
 
 An immutable class protects mutable inputs and outputs with measures such as defensive copying. A `final` reference alone does not make shared changes to the referenced object thread-safe.
+
+
+### Understand the why and how
+
+`final` restricts a particular kind of change. A final variable can be assigned once, a final method cannot be overridden, and a final class cannot be subclassed. For a reference variable, the stored reference is fixed after assignment.
+
+A declaration such as `final List<String> names = new ArrayList<>();` prevents reassignment of names, while its list can still accept elements. Explain what remains fixed and what can change.

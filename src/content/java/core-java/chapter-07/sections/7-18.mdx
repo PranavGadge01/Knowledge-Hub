@@ -82,3 +82,10 @@ NavigableMap<Integer, List<String>> products = new TreeMap<>();
 | Null values | Yes | Yes | Yes |
 | Range queries | No | No | Yes |
 | Thread-safe? | No | No | No |
+
+
+### Understand the why and how
+
+TreeMap orders key mappings using natural comparison or a supplied comparator. Searching chooses branches based on how a key compares with each visited node. A balanced tree maintains efficient height under ordinary operations.
+
+Keys 10, 30 and 20 iterate in sorted order. Looking up a range can use its ordering. Explain why a comparator returning zero identifies one mapping even when two key references differ.

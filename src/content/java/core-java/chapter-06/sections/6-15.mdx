@@ -113,3 +113,10 @@ java.io.InputStream and java.io.OutputStream deal with data transfer.
 java.util.stream.Stream&lt;T&gt; deals with processing sequences of elements using functional-style operations.
 
 They are different abstractions. We will study the Stream API in Chapter 8.
+
+
+### Understand the why and how
+
+A file is persistent external storage identified through the operating system's filesystem. A stream is a way for Java code to move a sequence of bytes or characters between the program and a source or destination.
+
+Opening a file stream obtains access to the file through the OS. Read operations return portions of its content, and closing releases resources. Explain why creating a File or Path value is different from opening a stream.

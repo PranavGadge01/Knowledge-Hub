@@ -59,3 +59,10 @@ The original screenshot hard-codes the URL, user name and password in a public c
 The database user should have only the permissions needed by the application. For local development, create a database-specific user rather than reusing an administrator account. Store a real secret in the environment or your deployment platform's secret manager; do not place it in a browser lab or a checked-in sample file.
 
 Official references: [Java 17 java.sql API](https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/package-summary.html), [DriverManager](https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/DriverManager.html), and [MySQL Connector/J Developer Guide](https://dev.mysql.com/doc/connector-j/en/).
+
+
+### Understand the why and how
+
+JDBC defines Java interfaces that applications use for database connections, commands and results. A JDBC driver implements the required behavior for a database and handles communication. The database server executes the requested SQL.
+
+When DriverManager obtains a connection for a JDBC URL, a compatible driver supplies a connection object. Calling its methods ultimately sends requests through the driver's communication path. Explain the responsibilities of application, driver and database.

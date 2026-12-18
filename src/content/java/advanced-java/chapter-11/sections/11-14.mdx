@@ -19,3 +19,10 @@ In the synchronous model used here, a request keeps its processing thread until 
 An HTTP/2 connection can carry several streams (separate request/response exchanges); “one browser connection equals one servlet thread forever” is incorrect. Asynchronous Servlet APIs can let a processing thread handle other work while a request waits for a result. They add rules about when the request and response are still usable, so we leave them as an advanced topic.
 
 **Practical connection:** a busy printing shop has limited service counters and printers. Adding more people to the queue does not create more printer capacity. Similarly, increasing Tomcat workers without considering the JDBC pool and database can increase waiting instead of throughput.
+
+
+### Understand the why and how
+
+A container is the infrastructure that accepts connections, manages application mappings and invokes handlers using its execution model. Tomcat resolves the relevant web context and servlet mapping, then runs handling code through an available request execution path. Filters may participate before the servlet.
+
+Trace a GET through the connector, mapping, filter chain, servlet and response output. Explain which component understands the network protocol and which component applies the business logic.

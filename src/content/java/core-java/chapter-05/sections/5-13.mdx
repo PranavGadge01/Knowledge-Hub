@@ -181,3 +181,10 @@ Integer a = new Integer(100);
 ~~~
 
 Wrapper constructors such as Integer(int) are deprecated for removal in Java 17. Integer is also a value-based class; application logic should not depend on its identity or use it as a synchronization lock. \[Integer (Java SE 17 & JDK 17)\]
+
+
+### Understand the why and how
+
+Each primitive type has a corresponding wrapper class, such as Double for double and Boolean for boolean. Static conversion methods help parse and create wrapper values, while instance methods extract primitive representations.
+
+Compare `Double.parseDouble("2.5")`, which returns a double, and `Double.valueOf("2.5")`, which returns a Double reference. Explain why Character and char do not provide a universal representation of an entire Unicode code point.

@@ -127,3 +127,10 @@ Now the two Student objects contain separate marks arrays.
 | `b = a` | Copy fields directly | Copy mutable objects recursively as required |
 
 Cloning a multidimensional array only clones the outer array unless its inner arrays are also copied. In real applications, define which objects should remain shared and which must be copied. A deep copy is not always desirable, particularly when objects represent shared database entities.
+
+
+### Understand the why and how
+
+Copying means deciding whether a new object should share or duplicate nested state. A shallow copy creates a distinct outer object but can retain references to the same inner objects. A deeper copy duplicates the mutable inner state the application intends to isolate.
+
+If two Student objects share one Address, mutating the Address through either student is visible through the other. A copy constructor can explicitly create a new Address. Explain what is copied, what is shared and how that affects later changes.

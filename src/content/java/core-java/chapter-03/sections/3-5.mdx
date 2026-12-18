@@ -124,3 +124,10 @@ static void show() {
     // Compilation error
 }
 ~~~
+
+
+### Understand the why and how
+
+`this` is the reference to the receiver of an instance method or the object being initialized by a constructor. In a constructor parameter named `name`, the expression `this.name = name;` distinguishes the receiver's field from the local parameter.
+
+If two Student instances call the same method, each invocation has its own receiver. A static method has no implicit receiver. Explain which student's field is affected in a call to `first.setName("Neha")`.

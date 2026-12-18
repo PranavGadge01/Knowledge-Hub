@@ -185,3 +185,10 @@ Files.walk() traverses a tree, including descendants.
 Both return streams that hold filesystem resources and should be closed.
 
 The traversal order should not be assumed to be alphabetical unless explicitly sorted.
+
+
+### Understand the why and how
+
+File operations can affect directory entries, metadata and data in external storage. A move, copy and delete express different filesystem actions, and each may fail for reasons such as permissions or an existing destination.
+
+Trace copying a file to another path. Java passes the requested operation to the filesystem implementation, which creates or updates the destination according to options. Explain why checking a path before altering it cannot guarantee another process will leave it unchanged.

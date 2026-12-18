@@ -346,3 +346,10 @@ Actual technical verification
 Focused concurrency checks were executed using OpenJDK 21.0.12.1.
 
 Java 17-compatible examples were compiled using javac --release 17 . 03/12/2026, 19:26:02 · gpt-6-2-thinking
+
+
+### Understand the why and how
+
+Define the invariants before implementing a concurrent assignment, such as one completion per job and a bounded queue. Test the normal case, simultaneous operations, empty or full states and interruption or shutdown.
+
+Explain which task owns each mutable value and where the coordination boundary is. A correct result under one execution order must be supported by the design's guarantees.

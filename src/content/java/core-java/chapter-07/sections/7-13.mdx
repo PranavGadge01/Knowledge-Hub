@@ -253,3 +253,10 @@ PART V — MAP INTERFACE
 ## Interactive experiment
 
 <JavaNextLab chapter={7} id="priority-heap" />
+
+
+### Understand the why and how
+
+A priority queue maintains enough heap ordering for its next element to be found efficiently. In a min-heap, each parent compares no greater than its children. Insertion may sift a value upward, and removing the root may move another value into its position and sift downward.
+
+Offer priorities 5, 2 and 4. The head is 2. Explain why the internal array need not be fully sorted for the smallest element to be available.

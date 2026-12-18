@@ -27,3 +27,10 @@ Set database configuration in the environment, run the schema on an isolated lea
 Direct output.println HTML makes the HTTP boundary visible. As a page grows, Java code becomes cluttered with quotes, concatenation, tags and conditional fragments. Presentation changes require editing Java. Mixing SQL into those strings would compound the problem. Chapter 12 moves the view into JSP while retaining servlet coordination and the existing service/DAO. This is the next response to a concrete maintenance problem.
 
 The source ProductServlet’s product/name/price snippets remain useful method examples; they are not a separate replacement project. We keep one Student Management System so each new technology solves a problem in the same application.
+
+
+### Understand the why and how
+
+Trace the complete student-management request. The browser sends input, the controller validates request data, the service applies business rules, the DAO communicates with persistence, and the controller returns a response.
+
+Then follow an invalid ID or database failure. Explain who detects the problem, which work is skipped, which resources get closed, and what the client receives.

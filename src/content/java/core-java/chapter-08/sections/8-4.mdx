@@ -198,3 +198,10 @@ Welcome
 #### Interactive experiment
 
 <JavaNextLab chapter={8} id="predicate-lab" />
+
+
+### Understand the why and how
+
+Built-in functional interfaces encode common shapes of behavior. A Predicate accepts input and returns boolean. A Function maps input to output. A Consumer accepts input and returns no value. A Supplier returns output without a parameter.
+
+A stream filter needs a Predicate because it must decide membership, map needs a Function because it transforms values, and forEach can accept a Consumer to perform an action. Explain how the method signature expresses the operation's requirements.

@@ -761,3 +761,10 @@ BasePayment provides common validation.
 UPIPayment provides the specialized implementation.
 
 This combination is common in framework and library design.
+
+
+### Understand the why and how
+
+An interface defines a type contract. A class can implement that contract and provide instance-method behavior. A client depends on the interface so several concrete classes can be exchanged without changing the client's call.
+
+A Printer interface with a print method could be implemented by FilePrinter or ConsolePrinter. The client holds a Printer reference, the receiver is an instance of a concrete class, and dynamic dispatch selects its implementation. Explain why the interface itself cannot supply an ordinary instance to new.

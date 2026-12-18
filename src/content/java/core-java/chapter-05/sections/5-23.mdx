@@ -292,3 +292,10 @@ The compiler cannot assume that every existing element is an Integer.
 | Add Integer | No | No | Yes | Yes |
 | Add Double | No | No | No | Yes |
 | Add null, type- wise | Yes | Yes | Yes | Yes |
+
+
+### Understand the why and how
+
+A wildcard describes a family of possible type arguments. An upper bound offers a safe type for reading values. A lower bound offers a safe type for writing compatible values.
+
+A method accepting `List<? extends Number>` can read a Number from several different numeric lists but cannot safely add an arbitrary Integer. With `List<? super Integer>`, it can add Integer and reads only Object without further information. Explain which unknown type prevents other actions.

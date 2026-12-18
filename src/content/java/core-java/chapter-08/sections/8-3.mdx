@@ -103,3 +103,10 @@ Read each row as an input-to-output contract. The first nine interfaces are in <
 <code>Runnable</code> is in <code>java.lang</code> and has existed since Java 1.0. <code>Callable</code> is in <code>java.util.concurrent</code> and has existed since Java 5. Both predate lambdas and can serve as compatible lambda targets from Java 8 onward. <code>Runnable.run()</code> has no return value; <code>Callable.call()</code> returns a value and may throw a checked exception. See the Java SE 17 API references for <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Runnable.html">Runnable</a> and <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/Callable.html">Callable</a>.
 
 The [java.util.function package reference](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/package-summary.html) describes the Java 8 functional-interface families. Section 8.4 explores their behavior and composition in detail.
+
+
+### Understand the why and how
+
+A functional interface defines one abstract operation that a lambda can implement. Default and static methods can provide additional behavior without introducing another required abstract operation.
+
+A Runnable specifies a no-result run operation. `Runnable task = () -> System.out.println("Hi");` supplies behavior compatible with it. Calling task.run invokes it in the calling thread. Explain why creating a Runnable does not automatically launch a new thread.

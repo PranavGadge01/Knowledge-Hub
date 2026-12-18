@@ -38,3 +38,10 @@ For HTTP/1.1 and commonly HTTP/2, the browser establishes or reuses a TCP connec
 Spaces, ampersands and non-ASCII text need proper encoding in query/form values. The value Asha & Ben must not accidentally introduce a second parameter. In browser JavaScript, URL and URLSearchParams help build a URL safely. In Java, use an appropriate URI/URL construction library or form encoding for individual values. Percent encoding is not encryption and does not validate the value.
 
 **What happens if the server is not listening?** The browser may report connection refused or a timeout before any servlet or HTTP status code exists. A network failure and a 404 response are different: 404 means an HTTP server responded.
+
+
+### Understand the why and how
+
+A URL identifies how and where a resource can be requested. The scheme indicates the protocol family, the host identifies the destination and the path identifies an application resource. DNS can resolve a host name to addresses usable for networking.
+
+When a browser visits a URL, it establishes or reuses a connection, protects it with TLS for HTTPS, and sends a request to the selected destination. The receiving server handles the request. Explain why the URL path becomes meaningful to the application only after network delivery.

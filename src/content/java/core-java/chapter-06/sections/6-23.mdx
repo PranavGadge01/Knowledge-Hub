@@ -305,3 +305,10 @@ Java's official documentation emphasizes the risks of untrusted deserialization 
 ## Interactive experiment
 
 <JavaNextLab chapter={6} id="serialization-fields" />
+
+
+### Understand the why and how
+
+Serialization represents selected object state in a transferable format. Java's object serialization mechanism can traverse reachable serializable state and preserve relationships among serialized objects. Deserialization reconstructs object graphs under its protocol and has security risks for untrusted data.
+
+If two fields refer to one serialized object, the stream can preserve that alias relationship. Explain why a transient field is omitted from default serialization and why arbitrary external input should not be accepted as serialized Java objects.

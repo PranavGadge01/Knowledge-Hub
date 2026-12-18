@@ -79,3 +79,10 @@ Large offsets still make the database skip earlier results and concurrent insert
 ### JDBC tradeoffs
 
 JDBC is explicit and gives us direct control over SQL, parameters, results and transaction boundaries. It also means we write row mapping, repetitive CRUD statements and relationship queries ourselves. Later, Hibernate can reduce some object-to-row mapping work, but it still uses JDBC underneath and does not remove the need to understand SQL, indexes, transactions, connection limits or query behavior.
+
+
+### Understand the why and how
+
+Batching groups repeated commands to reduce per-command overhead. A connection pool manages a reusable set of connections so requests need not always establish physical connections. A DAO organizes database access behind application operations.
+
+In a student DAO, borrow a connection, bind values, execute SQL and return resources according to the pool contract. Explain why closing a pooled logical connection usually returns it to the pool and why the DAO should respect transaction ownership.

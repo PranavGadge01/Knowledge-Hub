@@ -257,3 +257,10 @@ That is not a reliable general rule.
 The Java language defines static fields as class-associated storage. The JVM implementation determines its physical representation. In modern HotSpot implementations, static field values are associated with class mirror objects on the heap, while substantial class metadata is stored in Metaspace.
 
 Remember the ownership distinction rather than memorizing an oversimplified physical memory address.
+
+
+### Understand the why and how
+
+A static member belongs to the class rather than to a receiver. This suits shared information, such as a counter recording how many students were constructed. An instance field belongs to each object.
+
+Calling `Student.getCount()` can read the static total without a Student receiver. Increasing the total inside the constructor changes one class-level value each time a Student is created. Explain why two Student objects can have different names while observing the same static count.

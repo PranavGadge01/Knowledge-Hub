@@ -199,3 +199,10 @@ try (InputStream input = Files.newInputStream(source);
 ```
 
 The manual buffer loop remains valuable because it demonstrates how streaming transfer works and allows custom progress reporting, hashing or validation.
+
+
+### Understand the why and how
+
+InputStream reads bytes, and OutputStream writes bytes. A single-byte read returns an int so it can supply all byte values 0–255 and a separate -1 end marker. A bulk read can return fewer bytes than requested.
+
+If a read with a ten-byte buffer returns three, process only those three positions. Explain why treating the rest of the buffer as data can corrupt the result.

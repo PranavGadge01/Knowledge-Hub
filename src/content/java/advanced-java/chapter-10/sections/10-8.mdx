@@ -62,3 +62,10 @@ For the menu option “Enroll student”, EnrollmentService disables auto-commit
 The original example hard-codes an employees INSERT and a query. This project uses the same JDBC path but adds the missing schema, Student domain model, all four CRUD actions, name search, department and course reads, enrollment, generated keys, SQL parameters, validation, transaction handling, resource cleanup, connection pooling and an explicit error boundary. The source's useful flow remains visible in sections 10.3–10.5.
 
 After reading the code, run the project once with an invalid department ID, duplicate email and unknown student ID. Observe which errors the Java service catches and which rule the database enforces. Then compare the JDBC path with Chapter 13's future Hibernate version.
+
+
+### Understand the why and how
+
+Follow a create-student operation through validation, constructing a Student object, binding SQL parameters, database execution, transaction completion and any returned identifier. Then trace a read back into a new Java object.
+
+Deliberately try invalid input or a duplicate key in the project's supported environment. Explain which layer detects each condition, where the exception is translated and how the transaction ends.

@@ -180,3 +180,10 @@ new Printer(100);
 ~~~
 
 The class Printer is not generic, but its constructor is.
+
+
+### Understand the why and how
+
+A generic method declares its own type parameters. The compiler may infer them from arguments and the expected return type.
+
+For `<T> T identity(T value)`, calling identity("Hi") can infer String and the return can be assigned to a String variable. The method simply returns the supplied object reference. Explain how the type parameter lets the caller retain useful type information.

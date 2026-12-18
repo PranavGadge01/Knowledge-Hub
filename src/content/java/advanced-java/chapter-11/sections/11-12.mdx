@@ -36,3 +36,10 @@ An ObjectMapper configured once and not reconfigured during requests can be reus
 The source WelcomeServlet gets a username from an HttpSession and prints the current server time. The complete source example supplies a fallback for an absent username, does not create a session just to display a public greeting, and escapes HTML. Its John/Sarah output demonstrates personalization; exact sample timestamps are illustrations rather than runtime observations.
 
 **Remember this:** setting Content-Type to application/json does not convert invalid text into valid JSON. Sending HTML with a JSON label creates a client-side interpretation problem.
+
+
+### Understand the why and how
+
+A response consists of status, headers and body. The servlet can select content type and character encoding before writing content through the appropriate writer or output stream. A JSON serializer converts application data into valid JSON representation.
+
+When responding with a student's name as HTML, apply context-appropriate output encoding. When returning JSON, let a suitable serializer represent the field. Explain why changing the response header alone does not change the format of text already written.

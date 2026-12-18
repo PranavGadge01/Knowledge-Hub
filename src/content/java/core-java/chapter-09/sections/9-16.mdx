@@ -85,3 +85,10 @@ For our Java 17 baseline, use explicit shutdown and lifecycle management. Execut
 [ExecutorService (Java SE 17 &amp; JDK 17); Executor (Java SE 17 &amp; JDK 17)]
 
 <Download id="reconstructed-concurrency" />
+
+
+### Understand the why and how
+
+An executor separates task submission from the mechanism that executes tasks. The caller supplies a Runnable or Callable and the executor decides how work is scheduled according to its configuration.
+
+Submit a task to a single-thread executor. The submission returns while the worker can later execute it. Explain which object represents the task, which object manages the worker and why shutdown belongs to the executor owner.

@@ -74,3 +74,10 @@ Formerly known as J2ME, Java ME was designed for embedded systems, older mobile 
 Spring Framework is an application framework built on Java. It provides infrastructure such as inversion of control (IoC), dependency injection (DI), Spring MVC, and aspect-oriented programming (AOP). Spring Boot simplifies the configuration and development of Spring applications. A typical Spring Boot web app can use selected Jakarta EE APIs such as Servlet, Persistence, or Validation without a full Jakarta EE application server. Both frameworks build on core Java fundamentals.
 
 <Diagram id="spring-ecosystem" />
+
+
+### Understand the why and how
+
+Think of Java SE as the language's basic library and execution platform. Enterprise specifications standardize facilities such as handling an HTTP request or coordinating a transaction so application developers can use services offered by a container. A specification describes a contract, and an implementation supplies usable code for that contract.
+
+For example, a servlet written against the Jakarta Servlet API needs a compatible servlet container to create it and call its methods. The servlet code itself still executes in a JVM. A release number, an edition and a framework name describe different dependencies, so identify all three before choosing an example.

@@ -61,3 +61,10 @@ This creates a Student instance and assigns its reference.
 Important: `Student b = a;` does not copy the Student object. It copies the reference value.
 
 </Callout>
+
+
+### Understand the why and how
+
+In `Student a = new Student(); Student b = a;`, the second assignment copies a reference value. Both names can reach the same Student. If `b.name = "Neha";`, reading the name through a observes the same changed object, assuming the field is accessible.
+
+Then assigning `b = new Student();` changes which object b refers to. It leaves a referring to the first Student. Draw two variable boxes and two object boxes and explain the arrows after each statement.

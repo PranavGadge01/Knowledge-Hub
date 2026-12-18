@@ -51,3 +51,10 @@ On validation failure, forward the same request with errors so the user can corr
 ### Original login example, corrected beside the source
 
 The original successful branch compares **admin** and **pass123**, stores user in session, then redirects to welcome.jsp. The failed branch attaches error = Invalid credentials and forwards to login.jsp. This correctly illustrates session persistence on success and request-scoped errors on failure. Hardcoded credentials are a demonstration only; the complete project uses a stored salted password-derived hash, session ID rotation and protected JSPs under WEB-INF. The original sendRedirect branch ordinarily emits 302; do not describe it as automatically choosing 307.
+
+
+### Understand the why and how
+
+A redirect tells the browser to make a subsequent request to a supplied location. Request parameters come from the new request. Attributes attached to the earlier request generally belong to that request only.
+
+After a successful POST, a redirect can cause a GET for the result page. This Post/Redirect/Get pattern reduces accidental resubmission from refreshing the result page. Explain why the second request has its own lifecycle.

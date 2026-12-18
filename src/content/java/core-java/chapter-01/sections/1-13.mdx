@@ -75,3 +75,12 @@ This distinction becomes useful when configuring JDBC drivers and Spring project
   <summary>An application fails to initialize a dependency once and reports NoClassDefFoundError on a retry. Where should you look?</summary>
   <p>Inspect the first initialization failure and its cause. The later error can indicate that the class was marked erroneous after an earlier initialization attempt.</p>
 </details>
+
+
+### Understand the why and how
+
+Debugging starts by locating the stage of failure. A compiler diagnostic means a source-level problem prevented valid output. A launcher error may mean a missing class or an incompatible class-file version. An exception from running code means execution reached a statement that failed.
+
+For example, a missing closing parenthesis is found by javac. Running an unavailable class name fails during launching. Dividing an integer by zero at runtime throws ArithmeticException. Read the diagnostic and locate the first relevant line of your own code.
+
+Explain the stage and responsible tool before attempting a fix.

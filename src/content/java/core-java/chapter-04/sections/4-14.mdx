@@ -121,3 +121,10 @@ The JVM may also need memory for Metaspace, thread stacks, native libraries, GC 
 <JavaCoreLab id="budget" />
 
 This distinction is particularly important when deploying Java applications on VPS instances, Docker containers and memory-constrained cloud environments.
+
+
+### Understand the why and how
+
+A memory failure can occur in different runtime areas. Excessive recursion can exhaust a thread's stack. Continuous heap retention can prevent an object allocation from succeeding. Class metadata and native resources have their own limits.
+
+Identify whether a failure is StackOverflowError or OutOfMemoryError and inspect the message and stack trace. Increasing a size setting might delay a failure, while fixing the reference retention or recursion changes its cause.

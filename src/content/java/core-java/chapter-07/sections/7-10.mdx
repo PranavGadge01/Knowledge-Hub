@@ -270,3 +270,10 @@ PART IV — QUEUE AND DEQUE
 <JavaNextLab chapter={7} id="red-black-insertion" />
 
 <JavaNextLab chapter={7} id="navigable-set" />
+
+
+### Understand the why and how
+
+TreeSet maintains ordered unique elements by their comparison relationship. A typical implementation uses a balanced search tree, in which comparison determines the next branch. Balancing keeps common search paths efficient.
+
+Insert 30, 10 and 20 and observe the sorted encounter order. If compare returns zero, the set treats elements as equivalent for ordering purposes. Explain why comparator consistency with equals is important.

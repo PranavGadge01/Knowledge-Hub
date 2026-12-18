@@ -147,3 +147,10 @@ A try-catch statement can appear inside another try block.
 Outer try Inner handler Outer handler
 
 Nested handling is useful when distinct operations need different recovery boundaries. Avoid unnecessary nesting when separate methods would make the code clearer.
+
+
+### Understand the why and how
+
+Different failure types often call for different responses. Multiple catch clauses let the program distinguish them. Because subtypes match handlers for their supertypes, Java requires reachable ordering.
+
+If IOException is caught first, a subsequent FileNotFoundException handler in that same sequence would be unreachable. Multi-catch groups distinct allowed types when the same response applies. Explain how the runtime chooses the first matching handler.

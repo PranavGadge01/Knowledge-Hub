@@ -98,3 +98,10 @@ static int add(int a, int b) {
 ~~~
 
 Good comments explain why a choice was made or document a method's contract. A comment that repeats an obvious instruction adds little for the reader.
+
+
+### Understand the why and how
+
+A token is a small unit the compiler recognizes, such as a keyword, identifier, literal or operator. In `int total = 3;`, the keyword declares the type, the identifier names the variable, the assignment operator separates the name from its initial value, and the semicolon ends the statement. The parser checks how those tokens fit Java's grammar.
+
+Try renaming `total` to `class`. The spelling is a reserved keyword, so compilation fails before a variable can exist. Explain why `Total` and `total` may name separate variables.

@@ -137,3 +137,10 @@ Method implementations are associated with their defining class. The currently e
 | Physical layout not prescribed | Specific to JVM implementation |
 
 Interview answer: Metaspace is not a universal synonym for the Method Area. It is one implementation-specific mechanism used by HotSpot to store class metadata.
+
+
+### Understand the why and how
+
+Separate the JVM specification's logical method area from a concrete runtime implementation. HotSpot uses Metaspace for much class metadata and a Code Cache for generated native code. Heap objects remain Java objects regardless of where a particular implementation keeps its class metadata.
+
+A JIT compiler may produce machine instructions for a frequently invoked method while objects of the corresponding class remain on the heap. Explain why class metadata and generated instructions serve different roles.

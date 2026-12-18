@@ -103,3 +103,10 @@ Simply increasing the pool size may hide the issue without eliminating it.
 ## Interactive experiment
 
 <JavaNextLab chapter={9} id="concurrent-collection-selector" />
+
+
+### Understand the why and how
+
+Thread-safe design starts with the state ownership and invariants of the application. Prefer immutable shared values or confined mutable state when possible. Use suitable locks or atomic operations when multiple threads must coordinate mutations.
+
+In a backend service, two requests can call the same service object. If both update one shared collection, explain what complete operation must be protected and how request-specific state can remain local.

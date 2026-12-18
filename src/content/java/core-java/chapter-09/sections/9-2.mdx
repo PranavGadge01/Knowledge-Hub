@@ -41,3 +41,10 @@ More threads do not automatically mean more performance.
 ## Interactive experiment
 
 <JavaNextLab chapter={9} id="cpu-scheduling" />
+
+
+### Understand the why and how
+
+Concurrency means multiple tasks can make progress during overlapping periods. Parallelism means work is actually executing at the same time, usually using multiple hardware execution resources. Scheduling determines which runnable work executes.
+
+Two tasks on one CPU core can be interleaved and complete concurrently without simultaneously executing instructions. On multiple cores they may execute in parallel. Explain why starting two threads does not guarantee parallelism.

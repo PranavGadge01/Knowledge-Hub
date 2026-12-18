@@ -55,3 +55,10 @@ The arrows show references whose keys are stored in the enrollment row. They are
 Try the inverse-only edit first, then the owning edit, then both. Compare the Java graph with the stored link. Test cascade PERSIST and orphan removal separately.
 
 Unidirectional relationships expose one navigation direction. Bidirectional ones expose both and require synchronization. Add the reverse collection only when application behavior needs it; every association adds loading, equality and serialization considerations.
+
+
+### Understand the why and how
+
+An association maps references between entities to relational relationships. Usually a foreign key or join table represents the connection. The owning side determines which relationship changes the mapping uses for database updates. Cascades and orphan-removal rules are additional lifecycle choices.
+
+Attach a student to a department and ensure the owning side holds the intended association. Explain how a Java reference change corresponds to a foreign-key update and why both sides of a bidirectional object relationship need consistent state.

@@ -289,3 +289,10 @@ This is why reserved memory, committed memory and physical RAM consumption must 
 This is a controlled learning experiment rather than a production cache benchmark. It does not measure real request-processing latency, concurrent throughput or the retained size of arbitrary object graphs.
 
 Its reported memory usage depends on the JDK, collector, platform and execution timing.
+
+
+### Understand the why and how
+
+In the memory diagnostic lab, track allocations, reachability and reclamation as distinct steps. Select one object and identify all reference paths that keep it live. Remove a path and observe whether another remains.
+
+Explain why changing the displayed number of objects cannot prove a particular real JVM performed collection. Use diagnostic evidence from the project's tools to distinguish observed runtime behavior from the simulation.

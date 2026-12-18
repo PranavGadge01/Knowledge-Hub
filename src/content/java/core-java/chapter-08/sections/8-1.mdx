@@ -104,3 +104,10 @@ static int add(int number) {
 Starting with <code>total == 0</code>, the first <code>add(10)</code> returns <code>10</code>; another <code>add(10)</code> returns <code>20</code>. The method changes state outside its input and return value, so it is not pure.
 
 Side effects are necessary in real programs: applications save records, send notifications and produce output. The goal is to control where they happen. Keep calculations and transformations predictable where practical, and perform required effects at clear boundaries.
+
+
+### Understand the why and how
+
+Functional-style code treats behavior as something that can be supplied to a computation. For example, a filter needs a rule that returns true or false for each input, while a loop needs explicit traversal and branching.
+
+Given marks 25 and 80, a predicate `mark -> mark >= 40` supplies the test. The stream operation controls traversal and applies that test when evaluated. Explain which code owns the loop and which code describes the condition.

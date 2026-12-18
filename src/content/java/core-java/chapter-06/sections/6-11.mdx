@@ -103,3 +103,10 @@ No checked exception RuntimeException Yes
 Unchecked exceptions are not subject to the same checked-exception declaration restriction.
 
 Constructors are not overridden, and overloading does not impose this particular overriding constraint.
+
+
+### Understand the why and how
+
+Overriding must respect the caller's compile-time contract. A subclass override cannot introduce a broader checked exception than the overridden method permits. A caller using the superclass type otherwise might receive a checked failure it was never required to handle.
+
+An override may declare FileNotFoundException where the superclass permits IOException. Explain why narrowing is compatible while broadening to Exception can violate the inherited contract.

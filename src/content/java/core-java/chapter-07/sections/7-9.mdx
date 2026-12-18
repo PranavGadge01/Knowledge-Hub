@@ -64,3 +64,10 @@ List&lt;String&gt; uniqueNames =
  );
 
 ```
+
+
+### Understand the why and how
+
+LinkedHashSet adds a predictable encounter order to hash-based membership. Its internal linked order lets traversal follow insertion order while the lookup still uses the hash structure.
+
+Add B, A and B again. The existing B is retained in its original position. Explain how membership and iteration order provide different guarantees.

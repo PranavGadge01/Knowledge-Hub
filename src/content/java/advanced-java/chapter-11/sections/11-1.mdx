@@ -26,3 +26,10 @@ The **Internet** is a network of interconnected networks. The **World Wide Web**
 The source examples describe a browser client on a laptop, mobile, PC or tablet. Its server can provide HTML, JSON, images or another media type. The database can run on the same machine or a separate service. Real deployment may include proxies, load balancers, caches and several application instances; we begin with one browser and one Tomcat instance so each responsibility is visible.
 
 **Remember this:** “server” can mean hardware, a running process or a role. Ask which meaning is intended before reasoning about a web architecture.
+
+
+### Understand the why and how
+
+A console application reads and writes through its process's input and output streams. A web application receives requests from another program, often a browser, through a network protocol. A server waits for such requests and sends responses.
+
+A student search can use the same business logic in both applications. The console app gets an ID from a scanner and prints a result. The web app gets the ID from a request and sends a response. Explain which part changes and which computation can remain reusable.

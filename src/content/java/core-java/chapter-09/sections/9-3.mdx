@@ -80,3 +80,10 @@ Directly calling run() did not start the Thread object, so the subsequent start(
 However, a Thread object cannot be started twice.
 
 Even after the thread terminates, it cannot be restarted. Create another Thread instance instead.
+
+
+### Understand the why and how
+
+A Runnable describes work, while a Thread provides a mechanism for executing work as a separate thread. Calling start arranges for a new thread to execute run under the runtime's scheduling. Calling run directly invokes a method on the existing calling thread.
+
+Pass a Runnable to a Thread and compare the thread names when calling run versus start. Explain how the same task implementation can execute in different thread contexts.

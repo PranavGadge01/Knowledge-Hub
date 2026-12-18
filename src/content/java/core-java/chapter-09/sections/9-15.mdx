@@ -45,3 +45,10 @@ An ordinary ThreadLocal value also does not automatically follow a task when it 
 In Spring-based applications, context propagation and cleanup should follow the framework's supported mechanisms rather than assuming every asynchronous task inherits the originating request context.
 
 PART IV — MODERN TASK MANAGEMENT
+
+
+### Understand the why and how
+
+ThreadLocal associates a separate value with each accessing thread. Different threads can use the same ThreadLocal field but retrieve their own entries. Values may remain associated with long-lived pool threads until removed or otherwise cleared.
+
+A request handler can set request-specific context and remove it in finally. Explain why a later task reusing that thread must not accidentally inherit the previous request's state.

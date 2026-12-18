@@ -504,3 +504,10 @@ The command-line error handling is intentionally simple; a production CLI should
 ## Interactive experiment
 
 <JavaNextLab chapter={6} id="student-file-app" />
+
+
+### Understand the why and how
+
+Trace the StudentFileApp from input to the in-memory student object and the persistent file. Identify the parse step, the bytes or characters written, the resource that owns the open handle, and the method that communicates a failure.
+
+Predict what happens when the input is invalid and when the target file cannot be opened. Explain why the program must report these outcomes differently.

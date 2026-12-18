@@ -39,3 +39,10 @@ A **CSRF** attack makes a browser send an unwanted authenticated mutation to a s
 One user can open two tabs, and their requests may run at the same time. Container safety for its attribute map does not make a mutable `ArrayList` stored as an attribute safe. `getAttribute` → modify → `setAttribute` can race. Use immutable values, atomic data structures or deliberate synchronization for a real shared invariant. Avoid storing open database connections, large query results and secrets in session. In a cluster, replication and passivation have additional serialization and consistency rules; do not treat in-memory sessions as a durable database.
 
 <JavaAdvancedLab chapter={12} id="session-lifecycle" />
+
+
+### Understand the why and how
+
+HttpSession associates server-side application state with a logical client session. The container manages session creation and lookup, commonly using a session ID received in a cookie. Application code stores and retrieves attribute values from the session.
+
+After authentication succeeds, the application attaches identifying session state using its security design and should rotate the session identifier when appropriate. Explain why multiple simultaneous requests for the same session may still require coordination.

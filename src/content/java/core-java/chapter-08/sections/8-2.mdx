@@ -174,3 +174,10 @@ Capturing a variable does not make the operation pure or thread-safe.
 | Additional members | No ordinary class member declarations directly in the lambda body | Can declare additional fields and methods |
 | Typical compilation | Uses <code>invokedynamic</code> linkage | Generates a separate class file |
 | Captured local variables | Must be final or effectively final | Same capture restriction |
+
+
+### Understand the why and how
+
+A lambda is a compact expression that supplies an implementation of the single abstract operation expected by a functional interface. The compiler uses the target interface's parameter and return types to interpret the lambda.
+
+`Predicate<Integer> pass = n -> n >= 40;` creates a usable reference to an implementation of that interface. Calling pass.test(45) runs its behavior. Explain when the lambda body is executed and why assigning the lambda alone does not evaluate its test on a number.

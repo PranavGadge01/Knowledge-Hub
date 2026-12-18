@@ -30,3 +30,10 @@ The runnable Chapter 13 project supplies a migration from Chapter 12’s schema:
 Do not point a `create-drop` test configuration at the real student database. Separate URLs/accounts and environment configuration are practical protection. Schema migrations can require locks and may need staged rollout when old and new app versions run together.
 
 Reference: [Hibernate schema management](https://docs.hibernate.org/orm/7.4/userguide/html_single/Hibernate_User_Guide.html#schema-generation).
+
+
+### Understand the why and how
+
+Schema management establishes and changes database structures that entity mappings rely on. Schema validation checks correspondence, while migration tools apply ordered changes intended to preserve existing data. Automatic schema-generation modes have different effects.
+
+Adding a non-null field to an existing Student table requires handling existing rows before enforcing the new constraint. Explain why editing the Java class alone does not safely migrate previously stored data.

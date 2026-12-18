@@ -74,3 +74,10 @@ Here, the variable `dog` becomes available where the successful match is establi
 ### Important design advice
 
 Occasional downcasting is valid, but if code repeatedly uses `instanceof` to identify every possible subclass, consider whether polymorphism could express the required behavior more clearly.
+
+
+### Understand the why and how
+
+An upcast views a subtype reference through a supertype. A downcast asks for a more specific view of the same referenced object and can require a runtime compatibility check.
+
+With `Animal a = new Dog();`, the object remains a Dog. If `a instanceof Dog` is true, the corresponding cast can safely obtain a Dog reference from a. Explain why assigning an ordinary Animal to a Dog variable through a cast can fail at runtime.

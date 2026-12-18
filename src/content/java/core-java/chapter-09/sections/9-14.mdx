@@ -72,3 +72,10 @@ Use the working coordination lab below to compare a one-shot latch with reusable
 <JavaNextLab chapter={9} id="semaphore" />
 
 <JavaNextLab chapter={9} id="latch-barrier" />
+
+
+### Understand the why and how
+
+Coordination utilities express relationships between tasks more directly than manually combining locks and flags. A CountDownLatch lets threads await completion signals, a CyclicBarrier supports repeated meeting points, and a Semaphore controls permits for access.
+
+With a latch count of two, two workers each signal completion and an awaiting thread proceeds once the count reaches zero. Explain what is counted and why the latch does not itself perform the workers' tasks.

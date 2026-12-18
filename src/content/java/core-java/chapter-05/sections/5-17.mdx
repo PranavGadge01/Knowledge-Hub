@@ -132,3 +132,10 @@ The JIT may optimize some boxing allocations, but using a primitive avoids unnec
 These refinements retain the central explanation and examples from pages 9–12 of your notes while making the underlying Java rules precise.
 
 ### PART III — GENERICS IN JAVA
+
+
+### Understand the why and how
+
+A reference can be null, which means it identifies no object. Unboxing requires the wrapper's primitive value, so unboxing a null reference fails.
+
+Suppose `Integer count = null; int next = count + 1;`. Numeric addition needs the int value and triggering unboxing causes NullPointerException. Explain where the null check belongs and why treating a missing value as zero changes application meaning.

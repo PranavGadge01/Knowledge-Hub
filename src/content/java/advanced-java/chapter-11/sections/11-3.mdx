@@ -39,3 +39,10 @@ Student 101 is the resource in our example. HTML suitable for a browser and JSON
 HTTP request semantics do not require the server to remember a preceding request. A persistent connection can carry many requests, so stateless does not mean a new connection every time. Cookies, server sessions and application storage can add continuity. A servlet must not guess the current user from whichever request happened to run previously.
 
 **Practical connection:** browser developer tools show request URLs, headers, form payloads, status and response bodies. When registration fails, inspect those values before changing JDBC code. The problem may be an incorrect form name or mapping rather than a database failure.
+
+
+### Understand the why and how
+
+HTTP is a protocol for communicating requests and responses. A request identifies an operation and target, includes headers and may contain a body. A response communicates an outcome with a status, headers and optional content.
+
+A browser asks for `/students/7` and a server replies with a representation of the student or a suitable failure status. Explain which program initiates the exchange and which program decides the response.

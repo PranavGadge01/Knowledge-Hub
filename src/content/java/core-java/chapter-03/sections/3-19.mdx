@@ -390,3 +390,10 @@ Electric engine started
 This is a composition-based design using object collaboration and an externally supplied dependency. In strict UML terms, exclusive composition ownership is not guaranteed merely by storing the injected Engine reference.
 
 We have now arrived at the Car and Engine example that we will later use in Spring's Dependency Injection chapter.
+
+
+### Understand the why and how
+
+Association describes objects that know about each other. Aggregation and composition express different ownership intentions within such relationships. Java represents the links with references, so the language cannot infer all application lifecycle rules from the field declaration alone.
+
+A Department can refer to existing Teachers, whereas an Order may create and own its LineItems. If the order becomes unreachable, its items can be collected when nothing else reaches them. Explain how object ownership and garbage-collector reachability relate.

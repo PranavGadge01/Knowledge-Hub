@@ -159,3 +159,10 @@ For actual performance comparisons, benchmark representative workloads using a s
 ## Interactive experiment
 
 <JavaNextLab chapter={8} id="parallel-performance" />
+
+
+### Understand the why and how
+
+Parallel streams can split a traversable source into parts, process independent portions using multiple tasks, and combine partial results. The framework needs operations whose results remain correct under the allowed partitioning and ordering.
+
+Summing independent numbers is suited to combination. Adding every value to one ordinary shared ArrayList can race. Explain how a parallel collector can accumulate partial results and why scheduling overhead can outweigh benefits on small workloads.

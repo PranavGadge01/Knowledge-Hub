@@ -67,3 +67,10 @@ A `FutureTask` can be started directly as a `Thread` task or passed to an execut
 `ExecutorCompletionService` can be used when results should be consumed in completion order rather than submission order. The reconstructed source suite also demonstrates two submitted result-producing tasks and reports their combined value as `Future results: 85`.
 
 <Download id="reconstructed-concurrency" />
+
+
+### Understand the why and how
+
+Callable describes a computation that can return a result or throw an exception. Submitting it commonly returns a Future, which represents a later outcome. Calling get can wait for completion and reports failures according to Future's contract.
+
+Submit a calculation of 2 + 3. The Future can exist before the result does, and get eventually returns five if successful. Explain why the caller's thread need not execute the computation itself.

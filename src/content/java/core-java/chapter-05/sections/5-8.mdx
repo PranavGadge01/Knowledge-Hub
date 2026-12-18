@@ -167,3 +167,10 @@ Or, when comparing against a String:
 ~~~java
 System.out.println("Java".contentEquals(a));
 ~~~
+
+
+### Understand the why and how
+
+StringBuilder is a mutable text buffer with methods that add, remove or replace text in that builder. It keeps a current length and enough internal capacity for stored text, growing as required.
+
+`StringBuilder b = new StringBuilder(); b.append("Hi"); b.append("!");` modifies one builder and toString yields a String representation. Explain why later edits to the builder do not change the resulting String.

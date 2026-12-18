@@ -32,3 +32,10 @@ javac --release 17 Program.java
 ```
 
 The `--release` compiler option, introduced in JDK 9, checks applicable language rules, bytecode targets and exposed standard-library APIs for the selected target release. A program using records will fail to compile with `--release 8`.
+
+
+### Understand the why and how
+
+A Java feature can affect source syntax, class-file format, standard library APIs or runtime implementation. A newer compiler may support source features and generate class files targeted to a selected release.
+
+For code using a record, check the targeted source release and runtime compatibility. Explain why knowing the version in which a feature was introduced helps determine whether older toolchains can compile or run it.

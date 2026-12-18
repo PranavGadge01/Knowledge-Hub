@@ -151,3 +151,10 @@ Development hot-reload mechanisms.
 If an obsolete class loader remains reachable, classes and metadata associated with it may remain retained.
 
 This is one way a Java application can develop a Metaspace leak.
+
+
+### Understand the why and how
+
+A class definition must become available before Java can use its fields and methods normally. Loading obtains the definition, linking verifies and prepares it and resolves symbolic references as needed, and initialization executes the class initialization actions.
+
+If a class defines a static field initialized by a method, that method runs during appropriate class initialization. Subsequent instances use the class already initialized. Explain which phase establishes the initial field value.

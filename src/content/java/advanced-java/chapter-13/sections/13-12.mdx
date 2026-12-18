@@ -34,3 +34,10 @@ Batch fetching groups selected lazy loads with keys in an IN clause. An entity g
 Applying row limits to a collection fetch join risks limiting joined rows rather than complete parent collections; Hibernate may warn or need an in-memory strategy. For a large paged list, fetch the page’s parent IDs first, then fetch the required associations for those IDs, restoring the intended order.
 
 Do not fix every lazy-loading failure by making every association eager. Choose what the current use case needs, load it deliberately and return a DTO or fully prepared view data. Verify query count, result volume, memory and transaction duration together.
+
+
+### Understand the why and how
+
+Lazy loading postpones retrieving certain associated state until an operation requires it, using mechanisms such as proxies or persistent collection wrappers. A usable persistence context is often needed for the delayed load.
+
+Retrieving ten students and then accessing each lazy association may trigger extra individual queries, creating an N+1 pattern. Explain how a suitable fetch plan can obtain the needed state before the application traverses it and why loading every association eagerly can also waste work.

@@ -137,3 +137,10 @@ Avoid turning simple logic into a deeply nested pipeline simply to use modern sy
 Readable Java is more important than fashionable Java.
 
 PART III — JAVA 8 STANDARD-LIBRARY IMPROVEMENTS
+
+
+### Understand the why and how
+
+A stream can be traversed only once under its normal contract. Reusing it after a terminal operation is invalid. Some streams, particularly resource-backed streams, also need timely closing.
+
+A stream from Files.lines can hold access to a file. Use try-with-resources around its full traversal so close occurs after the terminal operation. Explain why collecting the returned values and closing the source are distinct steps.

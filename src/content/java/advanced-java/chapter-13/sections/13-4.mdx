@@ -41,3 +41,10 @@ An `AttributeConverter<X,Y>` translates a Java value to a supported stored value
 If Student and Teacher share a Person base, one table with a discriminator (`SINGLE_TABLE`) is simple to query but can contain many nullable subtype columns. `JOINED` stores common fields in a base table and joins subtype tables. `TABLE_PER_CLASS` repeats inherited columns in separate tables. A `@MappedSuperclass` only contributes inherited mappings; it is not itself a queryable entity. Choose this after understanding real query and constraint needs, not just because the Java classes share a parent.
 
 Annotation names describe storage choices. They do not remove the need to plan keys, constraints, lengths, nullability, collation or migration of existing data.
+
+
+### Understand the why and how
+
+An entity identifier represents its persistent identity and maps to a database key. Field types map to database column representations through provider mappings and conversion rules. Generated keys have strategies that determine when and how identifiers become available.
+
+A new Student can initially have no assigned database ID. During persistence the selected generation strategy obtains or assigns it. Explain why persistent identity and Java reference identity are different concepts.

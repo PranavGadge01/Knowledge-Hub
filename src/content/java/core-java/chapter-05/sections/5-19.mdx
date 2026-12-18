@@ -180,3 +180,10 @@ Integer result = repository.find();
 ~~~
 
 This establishes a reusable repository contract similar in principle to the generic repository interfaces we will use in Spring Data JPA.
+
+
+### Understand the why and how
+
+A type parameter is a placeholder in a class or interface declaration. A use such as `Box<String>` provides a concrete type argument. The generic implementation can use its type parameter for field and method declarations.
+
+A `Box<String>` stores a String via its declared methods. A `Box<Integer>` uses the same generic definition with a different compile-time contract. Explain how one class definition can safely serve both consumers.

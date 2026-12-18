@@ -37,3 +37,10 @@ Servlet **URL rewriting** for sessions is more specific: `response.encodeURL(url
 A hidden form field carries a value only when that form is submitted. It can preserve a draft ID between steps, but an attacker can edit it. Recheck ownership on the server. Hidden fields do not follow ordinary links and do not make a value secret. A CSRF token is unpredictable server-checked data in a hidden field; its protection comes from the validation protocol, not its hidden appearance.
 
 <JavaAdvancedLab chapter={12} id="tracking-methods" />
+
+
+### Understand the why and how
+
+HTTP requests are independent exchanges. Cookies can let a browser return small pieces of state or identifiers with later requests according to cookie scope rules. URL rewriting and hidden form fields can carry values through links or forms in certain flows.
+
+A server sends a session ID in a cookie, and a later request returns it if the cookie applies. The server can use the ID to find corresponding session state. Explain why that identifier must be protected and why clients can modify untrusted input.

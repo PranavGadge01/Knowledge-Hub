@@ -128,3 +128,10 @@ That statement only declares a reference variable. Similarly, a String literal o
 We will return to these issues in Chapter 5.
 
 <JavaCoreLab id="memory-placement" />
+
+
+### Understand the why and how
+
+A static field is shared by the class, while each instance has separate instance fields. In HotSpot, the physical storage details of static values depend on runtime representation, so distinguish semantic ownership from diagram placement.
+
+With static count and instance name, new Student calls may change count and initialize each name separately. A static reference can also keep a heap object reachable. Explain what justifies calling the field class-level.

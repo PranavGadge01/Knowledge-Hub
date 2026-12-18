@@ -187,3 +187,10 @@ The variable `counter` itself is effectively final because it is never reassigne
 Modifying an array element does not reassign that reference.
 
 This distinction is useful when studying lambdas, but mutable captured state also requires caution in concurrent applications.
+
+
+### Understand the why and how
+
+A local class is declared inside a block such as a method body. It can be given behavior and instantiated while its name is in scope. It may capture local variables that are final or effectively final.
+
+A method can create a local class that reports an input value. If its instance escapes the method, the values needed by its behavior can still be retained. Explain why captured local values have an assignment restriction.

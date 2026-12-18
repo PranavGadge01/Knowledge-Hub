@@ -257,3 +257,10 @@ Its purpose is to make the absence of a value explicit, not to eliminate all nul
 ## Interactive experiment
 
 <JavaNextLab chapter={8} id="optional-fallback" />
+
+
+### Understand the why and how
+
+Optional models a result that may contain a value or be empty. It gives the caller operations for handling both cases explicitly. Optional.of requires a non-null value, while Optional.ofNullable accepts a possible null value.
+
+A lookup can return Optional.empty if no student exists. The caller can map a present value, provide a default or throw an exception. Explain the difference between an Optional wrapper reference and the value it may contain.

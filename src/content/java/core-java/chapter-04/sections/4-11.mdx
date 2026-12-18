@@ -135,3 +135,10 @@ These collector descriptions follow the Java 17 baseline rather than assuming th
 <JavaCoreLab id="collector" />
 
 Do not choose a collector solely based on popularity or theoretical benchmarks. Measure the application under its actual resource limits and workload.
+
+
+### Understand the why and how
+
+A garbage collector chooses how to balance throughput, pause duration and memory overhead. A stop-the-world phase pauses relevant application execution, whereas concurrent work can overlap with application activity and requires coordination.
+
+A batch processing program may tolerate longer pauses to maximize throughput. An interactive server may prioritize shorter pauses. Explain the trade-off and measure actual workload behavior before choosing a collector.

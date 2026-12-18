@@ -84,3 +84,10 @@ For simple locking, synchronized is often the clearest starting point.
 Use ReentrantLock when its additional capabilities solve a concrete problem. [ReentrantLock (Java SE 17 &amp; JDK 17); Lock (Java SE 17 &amp; JDK 17); AbstractQueuedSynchronizer (Java SE 17 &amp; JDK 17)]
 
 PART III — THREAD COMMUNICATION
+
+
+### Understand the why and how
+
+An explicit Lock object lets code acquire and release a synchronization boundary through method calls. ReentrantLock supports repeated acquisition by its owning thread and features such as tryLock. The caller must release successful acquisitions reliably.
+
+Use lock.lock before a critical section and unlock in finally. If the operation inside throws, cleanup releases the lock. Explain why forgetting unlock can leave other threads waiting indefinitely.

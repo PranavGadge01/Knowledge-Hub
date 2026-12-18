@@ -239,3 +239,10 @@ Dog
 This differs from the compile-time reference type.
 
 We will revisit runtime class information, reflection and annotations when studying Spring.
+
+
+### Understand the why and how
+
+Object is the root class for ordinary Java class inheritance. Methods such as equals, hashCode and toString provide common operations that classes may override. The default equals behavior compares object identity. A value-oriented class can define its own equality using significant fields.
+
+Two separate Student objects can represent the same student ID. If the class defines equal IDs as equal students, it must provide compatible hash codes. Explain why equality of important data and identity of the allocated object are separate ideas.

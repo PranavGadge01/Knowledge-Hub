@@ -307,3 +307,10 @@ int c = b;     // Unboxing
 ~~~
 
 `ArrayList<Integer> numbers;` uses a reference type as a type argument. `ArrayList<int>` is a compile-time error. Java can reuse cached wrapper objects during autoboxing. [Chapter 5](/library/java/roadmap#chapter-5) will cover caching, equality and failures when unboxing `null`.
+
+
+### Understand the why and how
+
+The data type tells javac what values and operations are allowed. A primitive variable holds a primitive value, while a reference variable holds a reference that can identify an object or be null. In `int a = 7; int b = a;`, changing b does not alter a. In `int[] x = new int[2]; int[] y = x;`, both references identify one array. Changing y[0] also changes the element read through x.
+
+The JVM provides logical frame and heap areas, but optimization and object layout are implementation details. Explain which assignments copy values and where the mutable state lives.

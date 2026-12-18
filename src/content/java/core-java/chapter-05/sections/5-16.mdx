@@ -113,3 +113,10 @@ false
 Integer.equals() requires the other object to be an Integer with the same value.
 
 Numerical similarity does not automatically imply cross-type object equality.
+
+
+### Understand the why and how
+
+Wrapper caching allows some repeated boxed values to reuse an existing immutable object. Java guarantees identity sharing for certain boxed constant values, including integers from -128 to 127 under its specified conditions. Implementations may cache more values.
+
+Comparing two boxed numbers using `==` can therefore give a result that depends on identity behavior. Use equality or compare extracted primitive values when testing numeric equality. Explain why caching is possible for immutable wrappers.

@@ -36,3 +36,10 @@ Our Java code obtains a Connection from a DataSource, prepares SQL, binds values
 Chapter 11 will put Java behind HTTP requests. Chapter 12 will separate request handling, services and views. Chapter 13 will compare manual JDBC row mapping with Hibernate's object-relational mapping. Spring will later offer JdbcTemplate, DataSource configuration, declarative transactions and repository abstractions. Those tools build on the ideas here; they do not make SQL and database behavior disappear.
 
 See the revision and practice modes for interview questions and assignments. Try the labs before reading the answer explanations so that you can predict each state change yourself.
+
+
+### Understand the why and how
+
+Explain JDBC without memorizing method names. Draw an application, driver connection, SQL command and database, then trace a parameter from Java code to a row and a result back.
+
+Practice identifying who closes each resource, who commits the transaction and why prepared parameters address SQL value injection.

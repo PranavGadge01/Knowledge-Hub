@@ -123,3 +123,10 @@ Advanced doubt: Can we throw null?
 ```
 
 This compiles, but execution throws NullPointerException because there is no actual Throwable object to throw.
+
+
+### Understand the why and how
+
+`throw` is an executable statement that transfers control using a throwable object. `throws` is a declaration describing exception types that a method may allow to escape.
+
+In `throw new IllegalArgumentException("bad age");`, new constructs the exception object and throw starts propagation. A method declaring `throws IOException` may complete normally every time for a particular input. Explain why declarations alone do not produce thrown objects.

@@ -122,3 +122,10 @@ The wrapper classes provide useful parsing, conversion, comparison and represent
 Performance depends on the workload, object caching, escape analysis and other JVM optimizations.
 
 Do not use wrappers everywhere merely because Java is object-oriented. Choose primitives when they express the required data correctly.
+
+
+### Understand the why and how
+
+Primitives represent values such as int and boolean directly. Wrapper classes give these values an object representation that works in reference-based APIs such as List. Integer wraps an int value and exposes object methods.
+
+With `Integer number = Integer.valueOf(5);`, the returned reference identifies a wrapper holding five. Explain why a `List<Integer>` can contain null while an int variable cannot.

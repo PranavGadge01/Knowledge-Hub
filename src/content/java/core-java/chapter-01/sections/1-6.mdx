@@ -136,6 +136,44 @@ Hello Java
 
 <Download id="print-stream" />
 
+### Understand the why and how
+
+#### Who creates `System.out`?
+
+`System` is a class in `java.lang`, one of the standard Java packages. A class defines fields (named storage locations) and methods (named operations). `out` is a `public static final` field of type `PrintStream`. It stores a reference value that identifies an existing `PrintStream` object. A static field belongs to the class, so reading it does not require creating a `System` instance. `PrintStream` is a class that defines operations for printing text and values to a stream.
+
+Before your application's `main` starts, the Java runtime initializes its standard streams. In OpenJDK 17, `System.initPhase1()` constructs the standard output stream during runtime startup and installs its reference through internal runtime support. Java's standard output stream is connected to the operating system's standard output file descriptor, a handle for an open input or output resource. The operating system establishes that output destination when the process starts, commonly through inheritance or configuration by its launcher.
+
+<Flow steps={['Java runtime starts','PrintStream initialized','System.out stores reference','Application main starts','println writes to standard output']} />
+
+#### What exactly runs when we call `println()`?
+
+Compare these two expressions inside `main`. Both print through the same object at the moment `System.out` is read.
+
+~~~java
+System.out.println("Hello Java");
+~~~
+
+~~~java
+java.io.PrintStream stream = System.out;
+stream.println("Hello Java");
+~~~
+
+1. The JVM executes a field-read instruction (`getstatic`) to obtain the reference value from `System.out`.
+2. The string literal supplies a reference to the text `Hello Java`. The compiler has selected the `println(String)` overload based on the argument's type.
+3. Java invokes the instance method on the `PrintStream` receiver. The JVM models this invocation with a method frame and uses virtual dispatch to determine the applicable implementation.
+4. The stream turns the text into bytes using its configured character encoding, appends a line separator and writes through its underlying output stream. The operating system and the receiving terminal or other destination handle those bytes.
+
+#### How does it know where to print?
+
+By default, that destination was connected by the process launcher. Compile the existing `Home` program and run `java Home > output.txt` from a shell supporting output redirection. Java still calls the same method, but standard output is connected to a file. Java also provides `System.setOut()` to replace the stream through the Java API. The runtime has special support for this permitted change even though the field is declared final.
+
+#### Check your understanding
+
+Explain which is the class, field, reference, object and method in `System.out.println("Hello Java")`. Then explain who initializes the object, who controls the output destination, and why assigning the stream to a local variable does not create another `PrintStream` instance.
+
+[System Java 17 API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/System.html) · [PrintStream Java 17 API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/PrintStream.html) · [OpenJDK 17 System implementation](https://github.com/openjdk/jdk17u/blob/master/src/java.base/share/classes/java/lang/System.java)
+
 ### Java file naming rules
 
 An ordinary file compiled with `javac` must use the public top-level class name as the file’s base name. For example, the class below belongs in `Student.java`. Java identifiers are case-sensitive, so use the exact case when naming the source file.

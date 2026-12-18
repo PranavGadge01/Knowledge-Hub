@@ -35,3 +35,10 @@ Do not run java HelloServlet and expect a browser endpoint. Compile it with the 
 **What happens if doGet is misspelled doGET?** Without @Override, it can become a different Java method that the container never calls. With @Override, compilation fails at the mistake.
 
 **What happens if a servlet defines main anyway?** A class can contain such a method, but Tomcat uses the Servlet contract. The method is not the request entry point.
+
+
+### Understand the why and how
+
+Trace a HelloServlet request. The browser sends a GET to the mapped path. Tomcat identifies the configured servlet and obtains request and response objects through its runtime. It calls the servlet's service path, which dispatches an ordinary GET to doGet.
+
+The method writes text through the response writer. The container encodes and sends the HTTP response to the client. Explain who creates the servlet, who invokes doGet and why a servlet method itself does not launch the server.

@@ -122,3 +122,10 @@ For new code, prefer the Deque interface:
 Stack's inheritance from Vector exposes unrelated indexed operations, while Deque provides a more appropriate modern stack abstraction.
 
 PART III — SET INTERFACE
+
+
+### Understand the why and how
+
+Vector is a growable array-based legacy collection with synchronized methods. Stack extends Vector and provides stack-style operations such as push and pop. A stack follows last-in-first-out behavior.
+
+Push A, then B, and pop once. B leaves first. Explain why individual synchronized operations do not necessarily protect a sequence such as checking whether a shared stack is empty before popping.

@@ -97,3 +97,12 @@ public native void executeNativeOperation();
 ```
 
 JNI can connect Java to hardware, existing native libraries or low-level operations. Those native dependencies may require a binary built for the host operating system and architecture.
+
+
+### Understand the why and how
+
+Follow a small call such as int result = add(2, 3). The caller evaluates both arguments and passes integer values. The callee's frame holds parameters and temporary operands while the method adds them. The result returns to the caller, and the frame is removed.
+
+Now replace an integer parameter with a Student reference. The copied argument refers to a heap object, so the callee can access its fields while its own frame is active. The class metadata describes the fields and methods.
+
+Explain where the argument values belong in the logical JVM model, and why the actual optimized storage chosen by a JVM can differ from the model.

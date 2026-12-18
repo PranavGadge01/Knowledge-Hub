@@ -288,3 +288,10 @@ A successful Double.parseDouble() call does not guarantee that the result is fin
 For monetary calculations, consider BigDecimal constructed from suitable decimal text, or integer minor-unit arithmetic, rather than relying on binary floating point.
 
 Also note that `Double.MIN_VALUE` represents the smallest positive nonzero double, not the most negative double.
+
+
+### Understand the why and how
+
+Parsing reads a text representation according to rules and creates a typed value. A cast performs a type conversion on a value already represented in the program.
+
+`Integer.parseInt("42")` returns the integer 42, but a malformed string such as "4x" causes a NumberFormatException. A conversion of a double to int instead follows numeric conversion rules. Explain which operation needs to interpret characters.

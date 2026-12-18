@@ -320,3 +320,10 @@ Spliterator and the Stream API will receive additional coverage in Chapter 8.
 ## Interactive experiment
 
 <JavaNextLab chapter={7} id="fail-fast-iterator" />
+
+
+### Understand the why and how
+
+An iterator holds traversal state separate from the collection's external caller. It can advance through elements and, when supported, remove through the iterator's contract. Fail-fast behavior can detect certain unexpected structural modifications on a best-effort basis.
+
+If a list is modified directly while an iterator is walking it, the iterator's stored traversal assumptions can become stale. Explain why an iterator supporting remove provides the coordinated modification path.

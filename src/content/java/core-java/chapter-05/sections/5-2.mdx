@@ -159,3 +159,10 @@ If a String contains characters outside Latin-1, its backing representation uses
 Important: Compact Strings do not change the public String API. Methods such as
 
 `length()` and `charAt()` still operate according to Java's UTF-16 model.
+
+
+### Understand the why and how
+
+String objects present a sequence of UTF-16 code units through their API. A particular JVM library may store the sequence compactly. In modern HotSpot's String implementation, text that fits Latin-1 can use a compact byte representation, while the public API still acts as UTF-16.
+
+A string literal may reuse an interned string. `new String("Java")` explicitly creates an instance. Explain which behavior is guaranteed and which depends on implementation details.

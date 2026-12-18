@@ -90,3 +90,10 @@ To avoid scanning the entire old generation for every young collection, generati
 A write barrier is JVM-generated bookkeeping associated with reference writes. It helps the collector maintain information necessary for correct and efficient tracing.
 
 The exact mechanism depends on the collector.
+
+
+### Understand the why and how
+
+Generational collection exploits the observation that many objects die soon after allocation. A collector can frequently examine a young area and examine longer-lived regions using other strategies. Remembered references help track important relationships crossing regions.
+
+Imagine hundreds of temporary request objects and one retained application cache. Most temporary objects become unreachable quickly, while the cache survives. Explain why focusing collection work on the typical short-lived objects may reduce work.

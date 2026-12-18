@@ -55,6 +55,10 @@ Keep complete runnable programs as real source files. Distinguish their inputs, 
 
 Keep simulations controlled and client-side. Use buttons with accurate action names and keyboard controls, expose state and output in text, and cover important edge cases in tests. Java simulations model specified behavior and use no browser or server shell execution.
 
+### Tutor explanations alongside the visual notes
+
+For each new or revised concept, teach from the learner's starting point. Define unfamiliar terms before relying on them, describe the problem that motivates the concept, explain the mechanism and identify the runtime or component responsible for each step. Trace a small practical example and explain its important lines. Distinguish class, object, reference, variable, method and constructor wherever those concepts are relevant. Address misconceptions with specific execution traces and include a short prediction or explain-it-in-your-own-words prompt. For existing lessons, preserve the original examples, visuals, interactions, questions, anchors and technical details. Add missing explanations alongside the relevant lesson and use further depth only when it clarifies the concept.
+
 ### Visual priorities for future Java volumes
 
 - For Spring Framework and Spring Boot, use dependency graphs and execution sequences to explain coupling, manual versus container-managed creation, scanning and package boundaries, injection and qualifier selection, bean lifecycle and scopes, startup, auto-configuration and AOP proxies.

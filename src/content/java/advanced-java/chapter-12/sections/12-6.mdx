@@ -49,3 +49,10 @@ Multipart forms use `enctype="multipart/form-data"` and a servlet configured wit
 Async processing starts with `request.startAsync()` only when the servlet and relevant filters support it. It releases the original request thread while work continues; it does not make blocking database calls non-blocking or remove capacity limits. Set a timeout, arrange error handling, and call `complete()` or dispatch exactly as the lifecycle requires. Do not access request/response after completion. Prefer container-managed async facilities over creating unbounded raw threads.
 
 <JavaAdvancedLab chapter={12} id="listener-timeline" />
+
+
+### Understand the why and how
+
+Filters wrap request processing and can perform work before or after invoking the next element in the chain. Listeners observe lifecycle events. Asynchronous servlet processing permits work to continue outside the initial synchronous request-handling path under the container's contract.
+
+An authentication filter checks the request and either continues the chain or produces a suitable response. A listener may initialize application-wide resources as the context starts. Explain which component acts for each request and which reacts to a lifecycle event.

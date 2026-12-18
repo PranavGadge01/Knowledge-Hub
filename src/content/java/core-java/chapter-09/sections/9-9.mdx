@@ -120,3 +120,10 @@ Common safe-publication techniques include:
 Do not allow this to escape from a constructor into another thread before initialization is complete.
 
 For example, starting a worker from a constructor that immediately accesses partially initialized fields can create subtle bugs.
+
+
+### Understand the why and how
+
+The Java Memory Model defines which shared-memory outcomes are permitted and how thread actions are ordered for visibility. A happens-before relationship gives specified ordering and visibility between actions. Without proper coordination, shared accesses can observe surprising results.
+
+One thread can write a data value and then publish a signal through a suitable volatile write. A second thread reading the corresponding volatile signal can observe preceding writes under the model. Explain why execution timing alone cannot guarantee visibility.

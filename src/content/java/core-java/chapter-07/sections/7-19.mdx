@@ -105,3 +105,10 @@ Comparison
 ConcurrentHashMap does not guarantee that an iteration represents one instantaneous snapshot of all mappings.
 
 We will revisit its memory-consistency properties and atomic operations in Chapter 9.
+
+
+### Understand the why and how
+
+Hashtable uses synchronized legacy operations. ConcurrentHashMap supports concurrent access using coordination designed for concurrent workloads and provides atomic operations such as computeIfAbsent under its contract.
+
+If two threads both check for a missing key and then put a value, separate calls can race. Explain how one appropriate atomic map operation changes the coordination boundary.

@@ -231,3 +231,10 @@ int price = switch (day) {
 | Suitable for ranges | Suitable for discrete alternatives |
 | Useful for multiple conditions | Often clearer for menu options |
 | Can involve several variables | Typically selects using one expression |
+
+
+### Understand the why and how
+
+Conditions let a program select one path from multiple possibilities. A boolean expression produces true or false. For `if (marks >= 40)`, Java evaluates the comparison and executes the selected branch. With an else-if chain, the first true condition determines the branch and the remaining conditions are skipped.
+
+Trace marks equal to 39, 40 and 41. Explain how testing the boundary reveals mistakes in `>` versus `>=`.

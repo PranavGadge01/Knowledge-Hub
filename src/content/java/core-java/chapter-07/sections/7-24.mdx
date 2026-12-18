@@ -297,3 +297,10 @@ Structural modifications of the backing list outside the sublist can invalidate 
 ## Interactive experiment
 
 <JavaNextLab chapter={7} id="view-vs-snapshot" />
+
+
+### Understand the why and how
+
+Fixed-size means the number of elements cannot change through the supplied interface. Unmodifiable prevents mutation through that reference, while an unmodifiable view can still reflect changes to an underlying mutable collection. An immutable data model also considers the elements' own state.
+
+A List.of list rejects adding an element. If its elements are mutable, their fields can still change. Explain which object is protected by the collection API.

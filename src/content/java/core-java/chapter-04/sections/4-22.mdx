@@ -334,3 +334,10 @@ Use a member inner class when the object genuinely needs a relationship with its
 Use a local or anonymous class when a specialized type is only required within a small scope.
 
 Use a lambda for concise functional-interface behavior where it is appropriate.
+
+
+### Understand the why and how
+
+An anonymous class creates an instance of an unnamed implementation or subclass in one expression. Its body can define overridden methods and additional implementation details.
+
+Passing `new Runnable() { public void run() { System.out.println("Hi"); } }` supplies an actual object whose run implementation can be invoked by its caller. Explain how that object differs in identity and behavior from an ordinary named implementation.

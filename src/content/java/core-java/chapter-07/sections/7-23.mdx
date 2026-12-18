@@ -286,3 +286,10 @@ List&lt;Integer&gt; destination =
 ## Interactive experiment
 
 <JavaNextLab chapter={7} id="binary-search" />
+
+
+### Understand the why and how
+
+Collections utility methods operate on collection objects through their public contracts. Some mutate a supplied list, some search it, and others return wrappers or views.
+
+Reversing a mutable list changes its sequence. A second variable referencing that list observes the reversed order as well. Explain why knowing whether a method modifies its input matters when other code shares the reference.

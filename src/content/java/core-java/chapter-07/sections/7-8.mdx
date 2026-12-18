@@ -203,3 +203,10 @@ Result
 <JavaNextLab chapter={7} id="list-vs-set" />
 
 <JavaNextLab chapter={7} id="set-operations" />
+
+
+### Understand the why and how
+
+HashSet stores unique elements by using hashing and equality. It typically uses a HashMap internally, storing set elements as keys. Hashing narrows where to look, while equality distinguishes matching items.
+
+Add two separate String instances containing the same content. Their compatible hash codes and equals results allow the set to recognize the second as an existing element. Explain why a set should not rely only on unequal references.

@@ -21,3 +21,10 @@ The source ProductServlet deliberately leaves database operations as comments. W
 ## Diagnose in layers
 
 Connection refused: inspect process/port and network reachability. 404: inspect context, mapping and deployment. 405: inspect HTTP method callbacks. 400: inspect names, encoding and validation. 500: inspect the root cause in application logs, then database configuration and SQL. This sequence prevents random changes across unrelated layers.
+
+
+### Understand the why and how
+
+Layered web design assigns responsibilities to the controller, service and data-access components. The controller handles request and response representation, the service applies business rules and a DAO or repository performs persistence work.
+
+For a missing Student, the DAO may report absence, the service interprets it according to the use case, and the controller selects a suitable HTTP result. Explain why each layer communicates its outcome to the next.
