@@ -397,3 +397,10 @@ We have now arrived at the Car and Engine example that we will later use in Spri
 Association describes objects that know about each other. Aggregation and composition express different ownership intentions within such relationships. Java represents the links with references, so the language cannot infer all application lifecycle rules from the field declaration alone.
 
 A Department can refer to existing Teachers, whereas an Order may create and own its LineItems. If the order becomes unreachable, its items can be collected when nothing else reaches them. Explain how object ownership and garbage-collector reachability relate.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Java references can model both shared and owned associations. The application's construction, access and disposal rules describe ownership. The collector independently traces reachability, so an item remains live if any strong path outside its intended owner still reaches it.
+
+</details>

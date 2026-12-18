@@ -174,3 +174,10 @@ The implementing class does not inherit log() as an accessible method.
 Default interface methods allow an interface to provide reusable instance behavior. Static interface methods belong to the interface and are called through it. When inherited default methods conflict, Java applies rules requiring the implementation to resolve certain ambiguities.
 
 An interface can define a default greeting and an implementation can override it. Calling the greeting through the interface type can dispatch to the concrete receiver. Explain how that differs from calling a static helper declared by the interface.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+A default method is an inherited instance operation and can be overridden by a class. An interface-typed reference still selects the applicable receiver implementation when virtual dispatch occurs. A static helper belongs to the interface and has no instance receiver.
+
+</details>

@@ -125,3 +125,10 @@ The reference is final, but the object is mutable.
 Immutability means the state representing a String's text cannot change after construction. Sharing becomes safer because one reference cannot silently alter text observed by another.
 
 For `String a = "Hi"; String b = a; a = a.concat("!");`, a refers to the result and b still represents Hi. Explain why String operations return values that must be used and why a final variable is a separate idea.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+b still identifies Hi. The concatenation returns a String representing Hi!, and a is then reassigned. The original string's content is unchanged. A variable declared final cannot be reassigned, which is separate from the immutability of the referenced object.
+
+</details>

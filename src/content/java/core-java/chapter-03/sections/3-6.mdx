@@ -275,3 +275,10 @@ This diagram represents logical object state, not the exact physical JVM object 
 Object initialization proceeds in a defined sequence. A constructor must arrange for the superclass construction chain to run. Instance field initializers and instance initializer blocks for each class execute in declaration order before that class's remaining constructor body.
 
 In a subclass Student extending Person, trace superclass initialization before Student's own field initialization and constructor body. A `this(...)` call delegates to another constructor in the same class and eventually reaches a superclass call. Explain why the same object's fields are initialized in that chain.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Constructor calls in the chain operate on one object. The superclass initialization actions establish inherited state first. The subclass then runs its instance initializers and remaining constructor body. A delegated `this(...)` constructor does not allocate a second receiver.
+
+</details>

@@ -3,46 +3,36 @@ What is finally?
 The finally block provides logic that should execute when control leaves an associated try or catch block under ordinary Java execution.
 
 ```java
-
- try {
- // Main operation
- } catch (Exception e) {
- // Handle failure
- } finally {
- // Cleanup
- }
-
+try {
+    // Main operation
+} catch (Exception e) {
+    // Handle failure
+} finally {
+    // Cleanup
+}
 ```
 
 Complete example
 
 ```java
-
- public class FinallyDemo {
- static void test(int divisor) {
- try {
- System.out.println(
-
-```
-
-10 / divisor
-
-```java
-
- );
- } catch (ArithmeticException e) {
- System.out.println("Invalid divisor");
- } finally {
- System.out.println("Cleanup");
- }
- System.out.println("Finished");
- }
- public static void main(String[] args) {
- test(2);
- test(0);
- }
- }
-
+public class FinallyDemo {
+    static void test(int divisor) {
+        try {
+            System.out.println(
+                10 / divisor
+            );
+        } catch (ArithmeticException e) {
+            System.out.println("Invalid divisor");
+        } finally {
+            System.out.println("Cleanup");
+        }
+        System.out.println("Finished");
+    }
+    public static void main(String[] args) {
+        test(2);
+        test(0);
+    }
+}
 ```
 
 **Output:**
@@ -86,21 +76,19 @@ The correct rule is that finally participates in normal and abrupt completion of
 Consider:
 
 ```java
-
- public class ReturnFinallyDemo {
- static int calculate() {
- int x = 10;
- try {
- return x;
- } finally {
- x = 20;
- }
- }
- public static void main(String[] args) {
- System.out.println(calculate());
- }
- }
-
+public class ReturnFinallyDemo {
+    static int calculate() {
+        int x = 10;
+        try {
+            return x;
+        } finally {
+            x = 20;
+        }
+    }
+    public static void main(String[] args) {
+        System.out.println(calculate());
+    }
+}
 ```
 
 **Output:**
@@ -114,15 +102,13 @@ The return expression is evaluated before finally runs. Changing the local varia
 
 
 ```java
-
- static int calculate() {
- try {
- return 10;
- } finally {
- return 20;
- }
- }
-
+static int calculate() {
+    try {
+        return 10;
+    } finally {
+        return 20;
+    }
+}
 ```
 
 **Output:**
@@ -134,15 +120,13 @@ A return from finally can override an earlier return.
 It can also hide an exception that should have propagated.
 
 ```java
-
- static int calculate() {
- try {
- throw new IllegalStateException("Failure");
- } finally {
- return 20;
- }
- }
-
+static int calculate() {
+    try {
+        throw new IllegalStateException("Failure");
+    } finally {
+        return 20;
+    }
+}
 ```
 
 The exception is discarded and 20 is returned.
@@ -193,3 +177,10 @@ Do not use finalization for closing files or database connections. We will inste
 A finally block expresses cleanup that must usually happen as control leaves the associated try statement, whether execution completes normally, returns, or propagates an exception. A finally action can itself complete abruptly and change the eventual outcome.
 
 Trace a try that returns 7 and a finally that prints "cleanup". The print happens before the return completes. Explain why serious process termination can prevent cleanup and why returning from finally can obscure an earlier outcome.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The return value 7 is evaluated and the finally block executes before it is returned. If finally itself throws or returns, the previous completion can be replaced. Process-level termination can also prevent normal Java cleanup.
+
+</details>

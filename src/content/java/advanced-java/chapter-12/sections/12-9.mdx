@@ -75,3 +75,10 @@ The ZIP contains every Java source, JSP view, configuration, schema, migration, 
 MVC separates request handling, application model and presentation. The controller obtains and validates input, invokes service behavior, prepares model attributes and chooses a view or response. A JSP can render the prepared model.
 
 For a valid create-student request, the service saves the student and the controller redirects or forwards according to the intended flow. Explain which object holds request data and why persistence logic belongs outside the JSP template.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The controller receives form data, asks the service to perform creation and selects a view or redirect using the outcome. The service and persistence layers manage business rules and storage. The JSP's role is to render the supplied presentation model.
+
+</details>

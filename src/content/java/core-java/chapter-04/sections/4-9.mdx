@@ -99,3 +99,10 @@ Real HotSpot collectors combine these ideas rather than implementing only one te
 Garbage collection algorithms perform the shared task of distinguishing live from reclaimable objects. Marking discovers live objects. Sweeping recovers unused locations. Compacting moves objects where appropriate to create larger contiguous free regions, and copying moves live objects between regions.
 
 If two small live objects sit between unused spaces, compaction can gather the live objects closer together. A collector also maintains valid references to moved objects. Explain why free space can exist while a large contiguous allocation is difficult.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Unused memory may be split into small regions by remaining objects. When a collector compacts or copies objects in a way that consolidates free space, a larger contiguous allocation can become possible. It must preserve all valid references to relocated objects.
+
+</details>

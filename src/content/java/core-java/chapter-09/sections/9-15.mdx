@@ -52,3 +52,10 @@ PART IV — MODERN TASK MANAGEMENT
 ThreadLocal associates a separate value with each accessing thread. Different threads can use the same ThreadLocal field but retrieve their own entries. Values may remain associated with long-lived pool threads until removed or otherwise cleared.
 
 A request handler can set request-specific context and remove it in finally. Explain why a later task reusing that thread must not accidentally inherit the previous request's state.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The value can be associated with a long-lived pool thread even after a request ends. Removing that association in finally prevents a later task on the reused thread from seeing stale request-specific context through the same ThreadLocal key.
+
+</details>

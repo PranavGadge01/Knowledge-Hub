@@ -123,3 +123,10 @@ Neither form is universally faster. Choose the clearer representation. Both comm
 A method reference supplies an existing method as the behavior required by a compatible functional interface. The target type determines which parameters and return value are expected.
 
 `Function<String, Integer> length = String::length;` supplies an instance-method invocation where the given String becomes the receiver. `length.apply("Java")` returns four. Explain which object receives the call and why the method reference alone does not calculate a length.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Function.apply receives "Java" and the supplied method reference uses that String object as the length method's receiver. It returns four. The method reference establishes behavior whose execution needs a later invocation with a suitable argument.
+
+</details>

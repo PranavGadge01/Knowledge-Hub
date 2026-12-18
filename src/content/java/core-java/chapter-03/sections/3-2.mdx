@@ -1,6 +1,6 @@
 ### What is a class?
 
-A class is a user-defined reference type that defines the structure and behavior of its instances.
+A class defines a reference type and describes the state and behavior of its instances. Its fields store data, and its methods describe operations that code can invoke. A class may be supplied by Java's standard library, by another dependency or by the application developer.
 
 Your original notes describe a class as a blueprint or factory that produces objects. That is a useful mental model.
 
@@ -125,3 +125,10 @@ Therefore, creating 100 Student objects does not normally create 100 independent
 The class Student describes the fields and methods for student instances. Evaluating `Student first = new Student();` requests an instance, initializes it and stores the resulting reference in first. A second new expression creates a distinct instance.
 
 When calling `first.study()`, the receiver is the first object, so an instance method can read or change its fields. Explain why declaring `Student second;` alone creates neither a Student object nor an initialized local reference.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+`Student second;` reserves a local variable name and its type. Until it is definitely assigned, Java does not permit reading it. `new Student()` creates a Student object and yields a reference that can be assigned to second.
+
+</details>

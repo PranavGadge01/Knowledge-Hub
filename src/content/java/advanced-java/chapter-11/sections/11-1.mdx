@@ -33,3 +33,10 @@ The source examples describe a browser client on a laptop, mobile, PC or tablet.
 A console application reads and writes through its process's input and output streams. A web application receives requests from another program, often a browser, through a network protocol. A server waits for such requests and sends responses.
 
 A student search can use the same business logic in both applications. The console app gets an ID from a scanner and prints a result. The web app gets the ID from a request and sends a response. Explain which part changes and which computation can remain reusable.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The console version obtains input from a local stream and writes output to its destination. The web version receives an HTTP request and returns an HTTP response through a server. Searching for and validating the student can use the same independent business service.
+
+</details>

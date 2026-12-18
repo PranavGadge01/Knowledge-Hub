@@ -44,3 +44,10 @@ Portability is an agreement between the class-file format and a compatible runti
 For example, Path.of("data", "students.txt") lets the file API construct a platform-appropriate path. A hard-coded Windows drive path has a different portability story.
 
 Explain which part of execution the JVM abstracts and which assumptions still belong to the application.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The JVM abstracts execution of compatible bytecode. The application still makes assumptions about file paths, character encodings, native libraries and required platform capabilities. Using portable APIs reduces those assumptions.
+
+</details>

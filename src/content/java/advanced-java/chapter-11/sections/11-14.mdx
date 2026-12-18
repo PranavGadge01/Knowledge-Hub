@@ -26,3 +26,10 @@ An HTTP/2 connection can carry several streams (separate request/response exchan
 A container is the infrastructure that accepts connections, manages application mappings and invokes handlers using its execution model. Tomcat resolves the relevant web context and servlet mapping, then runs handling code through an available request execution path. Filters may participate before the servlet.
 
 Trace a GET through the connector, mapping, filter chain, servlet and response output. Explain which component understands the network protocol and which component applies the business logic.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The connector handles protocol-level communication, container mappings find the application and servlet, filters can intercept handling, and servlet code invokes the relevant application service. The container sends the response that this chain produces.
+
+</details>

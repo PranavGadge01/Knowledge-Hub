@@ -61,131 +61,107 @@ Pages per customer
 PrintJobManager.java
 
 ```java
+import java.util.*;
+public class PrintJobManager {
+    // 1. Immutable job data
+    record Job(
+        int id, String customer, int pages
+    ) {}
+    // 2. Application manager
+    static final class Manager {
+        private final Map<Integer, Job> jobs =
+        new LinkedHashMap<>();
+        private final Set<Integer> completed =
+        new HashSet<>();
+        private final Queue<Job> pending =
+        new PriorityQueue<>(
+            Comparator.comparingInt(Job::pages)
+            .thenComparingInt(Job::id)
+        );
+        private final Map<String, Integer>
+        pagesByCustomer = new TreeMap<>();
+        // 3. Submit and validate jobs
+        void submit(Job job) {
+            Objects.requireNonNull(job);
+            if (job.id() <= 0
+                || job.pages() <= 0
+                || job.customer() == null
+                || job.customer().isBlank()) {
+                throw new IllegalArgumentException(
+                    "Invalid job"
+                );
+            }
+            if (jobs.putIfAbsent(
+                job.id(), job) != null) {
+                throw new IllegalArgumentException(
+                    "Duplicate job ID"
+                );
+            }
+            pending.offer(job);
+        }
+        // 4. Process the next pending job
+        Job processNext() {
+            Job job = pending.poll();
+            if (job == null) {
+                return null;
+            }
+            completed.add(job.id());
+            pagesByCustomer.merge(
+                job.customer(),
+                job.pages(),
+                Integer::sum
+            );
+            return job;
+        }
+        // 5. Generate a report
+        void report() {
+            for (Job job : jobs.values()) {
+                System.out.printf(
+                    "%d | %s | %d | %s%n",
+                    job.id(),
+                    job.customer(),
+                    job.pages(),
+                    completed.contains(job.id())
+                    ? "DONE" : "PENDING"
+                );
+            }
+            System.out.println(
+                "Pages by customer: "
 
- import java.util.*;
- public class PrintJobManager {
- // 1. Immutable job data
- record Job(
+                + pagesByCustomer
 
-```
-
-int id, String customer, int pages
-
-```java
-
- ) {}
- // 2. Application manager
- static final class Manager {
- private final Map<Integer, Job> jobs =
- new LinkedHashMap<>();
- private final Set<Integer> completed =
- new HashSet<>();
- private final Queue<Job> pending =
- new PriorityQueue<>(
- Comparator.comparingInt(Job::pages)
- .thenComparingInt(Job::id)
- );
- private final Map<String, Integer>
- pagesByCustomer = new TreeMap<>();
- // 3. Submit and validate jobs
- void submit(Job job) {
- Objects.requireNonNull(job);
- if (job.id() <= 0
- || job.pages() <= 0
- || job.customer() == null
- || job.customer().isBlank()) {
- throw new IllegalArgumentException(
- "Invalid job"
- );
- }
- if (jobs.putIfAbsent(
- job.id(), job) != null) {
- throw new IllegalArgumentException(
- "Duplicate job ID"
- );
- }
- pending.offer(job);
- }
- // 4. Process the next pending job
- Job processNext() {
- Job job = pending.poll();
- if (job == null) {
- return null;
- }
- completed.add(job.id());
- pagesByCustomer.merge(
- job.customer(),
- job.pages(),
-
-```
-
-Integer::sum
-
-```java
-
- );
- return job;
- }
- // 5. Generate a report
- void report() {
- for (Job job : jobs.values()) {
- System.out.printf(
- "%d | %s | %d | %s%n",
- job.id(),
- job.customer(),
- job.pages(),
- completed.contains(job.id())
-
-```
-
-? "DONE" : "PENDING"
-
-```java
-
- );
- }
- System.out.println(
- "Pages by customer: "
-
-```
-
-+ pagesByCustomer
-
-```java
-
- );
- }
- }
- // 6. Application entry point
- public static void main(String[] args) {
- Manager manager = new Manager();
- manager.submit(
- new Job(101, "Amit", 20)
- );
- manager.submit(
- new Job(102, "Neha", 2)
- );
- manager.submit(
- new Job(103, "Amit", 5)
- );
- try {
- manager.submit(
- new Job(101, "Rahul", 3)
- );
- } catch (IllegalArgumentException e) {
- System.out.println(e.getMessage());
- }
- Job next;
- while ((next = manager.processNext())
- != null) {
- System.out.println(
- "Processed: " + next.id()
- );
- }
- manager.report();
- }
- }
-
+            );
+        }
+    }
+    // 6. Application entry point
+    public static void main(String[] args) {
+        Manager manager = new Manager();
+        manager.submit(
+            new Job(101, "Amit", 20)
+        );
+        manager.submit(
+            new Job(102, "Neha", 2)
+        );
+        manager.submit(
+            new Job(103, "Amit", 5)
+        );
+        try {
+            manager.submit(
+                new Job(101, "Rahul", 3)
+            );
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+        Job next;
+        while ((next = manager.processNext())
+            != null) {
+            System.out.println(
+                "Processed: " + next.id()
+            );
+        }
+        manager.report();
+    }
+}
 ```
 
 Compile and execute
@@ -196,25 +172,27 @@ java PrintJobManager
 
 I compiled and executed this implementation using OpenJDK 21.0.12.1, targeting Java 17. It compiled without warnings under -Xlint:all .
 
-Actual verified console output
+### Actual verified console output
 
-Duplicate job ID Processed: 102 Processed: 103 Processed: 101 101 | Amit | 20 | DONE 102 | Neha | 2 | DONE 103 | Amit | 5 | DONE
-
-```java
-
-  Pages by customer: {Amit=25, Neha=2}
-
+```text
+Duplicate job ID
+Processed: 102
+Processed: 103
+Processed: 101
+101 | Amit | 20 | DONE
+102 | Neha | 2 | DONE
+103 | Amit | 5 | DONE
+Pages by customer: {Amit=25, Neha=2}
 ```
 
 #### 7.27.3 Detailed code walkthrough
 
 
 
-Step 1 — Store all submitted jobs Map&lt;Integer, Job&gt; jobs =
+Step 1 — Store all submitted jobs
 
 ```java
-
- new LinkedHashMap<>();
+ Map<Integer, Job> jobs = new LinkedHashMap<>();
 
 ```
 
@@ -236,15 +214,11 @@ We then throw an IllegalArgumentException instead of overwriting the original jo
 
 Step 3 — Organize the processing queue
 
-Queue&lt;Job&gt; pending =
-
 ```java
-
- new PriorityQueue<>(
- Comparator.comparingInt(Job::pages)
- .thenComparingInt(Job::id)
- );
-
+Queue<Job> pending = new PriorityQueue<>(
+    Comparator.comparingInt(Job::pages)
+    .thenComparingInt(Job::id)
+);
 ```
 
 The queue processes shorter jobs first.
@@ -266,19 +240,12 @@ There is no need to iterate over the complete job history each time we want to d
 Step 5 — Aggregate customer statistics
 
 ```java
+pagesByCustomer.merge(
+    job.customer(),
+    job.pages(),
+    Integer::sum
 
- pagesByCustomer.merge(
- job.customer(),
- job.pages(),
-
-```
-
-Integer::sum
-
-```java
-
- );
-
+);
 ```
 
 If a customer is new, merge() creates the initial mapping.
@@ -447,3 +414,10 @@ A production implementation would need additional state-management guarantees ac
 Trace a submitted print job from its object creation to queue insertion, selection and removal. Identify where unique IDs are tracked, how priority or FIFO policy selects the next job, and how the running state changes.
 
 Submit two equal-priority jobs and explain the expected ordering according to the project's comparator. Identify the structure that enforces each decision.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+A job object is inserted into the selected structure under its key or priority contract. Polling removes the next job according to the project policy. Equal-priority ordering is determined by any tie-breaker supplied by that comparator, not by the name PriorityQueue alone.
+
+</details>

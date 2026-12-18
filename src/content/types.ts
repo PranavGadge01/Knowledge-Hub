@@ -23,7 +23,14 @@ export type Subject = {
   volumes: Volume[]
 }
 export type Question = { id: string; question: string; options: string[]; correct: number; explanation: string }
-export type InterviewQuestion = { id: string; question: string; answer: string; sectionAnchor?: string }
+export type InterviewQuestion = {
+  id: string
+  question: string
+  answer: string
+  sectionAnchor?: string
+  whyAsked?: string
+  followUps?: string[]
+}
 export type Assignment = { id: string; title: string; description: string; difficulty?: 'Beginner' | 'Intermediate' | 'Advanced'; group?: string }
 export type AssignmentGroup = { id: string; title: string }
 export type OutputChallenge = { id: string; code: string; output: string; explanation: string; title?: string; sectionAnchor?: string }

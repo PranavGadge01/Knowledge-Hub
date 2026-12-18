@@ -9,30 +9,28 @@ For example, a program that reads a user-supplied number and divides by it can e
 MultipleCatchDemo.java
 
 ```java
-
- public class MultipleCatchDemo {
- static void calculate(String input) {
- try {
- int number = Integer.parseInt(input);
- int result = 100 / number;
- System.out.println(result);
- } catch (NumberFormatException e) {
- System.out.println(
- "Enter a valid integer"
- );
- } catch (ArithmeticException e) {
- System.out.println(
- "Zero is not allowed"
- );
- }
- }
- public static void main(String[] args) {
- calculate("5");
- calculate("abc");
- calculate("0");
- }
- }
-
+public class MultipleCatchDemo {
+    static void calculate(String input) {
+        try {
+            int number = Integer.parseInt(input);
+            int result = 100 / number;
+            System.out.println(result);
+        } catch (NumberFormatException e) {
+            System.out.println(
+                "Enter a valid integer"
+            );
+        } catch (ArithmeticException e) {
+            System.out.println(
+                "Zero is not allowed"
+            );
+        }
+    }
+    public static void main(String[] args) {
+        calculate("5");
+        calculate("abc");
+        calculate("0");
+    }
+}
 ```
 
 **Output:**
@@ -50,15 +48,13 @@ Because exceptions follow inheritance rules, catch blocks must be ordered approp
 Incorrect:
 
 ```java
-
- try {
- Integer.parseInt("abc");
- } catch (Exception e) {
- System.out.println("General exception");
- } catch (NumberFormatException e) {
- System.out.println("Invalid number");
- }
-
+try {
+    Integer.parseInt("abc");
+} catch (Exception e) {
+    System.out.println("General exception");
+} catch (NumberFormatException e) {
+    System.out.println("Invalid number");
+}
 ```
 
 Compilation fails because the first catch already handles NumberFormatException.
@@ -66,15 +62,13 @@ Compilation fails because the first catch already handles NumberFormatException.
 Correct:
 
 ```java
-
- try {
- Integer.parseInt("abc");
- } catch (NumberFormatException e) {
- System.out.println("Invalid number");
- } catch (Exception e) {
- System.out.println("General exception");
- }
-
+try {
+    Integer.parseInt("abc");
+} catch (NumberFormatException e) {
+    System.out.println("Invalid number");
+} catch (Exception e) {
+    System.out.println("General exception");
+}
 ```
 
 The specific exception appears before its broader superclass.
@@ -86,15 +80,13 @@ The specific exception appears before its broader superclass.
 When several exception types need the same response, Java 7 introduced multi-catch syntax.
 
 ```java
-
- try {
- int number = Integer.parseInt(input);
- System.out.println(100 / number);
- } catch (NumberFormatException
- | ArithmeticException e) {
- System.out.println("Invalid calculation");
- }
-
+try {
+    int number = Integer.parseInt(input);
+    System.out.println(100 / number);
+} catch (NumberFormatException
+    | ArithmeticException e) {
+    System.out.println("Invalid calculation");
+}
 ```
 
 The vertical bar separates alternative exception types.
@@ -118,28 +110,26 @@ A multi-catch parameter is implicitly final.
 A try-catch statement can appear inside another try block.
 
 ```java
-
- public class NestedTryDemo {
- public static void main(String[] args) {
- try {
- System.out.println("Outer try");
- try {
- int result = 10 / 0;
- } catch (ArithmeticException e) {
- System.out.println(
- "Inner handler"
- );
- }
- int[] values = {10, 20};
- System.out.println(values[5]);
- } catch (ArrayIndexOutOfBoundsException e) {
- System.out.println(
- "Outer handler"
- );
- }
- }
- }
-
+public class NestedTryDemo {
+    public static void main(String[] args) {
+        try {
+            System.out.println("Outer try");
+            try {
+                int result = 10 / 0;
+            } catch (ArithmeticException e) {
+                System.out.println(
+                    "Inner handler"
+                );
+            }
+            int[] values = {10, 20};
+            System.out.println(values[5]);
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println(
+                "Outer handler"
+            );
+        }
+    }
+}
 ```
 
 **Output:**
@@ -154,3 +144,10 @@ Nested handling is useful when distinct operations need different recovery bound
 Different failure types often call for different responses. Multiple catch clauses let the program distinguish them. Because subtypes match handlers for their supertypes, Java requires reachable ordering.
 
 If IOException is caught first, a subsequent FileNotFoundException handler in that same sequence would be unreachable. Multi-catch groups distinct allowed types when the same response applies. Explain how the runtime chooses the first matching handler.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Java considers handlers in their written order and selects the first compatible one. A superclass handler first would also match a subtype, making that later dedicated catch unreachable. A valid multi-catch groups alternatives that can share one implementation.
+
+</details>

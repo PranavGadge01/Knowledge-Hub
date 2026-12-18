@@ -246,3 +246,10 @@ We will revisit runtime class information, reflection and annotations when study
 Object is the root class for ordinary Java class inheritance. Methods such as equals, hashCode and toString provide common operations that classes may override. The default equals behavior compares object identity. A value-oriented class can define its own equality using significant fields.
 
 Two separate Student objects can represent the same student ID. If the class defines equal IDs as equal students, it must provide compatible hash codes. Explain why equality of important data and identity of the allocated object are separate ideas.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Object identity asks whether the references identify one instance. A class can define logical equality using fields such as student ID. Hash-based collections require equal objects to provide equal hash codes, even if they are distinct instances.
+
+</details>

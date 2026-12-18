@@ -34,3 +34,10 @@ The source ProductServlet’s product/name/price snippets remain useful method e
 Trace the complete student-management request. The browser sends input, the controller validates request data, the service applies business rules, the DAO communicates with persistence, and the controller returns a response.
 
 Then follow an invalid ID or database failure. Explain who detects the problem, which work is skipped, which resources get closed, and what the client receives.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Invalid request input can be rejected before invoking persistence. Database errors occur during data work and must propagate or be translated. The resource owner handles cleanup and the controller presents the corresponding result to the client.
+
+</details>

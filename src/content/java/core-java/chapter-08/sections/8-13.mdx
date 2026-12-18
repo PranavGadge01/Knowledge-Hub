@@ -5,11 +5,9 @@ A major advantage of the Stream API is that the same general pipeline can be eva
 
 
 ```java
-
- numbers.stream()
- .map(n -> n * n)
- .collect(Collectors.toList());
-
+numbers.stream()
+.map(n -> n * n)
+.collect(Collectors.toList());
 ```
 
 Processes the pipeline in sequential mode.
@@ -19,11 +17,9 @@ Processes the pipeline in sequential mode.
 
 
 ```java
-
- numbers.parallelStream()
- .map(n -> n * n)
- .collect(Collectors.toList());
-
+numbers.parallelStream()
+.map(n -> n * n)
+.collect(Collectors.toList());
 ```
 
 Allows the implementation to divide work among multiple execution tasks.
@@ -31,12 +27,10 @@ Allows the implementation to divide work among multiple execution tasks.
 Alternatively:
 
 ```java
-
- numbers.stream()
- .parallel()
- .map(n -> n * n)
- .collect(Collectors.toList());
-
+numbers.stream()
+.parallel()
+.map(n -> n * n)
+.collect(Collectors.toList());
 ```
 
 #### 8.13.3 Internal parallel execution
@@ -95,12 +89,10 @@ The example does not establish that parallel evaluation is faster.
 Incorrect:
 
 ```java
-
- List<Integer> result = new ArrayList<>();
- IntStream.rangeClosed(1, 1000)
- .parallel()
- .forEach(result::add);
-
+List<Integer> result = new ArrayList<>();
+IntStream.rangeClosed(1, 1000)
+.parallel()
+.forEach(result::add);
 ```
 
 Multiple tasks may modify the same unsynchronized ArrayList concurrently.
@@ -166,3 +158,10 @@ For actual performance comparisons, benchmark representative workloads using a s
 Parallel streams can split a traversable source into parts, process independent portions using multiple tasks, and combine partial results. The framework needs operations whose results remain correct under the allowed partitioning and ordering.
 
 Summing independent numbers is suited to combination. Adding every value to one ordinary shared ArrayList can race. Explain how a parallel collector can accumulate partial results and why scheduling overhead can outweigh benefits on small workloads.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The parallel framework can split data, accumulate results independently and combine them. This avoids concurrent mutation of a single ordinary list. Task creation, splitting and coordination add cost, so a smaller dataset can be faster sequentially.
+
+</details>

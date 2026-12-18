@@ -41,3 +41,10 @@ Reference: [Hibernate ORM introduction](https://docs.hibernate.org/orm/7.4/intro
 ORM is the general mapping approach. JPA, now Jakarta Persistence, specifies a Java persistence API and mapping contract. Hibernate supplies an implementation and additional native APIs.
 
 An application may call EntityManager methods defined by the persistence API while the Hibernate provider performs object management and database communication. Explain why the interface contract and the runtime provider are distinct.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Jakarta Persistence defines types and behavioral contracts available to clients. Hibernate supplies provider implementations and native extensions. An EntityManager reference can therefore call standardized operations implemented by Hibernate's runtime code.
+
+</details>

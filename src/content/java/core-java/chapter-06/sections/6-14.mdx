@@ -27,14 +27,12 @@ Handling InterruptedException
 Consider:
 
 ```java
-
- try {
- Thread.sleep(1000);
- } catch (InterruptedException e) {
- Thread.currentThread().interrupt();
- return;
- }
-
+try {
+    Thread.sleep(1000);
+} catch (InterruptedException e) {
+    Thread.currentThread().interrupt();
+    return;
+}
 ```
 
 For operations such as sleep(), interruption is reported using InterruptedException and the interrupt status is cleared.
@@ -73,3 +71,10 @@ PART II — FILE HANDLING AND JAVA I/O
 Exception handling should occur where an operation can recover, translate the failure or report it meaningfully. Catching a broad type and silently continuing can leave the caller believing a failed action succeeded.
 
 Suppose saving a student record fails. The caller must know the record was not saved, rather than receiving a misleading success message. Explain which layer can retry, which can provide context and which should inform the user.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The layer that can recover from a failure may retry under its policy. A lower-level layer may attach technical context or propagate the cause. The boundary responsible for user feedback must avoid reporting success when persistence actually failed.
+
+</details>

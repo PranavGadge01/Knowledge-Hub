@@ -109,11 +109,9 @@ Reduction combines multiple stream elements using an associative operation.
 **Example:**
 
 ```java
-
- int sum = Stream.of(10, 20, 30)
- .reduce(0, Integer::sum);
- System.out.println(sum);
-
+int sum = Stream.of(10, 20, 30)
+.reduce(0, Integer::sum);
+System.out.println(sum);
 ```
 
 **Output:**
@@ -131,12 +129,10 @@ Result: sum of all values.
 Conceptually:
 
 ```java
-
- int result = 0;
- for (int n : numbers) {
- result = result + n;
- }
-
+int result = 0;
+for (int n : numbers) {
+    result = result + n;
+}
 ```
 
 The identity must act as a neutral starting value for the applicable operation.
@@ -158,11 +154,8 @@ The sequence for the addition demonstration is 2, 3, 4, 5. Its accumulator begin
 
 Form 1 — Without identity
 
-Optional&lt;Integer&gt; total =
-
 ```java
-
- Stream.of(10, 20, 30)
+ Optional<Integer> total = Stream.of(10, 20, 30)
  .reduce(Integer::sum);
 
 ```
@@ -261,3 +254,10 @@ Avoid using reduce() to repeatedly mutate and return the same shared ArrayList o
 Terminal operations initiate traversal and produce an outcome, such as a count, an optional result, a collected container or side effects. Reduction combines values using an operation and possibly an identity value.
 
 Sum 2, 3 and 4 with identity zero and addition. Sequentially the accumulator becomes 2, 5 and 9. Explain why an associative combination is important when parallel execution can group values differently.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Sequential accumulation from zero gives 2, then 5, then 9. A parallel reduction can group partial results differently, so its combining operation and identity need to obey the required reduction rules. Integer addition in this example satisfies the needed associativity.
+
+</details>

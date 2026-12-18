@@ -46,3 +46,10 @@ Reference: [Hibernate flushing](https://docs.hibernate.org/orm/7.4/userguide/htm
 Dirty checking detects relevant changes to managed entity state. Hibernate can use snapshots or enhanced tracking mechanisms to identify changes. Flush synchronizes pending persistence changes with the database transaction, while commit completes that transaction under its contract.
 
 Retrieve a managed student, modify the name, then flush. The provider can issue an update even without an explicit SQL call from the application. Explain why a successful flush is not the same as a completed database commit.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Flush can execute the SQL update inside the still-open database transaction. Commit completes the transaction according to the database's guarantees. A rollback after a successful flush can undo the pending database change even if the Java object still holds its edited name.
+
+</details>

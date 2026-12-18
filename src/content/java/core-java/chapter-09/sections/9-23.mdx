@@ -85,3 +85,10 @@ A faster implementation is not useful if it loses records or violates business r
 Performance and concurrency behavior require observations under representative conditions. Thread dumps can reveal blocked or waiting execution, and controlled tests can explore interleavings. Measuring latency and throughput answers separate questions.
 
 If requests stall, inspect where threads wait and which thread holds a required lock. Explain why a passing single-thread test cannot establish that all concurrent executions preserve the application's invariants.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Inspect thread stacks and the locks or external operations that they are awaiting. A single passing execution checks one schedule only. Repeated tests, explicit invariants and controlled interleavings provide better evidence about correctness.
+
+</details>

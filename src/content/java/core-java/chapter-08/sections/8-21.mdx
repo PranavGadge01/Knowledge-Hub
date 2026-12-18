@@ -89,3 +89,10 @@ Text blocks also support the `\s` escape sequence for explicit spaces and a line
 A text block makes multiline string literals easier to write. The compiler processes its line endings, incidental indentation and escape sequences according to language rules, producing an ordinary String value.
 
 Represent a short JSON document as a text block rather than concatenating lines. Explain where the text content is determined and why text-block syntax does not automatically parse or validate JSON.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The compiler converts the text-block literal into an ordinary String according to indentation, newline and escape rules. JSON validation requires a parser or application logic because the String type itself does not enforce JSON syntax.
+
+</details>

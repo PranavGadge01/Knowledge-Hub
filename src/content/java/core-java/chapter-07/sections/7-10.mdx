@@ -1,14 +1,12 @@
 TreeSet stores unique elements in sorted order.
 
 ```java
-
- Set<Integer> numbers = new TreeSet<>();
- numbers.add(30);
- numbers.add(10);
- numbers.add(20);
- numbers.add(10);
- System.out.println(numbers);
-
+Set<Integer> numbers = new TreeSet<>();
+numbers.add(30);
+numbers.add(10);
+numbers.add(20);
+numbers.add(10);
+System.out.println(numbers);
 ```
 
 **Output:**
@@ -93,15 +91,9 @@ The tree may use rotations and recoloring after insertions or deletions.
 
 A red-black tree is not necessarily perfectly balanced. Its height remains O(log n).
 
-Interactive red-black insertion demonstration
+### Follow a red-black insertion
 
-Insert 10, 20, 30 1/4
-
-10
-
-Insert 10. The root is black.
-
-Reset Back Next step
+Use the red-black insertion experiment below to insert 10, then 20, then 30. Its first state contains only 10 as the black root. The later steps show the balancing operations.
 
 Illustrates one specific red-black insertion case. Missing black sentinel leaves are omitted. Other insertion and deletion cases require different rotations or recoloring.
 
@@ -112,83 +104,49 @@ Illustrates one specific red-black insertion case. Missing black sentinel leaves
 TreeSet implements NavigableSet, providing powerful nearest-element and range operations.
 
 ```java
-
- import java.util.*;
- public class NavigableSetDemo {
- public static void main(String[] args) {
-
+import java.util.*;
+public class NavigableSetDemo {
+    public static void main(String[] args) {
+        NavigableSet<Integer> marks = new TreeSet<>(
+            List.of(40, 60, 80, 100)
+        );
+        System.out.println(marks.first());
+        System.out.println(marks.last());
+        System.out.println(marks.lower(80));
+        System.out.println(marks.floor(80));
+        System.out.println(marks.ceiling(70));
+        System.out.println(marks.higher(80));
+        System.out.println(
+            marks.subSet(40, true, 80, true)
+        );
+    }
+}
 ```
 
-NavigableSet&lt;Integer&gt; marks =
+**Output**
 
-```java
-
- new TreeSet<>(
- List.of(40, 60, 80, 100)
- );
- System.out.println(marks.first());
- System.out.println(marks.last());
- System.out.println(marks.lower(80));
- System.out.println(marks.floor(80));
- System.out.println(marks.ceiling(70));
- System.out.println(marks.higher(80));
- System.out.println(
- marks.subSet(40, true, 80, true)
- );
- }
- }
-
-```
-
-**Output:**
-
-40 100 60 80 80 100 [40, 60, 80]
-
-Interactive navigation explorer
-
-Search value 70
-
-70 20 40 60 80 100 70
-
-```java
-
-  lower(x)
-
-```
-
+```text
+40
+100
 60
-
-Strictly smaller
-
-```java
-
-            floor(x)
-
-```
-
-60
-
-Smaller or equal
-
-```java
-
-  ceiling(x)
-
-```
-
 80
-
-Greater or equal
-
-```java
-
-            higher(x)
-
+80
+100
+[40, 60, 80]
 ```
 
-80
+### Predict the nearest element
 
-Strictly greater
+For a sorted set with values on both sides of 70, including 60 and 80 as its nearest neighbors, the navigation methods produce these results.
+
+| Operation | Rule | Result for 70 |
+| --- | --- | ---: |
+| `lower(70)` | Strictly smaller | 60 |
+| `floor(70)` | Smaller or equal | 60 |
+| `ceiling(70)` | Greater or equal | 80 |
+| `higher(70)` | Strictly greater | 80 |
+
+When the queried value already exists, floor and ceiling may return that same value, while lower and higher still seek strict neighbors.
 
 #### 7.10.5 TreeSet equality trap
 
@@ -199,15 +157,13 @@ TreeSet determines whether an element is already present using its ordering comp
 If compareTo() or compare() returns zero, the element is treated as already present.
 
 ```java
-
- Set<String> words = new TreeSet<>(
- Comparator.comparingInt(String::length)
- );
- words.add("Java");
- words.add("Core");
- words.add("Spring");
- System.out.println(words);
-
+Set<String> words = new TreeSet<>(
+    Comparator.comparingInt(String::length)
+);
+words.add("Java");
+words.add("Core");
+words.add("Spring");
+System.out.println(words);
 ```
 
 **Output:**
@@ -216,15 +172,11 @@ If compareTo() or compare() returns zero, the element is treated as already pres
 
 Java and Core have equal lengths, so the comparator considers them equivalent. If you want to retain both, add a tie-breaker:
 
-Comparator&lt;String&gt; order =
-
 ```java
-
- Comparator.comparingInt(String::length)
- .thenComparing(
- Comparator.naturalOrder()
- );
-
+Comparator<String> order = Comparator.comparingInt(String::length)
+.thenComparing(
+    Comparator.naturalOrder()
+);
 ```
 
 For TreeSet to obey the general Set equality contract, its ordering should be consistent with equals().
@@ -277,3 +229,10 @@ PART IV — QUEUE AND DEQUE
 TreeSet maintains ordered unique elements by their comparison relationship. A typical implementation uses a balanced search tree, in which comparison determines the next branch. Balancing keeps common search paths efficient.
 
 Insert 30, 10 and 20 and observe the sorted encounter order. If compare returns zero, the set treats elements as equivalent for ordering purposes. Explain why comparator consistency with equals is important.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The sorted order is 10, 20, 30. The ordering comparison decides which direction lookup follows, and comparison zero treats a candidate as the same ordering element. A comparator inconsistent with equals can produce surprising Set behavior.
+
+</details>

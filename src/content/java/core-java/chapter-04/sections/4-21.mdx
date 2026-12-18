@@ -194,3 +194,10 @@ This distinction is useful when studying lambdas, but mutable captured state als
 A local class is declared inside a block such as a method body. It can be given behavior and instantiated while its name is in scope. It may capture local variables that are final or effectively final.
 
 A method can create a local class that reports an input value. If its instance escapes the method, the values needed by its behavior can still be retained. Explain why captured local values have an assignment restriction.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+A captured local value can be used after the declaring method returns because the created behavior retains the necessary captured state. Java's final or effectively final restriction avoids the need to expose a mutable local variable slot across invocations.
+
+</details>

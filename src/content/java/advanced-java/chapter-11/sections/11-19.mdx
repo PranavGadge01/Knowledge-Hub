@@ -33,3 +33,10 @@ We have made our JDBC application accessible to a browser. We can now ask how to
 Explain one servlet request using the complete execution chain from browser to container to servlet to response. Include request scope, response commitment, concurrency and data access where relevant.
 
 Then describe the difference between a deployment failure, a missing mapping and a servlet method failure in terms of the stage where execution stops.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Deployment failure occurs before the application is available, a missing mapping fails during request routing, and an exception in a servlet occurs after handling begins. The observed status and logs help identify which stage failed.
+
+</details>

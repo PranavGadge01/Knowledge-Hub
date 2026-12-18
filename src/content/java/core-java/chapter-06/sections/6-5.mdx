@@ -1,13 +1,11 @@
 Basic syntax
 
 ```java
-
- try {
- // Code that may fail
- } catch (ExceptionType e) {
- // Handle the applicable failure
- }
-
+try {
+    // Code that may fail
+} catch (ExceptionType e) {
+    // Handle the applicable failure
+}
 ```
 
 The try block contains the operation being monitored.
@@ -21,30 +19,28 @@ The catch block defines what happens when an exception of a compatible type esca
 Consider a simple division application.
 
 ```java
-
- public class DivisionDemo {
- static void divide(int a, int b) {
- System.out.println("Starting division");
- try {
- int result = a / b;
- System.out.println(
- "Result: " + result
- );
- System.out.println("Division complete");
- } catch (ArithmeticException e) {
- System.out.println(
- "Cannot divide by zero"
- );
- }
- System.out.println("Method continues");
- }
- public static void main(String[] args) {
- divide(10, 2);
- System.out.println("---");
- divide(10, 0);
- }
- }
-
+public class DivisionDemo {
+    static void divide(int a, int b) {
+        System.out.println("Starting division");
+        try {
+            int result = a / b;
+            System.out.println(
+                "Result: " + result
+            );
+            System.out.println("Division complete");
+        } catch (ArithmeticException e) {
+            System.out.println(
+                "Cannot divide by zero"
+            );
+        }
+        System.out.println("Method continues");
+    }
+    public static void main(String[] args) {
+        divide(10, 2);
+        System.out.println("---");
+        divide(10, 0);
+    }
+}
 ```
 
 **Expected output:**
@@ -72,31 +68,11 @@ Execution flow
 
 If there is no matching handler, or the handler itself fails, the exception propagates instead of following the normal continuation path.
 
-Interactive try-catch execution laboratory
+### The execution path for a zero divisor
 
-Divisor b 0
+<Flow steps={['Enter try', 'Evaluate 10 / 0', 'ArithmeticException', 'Skip remaining try statements', 'Run the matching catch', 'Continue after catch']} />
 
-0
-
-```java
-
-   int result = 10 / 0;
-
-```
-
-Enter try
-
-ArithmeticException thrown
-
-Skip remaining try statements
-
-Execute catch Continue after catch
-
-Simulated console
-
-No output yet
-
-Reset Execute next Run all
+Before execution begins, the console is empty. Use the try-catch laboratory later in this section to step through that path and compare it with a nonzero divisor.
 
 #### 6.5.2 How try-catch works internally in the JVM
 
@@ -145,3 +121,10 @@ This connects exception handling directly with Chapter 4's stack frames, operand
 A try block marks code whose abrupt completion may be handled. If an exception is thrown, the JVM searches for a compatible catch clause covering the failing execution point. When one matches, its parameter receives a reference to the exception object and the handler runs.
 
 If a try block parses a number and then prints it, malformed input skips the print and transfers to a matching NumberFormatException handler. Explain why execution does not resume at the failing parse.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The parse expression fails before it produces a value, so the following print statement is skipped. The compatible catch receives the exception reference. When the handler completes normally, execution continues after the try-catch statement.
+
+</details>

@@ -184,3 +184,10 @@ We will explore those rules in Section 3.18.
 Inheritance lets a subclass reuse accessible behavior and participate in the superclass type's contract. When `Dog` extends Animal, constructing a Dog creates one object whose initialization includes Animal's instance state. Java can treat its reference as an Animal where that type is expected.
 
 Consider Animal declaring eat and Dog inheriting it. The call `dog.eat()` uses the available inherited method on the Dog receiver. Explain how a subclass relationship differs from one object merely holding a reference to another.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Inheritance places Dog in Animal's type hierarchy, so Dog can use accessible inherited behavior and be passed where Animal is expected. Composition places a reference to another object in a class's state. It establishes a different relationship between two instances.
+
+</details>

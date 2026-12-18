@@ -4,284 +4,284 @@ export const interview = [
   {
     "id": "java-core-6-interview-01-what-is-an-exception-in-java",
     "question": "What is an exception in Java?",
-    "answer": "An exception is an object describing an abnormal condition that interrupts ordinary statement flow; Java propagates it until a compatible handler or thread boundary is reached.",
+    "answer": "A throwable object carrying information about an abnormal condition. Throwing it interrupts normal execution until a compatible handler is found or the invocation chain terminates.",
     "sectionAnchor": "section-6-1"
   },
   {
     "id": "java-core-6-interview-02-what-is-the-difference-between-an-exception-and-an-error",
     "question": "What is the difference between an Exception and an Error?",
-    "answer": "Error extends Throwable independently of Exception. It is not caught by catch(Exception); recovery is generally not reliable.",
-    "sectionAnchor": "section-6-1"
+    "answer": "Exception and Error are separate branches of Throwable. Exception covers many application failure conditions, while Error generally describes serious runtime or environment conditions that ordinary recovery is not designed to handle.",
+    "sectionAnchor": "section-6-2"
   },
   {
     "id": "java-core-6-interview-03-what-are-checked-exceptions",
     "question": "What are checked exceptions?",
-    "answer": "A checked exception is a Throwable subtype outside RuntimeException and Error; a method must catch it or declare it.",
-    "sectionAnchor": "section-6-1"
+    "answer": "Checked exceptions are Throwable types except those in the RuntimeException and Error branches. The compiler requires code to catch or declare checked exceptions that can escape.",
+    "sectionAnchor": "section-6-3"
   },
   {
     "id": "java-core-6-interview-04-do-checked-exceptions-occur-at-compile-time",
     "question": "Do checked exceptions occur at compile time?",
-    "answer": "A checked exception is a Throwable subtype outside RuntimeException and Error; a method must catch it or declare it.",
-    "sectionAnchor": "section-6-1"
+    "answer": "No. They are thrown while the program executes. javac checks the possibility at compile time and enforces the catch-or-declare obligation.",
+    "sectionAnchor": "section-6-3"
   },
   {
     "id": "java-core-6-interview-05-can-unchecked-exceptions-be-caught",
     "question": "Can unchecked exceptions be caught?",
-    "answer": "A checked exception is a Throwable subtype outside RuntimeException and Error; a method must catch it or declare it.",
-    "sectionAnchor": "section-6-1"
+    "answer": "Yes. A catch block can catch an unchecked exception using a compatible type, for example catch (NumberFormatException e). The compiler simply does not require it.",
+    "sectionAnchor": "section-6-3"
   },
   {
     "id": "java-core-6-interview-06-does-catch-exception-e-catch-outofmemoryerror",
     "question": "Does catch(Exception e) catch OutOfMemoryError?",
-    "answer": "Error extends Throwable independently of Exception. It is not caught by catch(Exception); recovery is generally not reliable.",
-    "sectionAnchor": "section-6-1"
+    "answer": "No. OutOfMemoryError extends Error, which is a separate branch from Exception. It can be matched by Error or Throwable handlers, although useful recovery may be difficult.",
+    "sectionAnchor": "section-6-4"
   },
   {
     "id": "java-core-6-interview-07-what-happens-when-integer-division-uses-a-zero-divisor",
     "question": "What happens when integer division uses a zero divisor?",
-    "answer": "Integer division by zero throws ArithmeticException at run time; floating-point division instead yields infinity or NaN.",
+    "answer": "The integer division operation throws ArithmeticException when the divisor is zero. The surrounding expression completes abruptly and an applicable handler can run.",
     "sectionAnchor": "section-6-1"
   },
   {
     "id": "java-core-6-interview-08-does-floating-point-division-by-zero-throw-arithmeticexception",
     "question": "Does floating-point division by zero throw ArithmeticException?",
-    "answer": "Integer division by zero throws ArithmeticException at run time; floating-point division instead yields infinity or NaN.",
+    "answer": "No. IEEE 754 floating-point division by zero produces signed infinity for a nonzero numerator or NaN for zero divided by zero.",
     "sectionAnchor": "section-6-1"
   },
   {
     "id": "java-core-6-interview-09-can-we-have-multiple-catch-blocks",
     "question": "Can we have multiple catch blocks?",
-    "answer": "One try can have several catch clauses. Java tests them in order and selects the first compatible handler.",
-    "sectionAnchor": "section-6-1"
+    "answer": "Yes. A try statement can have several catch clauses. The first compatible handler is selected for the thrown object.",
+    "sectionAnchor": "section-6-6"
   },
   {
     "id": "java-core-6-interview-10-why-must-a-subclass-catch-appear-before-its-superclass-catch",
     "question": "Why must a subclass catch appear before its superclass catch?",
-    "answer": "Put the more specific catch first. A superclass catch first would already handle the subclass, making the later clause unreachable.",
-    "sectionAnchor": "section-6-1"
+    "answer": "A superclass catch also matches its applicable subtypes. Placing it first would make a later catch for that subtype unreachable, so the compiler rejects that order.",
+    "sectionAnchor": "section-6-6"
   },
   {
     "id": "java-core-6-interview-11-can-multi-catch-contain-ioexception-and-filenotfoundexception-together",
     "question": "Can multi-catch contain IOException and FileNotFoundException together?",
-    "answer": "No. FileNotFoundException extends IOException, so those alternatives are related by subtyping and are illegal together in one multi-catch.",
-    "sectionAnchor": "section-6-1"
+    "answer": "No. FileNotFoundException is a subtype of IOException. Alternatives in one multi-catch cannot be related by subtype inheritance; catch IOException or use distinct compatible handlers.",
+    "sectionAnchor": "section-6-6"
   },
   {
     "id": "java-core-6-interview-12-can-try-exist-without-catch",
     "question": "Can try exist without catch?",
-    "answer": "Yes. A try may use finally without catch, and try-with-resources may also omit catch when cleanup is the only local concern.",
-    "sectionAnchor": "section-6-1"
+    "answer": "Yes. A traditional try can use finally without catch. A try-with-resources statement can omit both catch and finally and still arrange for resource closure.",
+    "sectionAnchor": "section-6-7"
   },
   {
     "id": "java-core-6-interview-13-does-finally-always-execute",
     "question": "Does finally always execute?",
-    "answer": "finally runs for normal and most abrupt Java completions, but not if the JVM or process stops; returning from finally can discard a pending result or exception.",
-    "sectionAnchor": "section-6-5"
+    "answer": "It normally runs when the associated try/catch completes, including a return or throw. Abrupt process termination or a path that never leaves the try can prevent execution.",
+    "sectionAnchor": "section-6-7"
   },
   {
     "id": "java-core-6-interview-14-what-happens-if-finally-contains-a-return",
     "question": "What happens if finally contains a return?",
-    "answer": "finally runs for normal and most abrupt Java completions, but not if the JVM or process stops; returning from finally can discard a pending result or exception.",
-    "sectionAnchor": "section-6-5"
+    "answer": "A return in finally replaces an earlier pending return or thrown exception. For example, try returning 10 and finally returning 20 produces 20. Avoid this because it can hide failures.",
+    "sectionAnchor": "section-6-7"
   },
   {
     "id": "java-core-6-interview-15-what-is-the-difference-between-throw-and-throws",
     "question": "What is the difference between throw and throws?",
-    "answer": "throw raises one Throwable object; throws declares exception types a method may propagate.",
-    "sectionAnchor": "section-6-2"
+    "answer": "throw is a statement that initiates propagation of a throwable object. throws in a method declaration describes possible exceptions that may escape, especially checked exceptions.",
+    "sectionAnchor": "section-6-8"
   },
   {
     "id": "java-core-6-interview-16-what-happens-when-throw-null-executes",
     "question": "What happens when throw null executes?",
-    "answer": "throw raises one Throwable object; throws declares exception types a method may propagate.",
-    "sectionAnchor": "section-6-2"
+    "answer": "Java throws NullPointerException because the supplied reference identifies no Throwable object. The throw statement completes abruptly.",
+    "sectionAnchor": "section-6-8"
   },
   {
     "id": "java-core-6-interview-17-what-is-exception-propagation",
     "question": "What is exception propagation?",
-    "answer": "An unhandled exception moves to the caller; frames that complete abruptly are unwound until a compatible handler is found.",
-    "sectionAnchor": "section-6-1"
+    "answer": "When a method has no compatible handler for a thrown exception, its invocation completes abruptly and the exception is considered in its caller. This continues until a handler or thread boundary.",
+    "sectionAnchor": "section-6-9"
   },
   {
     "id": "java-core-6-interview-18-what-is-stack-unwinding",
     "question": "What is stack unwinding?",
-    "answer": "An unhandled exception moves to the caller; frames that complete abruptly are unwound until a compatible handler is found.",
-    "sectionAnchor": "section-6-1"
+    "answer": "Stack unwinding removes active method frames as an exception propagates outward. Applicable finally blocks and resource cleanup execute as control leaves their scopes.",
+    "sectionAnchor": "section-6-9"
   },
   {
     "id": "java-core-6-interview-19-how-can-you-create-a-custom-checked-exception",
     "question": "How can you create a custom checked exception?",
-    "answer": "A checked exception is a Throwable subtype outside RuntimeException and Error; a method must catch it or declare it.",
-    "sectionAnchor": "section-6-1"
+    "answer": "Declare a class extending Exception or another appropriate checked-exception type, then provide useful constructors. Code throwing it must satisfy the checked-exception rules.",
+    "sectionAnchor": "section-6-10"
   },
   {
     "id": "java-core-6-interview-20-how-can-you-create-a-custom-unchecked-exception",
     "question": "How can you create a custom unchecked exception?",
-    "answer": "A checked exception is a Throwable subtype outside RuntimeException and Error; a method must catch it or declare it.",
-    "sectionAnchor": "section-6-1"
+    "answer": "Declare a subclass of RuntimeException, providing constructors for relevant messages and causes. Callers may catch it but are not forced to declare or handle it.",
+    "sectionAnchor": "section-6-10"
   },
   {
     "id": "java-core-6-interview-21-what-is-exception-chaining",
     "question": "What is exception chaining?",
-    "answer": "Use a domain-specific checked or unchecked exception and preserve a lower-level failure with the cause constructor.",
-    "sectionAnchor": "section-6-1"
+    "answer": "Chaining associates a higher-level exception with an underlying cause, usually by passing the original exception to a constructor. getCause retrieves that cause so diagnostics retain the original failure.",
+    "sectionAnchor": "section-6-10"
   },
   {
     "id": "java-core-6-interview-22-can-an-overriding-method-declare-a-broader-checked-exception",
     "question": "Can an overriding method declare a broader checked exception?",
-    "answer": "A checked exception is a Throwable subtype outside RuntimeException and Error; a method must catch it or declare it.",
-    "sectionAnchor": "section-6-1"
+    "answer": "No. An override cannot broaden the checked exceptions permitted by the overridden contract. It can use a compatible subtype, and unchecked exceptions follow different declaration rules.",
+    "sectionAnchor": "section-6-11"
   },
   {
     "id": "java-core-6-interview-23-can-an-overriding-method-declare-fewer-checked-exceptions",
     "question": "Can an overriding method declare fewer checked exceptions?",
-    "answer": "A checked exception is a Throwable subtype outside RuntimeException and Error; a method must catch it or declare it.",
-    "sectionAnchor": "section-6-1"
+    "answer": "Yes. An override can declare fewer checked exceptions, narrower allowed checked types, or no checked exceptions. This remains compatible with callers relying on the parent contract.",
+    "sectionAnchor": "section-6-11"
   },
   {
     "id": "java-core-6-interview-24-what-is-try-with-resources",
     "question": "What is try-with-resources?",
-    "answer": "Try-with-resources closes each initialized AutoCloseable resource in reverse declaration order, including on abrupt completion.",
-    "sectionAnchor": "section-6-10"
+    "answer": "A try statement declaring AutoCloseable resources automatically calls close on successfully initialized resources when control leaves the statement, even after a failure.",
+    "sectionAnchor": "section-6-12"
   },
   {
     "id": "java-core-6-interview-25-in-which-order-are-multiple-resources-closed",
     "question": "In which order are multiple resources closed?",
-    "answer": "Try-with-resources closes each initialized AutoCloseable resource in reverse declaration order, including on abrupt completion.",
-    "sectionAnchor": "section-6-10"
+    "answer": "Reverse order of successful initialization. If resources A and then B are opened, B is closed before A. This supports dependencies between resources.",
+    "sectionAnchor": "section-6-12"
   },
   {
     "id": "java-core-6-interview-26-what-happens-if-both-processing-and-closing-throw-exceptions",
     "question": "What happens if both processing and closing throw exceptions?",
-    "answer": "throw raises one Throwable object; throws declares exception types a method may propagate.",
-    "sectionAnchor": "section-6-1"
+    "answer": "If the processing body throws and closing also throws, the body exception is normally propagated as primary and the close failure is stored as suppressed.",
+    "sectionAnchor": "section-6-13"
   },
   {
     "id": "java-core-6-interview-27-what-is-the-difference-between-getcause-and-getsuppressed",
     "question": "What is the difference between getCause() and getSuppressed()?",
-    "answer": "When a body exception is primary, close failures are attached with getSuppressed(); getCause() identifies the wrapped cause.",
-    "sectionAnchor": "section-6-11"
+    "answer": "getCause identifies an underlying exception attached to explain the current one. getSuppressed returns secondary failures retained alongside the primary failure, such as a close failure in try-with-resources.",
+    "sectionAnchor": "section-6-13"
   },
   {
     "id": "java-core-6-interview-28-does-creating-a-file-object-create-the-actual-file",
     "question": "Does creating a File object create the actual file?",
-    "answer": "Constructing a File or Path does not create the filesystem entry; use Files.createFile or a writing operation.",
-    "sectionAnchor": "section-6-14"
+    "answer": "No. new File creates a Java pathname representation. The file system entry must be created by a file-creation or writing operation, subject to its options and permissions.",
+    "sectionAnchor": "section-6-16"
   },
   {
     "id": "java-core-6-interview-29-what-is-the-difference-between-path-and-files",
     "question": "What is the difference between Path and Files?",
-    "answer": "File is a legacy pathname abstraction, Path models a path, and Files supplies static operations on paths.",
-    "sectionAnchor": "section-6-13"
+    "answer": "Path represents a filesystem path. Files is a utility class with static operations that act on paths, such as reading, writing, copying, moving and deleting.",
+    "sectionAnchor": "section-6-17"
   },
   {
     "id": "java-core-6-interview-30-what-is-the-difference-between-absolute-and-relative-paths",
     "question": "What is the difference between absolute and relative paths?",
-    "answer": "File is a legacy pathname abstraction, Path models a path, and Files supplies static operations on paths.",
-    "sectionAnchor": "section-6-15"
+    "answer": "An absolute path has the information needed to resolve it from a filesystem root. A relative path is resolved against a current or chosen base directory, depending on the operation.",
+    "sectionAnchor": "section-6-18"
   },
   {
     "id": "java-core-6-interview-31-what-is-the-difference-between-byte-and-character-streams",
     "question": "What is the difference between byte and character streams?",
-    "answer": "Byte streams transfer bytes. Readers decode character data; read() returns int so -1 can represent EOF separately from all byte values.",
-    "sectionAnchor": "section-6-17"
+    "answer": "Byte streams transfer raw bytes and suit arbitrary binary data. Character streams transfer characters, using encoding or decoding when they cross a byte-stream boundary.",
+    "sectionAnchor": "section-6-20"
   },
   {
     "id": "java-core-6-interview-32-why-does-inputstream-read-return-int",
     "question": "Why does InputStream.read() return int?",
-    "answer": "Byte streams transfer bytes. Readers decode character data; read() returns int so -1 can represent EOF separately from all byte values.",
-    "sectionAnchor": "section-6-1"
+    "answer": "The int return type represents every unsigned byte value from 0 to 255 plus the special -1 end-of-stream signal. A byte alone cannot distinguish all those results.",
+    "sectionAnchor": "section-6-19"
   },
   {
     "id": "java-core-6-interview-33-what-does-bufferedreader-readline-return-at-eof",
     "question": "What does BufferedReader.readLine() return at EOF?",
-    "answer": "Buffering batches transfers. flush() forwards buffered output; close() also releases the resource. Neither alone guarantees durable storage.",
-    "sectionAnchor": "section-6-19"
+    "answer": "It returns null after end of input when no characters remain for another line. An empty line returns the empty String, which is different from end-of-file.",
+    "sectionAnchor": "section-6-21"
   },
   {
     "id": "java-core-6-interview-34-why-should-a-binary-copy-use-write-buffer-0-bytesread",
     "question": "Why should a binary copy use write(buffer, 0, bytesRead)?",
-    "answer": "Buffering batches transfers. flush() forwards buffered output; close() also releases the resource. Neither alone guarantees durable storage.",
-    "sectionAnchor": "section-6-17"
+    "answer": "A bulk read can fill only part of the buffer. Passing the reported count writes exactly the bytes newly read and avoids copying leftover bytes from earlier iterations.",
+    "sectionAnchor": "section-6-19"
   },
   {
     "id": "java-core-6-interview-35-what-is-the-purpose-of-buffering",
     "question": "What is the purpose of buffering?",
-    "answer": "Buffering batches transfers. flush() forwards buffered output; close() also releases the resource. Neither alone guarantees durable storage.",
-    "sectionAnchor": "section-6-19"
+    "answer": "A buffer temporarily holds units of input or output so repeated small operations can be handled in memory and underlying I/O can occur in larger batches.",
+    "sectionAnchor": "section-6-21"
   },
   {
     "id": "java-core-6-interview-36-what-is-the-difference-between-flush-and-close",
     "question": "What is the difference between flush() and close()?",
-    "answer": "Try-with-resources closes each initialized AutoCloseable resource in reverse declaration order, including on abrupt completion.",
-    "sectionAnchor": "section-6-1"
+    "answer": "flush pushes pending buffered output through the stream's documented boundary. close releases the owned stream resource and may flush first, depending on its contract. A flush alone need not guarantee durable storage.",
+    "sectionAnchor": "section-6-21"
   },
   {
     "id": "java-core-6-interview-37-what-does-inputstream-available-mean",
     "question": "What does InputStream.available() mean?",
-    "answer": "InputStream.available() estimates bytes readable without blocking; it is not a general total-file-length or EOF test.",
-    "sectionAnchor": "section-6-1"
+    "answer": "available estimates how many bytes can be read or skipped without blocking, according to the stream implementation. It does not reliably report remaining file size or the total future input.",
+    "sectionAnchor": "section-6-19"
   },
   {
     "id": "java-core-6-interview-38-what-is-randomaccessfile",
     "question": "What is RandomAccessFile?",
-    "answer": "RandomAccessFile reads and writes bytes at a movable file pointer, so it supports seeking and fixed-position updates; it is not a general character-stream API.",
-    "sectionAnchor": "section-6-14"
+    "answer": "RandomAccessFile provides file operations with a movable file pointer. You can seek to a byte offset and read or write there, enabling targeted updates of suitably designed binary formats.",
+    "sectionAnchor": "section-6-22"
   },
   {
     "id": "java-core-6-interview-39-what-does-bytebuffer-flip-do",
     "question": "What does ByteBuffer.flip() do?",
-    "answer": "Buffering batches transfers. flush() forwards buffered output; close() also releases the resource. Neither alone guarantees durable storage.",
-    "sectionAnchor": "section-6-17"
+    "answer": "flip sets the limit to the old position and resets position to zero, preparing a buffer containing newly written data for reading.",
+    "sectionAnchor": "section-6-22"
   },
   {
     "id": "java-core-6-interview-40-what-is-serialization",
     "question": "What is serialization?",
-    "answer": "Default serialization records eligible instance state; transient fields restore to default values and static fields are class state, not object state.",
-    "sectionAnchor": "section-6-21"
+    "answer": "Serialization encodes eligible object state into a transferable or storable representation. Java object deserialization reconstructs supported object relationships and state from that format.",
+    "sectionAnchor": "section-6-23"
   },
   {
     "id": "java-core-6-interview-41-why-is-serializable-called-a-marker-interface",
     "question": "Why is Serializable called a marker interface?",
-    "answer": "Default serialization records eligible instance state; transient fields restore to default values and static fields are class state, not object state.",
-    "sectionAnchor": "section-6-21"
+    "answer": "Serializable declares no methods. Implementing it marks a type as eligible for Java's serialization mechanism under its rules, so serialization infrastructure can recognize the contract.",
+    "sectionAnchor": "section-6-23"
   },
   {
     "id": "java-core-6-interview-42-are-static-fields-serialized-as-object-state",
     "question": "Are static fields serialized as object state?",
-    "answer": "Default serialization records eligible instance state; transient fields restore to default values and static fields are class state, not object state.",
-    "sectionAnchor": "section-6-21"
+    "answer": "Static fields are associated with the class and are excluded from default serialized instance state. A deserialized object's class provides the static state of the current runtime.",
+    "sectionAnchor": "section-6-23"
   },
   {
     "id": "java-core-6-interview-43-what-does-transient-do",
     "question": "What does transient do?",
-    "answer": "Default serialization records eligible instance state; transient fields restore to default values and static fields are class state, not object state.",
-    "sectionAnchor": "section-6-1"
+    "answer": "transient marks an instance field to be omitted by default Java serialization. When ordinary serializable object state is reconstructed, omitted fields receive applicable default values unless custom handling restores them.",
+    "sectionAnchor": "section-6-23"
   },
   {
     "id": "java-core-6-interview-44-what-is-serialversionuid",
     "question": "What is serialVersionUID?",
-    "answer": "Default serialization records eligible instance state; transient fields restore to default values and static fields are class state, not object state.",
-    "sectionAnchor": "section-6-21"
+    "answer": "serialVersionUID is a version identifier included in the serialization compatibility protocol. A mismatching value can cause InvalidClassException, and declaring it explicitly lets a class control its intended compatibility identifier.",
+    "sectionAnchor": "section-6-23"
   },
   {
     "id": "java-core-6-interview-45-why-is-native-deserialization-of-untrusted-data-dangerous",
     "question": "Why is native deserialization of untrusted data dangerous?",
-    "answer": "Default serialization records eligible instance state; transient fields restore to default values and static fields are class state, not object state.",
-    "sectionAnchor": "section-6-21"
+    "answer": "Deserialization may construct complex object graphs and invoke class-specific behavior. Untrusted serialized input can trigger dangerous actions or resource exhaustion. Prefer an explicit validated data format for untrusted sources.",
+    "sectionAnchor": "section-6-23"
   },
   {
     "id": "java-core-6-interview-46-why-is-garbage-collection-insufficient-for-closing-files",
     "question": "Why is garbage collection insufficient for closing files?",
-    "answer": "Garbage collection manages reachable heap objects, not timely release of files. Stream large files incrementally with try-with-resources and a bounded buffer.",
-    "sectionAnchor": "section-6-13"
+    "answer": "Garbage collection reclaims unreachable Java memory at a nondeterministic time. An external file handle should be released when the operation finishes. Try-with-resources expresses that ownership boundary.",
+    "sectionAnchor": "section-6-24"
   },
   {
     "id": "java-core-6-interview-47-how-would-you-safely-process-a-very-large-text-file",
     "question": "How would you safely process a very large text file?",
-    "answer": "Garbage collection manages reachable heap objects, not timely release of files. Stream large files incrementally with try-with-resources and a bounded buffer.",
-    "sectionAnchor": "section-6-14"
+    "answer": "Open a buffered reader with the correct charset in try-with-resources, process one line or bounded chunk at a time, and handle malformed data and I/O failures. Avoid loading the entire file into memory if it is not necessary.",
+    "sectionAnchor": "section-6-21"
   }
 ]
 
@@ -308,7 +308,7 @@ export const challenges = [
     "code": "try {\nInteger.parseInt(\"x\");\n} catch (Exception e) {\n} catch (NumberFormatException e) {\n}",
     "output": "Compilation error",
     "explanation": "The NumberFormatException catch is unreachable after the broader Exception catch.",
-    "sectionAnchor": "section-6-1"
+    "sectionAnchor": "section-6-6"
   },
   {
     "id": "java-core-6-challenge-04-finally-without-catch",
@@ -316,7 +316,7 @@ export const challenges = [
     "code": "try {\nSystem.out.println(\"A\");\n} finally {\nSystem.out.println(\"B\");\n}",
     "output": "A\nB",
     "explanation": "A try statement may have finally without catch. The finally block runs after normal completion.",
-    "sectionAnchor": "section-6-5"
+    "sectionAnchor": "section-6-7"
   },
   {
     "id": "java-core-6-challenge-05-return-value",
@@ -324,7 +324,7 @@ export const challenges = [
     "code": "static int test() {\nint x = 10;\ntry {\nreturn x;\n} finally {\nx = 20;\n}\n}",
     "output": "10",
     "explanation": "The return value is copied before finally runs. Reassigning x in finally does not change the pending primitive return value.",
-    "sectionAnchor": "section-6-1"
+    "sectionAnchor": "section-6-7"
   },
   {
     "id": "java-core-6-challenge-06-return-in-finally",
@@ -332,7 +332,7 @@ export const challenges = [
     "code": "static int test() {\ntry {\nreturn 10;\n} finally {\nreturn 20;\n}\n}",
     "output": "20",
     "explanation": "The return from finally replaces the pending return from try; this pattern can also hide exceptions.",
-    "sectionAnchor": "section-6-5"
+    "sectionAnchor": "section-6-7"
   },
   {
     "id": "java-core-6-challenge-07-throwing-null",
@@ -340,7 +340,7 @@ export const challenges = [
     "code": "throw null;",
     "output": "NullPointerException",
     "explanation": "Throwing a null reference causes the JVM to throw NullPointerException.",
-    "sectionAnchor": "section-6-2"
+    "sectionAnchor": "section-6-8"
   },
   {
     "id": "java-core-6-challenge-08-unchecked-exception-declaration",
@@ -348,7 +348,7 @@ export const challenges = [
     "code": "static void test() {\nthrow new IllegalArgumentException();\n}",
     "output": "Compiles",
     "explanation": "Unchecked exceptions do not have a catch-or-declare requirement.",
-    "sectionAnchor": "section-6-1"
+    "sectionAnchor": "section-6-3"
   },
   {
     "id": "java-core-6-challenge-09-checked-exception-declaration",
@@ -356,7 +356,7 @@ export const challenges = [
     "code": "static void test() {\nthrow new IOException();\n}",
     "output": "Compilation error",
     "explanation": "IOException is checked and must be caught or declared in the method signature.",
-    "sectionAnchor": "section-6-1"
+    "sectionAnchor": "section-6-3"
   },
   {
     "id": "java-core-6-challenge-10-invalid-multi-catch",
@@ -364,7 +364,7 @@ export const challenges = [
     "code": "catch (IOException | FileNotFoundException e) {\n}",
     "output": "Compilation error",
     "explanation": "Multi-catch alternatives cannot have a subtype/supertype relationship.",
-    "sectionAnchor": "section-6-1"
+    "sectionAnchor": "section-6-6"
   },
   {
     "id": "java-core-6-challenge-11-overriding-contract",
@@ -372,7 +372,7 @@ export const challenges = [
     "code": "class A {\nvoid run() throws IOException {}\n}\nclass B extends A {\nvoid run() throws Exception {}\n}",
     "output": "Compilation error",
     "explanation": "An overriding method cannot broaden the checked exception declared by its parent.",
-    "sectionAnchor": "section-6-1"
+    "sectionAnchor": "section-6-11"
   },
   {
     "id": "java-core-6-challenge-12-file-creation",
@@ -380,7 +380,7 @@ export const challenges = [
     "code": "File f = new File(\"fresh.txt\");\nSystem.out.println(f.exists());",
     "output": "false",
     "explanation": "Constructing File represents a pathname; it does not create the filesystem entry.",
-    "sectionAnchor": "section-6-14"
+    "sectionAnchor": "section-6-16"
   },
   {
     "id": "java-core-6-challenge-13-file-overwrite",
@@ -388,7 +388,7 @@ export const challenges = [
     "code": "Files.writeString(path, \"A\");\nFiles.writeString(path, \"B\");\nSystem.out.println(Files.readString(path));",
     "output": "B",
     "explanation": "Files.writeString defaults to create/truncate/write, so the second call replaces the first contents.",
-    "sectionAnchor": "section-6-14"
+    "sectionAnchor": "section-6-17"
   },
   {
     "id": "java-core-6-challenge-14-file-append",
@@ -396,7 +396,7 @@ export const challenges = [
     "code": "Files.writeString(path, \"A\");\nFiles.writeString(path, \"B\", StandardOpenOption.APPEND);\nSystem.out.println(Files.readString(path));",
     "output": "AB",
     "explanation": "APPEND adds B after the existing A.",
-    "sectionAnchor": "section-6-14"
+    "sectionAnchor": "section-6-17"
   },
   {
     "id": "java-core-6-challenge-15-bytearrayinputstream",
@@ -404,7 +404,7 @@ export const challenges = [
     "code": "var in = new ByteArrayInputStream(new byte[]{65, -1});\nSystem.out.println(in.read());\nSystem.out.println(in.read());\nSystem.out.println(in.read());",
     "output": "65\n255\n-1",
     "explanation": "read() returns unsigned byte values as int, then -1 at EOF.",
-    "sectionAnchor": "section-6-17"
+    "sectionAnchor": "section-6-19"
   },
   {
     "id": "java-core-6-challenge-16-empty-line",
@@ -412,7 +412,7 @@ export const challenges = [
     "code": "var r = new BufferedReader(new StringReader(\"\\n\"));\nSystem.out.println(r.readLine().isEmpty());\nSystem.out.println(r.readLine());",
     "output": "true\nnull",
     "explanation": "The first line is empty, and the next readLine() reaches EOF and returns null.",
-    "sectionAnchor": "section-6-1"
+    "sectionAnchor": "section-6-21"
   },
   {
     "id": "java-core-6-challenge-17-buffer-position",
@@ -420,7 +420,7 @@ export const challenges = [
     "code": "ByteBuffer b = ByteBuffer.allocate(8);\nb.put((byte) 10);\nb.put((byte) 20);\nb.flip();\nSystem.out.println(b.position());\nSystem.out.println(b.limit());",
     "output": "0\n2",
     "explanation": "flip() sets position to zero and limit to the number of bytes written.",
-    "sectionAnchor": "section-6-19"
+    "sectionAnchor": "section-6-22"
   },
   {
     "id": "java-core-6-challenge-18-default-serialization",
@@ -428,7 +428,7 @@ export const challenges = [
     "code": "class Student implements Serializable {\ntransient int marks = 85;\nString name = \"Amit\";\n}\n// Serialize and deserialize an ordinary Student.",
     "output": "name = Amit\nmarks = 0",
     "explanation": "The non-transient instance field is restored. A transient int receives its default value; its initializer is not run during deserialization.",
-    "sectionAnchor": "section-6-21"
+    "sectionAnchor": "section-6-23"
   }
 ]
 
@@ -443,7 +443,7 @@ export const quiz = [
       "RuntimeException"
     ],
     "correct": 2,
-    "explanation": "Reconstructed answer: Throwable. throw raises one Throwable object; throws declares exception types a method may propagate.",
+    "explanation": "Throwable is the common superclass of Exception and Error. Java's throw and catch mechanism only works with Throwable objects.",
     "sectionAnchor": "section-6-2"
   },
   {
@@ -456,7 +456,7 @@ export const quiz = [
       "StackOverflowError"
     ],
     "correct": 1,
-    "explanation": "Reconstructed answer: IOException. A checked exception is a Throwable subtype outside RuntimeException and Error; a method must catch it or declare it.",
+    "explanation": "IOException belongs to the checked branch of Exception. A call that can propagate it must satisfy catch-or-declare checking.",
     "sectionAnchor": "section-6-1"
   },
   {
@@ -469,7 +469,7 @@ export const quiz = [
       "OutOfMemoryError"
     ],
     "correct": 3,
-    "explanation": "Reconstructed answer: OutOfMemoryError. State the Java rule first, then mention its exception or resource-lifecycle consequence. Apply it to the exact expression and distinguish compile-time requirements from runtime behavior.",
+    "explanation": "OutOfMemoryError belongs to Error. A handler for Exception does not match it because Error is a separate Throwable branch.",
     "sectionAnchor": "section-6-1"
   },
   {
@@ -482,7 +482,7 @@ export const quiz = [
       "Never"
     ],
     "correct": 1,
-    "explanation": "Reconstructed answer: During runtime execution. A checked exception is a Throwable subtype outside RuntimeException and Error; a method must catch it or declare it.",
+    "explanation": "Checked exceptions are thrown during execution. The compiler checks potential propagation of checked types before running the program.",
     "sectionAnchor": "section-6-1"
   },
   {
@@ -495,7 +495,7 @@ export const quiz = [
       "They become finally statements"
     ],
     "correct": 1,
-    "explanation": "Reconstructed answer: They are skipped for that execution. throw raises one Throwable object; throws declares exception types a method may propagate.",
+    "explanation": "The throw causes abrupt completion of the current execution path. Remaining statements are skipped while control searches for an appropriate handler.",
     "sectionAnchor": "section-6-1"
   },
   {
@@ -508,7 +508,7 @@ export const quiz = [
       "Any order is always valid"
     ],
     "correct": 1,
-    "explanation": "Reconstructed answer: Subclass before superclass. State the Java rule first, then mention its exception or resource-lifecycle consequence. Apply it to the exact expression and distinguish compile-time requirements from runtime behavior.",
+    "explanation": "The subtype handler must come first so it can deal specifically with its exception. If the supertype came first, the compiler would reject the later unreachable catch.",
     "sectionAnchor": "section-6-1"
   },
   {
@@ -521,7 +521,7 @@ export const quiz = [
       "final"
     ],
     "correct": 1,
-    "explanation": "Reconstructed answer: throw. throw raises one Throwable object; throws declares exception types a method may propagate.",
+    "explanation": "throw is an executable statement that initiates propagation using a throwable object.",
     "sectionAnchor": "section-6-1"
   },
   {
@@ -534,7 +534,7 @@ export const quiz = [
       "extends"
     ],
     "correct": 2,
-    "explanation": "Reconstructed answer: throws. State the Java rule first, then mention its exception or resource-lifecycle consequence. Apply it to the exact expression and distinguish compile-time requirements from runtime behavior.",
+    "explanation": "throws communicates possible escaped exceptions in a method declaration, including checked types callers must handle or declare.",
     "sectionAnchor": "section-6-1"
   },
   {
@@ -547,7 +547,7 @@ export const quiz = [
       "The exception is always ignored"
     ],
     "correct": 1,
-    "explanation": "Reconstructed answer: The exception may propagate to the caller. State the Java rule first, then mention its exception or resource-lifecycle consequence. Apply it to the exact expression and distinguish compile-time requirements from runtime behavior.",
+    "explanation": "The runtime searches the current method for a matching handler. If none applies, that invocation ends abruptly and its caller is considered.",
     "sectionAnchor": "section-6-1"
   },
   {
@@ -560,7 +560,7 @@ export const quiz = [
       "Only if the parent is abstract"
     ],
     "correct": 1,
-    "explanation": "Reconstructed answer: No. A checked exception is a Throwable subtype outside RuntimeException and Error; a method must catch it or declare it.",
+    "explanation": "A subclass override must preserve the parent method's checked exception contract. It may narrow the declared types or omit them.",
     "sectionAnchor": "section-6-1"
   },
   {
@@ -573,7 +573,7 @@ export const quiz = [
       "Cloneable"
     ],
     "correct": 2,
-    "explanation": "Reconstructed answer: AutoCloseable. Try-with-resources closes each initialized AutoCloseable resource in reverse declaration order, including on abrupt completion.",
+    "explanation": "AutoCloseable defines close(), which try-with-resources invokes for successfully initialized resources as the statement is left.",
     "sectionAnchor": "section-6-10"
   },
   {
@@ -586,7 +586,7 @@ export const quiz = [
       "Random order"
     ],
     "correct": 2,
-    "explanation": "Reconstructed answer: C B A. Try-with-resources closes each initialized AutoCloseable resource in reverse declaration order, including on abrupt completion.",
+    "explanation": "Resources close in reverse declaration order, allowing B or C to depend on an earlier resource that remains open until afterward.",
     "sectionAnchor": "section-6-10"
   },
   {
@@ -599,7 +599,7 @@ export const quiz = [
       "getClass()"
     ],
     "correct": 2,
-    "explanation": "Reconstructed answer: getSuppressed(). When a body exception is primary, close failures are attached with getSuppressed(); getCause() identifies the wrapped cause.",
+    "explanation": "Throwable.getSuppressed() exposes retained secondary exceptions, such as a close failure when a body failure is primary.",
     "sectionAnchor": "section-6-1"
   },
   {
@@ -612,7 +612,7 @@ export const quiz = [
       "Only if static"
     ],
     "correct": 1,
-    "explanation": "Reconstructed answer: No. Constructing a File or Path does not create the filesystem entry; use Files.createFile or a writing operation.",
+    "explanation": "The File constructor creates a Java pathname representation. Creating or writing the real file requires a separate filesystem operation.",
     "sectionAnchor": "section-6-14"
   },
   {
@@ -625,7 +625,7 @@ export const quiz = [
       "Throwable"
     ],
     "correct": 2,
-    "explanation": "Reconstructed answer: Files. State the Java rule first, then mention its exception or resource-lifecycle consequence. Apply it to the exact expression and distinguish compile-time requirements from runtime behavior.",
+    "explanation": "java.nio.file.Files provides static operations on Path values, including readString, copy and move.",
     "sectionAnchor": "section-6-1"
   },
   {
@@ -638,7 +638,7 @@ export const quiz = [
       "255"
     ],
     "correct": 2,
-    "explanation": "Reconstructed answer: -1. State the Java rule first, then mention its exception or resource-lifecycle consequence. Apply it to the exact expression and distinguish compile-time requirements from runtime behavior.",
+    "explanation": "InputStream.read returns an int so it can represent the 256 byte values and the separate -1 end-of-stream signal.",
     "sectionAnchor": "section-6-1"
   },
   {
@@ -651,7 +651,7 @@ export const quiz = [
       "Integer"
     ],
     "correct": 0,
-    "explanation": "Reconstructed answer: BufferedReader. Garbage collection manages reachable heap objects, not timely release of files. Stream large files incrementally with try-with-resources and a bounded buffer.",
+    "explanation": "BufferedReader reads text incrementally using buffering and can return one line at a time. Wrap it in try-with-resources to arrange closure.",
     "sectionAnchor": "section-6-14"
   },
   {
@@ -664,7 +664,7 @@ export const quiz = [
       "IOException"
     ],
     "correct": 2,
-    "explanation": "Reconstructed answer: An empty String. Buffering batches transfers. flush() forwards buffered output; close() also releases the resource. Neither alone guarantees durable storage.",
+    "explanation": "An empty line contains zero characters and yields an empty String. End-of-file with no further line returns null.",
     "sectionAnchor": "section-6-19"
   },
   {
@@ -677,7 +677,7 @@ export const quiz = [
       "StringBuffer"
     ],
     "correct": 1,
-    "explanation": "Reconstructed answer: InputStreamReader. Byte streams transfer bytes. Readers decode character data; read() returns int so -1 can represent EOF separately from all byte values.",
+    "explanation": "InputStreamReader wraps a byte input stream and decodes its bytes into characters using an appropriate charset.",
     "sectionAnchor": "section-6-17"
   },
   {
@@ -690,7 +690,7 @@ export const quiz = [
       "The previous buffer"
     ],
     "correct": 1,
-    "explanation": "Reconstructed answer: Only bytesRead bytes. Buffering batches transfers. flush() forwards buffered output; close() also releases the resource. Neither alone guarantees durable storage.",
+    "explanation": "A read can fill only part of the byte array. Writing the reported bytesRead count avoids sending unused or stale buffer positions.",
     "sectionAnchor": "section-6-19"
   },
   {
@@ -703,7 +703,7 @@ export const quiz = [
       "parseInt()"
     ],
     "correct": 1,
-    "explanation": "Reconstructed answer: seek(). RandomAccessFile reads and writes bytes at a movable file pointer, so it supports seeking and fixed-position updates; it is not a general character-stream API.",
+    "explanation": "seek(offset) sets the movable file pointer to the specified byte position so the next read or write starts there.",
     "sectionAnchor": "section-6-14"
   },
   {
@@ -716,7 +716,7 @@ export const quiz = [
       "Frees the JVM heap"
     ],
     "correct": 1,
-    "explanation": "Reconstructed answer: Prepares the buffer for reuse. Buffering batches transfers. flush() forwards buffered output; close() also releases the resource. Neither alone guarantees durable storage.",
+    "explanation": "ByteBuffer.clear sets position to zero and the limit to capacity. It prepares the buffer for writing without erasing previously stored bytes.",
     "sectionAnchor": "section-6-17"
   },
   {
@@ -729,7 +729,7 @@ export const quiz = [
       "Exception class"
     ],
     "correct": 1,
-    "explanation": "Reconstructed answer: Marker interface. Default serialization records eligible instance state; transient fields restore to default values and static fields are class state, not object state.",
+    "explanation": "Serializable is a marker because it declares no methods. The serialization mechanism recognizes its presence as eligibility information under its contract.",
     "sectionAnchor": "section-6-21"
   },
   {
@@ -742,7 +742,7 @@ export const quiz = [
       "volatile"
     ],
     "correct": 2,
-    "explanation": "Reconstructed answer: transient. Default serialization records eligible instance state; transient fields restore to default values and static fields are class state, not object state.",
+    "explanation": "Default serialization omits transient instance fields. On ordinary deserialization, omitted fields receive default values unless custom logic restores them.",
     "sectionAnchor": "section-6-21"
   },
   {
@@ -755,7 +755,7 @@ export const quiz = [
       "Set the reference to null"
     ],
     "correct": 2,
-    "explanation": "Reconstructed answer: Try-with-resources. Garbage collection manages reachable heap objects, not timely release of files. Stream large files incrementally with try-with-resources and a bounded buffer.",
+    "explanation": "Try-with-resources calls close on owned streams when control leaves the statement on both normal and exceptional paths.",
     "sectionAnchor": "section-6-10"
   }
 ]

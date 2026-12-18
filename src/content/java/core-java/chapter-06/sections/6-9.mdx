@@ -7,36 +7,34 @@ Complete propagation program
 PropagationDemo.java
 
 ```java
-
- public class PropagationDemo {
- static void methodC() {
- System.out.println("C starts");
- int divisor = 0;
- int result = 10 / divisor;
- System.out.println("C ends");
- }
- static void methodB() {
- System.out.println("B starts");
- methodC();
- System.out.println("B ends");
- }
- static void methodA() {
- System.out.println("A starts");
- methodB();
- System.out.println("A ends");
- }
- public static void main(String[] args) {
- try {
- methodA();
- } catch (ArithmeticException e) {
- System.out.println(
- "Exception caught in main"
- );
- }
- System.out.println("Program continues");
- }
- }
-
+public class PropagationDemo {
+    static void methodC() {
+        System.out.println("C starts");
+        int divisor = 0;
+        int result = 10 / divisor;
+        System.out.println("C ends");
+    }
+    static void methodB() {
+        System.out.println("B starts");
+        methodC();
+        System.out.println("B ends");
+    }
+    static void methodA() {
+        System.out.println("A starts");
+        methodB();
+        System.out.println("A ends");
+    }
+    public static void main(String[] args) {
+        try {
+            methodA();
+        } catch (ArithmeticException e) {
+            System.out.println(
+                "Exception caught in main"
+            );
+        }
+        System.out.println("Program continues");
+    }
+}
 ```
 
 **Output:**
@@ -67,19 +65,11 @@ This process is called stack unwinding.
 
 Applicable finally blocks and automatic resource cleanup execute during this process.
 
-Interactive stack unwinding simulator
+### Follow the call stack
 
-JVM call stack Step 1/8 main()
+<Flow steps={['main calls methodA', 'A calls methodB', 'B calls methodC', 'C throws ArithmeticException', 'C, B and A unwind', 'main catches the exception']} />
 
-Handler available
-
-The main thread starts.
-
-Console
-
-No output yet
-
-Reset Back Next step
+At startup, only `main` is on the illustrated stack and the console is empty. The interactive experiment below lets you follow each call and return of control.
 
 #### 6.9.2 Where does the exception object live?
 
@@ -87,21 +77,15 @@ Reset Back Next step
 
 The exception itself is an ordinary object in the JVM's logical heap model.
 
-The reference to that object can be passed between exception-handling mechanisms as stack frames are unwound. Handler frame
+The reference to that object can be passed between exception-handling mechanisms as stack frames are unwound. When the `main` handler receives `e`, it can still inspect the information stored by the exception object.
 
-Exception e
-
-Reference Heap object
-
-ArithmeticException
-
-Message: / by zero
-
-Cause: null
-
-Stack-trace information
-
-Suppressed: none
+<figure className="diagram">
+  <div className="diagram-grid">
+    <div className="diagram-card"><strong>Handler frame</strong><code>Exception e</code><span>Reference to the thrown object →</span></div>
+    <div className="diagram-card"><strong>ArithmeticException object</strong><span>Message: / by zero</span><span>Cause: null</span><span>Captured stack trace</span><span>Suppressed: none</span></div>
+  </div>
+  <figcaption>The reference is available in the handler even after the original failing method frame has been removed.</figcaption>
+</figure>
 
 The Throwable object's captured stack trace can remain available after the original method frames have disappeared.
 
@@ -117,15 +101,12 @@ Suppose the previous program has no catch in main.
 
 An illustrative trace is:
 
+```text
 Exception in thread "main" java.lang.ArithmeticException: / by zero
-
-```java
-
- at PropagationDemo.methodC(PropagationDemo.java:7)
- at PropagationDemo.methodB(PropagationDemo.java:15)
- at PropagationDemo.methodA(PropagationDemo.java:23)
- at PropagationDemo.main(PropagationDemo.java:31)
-
+    at PropagationDemo.methodC(PropagationDemo.java:7)
+    at PropagationDemo.methodB(PropagationDemo.java:15)
+    at PropagationDemo.methodA(PropagationDemo.java:23)
+    at PropagationDemo.main(PropagationDemo.java:31)
 ```
 
 Read the exception type and message first.
@@ -148,3 +129,10 @@ That distinction becomes important in multithreaded applications.
 Each active method invocation has a frame. When an exception leaves a frame without a matching handler, execution unwinds that frame and continues searching the caller, performing applicable cleanup along the way.
 
 If main calls parseStudent, which calls parseInt, malformed text may throw from parseInt. A handler in main can receive the original exception object. Explain how the stack trace helps reconstruct this path.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The exception originates in parseInt. The runtime sees no compatible handler there or in parseStudent and unwinds towards main, executing applicable finally blocks. The stack trace records invocation information that helps identify the original failure.
+
+</details>

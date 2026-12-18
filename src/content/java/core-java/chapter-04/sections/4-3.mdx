@@ -184,3 +184,10 @@ For learning purposes, the stack-frame model remains correct and useful. Just av
 A stack frame represents one method invocation. It contains local variables, intermediate values used by bytecode, and information needed for invoking and returning. Every Java thread has its own logical stack.
 
 Suppose main calls add(2, 5). The new frame has its own parameter values and executes the addition. The return transfers 7 to the caller before the callee frame is removed. Explain why two recursive calls to add would have separate local values.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+A recursive method invocation adds another logical frame with its own local parameters and intermediate results. The returning call removes its frame and supplies its result to its caller, whose execution resumes.
+
+</details>

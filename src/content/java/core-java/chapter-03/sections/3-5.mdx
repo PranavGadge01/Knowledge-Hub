@@ -131,3 +131,10 @@ static void show() {
 `this` is the reference to the receiver of an instance method or the object being initialized by a constructor. In a constructor parameter named `name`, the expression `this.name = name;` distinguishes the receiver's field from the local parameter.
 
 If two Student instances call the same method, each invocation has its own receiver. A static method has no implicit receiver. Explain which student's field is affected in a call to `first.setName("Neha")`.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+In `first.setName("Neha")`, `this` refers to the same object that first identifies. The parameter supplies the new name, and `this.name` selects the field of that receiver. A different receiver would select a different instance's field.
+
+</details>

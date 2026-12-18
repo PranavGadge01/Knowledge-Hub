@@ -129,3 +129,10 @@ Do not use wrappers everywhere merely because Java is object-oriented. Choose pr
 Primitives represent values such as int and boolean directly. Wrapper classes give these values an object representation that works in reference-based APIs such as List. Integer wraps an int value and exposes object methods.
 
 With `Integer number = Integer.valueOf(5);`, the returned reference identifies a wrapper holding five. Explain why a `List<Integer>` can contain null while an int variable cannot.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Integer.valueOf(5) supplies an Integer reference. A `List<Integer>` stores reference values that may include null if the implementation permits it. An int holds a primitive numeric value and has no null representation.
+
+</details>

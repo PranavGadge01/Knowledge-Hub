@@ -3,11 +3,9 @@ Intermediate operations return another stream, allowing multiple processing stag
 For the following examples, assume these imports wherever required:
 
 ```java
-
- import java.util.*;
- import java.util.function.*;
- import java.util.stream.*;
-
+import java.util.*;
+import java.util.function.*;
+import java.util.stream.*;
 ```
 
 #### 8.9.1 filter() — select elements
@@ -26,11 +24,11 @@ The filter() operation retains elements satisfying a Predicate. Its simplified s
 
 ```java
 List<Integer> numbers =
- Arrays.asList(10, 15, 20, 25, 30);
- List<Integer> result = numbers.stream()
- .filter(n -> n % 2 == 0)
- .collect(Collectors.toList());
- System.out.println(result);
+Arrays.asList(10, 15, 20, 25, 30);
+List<Integer> result = numbers.stream()
+.filter(n -> n % 2 == 0)
+.collect(Collectors.toList());
+System.out.println(result);
 ```
 
 **Output:**
@@ -53,10 +51,10 @@ The map() operation applies a Function to each processed element.
 
 ```java
 List<String> names = Arrays.asList("amit", "neha", "rahul");
- List<String> result = names.stream()
- .map(String::toUpperCase)
- .collect(Collectors.toList());
- System.out.println(result);
+List<String> result = names.stream()
+.map(String::toUpperCase)
+.collect(Collectors.toList());
+System.out.println(result);
 ```
 
 **Output:**
@@ -68,11 +66,9 @@ The above uppercase conversion assumes an ordinary compatible default locale. Fo
 Unlike filter(), map() can also change the element type.
 
 ```java
-
- List<Integer> lengths = names.stream()
- .map(String::length)
- .collect(Collectors.toList());
-
+List<Integer> lengths = names.stream()
+.map(String::length)
+.collect(Collectors.toList());
 ```
 
 **Result:**
@@ -89,10 +85,10 @@ Suppose a college has multiple departments, and each department contains a list 
 
 ```java
 List<List<String>> departments = Arrays.asList(
- Arrays.asList("Amit", "Neha"),
- Arrays.asList("Rahul", "Priya"),
- Arrays.asList("Arjun")
- );
+    Arrays.asList("Amit", "Neha"),
+    Arrays.asList("Rahul", "Priya"),
+    Arrays.asList("Arjun")
+);
 ```
 
 Using map():
@@ -107,11 +103,9 @@ The result is a stream whose elements are themselves streams.
 Using flatMap():
 
 ```java
-
- List<String> students = departments.stream()
- .flatMap(List::stream)
- .collect(Collectors.toList());
-
+List<String> students = departments.stream()
+.flatMap(List::stream)
+.collect(Collectors.toList());
 ```
 
 **Result:**
@@ -133,11 +127,9 @@ Real backend use case
 Suppose an e-commerce system contains orders, and each order contains multiple order items.
 
 ```java
-
- List<OrderItem> items = orders.stream()
- .flatMap(order -> order.getItems().stream())
- .collect(Collectors.toList());
-
+List<OrderItem> items = orders.stream()
+.flatMap(order -> order.getItems().stream())
+.collect(Collectors.toList());
 ```
 
 The resulting list contains items from all processed orders.
@@ -199,14 +191,12 @@ List<Integer> result = Stream.of(30, 10, 40, 20)
 Custom objects:
 
 ```java
-
- students.stream()
- .sorted(
- Comparator.comparingInt(Student::getMarks)
- .reversed()
- )
- .collect(Collectors.toList());
-
+students.stream()
+.sorted(
+    Comparator.comparingInt(Student::getMarks)
+    .reversed()
+)
+.collect(Collectors.toList());
 ```
 
 Sorting is stateful and may need to buffer all relevant source elements before returning sorted results.
@@ -220,11 +210,9 @@ Consequently, sorting an unbounded stream before applying limit() can prevent th
 limit() retains at most the specified number of elements.
 
 ```java
-
- Stream.of(10, 20, 30, 40, 50)
- .limit(3)
- .forEach(System.out::println);
-
+Stream.of(10, 20, 30, 40, 50)
+.limit(3)
+.forEach(System.out::println);
 ```
 
 **Output:**
@@ -234,11 +222,9 @@ limit() retains at most the specified number of elements.
 skip() discards the specified number of initial elements.
 
 ```java
-
- Stream.of(10, 20, 30, 40, 50)
- .skip(2)
- .forEach(System.out::println);
-
+Stream.of(10, 20, 30, 40, 50)
+.skip(2)
+.forEach(System.out::println);
 ```
 
 **Output:**
@@ -248,12 +234,10 @@ skip() discards the specified number of initial elements.
 Combining them:
 
 ```java
-
- List<Integer> page = numbers.stream()
- .skip(20)
- .limit(10)
- .collect(Collectors.toList());
-
+List<Integer> page = numbers.stream()
+.skip(20)
+.limit(10)
+.collect(Collectors.toList());
 ```
 
 This provides a simple in-memory pagination pattern. For database-backed applications, pagination should generally be applied at the database-query level rather than loading every record into memory and skipping most of them afterward.
@@ -263,13 +247,11 @@ This provides a simple in-memory pagination pattern. For database-backed applica
 
 
 ```java
-
- List<Integer> result = Stream.of(1, 2, 3, 4)
- .filter(n -> n % 2 == 0)
- .peek(n -> System.out.println("Passed: " + n))
- .map(n -> n * 10)
- .collect(Collectors.toList());
-
+List<Integer> result = Stream.of(1, 2, 3, 4)
+.filter(n -> n % 2 == 0)
+.peek(n -> System.out.println("Passed: " + n))
+.map(n -> n * 10)
+.collect(Collectors.toList());
 ```
 
 Typical output:
@@ -291,11 +273,9 @@ Do not rely on it for mandatory database writes, payments, notifications or othe
 These are not Java 8 methods.
 
 ```java
-
- List<Integer> result = Stream.of(1, 2, 3, 10, 2)
- .takeWhile(n -> n < 5)
- .toList();
-
+List<Integer> result = Stream.of(1, 2, 3, 10, 2)
+.takeWhile(n -> n < 5)
+.toList();
 ```
 
 **Result:**
@@ -305,11 +285,9 @@ These are not Java 8 methods.
 Compare this with filter():
 
 ```java
-
- Stream.of(1, 2, 3, 10, 2)
- .filter(n -> n < 5)
- .toList();
-
+Stream.of(1, 2, 3, 10, 2)
+.filter(n -> n < 5)
+.toList();
 ```
 
 **Result:**
@@ -321,11 +299,9 @@ For an ordered stream, takeWhile() takes the longest matching prefix. Once the c
 dropWhile() drops that matching prefix:
 
 ```java
-
- Stream.of(1, 2, 3, 10, 2)
- .dropWhile(n -> n < 5)
- .toList();
-
+Stream.of(1, 2, 3, 10, 2)
+.dropWhile(n -> n < 5)
+.toList();
 ```
 
 **Result:**
@@ -367,3 +343,10 @@ Stateless describes the operation category; user-supplied lambdas can still capt
 Intermediate operations transform a stream into another stream. Filter selects elements, map transforms individual elements, flatMap can replace one element with zero or more values, and distinct uses equality to remove duplicates. Some operations need to retain state.
 
 Map names to their lengths, then filter lengths greater than three. Trace one short and one long name through both stages. Explain why stage order changes the values being tested.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Map converts each name into an Integer length, then filter evaluates that numeric length. A short name fails the length rule and a longer name can pass. Placing filter first would mean filtering names rather than mapped lengths.
+
+</details>

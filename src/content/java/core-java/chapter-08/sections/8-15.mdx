@@ -16,20 +16,15 @@ If the student does not exist and the method returns null, this can throw NullPo
 We could explicitly check:
 
 ```java
-
- if (student != null) {
- System.out.println(student.getName());
- }
-
+if (student != null) {
+    System.out.println(student.getName());
+}
 ```
 
 Java 8 introduced Optional as an abstraction for representing a value that may or may not be present.
 
-Optional&lt;Student&gt; student =
-
 ```java
-
- repository.findById(101);
+ Optional<Student> student = repository.findById(101);
 
 ```
 
@@ -99,11 +94,9 @@ Prefer an operation that explicitly handles absence.
 Or, when absence is an application error:
 
 ```java
-
- String name = value.orElseThrow(
- () -> new IllegalStateException("Name missing")
- );
-
+String name = value.orElseThrow(
+    () -> new IllegalStateException("Name missing")
+);
 ```
 
 #### 8.15.5 orElse() vs orElseGet()
@@ -196,14 +189,12 @@ Later, when studying Spring Data JPA, we will frequently encounter methods such 
 An ordinary service-layer pattern is:
 
 ```java
-
- Student student = repository.findById(id)
- .orElseThrow(
- () -> new StudentNotFoundException(
- "Student not found: " + id
- )
- );
-
+Student student = repository.findById(id)
+.orElseThrow(
+    () -> new StudentNotFoundException(
+    "Student not found: " + id
+)
+);
 ```
 
 This combines Optional, lambdas and the custom exceptions studied in Chapter 6.
@@ -213,31 +204,29 @@ This combines Optional, lambdas and the custom exceptions studied in Chapter 6.
 
 
 ```java
-
- import java.util.*;
- public class OptionalStudentDemo {
- record Student(int id, String name) {}
- static Optional<Student> findStudent(int id) {
- List<Student> students = List.of(
- new Student(101, "Amit"),
- new Student(102, "Neha")
- );
- return students.stream()
- .filter(s -> s.id() == id)
- .findFirst();
- }
- public static void main(String[] args) {
- String found = findStudent(101)
- .map(Student::name)
- .orElse("Not found");
- String missing = findStudent(999)
- .map(Student::name)
- .orElse("Not found");
- System.out.println(found);
- System.out.println(missing);
- }
- }
-
+import java.util.*;
+public class OptionalStudentDemo {
+    record Student(int id, String name) {}
+    static Optional<Student> findStudent(int id) {
+        List<Student> students = List.of(
+            new Student(101, "Amit"),
+            new Student(102, "Neha")
+        );
+        return students.stream()
+        .filter(s -> s.id() == id)
+        .findFirst();
+    }
+    public static void main(String[] args) {
+        String found = findStudent(101)
+        .map(Student::name)
+        .orElse("Not found");
+        String missing = findStudent(999)
+        .map(Student::name)
+        .orElse("Not found");
+        System.out.println(found);
+        System.out.println(missing);
+    }
+}
 ```
 
 **Expected output:**
@@ -264,3 +253,10 @@ Its purpose is to make the absence of a value explicit, not to eliminate all nul
 Optional models a result that may contain a value or be empty. It gives the caller operations for handling both cases explicitly. Optional.of requires a non-null value, while Optional.ofNullable accepts a possible null value.
 
 A lookup can return Optional.empty if no student exists. The caller can map a present value, provide a default or throw an exception. Explain the difference between an Optional wrapper reference and the value it may contain.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The Optional object represents presence or absence, and its contained value, when present, is held separately. An empty Optional can guide a fallback or exception path. The Optional variable itself could also be null if misused, so use the agreed API contract.
+
+</details>

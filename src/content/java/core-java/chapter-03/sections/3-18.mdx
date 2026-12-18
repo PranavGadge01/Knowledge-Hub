@@ -768,3 +768,10 @@ This combination is common in framework and library design.
 An interface defines a type contract. A class can implement that contract and provide instance-method behavior. A client depends on the interface so several concrete classes can be exchanged without changing the client's call.
 
 A Printer interface with a print method could be implemented by FilePrinter or ConsolePrinter. The client holds a Printer reference, the receiver is an instance of a concrete class, and dynamic dispatch selects its implementation. Explain why the interface itself cannot supply an ordinary instance to new.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The interface describes the contract and defines permitted members. An implementation class supplies an instantiable type and method implementation. A client holds an interface-typed reference and dispatches a call on its concrete receiver.
+
+</details>

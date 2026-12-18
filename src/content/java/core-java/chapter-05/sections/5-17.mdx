@@ -4,9 +4,6 @@ Consider:
 
 ~~~java
 Integer marks = null;
-~~~
-
-~~~java
 int result = marks;
 ~~~
 
@@ -43,9 +40,6 @@ Do not automatically convert every missing value to zero. In many applications, 
 
 ~~~java
 Boolean active = null;
-~~~
-
-~~~java
 if (active) {
 
     System.out.println("Active");
@@ -58,9 +52,6 @@ A null-safe test, when missing means not active:
 
 ~~~java
 if (Boolean.TRUE.equals(active)) {
-~~~
-
-~~~java
     System.out.println("Active");
 }
 ~~~
@@ -71,9 +62,6 @@ if (Boolean.TRUE.equals(active)) {
 Integer value = null;
 
 boolean useDefault = false;
-~~~
-
-~~~java
 Integer result = useDefault ? 0 : value;
 ~~~
 
@@ -139,3 +127,10 @@ These refinements retain the central explanation and examples from pages 9–12 
 A reference can be null, which means it identifies no object. Unboxing requires the wrapper's primitive value, so unboxing a null reference fails.
 
 Suppose `Integer count = null; int next = count + 1;`. Numeric addition needs the int value and triggering unboxing causes NullPointerException. Explain where the null check belongs and why treating a missing value as zero changes application meaning.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The assignment of null to count succeeds. The addition requires unboxing, at which point Java attempts to obtain the int from the absent object and throws NullPointerException. Handle missing values according to business meaning before that operation.
+
+</details>

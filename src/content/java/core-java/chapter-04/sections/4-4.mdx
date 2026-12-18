@@ -177,3 +177,10 @@ Do not confuse allocation elimination with a guaranteed JVM feature that places 
 The heap provides logical storage for objects and arrays. Allocation creates an instance and initializes its fields under Java's rules. Variables can refer to that instance from different places, including other objects and active frames.
 
 `int[] a = new int[2]; int[] b = a;` creates one array with two reference values reaching it. If b writes an element, a reads the same changed element. Explain what a collector must consider if both references disappear.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Both a and b identify the same array object. If they stop providing paths to it, any additional reference from a reachable object can still keep it alive. The collector considers all relevant root paths, not just those two names.
+
+</details>

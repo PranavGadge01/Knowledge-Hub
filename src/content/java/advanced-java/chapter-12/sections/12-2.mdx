@@ -58,3 +58,10 @@ The original successful branch compares **admin** and **pass123**, stores user i
 A redirect tells the browser to make a subsequent request to a supplied location. Request parameters come from the new request. Attributes attached to the earlier request generally belong to that request only.
 
 After a successful POST, a redirect can cause a GET for the result page. This Post/Redirect/Get pattern reduces accidental resubmission from refreshing the result page. Explain why the second request has its own lifecycle.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+After the POST succeeds, the browser receives a redirect response and sends a new GET to the location under applicable status semantics. That GET has its own request attributes and parameters. Refreshing it repeats retrieval rather than directly repeating the original form submission.
+
+</details>

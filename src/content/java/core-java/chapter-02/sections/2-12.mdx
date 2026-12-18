@@ -317,3 +317,10 @@ This approach is commonly used for early exits and guard clauses.
 A method packages a reusable operation with parameters and an optional return value. For `static int square(int n)`, the caller evaluates an argument, the invocation creates execution state for the parameter n, the method computes a value and returns it. The caller can store that value or use it in another expression.
 
 The Java method signature includes its name and parameter types. A different return type alone cannot distinguish two ordinary overloads with the same parameter list. Explain where the argument 4 goes when calling `square(4)`.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The argument value 4 is used to initialize the parameter n in the invoked square method's execution frame. The multiplication produces 16, and the method returns that value for the caller to use.
+
+</details>

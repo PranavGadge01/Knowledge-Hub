@@ -37,3 +37,10 @@ Enrollment should check the course, student and available seats and write the en
 Concurrency control protects persistent updates when multiple transactions access related rows. Optimistic locking typically uses version information to detect conflicting changes. Pessimistic locking requests database locks under its transaction and locking rules. A Hibernate session should be confined according to its thread-safety contract.
 
 Two transactions read the same student version and attempt changes. One commits first, and the stale update can fail its version check. Explain why a retry requires renewed state and business-level decision making.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Hibernate's optimistic version check detects that the database row changed after the earlier read, and the conflicting update can fail. A retry should use a new appropriate transaction and reread current state before applying the business operation again.
+
+</details>

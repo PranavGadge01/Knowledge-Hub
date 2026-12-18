@@ -252,3 +252,10 @@ Creating a Student object does not automatically invoke this method.
 A constructor establishes the initial state of an instance. The new expression allocates and initializes the object and invokes the selected constructor; the constructor body supplies initialization behavior. It has no return type and is selected through overload resolution.
 
 For `new Student("Neha")`, the argument initializes the constructor parameter and the body can assign it to the object's name field. Explain why the object is already being constructed when the assignment runs and why the new expression yields a reference.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The object is allocated before the constructor finishes. Its initialization includes superclass construction and instance initialization. The constructor parameter supplies values to the body, and the new expression produces a reference after successful initialization.
+
+</details>

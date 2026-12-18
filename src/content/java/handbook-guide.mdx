@@ -173,20 +173,22 @@ The status describes the source proposal’s qualitative assessment of the origi
 
 ## 5. How each topic is taught
 
-1. **The problem.** Identify the situation that made the idea necessary.
-2. **Real-life analogy.** Use a familiar or concrete scenario to explain the idea.
-3. **Technical definition.** State the definition and use the precise terminology.
-4. **Visual understanding.** Draw architecture, flow, memory, or another relevant illustration.
-5. **Syntax and implementation.** Show complete code with imports, dependencies and configuration.
-6. **Code walkthrough.** Explain what the important lines do and why they are necessary.
-7. **Internal working.** Trace what the system does behind the scenes.
-8. **Output and execution trace.** Show console output, browser results, generated SQL, or API responses.
-9. **Variations and comparisons.** Explain how to choose between different approaches.
-10. **Common mistakes and debugging.** Explain errors, reasons, solutions and best practices.
-11. **Practical applications.** Connect the idea to its use in working software.
-12. **Revision and challenges.** Provide cheat sheets, interview questions, MCQs and coding tasks.
+The handbook teaches each idea as a connected chain. It starts with the problem, identifies the responsibilities of the participating components, and then follows one small example through execution. The exact sections vary with the topic. A small annotation does not need a twelve-part template, while a lifecycle or concurrency topic may need several layers.
 
-The depth depends on the complexity and practical importance of the topic. A major lifecycle can benefit from all 12 parts. A small annotation can be explained wherever it fits the relevant task.
+1. **Establish the concept.** Define the idea in precise but approachable language. Explain any necessary term before using it.
+2. **Explain the need.** Show the problem that led to the mechanism, what would be harder without it, and the design choice Java or the framework makes.
+3. **Separate responsibilities.** Distinguish related concepts such as class and object, reference and object, constructor and method, interface and implementation, caller and called method, and JVM and operating system.
+4. **Build progressively.** Start with a mental model, then add the language or API rule, the execution flow, and only the internal details that clarify the rule.
+5. **Connect the chain.** Link the idea to its prerequisites, dependent concepts, and the larger Java or backend architecture.
+6. **Trace a practical example.** Use a small example first. Explain important lines, output, state changes, and what changes when a line or assumption changes.
+7. **Show the right representation.** Use prose for reasoning, tables for comparisons, diagrams for relationships and flow, and interactive models when learner input exposes meaningful behavior.
+8. **Mark technical depth.** Cover memory, references, stack and heap, method dispatch, lifecycle, runtime behavior, or implementation details when they matter. Label simplified models and implementation-specific behavior accurately.
+9. **Connect to development.** Show where the concept appears in real applications, then explain the practical trade-offs, edge cases, alternatives, and debugging signals.
+10. **Consolidate.** End with distinctions, misconceptions, essential rules, interview follow-ups, and a short connected summary. Use a prediction or explain-it-in-your-own-words prompt when it tests the concept naturally.
+
+The handbook separates learning priorities. Essential knowledge explains the rule and its normal use. Implementation knowledge explains how to build and debug with it. Advanced knowledge explains relevant runtime or framework behavior. Rare internals are included only when they change a design or debugging decision. Practice remains optional and reader-controlled, so a learner can ask follow-up questions, request another example, or move on without being forced through a fixed quiz sequence.
+
+When an explanation relies on a simplified model, it says what is specified by Java, what is supplied by the standard library, what depends on the JVM or operating system, and what is illustrative. Analogies support the technical explanation and are followed by the actual Java behavior.
 
 ## 6. Sample lesson
 

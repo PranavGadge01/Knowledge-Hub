@@ -132,3 +132,10 @@ var y = null;    // Invalid: cannot infer a type
 A literal is a value written directly in source code. A variable can receive a literal, an expression result or a method's result. In `final int LIMIT = 10;`, final prevents assigning another value to LIMIT. In `var count = 10;`, javac infers the local variable's compile-time type as int.
 
 Change the initializer to `10L` and the inferred type becomes long. After inference it has an ordinary fixed type. Explain why `var count = 10; count = "ten";` cannot compile.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+javac inferred int from the initializer 10. The later assignment of a String fails type checking because the inferred type is fixed. The `final` modifier independently controls reassignment.
+
+</details>

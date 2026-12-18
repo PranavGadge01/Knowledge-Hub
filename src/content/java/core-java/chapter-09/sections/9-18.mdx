@@ -74,3 +74,10 @@ A `FutureTask` can be started directly as a `Thread` task or passed to an execut
 Callable describes a computation that can return a result or throw an exception. Submitting it commonly returns a Future, which represents a later outcome. Calling get can wait for completion and reports failures according to Future's contract.
 
 Submit a calculation of 2 + 3. The Future can exist before the result does, and get eventually returns five if successful. Explain why the caller's thread need not execute the computation itself.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The caller receives a Future reference representing the computation. A worker can execute the Callable and complete that future with a result or failure. Calling get can block the caller until it learns the outcome.
+
+</details>

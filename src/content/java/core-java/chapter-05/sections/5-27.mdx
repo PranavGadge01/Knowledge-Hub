@@ -118,3 +118,10 @@ However, not every entity field should be a wrapper. Choose primitive or referen
 Frameworks use generic contracts to describe how objects and identifiers flow through application APIs. A repository interface parameterized by Student and Long can expose operations that accept a Long identifier and return Student values.
 
 A service calling the repository sees those types at compile time. The framework may inspect generic metadata and create an implementation or proxy at runtime. Explain the distinction between the repository reference and its concrete runtime implementation.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Student and Long constrain calls to the repository interface at compile time. At runtime the framework can provide a concrete implementation or proxy that fulfills that interface and uses mapping metadata. The service simply calls methods on the supplied reference.
+
+</details>

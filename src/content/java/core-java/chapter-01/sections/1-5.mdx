@@ -85,3 +85,10 @@ The operating system must locate an executable before Java can start. When you t
 Open a terminal, run where.exe java and where.exe javac on Windows, and compare their directories. Then compare the version outputs. A disagreement points to executable selection rather than a problem with the Java source.
 
 Explain why opening a new terminal matters after changing environment variables.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+A terminal process inherits environment settings when it starts. Changing system settings does not necessarily update the already running process. A new terminal can see the changed PATH, and the shell finds the Java executables accordingly.
+
+</details>

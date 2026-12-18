@@ -20,6 +20,10 @@ T could represent String, Boolean, Student or another unrelated type.
 
 #### 5.21.2 Upper-bounded type parameters
 
+<Flow steps={['Caller supplies Integer or Double', 'Compiler checks the Number bound', 'Method receives a compatible reference', 'Calls Number.doubleValue()', 'Returns the numeric result']} />
+
+The bound helps the compiler know which operations are available. The object still retains its concrete runtime type, so an instance-method call uses the appropriate implementation.
+
 We can restrict T using `extends` .
 
 ~~~java
@@ -166,3 +170,10 @@ We will understand `? super T` in Section 5.23.
 A bound constrains the types that a type parameter may represent. With `T extends Number`, code can rely on Number operations even though the actual type argument may be Integer or Double.
 
 A generic method using `value.doubleValue()` works because the compiler knows every permitted T is a Number subtype. Explain why the same method would reject String as a type argument.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The upper bound lets the compiler assume T supports Number's methods. String does not meet that bound, so it cannot be used as T. The method can invoke doubleValue without a separate unchecked assumption about the actual subtype.
+
+</details>

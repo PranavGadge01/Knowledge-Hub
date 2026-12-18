@@ -50,3 +50,10 @@ We will study these synchronization issues in Chapter 9.
 StringBuffer offers synchronized operations to coordinate access to a shared buffer. The lock protects individual operations according to its contract. A series of calls may still need additional coordination to protect a business-level invariant.
 
 If two threads both check a buffer length and then append, another thread can act between separate calls. Explain why an atomic operation and an atomic sequence of operations are different.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Synchronized buffer calls protect their documented individual operations. Two threads can still interleave between a length check and a later append. To protect an invariant spanning both actions, the application needs a suitable combined coordination boundary.
+
+</details>

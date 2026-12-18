@@ -57,3 +57,10 @@ Native memory problems are particularly important because they may occur even wh
 The JVM specification defines logical memory areas because classes, active method calls and objects need different kinds of state. A frame tracks one invocation, the heap contains logical object and array storage, and class-related structures support method and class resolution.
 
 In `main` calling `calculate`, both frames can remain active until calculate returns. If calculate creates an object and returns its reference, the caller can still reach the object after the callee's frame is gone. Explain why the model separates these lifetimes.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+When calculate returns, its frame is removed. If the return value is an object reference copied into main, that object remains reachable. Its lifetime is separate from that particular method invocation.
+
+</details>

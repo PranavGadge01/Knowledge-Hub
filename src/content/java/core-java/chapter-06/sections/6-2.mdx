@@ -47,22 +47,20 @@ An exception is not simply a message printed to the console.
 A Throwable object can contain a detail message, a cause, stack-trace information and suppressed exceptions.
 
 ```java
-
- public class ExceptionInfoDemo {
- public static void main(String[] args) {
- try {
- Integer.parseInt("abc");
- } catch (NumberFormatException e) {
- System.out.println(
- e.getClass().getSimpleName()
- );
- System.out.println(e.getMessage());
- System.out.println(e.getCause());
- e.printStackTrace();
- }
- }
- }
-
+public class ExceptionInfoDemo {
+    public static void main(String[] args) {
+        try {
+            Integer.parseInt("abc");
+        } catch (NumberFormatException e) {
+            System.out.println(
+                e.getClass().getSimpleName()
+            );
+            System.out.println(e.getMessage());
+            System.out.println(e.getCause());
+            e.printStackTrace();
+        }
+    }
+}
 ```
 
 Typical output: NumberFormatException For input string: "abc" null
@@ -149,3 +147,10 @@ Attaches a secondary exception
 Throwable is the root of Java's throwable-object hierarchy. Exception represents many recoverable or reportable conditions, while Error denotes serious conditions usually outside ordinary recovery. RuntimeException identifies unchecked exceptions within Exception.
 
 If an invalid array index throws ArrayIndexOutOfBoundsException, a catch for IndexOutOfBoundsException can match its superclass. Explain how the exception object's actual type determines handler compatibility.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+A catch clause can receive an exception whose runtime class is the declared catch type or an appropriate subtype. ArrayIndexOutOfBoundsException can therefore match IndexOutOfBoundsException, or another compatible ancestor catch.
+
+</details>

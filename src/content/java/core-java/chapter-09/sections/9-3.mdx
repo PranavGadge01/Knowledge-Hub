@@ -87,3 +87,10 @@ Even after the thread terminates, it cannot be restarted. Create another Thread 
 A Runnable describes work, while a Thread provides a mechanism for executing work as a separate thread. Calling start arranges for a new thread to execute run under the runtime's scheduling. Calling run directly invokes a method on the existing calling thread.
 
 Pass a Runnable to a Thread and compare the thread names when calling run versus start. Explain how the same task implementation can execute in different thread contexts.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Calling run directly leaves execution in the current thread, just as any regular method call would. Calling start arranges execution in the new Thread's path and the runtime invokes its run behavior. The same task can therefore report different executing threads.
+
+</details>

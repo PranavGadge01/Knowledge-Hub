@@ -272,3 +272,10 @@ This console application becomes an object-oriented design in [Chapter 3](/libra
 Trace one student's input through the practical project. Identify the input parser, the variables that hold accepted values, the method that computes the result, the loop or condition that chooses a path, and the final output.
 
 Try an ordinary input, an exact boundary value and a malformed input. For each, predict the first meaningful change in state and the branch that follows. Explain each outcome before comparing it with the project.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Valid input is parsed and passed to the computation. A boundary input follows the branch that includes or excludes the exact boundary. Malformed input must be rejected or handled before meaningful computation, depending on the project's validation contract.
+
+</details>

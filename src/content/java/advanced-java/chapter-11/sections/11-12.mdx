@@ -43,3 +43,10 @@ The source WelcomeServlet gets a username from an HttpSession and prints the cur
 A response consists of status, headers and body. The servlet can select content type and character encoding before writing content through the appropriate writer or output stream. A JSON serializer converts application data into valid JSON representation.
 
 When responding with a student's name as HTML, apply context-appropriate output encoding. When returning JSON, let a suitable serializer represent the field. Explain why changing the response header alone does not change the format of text already written.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Content-Type declares the representation and character encoding informs text conversion. Writing a Java String containing JSON-like text does not validate or serialize arbitrary objects correctly. The serializer or context-appropriate encoder produces the intended safe representation.
+
+</details>

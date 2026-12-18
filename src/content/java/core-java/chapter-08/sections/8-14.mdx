@@ -46,22 +46,18 @@ Even a sequential stream can fail or produce invalid behavior when the underlyin
 Incorrect:
 
 ```java
-
- Set<Integer> seen = new HashSet<>();
- numbers.parallelStream()
- .filter(seen::add)
- .collect(Collectors.toList());
-
+Set<Integer> seen = new HashSet<>();
+numbers.parallelStream()
+.filter(seen::add)
+.collect(Collectors.toList());
 ```
 
 Use the operation designed for duplicate removal instead:
 
 ```java
-
- numbers.parallelStream()
- .distinct()
- .collect(Collectors.toList());
-
+numbers.parallelStream()
+.distinct()
+.collect(Collectors.toList());
 ```
 
 A synchronized external set would remove one data-race problem, but the stateful predicate could still produce undesirable ordering-dependent behavior.
@@ -109,15 +105,13 @@ Files.readString() declares IOException.
 One possible solution:
 
 ```java
-
- Function<Path, String> reader = path -> {
- try {
- return Files.readString(path);
- } catch (IOException e) {
- throw new UncheckedIOException(e);
- }
- };
-
+Function<Path, String> reader = path -> {
+    try {
+        return Files.readString(path);
+    } catch (IOException e) {
+        throw new UncheckedIOException(e);
+    }
+};
 ```
 
 Alternatively, define a functional interface with an appropriate checked-exception declaration.
@@ -144,3 +138,10 @@ PART III — JAVA 8 STANDARD-LIBRARY IMPROVEMENTS
 A stream can be traversed only once under its normal contract. Reusing it after a terminal operation is invalid. Some streams, particularly resource-backed streams, also need timely closing.
 
 A stream from Files.lines can hold access to a file. Use try-with-resources around its full traversal so close occurs after the terminal operation. Explain why collecting the returned values and closing the source are distinct steps.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Files.lines owns an open resource according to its API contract. A terminal operation traverses it but does not generally promise closure of the stream. The resource-owning try statement then closes it. Collected values can still be used after that closure.
+
+</details>

@@ -67,241 +67,169 @@ Complete runnable implementation
 StudentFileApp.java
 
 ```java
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.*;
+import java.util.Locale;
+public class StudentFileApp {
+    // 1. Custom checked exception
+    static class InvalidRecordException
+    extends Exception {
+        private static final long serialVersionUID = 1L;
+        InvalidRecordException(String message) {
+            super(message);
+        }
+        InvalidRecordException(
+            String message,
+            Throwable cause) {
+            super(message, cause);
+        }
+    }
+    // 2. Immutable data model
+    record Student(String name, int marks) {}
+    // 3. Parse and validate one input record
+    static Student parse(String line)
+    throws InvalidRecordException {
+        String[] fields = line.split(",", -1);
+        if (fields.length != 2
+            || fields[0].isBlank()) {
+            throw new InvalidRecordException(
+                "Expected name,marks"
+            );
+        }
+        int marks;
+        try {
+            marks = Integer.parseInt(
+                fields[1].strip()
+            );
+        } catch (NumberFormatException e) {
+            throw new InvalidRecordException(
+                "Marks must be an integer",
+                e
+            );
+        }
+        if (marks < 0 || marks > 100) {
+            throw new InvalidRecordException(
+                "Marks outside 0–100"
+            );
+        }
+        return new Student(
+            fields[0].strip(),
 
- import java.io.*;
- import java.nio.charset.StandardCharsets;
- import java.nio.file.*;
- import java.util.Locale;
- public class StudentFileApp {
- // 1. Custom checked exception
- static class InvalidRecordException
- extends Exception {
- private static final long serialVersionUID = 1L;
- InvalidRecordException(String message) {
- super(message);
- }
- InvalidRecordException(
+            marks
 
-```
+        );
+    }
+    // 4. Process the entire input file
+    static void process(Path input, Path report)
+    throws IOException {
+        Path temp = Files.createTempFile(
+            report.toAbsolutePath().getParent(),
+            "report-",
+            ".tmp"
+        );
+        int accepted = 0;
+        int rejected = 0;
+        int lineNumber = 0;
+        long total = 0;
+        try {
+            try (
+                BufferedReader reader =
 
-String message,
+                Files.newBufferedReader(
+                input, StandardCharsets.UTF_8
 
-```java
+            );
 
- Throwable cause) {
- super(message, cause);
- }
- }
- // 2. Immutable data model
- record Student(String name, int marks) {}
- // 3. Parse and validate one input record
- static Student parse(String line)
- throws InvalidRecordException {
- String[] fields = line.split(",", -1);
- if (fields.length != 2
- || fields[0].isBlank()) {
- throw new InvalidRecordException(
- "Expected name,marks"
- );
- }
- int marks;
- try {
- marks = Integer.parseInt(
- fields[1].strip()
- );
- } catch (NumberFormatException e) {
- throw new InvalidRecordException(
- "Marks must be an integer",
+                BufferedWriter writer = Files.newBufferedWriter(
 
-```
+                temp, StandardCharsets.UTF_8
+            )
+            ) {
+                writer.write("STUDENT REPORT\n");
+                String line;
+                while ((line = reader.readLine())
+                    != null) {
+                    lineNumber++;
+                    try {
+                        Student s = parse(line);
+                        writer.write(
+                            s.name() + ": "
+                            + s.marks() + "\n"
+                        );
+                        accepted++;
+                        total += s.marks();
+                    } catch (InvalidRecordException e) {
+                        rejected++;
+                        System.err.printf(
+                            "Line %d rejected: %s%n",
+                            lineNumber,
+                            e.getMessage()
+                        );
+                    }
+                }
+                writer.write(
+                    "Accepted: " + accepted
 
-e
+                    + "\nRejected: " + rejected + "\n"
 
-```java
+                );
+                writer.write(
 
- );
- }
- if (marks < 0 || marks > 100) {
- throw new InvalidRecordException(
- "Marks outside 0–100"
- );
- }
- return new Student(
- fields[0].strip(),
+                    accepted == 0 ? "Average: N/A\n"
 
-```
+                    : String.format(
 
-marks
+                    Locale.ROOT,
+                    "Average: %.2f%n",
+                    (double) total / accepted
+                )
+                );
+            }
+            // Publish only after resources close
+            Files.move(
 
-```java
+                temp, report, StandardCopyOption.REPLACE_EXISTING
 
- );
- }
- // 4. Process the entire input file
- static void process(Path input, Path report)
- throws IOException {
- Path temp = Files.createTempFile(
- report.toAbsolutePath().getParent(),
- "report-",
- ".tmp"
- );
- int accepted = 0;
- int rejected = 0;
- int lineNumber = 0;
- long total = 0;
- try {
- try (
+            );
+        } catch (IOException
 
-```
+            | RuntimeException
 
-BufferedReader reader =
-
-```java
-
- Files.newBufferedReader(
-
-```
-
-input, StandardCharsets.UTF_8
-
-```java
-
- );
-
-```
-
-BufferedWriter writer =
-
-```java
-
- Files.newBufferedWriter(
-
-```
-
-temp, StandardCharsets.UTF_8
-
-```java
-
- )
- ) {
- writer.write("STUDENT REPORT\n");
- String line;
- while ((line = reader.readLine())
- != null) {
- lineNumber++;
- try {
- Student s = parse(line);
- writer.write(
- s.name() + ": "
- + s.marks() + "\n"
- );
- accepted++;
- total += s.marks();
- } catch (InvalidRecordException e) {
- rejected++;
- System.err.printf(
- "Line %d rejected: %s%n",
-
-```
-
-lineNumber,
-
-```java
-
- e.getMessage()
- );
- }
- }
- writer.write(
- "Accepted: " + accepted
-
-```
-
-+ "\nRejected: " + rejected + "\n"
-
-```java
-
- );
- writer.write(
-
-```
-
-accepted == 0 ? "Average: N/A\n"
-
-```java
-
- : String.format(
-
-```
-
-Locale.ROOT,
-
-```java
-
- "Average: %.2f%n",
- (double) total / accepted
- )
- );
- }
- // Publish only after resources close
- Files.move(
-
-```
-
-temp, report, StandardCopyOption.REPLACE_EXISTING
-
-```java
-
- );
- } catch (IOException
-
-```
-
-| RuntimeException
-
-```java
-
- | Error primary) {
- // Attempt cleanup without hiding
- // the original failure.
- try {
- Files.deleteIfExists(temp);
- } catch (IOException
- | RuntimeException cleanup) {
- primary.addSuppressed(cleanup);
- }
- throw primary;
- }
- }
- // 5. Application entry point
- public static void main(String[] args) {
- if (args.length != 2) {
- System.err.println(
- "Usage: java StudentFileApp "
-
-```
-
-+ "input.txt report.txt"
-
-```java
-
- );
- return;
- }
- try {
- process(
- Path.of(args[0]),
- Path.of(args[1])
- );
- System.out.println("Report created");
- } catch (IOException e) {
- System.err.println(
- "I/O failure: " + e.getMessage()
- );
- }
- }
- }
-
+            | Error primary) {
+            // Attempt cleanup without hiding
+            // the original failure.
+            try {
+                Files.deleteIfExists(temp);
+            } catch (IOException
+                | RuntimeException cleanup) {
+                primary.addSuppressed(cleanup);
+            }
+            throw primary;
+        }
+    }
+    // 5. Application entry point
+    public static void main(String[] args) {
+        if (args.length != 2) {
+            System.err.println(
+                "Usage: java StudentFileApp "
+                + "input.txt report.txt"
+            );
+            return;
+        }
+        try {
+            process(
+                Path.of(args[0]),
+                Path.of(args[1])
+            );
+            System.out.println("Report created");
+        } catch (IOException e) {
+            System.err.println(
+                "I/O failure: " + e.getMessage()
+            );
+        }
+    }
+}
 ```
 
 #### 6.25.3 Compile and run
@@ -318,9 +246,13 @@ Actual verified result
 
 I compiled this application using OpenJDK 21 with Java 17-compatible compilation and executed it against the sample input.
 
-Console
+Console output
 
-Line 4 rejected: Marks must be an integer Line 5 rejected: Marks must be an integer Report created report.txt
+```text
+Line 4 rejected: Marks must be an integer
+Line 5 rejected: Marks must be an integer
+Report created report.txt
+```
 
 STUDENT REPORT
 
@@ -379,18 +311,12 @@ The application knows how to recover: reject the current line and continue proce
 Stage 4 — Exception translation
 
 ```java
+throw new InvalidRecordException(
+    "Marks must be an integer",
 
- throw new InvalidRecordException(
- "Marks must be an integer",
+    e
 
-```
-
-e
-
-```java
-
- );
-
+);
 ```
 
 The lower-level NumberFormatException is translated into a domain-specific exception while retaining its original cause.
@@ -511,3 +437,10 @@ The command-line error handling is intentionally simple; a production CLI should
 Trace the StudentFileApp from input to the in-memory student object and the persistent file. Identify the parse step, the bytes or characters written, the resource that owns the open handle, and the method that communicates a failure.
 
 Predict what happens when the input is invalid and when the target file cannot be opened. Explain why the program must report these outcomes differently.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Malformed student input fails validation or parsing before a successful save. Failure to open or write the target arises at the I/O layer. The application should communicate which operation failed and close any resources it acquired.
+
+</details>

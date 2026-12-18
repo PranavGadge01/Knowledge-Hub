@@ -112,3 +112,10 @@ Conditions allow separate waiting groups, for example notEmpty and notFull, to b
 wait, notify and notifyAll coordinate condition waiting using an object's monitor. A thread calling wait while owning the monitor releases that monitor and suspends until it can continue according to the protocol. It must reacquire the monitor before returning.
 
 A consumer waits inside a while loop while a queue is empty. A producer adds an item with the same lock and signals waiting threads. Explain why the consumer rechecks the condition after wakeup.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Notification indicates that a relevant condition may have changed, and a waiting thread must reacquire the monitor before proceeding. Another consumer could take the available item first, or a wakeup can occur spuriously. A while check tests the actual condition again.
+
+</details>

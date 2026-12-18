@@ -299,3 +299,10 @@ The compiler cannot assume that every existing element is an Integer.
 A wildcard describes a family of possible type arguments. An upper bound offers a safe type for reading values. A lower bound offers a safe type for writing compatible values.
 
 A method accepting `List<? extends Number>` can read a Number from several different numeric lists but cannot safely add an arbitrary Integer. With `List<? super Integer>`, it can add Integer and reads only Object without further information. Explain which unknown type prevents other actions.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The actual type behind `List<? extends Number>` could be `List<Double>`, so inserting an Integer is unsafe. The actual type behind `List<? super Integer>` can accept Integer, but the most general guaranteed type of retrieved elements is Object.
+
+</details>

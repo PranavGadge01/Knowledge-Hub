@@ -110,3 +110,10 @@ The [java.util.function package reference](https://docs.oracle.com/en/java/javas
 A functional interface defines one abstract operation that a lambda can implement. Default and static methods can provide additional behavior without introducing another required abstract operation.
 
 A Runnable specifies a no-result run operation. `Runnable task = () -> System.out.println("Hi");` supplies behavior compatible with it. Calling task.run invokes it in the calling thread. Explain why creating a Runnable does not automatically launch a new thread.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Runnable represents a task by describing run behavior. Executing task.run directly uses the current thread. Giving the task to a Thread and starting that thread arranges a separate execution path.
+
+</details>

@@ -117,3 +117,10 @@ For MySQL-specific SQL syntax and query-plan details, see the [MySQL 8.4 Referen
 A table organizes records into rows and named columns. A primary key identifies rows under the database's constraints, and a foreign key relates a column value to an existing referenced key. SQL expresses operations over that data.
 
 Insert a student with department_id referencing a department. The database checks the relationship according to its configured constraints. Explain why a Java object reference and a database foreign-key value express related facts in different representations.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+A Java department reference can directly identify a Department object in memory. The relational foreign key stores a value that identifies a matching referenced key under a database constraint. Mapping translates between those representations when moving data.
+
+</details>

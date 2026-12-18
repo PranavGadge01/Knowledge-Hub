@@ -92,3 +92,10 @@ For our Java 17 baseline, use explicit shutdown and lifecycle management. Execut
 An executor separates task submission from the mechanism that executes tasks. The caller supplies a Runnable or Callable and the executor decides how work is scheduled according to its configuration.
 
 Submit a task to a single-thread executor. The submission returns while the worker can later execute it. Explain which object represents the task, which object manages the worker and why shutdown belongs to the executor owner.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The Runnable or Callable describes the work. The executor manages task submission and worker scheduling. The owner of the executor decides when the service is shutting down and manages the relevant lifecycle and outstanding tasks.
+
+</details>

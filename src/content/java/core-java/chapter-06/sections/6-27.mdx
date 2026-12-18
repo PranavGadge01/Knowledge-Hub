@@ -1,527 +1,729 @@
-Coding challenges
+### Coding challenges
 
 Each snippet is independent. Assume the required imports and surrounding method or class declarations are present.
 
 Try to predict the result before revealing the answer.
 
-Challenge 1 of 18
-
-Integer division
+### Challenge 1 — Integer division
 
 ```java
-
-   try {
-   System.out.println(10 / 0);
-   System.out.println("A");
-   } catch (ArithmeticException e) {
-   System.out.println("B");
-   }
-   System.out.println("C");
-
+try {
+    System.out.println(10 / 0);
+    System.out.println("A");
+} catch (ArithmeticException e) {
+    System.out.println("B");
+}
+System.out.println("C");
 ```
 
-Reveal answer
+<RevealOutput output={"B\nC"}>{"The division throws before printing 10 / 0. The matching catch prints B; execution then continues with C."}</RevealOutput>
 
-Challenge 2 of 18
-
-Floating-point division
+### Challenge 2 — Floating-point division
 
 ```java
-
-   System.out.println(10.0 / 0.0);
-   System.out.println(0.0 / 0.0);
-
+System.out.println(10.0 / 0.0);
+System.out.println(0.0 / 0.0);
 ```
 
-Reveal answer
+<RevealOutput output={"Infinity\nNaN"}>{"Floating-point division by positive zero produces positive infinity. Zero divided by zero produces NaN."}</RevealOutput>
 
-Challenge 3 of 18 Catch order
+### Challenge 3 — Catch order
 
 ```java
-
-   try {
-   Integer.parseInt("x");
-   } catch (Exception e) {
-   } catch (NumberFormatException e) {
-   }
-
+try {
+    Integer.parseInt("x");
+} catch (Exception e) {
+} catch (NumberFormatException e) {
+}
 ```
 
-Reveal answer
+<RevealOutput output={"Compilation error"}>{"The NumberFormatException catch is unreachable after the broader Exception catch."}</RevealOutput>
 
-Challenge 4 of 18
-
-Finally without catch
+### Challenge 4 — Finally without catch
 
 ```java
-
-   try {
-   System.out.println("A");
-   } finally {
-   System.out.println("B");
-   }
-
+try {
+    System.out.println("A");
+} finally {
+    System.out.println("B");
+}
 ```
 
-Reveal answer
+<RevealOutput output={"A\nB"}>{"A try statement may have finally without catch. The finally block runs after normal completion."}</RevealOutput>
 
-Challenge 5 of 18
-
-Return value
+### Challenge 5 — Return value
 
 ```java
-
-   static int test() {
-   int x = 10;
-   try {
-   return x;
-   } finally {
-   x = 20;
-   }
-   }
-
+static int test() {
+    int x = 10;
+    try {
+        return x;
+    } finally {
+        x = 20;
+    }
+}
 ```
 
-Reveal answer
+<RevealOutput output={"10"}>{"The return value is copied before finally runs. Reassigning x in finally does not change the pending primitive return value."}</RevealOutput>
 
-Challenge 6 of 18
-
-Return in finally
+### Challenge 6 — Return in finally
 
 ```java
-
-   static int test() {
-   try {
-   return 10;
-   } finally {
-   return 20;
-   }
-   }
-
+static int test() {
+    try {
+        return 10;
+    } finally {
+        return 20;
+    }
+}
 ```
 
-Reveal answer
+<RevealOutput output={"20"}>{"The return from finally replaces the pending return from try; this pattern can also hide exceptions."}</RevealOutput>
 
-Challenge 7 of 18
-
-Throwing null
+### Challenge 7 — Throwing null
 
 ```java
-
-   throw null;
-
+throw null;
 ```
 
-Reveal answer
+<RevealOutput output={"NullPointerException"}>{"Throwing a null reference causes the JVM to throw NullPointerException."}</RevealOutput>
 
-Challenge 8 of 18
-
-Unchecked exception declaration
+### Challenge 8 — Unchecked exception declaration
 
 ```java
-
-   static void test() {
-   throw new IllegalArgumentException();
-   }
-
+static void test() {
+    throw new IllegalArgumentException();
+}
 ```
 
-Reveal answer Challenge 9 of 18
+<RevealOutput output={"Compiles"}>{"Unchecked exceptions do not have a catch-or-declare requirement."}</RevealOutput>
 
-Checked exception declaration
+### Challenge 9 — Checked exception declaration
 
 ```java
-
-   static void test() {
-   throw new IOException();
-   }
-
+static void test() {
+    throw new IOException();
+}
 ```
 
-Reveal answer
+<RevealOutput output={"Compilation error"}>{"IOException is checked and must be caught or declared in the method signature."}</RevealOutput>
 
-Challenge 10 of 18
-
-Invalid multi-catch
+### Challenge 10 — Invalid multi-catch
 
 ```java
-
-   catch (IOException | FileNotFoundException e) {
-   }
-
+catch (IOException | FileNotFoundException e) {
+}
 ```
 
-Reveal answer
+<RevealOutput output={"Compilation error"}>{"Multi-catch alternatives cannot have a subtype/supertype relationship."}</RevealOutput>
 
-Challenge 11 of 18
-
-Overriding contract
+### Challenge 11 — Overriding contract
 
 ```java
-
-   class A {
-   void run() throws IOException {}
-   }
-   class B extends A {
-   void run() throws Exception {}
-   }
-
+class A {
+    void run() throws IOException {}
+}
+class B extends A {
+    void run() throws Exception {}
+}
 ```
 
-Reveal answer
+<RevealOutput output={"Compilation error"}>{"An overriding method cannot broaden the checked exception declared by its parent."}</RevealOutput>
 
-Challenge 12 of 18
-
-File creation
+### Challenge 12 — File creation
 
 ```java
-
-   File f = new File("fresh.txt");
-   System.out.println(f.exists());
-
+File f = new File("fresh.txt");
+System.out.println(f.exists());
 ```
 
-Reveal answer
+<RevealOutput output={"false"}>{"Constructing File represents a pathname; it does not create the filesystem entry."}</RevealOutput>
 
-Challenge 13 of 18
-
-File overwrite
+### Challenge 13 — File overwrite
 
 ```java
-
-   Files.writeString(path, "A");
-   Files.writeString(path, "B");
-   System.out.println(Files.readString(path));
-
+Files.writeString(path, "A");
+Files.writeString(path, "B");
+System.out.println(Files.readString(path));
 ```
 
-Reveal answer
+<RevealOutput output={"B"}>{"Files.writeString defaults to create/truncate/write, so the second call replaces the first contents."}</RevealOutput>
 
-Challenge 14 of 18
-
-File append
+### Challenge 14 — File append
 
 ```java
-
-   Files.writeString(path, "A");
-   Files.writeString(path, "B", StandardOpenOption.APPEND);
-   System.out.println(Files.readString(path));
-
+Files.writeString(path, "A");
+Files.writeString(path, "B", StandardOpenOption.APPEND);
+System.out.println(Files.readString(path));
 ```
 
-Reveal answer
+<RevealOutput output={"AB"}>{"APPEND adds B after the existing A."}</RevealOutput>
 
-Challenge 15 of 18
-
-ByteArrayInputStream
+### Challenge 15 — ByteArrayInputStream
 
 ```java
-
-   var in = new ByteArrayInputStream(new byte[]{65, -1});
-   System.out.println(in.read());
-   System.out.println(in.read());
-   System.out.println(in.read());
-
+var in = new ByteArrayInputStream(new byte[]{65, -1});
+System.out.println(in.read());
+System.out.println(in.read());
+System.out.println(in.read());
 ```
 
-Reveal answer
+<RevealOutput output={"65\n255\n-1"}>{"read() returns unsigned byte values as int, then -1 at EOF."}</RevealOutput>
 
-Challenge 16 of 18
-
-Empty line
+### Challenge 16 — Empty line
 
 ```java
-
-   var r = new BufferedReader(new StringReader("\n"));
-   System.out.println(r.readLine().isEmpty());
-   System.out.println(r.readLine());
-
+var r = new BufferedReader(new StringReader("\n"));
+System.out.println(r.readLine().isEmpty());
+System.out.println(r.readLine());
 ```
 
-Reveal answer
+<RevealOutput output={"true\nnull"}>{"The first line is empty, and the next readLine() reaches EOF and returns null."}</RevealOutput>
 
-Challenge 17 of 18
-
-Buffer position
+### Challenge 17 — Buffer position
 
 ```java
-
-   ByteBuffer b = ByteBuffer.allocate(8);
-   b.put((byte) 10);
-   b.put((byte) 20);
-   b.flip();
-   System.out.println(b.position());
-   System.out.println(b.limit());
-
+ByteBuffer b = ByteBuffer.allocate(8);
+b.put((byte) 10);
+b.put((byte) 20);
+b.flip();
+System.out.println(b.position());
+System.out.println(b.limit());
 ```
 
-Reveal answer
+<RevealOutput output={"0\n2"}>{"flip() sets position to zero and limit to the number of bytes written."}</RevealOutput>
 
-Challenge 18 of 18
-
-Default serialization
+### Challenge 18 — Default serialization
 
 ```java
-
-   class Student implements Serializable {
-   transient int marks = 85;
-   String name = "Amit";
-   }
-   // Serialize and deserialize an ordinary Student.
-
+class Student implements Serializable {
+    transient int marks = 85;
+    String name = "Amit";
+}
+// Serialize and deserialize an ordinary Student.
 ```
 
-Reveal answer
+<RevealOutput output={"name = Amit\nmarks = 0"}>{"The non-transient instance field is restored. A transient int receives its default value; its initializer is not run during deserialization."}</RevealOutput>
 
-Chapter 6 — Interactive MCQ assessment
+### Chapter 6 — multiple-choice assessment
 
-Exception and file handling assessment 0/25
+[Take the interactive 25-question quiz and receive a score](/library/java/core-java/exception-handling-and-file-handling?mode=practice#quiz). The original questions are also available below for self-paced review.
 
-1. Which class is the root of Java's throwable hierarchy?
+<details className="answer-reveal">
 
-Exception
+<summary>Review all 25 questions and explanations</summary>
 
-ObjectInputStream
+#### 1. Which class is the root of Java's throwable hierarchy?
 
-Throwable
+- Exception
 
-RuntimeException
+- ObjectInputStream
 
-2. Which is a checked exception?
+- Throwable
 
-ArithmeticException
+- RuntimeException
 
-IOException
+<details className="answer-reveal">
 
-NullPointerException
+<summary>Check answer</summary>
 
-StackOverflowError
+**Throwable**
 
-3. Which class is not caught by catch(Exception e)?
+Throwable is the common superclass of Exception and Error. Java's throw and catch mechanism only works with Throwable objects.
 
-IOException
+</details>
 
-NumberFormatException
+#### 2. Which is a checked exception?
 
-ArithmeticException
+- ArithmeticException
 
-OutOfMemoryError
+- IOException
 
-4. When are checked exceptions actually thrown?
+- NullPointerException
 
-Only during compilation
+- StackOverflowError
 
-During runtime execution
+<details className="answer-reveal">
 
-Only during class generation
+<summary>Check answer</summary>
 
-Never 5. What happens to the remaining try statements after an exception is thrown?
+**IOException**
 
-They always execute
+IOException belongs to the checked branch of Exception. A call that can propagate it must satisfy catch-or-declare checking.
 
-They are skipped for that execution
+</details>
 
-They run twice
+#### 3. Which class is not caught by catch(Exception e)?
 
-They become finally statements
+- IOException
 
-6. What is the correct order for related catch types?
+- NumberFormatException
 
-Superclass before subclass
+- ArithmeticException
 
-Subclass before superclass
+- OutOfMemoryError
 
-Alphabetical order
+<details className="answer-reveal">
 
-Any order is always valid
+<summary>Check answer</summary>
 
-7. Which keyword explicitly throws an exception object?
+**OutOfMemoryError**
 
-throws
+OutOfMemoryError belongs to Error. A handler for Exception does not match it because Error is a separate Throwable branch.
 
-throw
+</details>
 
-catch
+#### 4. When are checked exceptions actually thrown?
 
-final
+- Only during compilation
 
-8. Which keyword declares exception types in a method signature?
+- During runtime execution
 
-throw
+- Only during class generation
 
-finally
+- Never
 
-throws
+<details className="answer-reveal">
 
-extends
+<summary>Check answer</summary>
 
-9. What occurs when an exception has no suitable handler in the current method?
+**During runtime execution**
 
-The method restarts
+Checked exceptions are thrown during execution. The compiler checks potential propagation of checked types before running the program.
 
-The exception may propagate to the caller
+</details>
 
-The result becomes zero The exception is always ignored
+#### 5. What happens to the remaining try statements after an exception is thrown?
 
-10. Can a child override declare a broader checked exception?
+- They always execute
 
-Yes
+- They are skipped for that execution
 
-No
+- They run twice
 
-Only if the child is public
+- They become finally statements
 
-Only if the parent is abstract
+<details className="answer-reveal">
 
-11. What interface is required for an ordinary try-with-resources resource?
+<summary>Check answer</summary>
 
-Runnable
+**They are skipped for that execution**
 
-Comparable
+The throw causes abrupt completion of the current execution path. Remaining statements are skipped while control searches for an appropriate handler.
 
-AutoCloseable
+</details>
 
-Cloneable
+#### 6. What is the correct order for related catch types?
 
-12. Resources A, B and C are successfully initialized in that order. How are they closed?
+- Superclass before subclass
 
-A B C
+- Subclass before superclass
 
-B A C
+- Alphabetical order
 
-C B A
+- Any order is always valid
 
-Random order
+<details className="answer-reveal">
 
-13. How do you retrieve suppressed exceptions?
+<summary>Check answer</summary>
 
-getMessage()
+**Subclass before superclass**
 
-getCause()
+The subtype handler must come first so it can deal specifically with its exception. If the supertype came first, the compiler would reject the later unreachable catch.
 
-getSuppressed()
+</details>
 
-getClass()
+#### 7. Which keyword explicitly throws an exception object?
 
-14. Does new File("notes.txt") create a disk file?
+- throws
 
-Yes
+- throw
 
-No Only on Windows
+- catch
 
-Only if static
+- final
 
-15. Which class provides readString(), copy() and move()?
+<details className="answer-reveal">
 
-Integer
+<summary>Check answer</summary>
 
-Path
+**throw**
 
-Files
+throw is an executable statement that initiates propagation using a throwable object.
 
-Throwable
+</details>
 
-16. What is the return value of InputStream.read() at EOF?
+#### 8. Which keyword declares exception types in a method signature?
 
-0
+- throw
 
-null
+- finally
 
--1
+- throws
 
-255
+- extends
 
-17. Which is most suitable for reading a large text file line by line?
+<details className="answer-reveal">
 
-BufferedReader
+<summary>Check answer</summary>
 
-ObjectOutputStream
+**throws**
 
-File alone
+throws communicates possible escaped exceptions in a method declaration, including checked types callers must handle or declare.
 
-Integer
+</details>
 
-18. What does BufferedReader.readLine() return for an empty line?
+#### 9. What occurs when an exception has no suitable handler in the current method?
 
-null
+- The method restarts
 
--1
+- The exception may propagate to the caller
 
-An empty String
+- The result becomes zero
 
-IOException
+- The exception is always ignored
 
-19. Which class converts bytes into character data?
+<details className="answer-reveal">
 
-FileOutputStream
+<summary>Check answer</summary>
 
-InputStreamReader
+**The exception may propagate to the caller**
 
-DataOutputStream StringBuffer
+The runtime searches the current method for a matching handler. If none applies, that invocation ends abruptly and its caller is considered.
 
-20. What should be written after a partial buffer read?
+</details>
 
-The entire buffer
+#### 10. Can a child override declare a broader checked exception?
 
-Only bytesRead bytes
+- Yes
 
-One byte regardless of input
+- No
 
-The previous buffer
+- Only if the child is public
 
-21. Which method moves a RandomAccessFile pointer?
+- Only if the parent is abstract
 
-flip()
+<details className="answer-reveal">
 
-seek()
+<summary>Check answer</summary>
 
-intern()
+**No**
 
-parseInt()
+A subclass override must preserve the parent method's checked exception contract. It may narrow the declared types or omit them.
 
-22. What does ByteBuffer.clear() do?
+</details>
 
-Erases every byte
+#### 11. What interface is required for an ordinary try-with-resources resource?
 
-Prepares the buffer for reuse
+- Runnable
 
-Closes the file
+- Comparable
 
-Frees the JVM heap
+- AutoCloseable
 
-23. What kind of interface is Serializable?
+- Cloneable
 
-Functional interface
+<details className="answer-reveal">
 
-Marker interface
+<summary>Check answer</summary>
 
-Abstract class
+**AutoCloseable**
 
-Exception class
+AutoCloseable defines close(), which try-with-resources invokes for successfully initialized resources as the statement is left.
 
-24. Which keyword excludes a field from default serialization?
+</details>
 
-final
+#### 12. Resources A, B and C are successfully initialized in that order. How are they closed?
 
-protected
+- A B C
 
-transient volatile
+- B A C
 
-25. What is the preferred resource-management mechanism for an owned file stream?
+- C B A
 
-Wait for garbage collection
+- Random order
 
-Use finalize()
+<details className="answer-reveal">
 
-Try-with-resources
+<summary>Check answer</summary>
 
-Set the reference to null
+**C B A**
 
-Submit assessment
+Resources close in reverse declaration order, allowing B or C to depend on an earlier resource that remains open until afterward.
 
+</details>
+
+#### 13. How do you retrieve suppressed exceptions?
+
+- getMessage()
+
+- getCause()
+
+- getSuppressed()
+
+- getClass()
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+**getSuppressed()**
+
+Throwable.getSuppressed() exposes retained secondary exceptions, such as a close failure when a body failure is primary.
+
+</details>
+
+#### 14. Does new File("notes.txt") create a disk file?
+
+- Yes
+
+- No
+
+- Only on Windows
+
+- Only if static
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+**No**
+
+The File constructor creates a Java pathname representation. Creating or writing the real file requires a separate filesystem operation.
+
+</details>
+
+#### 15. Which class provides readString(), copy() and move()?
+
+- Integer
+
+- Path
+
+- Files
+
+- Throwable
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+**Files**
+
+java.nio.file.Files provides static operations on Path values, including readString, copy and move.
+
+</details>
+
+#### 16. What is the return value of InputStream.read() at EOF?
+
+- 0
+
+- null
+
+- -1
+
+- 255
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+**-1**
+
+InputStream.read returns an int so it can represent the 256 byte values and the separate -1 end-of-stream signal.
+
+</details>
+
+#### 17. Which is most suitable for reading a large text file line by line?
+
+- BufferedReader
+
+- ObjectOutputStream
+
+- File alone
+
+- Integer
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+**BufferedReader**
+
+BufferedReader reads text incrementally using buffering and can return one line at a time. Wrap it in try-with-resources to arrange closure.
+
+</details>
+
+#### 18. What does BufferedReader.readLine() return for an empty line?
+
+- null
+
+- -1
+
+- An empty String
+
+- IOException
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+**An empty String**
+
+An empty line contains zero characters and yields an empty String. End-of-file with no further line returns null.
+
+</details>
+
+#### 19. Which class converts bytes into character data?
+
+- FileOutputStream
+
+- InputStreamReader
+
+- DataOutputStream
+
+- StringBuffer
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+**InputStreamReader**
+
+InputStreamReader wraps a byte input stream and decodes its bytes into characters using an appropriate charset.
+
+</details>
+
+#### 20. What should be written after a partial buffer read?
+
+- The entire buffer
+
+- Only bytesRead bytes
+
+- One byte regardless of input
+
+- The previous buffer
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+**Only bytesRead bytes**
+
+A read can fill only part of the byte array. Writing the reported bytesRead count avoids sending unused or stale buffer positions.
+
+</details>
+
+#### 21. Which method moves a RandomAccessFile pointer?
+
+- flip()
+
+- seek()
+
+- intern()
+
+- parseInt()
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+**seek()**
+
+seek(offset) sets the movable file pointer to the specified byte position so the next read or write starts there.
+
+</details>
+
+#### 22. What does ByteBuffer.clear() do?
+
+- Erases every byte
+
+- Prepares the buffer for reuse
+
+- Closes the file
+
+- Frees the JVM heap
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+**Prepares the buffer for reuse**
+
+ByteBuffer.clear sets position to zero and the limit to capacity. It prepares the buffer for writing without erasing previously stored bytes.
+
+</details>
+
+#### 23. What kind of interface is Serializable?
+
+- Functional interface
+
+- Marker interface
+
+- Abstract class
+
+- Exception class
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+**Marker interface**
+
+Serializable is a marker because it declares no methods. The serialization mechanism recognizes its presence as eligibility information under its contract.
+
+</details>
+
+#### 24. Which keyword excludes a field from default serialization?
+
+- final
+
+- protected
+
+- transient
+
+- volatile
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+**transient**
+
+Default serialization omits transient instance fields. On ordinary deserialization, omitted fields receive default values unless custom logic restores them.
+
+</details>
+
+#### 25. What is the preferred resource-management mechanism for an owned file stream?
+
+- Wait for garbage collection
+
+- Use finalize()
+
+- Try-with-resources
+
+- Set the reference to null
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+**Try-with-resources**
+
+Try-with-resources calls close on owned streams when control leaves the statement on both normal and exceptional paths.
+
+</details>
+
+</details>
 
 ### Understand the why and how
 
 For each output prediction, mark the first statement that throws, the first compatible catch and whether cleanup completes normally. Then write any returned value or propagated exception.
 
 Explain the exact path before checking the solution, including whether a later cleanup failure changes the result. This practice reveals whether you understand the execution order.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Identify the first abrupt completion, choose the first compatible catch, and apply the finally or resource-closing sequence. A return or throw from cleanup can alter the final outcome, while successful cleanup allows the prior completion to continue.
+
+</details>

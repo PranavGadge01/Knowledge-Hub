@@ -106,3 +106,10 @@ Follow a small call such as int result = add(2, 3). The caller evaluates both ar
 Now replace an integer parameter with a Student reference. The copied argument refers to a heap object, so the callee can access its fields while its own frame is active. The class metadata describes the fields and methods.
 
 Explain where the argument values belong in the logical JVM model, and why the actual optimized storage chosen by a JVM can differ from the model.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Primitive arguments and copied reference values belong logically to a method's frame. The referenced Student object belongs logically to heap storage. A return removes the active frame, but an object can remain reachable from a different frame or field.
+
+</details>

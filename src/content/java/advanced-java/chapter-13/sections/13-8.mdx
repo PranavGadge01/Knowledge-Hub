@@ -39,3 +39,10 @@ Identity reuse also means another database transaction can change the row while 
 The persistence context tracks managed entities by persistent identity and supports consistent object references within that context. Loading the same entity again can return its already managed instance rather than constructing another one and querying again for that identity.
 
 Retrieve Student with ID 7 twice through the same session. Both lookups can identify the same managed object. Explain why closing the session ends that context and why a first-level cache is different from a shared second-level cache.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+When both lookups address the same entity identity inside one context, Hibernate can return the same managed object. The first-level context lifetime ends when it is closed or cleared. An optional second-level cache has broader scope and a separate contract.
+
+</details>

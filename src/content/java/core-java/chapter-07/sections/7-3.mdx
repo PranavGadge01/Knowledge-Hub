@@ -111,31 +111,22 @@ Complete runnable program
 CollectionMethodsDemo.java
 
 ```java
-
- import java.util.*;
- public class CollectionMethodsDemo {
- public static void main(String[] args) {
-
-```
-
-Collection&lt;Integer&gt; numbers =
-
-```java
-
- new ArrayList<>();
- numbers.add(10);
- numbers.addAll(List.of(20, 30, 40));
- System.out.println(numbers);
- System.out.println(numbers.contains(20));
- numbers.remove(Integer.valueOf(20));
- System.out.println(numbers);
- numbers.retainAll(List.of(10, 30));
- System.out.println(numbers);
- numbers.clear();
- System.out.println(numbers.isEmpty());
- }
- }
-
+import java.util.*;
+public class CollectionMethodsDemo {
+    public static void main(String[] args) {
+        Collection<Integer> numbers = new ArrayList<>();
+        numbers.add(10);
+        numbers.addAll(List.of(20, 30, 40));
+        System.out.println(numbers);
+        System.out.println(numbers.contains(20));
+        numbers.remove(Integer.valueOf(20));
+        System.out.println(numbers);
+        numbers.retainAll(List.of(10, 30));
+        System.out.println(numbers);
+        numbers.clear();
+        System.out.println(numbers.isEmpty());
+    }
+}
 ```
 
 **Expected output:**
@@ -166,3 +157,10 @@ PART II — LIST INTERFACE
 Collection operations use contracts to communicate a result. Add may report a change, contains answers a membership question, remove changes state when an appropriate matching value is present, and size reports the number of elements. Specific implementations define ordering and optional-operation support.
 
 When adding the same object twice to an ordinary List, both entries can remain. A Set may reject the second equal element. Explain how equality and the collection contract affect the result.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+A List can retain multiple entries containing equal values. A Set uses its equality or comparison contract to determine whether an addition changes its contents. Optional mutation and membership behavior depend on the implementation's documented rules.
+
+</details>

@@ -8,12 +8,8 @@ It is particularly relevant to real-world Java backend applications.
 
 Consider:
 
-FileInputStream input =
-
 ```java
-
- new FileInputStream("report.pdf");
-
+FileInputStream input = new FileInputStream("report.pdf");
 ```
 
 Two different forms of resource management are involved.
@@ -121,11 +117,9 @@ This is the same underlying principle used when processing large document upload
 Consider:
 
 ```java
-
- if (Files.exists(path)) {
- String content = Files.readString(path);
- }
-
+if (Files.exists(path)) {
+    String content = Files.readString(path);
+}
 ```
 
 The file might disappear between the existence check and the read.
@@ -135,15 +129,13 @@ This is known as a time-of-check to time-of-use problem.
 Instead, the application must still handle the actual operation's failure:
 
 ```java
-
- try {
- String content = Files.readString(path);
- } catch (NoSuchFileException e) {
- System.out.println("File missing");
- } catch (IOException e) {
- System.out.println("Unable to read file");
- }
-
+try {
+    String content = Files.readString(path);
+} catch (NoSuchFileException e) {
+    System.out.println("File missing");
+} catch (IOException e) {
+    System.out.println("Unable to read file");
+}
 ```
 
 Filesystem checks can be helpful for user experience, but they do not guarantee that a subsequent operation will succeed.
@@ -159,35 +151,28 @@ If the user supplies an arbitrary filename, the application must not allow that 
 A basic lexical check for a single filename can be implemented as follows:
 
 ```java
+static Path resolveFilename(
 
- static Path resolveFilename(
-
-```
-
-Path base,
-
-```java
-
- String filename) {
- Path supplied = Path.of(filename);
- if (supplied.isAbsolute()
- || supplied.getNameCount() != 1
- || filename.equals(".")
- || filename.equals("..")) {
- throw new IllegalArgumentException(
- "Invalid filename"
- );
- }
- Path root = base.toAbsolutePath().normalize();
- Path target = root.resolve(supplied).normalize();
- if (!target.startsWith(root)) {
- throw new IllegalArgumentException(
- "Path outside storage directory"
- );
- }
- return target;
- }
-
+    Path base,
+    String filename) {
+    Path supplied = Path.of(filename);
+    if (supplied.isAbsolute()
+        || supplied.getNameCount() != 1
+        || filename.equals(".")
+        || filename.equals("..")) {
+        throw new IllegalArgumentException(
+            "Invalid filename"
+        );
+    }
+    Path root = base.toAbsolutePath().normalize();
+    Path target = root.resolve(supplied).normalize();
+    if (!target.startsWith(root)) {
+        throw new IllegalArgumentException(
+            "Path outside storage directory"
+        );
+    }
+    return target;
+}
 ```
 
 This is only a lexical validation layer.
@@ -260,3 +245,10 @@ We will use temporary-file publication in the practical project, without claimin
 File operations cross an application boundary into external storage. Validate requested locations and choose a clear owner for each opened resource. A path supplied by a user can reference unexpected locations if the application treats it as trusted.
 
 For an upload, resolve the permitted destination under an intended directory and verify applicable containment and filesystem rules. Close streams on every outcome. Explain why filename validation, access control and resource cleanup solve separate problems.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Filename and path checks restrict where the operation is intended to act. Access control determines which caller is permitted. Resource cleanup releases opened handles. Filesystem link and race behavior can require additional protection beyond a string-based pathname check.
+
+</details>

@@ -128,3 +128,10 @@ This distinction is particularly important when deploying Java applications on V
 A memory failure can occur in different runtime areas. Excessive recursion can exhaust a thread's stack. Continuous heap retention can prevent an object allocation from succeeding. Class metadata and native resources have their own limits.
 
 Identify whether a failure is StackOverflowError or OutOfMemoryError and inspect the message and stack trace. Increasing a size setting might delay a failure, while fixing the reference retention or recursion changes its cause.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+StackOverflowError points toward excessive call-stack demand, often recursion. An OutOfMemoryError message can indicate the area where allocation failed. Inspect the stack trace, heap or native-memory evidence before changing a memory limit.
+
+</details>

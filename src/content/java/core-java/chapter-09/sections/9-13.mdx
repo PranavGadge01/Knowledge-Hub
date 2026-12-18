@@ -65,3 +65,10 @@ A poison pill alone also does not solve every failure or interruption scenario.
 The producer-consumer problem separates generating work from processing work. A shared buffer holds tasks temporarily and requires a policy for empty and full states. BlockingQueue combines storage and waiting behavior so callers can coordinate safely.
 
 If a bounded queue is full, a blocking put waits for capacity until its conditions allow progress. A take removes an available item or waits. Explain how capacity limits prevent unrestricted growth when producers outpace consumers.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The bounded buffer stores at most its configured capacity. Blocking insertion waits when it is full, while taking waits when empty. This creates backpressure on producers rather than allowing unlimited pending memory growth.
+
+</details>

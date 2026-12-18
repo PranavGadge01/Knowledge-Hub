@@ -45,3 +45,10 @@ Spaces, ampersands and non-ASCII text need proper encoding in query/form values.
 A URL identifies how and where a resource can be requested. The scheme indicates the protocol family, the host identifies the destination and the path identifies an application resource. DNS can resolve a host name to addresses usable for networking.
 
 When a browser visits a URL, it establishes or reuses a connection, protects it with TLS for HTTPS, and sends a request to the selected destination. The receiving server handles the request. Explain why the URL path becomes meaningful to the application only after network delivery.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The scheme identifies the protocol family, the host helps establish the destination address, and the path identifies a resource for the server. The server or application interprets that path when a request reaches it. A local URL can use loopback instead of the public Internet.
+
+</details>

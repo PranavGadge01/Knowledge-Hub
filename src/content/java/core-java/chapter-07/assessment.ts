@@ -4,332 +4,332 @@ export const interview = [
   {
     "id": "java-core-7-interview-01-what-is-the-java-collections-framework",
     "question": "What is the Java Collections Framework?",
-    "answer": "The Collections Framework provides collection interfaces, implementations and algorithms for groups of objects; Map is included in the framework but is separate from Collection.",
-    "sectionAnchor": "section-7-1"
+    "answer": "The Collections Framework defines reusable interfaces, implementations and algorithms for groups of objects. List, Set and Queue are Collection subtypes, and Map belongs to the framework through a separate key-value contract.",
+    "sectionAnchor": "section-7-2"
   },
   {
     "id": "java-core-7-interview-02-what-is-the-difference-between-collection-and-collections",
     "question": "What is the difference between Collection and Collections?",
-    "answer": "Collection is the root interface for many groups of elements. Collections is a utility class with static algorithms and wrappers.",
-    "sectionAnchor": "section-7-1"
+    "answer": "Collection is an interface for groups of elements. Collections is a utility class whose static methods perform operations such as sorting, reversing, searching and supplying collection wrappers.",
+    "sectionAnchor": "section-7-23"
   },
   {
     "id": "java-core-7-interview-03-does-map-extend-collection",
     "question": "Does Map extend Collection?",
-    "answer": "No. Map models key-value mappings and is part of the Collections Framework, but it does not extend Collection<E>.",
-    "sectionAnchor": "section-7-1"
+    "answer": "No. Map models associations between keys and values, while Collection models groups of individual elements. A Map can expose collection views of keys, values or entries.",
+    "sectionAnchor": "section-7-2"
   },
   {
     "id": "java-core-7-interview-04-why-cannot-arraylist-int-be-used-in-java-17",
     "question": "Why cannot ArrayList<int> be used in Java 17?",
-    "answer": "ArrayList uses a growable array; indexed reads are constant time, while middle insertion/removal shifts references.",
-    "sectionAnchor": "section-7-4"
+    "answer": "In Java 17 generic type arguments are reference types. int is primitive, so use ArrayList<Integer>. Boxing and unboxing can translate between int values and Integer references.",
+    "sectionAnchor": "section-7-1"
   },
   {
     "id": "java-core-7-interview-05-what-is-the-difference-between-an-array-and-arraylist",
     "question": "What is the difference between an array and ArrayList?",
-    "answer": "ArrayList uses a growable array; indexed reads are constant time, while middle insertion/removal shifts references.",
-    "sectionAnchor": "section-7-4"
+    "answer": "An array has a fixed length and supports primitive or reference elements. ArrayList is a growable list of references with methods for insertion and removal, and manages changes to its backing array.",
+    "sectionAnchor": "section-7-1"
   },
   {
     "id": "java-core-7-interview-06-what-is-the-difference-between-arraylist-size-and-capacity",
     "question": "What is the difference between ArrayList size and capacity?",
-    "answer": "ArrayList uses a growable array; indexed reads are constant time, while middle insertion/removal shifts references.",
-    "sectionAnchor": "section-7-4"
+    "answer": "Size counts elements currently stored. Capacity is the space available in the backing array before growth is required. Capacity can exceed size and is not defined as the public list length.",
+    "sectionAnchor": "section-7-5"
   },
   {
     "id": "java-core-7-interview-07-what-is-the-default-capacity-of-arraylist",
     "question": "What is the default capacity of ArrayList?",
-    "answer": "ArrayList uses a growable array; indexed reads are constant time, while middle insertion/removal shifts references.",
-    "sectionAnchor": "section-7-4"
+    "answer": "OpenJDK's default constructor usually starts with an empty backing array and allocates capacity for ten elements when the first ordinary insertion requires it. Actual growth implementation details are not fixed by the List contract.",
+    "sectionAnchor": "section-7-5"
   },
   {
     "id": "java-core-7-interview-08-how-does-arraylist-grow-internally",
     "question": "How does ArrayList grow internally?",
-    "answer": "ArrayList uses a growable array; indexed reads are constant time, while middle insertion/removal shifts references.",
-    "sectionAnchor": "section-7-4"
+    "answer": "When the current backing array lacks room, OpenJDK ArrayList computes a larger capacity, allocates a new array and copies existing element references. This can make a growth-triggering insertion more expensive.",
+    "sectionAnchor": "section-7-5"
   },
   {
     "id": "java-core-7-interview-09-why-is-arraylist-append-amortized-o-1",
     "question": "Why is ArrayList append amortized O(1)?",
-    "answer": "ArrayList uses a growable array; indexed reads are constant time, while middle insertion/removal shifts references.",
-    "sectionAnchor": "section-7-4"
+    "answer": "Most appends write into an available slot in constant time. Occasional resizes copy existing references, but the total copy work spread over a long sequence of geometric growth remains linear, giving amortized constant cost per append.",
+    "sectionAnchor": "section-7-5"
   },
   {
     "id": "java-core-7-interview-10-why-is-arraylist-indexed-access-o-1",
     "question": "Why is ArrayList indexed access O(1)?",
-    "answer": "ArrayList uses a growable array; indexed reads are constant time, while middle insertion/removal shifts references.",
-    "sectionAnchor": "section-7-4"
+    "answer": "Indexed access computes the requested array position and retrieves the reference stored there after bounds checking. It does not need to traverse preceding list elements.",
+    "sectionAnchor": "section-7-5"
   },
   {
     "id": "java-core-7-interview-11-how-does-linkedlist-work-internally",
     "question": "How does LinkedList work internally?",
-    "answer": "LinkedList stores linked nodes; finding an index takes linear traversal even though insertion at a known node is constant time.",
-    "sectionAnchor": "section-7-4"
+    "answer": "Java LinkedList is doubly linked. Nodes hold an item reference and links to neighboring nodes. Operations can update links near a known position, while indexed lookup traverses from an appropriate end.",
+    "sectionAnchor": "section-7-6"
   },
   {
     "id": "java-core-7-interview-12-is-linkedlist-insertion-always-o-1",
     "question": "Is LinkedList insertion always O(1)?",
-    "answer": "LinkedList stores linked nodes; finding an index takes linear traversal even though insertion at a known node is constant time.",
-    "sectionAnchor": "section-7-4"
+    "answer": "No. Updating links at a known node can be constant time, but inserting by index can require a linear traversal to locate that node. Account for both finding and modifying the position.",
+    "sectionAnchor": "section-7-6"
   },
   {
     "id": "java-core-7-interview-13-why-is-repeated-get-i-inefficient-on-linkedlist",
     "question": "Why is repeated get(i) inefficient on LinkedList?",
-    "answer": "LinkedList stores linked nodes; finding an index takes linear traversal even though insertion at a known node is constant time.",
-    "sectionAnchor": "section-7-4"
+    "answer": "Each get(i) may traverse linked nodes to reach its index. Repeating indexed lookup for every element can accumulate quadratic cost. Iterating sequentially advances through links and normally uses linear traversal overall.",
+    "sectionAnchor": "section-7-6"
   },
   {
     "id": "java-core-7-interview-14-what-is-the-difference-between-arraylist-and-vector",
     "question": "What is the difference between ArrayList and Vector?",
-    "answer": "ArrayList uses a growable array; indexed reads are constant time, while middle insertion/removal shifts references.",
-    "sectionAnchor": "section-7-4"
+    "answer": "Both are array-based growing lists. Vector is a legacy class with synchronized individual operations; ArrayList does not provide that synchronization. Multi-operation sequences can still need their own coordination.",
+    "sectionAnchor": "section-7-7"
   },
   {
     "id": "java-core-7-interview-15-why-prefer-arraydeque-to-stack",
     "question": "Why prefer ArrayDeque to Stack?",
-    "answer": "Queue offers FIFO operations; ArrayDeque is a resizable double-ended queue and avoids linked-node overhead.",
-    "sectionAnchor": "section-7-12"
+    "answer": "ArrayDeque provides the Deque API with efficient end operations and avoids the legacy Vector inheritance of Stack. For a typical single-threaded stack, use push and pop on an ArrayDeque, subject to its no-null rule.",
+    "sectionAnchor": "section-7-7"
   },
   {
     "id": "java-core-7-interview-16-how-does-hashset-prevent-duplicates",
     "question": "How does HashSet prevent duplicates?",
-    "answer": "HashMap and HashSet use hashCode to choose a bucket and equals to resolve key equality; equal keys must have equal hashes.",
+    "answer": "HashSet commonly uses a HashMap to store elements as keys. Hashing chooses candidates and equals determines logical membership. An equivalent existing element prevents a duplicate under the set contract.",
     "sectionAnchor": "section-7-8"
   },
   {
     "id": "java-core-7-interview-17-does-hashset-preserve-insertion-order",
     "question": "Does HashSet preserve insertion order?",
-    "answer": "HashMap and HashSet use hashCode to choose a bucket and equals to resolve key equality; equal keys must have equal hashes.",
+    "answer": "No insertion-order guarantee is provided by HashSet. LinkedHashSet supplies predictable encounter order based on insertion under its documented behavior.",
     "sectionAnchor": "section-7-8"
   },
   {
     "id": "java-core-7-interview-18-how-does-treeset-maintain-sorted-elements",
     "question": "How does TreeSet maintain sorted elements?",
-    "answer": "TreeSet and TreeMap maintain comparator order using a balanced search tree and support logarithmic navigation.",
-    "sectionAnchor": "section-7-8"
+    "answer": "TreeSet typically uses a TreeMap-style balanced search tree. Natural order or a supplied comparator determines branches and the resulting sorted encounter order.",
+    "sectionAnchor": "section-7-10"
   },
   {
     "id": "java-core-7-interview-19-what-happens-when-a-treeset-comparator-returns-zero",
     "question": "What happens when a TreeSet comparator returns zero?",
-    "answer": "TreeSet and TreeMap maintain comparator order using a balanced search tree and support logarithmic navigation.",
-    "sectionAnchor": "section-7-8"
+    "answer": "A comparison result of zero makes elements equivalent for TreeSet membership. An attempt to add the second ordering-equivalent element does not add a distinct entry, so choose an ordering consistent with intended equality.",
+    "sectionAnchor": "section-7-10"
   },
   {
     "id": "java-core-7-interview-20-what-is-a-red-black-tree",
     "question": "What is a red-black tree?",
-    "answer": "TreeSet and TreeMap maintain comparator order using a balanced search tree and support logarithmic navigation.",
-    "sectionAnchor": "section-7-1"
+    "answer": "A red-black tree is a binary search tree with coloring and path constraints that limit its height. Rotations and recoloring maintain balance during updates, enabling logarithmic lookup and update complexity in the tree.",
+    "sectionAnchor": "section-7-10"
   },
   {
     "id": "java-core-7-interview-21-what-is-the-difference-between-queue-and-deque",
     "question": "What is the difference between Queue and Deque?",
-    "answer": "Queue offers FIFO operations; ArrayDeque is a resizable double-ended queue and avoids linked-node overhead.",
-    "sectionAnchor": "section-7-11"
+    "answer": "Queue describes a policy for handling the head of pending elements. Deque extends Queue with operations at both ends, allowing both FIFO queue and LIFO stack patterns.",
+    "sectionAnchor": "section-7-12"
   },
   {
     "id": "java-core-7-interview-22-what-is-the-difference-between-poll-and-remove",
     "question": "What is the difference between poll() and remove()?",
-    "answer": "Queue.poll returns null when empty; Queue.remove throws NoSuchElementException when empty.",
-    "sectionAnchor": "section-7-1"
+    "answer": "Both can remove and return the head. On an empty queue, poll returns null under its contract, while remove throws NoSuchElementException.",
+    "sectionAnchor": "section-7-11"
   },
   {
     "id": "java-core-7-interview-23-can-arraydeque-store-null",
     "question": "Can ArrayDeque store null?",
-    "answer": "Queue offers FIFO operations; ArrayDeque is a resizable double-ended queue and avoids linked-node overhead.",
+    "answer": "No. ArrayDeque prohibits null elements. This also allows methods such as poll or peek to use null as the empty-result signal.",
     "sectionAnchor": "section-7-12"
   },
   {
     "id": "java-core-7-interview-24-how-does-arraydeque-work-internally",
     "question": "How does ArrayDeque work internally?",
-    "answer": "Queue offers FIFO operations; ArrayDeque is a resizable double-ended queue and avoids linked-node overhead.",
+    "answer": "It maintains a resizable array organized with logical head and tail positions that can wrap around. End operations generally move those positions and update elements, and growth can copy values to larger storage.",
     "sectionAnchor": "section-7-12"
   },
   {
     "id": "java-core-7-interview-25-how-does-priorityqueue-work-internally",
     "question": "How does PriorityQueue work internally?",
-    "answer": "PriorityQueue exposes its least element by natural order or comparator; its iterator is not sorted.",
-    "sectionAnchor": "section-7-11"
+    "answer": "A binary heap keeps its highest-priority element at the root according to the queue's comparator. Offers sift elements upward and removal can replace the root and sift downward. The array need only satisfy heap ordering.",
+    "sectionAnchor": "section-7-13"
   },
   {
     "id": "java-core-7-interview-26-is-priorityqueue-iteration-sorted",
     "question": "Is PriorityQueue iteration sorted?",
-    "answer": "PriorityQueue exposes its least element by natural order or comparator; its iterator is not sorted.",
-    "sectionAnchor": "section-7-11"
+    "answer": "No. The iterator has no guaranteed sorted encounter order. Repeated polling yields elements in priority order, while iteration can follow internal heap storage order.",
+    "sectionAnchor": "section-7-13"
   },
   {
     "id": "java-core-7-interview-27-how-can-you-create-a-max-priority-queue-for-integers",
     "question": "How can you create a max-priority queue for integers?",
-    "answer": "Queue offers FIFO operations; ArrayDeque is a resizable double-ended queue and avoids linked-node overhead.",
-    "sectionAnchor": "section-7-11"
+    "answer": "Construct a PriorityQueue<Integer> with Comparator.reverseOrder(). It then treats larger integers as earlier in its priority order, so peek returns the maximum under that comparator.",
+    "sectionAnchor": "section-7-13"
   },
   {
     "id": "java-core-7-interview-28-how-does-hashmap-calculate-the-bucket-index",
     "question": "How does HashMap calculate the bucket index?",
-    "answer": "HashMap and HashSet use hashCode to choose a bucket and equals to resolve key equality; equal keys must have equal hashes.",
-    "sectionAnchor": "section-7-14"
+    "answer": "For OpenJDK HashMap, the table length is typically a power of two. After spreading the key hash, the bucket index is computed using (length - 1) & hash. This is an implementation detail beyond Map's API contract.",
+    "sectionAnchor": "section-7-15"
   },
   {
     "id": "java-core-7-interview-29-what-is-hashmap-s-default-capacity-and-load-factor",
     "question": "What is HashMap's default capacity and load factor?",
-    "answer": "HashMap and HashSet use hashCode to choose a bucket and equals to resolve key equality; equal keys must have equal hashes.",
-    "sectionAnchor": "section-7-14"
+    "answer": "OpenJDK's ordinary default HashMap uses default initial capacity 16 and load factor 0.75, with table allocation deferred until needed. Constructor choices and implementation behavior affect the actual capacity.",
+    "sectionAnchor": "section-7-15"
   },
   {
     "id": "java-core-7-interview-30-when-does-an-ordinary-default-hashmap-resize-from-16-to-32",
     "question": "When does an ordinary default HashMap resize from 16 to 32?",
-    "answer": "HashMap and HashSet use hashCode to choose a bucket and equals to resolve key equality; equal keys must have equal hashes.",
-    "sectionAnchor": "section-7-14"
+    "answer": "With capacity 16, load factor 0.75 gives a threshold of 12. A successful insertion that raises size above 12 ordinarily triggers growth to 32 in the simple default OpenJDK case, subject to conditions such as collision handling.",
+    "sectionAnchor": "section-7-15"
   },
   {
     "id": "java-core-7-interview-31-what-is-a-hash-collision",
     "question": "What is a hash collision?",
-    "answer": "A hash collision occurs when distinct keys map to the same table bucket. The map then uses equality checks and its bucket structure to distinguish them.",
-    "sectionAnchor": "section-7-1"
+    "answer": "A collision occurs when different keys produce a matching hash or end up in the same bucket. The map must still use equality to distinguish logically different keys.",
+    "sectionAnchor": "section-7-15"
   },
   {
     "id": "java-core-7-interview-32-how-does-hashmap-handle-collisions",
     "question": "How does HashMap handle collisions?",
-    "answer": "HashMap and HashSet use hashCode to choose a bucket and equals to resolve key equality; equal keys must have equal hashes.",
-    "sectionAnchor": "section-7-14"
+    "answer": "OpenJDK HashMap groups colliding entries into bins and checks keys using hash and equality. A bin may use linked entries or become a balanced tree under the implementation's conditions.",
+    "sectionAnchor": "section-7-15"
   },
   {
     "id": "java-core-7-interview-33-what-are-the-hashmap-treeification-constants",
     "question": "What are the HashMap treeification constants?",
-    "answer": "HashMap and HashSet use hashCode to choose a bucket and equals to resolve key equality; equal keys must have equal hashes.",
-    "sectionAnchor": "section-7-14"
+    "answer": "OpenJDK 17 uses TREEIFY_THRESHOLD 8, UNTREEIFY_THRESHOLD 6 and MIN_TREEIFY_CAPACITY 64. They guide bin conversion and resizing behavior in that implementation.",
+    "sectionAnchor": "section-7-15"
   },
   {
     "id": "java-core-7-interview-34-does-a-bucket-always-become-a-tree-immediately-when-it-reaches-eight-n",
     "question": "Does a bucket always become a tree immediately when it reaches eight nodes?",
-    "answer": "HashMap and HashSet use hashCode to choose a bucket and equals to resolve key equality; equal keys must have equal hashes.",
-    "sectionAnchor": "section-7-1"
+    "answer": "No. Treeification depends on the bin occupancy and table capacity conditions. If the table is too small, OpenJDK HashMap can choose to resize instead. These details are implementation-specific.",
+    "sectionAnchor": "section-7-15"
   },
   {
     "id": "java-core-7-interview-35-does-equal-hashcode-mean-equal-objects",
     "question": "Does equal hashCode mean equal objects?",
-    "answer": "The equals/hashCode contract requires stable equality-relevant state while a key is stored in a hash collection.",
-    "sectionAnchor": "section-7-1"
+    "answer": "No. Equal hash values can occur for unequal objects. HashMap uses the hash to narrow possible matches and equals to determine logical equality.",
+    "sectionAnchor": "section-7-16"
   },
   {
     "id": "java-core-7-interview-36-must-equal-objects-have-equal-hash-codes",
     "question": "Must equal objects have equal hash codes?",
-    "answer": "Yes. If a.equals(b) is true, the contract requires a.hashCode() == b.hashCode(); the converse is not required.",
-    "sectionAnchor": "section-7-1"
+    "answer": "Yes. The contract requires objects that compare equal using equals to have equal hash codes. Unequal objects are allowed to have the same hash code.",
+    "sectionAnchor": "section-7-16"
   },
   {
     "id": "java-core-7-interview-37-why-are-immutable-keys-useful-in-hashmap",
     "question": "Why are immutable keys useful in HashMap?",
-    "answer": "HashMap and HashSet use hashCode to choose a bucket and equals to resolve key equality; equal keys must have equal hashes.",
-    "sectionAnchor": "section-7-14"
+    "answer": "If equality or hash fields change while a key is stored, lookup and removal can become unreliable. Immutable keys help keep these properties stable throughout membership.",
+    "sectionAnchor": "section-7-16"
   },
   {
     "id": "java-core-7-interview-38-can-hashmap-contain-null",
     "question": "Can HashMap contain null?",
-    "answer": "HashMap and HashSet use hashCode to choose a bucket and equals to resolve key equality; equal keys must have equal hashes.",
+    "answer": "Yes. HashMap permits one null key and multiple null values. Use containsKey when a null result from get needs disambiguation from an absent mapping.",
     "sectionAnchor": "section-7-14"
   },
   {
     "id": "java-core-7-interview-39-what-happens-when-a-duplicate-key-is-inserted-into-hashmap",
     "question": "What happens when a duplicate key is inserted into HashMap?",
-    "answer": "HashMap and HashSet use hashCode to choose a bucket and equals to resolve key equality; equal keys must have equal hashes.",
+    "answer": "Putting a value for a key equal to an existing key replaces the associated value and ordinarily returns the previous value. The number of mappings remains the same.",
     "sectionAnchor": "section-7-14"
   },
   {
     "id": "java-core-7-interview-40-what-is-linkedhashmap",
     "question": "What is LinkedHashMap?",
-    "answer": "HashMap and HashSet use hashCode to choose a bucket and equals to resolve key equality; equal keys must have equal hashes.",
-    "sectionAnchor": "section-7-14"
+    "answer": "LinkedHashMap combines hash-based mappings with a linked encounter-order structure. It commonly preserves insertion order and can be configured for access order, which can support LRU policies.",
+    "sectionAnchor": "section-7-17"
   },
   {
     "id": "java-core-7-interview-41-what-is-an-lru-cache",
     "question": "What is an LRU cache?",
-    "answer": "An access-order LinkedHashMap moves recently accessed entries and can evict the eldest entry.",
-    "sectionAnchor": "section-7-1"
+    "answer": "Least recently used eviction removes the entry that has been accessed least recently when capacity is reached. Access-ordered LinkedHashMap can track the order while application or subclass logic decides when to evict.",
+    "sectionAnchor": "section-7-17"
   },
   {
     "id": "java-core-7-interview-42-how-does-treemap-differ-from-hashmap",
     "question": "How does TreeMap differ from HashMap?",
-    "answer": "HashMap and HashSet use hashCode to choose a bucket and equals to resolve key equality; equal keys must have equal hashes.",
-    "sectionAnchor": "section-7-14"
+    "answer": "TreeMap orders keys by comparison and supports sorted range operations, typically in logarithmic time. HashMap uses hashing for ordinary exact-key lookups and provides no sorted-key order.",
+    "sectionAnchor": "section-7-18"
   },
   {
     "id": "java-core-7-interview-43-how-does-concurrenthashmap-differ-from-hashtable",
     "question": "How does ConcurrentHashMap differ from Hashtable?",
-    "answer": "HashMap and HashSet use hashCode to choose a bucket and equals to resolve key equality; equal keys must have equal hashes.",
-    "sectionAnchor": "section-7-14"
+    "answer": "Hashtable synchronizes individual operations around its legacy implementation. ConcurrentHashMap is intended for concurrent access and supports atomic compound map operations such as compute and merge. Neither permits null keys or values.",
+    "sectionAnchor": "section-7-19"
   },
   {
     "id": "java-core-7-interview-44-what-is-concurrentmodificationexception",
     "question": "What is ConcurrentModificationException?",
-    "answer": "Fail-fast iterators best-effort detect structural changes; use Iterator.remove or a suitable concurrent collection.",
-    "sectionAnchor": "section-7-19"
+    "answer": "It is an exception often used by fail-fast iterators to detect structural modification that violates their traversal assumptions. Detection is best effort and is not a thread-safety guarantee.",
+    "sectionAnchor": "section-7-21"
   },
   {
     "id": "java-core-7-interview-45-can-concurrentmodificationexception-occur-in-one-thread",
     "question": "Can ConcurrentModificationException occur in one thread?",
-    "answer": "Fail-fast iterators best-effort detect structural changes; use Iterator.remove or a suitable concurrent collection.",
-    "sectionAnchor": "section-7-19"
+    "answer": "Yes. A single thread can modify a collection directly while using one of its fail-fast iterators, invalidating that iterator's expected modification state.",
+    "sectionAnchor": "section-7-21"
   },
   {
     "id": "java-core-7-interview-46-how-can-you-safely-remove-elements-while-iterating",
     "question": "How can you safely remove elements while iterating?",
-    "answer": "Use the iterator’s own remove() after next(), or collect removals separately. Structural mutation through the collection during iteration can invalidate a fail-fast iterator.",
-    "sectionAnchor": "section-7-1"
+    "answer": "When supported, call the active iterator's remove method after a successful next. Alternatively, use a suitable collection operation such as removeIf outside a separate traversal, according to the required semantics.",
+    "sectionAnchor": "section-7-21"
   },
   {
     "id": "java-core-7-interview-47-what-is-the-difference-between-iterator-and-listiterator",
     "question": "What is the difference between Iterator and ListIterator?",
-    "answer": "Fail-fast iterators best-effort detect structural changes; use Iterator.remove or a suitable concurrent collection.",
-    "sectionAnchor": "section-7-4"
+    "answer": "Iterator provides forward traversal and optional removal. ListIterator applies to Lists and also supports reverse traversal, positions and optional insertion or replacement of elements.",
+    "sectionAnchor": "section-7-21"
   },
   {
     "id": "java-core-7-interview-48-what-is-the-difference-between-comparable-and-comparator",
     "question": "What is the difference between Comparable and Comparator?",
-    "answer": "Comparable defines natural order in a type; Comparator supplies external ordering strategies.",
+    "answer": "Comparable supplies a type's natural ordering through compareTo. Comparator supplies an external ordering rule so clients can sort the same type in different ways.",
     "sectionAnchor": "section-7-22"
   },
   {
     "id": "java-core-7-interview-49-why-should-a-comparator-avoid-integer-subtraction",
     "question": "Why should a comparator avoid integer subtraction?",
-    "answer": "Comparable defines natural order in a type; Comparator supplies external ordering strategies.",
+    "answer": "Subtracting two int values can overflow and produce a wrong sign. Use Integer.compare or comparingInt to express relative ordering without subtraction overflow.",
     "sectionAnchor": "section-7-22"
   },
   {
     "id": "java-core-7-interview-50-what-is-the-difference-between-arrays-aslist-and-arraylist",
     "question": "What is the difference between Arrays.asList() and ArrayList?",
-    "answer": "ArrayList uses a growable array; indexed reads are constant time, while middle insertion/removal shifts references.",
-    "sectionAnchor": "section-7-4"
+    "answer": "Arrays.asList returns a fixed-size List backed by the provided array, so supported set operations can update it. A new ArrayList built from it has an independent resizable list structure.",
+    "sectionAnchor": "section-7-24"
   },
   {
     "id": "java-core-7-interview-51-what-is-the-difference-between-unmodifiablelist-and-list-copyof",
     "question": "What is the difference between unmodifiableList() and List.copyOf()?",
-    "answer": "An unmodifiable view rejects writes through that reference but still reflects backing changes; a copy is independent.",
-    "sectionAnchor": "section-7-4"
+    "answer": "Collections.unmodifiableList returns a view that rejects mutations through it but can reflect underlying list changes. List.copyOf returns an unmodifiable snapshot of references under its contract and rejects null entries.",
+    "sectionAnchor": "section-7-24"
   },
   {
     "id": "java-core-7-interview-52-are-list-of-elements-deeply-immutable",
     "question": "Are List.of() elements deeply immutable?",
-    "answer": "No. List.of creates an unmodifiable list structure, but mutable objects stored as elements can still change.",
-    "sectionAnchor": "section-7-4"
+    "answer": "No. List.of protects the collection structure against modification. A mutable object contained in the list can still have its internal state changed by another permitted reference.",
+    "sectionAnchor": "section-7-24"
   },
   {
     "id": "java-core-7-interview-53-how-does-copyonwritearraylist-iteration-work",
     "question": "How does CopyOnWriteArrayList iteration work?",
-    "answer": "ArrayList uses a growable array; indexed reads are constant time, while middle insertion/removal shifts references.",
-    "sectionAnchor": "section-7-4"
+    "answer": "Its iterators traverse a snapshot of the backing array captured at creation. Later collection updates replace array state and do not affect that snapshot. Iterator mutation operations are generally unsupported.",
+    "sectionAnchor": "section-7-25"
   },
   {
     "id": "java-core-7-interview-54-what-is-a-weakly-consistent-iterator",
     "question": "What is a weakly consistent iterator?",
-    "answer": "Fail-fast iterators best-effort detect structural changes; use Iterator.remove or a suitable concurrent collection.",
+    "answer": "A weakly consistent iterator tolerates concurrent updates and can observe some changes without throwing ConcurrentModificationException for those concurrent changes. It does not guarantee a single point-in-time snapshot.",
     "sectionAnchor": "section-7-21"
   },
   {
     "id": "java-core-7-interview-55-what-is-a-blockingqueue",
     "question": "What is a BlockingQueue?",
-    "answer": "Queue offers FIFO operations; ArrayDeque is a resizable double-ended queue and avoids linked-node overhead.",
-    "sectionAnchor": "section-7-11"
+    "answer": "BlockingQueue coordinates producers and consumers with operations that can wait for elements or space. Different implementations provide capacity, ordering and timed or nonblocking options according to their contracts.",
+    "sectionAnchor": "section-7-25"
   }
 ]
 
@@ -340,7 +340,7 @@ export const challenges = [
     "code": "List<Integer> list = new ArrayList<>(10);\nSystem.out.println(list.size());",
     "output": "0",
     "explanation": "The logical size is zero. Capacity is ten in this OpenJDK-style construction, but capacity is not exposed by the List API.",
-    "sectionAnchor": "section-7-4"
+    "sectionAnchor": "section-7-5"
   },
   {
     "id": "java-core-7-challenge-02-remove-by-index",
@@ -348,7 +348,7 @@ export const challenges = [
     "code": "List<Integer> a = new ArrayList<>(List.of(10,20,30));\na.remove(1);\nSystem.out.println(a);",
     "output": "[10, 30]",
     "explanation": "remove(1) selects the overload that removes the element at index 1.",
-    "sectionAnchor": "section-7-1"
+    "sectionAnchor": "section-7-4"
   },
   {
     "id": "java-core-7-challenge-03-remove-by-value",
@@ -356,7 +356,7 @@ export const challenges = [
     "code": "List<Integer> a = new ArrayList<>(List.of(10,20,30));\na.remove(Integer.valueOf(20));\nSystem.out.println(a);",
     "output": "[10, 30]",
     "explanation": "Integer.valueOf(20) selects remove(Object), so the matching value is removed.",
-    "sectionAnchor": "section-7-1"
+    "sectionAnchor": "section-7-4"
   },
   {
     "id": "java-core-7-challenge-04-arraylist-aliasing",
@@ -380,7 +380,7 @@ export const challenges = [
     "code": "Set<Integer> s = new LinkedHashSet<>();\ns.add(30);\ns.add(10);\ns.add(30);\ns.add(20);\nSystem.out.println(s);",
     "output": "[30, 10, 20]",
     "explanation": "LinkedHashSet preserves first insertion order; the duplicate 30 does not move.",
-    "sectionAnchor": "section-7-8"
+    "sectionAnchor": "section-7-9"
   },
   {
     "id": "java-core-7-challenge-07-treeset-sorting",
@@ -388,7 +388,7 @@ export const challenges = [
     "code": "Set<Integer> s = new TreeSet<>(List.of(30,10,20,10));\nSystem.out.println(s);",
     "output": "[10, 20, 30]",
     "explanation": "TreeSet stores distinct values in natural sorted order.",
-    "sectionAnchor": "section-7-8"
+    "sectionAnchor": "section-7-10"
   },
   {
     "id": "java-core-7-challenge-08-treeset-comparator-equivalence",
@@ -396,7 +396,7 @@ export const challenges = [
     "code": "Set<String> s = new TreeSet<>(Comparator.comparingInt(String::length));\ns.add(\"Java\");\ns.add(\"Core\");\nSystem.out.println(s.size());",
     "output": "1",
     "explanation": "The comparator returns zero for both four-character strings, so they occupy one TreeSet equivalence class.",
-    "sectionAnchor": "section-7-8"
+    "sectionAnchor": "section-7-10"
   },
   {
     "id": "java-core-7-challenge-09-queue-underflow",
@@ -420,7 +420,7 @@ export const challenges = [
     "code": "Queue<Integer> q = new PriorityQueue<>(List.of(30,10,20));\nSystem.out.println(q.peek());",
     "output": "10",
     "explanation": "The natural-order PriorityQueue exposes the least element at its head.",
-    "sectionAnchor": "section-7-11"
+    "sectionAnchor": "section-7-13"
   },
   {
     "id": "java-core-7-challenge-12-duplicate-map-key",
@@ -444,7 +444,7 @@ export const challenges = [
     "code": "Map<String,Integer> m = new LinkedHashMap<>(16,0.75f,true);\nm.put(\"A\",1);\nm.put(\"B\",2);\nm.get(\"A\");\nSystem.out.println(m);",
     "output": "{B=2, A=1}",
     "explanation": "Reconstructed expected behavior from the visible code and Java API semantics.",
-    "sectionAnchor": "section-7-14"
+    "sectionAnchor": "section-7-17"
   },
   {
     "id": "java-core-7-challenge-15-map-merge",
@@ -460,7 +460,7 @@ export const challenges = [
     "code": "List<Integer> list = new ArrayList<>(List.of(1,2,3));\nIterator<Integer> it = list.iterator();\nit.next();\nlist.add(4);\nit.next();",
     "output": "ConcurrentModificationException",
     "explanation": "A structural modification outside the iterator invalidates the expected modification count; fail-fast is best effort.",
-    "sectionAnchor": "section-7-1"
+    "sectionAnchor": "section-7-21"
   },
   {
     "id": "java-core-7-challenge-17-fixed-size-list",
@@ -468,7 +468,7 @@ export const challenges = [
     "code": "List<String> a = Arrays.asList(\"A\",\"B\");\na.add(\"C\");",
     "output": "UnsupportedOperationException",
     "explanation": "Arrays.asList supports element replacement but not structural growth.",
-    "sectionAnchor": "section-7-4"
+    "sectionAnchor": "section-7-24"
   },
   {
     "id": "java-core-7-challenge-18-unmodifiable-view",
@@ -476,7 +476,7 @@ export const challenges = [
     "code": "List<Integer> a = new ArrayList<>(List.of(1));\nList<Integer> b = Collections.unmodifiableList(a);\na.add(2);\nSystem.out.println(b);",
     "output": "[1, 2]",
     "explanation": "The wrapper rejects writes through the view but reflects changes made to the backing list.",
-    "sectionAnchor": "section-7-1"
+    "sectionAnchor": "section-7-24"
   },
   {
     "id": "java-core-7-challenge-19-unmodifiable-snapshot",
@@ -484,7 +484,7 @@ export const challenges = [
     "code": "List<Integer> a = new ArrayList<>(List.of(1));\nList<Integer> b = List.copyOf(a);\na.add(2);\nSystem.out.println(b);",
     "output": "[1]",
     "explanation": "List.copyOf creates an unmodifiable shallow snapshot of the source element sequence.",
-    "sectionAnchor": "section-7-1"
+    "sectionAnchor": "section-7-24"
   },
   {
     "id": "java-core-7-challenge-20-binary-search",
@@ -492,7 +492,7 @@ export const challenges = [
     "code": "List<Integer> a = List.of(10,20,30,40);",
     "output": "2",
     "explanation": "30 is present at index 2 in the sorted list.",
-    "sectionAnchor": "section-7-1"
+    "sectionAnchor": "section-7-23"
   }
 ]
 
@@ -507,7 +507,7 @@ export const quiz = [
       "Map"
     ],
     "correct": 3,
-    "explanation": "Reconstructed answer: Map. Choose the collection by its contract and implementation. Explain ordering, duplicate handling, equality and the relevant average or worst-case complexity.",
+    "explanation": "Map models key-value associations and is a separate interface from Collection, even though both are part of the Collections Framework.",
     "sectionAnchor": "section-7-1"
   },
   {
@@ -520,7 +520,7 @@ export const quiz = [
       "Binary heap"
     ],
     "correct": 1,
-    "explanation": "Reconstructed answer: Resizable reference array. ArrayList uses a growable array; indexed reads are constant time, while middle insertion/removal shifts references.",
+    "explanation": "ArrayList maintains a resizable backing array of element references and tracks how many are currently in use.",
     "sectionAnchor": "section-7-4"
   },
   {
@@ -533,7 +533,7 @@ export const quiz = [
       "O(n²)"
     ],
     "correct": 0,
-    "explanation": "Reconstructed answer: O(1). ArrayList uses a growable array; indexed reads are constant time, while middle insertion/removal shifts references.",
+    "explanation": "Most appends fill an available array position. Occasional geometric resizes copy references, but averaged across many appends the cost remains constant.",
     "sectionAnchor": "section-7-4"
   },
   {
@@ -546,7 +546,7 @@ export const quiz = [
       "O(n²)"
     ],
     "correct": 2,
-    "explanation": "Reconstructed answer: O(n). LinkedList stores linked nodes; finding an index takes linear traversal even though insertion at a known node is constant time.",
+    "explanation": "Finding an arbitrary LinkedList index requires following nodes from a suitable end, so worst-case work grows linearly with list size.",
     "sectionAnchor": "section-7-4"
   },
   {
@@ -559,7 +559,7 @@ export const quiz = [
       "TreeMap"
     ],
     "correct": 1,
-    "explanation": "Reconstructed answer: Stack. Choose the collection by its contract and implementation. Explain ordering, duplicate handling, equality and the relevant average or worst-case complexity.",
+    "explanation": "Stack is the legacy class extending Vector. Its push and pop operations provide LIFO behavior.",
     "sectionAnchor": "section-7-1"
   },
   {
@@ -572,7 +572,7 @@ export const quiz = [
       "Vector"
     ],
     "correct": 2,
-    "explanation": "Reconstructed answer: Set. Choose the collection by its contract and implementation. Explain ordering, duplicate handling, equality and the relevant average or worst-case complexity.",
+    "explanation": "Set defines uniqueness through its equality or comparison rules. A repeated equivalent element does not increase its size.",
     "sectionAnchor": "section-7-1"
   },
   {
@@ -585,7 +585,7 @@ export const quiz = [
       "EnumMap"
     ],
     "correct": 2,
-    "explanation": "Reconstructed answer: HashMap. HashMap and HashSet use hashCode to choose a bucket and equals to resolve key equality; equal keys must have equal hashes.",
+    "explanation": "Ordinary HashSet uses a HashMap with the set's elements as keys. The backing map manages hashing and equality checks.",
     "sectionAnchor": "section-7-8"
   },
   {
@@ -598,7 +598,7 @@ export const quiz = [
       "Set.of()"
     ],
     "correct": 2,
-    "explanation": "Reconstructed answer: LinkedHashSet. Set rejects duplicates according to its equality or comparator equivalence rules.",
+    "explanation": "LinkedHashSet maintains its insertion-order encounter sequence in addition to hash-based membership.",
     "sectionAnchor": "section-7-8"
   },
   {
@@ -611,7 +611,7 @@ export const quiz = [
       "Binary heap"
     ],
     "correct": 1,
-    "explanation": "Reconstructed answer: Red-black tree. TreeSet and TreeMap maintain comparator order using a balanced search tree and support logarithmic navigation.",
+    "explanation": "TreeMap uses a balanced red-black search tree, which organizes entries by key comparison and maintains logarithmic search behavior.",
     "sectionAnchor": "section-7-14"
   },
   {
@@ -624,7 +624,7 @@ export const quiz = [
       "Always an exception"
     ],
     "correct": 2,
-    "explanation": "Reconstructed answer: null. Queue offers FIFO operations; ArrayDeque is a resizable double-ended queue and avoids linked-node overhead.",
+    "explanation": "Queue.poll reports an empty queue by returning null under its contract, while remove throws NoSuchElementException.",
     "sectionAnchor": "section-7-11"
   },
   {
@@ -637,7 +637,7 @@ export const quiz = [
       "HashMap"
     ],
     "correct": 2,
-    "explanation": "Reconstructed answer: ArrayDeque. Choose the collection by its contract and implementation. Explain ordering, duplicate handling, equality and the relevant average or worst-case complexity.",
+    "explanation": "ArrayDeque implements Deque and provides efficient end operations. Using the same end for push and pop produces LIFO stack behavior.",
     "sectionAnchor": "section-7-1"
   },
   {
@@ -650,7 +650,7 @@ export const quiz = [
       "Red-black search tree"
     ],
     "correct": 0,
-    "explanation": "Reconstructed answer: Binary heap. PriorityQueue exposes its least element by natural order or comparator; its iterator is not sorted.",
+    "explanation": "PriorityQueue maintains a binary heap under its comparator or natural ordering. The root gives the next element for polling.",
     "sectionAnchor": "section-7-11"
   },
   {
@@ -663,7 +663,7 @@ export const quiz = [
       "Only if empty"
     ],
     "correct": 1,
-    "explanation": "Reconstructed answer: No. PriorityQueue exposes its least element by natural order or comparator; its iterator is not sorted.",
+    "explanation": "Its internal heap only guarantees the priority relationship required for its operations. Iterator traversal is not guaranteed to be sorted.",
     "sectionAnchor": "section-7-11"
   },
   {
@@ -676,7 +676,7 @@ export const quiz = [
       "1.5"
     ],
     "correct": 2,
-    "explanation": "Reconstructed answer: 0.75. HashMap and HashSet use hashCode to choose a bucket and equals to resolve key equality; equal keys must have equal hashes.",
+    "explanation": "OpenJDK's default load factor is 0.75. It helps determine the threshold at which additional mappings normally trigger resizing.",
     "sectionAnchor": "section-7-14"
   },
   {
@@ -689,7 +689,7 @@ export const quiz = [
       "24"
     ],
     "correct": 1,
-    "explanation": "Reconstructed answer: 12. HashMap and HashSet use hashCode to choose a bucket and equals to resolve key equality; equal keys must have equal hashes.",
+    "explanation": "With 16 buckets and load factor 0.75, the ordinary threshold is 16 times 0.75, or 12. A typical insertion raising size above 12 triggers growth.",
     "sectionAnchor": "section-7-14"
   },
   {
@@ -702,7 +702,7 @@ export const quiz = [
       "Bitwise complement only"
     ],
     "correct": 0,
-    "explanation": "Reconstructed answer: Bitwise AND. HashMap and HashSet use hashCode to choose a bucket and equals to resolve key equality; equal keys must have equal hashes.",
+    "explanation": "OpenJDK HashMap uses a spread hash and a bitwise AND with length minus one when computing the bucket index in a power-of-two table.",
     "sectionAnchor": "section-7-14"
   },
   {
@@ -715,7 +715,7 @@ export const quiz = [
       "Only in TreeMap"
     ],
     "correct": 0,
-    "explanation": "Reconstructed answer: Yes. Yes. If a.equals(b) is true, the contract requires a.hashCode() == b.hashCode(); the converse is not required.",
+    "explanation": "Unequal objects may collide and return identical hash codes. equals decides logical equality after a hash-based candidate lookup.",
     "sectionAnchor": "section-7-1"
   },
   {
@@ -728,7 +728,7 @@ export const quiz = [
       "64"
     ],
     "correct": 3,
-    "explanation": "Reconstructed answer: 64. Choose the collection by its contract and implementation. Explain ordering, duplicate handling, equality and the relevant average or worst-case complexity.",
+    "explanation": "In OpenJDK 17, MIN_TREEIFY_CAPACITY is 64. A densely occupied bin in a smaller table may trigger resizing instead of treeification.",
     "sectionAnchor": "section-7-1"
   },
   {
@@ -741,7 +741,7 @@ export const quiz = [
       "EnumMap"
     ],
     "correct": 1,
-    "explanation": "Reconstructed answer: LinkedHashMap. Choose the collection by its contract and implementation. Explain ordering, duplicate handling, equality and the relevant average or worst-case complexity.",
+    "explanation": "LinkedHashMap supports a constructor option for access ordering. A linked ordering structure tracks entries alongside the hash lookup structure.",
     "sectionAnchor": "section-7-14"
   },
   {
@@ -754,7 +754,7 @@ export const quiz = [
       "IdentityHashMap without synchronization"
     ],
     "correct": 2,
-    "explanation": "Reconstructed answer: ConcurrentHashMap. Choose the collection by its contract and implementation. Explain ordering, duplicate handling, equality and the relevant average or worst-case complexity.",
+    "explanation": "ConcurrentHashMap supports concurrent calls and suitable atomic per-key operations such as merge or compute for shared updates.",
     "sectionAnchor": "section-7-14"
   },
   {
@@ -767,7 +767,7 @@ export const quiz = [
       "iterator.next()"
     ],
     "correct": 1,
-    "explanation": "Reconstructed answer: iterator.remove(). Use the iterator’s own remove() after next(), or collect removals separately. Structural mutation through the collection during iteration can invalidate a fail-fast iterator.",
+    "explanation": "After next returns an element, iterator.remove can remove that element if the iterator supports the operation, allowing its traversal state to remain coordinated.",
     "sectionAnchor": "section-7-21"
   },
   {
@@ -780,7 +780,7 @@ export const quiz = [
       "sort()"
     ],
     "correct": 1,
-    "explanation": "Reconstructed answer: compareTo(). Comparable defines natural order in a type; Comparator supplies external ordering strategies.",
+    "explanation": "Comparable defines the natural-order method compareTo, which reports the sign of the ordering comparison.",
     "sectionAnchor": "section-7-1"
   },
   {
@@ -793,7 +793,7 @@ export const quiz = [
       "A deep clone of every object"
     ],
     "correct": 2,
-    "explanation": "Reconstructed answer: An unmodifiable shallow snapshot of the element sequence. Choose the collection by its contract and implementation. Explain ordering, duplicate handling, equality and the relevant average or worst-case complexity.",
+    "explanation": "List.copyOf returns an unmodifiable list of the supplied element references. Later structural changes to a mutable source are not reflected in the copy.",
     "sectionAnchor": "section-7-4"
   },
   {
@@ -806,7 +806,7 @@ export const quiz = [
       "Only for ArrayList"
     ],
     "correct": 1,
-    "explanation": "Reconstructed answer: No. An unmodifiable view rejects writes through that reference but still reflects backing changes; a copy is independent.",
+    "explanation": "The list structure cannot be modified through its unmodifiable contract, but mutable element objects may still be changed through another permitted reference.",
     "sectionAnchor": "section-7-4"
   },
   {
@@ -819,7 +819,7 @@ export const quiz = [
       "Always fail-fast"
     ],
     "correct": 0,
-    "explanation": "Reconstructed answer: Snapshot. ArrayList uses a growable array; indexed reads are constant time, while middle insertion/removal shifts references.",
+    "explanation": "CopyOnWriteArrayList iterators observe the array snapshot captured when they are created. Later collection updates do not alter their traversal snapshot.",
     "sectionAnchor": "section-7-4"
   },
   {
@@ -832,7 +832,7 @@ export const quiz = [
       "contains()"
     ],
     "correct": 2,
-    "explanation": "Reconstructed answer: take(). Queue offers FIFO operations; ArrayDeque is a resizable double-ended queue and avoids linked-node overhead.",
+    "explanation": "take waits for an element if necessary and removes the head according to the queue's implementation. It can be interrupted.",
     "sectionAnchor": "section-7-11"
   },
   {
@@ -845,7 +845,7 @@ export const quiz = [
       "ArrayDeque"
     ],
     "correct": 2,
-    "explanation": "Reconstructed answer: TreeMap. Comparable defines natural order in a type; Comparator supplies external ordering strategies.",
+    "explanation": "TreeMap supports sorted keys and NavigableMap operations such as subMap, which allow key-range traversal in comparator order.",
     "sectionAnchor": "section-7-1"
   },
   {
@@ -858,7 +858,7 @@ export const quiz = [
       "An exception is always thrown"
     ],
     "correct": 1,
-    "explanation": "Reconstructed answer: Its associated value is replaced. Choose the collection by its contract and implementation. Explain ordering, duplicate handling, equality and the relevant average or worst-case complexity.",
+    "explanation": "Putting a value under an equivalent existing key updates that mapping's associated value. The number of mappings generally does not increase.",
     "sectionAnchor": "section-7-14"
   },
   {
@@ -871,7 +871,7 @@ export const quiz = [
       "values()"
     ],
     "correct": 1,
-    "explanation": "Reconstructed answer: keySet(). An unmodifiable view rejects writes through that reference but still reflects backing changes; a copy is independent.",
+    "explanation": "keySet provides a backed key view. Compatible supported removals through that view alter the underlying map mappings.",
     "sectionAnchor": "section-7-14"
   },
   {
@@ -884,7 +884,7 @@ export const quiz = [
       "PriorityQueue"
     ],
     "correct": 1,
-    "explanation": "Reconstructed answer: ArrayList. Choose the collection by its contract and implementation. Explain ordering, duplicate handling, equality and the relevant average or worst-case complexity.",
+    "explanation": "ArrayList uses direct indexed backing-array access, whereas LinkedList may traverse nodes to reach a given position.",
     "sectionAnchor": "section-7-1"
   }
 ]

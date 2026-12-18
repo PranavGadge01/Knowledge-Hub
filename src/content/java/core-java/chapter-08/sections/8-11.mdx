@@ -283,3 +283,10 @@ This explicitly supplies the container factory, accumulation behavior and combin
 A Collector describes how values are accumulated into a result. Its supplier obtains a container, its accumulator adds a value, its combiner merges partial results, and its finisher may convert accumulated state to the desired output.
 
 A grouping operation computes a key for each item and accumulates values for that group. Trace two students in the same department and one in another. Explain which object stores group keys and which values it associates with them.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The grouping collector derives a key and updates the corresponding group's accumulation. Two students with the same department key belong to one group and the remaining student creates or updates another key. The map associates each group key with the selected downstream result.
+
+</details>

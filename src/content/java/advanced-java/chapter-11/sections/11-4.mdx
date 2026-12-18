@@ -48,3 +48,10 @@ The source ProductServlet uses doGet, doPost, doPut and doDelete to illustrate d
 An HTTP method describes the request's intended semantics. GET is used for retrieval and POST commonly submits data for processing. A status code communicates the result at the HTTP protocol level. Content-Type describes the representation sent in a body.
 
 A POST creating a student may succeed with a creation status or fail because the input is invalid. Explain why a successful response, a response body and a successful business operation have related but distinct meanings.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The HTTP status describes the protocol-level outcome, and the body can supply a representation or explanation of that outcome. A business operation such as creating a student should only be reported successful when the application actually completed its required work.
+
+</details>

@@ -5,12 +5,10 @@ An exception is an event represented by an object that interrupts the normal exe
 For example:
 
 ```java
-
- int a = 10;
- int b = 0;
- int result = a / b;
- System.out.println(result);
-
+int a = 10;
+int b = 0;
+int result = a / b;
+System.out.println(result);
 ```
 
 When the division is executed, Java cannot produce a valid integer result.
@@ -28,18 +26,16 @@ Unless appropriately handled, execution does not continue to the next statement.
 OriginalExceptionDemo.java
 
 ```java
-
- public class OriginalExceptionDemo {
- public static void main(String[] args) {
- try {
- int x = 10 / 0;
- } catch (Exception e) {
- System.out.println("Error handled");
- }
- System.out.println("Program continues");
- }
- }
-
+public class OriginalExceptionDemo {
+    public static void main(String[] args) {
+        try {
+            int x = 10 / 0;
+        } catch (Exception e) {
+            System.out.println("Error handled");
+        }
+        System.out.println("Program continues");
+    }
+}
 ```
 
 **Expected output:**
@@ -51,13 +47,11 @@ The original code catches the exception successfully because ArithmeticException
 However, a more precise implementation would catch the particular exception that we expect:
 
 ```java
-
- try {
- int x = 10 / 0;
- } catch (ArithmeticException e) {
- System.out.println("Cannot divide by zero");
- }
-
+try {
+    int x = 10 / 0;
+} catch (ArithmeticException e) {
+    System.out.println("Cannot divide by zero");
+}
 ```
 
 Correction to your original robustness notes
@@ -125,3 +119,10 @@ This is an important interview distinction.
 An exception is an object describing an abnormal condition encountered during execution. Without an exception mechanism, a failing method would have to return ordinary values and failure signals through the same channel or rely on external flags. Exceptions separate the normal return path from failure handling.
 
 If a method cannot open a file, it can throw an IOException. Execution transfers toward a compatible handler along the active call chain. Explain why statements after the failing operation may be skipped.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+After a failing operation throws, control completes abruptly instead of proceeding through the remaining ordinary statements. The runtime searches compatible handlers along the active invocation chain, and applicable cleanup runs as control leaves blocks.
+
+</details>

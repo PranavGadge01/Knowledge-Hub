@@ -49,39 +49,29 @@ The Iterable interface is the basis for enhanced for-loop traversal of ordinary 
 Conceptually:
 
 ```java
-
- public interface Iterable<T> {
- Iterator<T> iterator();
- // Other default methods
- }
-
+public interface Iterable<T> {
+    Iterator<T> iterator();
+    // Other default methods
+}
 ```
 
 Whenever a class implements Iterable, it can participate in the enhanced for-loop mechanism.
 
-List&lt;String&gt; names =
-
 ```java
-
- List.of("Amit", "Neha", "Rahul");
- for (String name : names) {
- System.out.println(name);
- }
-
+List<String> names = List.of("Amit", "Neha", "Rahul");
+for (String name : names) {
+    System.out.println(name);
+}
 ```
 
 Conceptual compiler translation:
 
-Iterator&lt;String&gt; iterator =
-
 ```java
-
- names.iterator();
- while (iterator.hasNext()) {
- String name = iterator.next();
- System.out.println(name);
- }
-
+Iterator<String> iterator = names.iterator();
+while (iterator.hasNext()) {
+    String name = iterator.next();
+    System.out.println(name);
+}
 ```
 
 Enhanced for-loops over arrays use different compiler-generated traversal logic.
@@ -92,26 +82,21 @@ Enhanced for-loops over arrays use different compiler-generated traversal logic.
 
 Collection is the root interface for List, Set and Queue.
 
-It defines common operations that can apply to groups of elements. Collection&lt;String&gt; names =
+It defines common operations that can apply to groups of elements.
 
 ```java
-
- new ArrayList<>();
- names.add("Amit");
- names.add("Neha");
- System.out.println(names.size());
-
+Collection<String> names = new ArrayList<>();
+names.add("Amit");
+names.add("Neha");
+System.out.println(names.size());
 ```
 
 Using an interface reference rather than a concrete class makes implementation replacement easier.
 
 For example:
 
-Collection&lt;String&gt; names =
-
 ```java
-
- new HashSet<>();
+ Collection<String> names = new HashSet<>();
 
 ```
 
@@ -131,11 +116,8 @@ Collections Framework Complete architecture of interfaces, implementations and a
 
 Examples:
 
-Collection&lt;Integer&gt; numbers =
-
 ```java
-
- new ArrayList<>();
+ Collection<Integer> numbers = new ArrayList<>();
  Collections.sort(list);
 
 ```
@@ -148,3 +130,10 @@ These two names are not interchangeable.
 The collection interfaces describe supported operations and contracts, and concrete classes implement them with particular data structures. Map is a related framework interface for key-value associations and does not extend Collection.
 
 A List reference can point to an ArrayList instance which performs its add operation. A Set reference exposes uniqueness semantics. Explain how the declared type restricts available operations while the concrete instance determines implementation behavior.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+A List variable exposes the List operation contract. The referenced ArrayList instance supplies its implementation. A Set presents a different contract based on uniqueness. The chosen class can change storage and performance while respecting the interface.
+
+</details>

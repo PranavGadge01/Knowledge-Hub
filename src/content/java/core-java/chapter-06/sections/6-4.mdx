@@ -20,13 +20,11 @@ Can an Error be caught?
 Yes, technically.
 
 ```java
-
- try {
- // Operation
- } catch (Error e) {
- // Error-specific response
- }
-
+try {
+    // Operation
+} catch (Error e) {
+    // Error-specific response
+}
 ```
 
 But catching an Error does not make the application healthy again.
@@ -44,3 +42,10 @@ Appropriate infrastructure-level cleanup, diagnostics or termination policies ar
 An Error can describe failures such as stack exhaustion or allocation failure. The JVM or library may throw one when execution cannot continue normally. Applications generally cannot assume that a caught serious error leaves enough resources or valid state to proceed.
 
 Infinite recursion can exhaust the current thread's stack and produce StackOverflowError. Trace the growing frames and explain why catching the symptom does not correct the missing stopping condition.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Unbounded recursion creates repeated method frames until the thread's stack cannot support another invocation. Handling StackOverflowError does not fix why calls accumulated. The stopping condition, input or algorithm needs correction.
+
+</details>

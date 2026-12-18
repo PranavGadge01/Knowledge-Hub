@@ -188,3 +188,10 @@ This is important when we study HashMap in Chapter 7.
 Two references can identify the same object, or different objects containing the same sequence of characters. The `==` expression compares reference identity. String.equals checks text equality, and compareTo orders strings lexicographically by their UTF-16 code units.
 
 Compare a literal with a String created from the same literal using new. Predict the boolean results of identity and content comparisons, then explain why a numeric comparison result from compareTo has a different purpose.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+For a literal and a new String with the same text, identity comparison is false, equals is true and compareTo returns zero. Identity checks one object, equality checks text and compareTo reports relative ordering.
+
+</details>

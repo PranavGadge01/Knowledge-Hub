@@ -42,3 +42,10 @@ Do not run java HelloServlet and expect a browser endpoint. Compile it with the 
 Trace a HelloServlet request. The browser sends a GET to the mapped path. Tomcat identifies the configured servlet and obtains request and response objects through its runtime. It calls the servlet's service path, which dispatches an ordinary GET to doGet.
 
 The method writes text through the response writer. The container encodes and sends the HTTP response to the client. Explain who creates the servlet, who invokes doGet and why a servlet method itself does not launch the server.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The container obtains and initializes the servlet instance, then invokes request handling. HttpServlet.service dispatches an applicable GET to doGet. After the servlet writes through its response object, the container handles the HTTP output to the client.
+
+</details>

@@ -216,3 +216,10 @@ Overloading determines which signature is selected. Runtime dispatch determines 
 Polymorphism lets the same calling code accept multiple implementations of a shared type. A method accepting Animal can call sound without knowing whether the receiver is a Dog or Cat. The compiled call identifies the permitted method, and runtime dispatch finds the appropriate implementation for the actual receiver.
 
 Replace a Dog argument with a Cat and trace what changes in the called method, and what remains unchanged in the calling code.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The caller is compiled against the Animal method contract. A Dog receiver selects Dog's implementation, and a Cat receiver can select Cat's implementation. The calling method and contract remain reusable while the receiver's behavior varies.
+
+</details>

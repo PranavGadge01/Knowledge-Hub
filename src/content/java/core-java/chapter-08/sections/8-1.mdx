@@ -111,3 +111,10 @@ Side effects are necessary in real programs: applications save records, send not
 Functional-style code treats behavior as something that can be supplied to a computation. For example, a filter needs a rule that returns true or false for each input, while a loop needs explicit traversal and branching.
 
 Given marks 25 and 80, a predicate `mark -> mark >= 40` supplies the test. The stream operation controls traversal and applies that test when evaluated. Explain which code owns the loop and which code describes the condition.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The predicate supplies a boolean test for each mark. The stream operation owns traversal and invokes that behavior as needed once the pipeline is evaluated. The mark of 80 satisfies the rule and 25 fails it.
+
+</details>

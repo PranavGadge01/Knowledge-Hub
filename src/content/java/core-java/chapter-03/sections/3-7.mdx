@@ -134,3 +134,10 @@ Cloning a multidimensional array only clones the outer array unless its inner ar
 Copying means deciding whether a new object should share or duplicate nested state. A shallow copy creates a distinct outer object but can retain references to the same inner objects. A deeper copy duplicates the mutable inner state the application intends to isolate.
 
 If two Student objects share one Address, mutating the Address through either student is visible through the other. A copy constructor can explicitly create a new Address. Explain what is copied, what is shared and how that affects later changes.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+A shallow copy has a distinct Student but may retain the same Address reference. Editing a shared Address is visible through both Students. A copy that also constructs an independent mutable Address isolates edits to that part of the object graph.
+
+</details>

@@ -143,3 +143,10 @@ The issue is not that generics prohibit inheritance. The issue is that a relatio
 Generic invariance keeps mutable containers safe. A `List<Integer>` supports adding Integer values. If it were freely assignable to `List<Number>`, code could add a Double using the broader contract, which would violate the original list's promise.
 
 Use a bounded wildcard when an operation needs to read values as Number without adding arbitrary Number objects. Explain why Integer extending Number does not establish the same relationship between those two list types.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+A `List<Integer>` cannot serve as a `List<Number>` because the latter promises that a caller can add any Number, including a Double. Invariance avoids that broken promise while a bounded wildcard can express a safer read-oriented use.
+
+</details>

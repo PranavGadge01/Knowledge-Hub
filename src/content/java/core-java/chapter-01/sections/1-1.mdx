@@ -22,3 +22,10 @@ Why does the JVM exist? Imagine distributing the same calculator to Windows and 
 Follow one program. javac reads the source and writes a class file. java starts a JVM, which loads that class, verifies its bytecode and invokes the program. The JVM executes it using the actual processor and operating system.
 
 Explain why moving a compatible class file can work even when copying a Windows executable to Linux fails.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The class file contains instructions for a compatible JVM. A Windows native executable normally targets a specific operating system and processor. A Linux JVM can execute the same compatible Java bytecode using its own host implementation, provided the required libraries and resources are available.
+
+</details>

@@ -4,14 +4,10 @@
 
 Hashtable is an older hash-table implementation with synchronized individual methods.
 
-Hashtable&lt;Integer, String&gt; table =
-
 ```java
-
- new Hashtable<>();
- table.put(101, "Amit");
- System.out.println(table.get(101));
-
+Hashtable<Integer, String> table = new Hashtable<>();
+table.put(101, "Amit");
+System.out.println(table.get(101));
 ```
 
 Hashtable does not permit null keys or null values.
@@ -29,34 +25,25 @@ ConcurrentHashMap is part of java.util.concurrent .
 It is designed for safe access and updates by multiple threads.
 
 ```java
-
- import java.util.concurrent.ConcurrentHashMap;
- public class ConcurrentMapDemo {
- public static void main(String[] args)
- throws InterruptedException {
-
-```
-
-ConcurrentHashMap&lt;String, Integer&gt; counts =
-
-```java
-
- new ConcurrentHashMap<>();
- Runnable task = () -> {
- for (int i = 0; i < 1000; i++) {
- counts.merge("Java", 1, Integer::sum);
- }
- };
- Thread a = new Thread(task);
- Thread b = new Thread(task);
- a.start();
- b.start();
- a.join();
- b.join();
- System.out.println(counts.get("Java"));
- }
- }
-
+import java.util.concurrent.ConcurrentHashMap;
+public class ConcurrentMapDemo {
+    public static void main(String[] args)
+    throws InterruptedException {
+        ConcurrentHashMap<String, Integer> counts = new ConcurrentHashMap<>();
+        Runnable task = () -> {
+            for (int i = 0; i < 1000; i++) {
+                counts.merge("Java", 1, Integer::sum);
+            }
+        };
+        Thread a = new Thread(task);
+        Thread b = new Thread(task);
+        a.start();
+        b.start();
+        a.join();
+        b.join();
+        System.out.println(counts.get("Java"));
+    }
+}
 ```
 
 **Expected output:**
@@ -68,15 +55,22 @@ The merge operation performs the applicable per-key update atomically in Concurr
 This avoids the classic non-atomic read-modify-write pattern:
 
 ```java
-
- counts.put(
- "Java",
- counts.getOrDefault("Java", 0) + 1
- );
-
+counts.put(
+    "Java",
+    counts.getOrDefault("Java", 0) + 1
+);
 ```
 
-Even when get() and put() are individually thread-safe, another thread can intervene between them.
+Even when `get()` and `put()` are individually thread-safe, another thread can intervene between them.
+
+| Step | Worker A | Worker B | Shared count |
+| --- | --- | --- | ---: |
+| 1 | Reads 0 | — | 0 |
+| 2 | — | Reads 0 | 0 |
+| 3 | Writes 1 | — | 1 |
+| 4 | — | Writes 1 | 1 |
+
+Using `merge` coordinates the applicable update for this key. Two increments can then produce 2 instead of losing one update. The related [race-condition lesson](/library/java/core-java/multithreading-and-concurrency#section-9-6) traces why.
 
 #### 7.19.3 Modern ConcurrentHashMap internals
 
@@ -112,3 +106,10 @@ We will revisit its memory-consistency properties and atomic operations in Chapt
 Hashtable uses synchronized legacy operations. ConcurrentHashMap supports concurrent access using coordination designed for concurrent workloads and provides atomic operations such as computeIfAbsent under its contract.
 
 If two threads both check for a missing key and then put a value, separate calls can race. Explain how one appropriate atomic map operation changes the coordination boundary.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Separate get or contains and put calls leave an interval where another thread can intervene. A suitable atomic map operation combines the required decision and update according to its contract, avoiding that particular check-then-act race.
+
+</details>

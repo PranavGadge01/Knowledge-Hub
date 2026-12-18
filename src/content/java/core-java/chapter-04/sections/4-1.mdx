@@ -86,3 +86,10 @@ Database connections, files and network resources.
 Memory management answers how execution gets storage and how that storage can be reused. Java tracks reachable objects automatically, which reduces manual deallocation work. The program still controls the references it keeps and the resources it opens.
 
 Follow `Student s = new Student();` from requesting an instance to storing the reference. If s is the final strong-reference path to the object and that path disappears, the object becomes eligible for collection. Explain why eligibility is separate from immediate reclamation.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Removing the last strong-reference path makes ordinary strongly held state unreachable. The runtime can reclaim its storage at a later collection according to the collector's behavior. There is no promise of immediate reclamation at the statement where the reference is cleared.
+
+</details>

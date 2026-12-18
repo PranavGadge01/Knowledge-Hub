@@ -348,3 +348,10 @@ Backend connection: Immutable DTOs, identifiers, configuration values and value 
 Encapsulation gives an object responsibility for maintaining its own valid state. Private fields restrict access from other classes. Public methods can enforce rules before modifying those fields.
 
 A BankAccount method deposit(amount) can reject nonpositive amounts before altering balance. A caller passes an argument and the invoked method, running with the receiver's reference, performs the check and update. Explain why a setter that accepts every value can still fail to protect the object's rules.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The private balance field is only useful as protected state if the exposed operations maintain its rules. A deposit method can reject an invalid amount and preserve the invariant. An unconditional setter would permit callers to bypass that validation.
+
+</details>

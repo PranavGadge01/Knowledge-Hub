@@ -108,3 +108,10 @@ An immutable class protects mutable inputs and outputs with measures such as def
 `final` restricts a particular kind of change. A final variable can be assigned once, a final method cannot be overridden, and a final class cannot be subclassed. For a reference variable, the stored reference is fixed after assignment.
 
 A declaration such as `final List<String> names = new ArrayList<>();` prevents reassignment of names, while its list can still accept elements. Explain what remains fixed and what can change.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The final reference variable keeps the same reference after initialization. The ArrayList object still supports mutation, so adding a name succeeds. Reassigning the variable to another list would violate final's assignment restriction.
+
+</details>

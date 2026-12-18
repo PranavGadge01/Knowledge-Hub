@@ -1,8 +1,4 @@
-HIGH-PRIORITY INTERVIEW TOPIC
-
-HashMap is one of the most commonly used Java collections.
-
-It provides efficient key-based retrieval without requiring the keys to be sorted.
+Imagine looking up a student's name from a roll number in a large registration system. Scanning a list from the beginning can take many comparisons. A HashMap organizes entries so the key helps locate likely matches directly, without maintaining sorted-key order.
 
 To understand HashMap, we need to understand hashing, buckets, collisions, load factor, resizing and equality.
 
@@ -29,14 +25,12 @@ In OpenJDK 17, HashMap uses an internal array of bucket references. The table's 
 A simplified node looks like:
 
 ```java
-
- class Node<K, V> {
- final int hash;
- final K key;
- V value;
- Node<K, V> next;
- }
-
+class Node<K, V> {
+    final int hash;
+    final K key;
+    V value;
+    Node<K, V> next;
+}
 ```
 
 The actual class supports additional operations and tree-based nodes.
@@ -144,11 +138,9 @@ The HashMap must distinguish the actual keys within that bucket.
 Consider:
 
 ```java
-
- map.put(5, "A");
- map.put(21, "B");
- map.put(37, "C");
-
+map.put(5, "A");
+map.put(21, "B");
+map.put(37, "C");
 ```
 
 With a table capacity of 16, all three keys select bucket 5:
@@ -343,3 +335,10 @@ Here, `O(1)` means roughly constant work, while `O(n)` grows with the number of 
 HashMap computes a hash-based bucket position and uses key equality to locate the matching entry among candidates. Collisions occur when different keys map to the same bucket. The implementation can resize and may use tree bins under specific conditions.
 
 Insert two keys with equal hash codes but unequal content. Both mappings can coexist. Explain the role of hashCode in candidate selection and equals in determining the matching key.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Different keys may have the same hash and map to one bucket. HashMap checks equality to identify which mapping matches the sought key, so unequal keys can coexist. Equal keys must have compatible hash codes.
+
+</details>

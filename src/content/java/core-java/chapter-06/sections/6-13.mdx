@@ -19,44 +19,42 @@ Try-with-resources preserves both in the ordinary case.
 ResourceDemo.java
 
 ```java
-
- import java.io.IOException;
- public class ResourceDemo {
- static class Resource implements AutoCloseable {
- private final String name;
- Resource(String name) {
- this.name = name;
- System.out.println("Open " + name);
- }
- @Override
- public void close() throws IOException {
- System.out.println("Close " + name);
- throw new IOException(
- "Close failed: " + name
- );
- }
- }
- public static void main(String[] args) {
- try (
- Resource a = new Resource("A");
- Resource b = new Resource("B")
- ) {
- throw new IOException(
- "Processing failed"
- );
- } catch (IOException e) {
- System.out.println(
- "Primary: " + e.getMessage()
- );
- for (Throwable s : e.getSuppressed()) {
- System.out.println(
- "Suppressed: " + s.getMessage()
- );
- }
- }
- }
- }
-
+import java.io.IOException;
+public class ResourceDemo {
+    static class Resource implements AutoCloseable {
+        private final String name;
+        Resource(String name) {
+            this.name = name;
+            System.out.println("Open " + name);
+        }
+        @Override
+        public void close() throws IOException {
+            System.out.println("Close " + name);
+            throw new IOException(
+                "Close failed: " + name
+            );
+        }
+    }
+    public static void main(String[] args) {
+        try (
+            Resource a = new Resource("A");
+            Resource b = new Resource("B")
+        ) {
+            throw new IOException(
+                "Processing failed"
+            );
+        } catch (IOException e) {
+            System.out.println(
+                "Primary: " + e.getMessage()
+            );
+            for (Throwable s : e.getSuppressed()) {
+                System.out.println(
+                    "Suppressed: " + s.getMessage()
+                );
+            }
+        }
+    }
+}
 ```
 
 I compiled and executed this demonstration.
@@ -143,27 +141,25 @@ The precise resource-closing behavior is defined by the Java language specificat
 For one resource, the logic approximately resembles:
 
 ```java
-
- Throwable primary = null;
- try {
- // Use the resource
- } catch (Throwable failure) {
- primary = failure;
- throw failure;
- } finally {
- if (resource != null) {
- if (primary != null) {
- try {
- resource.close();
- } catch (Throwable secondary) {
- primary.addSuppressed(secondary);
- }
- } else {
- resource.close();
- }
- }
- }
-
+Throwable primary = null;
+try {
+    // Use the resource
+} catch (Throwable failure) {
+    primary = failure;
+    throw failure;
+} finally {
+    if (resource != null) {
+        if (primary != null) {
+            try {
+                resource.close();
+            } catch (Throwable secondary) {
+                primary.addSuppressed(secondary);
+            }
+        } else {
+            resource.close();
+        }
+    }
+}
 ```
 
 This is conceptual explanatory code, not a complete standalone program.
@@ -180,3 +176,10 @@ Actual compiler translation also accounts for initialization, resource scope and
 If both a try body and resource close fail, preserving both exception objects provides more diagnostic information. Try-with-resources generally propagates the body exception and records the close exception as suppressed.
 
 Imagine a read throws IOException and the close also throws IOException. Inspect the primary and suppressed failures rather than losing the original read error. Explain which failure caused the operation to stop first.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The read exception is primary because the body already failed. Try-with-resources records the close exception as suppressed so it remains inspectable without replacing the first failure. If the body succeeded and only close failed, the close failure can be primary.
+
+</details>

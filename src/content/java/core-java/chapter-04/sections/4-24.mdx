@@ -296,3 +296,10 @@ Its reported memory usage depends on the JDK, collector, platform and execution 
 In the memory diagnostic lab, track allocations, reachability and reclamation as distinct steps. Select one object and identify all reference paths that keep it live. Remove a path and observe whether another remains.
 
 Explain why changing the displayed number of objects cannot prove a particular real JVM performed collection. Use diagnostic evidence from the project's tools to distinguish observed runtime behavior from the simulation.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Trace every root path and remove one at a time. An object with a remaining strong path is still reachable. A browser model demonstrates the relationship, while actual GC logs or diagnostic output are evidence of runtime behavior.
+
+</details>

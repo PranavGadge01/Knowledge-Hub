@@ -1,8 +1,10 @@
 Do not skip this section. Collections become significantly easier to understand when you implement their algorithms yourself and then compare them with Java's built-in implementations.
 
-Chapter 7 practical lab tracker 0/39
+### Practice and track your progress
 
-Level 1 — Basic collection operations 0/6
+[Open the interactive assignment tracker](/library/java/core-java/collections-framework?mode=practice#assignments). It records your completion of the 39 exercises as you work through the levels below.
+
+### Level 1 — Basic collection operations (6 assignments)
 
 Dynamic student list
 
@@ -32,7 +34,7 @@ Student directory
 
 Store student IDs and names using a Map.
 
-Level 2 — Data structures from scratch 0/6
+### Level 2 — Data structures from scratch (6 assignments)
 
 Custom dynamic array
 
@@ -60,7 +62,7 @@ Simplified hash table
 
 ```
 
-Level 3 — Equality and ordering 0/6
+### Level 3 — Equality and ordering (6 assignments)
 
 Custom Student equality
 
@@ -90,7 +92,7 @@ TreeSet comparator bug
 
 Demonstrate accidental element exclusion when a comparator returns zero, then add appropriate tie-breakers.
 
-Level 4 — Advanced collections 0/8
+### Level 4 — Advanced collections (8 assignments)
 
 LRU cache
 
@@ -126,7 +128,7 @@ Producer-consumer queue
 
 Implement a small worker system using BlockingQueue with coordinated termination.
 
-Level 5 — Interview and DSA problems 0/8
+### Level 5 — Interview and DSA problems (8 assignments)
 
 Two Sum
 
@@ -158,7 +160,7 @@ Use PriorityQueue to select the smallest next item. Intersection of arrays
 
 Use hash-based membership to find common values.
 
-Level 6 — Mini-project extensions 0/5
+### Level 6 — Mini-project extensions (5 assignments)
 
 Print job scheduling
 
@@ -374,3 +376,10 @@ Start Chapter 8
 For each assignment, identify the required operations and what counts as the same key or element, then choose the collection. Trace insertion, lookup, removal and an empty input before running it.
 
 Include a duplicate and a boundary case, and explain the state after each. Where concurrent access is involved, identify the complete operation that needs to be atomic.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The problem's contract guides the collection choice. A duplicate can be accepted, ignored or replace a mapping depending on that contract. Test boundaries and identify atomic operations whenever the invariant spans concurrent shared-state access.
+
+</details>

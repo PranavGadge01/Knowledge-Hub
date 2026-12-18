@@ -78,3 +78,10 @@ System.out.println(value instanceof String);
 A type pattern combines an instanceof test with a variable binding when the test succeeds. It lets a branch use the narrower type without repeating an explicit cast.
 
 If an Object o actually refers to a String, `o instanceof String text` can bind text to that same object for use where the pattern is in scope. Explain why the object is not converted into a new String and what happens when o is null.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+If o refers to a String, the pattern test succeeds and text is bound to the same reference in the appropriate scope. A null value makes instanceof false, so there is no matching object or bound variable on that branch.
+
+</details>

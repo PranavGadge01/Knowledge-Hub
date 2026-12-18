@@ -147,3 +147,10 @@ Frameworks such as Spring may use reflective construction or generated infrastru
 An instance remains available while reachable through ordinary strong-reference paths from live roots such as active threads and static fields. Once unreachable, its storage may be reclaimed by garbage collection. External resources have independent lifetimes.
 
 Creating a file stream can acquire an operating-system handle. Even after the Java reference becomes unreachable, relying on collection for timely release is unsafe. Use try-with-resources to express when close should be called. Explain the difference between memory reclamation and resource release.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The collector can reclaim heap storage after the object becomes unreachable. A file handle belongs to the operating-system resource layer and needs timely release. Try-with-resources invokes its close contract on leaving the relevant scope.
+
+</details>

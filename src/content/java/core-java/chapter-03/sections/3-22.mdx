@@ -257,3 +257,10 @@ You should now begin to see why Spring requires a strong foundation in Core Java
 SOLID concerns the decisions that make a program easier to change. For example, dependency inversion lets high-level behavior depend on a contract whose implementation can be supplied from outside. Loose coupling means fewer assumptions about a particular collaborator's implementation.
 
 Suppose OrderService depends on a Payment interface. Passing a CardPayment or a test implementation into its constructor lets the same service call pay. Explain which object constructs the dependency, how the service obtains its reference, and why swapping implementations is easier.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The composition code creates or obtains a Payment implementation and passes a reference into OrderService. The service calls the interface method on that reference. Switching implementations preserves the caller's contract when the replacement supplies equivalent required behavior.
+
+</details>

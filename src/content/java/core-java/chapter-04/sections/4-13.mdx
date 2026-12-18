@@ -241,3 +241,10 @@ A rising post-GC live set under a stable workload is a useful warning sign, but 
 A leak in Java can happen when an object is still reachable but the application no longer needs it. Automatic garbage collection cannot infer that business-level fact.
 
 A static list accumulating every request retains those objects through a live reference path. Removing completed entries or bounding the list changes that graph. Explain how the growing reachable set differs from genuinely unreachable garbage.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+A static unbounded collection can remain reachable throughout the application's life. Its entries may be useless to the business but still strongly reachable. Removing entries or limiting retention changes the reachable graph that the collector sees.
+
+</details>

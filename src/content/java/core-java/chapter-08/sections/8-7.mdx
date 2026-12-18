@@ -1,6 +1,4 @@
-**High-priority backend and interview topic**
-
-The Stream API is one of the most important features introduced in Java 8. A Stream represents a sequence of elements that can be processed using a pipeline of operations. It is available under java.util.stream.
+Suppose an application needs to find passing marks and count how many students qualify. Java 8's Stream API lets the application express selection and counting as a sequence of operations. A Stream represents a sequence of elements and a way to process them as a pipeline, using the API in `java.util.stream`.
 
 #### 8.7.1 Collection vs Stream
 
@@ -86,3 +84,10 @@ Intermediate operations produce another stream stage. Terminal operations consum
 A Stream represents a sequence-processing abstraction. In a typical collection-backed stream, the source supplies element values, intermediate stages describe transformations, and a terminal operation requests a result or side effect.
 
 With a list of marks, filter specifies which values pass and count requests how many. The stream traversal evaluates the predicate on elements as needed. Explain why creating a stream pipeline generally does not create a second collection of all transformed elements.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Filter records the selection behavior. The terminal count requests a result. Traversal and optimizations are handled by the pipeline according to its contract. In general, lazy stream stages need not materialize each intermediate sequence as a collection.
+
+</details>

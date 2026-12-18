@@ -97,13 +97,11 @@ Same instant, different local representations.
 Period represents a date-based amount using years, months and days.
 
 ```java
-
- Period period = Period.between(
- LocalDate.of(2026, 1, 10),
- LocalDate.of(2026, 2, 15)
- );
- System.out.println(period);
-
+Period period = Period.between(
+    LocalDate.of(2026, 1, 10),
+    LocalDate.of(2026, 2, 15)
+);
+System.out.println(period);
 ```
 
 **Output:**
@@ -113,13 +111,11 @@ P1M5D
 Duration represents a time-based amount measured in seconds and nanoseconds.
 
 ```java
-
- Duration duration = Duration.between(
- LocalTime.of(9, 0),
- LocalTime.of(11, 30)
- );
- System.out.println(duration.toMinutes());
-
+Duration duration = Duration.between(
+    LocalTime.of(9, 0),
+    LocalTime.of(11, 30)
+);
+System.out.println(duration.toMinutes());
 ```
 
 **Output:**
@@ -244,13 +240,11 @@ For measuring elapsed execution time within one process, System.nanoTime() is ge
 For testable business logic involving current dates, inject a Clock rather than hardcoding dependence on LocalDate.now() everywhere.
 
 ```java
-
- Clock clock = Clock.fixed(
- Instant.parse("2026-01-10T00:00:00Z"),
- ZoneId.of("Asia/Kolkata")
- );
- LocalDate date = LocalDate.now(clock);
-
+Clock clock = Clock.fixed(
+    Instant.parse("2026-01-10T00:00:00Z"),
+    ZoneId.of("Asia/Kolkata")
+);
+LocalDate date = LocalDate.now(clock);
 ```
 
 The same test always observes the fixed demonstration date.
@@ -265,3 +259,10 @@ The same test always observes the fixed demonstration date.
 The Date and Time API distinguishes local calendar values, points on the timeline and time-zone information. A LocalDate describes a date without a time zone, while an Instant describes a point on the time axis.
 
 A birthday can use LocalDate. A logged request event can use Instant, then a time zone converts it for display. Explain why a local date-time alone may be ambiguous during certain clock transitions.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+An Instant identifies a timeline point. A local date and time gives calendar fields without enough zone-offset information to identify one instant in every circumstance. Applying a zone can resolve or expose ambiguities when clocks shift.
+
+</details>

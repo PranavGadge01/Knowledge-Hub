@@ -12,11 +12,11 @@ boolean present = true;
 <figure className="diagram">
   <div className="diagram-grid">
     <div className="diagram-card"><strong>rollNumber</strong><code>101</code><span>int</span></div>
-    <div className="diagram-card"><strong>name</strong><code>{'"Amit"'}</code><span>String</span></div>
+    <div className="diagram-card"><strong>name</strong><code>{'reference → "Amit"'}</code><span>String reference</span></div>
     <div className="diagram-card"><strong>marks</strong><code>87.5</code><span>double</span></div>
     <div className="diagram-card"><strong>present</strong><code>true</code><span>boolean</span></div>
   </div>
-  <figcaption>Each variable has a name, a type and a current value.</figcaption>
+  <figcaption>Each variable has a name, a type and a current value. The primitive variables hold their values directly. The String variable holds a reference to a String object representing the text Amit.</figcaption>
 </figure>
 
 ### Declaration, initialization and assignment
@@ -179,7 +179,7 @@ SPIT
 </figure>
 
 <Callout kind="clarification" title="Logical class state and JVM storage">
-  The underlying notes place static variables in the method area or Metaspace. Static fields are class-associated. Their physical storage is JVM-implementation-specific, and HotSpot class metadata and static field values are distinct structures. [JVM architecture and runtime areas](/library/java/core-java/introduction-to-java#section-1-8) · [Java 17 JVM Specification `2.5](https://docs.oracle.com/javase/specs/jvms/se17/html/jvms-2.html#jvms-2.5)
+  The underlying notes place static variables in the method area or Metaspace. Static fields are class-associated. Their physical storage is JVM-implementation-specific, and HotSpot class metadata and static field values are distinct structures. [JVM architecture and runtime areas](/library/java/core-java/introduction-to-java#section-1-8) · [Java 17 JVM Specification §2.5](https://docs.oracle.com/javase/specs/jvms/se17/html/jvms-2.html#jvms-2.5)
 </Callout>
 
 ### Experiment with instance and static variables
@@ -236,3 +236,10 @@ Scope and shadowing matter when constructor parameters and instance fields share
 Variables let us give values names. Scope controls where the name can be used, while lifetime concerns the period during which its storage or referenced object exists. A local variable is available in its declaring scope and must be definitely assigned before it is read.
 
 Suppose `int marks = 50;` is declared inside a method, and a nested block declares `int bonus = 5;`. Code in the block can access marks and bonus; outside that block only marks remains accessible. If a local holds an object reference, the runtime may keep the object alive through another reachable reference. Explain why leaving a block and garbage collecting an object are separate events.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Leaving a block removes access to its local name. If another reachable reference still identifies the object, the object remains reachable. Scope is about where source code can use a name, while reachability controls possible memory reclamation.
+
+</details>

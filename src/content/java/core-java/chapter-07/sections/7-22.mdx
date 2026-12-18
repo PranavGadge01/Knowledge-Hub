@@ -11,11 +11,9 @@ Comparable belongs to java.lang .
 Conceptually:
 
 ```java
-
- public interface Comparable<T> {
- int compareTo(T other);
- }
-
+public interface Comparable<T> {
+    int compareTo(T other);
+}
 ```
 
 A class implementing Comparable defines its natural ordering.
@@ -35,49 +33,34 @@ The result does not need to be exactly -1, 0 or 1.
 Complete Comparable program
 
 ```java
-
- import java.util.*;
- public class ComparableDemo {
- record Student(int id, String name)
- implements Comparable<Student> {
- @Override
- public int compareTo(Student other) {
- int byId = Integer.compare(
-
-```
-
-id, other.id
-
-```java
-
- );
- if (byId != 0) {
- return byId;
- }
- return name.compareTo(other.name);
- }
- }
- public static void main(String[] args) {
-
-```
-
-List&lt;Student&gt; students =
-
-```java
-
- new ArrayList<>();
- students.add(new Student(103, "Rahul"));
- students.add(new Student(101, "Amit"));
- students.add(new Student(102, "Neha"));
- Collections.sort(students);
- for (Student s : students) {
- System.out.println(
- s.id() + ": " + s.name()
- );
- }
- }
- }
-
+import java.util.*;
+public class ComparableDemo {
+    record Student(int id, String name)
+    implements Comparable<Student> {
+        @Override
+        public int compareTo(Student other) {
+            int byId = Integer.compare(
+                id, other.id
+            );
+            if (byId != 0) {
+                return byId;
+            }
+            return name.compareTo(other.name);
+        }
+    }
+    public static void main(String[] args) {
+        List<Student> students = new ArrayList<>();
+        students.add(new Student(103, "Rahul"));
+        students.add(new Student(101, "Amit"));
+        students.add(new Student(102, "Neha"));
+        Collections.sort(students);
+        for (Student s : students) {
+            System.out.println(
+                s.id() + ": " + s.name()
+            );
+        }
+    }
+}
 ```
 
 **Output:**
@@ -102,71 +85,38 @@ Sort by marks in descending order.
 
 Instead of repeatedly changing the class's natural ordering, define independent Comparator objects.
 
-Comparator&lt;Student&gt; byName =
-
 ```java
-
- Comparator.comparing(Student::name);
-
-```
-
-Comparator&lt;Student&gt; byMarks =
-
-```java
-
- Comparator.comparingInt(Student::marks)
- .reversed();
-
+Comparator<Student> byName = Comparator.comparing(Student::name);
+Comparator<Student> byMarks = Comparator.comparingInt(Student::marks)
+.reversed();
 ```
 
 Complete Comparator program
 
 ```java
-
- import java.util.*;
- public class ComparatorDemo {
- record Student(
-
-```
-
-int id, String name, int marks
-
-```java
-
- ) {}
- public static void main(String[] args) {
-
-```
-
-List&lt;Student&gt; students =
-
-```java
-
- new ArrayList<>(List.of(
- new Student(101, "Rahul", 85),
- new Student(102, "Amit", 95),
- new Student(103, "Neha", 85)
- ));
-
-```
-
-Comparator&lt;Student&gt; ranking =
-
-```java
-
- Comparator.comparingInt(Student::marks)
- .reversed()
- .thenComparing(Student::name)
- .thenComparingInt(Student::id);
- students.sort(ranking);
- for (Student s : students) {
- System.out.println(
- s.name() + ": " + s.marks()
- );
- }
- }
- }
-
+import java.util.*;
+public class ComparatorDemo {
+    record Student(
+        int id, String name, int marks
+    ) {}
+    public static void main(String[] args) {
+        List<Student> students = new ArrayList<>(List.of(
+            new Student(101, "Rahul", 85),
+            new Student(102, "Amit", 95),
+            new Student(103, "Neha", 85)
+        ));
+        Comparator<Student> ranking = Comparator.comparingInt(Student::marks)
+        .reversed()
+        .thenComparing(Student::name)
+        .thenComparingInt(Student::id);
+        students.sort(ranking);
+        for (Student s : students) {
+            System.out.println(
+                s.name() + ": " + s.marks()
+            );
+        }
+    }
+}
 ```
 
 **Output:**
@@ -229,11 +179,8 @@ Implemented by the element class Can be provided externally
 
 Incorrect:
 
-Comparator&lt;Integer&gt; comparator =
-
 ```java
-
- (a, b) -> a - b;
+ Comparator<Integer> comparator = (a, b) -> a - b;
 
 ```
 
@@ -243,11 +190,8 @@ The comparator incorrectly reports a negative result.
 
 Correct:
 
-Comparator&lt;Integer&gt; comparator =
-
 ```java
-
- Integer::compare;
+ Comparator<Integer> comparator = Integer::compare;
 
 ```
 
@@ -255,14 +199,10 @@ Comparator&lt;Integer&gt; comparator =
 
 
 
-Comparator&lt;String&gt; order =
-
 ```java
-
- Comparator.nullsLast(
- Comparator.naturalOrder()
- );
-
+Comparator<String> order = Comparator.nullsLast(
+    Comparator.naturalOrder()
+);
 ```
 
 A list containing:
@@ -305,3 +245,10 @@ Sorting primitive arrays can involve different algorithms.
 Comparable defines a class's natural ordering, and Comparator is an external ordering rule that can be supplied to a sorting operation or ordered collection. Both report relative ordering through a comparison result.
 
 Sort Student objects by roll number, then use another comparator to sort by marks. The objects can stay the same while their encounter order changes. Explain why returning a negative or positive value communicates ordering rather than a distance.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The comparator by roll number and the comparator by marks describe different order relationships over the same students. Only the sign of the comparison result matters for relative ordering, and a zero result expresses equivalence under that rule.
+
+</details>

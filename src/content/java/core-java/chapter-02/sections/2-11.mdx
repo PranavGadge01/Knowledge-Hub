@@ -251,3 +251,10 @@ However, deeply nested arrays can become difficult to understand. In real applic
 Java models a two-dimensional array as an array whose elements refer to other arrays. `int[][] matrix = new int[2][];` creates the outer array with two null references. Assign `matrix[0] = new int[3];` and only that row has three initialized elements.
 
 The second row remains null until it is assigned. Explain why `matrix[0].length` succeeds while asking for the second row's length throws a NullPointerException.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The outer array initially contains null references to rows. The first row is allocated explicitly and has length 3. Accessing the null second row's length requires an object and therefore causes NullPointerException.
+
+</details>

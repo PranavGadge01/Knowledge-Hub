@@ -63,3 +63,10 @@ This table is the relational equivalent of the first class. A constraint annotat
 An entity is a class mapped to persistent data and recognized by the persistence provider. Mapping metadata communicates how fields or properties, identifiers and relationships correspond to relational structures. A newly instantiated ordinary Java object becomes managed only through the persistence lifecycle.
 
 Creating Student with new initializes instance state. Passing that instance to a suitable persistence operation allows the provider to associate its identity and changes with persistent state. Explain why an annotation alone does not save the object.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The annotation tells the provider that a class participates in a mapping. A successful new expression constructs an ordinary Java object. Persistence operations under an appropriate context and transaction associate its state and persistent identity with database work.
+
+</details>

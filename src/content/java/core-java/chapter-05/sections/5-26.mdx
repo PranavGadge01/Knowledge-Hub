@@ -391,3 +391,10 @@ These restrictions and the underlying type-erasure rules are described in the Ja
 Heap pollution occurs when a reference with a parameterized type reaches state that violates its claimed generic element type. Raw types, unchecked casts and some generic varargs uses can create that inconsistency.
 
 A raw List alias can insert an Integer into a `List<String>`. The compiler may skip the usual type safety check with a warning, and later retrieval as String can throw ClassCastException. Explain why the failure may occur far from the original invalid insertion.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The raw alias bypasses some generic checks and can contaminate the list's promised element type. A later compiled retrieval may insert a String cast, where the actual Integer reference causes a failure. The unchecked operation introduced the inconsistency earlier.
+
+</details>

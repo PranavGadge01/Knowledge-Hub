@@ -100,12 +100,10 @@ The Stream API specifies observable behavior rather than requiring every impleme
 This is an advanced but important distinction.
 
 ```java
-
- long size = Arrays.asList(1, 2, 3)
- .stream()
- .peek(System.out::println)
- .count();
-
+long size = Arrays.asList(1, 2, 3)
+.stream()
+.peek(System.out::println)
+.count();
 ```
 
 The runtime may determine the exact count directly from the source without traversing every element.
@@ -130,3 +128,10 @@ The trace is a predefined sequential teaching model. Actual implementation optim
 Laziness means intermediate stream operations describe work whose execution is usually postponed until a terminal operation runs. A pipeline may process an element through several stages before advancing to another, and short-circuit operations can stop early.
 
 For filter followed by findFirst, once a matching element is found, later elements may be skipped. Explain why adding a print inside a predicate is a poor way to rely on all elements being visited.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+findFirst needs only an appropriate first matching element, so traversal can stop after a result is found. Java also permits some optimizations of stream evaluation. Printing inside a predicate is unsuitable when the program needs a guaranteed action for every input.
+
+</details>

@@ -5,19 +5,17 @@
 Vector is an older resizable-array collection that provides synchronized individual operations.
 
 ```java
-
- import java.util.Vector;
- public class VectorDemo {
- public static void main(String[] args) {
- Vector<Integer> vector = new Vector<>();
- vector.add(10);
- vector.add(20);
- vector.add(30);
- System.out.println(vector);
- System.out.println(vector.capacity());
- }
- }
-
+import java.util.Vector;
+public class VectorDemo {
+    public static void main(String[] args) {
+        Vector<Integer> vector = new Vector<>();
+        vector.add(10);
+        vector.add(20);
+        vector.add(30);
+        System.out.println(vector);
+        System.out.println(vector.capacity());
+    }
+}
 ```
 
 **Expected output:**
@@ -53,15 +51,13 @@ It models last-in, first-out behavior — LIFO.
 Top
 
 ```java
-
- Stack<Integer> stack = new Stack<>();
- stack.push(10);
- stack.push(20);
- stack.push(30);
- System.out.println(stack.peek());
- System.out.println(stack.pop());
- System.out.println(stack);
-
+Stack<Integer> stack = new Stack<>();
+stack.push(10);
+stack.push(20);
+stack.push(30);
+System.out.println(stack.peek());
+System.out.println(stack.pop());
+System.out.println(stack);
 ```
 
 **Output:**
@@ -111,12 +107,10 @@ Returns one-based distance from top, or -1
 For new code, prefer the Deque interface:
 
 ```java
-
- Deque<Integer> stack = new ArrayDeque<>();
- stack.push(10);
- stack.push(20);
- System.out.println(stack.pop());
-
+Deque<Integer> stack = new ArrayDeque<>();
+stack.push(10);
+stack.push(20);
+System.out.println(stack.pop());
 ```
 
 Stack's inheritance from Vector exposes unrelated indexed operations, while Deque provides a more appropriate modern stack abstraction.
@@ -129,3 +123,10 @@ PART III — SET INTERFACE
 Vector is a growable array-based legacy collection with synchronized methods. Stack extends Vector and provides stack-style operations such as push and pop. A stack follows last-in-first-out behavior.
 
 Push A, then B, and pop once. B leaves first. Explain why individual synchronized operations do not necessarily protect a sequence such as checking whether a shared stack is empty before popping.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+B is the most recently pushed item, so pop removes B and leaves A. If several threads use a shared stack, another thread can change it between the empty check and pop. Individual method synchronization does not protect the combined decision.
+
+</details>

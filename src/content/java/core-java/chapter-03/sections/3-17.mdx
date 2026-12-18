@@ -419,3 +419,10 @@ Best practice: Avoid calling overridable instance methods from constructors. Pre
 Abstraction exposes operations that callers need and allows concrete implementation details to vary. An abstract class can declare abstract methods without bodies and also supply state, constructors and concrete methods.
 
 A Shape class can require area(), while Circle and Rectangle implement their own calculation. A call through a Shape reference uses the concrete receiver. Explain why constructing an abstract Shape directly is disallowed while constructing Circle can run Shape's constructor.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The abstract class defines shared initialization and possibly concrete behavior, while the concrete class supplies its required abstract operations. Constructing Circle invokes the Shape construction chain on the Circle object. Directly instantiating abstract Shape is prohibited.
+
+</details>

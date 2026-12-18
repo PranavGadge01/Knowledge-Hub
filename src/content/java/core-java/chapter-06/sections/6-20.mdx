@@ -73,32 +73,24 @@ It does not necessarily return one complete Unicode code point.
 CharacterReadDemo.java
 
 ```java
-
- import java.io.FileReader;
- import java.io.IOException;
- import java.nio.charset.StandardCharsets;
- public class CharacterReadDemo {
- public static void main(String[] args)
- throws IOException {
- try (FileReader reader =
- new FileReader(
- "notes.txt",
-
-```
-
-StandardCharsets.UTF_8
-
-```java
-
- )) {
- int value;
- while ((value = reader.read()) != -1) {
- System.out.print((char) value);
- }
- }
- }
- }
-
+import java.io.FileReader;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+public class CharacterReadDemo {
+    public static void main(String[] args)
+    throws IOException {
+        try (FileReader reader =
+            new FileReader(
+            "notes.txt",
+            StandardCharsets.UTF_8
+        )) {
+            int value;
+            while ((value = reader.read()) != -1) {
+                System.out.print((char) value);
+            }
+        }
+    }
+}
 ```
 
 For a file containing "Hello Java" , the program prints that text.
@@ -110,31 +102,23 @@ For general Unicode processing, avoid treating each read unit as an independent 
 
 
 ```java
-
- import java.io.FileWriter;
- import java.io.IOException;
- import java.nio.charset.StandardCharsets;
- public class CharacterWriteDemo {
- public static void main(String[] args)
- throws IOException {
- try (FileWriter writer =
- new FileWriter(
- "message.txt",
-
-```
-
-StandardCharsets.UTF_8
-
-```java
-
- )) {
- writer.write("Hello Java\n");
- writer.write("नमस्ते\n");
- writer.write("😀");
- }
- }
- }
-
+import java.io.FileWriter;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+public class CharacterWriteDemo {
+    public static void main(String[] args)
+    throws IOException {
+        try (FileWriter writer =
+            new FileWriter(
+            "message.txt",
+            StandardCharsets.UTF_8
+        )) {
+            writer.write("Hello Java\n");
+            writer.write("नमस्ते\n");
+            writer.write("😀");
+        }
+    }
+}
 ```
 
 Expected file content:
@@ -147,36 +131,20 @@ Hello Java नमस्ते 😀 The charset determines how the Java text is e
 
 These classes are bridges between byte streams and character streams.
 
-InputStreamReader reader =
-
 ```java
+InputStreamReader reader = new InputStreamReader(
 
- new InputStreamReader(
+    inputStream, StandardCharsets.UTF_8
 
+);
 ```
 
-inputStream, StandardCharsets.UTF_8
-
 ```java
+OutputStreamWriter writer = new OutputStreamWriter(
 
- );
+    outputStream, StandardCharsets.UTF_8
 
-```
-
-OutputStreamWriter writer =
-
-```java
-
- new OutputStreamWriter(
-
-```
-
-outputStream, StandardCharsets.UTF_8
-
-```java
-
- );
-
+);
 ```
 
 Bytes InputStreamReader Characters
@@ -205,3 +173,10 @@ For strict validation of malformed byte sequences, a CharsetDecoder configured w
 Bytes in a file need an encoding to be interpreted as text. A Reader produces characters, while an InputStream supplies bytes. An InputStreamReader performs decoding from bytes to characters with a charset.
 
 Reading UTF-8 bytes using an incompatible charset can produce different characters or decoding errors. Explain why a text file is still stored as bytes and why the encoding must be agreed when writing and reading it.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The file stores a sequence of bytes. A charset defines how bytes represent characters and a decoder applies that mapping. If writing and reading choose incompatible encodings, the resulting text can differ from the intended content.
+
+</details>

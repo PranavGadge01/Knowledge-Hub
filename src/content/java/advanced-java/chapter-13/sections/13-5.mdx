@@ -56,3 +56,10 @@ Reference: [Hibernate 7.4 configuration and bootstrap](https://docs.hibernate.or
 A SessionFactory encapsulates Hibernate mappings and runtime infrastructure needed to create sessions. Bootstrap reads configuration, discovers or registers mappings and prepares services such as database connection access. This is typically shared over the application's lifetime.
 
 Open a session from an initialized factory to perform a unit of work. Explain why rebuilding the factory for every operation wastes setup effort and why the application owns its final shutdown.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The factory holds reusable mapping and runtime services whose initialization can be substantial. Sessions are obtained from that shared factory for appropriate units of work. The application's lifecycle owner closes the factory when those services are no longer needed.
+
+</details>

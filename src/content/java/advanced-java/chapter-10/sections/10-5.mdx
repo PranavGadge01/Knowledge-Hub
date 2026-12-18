@@ -103,3 +103,10 @@ Official references: [ResultSet](https://docs.oracle.com/en/java/javase/17/docs/
 A ResultSet represents query-result access through a cursor. Initially it is positioned before the first row. Calling next advances it and reports whether another row is available. Java code reads named or indexed columns and maps them to application objects.
 
 Trace a query returning two students. Each successful next permits reading that row and constructing or filling its Student object. Explain why next is needed before the first column read.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The cursor begins before the first row. A successful next makes a row current so getters can read its columns. When next returns false there is no subsequent row to read. The application maps returned values into Student object state.
+
+</details>

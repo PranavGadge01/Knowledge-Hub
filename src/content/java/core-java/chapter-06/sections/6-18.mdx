@@ -143,11 +143,9 @@ This can throw NoSuchFileException if the requested entry does not exist.
 Alternatively:
 
 ```java
-
- boolean deleted = Files.deleteIfExists(
- Path.of("backup.txt")
- );
-
+boolean deleted = Files.deleteIfExists(
+    Path.of("backup.txt")
+);
 ```
 
 The return value indicates whether an entry was deleted. Deletion can still fail for other reasons, such as permission restrictions.
@@ -192,3 +190,10 @@ The traversal order should not be assumed to be alphabetical unless explicitly s
 File operations can affect directory entries, metadata and data in external storage. A move, copy and delete express different filesystem actions, and each may fail for reasons such as permissions or an existing destination.
 
 Trace copying a file to another path. Java passes the requested operation to the filesystem implementation, which creates or updates the destination according to options. Explain why checking a path before altering it cannot guarantee another process will leave it unchanged.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+A copy request can create or replace destination data according to its options. The filesystem may still reject the operation after a prior existence check. The operation itself and its reported outcome establish what occurred.
+
+</details>

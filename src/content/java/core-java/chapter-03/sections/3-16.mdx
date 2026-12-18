@@ -81,3 +81,10 @@ Occasional downcasting is valid, but if code repeatedly uses `instanceof` to ide
 An upcast views a subtype reference through a supertype. A downcast asks for a more specific view of the same referenced object and can require a runtime compatibility check.
 
 With `Animal a = new Dog();`, the object remains a Dog. If `a instanceof Dog` is true, the corresponding cast can safely obtain a Dog reference from a. Explain why assigning an ordinary Animal to a Dog variable through a cast can fail at runtime.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+An instanceof test can establish that the referenced object is compatible with Dog. Downcasting then changes the type through which the reference is used. An actual Animal instance with no Dog runtime type fails the checked narrowing cast.
+
+</details>

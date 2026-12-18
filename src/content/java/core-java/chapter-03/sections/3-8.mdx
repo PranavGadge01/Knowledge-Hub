@@ -264,3 +264,10 @@ Remember the ownership distinction rather than memorizing an oversimplified phys
 A static member belongs to the class rather than to a receiver. This suits shared information, such as a counter recording how many students were constructed. An instance field belongs to each object.
 
 Calling `Student.getCount()` can read the static total without a Student receiver. Increasing the total inside the constructor changes one class-level value each time a Student is created. Explain why two Student objects can have different names while observing the same static count.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Each Student has its own instance name field. The static count is associated with the loaded class and therefore shared by its instances. Constructing two students can produce two names and a single count of two.
+
+</details>

@@ -23,12 +23,10 @@ ObjectInputStream readObject() Restored object Amit · 85
 
 
 ```java
-
- class Student implements Serializable {
- String name;
- int marks;
- }
-
+class Student implements Serializable {
+    String name;
+    int marks;
+}
 ```
 
 Serializable is a marker interface.
@@ -44,77 +42,58 @@ It identifies classes whose instances are eligible for Java's built-in serializa
 SerializationDemo.java
 
 ```java
+import java.io.*;
+import java.nio.file.*;
+public class SerializationDemo {
+    static class Student implements Serializable {
+        private static final long serialVersionUID = 1L;
+        String name;
+        int marks;
+        transient String sessionToken;
+        Student(
+            String name, int marks,
+            String token) {
+            this.name = name;
+            this.marks = marks;
+            this.sessionToken = token;
+        }
+    }
+    public static void main(String[] args)
+    throws IOException, ClassNotFoundException {
+        Path file = Path.of("student.ser");
+        // Serialize a local demonstration object
+        try (ObjectOutputStream out =
+            new ObjectOutputStream(
+            Files.newOutputStream(file)
+        )) {
+            out.writeObject(
+                new Student("Amit", 85, "demo-token")
+            );
+        }
+        // Deserialize our own demonstration file
+        try (ObjectInputStream in =
+            new ObjectInputStream(
+            Files.newInputStream(file)
+        )) {
+            in.setObjectInputFilter(
+                ObjectInputFilter.Config.createFilter(
+                "maxdepth=5;maxrefs=20;maxbytes=4096;"
+                + "SerializationDemo$Student;"
+                + "java.lang.String;!*"
+            )
+            );
+            Student student =
 
- import java.io.*;
- import java.nio.file.*;
- public class SerializationDemo {
- static class Student implements Serializable {
- private static final long serialVersionUID = 1L;
- String name;
- int marks;
- transient String sessionToken;
- Student(
-
-```
-
-String name, int marks,
-
-```java
-
- String token) {
- this.name = name;
- this.marks = marks;
- this.sessionToken = token;
- }
- }
- public static void main(String[] args)
- throws IOException, ClassNotFoundException {
- Path file = Path.of("student.ser");
- // Serialize a local demonstration object
- try (ObjectOutputStream out =
- new ObjectOutputStream(
- Files.newOutputStream(file)
- )) {
- out.writeObject(
- new Student("Amit", 85, "demo-token")
- );
- }
- // Deserialize our own demonstration file
- try (ObjectInputStream in =
- new ObjectInputStream(
- Files.newInputStream(file)
- )) {
- in.setObjectInputFilter(
- ObjectInputFilter.Config.createFilter(
- "maxdepth=5;maxrefs=20;maxbytes=4096;"
- + "SerializationDemo$Student;"
- + "java.lang.String;!*"
- )
- );
-
-```
-
-Student student =
-
-```java
-
- (Student) in.readObject();
- System.out.println(
-
-```
-
-student.name + ": " + student.marks
-
-```java
-
- );
- System.out.println(
- "Token: " + student.sessionToken
- );
- }
- }
- }
-
+            (Student) in.readObject();
+            System.out.println(
+                student.name + ": " + student.marks
+            );
+            System.out.println(
+                "Token: " + student.sessionToken
+            );
+        }
+    }
+}
 ```
 
 I compiled and executed this example, including its deserialization filter.
@@ -212,12 +191,10 @@ Explicit version identifiers help manage intended serialization compatibility, b
 Suppose Student references an Address object.
 
 ```java
-
- class Student implements Serializable {
- String name;
- Address address;
- }
-
+class Student implements Serializable {
+    String name;
+    Address address;
+}
 ```
 
 For default serialization to succeed, the referenced Address object must also be appropriately serializable unless it is excluded or handled specially.
@@ -249,17 +226,15 @@ This is another reason why validation and object invariants must not be assumed 
 An ordinary Serializable class may define special methods such as:
 
 ```java
-
- private void writeObject(ObjectOutputStream out)
- throws IOException {
- out.defaultWriteObject();
- }
- private void readObject(ObjectInputStream in)
- throws IOException, ClassNotFoundException {
- in.defaultReadObject();
- // Validate restored state
- }
-
+private void writeObject(ObjectOutputStream out)
+throws IOException {
+    out.defaultWriteObject();
+}
+private void readObject(ObjectInputStream in)
+throws IOException, ClassNotFoundException {
+    in.defaultReadObject();
+    // Validate restored state
+}
 ```
 
 These mechanisms allow custom encoding and restoration behavior.
@@ -312,3 +287,10 @@ Java's official documentation emphasizes the risks of untrusted deserialization 
 Serialization represents selected object state in a transferable format. Java's object serialization mechanism can traverse reachable serializable state and preserve relationships among serialized objects. Deserialization reconstructs object graphs under its protocol and has security risks for untrusted data.
 
 If two fields refer to one serialized object, the stream can preserve that alias relationship. Explain why a transient field is omitted from default serialization and why arbitrary external input should not be accepted as serialized Java objects.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Default serialization traverses serializable object state and can encode repeated references so aliases survive reconstruction. Transient fields are excluded from default field serialization. Untrusted serialized input can trigger unsafe object construction or behavior and needs a trustworthy, constrained design.
+
+</details>

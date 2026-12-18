@@ -634,6 +634,8 @@
 .answer-reveal { margin: 0 0 1.25rem; }
 .answer-reveal > summary { cursor: pointer; color: var(--accent-strong); font-weight: 660; }
 .answer-reveal[open] > summary { margin-bottom: .75rem; }
+.tutor-answer { padding: 12px 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.tutor-answer > p:last-child { margin-bottom: 0; }
 
 .predict-output { display: grid; gap: .6rem; margin-bottom: 1.5rem; }
 .predict-output label:first-child { display: grid; gap: .35rem; font-size: .85rem; font-weight: 620; }
@@ -977,6 +979,9 @@
 .interview-list details:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
 .interview-list details[open] { background: var(--bg); }
 .interview-list details[open] > div { margin-top: 9px; }
+.interview-coaching { padding: 9px 11px; border-left: 3px solid var(--accent); background: var(--surface); }
+.interview-coaching strong { display: block; margin-bottom: 4px; }
+.interview-coaching ul { margin: 5px 0 0 18px; }
 .interview-list summary {
   display: flex;
   align-items: center;

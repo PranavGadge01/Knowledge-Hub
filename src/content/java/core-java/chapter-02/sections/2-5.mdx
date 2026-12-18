@@ -148,3 +148,10 @@ In Spring MVC, a query parameter arrives as text. The framework's conversion mec
 A conversion changes how a value is represented or the type through which a reference is viewed. A widening primitive conversion often permits a larger value range automatically, while narrowing can lose bits or precision. `int n = (int) 4.9;` produces 4 because conversion to int truncates toward zero.
 
 In reference casting, the referenced object stays the same. The runtime can check whether that object is compatible with the requested type. Explain why a cast cannot transform a String object into an Integer.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+A reference cast asks to treat the same object through a compatible type. A String has no runtime Integer identity, so a compatible narrowing cast cannot transform it into one. Parsing text with `Integer.parseInt` performs the numerical interpretation.
+
+</details>

@@ -5,14 +5,12 @@
 In Chapter 2, we learned to store multiple values using arrays.
 
 ```java
-
- int[] marks = new int[5];
- marks[0] = 85;
- marks[1] = 90;
- marks[2] = 76;
- marks[3] = 92;
- marks[4] = 88;
-
+int[] marks = new int[5];
+marks[0] = 85;
+marks[1] = 90;
+marks[2] = 76;
+marks[3] = 92;
+marks[4] = 88;
 ```
 
 This works perfectly when we know how many elements we need.
@@ -40,34 +38,28 @@ Collections provide reusable implementations that manage many of these operation
 
 
 ```java
-
- import java.util.ArrayList;
- public class CollectionIntro {
- public static void main(String[] args) {
-
+import java.util.ArrayList;
+public class CollectionIntro {
+    public static void main(String[] args) {
+        ArrayList<Integer> marks = new ArrayList<>();
+        marks.add(85);
+        marks.add(90);
+        marks.add(76);
+        marks.add(92);
+        marks.add(88);
+        marks.add(95);
+        System.out.println(marks);
+        System.out.println(marks.size());
+    }
+}
 ```
 
-ArrayList&lt;Integer&gt; marks =
+**Output**
 
-```java
-
- new ArrayList<>();
- marks.add(85);
- marks.add(90);
- marks.add(76);
- marks.add(92);
- marks.add(88);
- marks.add(95);
- System.out.println(marks);
- System.out.println(marks.size());
- }
- }
-
+```text
+[85, 90, 76, 92, 88, 95]
+6
 ```
-
-**Output:**
-
-[85, 90, 76, 92, 88, 95] 6
 
 We did not manually allocate a larger array.
 
@@ -146,3 +138,10 @@ This connects directly to Chapter 5's autoboxing and type-erasure concepts.
 Arrays solve fixed-length indexed storage. Collections add reusable behavior for resizing, enforcing uniqueness, organizing entries or processing a queue. A collection element is normally held through a reference.
 
 For an expanding attendance list, an ArrayList lets the caller add another student without manually allocating a larger array and copying earlier references. Explain which growth details the library manages.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The caller requests a new list element. ArrayList can track logical size, allocate a larger backing array when necessary and copy existing element references. This removes manual array-growth work from ordinary collection clients.
+
+</details>

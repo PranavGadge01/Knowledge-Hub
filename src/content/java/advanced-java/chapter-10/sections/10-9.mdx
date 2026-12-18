@@ -43,3 +43,10 @@ See the revision and practice modes for interview questions and assignments. Try
 Explain JDBC without memorizing method names. Draw an application, driver connection, SQL command and database, then trace a parameter from Java code to a row and a result back.
 
 Practice identifying who closes each resource, who commits the transaction and why prepared parameters address SQL value injection.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Java binds data values to placeholders on the statement, the driver communicates with the database, and results can be mapped back into objects. Transaction ownership determines commit and rollback, and resource ownership determines close. Binding protects the values from being interpreted as SQL structure.
+
+</details>

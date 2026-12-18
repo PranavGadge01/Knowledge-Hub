@@ -69,3 +69,10 @@ After reading the code, run the project once with an invalid department ID, dupl
 Follow a create-student operation through validation, constructing a Student object, binding SQL parameters, database execution, transaction completion and any returned identifier. Then trace a read back into a new Java object.
 
 Deliberately try invalid input or a duplicate key in the project's supported environment. Explain which layer detects each condition, where the exception is translated and how the transaction ends.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Validation rejects domain input before or during service processing as designed. A duplicate key can be rejected by the database constraint while executing or completing the transaction. The appropriate layer propagates or translates the failure and ensures rollback and resource release as needed.
+
+</details>

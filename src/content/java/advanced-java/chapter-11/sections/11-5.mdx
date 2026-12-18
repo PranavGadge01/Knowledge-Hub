@@ -42,3 +42,10 @@ The source’s dynamic greeting interpolates session text into HTML. That is an 
 A static file already exists as a resource that a server can send. A dynamic response is produced through application logic at request time. It may be calculated from input, business rules or persistent data.
 
 A stylesheet can often be served unchanged. `/students?id=7` can cause the application to query a database and format a result. Explain why two requests to the dynamic endpoint can produce different bodies even when they use the same code.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+A static stylesheet commonly serves stored bytes. A dynamic student endpoint invokes code that interprets input and obtains data. Different query values or changed database state can produce different response bodies even for the same deployed code.
+
+</details>

@@ -70,3 +70,10 @@ The author distinguishes these checks from the remaining standalone snippets. Th
 Make a sketch of one Java thread, its active frames, a heap object referenced by a local variable, and the metadata used for its class. Trace a method call, assignment of an alias and return.
 
 Then explain a retained reference, a stack overflow and a resource leak as three different causes of failure. Review the relevant section when you cannot identify the mechanism.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+A call frame tracks one invocation; a heap object may outlive it if another reference remains. Excessive recursion grows active frames, unwanted retention grows live object state, and failing to close external handles can exhaust resources even when Java memory is reclaimed.
+
+</details>

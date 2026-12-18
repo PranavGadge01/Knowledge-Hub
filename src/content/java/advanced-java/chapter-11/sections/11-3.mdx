@@ -46,3 +46,10 @@ HTTP request semantics do not require the server to remember a preceding request
 HTTP is a protocol for communicating requests and responses. A request identifies an operation and target, includes headers and may contain a body. A response communicates an outcome with a status, headers and optional content.
 
 A browser asks for `/students/7` and a server replies with a representation of the student or a suitable failure status. Explain which program initiates the exchange and which program decides the response.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The requesting client sends information about the operation and resource. The server processes it, selects an HTTP status and sends any representation. The response can indicate successful retrieval, absence, invalid input or another outcome according to the application.
+
+</details>

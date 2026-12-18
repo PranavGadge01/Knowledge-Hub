@@ -116,3 +116,10 @@ This diagnostic fragment assumes a configured java.util.logging.Logger. An appli
 A transaction groups related database operations so their effects can be committed together or rolled back on failure. ACID identifies atomicity, consistency, isolation and durability properties, with the database's specific guarantees depending on configuration.
 
 During a transfer, update the two balances in the same transaction. If the second operation fails before commit, roll back the transaction to avoid committing only the first half. Explain which component enforces the transaction boundary.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+A transaction boundary belongs to the database operation coordinated through the JDBC connection. If both updates are in that transaction and a rollback succeeds, pending transactional changes are undone. Commit establishes the database result under its transaction guarantees.
+
+</details>

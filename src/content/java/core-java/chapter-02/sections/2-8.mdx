@@ -238,3 +238,10 @@ int price = switch (day) {
 Conditions let a program select one path from multiple possibilities. A boolean expression produces true or false. For `if (marks >= 40)`, Java evaluates the comparison and executes the selected branch. With an else-if chain, the first true condition determines the branch and the remaining conditions are skipped.
 
 Trace marks equal to 39, 40 and 41. Explain how testing the boundary reveals mistakes in `>` versus `>=`.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Marks 39 fails the test, while 40 and 41 pass. The operator `>=` includes equality at the boundary. If the rule were `> 40`, a mark of exactly 40 would be incorrectly rejected for this requirement.
+
+</details>

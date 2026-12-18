@@ -1,807 +1,921 @@
-Coding challenges
+### Coding challenges
 
 Concurrency-related output can be nondeterministic. For these exercises, determine whether the result is guaranteed, merely possible, a compilation error or an execution problem.
 
 Assume required imports and enclosing declarations are present.
 
-Challenge 1 of 24
-
-Calling run() directly
+### Challenge 1 — Calling run() directly
 
 ```java
-
-   Thread t = new Thread(() ->
-   System.out.println(Thread.currentThread().getName()),
-   "worker");
-   t.run();
-
+Thread t = new Thread(() ->
+    System.out.println(Thread.currentThread().getName()),
+"worker");
+t.run();
 ```
 
-Reveal output
+<RevealOutput output={"main"}>{"run() is invoked as an ordinary method on the current thread; the Thread object name is not the executing thread name."}</RevealOutput>
 
-Challenge 2 of 24
-
-Starting a worker
+### Challenge 2 — Starting a worker
 
 ```java
-
-   Thread t = new Thread(() ->
-   System.out.println(Thread.currentThread().getName()),
-   "worker");
-   t.start();
-   t.join();
-
+Thread t = new Thread(() ->
+    System.out.println(Thread.currentThread().getName()),
+"worker");
+t.start();
+t.join();
 ```
 
-Reveal output
+<RevealOutput output={"worker"}>{"start() launches the Runnable on the named worker thread; join waits for it to finish."}</RevealOutput>
 
-Challenge 3 of 24
-
-Initial state
+### Challenge 3 — Initial state
 
 ```java
-
-   Thread t = new Thread(() -> {});
-   System.out.println(t.getState());
-
+Thread t = new Thread(() -> {});
+System.out.println(t.getState());
 ```
 
-Reveal output
+<RevealOutput output={"NEW"}>{"A constructed thread is NEW until start is invoked."}</RevealOutput>
 
-Challenge 4 of 24
-
-Restarting a terminated thread
+### Challenge 4 — Restarting a terminated thread
 
 ```java
-
-   Thread t = new Thread(() -> {});
-   t.start();
-   t.join();
-   t.start();
-
+Thread t = new Thread(() -> {});
+t.start();
+t.join();
+t.start();
 ```
 
-Reveal output
+<RevealOutput output={"IllegalThreadStateException"}>{"A Thread object can be started only once."}</RevealOutput>
 
-Challenge 5 of 24
-
-Unordered workers
+### Challenge 5 — Unordered workers
 
 ```java
-
-   new Thread(() -> System.out.println("A")).start();
-   new Thread(() -> System.out.println("B")).start();
-
+new Thread(() -> System.out.println("A")).start();
+new Thread(() -> System.out.println("B")).start();
 ```
 
-Reveal output
+<RevealOutput output={"A and B each print once; either order is possible."}>{"There is no ordering guarantee between the two independent worker threads."}</RevealOutput>
 
-Challenge 6 of 24
-
-Joining a worker
+### Challenge 6 — Joining a worker
 
 ```java
-
-   Thread t = new Thread(() -> System.out.println("A"));
-   t.start();
-   t.join();
-   System.out.println("B");
-
+Thread t = new Thread(() -> System.out.println("A"));
+t.start();
+t.join();
+System.out.println("B");
 ```
 
-Reveal output
+<RevealOutput output={"A\nB"}>{"join waits until the worker prints A and terminates before main prints B."}</RevealOutput>
 
-Challenge 7 of 24
-
-Unsafe increment
+### Challenge 7 — Unsafe increment
 
 ```java
-
-   // Shared field: int count = 0;
-   Runnable r = () -> count++;
-   Thread a = new Thread(r);
-   Thread b = new Thread(r);
-   a.start(); b.start();
-   a.join(); b.join();
-   System.out.println(count);
-
+// Shared field: int count = 0;
+Runnable r = () -> count++;
+Thread a = new Thread(r);
+Thread b = new Thread(r);
+a.start(); b.start();
+a.join(); b.join();
+System.out.println(count);
 ```
 
-Reveal output
+<RevealOutput output={"1 or 2"}>{"Two increments race. Lost updates can produce 1; a schedule without a lost update produces 2."}</RevealOutput>
 
-Challenge 8 of 24
-
-Atomic counter
+### Challenge 8 — Atomic counter
 
 ```java
-
-   AtomicInteger n = new AtomicInteger(10);
-   System.out.println(n.getAndIncrement());
-   System.out.println(n.incrementAndGet());
-
+AtomicInteger n = new AtomicInteger(10);
+System.out.println(n.getAndIncrement());
+System.out.println(n.incrementAndGet());
 ```
 
-Reveal output
+<RevealOutput output={"10\n12"}>{"getAndIncrement returns 10 and stores 11; incrementAndGet stores and returns 12."}</RevealOutput>
 
-Challenge 9 of 24
-
-Compare and set
+### Challenge 9 — Compare and set
 
 ```java
-
-   AtomicInteger n = new AtomicInteger(5);
-   System.out.println(n.compareAndSet(5,10));
-   System.out.println(n.compareAndSet(5,20));
-   System.out.println(n.get());
-
+AtomicInteger n = new AtomicInteger(5);
+System.out.println(n.compareAndSet(5,10));
+System.out.println(n.compareAndSet(5,20));
+System.out.println(n.get());
 ```
 
-Reveal output
+<RevealOutput output={"true\nfalse\n10"}>{"The first CAS changes 5 to 10. The second expects 5, so it fails and leaves 10."}</RevealOutput>
 
-Challenge 10 of 24
-
-Missing monitor ownership
+### Challenge 10 — Missing monitor ownership
 
 ```java
-
-   Object lock = new Object();
-   lock.notifyAll();
-
+Object lock = new Object();
+lock.notifyAll();
 ```
 
-Reveal output
+<RevealOutput output={"IllegalMonitorStateException"}>{"notifyAll requires the current thread to own the target object monitor."}</RevealOutput>
 
-Challenge 11 of 24
-
-Reentrant acquisition
+### Challenge 11 — Reentrant acquisition
 
 ```java
-
-   ReentrantLock lock = new ReentrantLock();
-   lock.lock();
-   lock.lock();
-   System.out.println(lock.getHoldCount());
-   lock.unlock();
-   lock.unlock();
-
+ReentrantLock lock = new ReentrantLock();
+lock.lock();
+lock.lock();
+System.out.println(lock.getHoldCount());
+lock.unlock();
+lock.unlock();
 ```
 
-Reveal output
+<RevealOutput output={"2"}>{"The same thread acquires the reentrant lock twice, so its hold count is two."}</RevealOutput>
 
-Challenge 12 of 24
-
-Semaphore capacity
+### Challenge 12 — Semaphore capacity
 
 ```java
-
-   Semaphore s = new Semaphore(1);
-   System.out.println(s.tryAcquire());
-   System.out.println(s.tryAcquire());
-
+Semaphore s = new Semaphore(1);
+System.out.println(s.tryAcquire());
+System.out.println(s.tryAcquire());
 ```
 
-Reveal output
+<RevealOutput output={"true\nfalse"}>{"The first tryAcquire consumes the only permit; the second cannot acquire one."}</RevealOutput>
 
-Challenge 13 of 24
-
-Latch completion
+### Challenge 13 — Latch completion
 
 ```java
-
-   CountDownLatch latch = new CountDownLatch(2);
-   latch.countDown();
-   latch.countDown();
-   latch.countDown();
-   System.out.println(latch.getCount());
-
+CountDownLatch latch = new CountDownLatch(2);
+latch.countDown();
+latch.countDown();
+latch.countDown();
+System.out.println(latch.getCount());
 ```
 
-Reveal output
+<RevealOutput output={"0"}>{"The count is decremented to zero and cannot become negative."}</RevealOutput>
 
-Challenge 14 of 24
-
-Bounded queue
+### Challenge 14 — Bounded queue
 
 ```java
-
-   BlockingQueue<Integer> q = new ArrayBlockingQueue<>(1);
-   System.out.println(q.offer(10));
-   System.out.println(q.offer(20));
-   System.out.println(q.poll());
-
+BlockingQueue<Integer> q = new ArrayBlockingQueue<>(1);
+System.out.println(q.offer(10));
+System.out.println(q.offer(20));
+System.out.println(q.poll());
 ```
 
-Reveal output
+<RevealOutput output={"true\nfalse\n10"}>{"The capacity-one queue accepts the first offer, rejects the second, and poll returns 10."}</RevealOutput>
 
-Challenge 15 of 24
-
-Future completion
+### Challenge 15 — Future completion
 
 ```java
-
-   ExecutorService e = Executors.newSingleThreadExecutor();
-   try {
-   Future<Integer> f = e.submit(() -> 10 + 20);
-   System.out.println(f.get());
-   } finally { e.shutdown(); }
-
+ExecutorService e = Executors.newSingleThreadExecutor();
+try {
+    Future<Integer> f = e.submit(() -> 10 + 20);
+    System.out.println(f.get());
+} finally { e.shutdown(); }
 ```
 
-Reveal output
+<RevealOutput output={"30"}>{"Future.get returns the submitted computation result."}</RevealOutput>
 
-Challenge 16 of 24
-
-Future task failure
+### Challenge 16 — Future task failure
 
 ```java
-
-   ExecutorService e = Executors.newSingleThreadExecutor();
-   try {
-   Future<Integer> f = e.submit(() -> {
-   throw new IllegalStateException("Failed");
-   });
-   f.get();
-   } finally { e.shutdown(); }
-
+ExecutorService e = Executors.newSingleThreadExecutor();
+try {
+    Future<Integer> f = e.submit(() -> {
+            throw new IllegalStateException("Failed");
+        });
+    f.get();
+} finally { e.shutdown(); }
 ```
 
-Reveal output
+<RevealOutput output={"ExecutionException caused by IllegalStateException: Failed"}>{"Future.get reports task failure wrapped in ExecutionException."}</RevealOutput>
 
-Challenge 17 of 24
-
-CompletableFuture transformation
+### Challenge 17 — CompletableFuture transformation
 
 ```java
-
-   System.out.println(CompletableFuture.completedFuture(10)
-   .thenApply(n -> n * 2)
-   .thenApply(n -> n + 5)
-   .join());
-
+System.out.println(CompletableFuture.completedFuture(10)
+    .thenApply(n -> n * 2)
+    .thenApply(n -> n + 5)
+    .join());
 ```
 
-Reveal output
+<RevealOutput output={"25"}>{"The stages compute 10 × 2, then add 5."}</RevealOutput>
 
-Challenge 18 of 24
-
-CompletableFuture recovery
+### Challenge 18 — CompletableFuture recovery
 
 ```java
-
-   System.out.println(CompletableFuture.<Integer>failedFuture(
-   new RuntimeException("Failed")
-   ).exceptionally(e -> 100).join());
-
+System.out.println(CompletableFuture.<Integer>failedFuture(
+    new RuntimeException("Failed")
+).exceptionally(e -> 100).join());
 ```
 
-Reveal output
+<RevealOutput output={"100"}>{"exceptionally maps the failure to the recovery result 100."}</RevealOutput>
 
-Challenge 19 of 24
-
-CompletableFuture composition
+### Challenge 19 — CompletableFuture composition
 
 ```java
-
-   var f = CompletableFuture.completedFuture(10)
-   .thenCompose(n -> CompletableFuture.completedFuture(n + 5));
-   System.out.println(f.join());
-
+var f = CompletableFuture.completedFuture(10)
+.thenCompose(n -> CompletableFuture.completedFuture(n + 5));
+System.out.println(f.join());
 ```
 
-Reveal output
+<RevealOutput output={"15"}>{"thenCompose flattens the future returned by the dependent stage."}</RevealOutput>
 
-Challenge 20 of 24
-
-Future aggregation
+### Challenge 20 — Future aggregation
 
 ```java
-
-   var a = CompletableFuture.completedFuture(10);
-   var b = CompletableFuture.completedFuture(20);
-   System.out.println(a.thenCombine(b,Integer::sum).join());
-
+var a = CompletableFuture.completedFuture(10);
+var b = CompletableFuture.completedFuture(20);
+System.out.println(a.thenCombine(b,Integer::sum).join());
 ```
 
-Reveal output
+<RevealOutput output={"30"}>{"thenCombine adds the successful results 10 and 20."}</RevealOutput>
 
-Challenge 21 of 24
-
-Concurrent map update
+### Challenge 21 — Concurrent map update
 
 ```java
-
-   ConcurrentMap<String,Integer> m = new ConcurrentHashMap<>();
-   m.merge("Java",1,Integer::sum);
-   m.merge("Java",1,Integer::sum);
-   System.out.println(m.get("Java"));
-
+ConcurrentMap<String,Integer> m = new ConcurrentHashMap<>();
+m.merge("Java",1,Integer::sum);
+m.merge("Java",1,Integer::sum);
+System.out.println(m.get("Java"));
 ```
 
-Reveal output
+<RevealOutput output={"2"}>{"ConcurrentHashMap.merge atomically increments the Java mapping twice."}</RevealOutput>
 
-Challenge 22 of 24
-
-Thread-local isolation
+### Challenge 22 — Thread-local isolation
 
 ```java
-
-   ThreadLocal<String> t = new ThreadLocal<>();
-   t.set("Main");
-   Thread worker = new Thread(() -> System.out.println(t.get()));
-   worker.start();
-   worker.join();
-   t.remove();
-
+ThreadLocal<String> t = new ThreadLocal<>();
+t.set("Main");
+Thread worker = new Thread(() -> System.out.println(t.get()));
+worker.start();
+worker.join();
+t.remove();
 ```
 
-Reveal output
+<RevealOutput output={"null"}>{"A new ordinary Thread does not inherit the parent thread’s ThreadLocal value."}</RevealOutput>
 
-Challenge 23 of 24
-
-Single-worker dependency
+### Challenge 23 — Single-worker dependency
 
 ```java
-
-   ExecutorService e = Executors.newFixedThreadPool(1);
-   e.submit(() -> e.submit(() -> 42).get());
-
+ExecutorService e = Executors.newFixedThreadPool(1);
+e.submit(() -> e.submit(() -> 42).get());
 ```
 
-Reveal output Challenge 24 of 24
+<RevealOutput output={"No result; outer task waits forever on its queued inner task."}>{"The only worker blocks waiting for a second task submitted to the same single-worker executor. The inner task cannot start. The example does not shut the executor down."}</RevealOutput>
 
-Virtual thread check
+### Challenge 24 — Virtual thread check
 
 ```java
-
-   Thread t = Thread.startVirtualThread(() ->
-   System.out.println(Thread.currentThread().isVirtual()));
-   t.join();
-
+Thread t = Thread.startVirtualThread(() ->
+    System.out.println(Thread.currentThread().isVirtual()));
+t.join();
 ```
 
-Reveal output
+<RevealOutput output={"true"}>{"Thread.startVirtualThread creates a virtual thread."}</RevealOutput>
 
-Interactive MCQ assessment — Chapter 9
+### Chapter 9 — multiple-choice assessment
 
-Concurrency knowledge check 0/45
+[Take the interactive 45-question quiz and receive a score](/library/java/core-java/multithreading-and-concurrency?mode=practice#quiz). The original questions are also available below for self-paced review.
 
-1. Which resources are normally shared among threads in the same JVM process?
+<details className="answer-reveal">
 
-All local variables
+<summary>Review all 45 questions and explanations</summary>
 
-Heap objects accessible to the threads
+<h4>{"1. Which resources are normally shared among threads in the same JVM process?"}</h4>
 
-Each thread's private execution stack
+<ul><li>{"All local variables"}</li><li>{"Heap objects accessible to the threads"}</li><li>{"Each thread's private execution stack"}</li><li>{"Each thread's program counter"}</li></ul>
 
-Each thread's program counter
+<details className="answer-reveal">
 
-2. Can concurrent execution exist without multiple CPU cores?
+<summary>Check answer</summary>
 
-Yes
+<p><strong>{"Heap objects accessible to the threads"}</strong></p>
 
-No
+<p>{"Threads within one JVM can reach shared heap objects through references, while each has its own logical execution stack and invocation state."}</p>
 
-Only with virtual threads
+</details>
 
-Only with processes
+<h4>{"2. Can concurrent execution exist without multiple CPU cores?"}</h4>
 
-3. Which method starts independent thread execution?
+<ul><li>{"Yes"}</li><li>{"No"}</li><li>{"Only with virtual threads"}</li><li>{"Only with processes"}</li></ul>
 
-run()
+<details className="answer-reveal">
 
-join()
+<summary>Check answer</summary>
 
-start()
+<p><strong>{"Yes"}</strong></p>
 
-sleep() 4. What is the state of a newly constructed, unstarted Thread?
+<p>{"A single processor can interleave multiple tasks. Their progress overlaps over time even though their instructions are not necessarily executed simultaneously."}</p>
 
-WAITING
+</details>
 
-NEW
+<h4>{"3. Which method starts independent thread execution?"}</h4>
 
-BLOCKED
+<ul><li>{"run()"}</li><li>{"join()"}</li><li>{"start()"}</li><li>{"sleep()"}</li></ul>
 
-TERMINATED
+<details className="answer-reveal">
 
-5. How many official Thread.State values exist in Java 17?
+<summary>Check answer</summary>
 
-4
+<p><strong>{"start()"}</strong></p>
 
-5
+<p>{"Thread.start arranges execution of the thread's run behavior on the new thread rather than merely calling run on the current one."}</p>
 
-6
+</details>
 
-7
+<h4>{"4. What is the state of a newly constructed, unstarted Thread?"}</h4>
 
-6. Which state specifically represents waiting to acquire an intrinsic monitor?
+<ul><li>{"WAITING"}</li><li>{"NEW"}</li><li>{"BLOCKED"}</li><li>{"TERMINATED"}</li></ul>
 
-BLOCKED
+<details className="answer-reveal">
 
-NEW
+<summary>Check answer</summary>
 
-TERMINATED
+<p><strong>{"NEW"}</strong></p>
 
-RUNNABLE
+<p>{"A Thread whose start method has not been called is in the NEW state."}</p>
 
-7. Does sleep() release a held intrinsic monitor?
+</details>
 
-Always
+<h4>{"5. How many official Thread.State values exist in Java 17?"}</h4>
 
-Never merely because of sleep()
+<ul><li>{"4"}</li><li>{"5"}</li><li>{"6"}</li><li>{"7"}</li></ul>
 
-Only for static methods
+<details className="answer-reveal">
 
-Only after 100 milliseconds
+<summary>Check answer</summary>
 
-8. Which method waits for another thread to terminate?
+<p><strong>{"6"}</strong></p>
 
-interrupt()
+<p>{"Java 17 defines NEW, RUNNABLE, BLOCKED, WAITING, TIMED_WAITING and TERMINATED, making six values."}</p>
 
-yield()
+</details>
 
-join()
+<h4>{"6. Which state specifically represents waiting to acquire an intrinsic monitor?"}</h4>
 
-run() 9. Which method checks and clears the current thread's interrupt status?
+<ul><li>{"BLOCKED"}</li><li>{"NEW"}</li><li>{"TERMINATED"}</li><li>{"RUNNABLE"}</li></ul>
 
-isInterrupted()
+<details className="answer-reveal">
 
-Thread.interrupted()
+<summary>Check answer</summary>
 
-interrupt()
+<p><strong>{"BLOCKED"}</strong></p>
 
-isAlive()
+<p>{"BLOCKED indicates a thread waiting to acquire an intrinsic monitor for synchronized execution."}</p>
 
-10. Can a started Thread instance be started again after termination?
+</details>
 
-Yes
+<h4>{"7. Does sleep() release a held intrinsic monitor?"}</h4>
 
-No
+<ul><li>{"Always"}</li><li>{"Never merely because of sleep()"}</li><li>{"Only for static methods"}</li><li>{"Only after 100 milliseconds"}</li></ul>
 
-Only when daemon
+<details className="answer-reveal">
 
-Only after join
+<summary>Check answer</summary>
 
-11. Which monitor protects an instance synchronized method?
+<p><strong>{"Never merely because of sleep()"}</strong></p>
 
-Thread.class
+<p>{"Thread.sleep pauses the current thread without releasing monitors it already owns. Other threads waiting for those monitors must still wait for their release."}</p>
 
-The current object
+</details>
 
-Every object of that class
+<h4>{"8. Which method waits for another thread to terminate?"}</h4>
 
-The entire JVM
+<ul><li>{"interrupt()"}</li><li>{"yield()"}</li><li>{"join()"}</li><li>{"run()"}</li></ul>
 
-12. Which monitor protects a static synchronized method?
+<details className="answer-reveal">
 
-The calling thread
+<summary>Check answer</summary>
 
-The caller's stack
+<p><strong>{"join()"}</strong></p>
 
-The declaring Class object
+<p>{"join waits for the chosen thread to terminate or for the relevant overload's timeout or interruption condition."}</p>
 
-Every instance
+</details>
 
-13. Is an ordinary shared int increment automatically atomic?
+<h4>{"9. Which method checks and clears the current thread's interrupt status?"}</h4>
 
-Yes
+<ul><li>{"isInterrupted()"}</li><li>{"Thread.interrupted()"}</li><li>{"interrupt()"}</li><li>{"isAlive()"}</li></ul>
 
-No
+<details className="answer-reveal">
 
-Only for small integers
+<summary>Check answer</summary>
 
-Only when inside main 14. Which problem involves tasks waiting in a circular dependency?
+<p><strong>{"Thread.interrupted()"}</strong></p>
 
-Livelock
+<p>{"Static Thread.interrupted checks the current thread's interrupt status and clears it. isInterrupted checks a thread without clearing it."}</p>
 
-Deadlock
+</details>
 
-Compilation failure
+<h4>{"10. Can a started Thread instance be started again after termination?"}</h4>
 
-Boxing
+<ul><li>{"Yes"}</li><li>{"No"}</li><li>{"Only when daemon"}</li><li>{"Only after join"}</li></ul>
 
-15. Which situation best describes livelock?
+<details className="answer-reveal">
 
-Tasks actively retry but do not make progress
+<summary>Check answer</summary>
 
-Every thread terminates successfully
+<p><strong>{"No"}</strong></p>
 
-A variable is immutable
+<p>{"A Thread may be started only once. Starting an already started instance, even a terminated one, causes IllegalThreadStateException."}</p>
 
-The application has only one task
+</details>
 
-16. What does the Java Memory Model define?
+<h4>{"11. Which monitor protects an instance synchronized method?"}</h4>
 
-Only heap capacity
+<ul><li>{"Thread.class"}</li><li>{"The current object"}</li><li>{"Every object of that class"}</li><li>{"The entire JVM"}</li></ul>
 
-Thread priority assignments
+<details className="answer-reveal">
 
-Shared-memory behavior and synchronization ordering
+<summary>Check answer</summary>
 
-File storage format
+<p><strong>{"The current object"}</strong></p>
 
-17. Which keyword provides memory-ordering semantics for a shared field?
+<p>{"A synchronized instance method acquires the intrinsic monitor of its receiver, this."}</p>
 
-transient
+</details>
 
-native
+<h4>{"12. Which monitor protects a static synchronized method?"}</h4>
 
-volatile
+<ul><li>{"The calling thread"}</li><li>{"The caller's stack"}</li><li>{"The declaring Class object"}</li><li>{"Every instance"}</li></ul>
 
-abstract
+<details className="answer-reveal">
 
-18. Does volatile make count++ atomic?
+<summary>Check answer</summary>
 
-Yes
+<p><strong>{"The declaring Class object"}</strong></p>
 
-No
+<p>{"A synchronized static method acquires the monitor associated with the declaring Class object, rather than a particular instance."}</p>
 
-Only on Java 17
+</details>
 
-Only on a single CPU core 19. Which operation performs a conditional atomic update?
+<h4>{"13. Is an ordinary shared int increment automatically atomic?"}</h4>
 
-compareAndSet()
+<ul><li>{"Yes"}</li><li>{"No"}</li><li>{"Only for small integers"}</li><li>{"Only when inside main"}</li></ul>
 
-Thread.sleep()
+<details className="answer-reveal">
 
-Object.notify()
+<summary>Check answer</summary>
 
-Future.get()
+<p><strong>{"No"}</strong></p>
 
-20. Which class is useful for high-contention statistical counters?
+<p>{"An ordinary increment reads, increments and writes shared state. Interleavings of these steps can lose an update."}</p>
 
-StringBuffer
+</details>
 
-LongAdder
+<h4>{"14. Which problem involves tasks waiting in a circular dependency?"}</h4>
 
-TreeSet
+<ul><li>{"Livelock"}</li><li>{"Deadlock"}</li><li>{"Compilation failure"}</li><li>{"Boxing"}</li></ul>
 
-ThreadLocal
+<details className="answer-reveal">
 
-21. Which explicit-lock method supports a timed acquisition attempt?
+<summary>Check answer</summary>
 
-sleep()
+<p><strong>{"Deadlock"}</strong></p>
 
-tryLock(time, unit)
+<p>{"In a deadlock, participants wait on dependencies that form a cycle, preventing them from progressing to release required resources."}</p>
 
-join()
+</details>
 
-notifyAll()
+<h4>{"15. Which situation best describes livelock?"}</h4>
 
-22. Where should an acquired ReentrantLock normally be released?
+<ul><li>{"Tasks actively retry but do not make progress"}</li><li>{"Every thread terminates successfully"}</li><li>{"A variable is immutable"}</li><li>{"The application has only one task"}</li></ul>
 
-In the constructor
+<details className="answer-reveal">
 
-In finally
+<summary>Check answer</summary>
 
-Before acquisition
+<p><strong>{"Tasks actively retry but do not make progress"}</strong></p>
 
-Only when the program exits
+<p>{"Livelock involves activity that repeatedly responds to others but fails to make the intended progress, even though participating threads can remain active."}</p>
 
-23. Which class declares wait(), notify() and notifyAll()?
+</details>
 
-Thread
+<h4>{"16. What does the Java Memory Model define?"}</h4>
 
-Runnable
+<ul><li>{"Only heap capacity"}</li><li>{"Thread priority assignments"}</li><li>{"Shared-memory behavior and synchronization ordering"}</li><li>{"File storage format"}</li></ul>
 
-Object
+<details className="answer-reveal">
 
-ExecutorService
+<summary>Check answer</summary>
 
-24. What does wait() release while waiting? Every lock held by the thread
+<p><strong>{"Shared-memory behavior and synchronization ordering"}</strong></p>
 
-Only the target object's intrinsic monitor
+<p>{"The Java Memory Model defines permitted outcomes of shared-memory actions and the ordering and visibility relationships established by synchronization."}</p>
 
-No locks
+</details>
 
-All JVM resources
+<h4>{"17. Which keyword provides memory-ordering semantics for a shared field?"}</h4>
 
-25. Why should a monitor wait use a while-loop?
+<ul><li>{"transient"}</li><li>{"native"}</li><li>{"volatile"}</li><li>{"abstract"}</li></ul>
 
-To force repeated thread creation
+<details className="answer-reveal">
 
-To recheck the required condition after waking
+<summary>Check answer</summary>
 
-To avoid compilation
+<p><strong>{"volatile"}</strong></p>
 
-To increase CPU usage
+<p>{"Volatile fields provide specified visibility and ordering for reads and writes, allowing coordinated publication patterns."}</p>
 
-26. Which BlockingQueue method waits for an element?
+</details>
 
-peek()
+<h4>{"18. Does volatile make count++ atomic?"}</h4>
 
-take()
+<ul><li>{"Yes"}</li><li>{"No"}</li><li>{"Only on Java 17"}</li><li>{"Only on a single CPU core"}</li></ul>
 
-contains()
+<details className="answer-reveal">
 
-size()
+<summary>Check answer</summary>
 
-27. Which class controls concurrent access through permits?
+<p><strong>{"No"}</strong></p>
 
-Semaphore
+<p>{"Although volatile provides memory-order guarantees for field accesses, count++ contains several actions. AtomicInteger or a suitable synchronization region can protect the combined update."}</p>
 
-Future
+</details>
 
-ArrayList
+<h4>{"19. Which operation performs a conditional atomic update?"}</h4>
 
-ThreadLocal
+<ul><li>{"compareAndSet()"}</li><li>{"Thread.sleep()"}</li><li>{"Object.notify()"}</li><li>{"Future.get()"}</li></ul>
 
-28. Which synchronization utility is one-shot?
+<details className="answer-reveal">
 
-Semaphore
+<summary>Check answer</summary>
 
-CyclicBarrier
+<p><strong>{"compareAndSet()"}</strong></p>
 
-CountDownLatch
+<p>{"compareAndSet conditionally changes a value only when it matches the expected value, as one atomic operation under its contract."}</p>
 
-ReentrantLock
+</details>
 
-29. Which synchronization utility coordinates reusable phase boundaries? CyclicBarrier
+<h4>{"20. Which class is useful for high-contention statistical counters?"}</h4>
 
-AtomicBoolean
+<ul><li>{"StringBuffer"}</li><li>{"LongAdder"}</li><li>{"TreeSet"}</li><li>{"ThreadLocal"}</li></ul>
 
-FutureTask
+<details className="answer-reveal">
 
-StringBuilder
+<summary>Check answer</summary>
 
-30. Which method clears the current thread's ThreadLocal association?
+<p><strong>{"LongAdder"}</strong></p>
 
-clearAll()
+<p>{"LongAdder distributes counter updates to reduce contention in appropriate statistical workloads. Its sum is not an atomic snapshot during updates."}</p>
 
-remove()
+</details>
 
-interrupt()
+<h4>{"21. Which explicit-lock method supports a timed acquisition attempt?"}</h4>
 
-shutdown()
+<ul><li>{"sleep()"}</li><li>{"tryLock(time, unit)"}</li><li>{"join()"}</li><li>{"notifyAll()"}</li></ul>
 
-31. Which ExecutorService method returns a Future?
+<details className="answer-reveal">
 
-execute()
+<summary>Check answer</summary>
 
-submit()
+<p><strong>{"tryLock(time, unit)"}</strong></p>
 
-shutdown()
+<p>{"ReentrantLock.tryLock with a time and unit attempts to gain the lock within the requested waiting limit, subject to its interruption and acquisition contract."}</p>
 
-isTerminated()
+</details>
 
-32. Does shutdown() immediately interrupt every active worker task?
+<h4>{"22. Where should an acquired ReentrantLock normally be released?"}</h4>
 
-Yes
+<ul><li>{"In the constructor"}</li><li>{"In finally"}</li><li>{"Before acquisition"}</li><li>{"Only when the program exits"}</li></ul>
 
-No
+<details className="answer-reveal">
 
-Only on fixed pools
+<summary>Check answer</summary>
 
-Only after rejection
+<p><strong>{"In finally"}</strong></p>
 
-33. Which standard executor factory uses an unbounded work queue with a fixed number of workers?
+<p>{"Release an acquired explicit lock in a finally block so normal and exceptional completion both attempt the matching unlock."}</p>
 
-newFixedThreadPool()
+</details>
 
-newVirtualThreadPerTaskExecutor()
+<h4>{"23. Which class declares wait(), notify() and notifyAll()?"}</h4>
 
-newCachedThreadPool()
+<ul><li>{"Thread"}</li><li>{"Runnable"}</li><li>{"Object"}</li><li>{"ExecutorService"}</li></ul>
 
-Neither
+<details className="answer-reveal">
 
-34. Which rejection policy normally throws RejectedExecutionException? DiscardPolicy
+<summary>Check answer</summary>
 
-CallerRunsPolicy
+<p><strong>{"Object"}</strong></p>
 
-AbortPolicy
+<p>{"Object declares these methods because every object may serve as an intrinsic monitor with an associated wait set."}</p>
 
-DiscardOldestPolicy
+</details>
 
-35. Which functional interface can return a task result and declare checked exceptions?
+<h4>{"24. What does wait() release while waiting?"}</h4>
 
-Runnable
+<ul><li>{"Every lock held by the thread"}</li><li>{"Only the target object's intrinsic monitor"}</li><li>{"No locks"}</li><li>{"All JVM resources"}</li></ul>
 
-Consumer
+<details className="answer-reveal">
 
-Callable
+<summary>Check answer</summary>
 
-Predicate
+<p><strong>{"Only the target object's intrinsic monitor"}</strong></p>
 
-36. Which exception normally wraps a failed computation retrieved with Future.get()?
+<p>{"Object.wait releases the monitor of that object and later reacquires it before returning. Other monitors the thread owns remain held."}</p>
 
-IllegalMonitorStateException
+</details>
 
-ExecutionException
+<h4>{"25. Why should a monitor wait use a while-loop?"}</h4>
 
-ClassCastException
+<ul><li>{"To force repeated thread creation"}</li><li>{"To recheck the required condition after waking"}</li><li>{"To avoid compilation"}</li><li>{"To increase CPU usage"}</li></ul>
 
-ArrayIndexOutOfBoundsException
+<details className="answer-reveal">
 
-37. Which CompletableFuture method flattens a dependent asynchronous stage?
+<summary>Check answer</summary>
 
-thenRun()
+<p><strong>{"To recheck the required condition after waking"}</strong></p>
 
-thenCompose()
+<p>{"The condition can change before reacquisition, and wakeups may be spurious. Repeating the predicate check avoids proceeding on a false assumption."}</p>
 
-isDone()
+</details>
 
-completeOnTimeout()
+<h4>{"26. Which BlockingQueue method waits for an element?"}</h4>
 
-38. Which method combines successful results from two completion stages?
+<ul><li>{"peek()"}</li><li>{"take()"}</li><li>{"contains()"}</li><li>{"size()"}</li></ul>
 
-thenCombine()
+<details className="answer-reveal">
 
-thenRun()
+<summary>Check answer</summary>
 
-cancel() isCancelled()
+<p><strong>{"take()"}</strong></p>
 
-39. Which CompletableFuture method provides exceptional recovery?
+<p>{"BlockingQueue.take waits for an available element when necessary and removes the head under the queue's contract."}</p>
 
-isDone()
+</details>
 
-thenAccept()
+<h4>{"27. Which class controls concurrent access through permits?"}</h4>
 
-exceptionally()
+<ul><li>{"Semaphore"}</li><li>{"Future"}</li><li>{"ArrayList"}</li><li>{"ThreadLocal"}</li></ul>
 
-getNumberOfDependents()
+<details className="answer-reveal">
 
-40. Which executor is associated with work stealing?
+<summary>Check answer</summary>
 
-ForkJoinPool
+<p><strong>{"Semaphore"}</strong></p>
 
-ThreadLocal
+<p>{"Semaphore controls access through a count of permits. Obtaining or releasing permits expresses concurrency limits for a finite resource."}</p>
 
-Semaphore
+</details>
 
-AtomicInteger
+<h4>{"28. Which synchronization utility is one-shot?"}</h4>
 
-41. Which Fork/Join task type returns a result?
+<ul><li>{"Semaphore"}</li><li>{"CyclicBarrier"}</li><li>{"CountDownLatch"}</li><li>{"ReentrantLock"}</li></ul>
 
-RecursiveAction
+<details className="answer-reveal">
 
-RecursiveTask
+<summary>Check answer</summary>
 
-Runnable only
+<p><strong>{"CountDownLatch"}</strong></p>
 
-Thread.State
+<p>{"CountDownLatch opens when the count reaches zero and is not resettable for another cycle under its API contract."}</p>
 
-42. Which ConcurrentHashMap operation can atomically combine a mapping's value with another value?
+</details>
 
-A separate get followed by put
+<h4>{"29. Which synchronization utility coordinates reusable phase boundaries?"}</h4>
 
-merge()
+<ul><li>{"CyclicBarrier"}</li><li>{"AtomicBoolean"}</li><li>{"FutureTask"}</li><li>{"StringBuilder"}</li></ul>
 
-toString()
+<details className="answer-reveal">
 
-size() followed by put
+<summary>Check answer</summary>
 
-43. Does a singleton Spring service automatically become thread-safe?
+<p><strong>{"CyclicBarrier"}</strong></p>
 
-Yes
+<p>{"CyclicBarrier coordinates participants at a common reusable meeting point across phases of an algorithm."}</p>
 
-No
+</details>
 
-Only if it has two methods Only if it uses constructors
+<h4>{"30. Which method clears the current thread's ThreadLocal association?"}</h4>
 
-44. Which Java version permanently introduced virtual threads?
+<ul><li>{"clearAll()"}</li><li>{"remove()"}</li><li>{"interrupt()"}</li><li>{"shutdown()"}</li></ul>
 
-Java 8
+<details className="answer-reveal">
 
-Java 11
+<summary>Check answer</summary>
 
-Java 17
+<p><strong>{"remove()"}</strong></p>
 
-Java 21
+<p>{"ThreadLocal.remove clears the association for the current thread. This is especially useful before reusing worker threads for unrelated requests."}</p>
 
-45. Are virtual threads normally intended to be pooled like platform threads?
+</details>
 
-Yes
+<h4>{"31. Which ExecutorService method returns a Future?"}</h4>
 
-No
+<ul><li>{"execute()"}</li><li>{"submit()"}</li><li>{"shutdown()"}</li><li>{"isTerminated()"}</li></ul>
 
-Only for every database
+<details className="answer-reveal">
 
-Only for numerical calculations
+<summary>Check answer</summary>
 
-Submit assessment
+<p><strong>{"submit()"}</strong></p>
 
+<p>{"ExecutorService.submit returns a Future representing accepted task completion, allowing the caller to obtain a result or inspect failure."}</p>
+
+</details>
+
+<h4>{"32. Does shutdown() immediately interrupt every active worker task?"}</h4>
+
+<ul><li>{"Yes"}</li><li>{"No"}</li><li>{"Only on fixed pools"}</li><li>{"Only after rejection"}</li></ul>
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+<p><strong>{"No"}</strong></p>
+
+<p>{"Orderly shutdown stops accepting new tasks and permits previously accepted tasks to complete; shutdownNow instead attempts interruption and prevents some pending work."}</p>
+
+</details>
+
+<h4>{"33. Which standard executor factory uses an unbounded work queue with a fixed number of workers?"}</h4>
+
+<ul><li>{"newFixedThreadPool()"}</li><li>{"newVirtualThreadPerTaskExecutor()"}</li><li>{"newCachedThreadPool()"}</li><li>{"Neither"}</li></ul>
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+<p><strong>{"newFixedThreadPool()"}</strong></p>
+
+<p>{"Executors.newFixedThreadPool uses a fixed number of worker threads and an unbounded work queue in the standard implementation."}</p>
+
+</details>
+
+<h4>{"34. Which rejection policy normally throws RejectedExecutionException?"}</h4>
+
+<ul><li>{"DiscardPolicy"}</li><li>{"CallerRunsPolicy"}</li><li>{"AbortPolicy"}</li><li>{"DiscardOldestPolicy"}</li></ul>
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+<p><strong>{"AbortPolicy"}</strong></p>
+
+<p>{"AbortPolicy reports refused task submission by throwing RejectedExecutionException, making overload rejection visible to the submitter."}</p>
+
+</details>
+
+<h4>{"35. Which functional interface can return a task result and declare checked exceptions?"}</h4>
+
+<ul><li>{"Runnable"}</li><li>{"Consumer"}</li><li>{"Callable"}</li><li>{"Predicate"}</li></ul>
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+<p><strong>{"Callable"}</strong></p>
+
+<p>{"Callable.call can return a typed value and declare checked exceptions, making it suitable for computations submitted for later results."}</p>
+
+</details>
+
+<h4>{"36. Which exception normally wraps a failed computation retrieved with Future.get()?"}</h4>
+
+<ul><li>{"IllegalMonitorStateException"}</li><li>{"ExecutionException"}</li><li>{"ClassCastException"}</li><li>{"ArrayIndexOutOfBoundsException"}</li></ul>
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+<p><strong>{"ExecutionException"}</strong></p>
+
+<p>{"Future.get wraps a failed task computation in ExecutionException, whose cause identifies the underlying failure."}</p>
+
+</details>
+
+<h4>{"37. Which CompletableFuture method flattens a dependent asynchronous stage?"}</h4>
+
+<ul><li>{"thenRun()"}</li><li>{"thenCompose()"}</li><li>{"isDone()"}</li><li>{"completeOnTimeout()"}</li></ul>
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+<p><strong>{"thenCompose()"}</strong></p>
+
+<p>{"thenCompose accepts a function that returns a completion stage and derives a new stage from its eventual outcome rather than leaving nested futures."}</p>
+
+</details>
+
+<h4>{"38. Which method combines successful results from two completion stages?"}</h4>
+
+<ul><li>{"thenCombine()"}</li><li>{"thenRun()"}</li><li>{"cancel()"}</li><li>{"isCancelled()"}</li></ul>
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+<p><strong>{"thenCombine()"}</strong></p>
+
+<p>{"thenCombine applies a supplied combining function once both input stages complete normally."}</p>
+
+</details>
+
+<h4>{"39. Which CompletableFuture method provides exceptional recovery?"}</h4>
+
+<ul><li>{"isDone()"}</li><li>{"thenAccept()"}</li><li>{"exceptionally()"}</li><li>{"getNumberOfDependents()"}</li></ul>
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+<p><strong>{"exceptionally()"}</strong></p>
+
+<p>{"exceptionally can supply a recovery value when the preceding stage completes exceptionally, yielding the derived stage's outcome."}</p>
+
+</details>
+
+<h4>{"40. Which executor is associated with work stealing?"}</h4>
+
+<ul><li>{"ForkJoinPool"}</li><li>{"ThreadLocal"}</li><li>{"Semaphore"}</li><li>{"AtomicInteger"}</li></ul>
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+<p><strong>{"ForkJoinPool"}</strong></p>
+
+<p>{"ForkJoinPool supports tasks processed through multiple workers and work stealing, especially for recursive decomposition."}</p>
+
+</details>
+
+<h4>{"41. Which Fork/Join task type returns a result?"}</h4>
+
+<ul><li>{"RecursiveAction"}</li><li>{"RecursiveTask"}</li><li>{"Runnable only"}</li><li>{"Thread.State"}</li></ul>
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+<p><strong>{"RecursiveTask"}</strong></p>
+
+<p>{"RecursiveTask<V> implements a compute operation returning a value; RecursiveAction is the corresponding no-result task form."}</p>
+
+</details>
+
+<h4>{"42. Which ConcurrentHashMap operation can atomically combine a mapping's value with another value?"}</h4>
+
+<ul><li>{"A separate get followed by put"}</li><li>{"merge()"}</li><li>{"toString()"}</li><li>{"size() followed by put"}</li></ul>
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+<p><strong>{"merge()"}</strong></p>
+
+<p>{"ConcurrentHashMap.merge performs the applicable combined update for a mapping according to its atomic per-key contract."}</p>
+
+</details>
+
+<h4>{"43. Does a singleton Spring service automatically become thread-safe?"}</h4>
+
+<ul><li>{"Yes"}</li><li>{"No"}</li><li>{"Only if it has two methods"}</li><li>{"Only if it uses constructors"}</li></ul>
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+<p><strong>{"No"}</strong></p>
+
+<p>{"A singleton service can be called by multiple request threads. Shared mutable fields still need ownership or appropriate coordination, unless the service avoids such shared state."}</p>
+
+</details>
+
+<h4>{"44. Which Java version permanently introduced virtual threads?"}</h4>
+
+<ul><li>{"Java 8"}</li><li>{"Java 11"}</li><li>{"Java 17"}</li><li>{"Java 21"}</li></ul>
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+<p><strong>{"Java 21"}</strong></p>
+
+<p>{"Virtual threads were finalized in Java 21 after earlier previews. They improve scalability particularly for workloads with many waiting tasks."}</p>
+
+</details>
+
+<h4>{"45. Are virtual threads normally intended to be pooled like platform threads?"}</h4>
+
+<ul><li>{"Yes"}</li><li>{"No"}</li><li>{"Only for every database"}</li><li>{"Only for numerical calculations"}</li></ul>
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+<p><strong>{"No"}</strong></p>
+
+<p>{"Virtual threads are designed for per-task creation and do not need pooling merely to reduce thread creation overhead. Constrain actual scarce resources separately."}</p>
+
+</details>
+
+</details>
 
 ### Understand the why and how
 
 For each concurrency prediction, identify actions that must happen in a given order and actions that may interleave. Give one valid execution trace and consider whether another trace changes the result.
 
 Explain when joining a thread, acquiring a lock or reading a volatile signal establishes a required ordering. Avoid assuming that a scheduling delay enforces correctness.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Program order constrains actions within one thread, while Java synchronization relationships constrain specified actions across threads. Joining a worker or using suitable monitor or volatile coordination can establish happens-before. A sleep delay does not establish the same guarantee.
+
+</details>

@@ -57,22 +57,20 @@ Invalid elements may still produce exceptions with either insertion method.
 Complete runnable example
 
 ```java
-
- import java.util.*;
- public class QueueDemo {
- public static void main(String[] args) {
- Queue<String> orders = new ArrayDeque<>();
- orders.offer("Order A");
- orders.offer("Order B");
- orders.offer("Order C");
- System.out.println(orders.peek());
- System.out.println(orders.poll());
- System.out.println(orders.poll());
- System.out.println(orders.poll());
- System.out.println(orders.poll());
- }
- }
-
+import java.util.*;
+public class QueueDemo {
+    public static void main(String[] args) {
+        Queue<String> orders = new ArrayDeque<>();
+        orders.offer("Order A");
+        orders.offer("Order B");
+        orders.offer("Order C");
+        System.out.println(orders.peek());
+        System.out.println(orders.poll());
+        System.out.println(orders.poll());
+        System.out.println(orders.poll());
+        System.out.println(orders.poll());
+    }
+}
 ```
 
 **Output:**
@@ -89,3 +87,10 @@ Ordinary queues are used in request processing, producer-consumer systems, bread
 A Queue describes processing elements according to a queue policy. Common queues typically prioritize insertion order, while a PriorityQueue uses priority. Offering adds an element, polling removes the head, and peeking examines it.
 
 Enqueue two print jobs and poll the first in a FIFO queue. Trace the element that leaves and the new head. Explain how poll's empty-queue result differs from remove's failure behavior.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+In an ordinary FIFO queue, the first submitted job is removed first and the second becomes the head. Poll usually reports the absent head with null on an empty queue, whereas remove reports failure by throwing an exception.
+
+</details>

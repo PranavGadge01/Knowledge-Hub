@@ -166,3 +166,10 @@ Important: Compact Strings do not change the public String API. Methods such as
 String objects present a sequence of UTF-16 code units through their API. A particular JVM library may store the sequence compactly. In modern HotSpot's String implementation, text that fits Latin-1 can use a compact byte representation, while the public API still acts as UTF-16.
 
 A string literal may reuse an interned string. `new String("Java")` explicitly creates an instance. Explain which behavior is guaranteed and which depends on implementation details.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Literals of equal constant text have interned identity as specified. An explicit new String expression constructs an instance. Compact-string byte storage is an implementation technique, while the String API's UTF-16-based indexing is the public contract.
+
+</details>

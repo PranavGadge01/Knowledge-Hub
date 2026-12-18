@@ -45,3 +45,10 @@ Persistence means that data can remain available after the current program execu
 A Java object is state in the running process. A database row is state managed by a separate persistence service. A driver and database protocol connect a Java application to that service.
 
 Creating a Student with new only creates the object. Inserting its field values and committing through a database connection creates durable database state under the database's guarantees. Explain why restarting the Java process removes its heap while committed rows can remain.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+`new Student()` creates state in Java memory. An insert sends a request to the database and commit establishes the durable database transaction under its guarantees. Restarting Java loses that process's in-memory state; the database can still serve the committed row.
+
+</details>

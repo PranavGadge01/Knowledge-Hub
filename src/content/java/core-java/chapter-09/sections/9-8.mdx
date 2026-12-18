@@ -97,3 +97,10 @@ A fair ReentrantLock can help reduce some lock-acquisition starvation patterns, 
 A deadlock is a situation where progress stops because participants wait on dependencies that cannot resolve, often a lock cycle. Livelock involves continued actions with little useful progress. Starvation occurs when a participant repeatedly fails to obtain needed execution or resources.
 
 If A holds lock X and needs Y while B holds Y and needs X, neither can release through its normal path. Explain how choosing a consistent lock order prevents that cycle.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+A cycle exists because A owns X and waits for Y while B owns Y and waits for X. Requiring both threads to acquire X before Y prevents that acquisition-order cycle. Other independent progress issues still need separate consideration.
+
+</details>

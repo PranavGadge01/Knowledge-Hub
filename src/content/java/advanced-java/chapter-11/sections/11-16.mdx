@@ -64,3 +64,10 @@ This chapter preserves the original experiment and doubt. Chapter 12 provides fu
 Forward transfers handling within the same request and response exchange to another resource, subject to commitment rules. Include lets another resource contribute output within the caller's response. The container carries out the dispatch and preserves request information according to the API.
 
 A controller can store a student as a request attribute and forward to a view. The view reads the same request context and contributes the body. Explain what happens to response ownership and why the browser need not send another request.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The container forwards the same request context to the selected resource, subject to response commitment. Request attributes can be available there. The included or forwarded response contributes to the existing exchange, so a new browser request is unnecessary for this dispatch.
+
+</details>

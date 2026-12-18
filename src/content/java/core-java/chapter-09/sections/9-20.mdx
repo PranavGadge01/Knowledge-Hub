@@ -78,3 +78,10 @@ Parallel streams from Chapter 8 commonly use Fork/Join machinery internally. [Fo
 Fork/Join supports recursive decomposition of a task into smaller tasks that can be processed by a pool. Workers can steal available tasks from other workers when appropriate. The original computation combines results from subtasks.
 
 Split a large numeric sum into two independent halves and join their partial sums. Explain why a threshold should avoid creating more tasks than the work justifies.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+A sum can be split into independent partial sums then combined after subtasks complete. For very small ranges, scheduling more tasks may cost more than sequential computation. A threshold limits unnecessary splitting.
+
+</details>

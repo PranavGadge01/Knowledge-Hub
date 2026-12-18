@@ -52,3 +52,10 @@ The arrows describe responsibilities, not a separate network hop for every box. 
 Object-relational mapping addresses the gap between Java object state, references and relational rows. JDBC provides low-level operations for reading and writing tables, but application code commonly repeats parameter binding and result mapping. ORM can manage much of that work through mapping metadata and a persistence context.
 
 A student query returns row values. With JDBC the mapper constructs or fills Student directly. With Hibernate the ORM uses the entity mapping and session to manage the corresponding objects. Explain where the database data becomes Java state.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The database returns rows through JDBC. The manual JDBC approach maps columns into application objects explicitly. Hibernate uses entity mapping metadata and its persistence context to perform and manage that mapping. Both approaches still communicate with the relational database.
+
+</details>

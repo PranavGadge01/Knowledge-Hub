@@ -1,6 +1,4 @@
-HIGH-PRIORITY CONCURRENCY CONCEPT Creating multiple threads is relatively easy.
-
-The real difficulty begins when those threads access the same data that can change (shared mutable state).
+Suppose two threads both try to increment the same counter. Each thread can execute valid Java code, yet one update can be lost because of their timing. This is the central challenge of coordinating shared mutable state, data that multiple threads can access and change.
 
 #### 9.6.1 The shared memory model
 
@@ -119,3 +117,10 @@ The balance check and subtraction together form one logical operation. Because t
 A race condition occurs when an outcome depends on the relative timing of concurrent actions. A critical section accesses shared state whose invariant requires coordinated execution.
 
 `count++` conceptually reads, computes, then writes. Two threads can both read 0 and both write 1, losing an increment. Explain which three actions must be coordinated to produce two increments reliably.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Both threads read zero before either writes, compute one separately, then store one. The completed updates leave count equal to 1, although both increments were requested. Coordinate the entire read-modify-write action to ensure a result of 2.
+
+</details>

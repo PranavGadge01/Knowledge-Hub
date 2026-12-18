@@ -1,8 +1,10 @@
 The objective of these assignments is not just to create threads, but also to deliberately reproduce concurrency problems and repair them.
 
-Chapter 9 practical lab tracker 0/51
+### Practice and track your progress
 
-Level 1 — Thread fundamentals 0/8
+[Open the interactive assignment tracker](/library/java/core-java/multithreading-and-concurrency?mode=practice#assignments). It records your completion of the 51 exercises as you work through the levels below.
+
+### Level 1 — Thread fundamentals (8 assignments)
 
 Create threads using Thread
 
@@ -34,7 +36,7 @@ Daemon experiment
 
 Compare ordinary application termination with daemon and non-daemon workers.
 
-Level 2 — Shared state and synchronization 0/8
+### Level 2 — Shared state and synchronization (8 assignments)
 
 Unsafe shared counter
 
@@ -68,7 +70,9 @@ Volatile publication
 
 Publish initialized data through a volatile readiness flag.
 
-Level 3 — Coordination and progress problems 0/10 Deadlock demonstration
+### Level 3 — Coordination and progress problems (10 assignments)
+
+Deadlock demonstration
 
 Create an intentional lock-ordering cycle in an isolated process with an external timeout.
 
@@ -112,7 +116,7 @@ ThreadLocal cleanup
 
 ```
 
-Level 4 — Executors and asynchronous results 0/11
+### Level 4 — Executors and asynchronous results (11 assignments)
 
 Fixed worker pool
 
@@ -156,7 +160,7 @@ Fork/Join sum
 
 Implement RecursiveTask with a configurable splitting threshold.
 
-Level 5 — Professional backend design 0/8
+### Level 5 — Professional backend design (8 assignments)
 
 Concurrent frequency map
 
@@ -188,7 +192,7 @@ Java 21 virtual threads
 
 Compare platform-thread and virtual-thread execution on a controlled I/O-like workload.
 
-Level 6 — Integrated projects 0/6
+### Level 6 — Integrated projects (6 assignments)
 
 Print manager extension
 
@@ -353,3 +357,10 @@ Java 17-compatible examples were compiled using javac --release 17 . 03/12/2026,
 Define the invariants before implementing a concurrent assignment, such as one completion per job and a bounded queue. Test the normal case, simultaneous operations, empty or full states and interruption or shutdown.
 
 Explain which task owns each mutable value and where the coordination boundary is. A correct result under one execution order must be supported by the design's guarantees.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Define which jobs may be present and completed, the capacity bound, and allowed state transitions. Choose operations that maintain those rules for possible interleavings. Test shutdown and interruption so active work and resource ownership have an agreed outcome.
+
+</details>

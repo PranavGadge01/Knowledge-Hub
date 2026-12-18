@@ -4,368 +4,368 @@ export const interview = [
   {
     "id": "java-core-8-interview-01-what-major-programming-features-did-java-8-introduce",
     "question": "What major programming features did Java 8 introduce?",
-    "answer": "Java 8 standardized lambdas, functional interfaces, streams and java.time; later syntax and APIs require their own release targets.",
-    "sectionAnchor": "section-8-1"
+    "answer": "Java 8 introduced lambda expressions, method references, default and static interface methods, and major library features including Stream, Optional, the java.time API and CompletableFuture.",
+    "sectionAnchor": "section-8-18"
   },
   {
     "id": "java-core-8-interview-02-what-is-functional-programming",
     "question": "What is functional programming?",
-    "answer": "Functional programming emphasizes functions as values, transformation pipelines, and avoiding shared mutable state where practical.",
+    "answer": "Functional programming expresses computations through functions and composition, emphasizing predictable transformations. Java supports this style alongside object-oriented and imperative code.",
     "sectionAnchor": "section-8-1"
   },
   {
     "id": "java-core-8-interview-03-is-java-a-purely-functional-language",
     "question": "Is Java a purely functional language?",
-    "answer": "No. Java supports functional techniques, but also permits mutation, side effects, classes and imperative control flow.",
+    "answer": "No. Java permits mutable state, object-oriented design and imperative control flow. Lambdas and stream transformations provide functional-style capabilities within that multiparadigm language.",
     "sectionAnchor": "section-8-1"
   },
   {
     "id": "java-core-8-interview-04-what-is-a-lambda-expression",
     "question": "What is a lambda expression?",
-    "answer": "A lambda is a target-typed implementation of a functional interface, which has one abstract method.",
+    "answer": "A lambda expression supplies behavior compatible with a target functional interface. Its parameters and result correspond to the interface's single abstract operation, and its body executes when the behavior is invoked.",
     "sectionAnchor": "section-8-2"
   },
   {
     "id": "java-core-8-interview-05-what-is-a-functional-interface",
     "question": "What is a functional interface?",
-    "answer": "A lambda is a target-typed implementation of a functional interface, which has one abstract method.",
-    "sectionAnchor": "section-8-1"
+    "answer": "A functional interface has one abstract method contract under the language's counting rules. A lambda or compatible method reference can supply an implementation of that contract.",
+    "sectionAnchor": "section-8-3"
   },
   {
     "id": "java-core-8-interview-06-is-functionalinterface-mandatory",
     "question": "Is @FunctionalInterface mandatory?",
-    "answer": "No. It is optional; the annotation asks the compiler to verify that the interface has one abstract method.",
-    "sectionAnchor": "section-8-1"
+    "answer": "No. The annotation is optional, but javac verifies that an annotated declaration satisfies the functional-interface rules. It communicates the designer's intention and catches accidental changes.",
+    "sectionAnchor": "section-8-3"
   },
   {
     "id": "java-core-8-interview-07-can-a-functional-interface-contain-default-and-static-methods",
     "question": "Can a functional interface contain default and static methods?",
-    "answer": "A lambda is a target-typed implementation of a functional interface, which has one abstract method.",
-    "sectionAnchor": "section-8-1"
+    "answer": "Yes. Default methods already provide implementation, and static methods are class-level interface operations. They do not add abstract instance-operation requirements.",
+    "sectionAnchor": "section-8-3"
   },
   {
     "id": "java-core-8-interview-08-what-is-an-effectively-final-variable",
     "question": "What is an effectively final variable?",
-    "answer": "var is compile-time local-variable type inference, not dynamic typing; it needs an initializer and cannot declare fields.",
-    "sectionAnchor": "section-8-19"
+    "answer": "A local variable or parameter is effectively final if its value is not reassigned after its initial assignment under Java's rules. Lambdas can capture such variables without an explicit final declaration.",
+    "sectionAnchor": "section-8-2"
   },
   {
     "id": "java-core-8-interview-09-can-a-lambda-modify-an-instance-field",
     "question": "Can a lambda modify an instance field?",
-    "answer": "A lambda is a target-typed implementation of a functional interface, which has one abstract method.",
+    "answer": "Yes. A lambda can mutate accessible instance fields and objects it references. The restriction on capturing reassigned locals concerns local variable capture, not a universal ban on side effects.",
     "sectionAnchor": "section-8-2"
   },
   {
     "id": "java-core-8-interview-10-does-every-lambda-create-an-anonymous-class",
     "question": "Does every lambda create an anonymous class?",
-    "answer": "A lambda is a target-typed implementation of a functional interface, which has one abstract method.",
+    "answer": "No. The implementation of lambdas is deliberately flexible. OpenJDK commonly uses invokedynamic-based mechanisms and can reuse lambda instances. A lambda does not create an anonymous class by language definition.",
     "sectionAnchor": "section-8-2"
   },
   {
     "id": "java-core-8-interview-11-what-does-this-refer-to-inside-a-lambda",
     "question": "What does this refer to inside a lambda?",
-    "answer": "A lambda is a target-typed implementation of a functional interface, which has one abstract method.",
+    "answer": "Inside a lambda, this has the meaning it has in the enclosing context. Unlike an anonymous class, a lambda does not introduce its own instance receiver for the this expression.",
     "sectionAnchor": "section-8-2"
   },
   {
     "id": "java-core-8-interview-12-what-is-the-difference-between-predicate-and-function",
     "question": "What is the difference between Predicate and Function?",
-    "answer": "Predicate<T> tests a value and can be composed with and, or and negate.",
+    "answer": "Predicate<T> receives a value and returns boolean, often for testing inclusion. Function<T,R> receives a value and returns a value of the result type R, often for transformation.",
     "sectionAnchor": "section-8-4"
   },
   {
     "id": "java-core-8-interview-13-what-is-a-consumer",
     "question": "What is a Consumer?",
-    "answer": "Consumer<T> accepts a T and returns no result through accept(T); it models an action or side effect.",
-    "sectionAnchor": "section-8-1"
+    "answer": "Consumer<T> represents an operation that receives a T and returns void. It can use the supplied value to perform an action, such as displaying or storing information.",
+    "sectionAnchor": "section-8-4"
   },
   {
     "id": "java-core-8-interview-14-what-is-a-supplier",
     "question": "What is a Supplier?",
-    "answer": "Optional.orElse evaluates its argument eagerly; orElseGet invokes its Supplier only when the Optional is empty.",
-    "sectionAnchor": "section-8-1"
+    "answer": "Supplier<T> represents behavior that supplies a T result when get is called, without accepting an argument. It is useful for lazy value creation or fallback computation.",
+    "sectionAnchor": "section-8-4"
   },
   {
     "id": "java-core-8-interview-15-what-is-a-bifunction",
     "question": "What is a BiFunction?",
-    "answer": "BiFunction<T,U,R> takes two arguments of types T and U and returns a result R through apply(T,U).",
+    "answer": "BiFunction<T,U,R> accepts two arguments with types T and U and produces R through apply. For example, two numeric values can be combined into a single result.",
     "sectionAnchor": "section-8-4"
   },
   {
     "id": "java-core-8-interview-16-how-do-compose-and-andthen-differ",
     "question": "How do compose() and andThen() differ?",
-    "answer": "Function.andThen applies the first function and then the second; compose applies the argument function first.",
-    "sectionAnchor": "section-8-1"
+    "answer": "For functions f and g, f.compose(g) applies g first and then f. f.andThen(g) applies f first and then g, when the types are compatible.",
+    "sectionAnchor": "section-8-4"
   },
   {
     "id": "java-core-8-interview-17-what-are-the-four-method-reference-categories",
     "question": "What are the four method-reference categories?",
-    "answer": "The four forms are static method, bound instance method, unbound instance method, and constructor references.",
+    "answer": "The four commonly taught forms are references to static methods, bound instance methods of a particular object, unbound instance methods of a type, and constructors.",
     "sectionAnchor": "section-8-5"
   },
   {
     "id": "java-core-8-interview-18-what-is-the-purpose-of-interface-default-methods",
     "question": "What is the purpose of interface default methods?",
-    "answer": "A default method provides an inherited instance implementation so an interface can evolve while existing implementors remain source-compatible.",
-    "sectionAnchor": "section-8-3"
+    "answer": "A default method lets an interface introduce or supply reusable instance behavior while implementations can inherit or override it. It helped evolve existing API contracts without requiring every implementation to supply a new method body.",
+    "sectionAnchor": "section-8-6"
   },
   {
     "id": "java-core-8-interview-19-can-two-interfaces-have-conflicting-default-methods",
     "question": "Can two interfaces have conflicting default methods?",
-    "answer": "Yes. A class must resolve unrelated conflicting defaults by overriding the method and may explicitly call InterfaceName.super.method().",
-    "sectionAnchor": "section-8-3"
+    "answer": "Yes. If a class inherits incompatible unrelated default methods with the same signature, it must resolve the conflict with an appropriate override, subject to the language's inheritance rules.",
+    "sectionAnchor": "section-8-6"
   },
   {
     "id": "java-core-8-interview-20-are-interface-static-methods-inherited",
     "question": "Are interface static methods inherited?",
-    "answer": "No. Interface static methods belong to the interface and are called with the interface name.",
-    "sectionAnchor": "section-8-3"
+    "answer": "No. Static interface methods belong to their declaring interface and are called through its name. Implementing classes and subinterfaces do not inherit them as ordinary methods.",
+    "sectionAnchor": "section-8-6"
   },
   {
     "id": "java-core-8-interview-21-what-is-the-difference-between-a-collection-and-a-stream",
     "question": "What is the difference between a collection and a stream?",
-    "answer": "Collectors.groupingBy creates key-based groups; partitioningBy creates true and false groups for a predicate.",
+    "answer": "A collection holds elements and supplies operations on that data structure. A stream describes a generally single-use sequence-processing pipeline, whose elements can come from collections, generators or other sources.",
     "sectionAnchor": "section-8-7"
   },
   {
     "id": "java-core-8-interview-22-what-are-the-three-components-of-a-stream-pipeline",
     "question": "What are the three components of a stream pipeline?",
-    "answer": "A pipeline has a source, zero or more intermediate operations, and a terminal operation.",
+    "answer": "A stream pipeline has a source, zero or more intermediate operations, and a terminal operation. Intermediate stages define transformations, while the terminal operation requests an outcome.",
     "sectionAnchor": "section-8-7"
   },
   {
     "id": "java-core-8-interview-23-what-is-lazy-evaluation",
     "question": "What is lazy evaluation?",
-    "answer": "Intermediate stream operations are lazy; a terminal operation initiates traversal, and a stream cannot be reused after consumption.",
-    "sectionAnchor": "section-8-1"
+    "answer": "Intermediate operations normally build a processing plan without immediately traversing the source. A terminal operation triggers the required processing, and short-circuiting or optimization can reduce work.",
+    "sectionAnchor": "section-8-8"
   },
   {
     "id": "java-core-8-interview-24-can-a-stream-be-reused-after-a-terminal-operation",
     "question": "Can a stream be reused after a terminal operation?",
-    "answer": "Intermediate stream operations are lazy; a terminal operation initiates traversal, and a stream cannot be reused after consumption.",
-    "sectionAnchor": "section-8-7"
+    "answer": "No. A stream is intended for one traversal. Reusing it after a terminal operation is invalid and may throw IllegalStateException if reuse is detected. Obtain a new stream from the source for another traversal.",
+    "sectionAnchor": "section-8-14"
   },
   {
     "id": "java-core-8-interview-25-what-is-the-difference-between-filter-and-map",
     "question": "What is the difference between filter() and map()?",
-    "answer": "filter keeps or discards each input using a predicate; map transforms each input into one output value.",
-    "sectionAnchor": "section-8-1"
+    "answer": "filter keeps elements based on a predicate. map transforms each processed element using a function, potentially producing a different element type.",
+    "sectionAnchor": "section-8-9"
   },
   {
     "id": "java-core-8-interview-26-what-is-the-difference-between-map-and-flatmap",
     "question": "What is the difference between map() and flatMap()?",
-    "answer": "map transforms one input to one result; flatMap maps each input to a stream and flattens those streams.",
-    "sectionAnchor": "section-8-1"
+    "answer": "map produces one transformed element for each processed input. flatMap maps each input to a stream of zero or more elements and flattens those streams into one sequence.",
+    "sectionAnchor": "section-8-9"
   },
   {
     "id": "java-core-8-interview-27-what-is-a-stateful-intermediate-operation",
     "question": "What is a stateful intermediate operation?",
-    "answer": "A stateful operation may need to retain or inspect multiple elements (for example sorted or distinct), unlike a per-element stateless map or filter.",
-    "sectionAnchor": "section-8-1"
+    "answer": "A stateful intermediate operation may need information from previously seen elements, such as distinct tracking membership or sorted collecting values needed for ordering.",
+    "sectionAnchor": "section-8-9"
   },
   {
     "id": "java-core-8-interview-28-what-is-short-circuiting",
     "question": "What is short-circuiting?",
-    "answer": "A short-circuit operation can finish without consuming the whole source once its result is determined, such as anyMatch or limit.",
-    "sectionAnchor": "section-8-1"
+    "answer": "Short-circuiting allows a pipeline operation to determine its result or produce its requested elements without traversing the entire available source, as with anyMatch or findFirst in suitable cases.",
+    "sectionAnchor": "section-8-10"
   },
   {
     "id": "java-core-8-interview-29-what-does-anymatch-return-for-an-empty-stream",
     "question": "What does anyMatch() return for an empty stream?",
-    "answer": "false. No element can satisfy the predicate.",
-    "sectionAnchor": "section-8-7"
+    "answer": "false. No element exists that can satisfy the supplied predicate, and the predicate is not evaluated for an empty stream.",
+    "sectionAnchor": "section-8-10"
   },
   {
     "id": "java-core-8-interview-30-what-does-allmatch-return-for-an-empty-stream",
     "question": "What does allMatch() return for an empty stream?",
-    "answer": "true. For an empty stream there is no counterexample, so allMatch is vacuously true.",
-    "sectionAnchor": "section-8-7"
+    "answer": "true. Every element of the empty set satisfies the condition vacuously because there are no counterexamples. The predicate is not evaluated.",
+    "sectionAnchor": "section-8-10"
   },
   {
     "id": "java-core-8-interview-31-what-is-the-difference-between-findfirst-and-findany",
     "question": "What is the difference between findFirst() and findAny()?",
-    "answer": "findFirst honors encounter order when one exists; findAny may return any element and can permit more freedom in parallel execution.",
-    "sectionAnchor": "section-8-1"
+    "answer": "findFirst respects encounter order when one exists, while findAny may select any element for flexibility, particularly in parallel streams. Both return an empty Optional for an empty stream.",
+    "sectionAnchor": "section-8-10"
   },
   {
     "id": "java-core-8-interview-32-what-is-reduction",
     "question": "What is reduction?",
-    "answer": "reduce combines values and should use an identity compatible with an associative accumulator.",
+    "answer": "Reduction combines stream elements into one result through a combining operation. Examples include summing numbers, finding a minimum or joining values under suitable reduction rules.",
     "sectionAnchor": "section-8-10"
   },
   {
     "id": "java-core-8-interview-33-why-must-parallel-reduction-operations-be-associative",
     "question": "Why must parallel reduction operations be associative?",
-    "answer": "reduce combines values and should use an identity compatible with an associative accumulator.",
-    "sectionAnchor": "section-8-10"
+    "answer": "Parallel execution can partition elements and combine partial results in different groupings. An associative operation ensures changing those groupings preserves the required result.",
+    "sectionAnchor": "section-8-13"
   },
   {
     "id": "java-core-8-interview-34-what-is-an-identity-in-reduction",
     "question": "What is an identity in reduction?",
-    "answer": "reduce combines values and should use an identity compatible with an associative accumulator.",
+    "answer": "An identity is a neutral value for the combining operation. For addition it is zero, since adding zero leaves the value unchanged. For multiplication it is one.",
     "sectionAnchor": "section-8-10"
   },
   {
     "id": "java-core-8-interview-35-what-is-the-difference-between-reduce-and-collect",
     "question": "What is the difference between reduce() and collect()?",
-    "answer": "reduce combines values and should use an identity compatible with an associative accumulator.",
-    "sectionAnchor": "section-8-1"
+    "answer": "reduce combines results using a reduction operation, commonly to produce a single value. collect supports mutable accumulation into a result container with supplier, accumulator and combiner behavior.",
+    "sectionAnchor": "section-8-11"
   },
   {
     "id": "java-core-8-interview-36-how-does-groupingby-differ-from-partitioningby",
     "question": "How does groupingBy() differ from partitioningBy()?",
-    "answer": "Collectors.groupingBy creates key-based groups; partitioningBy creates true and false groups for a predicate.",
-    "sectionAnchor": "section-8-1"
+    "answer": "groupingBy classifies elements under arbitrary keys. partitioningBy uses a boolean predicate and yields the true and false partitions, with downstream collection behavior as specified.",
+    "sectionAnchor": "section-8-11"
   },
   {
     "id": "java-core-8-interview-37-what-happens-when-collectors-tomap-encounters-duplicate-keys",
     "question": "What happens when Collectors.toMap() encounters duplicate keys?",
-    "answer": "Collectors.groupingBy creates key-based groups; partitioningBy creates true and false groups for a predicate.",
+    "answer": "The two-argument toMap collector throws IllegalStateException if multiple elements map to the same key. A suitable overloaded toMap can take a merge function to resolve duplicates.",
     "sectionAnchor": "section-8-11"
   },
   {
     "id": "java-core-8-interview-38-what-is-the-difference-between-stream-tolist-and-collectors-tolist",
     "question": "What is the difference between Stream.toList() and Collectors.toList()?",
-    "answer": "Collectors.groupingBy creates key-based groups; partitioningBy creates true and false groups for a predicate.",
-    "sectionAnchor": "section-8-7"
+    "answer": "Stream.toList returns an unmodifiable list under its API contract. Collectors.toList makes no guarantee about the returned list's concrete type or mutability, so use toCollection when a specific mutable type is required.",
+    "sectionAnchor": "section-8-11"
   },
   {
     "id": "java-core-8-interview-39-why-are-primitive-streams-useful",
     "question": "Why are primitive streams useful?",
-    "answer": "IntStream, LongStream and DoubleStream avoid wrapper boxing for primitive pipelines and add numeric operations such as sum and average.",
-    "sectionAnchor": "section-8-7"
+    "answer": "IntStream, LongStream and DoubleStream specialize primitive processing and numeric operations. They can avoid repeated boxing and unboxing and provide methods such as sum and average.",
+    "sectionAnchor": "section-8-12"
   },
   {
     "id": "java-core-8-interview-40-are-parallel-streams-always-faster",
     "question": "Are parallel streams always faster?",
-    "answer": "Parallel streams can add split/combine and contention costs; use them only after measuring a suitable workload.",
-    "sectionAnchor": "section-8-7"
+    "answer": "No. Splitting work, scheduling and combining results have costs. Data size, source characteristics, available processors, operation cost and contention determine whether parallel execution helps.",
+    "sectionAnchor": "section-8-13"
   },
   {
     "id": "java-core-8-interview-41-why-is-shared-arraylist-mutation-dangerous-inside-a-parallel-stream",
     "question": "Why is shared ArrayList mutation dangerous inside a parallel stream?",
-    "answer": "Parallel streams can add split/combine and contention costs; use them only after measuring a suitable workload.",
-    "sectionAnchor": "section-8-7"
+    "answer": "ArrayList does not synchronize ordinary shared mutations. Multiple parallel tasks adding elements can interleave and corrupt state or lose results. Use a suitable collector or genuinely coordinated data structure.",
+    "sectionAnchor": "section-8-13"
   },
   {
     "id": "java-core-8-interview-42-do-all-streams-need-to-be-explicitly-closed",
     "question": "Do all streams need to be explicitly closed?",
-    "answer": "No. Most collection streams do not own closeable resources. Close streams backed by I/O resources, preferably with try-with-resources.",
-    "sectionAnchor": "section-8-7"
+    "answer": "No. Collection-backed streams ordinarily do not own external resources needing closure. Resource-backed streams such as Files.lines should be closed, preferably using try-with-resources.",
+    "sectionAnchor": "section-8-14"
   },
   {
     "id": "java-core-8-interview-43-can-optional-contain-a-present-null-value",
     "question": "Can Optional contain a present null value?",
-    "answer": "Optional represents a possibly absent result and provides explicit mapping and fallback operations.",
+    "answer": "No. Optional represents either a present non-null value or emptiness. An Optional reference itself can be null if misused, but that violates the intended use of the API.",
     "sectionAnchor": "section-8-15"
   },
   {
     "id": "java-core-8-interview-44-what-is-the-difference-between-optional-of-and-ofnullable",
     "question": "What is the difference between Optional.of() and ofNullable()?",
-    "answer": "Optional represents a possibly absent result and provides explicit mapping and fallback operations.",
+    "answer": "Optional.of requires a non-null value and throws if it receives null. ofNullable returns Optional.empty for null and an Optional containing the value otherwise.",
     "sectionAnchor": "section-8-15"
   },
   {
     "id": "java-core-8-interview-45-what-is-the-difference-between-orelse-and-orelseget",
     "question": "What is the difference between orElse() and orElseGet()?",
-    "answer": "Optional.orElse evaluates its argument eagerly; orElseGet invokes its Supplier only when the Optional is empty.",
-    "sectionAnchor": "section-8-1"
+    "answer": "orElse receives an already evaluated fallback argument. orElseGet receives a Supplier and invokes it only when the Optional is empty, which can avoid unnecessary computation.",
+    "sectionAnchor": "section-8-15"
   },
   {
     "id": "java-core-8-interview-46-what-happens-if-optional-get-is-called-when-empty",
     "question": "What happens if Optional.get() is called when empty?",
-    "answer": "Optional represents a possibly absent result and provides explicit mapping and fallback operations.",
+    "answer": "get throws NoSuchElementException on an empty Optional. Use presence-aware operations or an appropriate fallback/exception policy instead of assuming a value exists.",
     "sectionAnchor": "section-8-15"
   },
   {
     "id": "java-core-8-interview-47-what-does-optional-map-return-when-its-mapping-function-produces-null",
     "question": "What does Optional.map() return when its mapping function produces null?",
-    "answer": "Optional represents a possibly absent result and provides explicit mapping and fallback operations.",
-    "sectionAnchor": "section-8-4"
+    "answer": "Optional.map returns an empty Optional if the mapping result is null. For Optional-returning mapping functions, flatMap is the operation that avoids an additional nested Optional.",
+    "sectionAnchor": "section-8-15"
   },
   {
     "id": "java-core-8-interview-48-what-is-the-difference-between-localdatetime-and-instant",
     "question": "What is the difference between LocalDateTime and Instant?",
-    "answer": "java.time types are immutable. LocalDate models a calendar date without a time or time zone.",
+    "answer": "LocalDateTime represents calendar date and clock time without a zone or offset. Instant identifies a point on the timeline. A zone or offset is needed to map many local date-times to an instant.",
     "sectionAnchor": "section-8-16"
   },
   {
     "id": "java-core-8-interview-49-what-is-the-difference-between-period-and-duration",
     "question": "What is the difference between Period and Duration?",
-    "answer": "Period represents date-based years, months and days; Duration represents time-based seconds and nanoseconds.",
-    "sectionAnchor": "section-8-1"
+    "answer": "Period represents date-based amounts in years, months and days. Duration represents time-based amounts measured in seconds and nanoseconds. Calendar lengths and daylight-saving transitions can cause different results.",
+    "sectionAnchor": "section-8-16"
   },
   {
     "id": "java-core-8-interview-50-does-var-make-java-dynamically-typed",
     "question": "Does var make Java dynamically typed?",
-    "answer": "var is compile-time local-variable type inference, not dynamic typing; it needs an initializer and cannot declare fields.",
+    "answer": "No. javac infers a local variable's static type from its initializer, then enforces that type on subsequent assignments and uses.",
     "sectionAnchor": "section-8-19"
   },
   {
     "id": "java-core-8-interview-51-which-java-version-introduced-var",
     "question": "Which Java version introduced var?",
-    "answer": "var is compile-time local-variable type inference, not dynamic typing; it needs an initializer and cannot declare fields.",
+    "answer": "Java 10 introduced local variable type inference with var. Java 11 extended var syntax to certain lambda parameter declarations.",
     "sectionAnchor": "section-8-19"
   },
   {
     "id": "java-core-8-interview-52-what-does-yield-do-in-a-switch-expression",
     "question": "What does yield do in a switch expression?",
-    "answer": "A switch expression yields a value, uses arrow rules, and must be exhaustive.",
+    "answer": "yield supplies a value from a block in a switch expression. That value becomes the result of the chosen switch expression branch.",
     "sectionAnchor": "section-8-20"
   },
   {
     "id": "java-core-8-interview-53-are-text-blocks-a-new-data-type",
     "question": "Are text blocks a new data type?",
-    "answer": "A text block is a multi-line String literal with defined incidental-indentation processing.",
+    "answer": "No. Text blocks are an alternative source syntax for String literals. The compiler processes indentation, line endings and escapes to construct ordinary String content.",
     "sectionAnchor": "section-8-21"
   },
   {
     "id": "java-core-8-interview-54-what-are-records",
     "question": "What are records?",
-    "answer": "A record provides component fields, accessors, and value-based equals/hashCode/toString implementations.",
+    "answer": "Records are classes designed to represent data through declared components. Java supplies canonical construction, component accessors and value-oriented equals, hashCode and toString implementations unless applicable customization is provided.",
     "sectionAnchor": "section-8-22"
   },
   {
     "id": "java-core-8-interview-55-are-records-deeply-immutable",
     "question": "Are records deeply immutable?",
-    "answer": "A record provides component fields, accessors, and value-based equals/hashCode/toString implementations.",
+    "answer": "No. Record component fields are final, but reference components can point to mutable objects. A record needs further design or defensive copying for deep immutability.",
     "sectionAnchor": "section-8-22"
   },
   {
     "id": "java-core-8-interview-56-can-a-record-extend-another-ordinary-class",
     "question": "Can a record extend another ordinary class?",
-    "answer": "A record provides component fields, accessors, and value-based equals/hashCode/toString implementations.",
+    "answer": "No. Every record class extends java.lang.Record implicitly and cannot declare another superclass. It can implement interfaces.",
     "sectionAnchor": "section-8-22"
   },
   {
     "id": "java-core-8-interview-57-what-is-pattern-matching-for-instanceof",
     "question": "What is pattern matching for instanceof?",
-    "answer": "Pattern matching for instanceof combines a type test with a scoped binding after the test succeeds.",
+    "answer": "A type pattern in an instanceof expression both tests compatibility and binds a variable to the matching reference where in scope. This avoids a repeated explicit cast in the matching branch.",
     "sectionAnchor": "section-8-23"
   },
   {
     "id": "java-core-8-interview-58-does-instanceof-match-null",
     "question": "Does instanceof match null?",
-    "answer": "Pattern matching for instanceof combines a type test with a scoped binding after the test succeeds.",
-    "sectionAnchor": "section-8-1"
+    "answer": "No. instanceof returns false for null. With a type pattern, null therefore does not produce a successful binding.",
+    "sectionAnchor": "section-8-23"
   },
   {
     "id": "java-core-8-interview-59-what-is-a-sealed-class",
     "question": "What is a sealed class?",
-    "answer": "A sealed type restricts its direct subclasses to a declared permits set or the same compilation unit.",
+    "answer": "A sealed class restricts which declared types may directly extend it. The permitted types must use the appropriate final, sealed or non-sealed modifier according to the language rules.",
     "sectionAnchor": "section-8-24"
   },
   {
     "id": "java-core-8-interview-60-what-is-the-difference-between-final-and-sealed",
     "question": "What is the difference between final and sealed?",
-    "answer": "A sealed type restricts its direct subclasses to a declared permits set or the same compilation unit.",
+    "answer": "A final class forbids subclassing. A sealed class permits only a controlled set of direct subclasses. The permitted hierarchy can remain restricted or be reopened through a non-sealed subtype.",
     "sectionAnchor": "section-8-24"
   },
   {
     "id": "java-core-8-interview-61-when-were-records-text-blocks-and-sealed-classes-finalized",
     "question": "When were records, text blocks and sealed classes finalized?",
-    "answer": "A record provides component fields, accessors, and value-based equals/hashCode/toString implementations.",
-    "sectionAnchor": "section-8-21"
+    "answer": "Text blocks became final in Java 15, records in Java 16, and sealed classes in Java 17. Earlier preview releases existed for each feature.",
+    "sectionAnchor": "section-8-18"
   }
 ]
 
@@ -384,7 +384,7 @@ export const challenges = [
     "code": "Predicate<Integer> p = n -> n > 0;\nPredicate<Integer> q = n -> n % 2 == 0;\nSystem.out.println(p.and(q).test(-4));",
     "output": "false",
     "explanation": "-4 is even, but it fails the positive predicate; and() requires both predicates to pass.",
-    "sectionAnchor": "section-8-1"
+    "sectionAnchor": "section-8-4"
   },
   {
     "id": "java-core-8-challenge-03-function-composition",
@@ -400,7 +400,7 @@ export const challenges = [
     "code": "int x = 10;\nSupplier<Integer> s = () -> x;\nx = 20;",
     "output": "Compilation error",
     "explanation": "A captured local variable must be final or effectively final; x is reassigned.",
-    "sectionAnchor": "section-8-19"
+    "sectionAnchor": "section-8-2"
   },
   {
     "id": "java-core-8-challenge-05-supplier-laziness",
@@ -408,7 +408,7 @@ export const challenges = [
     "code": "Supplier<String> s = () -> {\nSystem.out.println(\"Executed\");\nreturn \"Java\";\n};\nSystem.out.println(\"Created\");",
     "output": "Created",
     "explanation": "Constructing a Supplier does not execute its body.",
-    "sectionAnchor": "section-8-1"
+    "sectionAnchor": "section-8-4"
   },
   {
     "id": "java-core-8-challenge-06-lazy-stream",
@@ -416,7 +416,7 @@ export const challenges = [
     "code": "Stream.of(1,2,3).filter(n -> {\nSystem.out.println(n);\nreturn true;\n});\nSystem.out.println(\"Done\");",
     "output": "Done",
     "explanation": "Creating a stream pipeline without a terminal operation does not traverse the source.",
-    "sectionAnchor": "section-8-7"
+    "sectionAnchor": "section-8-8"
   },
   {
     "id": "java-core-8-challenge-07-filter-and-map",
@@ -424,7 +424,7 @@ export const challenges = [
     "code": "System.out.println(Stream.of(1,2,3,4)\n.filter(n -> n % 2 == 0)\n.map(n -> n * 10)\n.toList());",
     "output": "[20, 40]",
     "explanation": "Only even values remain, and each is multiplied by ten.",
-    "sectionAnchor": "section-8-1"
+    "sectionAnchor": "section-8-9"
   },
   {
     "id": "java-core-8-challenge-08-operation-order",
@@ -432,7 +432,7 @@ export const challenges = [
     "code": "System.out.println(Stream.of(30,10,20)\n.limit(2).sorted().toList());",
     "output": "[10, 30]",
     "explanation": "limit(2) keeps 30 and 10 before sorted() orders those two values.",
-    "sectionAnchor": "section-8-25"
+    "sectionAnchor": "section-8-9"
   },
   {
     "id": "java-core-8-challenge-09-flattening",
@@ -440,7 +440,7 @@ export const challenges = [
     "code": "System.out.println(Stream.of(List.of(1,2),List.of(3,4))\n.flatMap(List::stream).toList());",
     "output": "[1, 2, 3, 4]",
     "explanation": "flatMap turns the two inner lists into one sequential stream.",
-    "sectionAnchor": "section-8-1"
+    "sectionAnchor": "section-8-9"
   },
   {
     "id": "java-core-8-challenge-10-distinct-elements",
@@ -448,7 +448,7 @@ export const challenges = [
     "code": "System.out.println(Stream.of(3,1,3,2,1)\n.distinct().toList());",
     "output": "[3, 1, 2]",
     "explanation": "distinct preserves the first occurrence order for this ordered stream.",
-    "sectionAnchor": "section-8-1"
+    "sectionAnchor": "section-8-9"
   },
   {
     "id": "java-core-8-challenge-11-stream-reuse",
@@ -456,7 +456,7 @@ export const challenges = [
     "code": "Stream<Integer> s = Stream.of(1,2,3);\ns.count();\ns.count();",
     "output": "IllegalStateException",
     "explanation": "A terminal operation consumes the stream; a second terminal operation cannot reuse it.",
-    "sectionAnchor": "section-8-7"
+    "sectionAnchor": "section-8-14"
   },
   {
     "id": "java-core-8-challenge-12-empty-stream-matching",
@@ -464,7 +464,7 @@ export const challenges = [
     "code": "System.out.println(Stream.empty().allMatch(x -> false));\nSystem.out.println(Stream.empty().anyMatch(x -> true));",
     "output": "true\nfalse",
     "explanation": "allMatch is vacuously true for no elements; anyMatch is false because no element matches.",
-    "sectionAnchor": "section-8-7"
+    "sectionAnchor": "section-8-10"
   },
   {
     "id": "java-core-8-challenge-13-reduction-identity",
@@ -488,7 +488,7 @@ export const challenges = [
     "code": "Stream.of(\"A\",\"A\").collect(\nCollectors.toMap(Function.identity(),String::length)\n);",
     "output": "IllegalStateException: Duplicate key A",
     "explanation": "Collectors.toMap without a merge function rejects duplicate keys.",
-    "sectionAnchor": "section-8-1"
+    "sectionAnchor": "section-8-11"
   },
   {
     "id": "java-core-8-challenge-16-unmodifiable-stream-result",
@@ -496,7 +496,7 @@ export const challenges = [
     "code": "List<Integer> list = Stream.of(1,2).toList();\nlist.add(3);",
     "output": "UnsupportedOperationException",
     "explanation": "Stream.toList() returns an unmodifiable list.",
-    "sectionAnchor": "section-8-7"
+    "sectionAnchor": "section-8-11"
   },
   {
     "id": "java-core-8-challenge-17-optional-empty-value",
@@ -536,7 +536,7 @@ export const challenges = [
     "code": "var n = 10;\nn = \"Java\";",
     "output": "Compilation error",
     "explanation": "var infers int from 10; assigning a String later is not type-compatible.",
-    "sectionAnchor": "section-8-1"
+    "sectionAnchor": "section-8-19"
   },
   {
     "id": "java-core-8-challenge-22-switch-expression",
@@ -583,7 +583,7 @@ export const quiz = [
       "Local variable var"
     ],
     "correct": 2,
-    "explanation": "Reconstructed answer: Lambda expressions. Java 8 standardized lambdas, functional interfaces, streams and java.time; later syntax and APIs require their own release targets.",
+    "explanation": "Lambda expressions became a permanent Java language feature in Java 8 and provide concise behavior for functional interface targets.",
     "sectionAnchor": "section-8-1"
   },
   {
@@ -596,7 +596,7 @@ export const quiz = [
       "Unlimited"
     ],
     "correct": 1,
-    "explanation": "Reconstructed answer: One. A lambda is a target-typed implementation of a functional interface, which has one abstract method.",
+    "explanation": "A functional interface has one logical abstract method contract under Java's counting rules; default and static methods do not add abstract contracts.",
     "sectionAnchor": "section-8-1"
   },
   {
@@ -609,7 +609,7 @@ export const quiz = [
       "BiFunction"
     ],
     "correct": 2,
-    "explanation": "Reconstructed answer: Predicate. A lambda is a target-typed implementation of a functional interface, which has one abstract method.",
+    "explanation": "Predicate.test takes its input and returns a boolean, which suits a filtering or validation decision.",
     "sectionAnchor": "section-8-1"
   },
   {
@@ -622,7 +622,7 @@ export const quiz = [
       "BiConsumer"
     ],
     "correct": 0,
-    "explanation": "Reconstructed answer: Supplier. A lambda is a target-typed implementation of a functional interface, which has one abstract method.",
+    "explanation": "Supplier.get produces a value without receiving an input parameter.",
     "sectionAnchor": "section-8-1"
   },
   {
@@ -635,7 +635,7 @@ export const quiz = [
       "get()"
     ],
     "correct": 2,
-    "explanation": "Reconstructed answer: apply(). Identify the functional target or Java release, then explain when the operation runs, how values flow, and what an empty or exceptional case does.",
+    "explanation": "Function.apply takes an argument and supplies the transformed result under the Function<T,R> contract.",
     "sectionAnchor": "section-8-4"
   },
   {
@@ -648,7 +648,7 @@ export const quiz = [
       "void"
     ],
     "correct": 3,
-    "explanation": "Reconstructed answer: void. Identify the functional target or Java release, then explain when the operation runs, how values flow, and what an empty or exceptional case does.",
+    "explanation": "Consumer.accept returns void because it represents an action performed with the supplied input rather than a returned value.",
     "sectionAnchor": "section-8-1"
   },
   {
@@ -661,7 +661,7 @@ export const quiz = [
       "**"
     ],
     "correct": 1,
-    "explanation": "Reconstructed answer: ::. Identify the functional target or Java release, then explain when the operation runs, how values flow, and what an empty or exceptional case does.",
+    "explanation": "The double-colon syntax identifies a compatible method or constructor reference, such as String::length.",
     "sectionAnchor": "section-8-5"
   },
   {
@@ -674,7 +674,7 @@ export const quiz = [
       "They must be primitive"
     ],
     "correct": 1,
-    "explanation": "Reconstructed answer: They must be final or effectively final. A lambda is a target-typed implementation of a functional interface, which has one abstract method.",
+    "explanation": "Captured local variables must be final or effectively final. This restricts reassignment of the local value, while an accessible referenced object can still be mutable.",
     "sectionAnchor": "section-8-2"
   },
   {
@@ -687,7 +687,7 @@ export const quiz = [
       "Java 17"
     ],
     "correct": 2,
-    "explanation": "Reconstructed answer: Java 8. Identify the functional target or Java release, then explain when the operation runs, how values flow, and what an empty or exceptional case does.",
+    "explanation": "Java 8 introduced interface default methods to let interfaces provide instance implementations that compatible classes can inherit or override.",
     "sectionAnchor": "section-8-3"
   },
   {
@@ -700,7 +700,7 @@ export const quiz = [
       "collect()"
     ],
     "correct": 3,
-    "explanation": "Reconstructed answer: collect(). Intermediate stream operations are lazy; a terminal operation initiates traversal, and a stream cannot be reused after consumption.",
+    "explanation": "collect is terminal because it requests traversal or equivalent evaluation and produces the accumulated result.",
     "sectionAnchor": "section-8-1"
   },
   {
@@ -713,7 +713,7 @@ export const quiz = [
       "count()"
     ],
     "correct": 1,
-    "explanation": "Reconstructed answer: filter(). Identify the functional target or Java release, then explain when the operation runs, how values flow, and what an empty or exceptional case does.",
+    "explanation": "filter invokes a Predicate for relevant elements and keeps those whose predicate returns true.",
     "sectionAnchor": "section-8-1"
   },
   {
@@ -726,7 +726,7 @@ export const quiz = [
       "skip()"
     ],
     "correct": 1,
-    "explanation": "Reconstructed answer: flatMap(). map transforms one input to one result; flatMap maps each input to a stream and flattens those streams.",
+    "explanation": "flatMap turns each input into a nested stream and flattens the produced element sequences into one stream.",
     "sectionAnchor": "section-8-1"
   },
   {
@@ -739,7 +739,7 @@ export const quiz = [
       "Streams never execute"
     ],
     "correct": 1,
-    "explanation": "Reconstructed answer: Intermediate stages defer element processing until needed. Intermediate stream operations are lazy; a terminal operation initiates traversal, and a stream cannot be reused after consumption.",
+    "explanation": "Intermediate stages normally specify transformations without traversing their source until a terminal operation requires evaluation.",
     "sectionAnchor": "section-8-7"
   },
   {
@@ -752,7 +752,7 @@ export const quiz = [
       "forEach()"
     ],
     "correct": 2,
-    "explanation": "Reconstructed answer: sorted(). A stateful operation may need to retain or inspect multiple elements (for example sorted or distinct), unlike a per-element stateless map or filter.",
+    "explanation": "sorted must account for ordering across elements, so it can require retaining information about multiple values before emitting the result.",
     "sectionAnchor": "section-8-1"
   },
   {
@@ -765,7 +765,7 @@ export const quiz = [
       "Only if its elements are Strings"
     ],
     "correct": 1,
-    "explanation": "Reconstructed answer: No. Identify the functional target or Java release, then explain when the operation runs, how values flow, and what an empty or exceptional case does.",
+    "explanation": "A stream is intended for a single use. A new stream is needed for a separate terminal traversal after consuming the first.",
     "sectionAnchor": "section-8-7"
   },
   {
@@ -778,7 +778,7 @@ export const quiz = [
       "It always throws"
     ],
     "correct": 1,
-    "explanation": "Reconstructed answer: false. false. No element can satisfy the predicate.",
+    "explanation": "An empty stream has no element satisfying the given predicate, so anyMatch returns false without invoking it.",
     "sectionAnchor": "section-8-7"
   },
   {
@@ -791,7 +791,7 @@ export const quiz = [
       "10"
     ],
     "correct": 1,
-    "explanation": "Reconstructed answer: 1. Identify the functional target or Java release, then explain when the operation runs, how values flow, and what an empty or exceptional case does.",
+    "explanation": "One is neutral for multiplication because one times any value equals that value.",
     "sectionAnchor": "section-8-1"
   },
   {
@@ -804,7 +804,7 @@ export const quiz = [
       "Optional.map()"
     ],
     "correct": 0,
-    "explanation": "Reconstructed answer: Collectors.groupingBy(). Collectors.groupingBy creates key-based groups; partitioningBy creates true and false groups for a predicate.",
+    "explanation": "groupingBy applies the classifier to derive group keys and accumulates elements under those keys using the downstream result.",
     "sectionAnchor": "section-8-1"
   },
   {
@@ -817,7 +817,7 @@ export const quiz = [
       "toSet()"
     ],
     "correct": 1,
-    "explanation": "Reconstructed answer: partitioningBy(). Collectors.groupingBy creates key-based groups; partitioningBy creates true and false groups for a predicate.",
+    "explanation": "partitioningBy uses a predicate to classify elements into true and false collections or downstream results.",
     "sectionAnchor": "section-8-11"
   },
   {
@@ -830,7 +830,7 @@ export const quiz = [
       "2,3,4"
     ],
     "correct": 2,
-    "explanation": "Reconstructed answer: 1,2,3. Identify the functional target or Java release, then explain when the operation runs, how values flow, and what an empty or exceptional case does.",
+    "explanation": "IntStream.range includes its first bound and excludes its second, so the elements are 1, 2 and 3.",
     "sectionAnchor": "section-8-7"
   },
   {
@@ -843,7 +843,7 @@ export const quiz = [
       "Only on Windows"
     ],
     "correct": 1,
-    "explanation": "Reconstructed answer: No. Parallel streams can add split/combine and contention costs; use them only after measuring a suitable workload.",
+    "explanation": "Parallel evaluation has splitting, scheduling and combining overhead. Its speed depends on the workload and resources, so performance must be measured.",
     "sectionAnchor": "section-8-7"
   },
   {
@@ -856,7 +856,7 @@ export const quiz = [
       "Returns an empty String"
     ],
     "correct": 2,
-    "explanation": "Reconstructed answer: Throws NullPointerException. Optional represents a possibly absent result and provides explicit mapping and fallback operations.",
+    "explanation": "Optional.of requires a present non-null value. Use ofNullable when absence is a possible input.",
     "sectionAnchor": "section-8-15"
   },
   {
@@ -869,7 +869,7 @@ export const quiz = [
       "isPresent()"
     ],
     "correct": 1,
-    "explanation": "Reconstructed answer: orElseGet(). Optional.orElse evaluates its argument eagerly; orElseGet invokes its Supplier only when the Optional is empty.",
+    "explanation": "orElseGet invokes its supplied Supplier only if the Optional is empty, avoiding an eagerly evaluated fallback.",
     "sectionAnchor": "section-8-5"
   },
   {
@@ -882,7 +882,7 @@ export const quiz = [
       "Instant"
     ],
     "correct": 3,
-    "explanation": "Reconstructed answer: Instant. java.time types are immutable. LocalDate models a calendar date without a time or time zone.",
+    "explanation": "Instant represents a specific timeline point and can be converted to a display time for a chosen time zone.",
     "sectionAnchor": "section-8-16"
   },
   {
@@ -895,7 +895,7 @@ export const quiz = [
       "LocalTime"
     ],
     "correct": 1,
-    "explanation": "Reconstructed answer: Period. Identify the functional target or Java release, then explain when the operation runs, how values flow, and what an empty or exceptional case does.",
+    "explanation": "Period describes calendar-based years, months and days. Duration instead describes time-based seconds and nanoseconds.",
     "sectionAnchor": "section-8-1"
   },
   {
@@ -908,7 +908,7 @@ export const quiz = [
       "Java 17"
     ],
     "correct": 2,
-    "explanation": "Reconstructed answer: Java 10. var is compile-time local-variable type inference, not dynamic typing; it needs an initializer and cannot declare fields.",
+    "explanation": "Java 10 introduced local variable type inference with var; later assignments remain statically type-checked.",
     "sectionAnchor": "section-8-19"
   },
   {
@@ -921,7 +921,7 @@ export const quiz = [
       "throw"
     ],
     "correct": 2,
-    "explanation": "Reconstructed answer: yield. A switch expression yields a value, uses arrow rules, and must be exhaustive.",
+    "explanation": "yield exits the chosen switch-expression block with its supplied result value.",
     "sectionAnchor": "section-8-20"
   },
   {
@@ -934,7 +934,7 @@ export const quiz = [
       "char[]"
     ],
     "correct": 2,
-    "explanation": "Reconstructed answer: String. A text block is a multi-line String literal with defined incidental-indentation processing.",
+    "explanation": "A text block is an alternative literal syntax for an ordinary String containing text and processed line endings and indentation.",
     "sectionAnchor": "section-8-21"
   },
   {
@@ -947,7 +947,7 @@ export const quiz = [
       "Java 16"
     ],
     "correct": 3,
-    "explanation": "Reconstructed answer: Java 16. A record provides component fields, accessors, and value-based equals/hashCode/toString implementations.",
+    "explanation": "Records became final in Java 16 after preview releases, with generated component and value-oriented behavior.",
     "sectionAnchor": "section-8-22"
   },
   {
@@ -960,7 +960,7 @@ export const quiz = [
       "Only in Java 17"
     ],
     "correct": 1,
-    "explanation": "Reconstructed answer: No. A record provides component fields, accessors, and value-based equals/hashCode/toString implementations.",
+    "explanation": "Final component fields cannot be reassigned after construction, but mutable referenced component objects may still be changed.",
     "sectionAnchor": "section-8-22"
   },
   {
@@ -973,7 +973,7 @@ export const quiz = [
       "It always throws"
     ],
     "correct": 1,
-    "explanation": "Reconstructed answer: false. Pattern matching for instanceof combines a type test with a scoped binding after the test succeeds.",
+    "explanation": "instanceof returns false for null because no object exists to satisfy the tested type.",
     "sectionAnchor": "section-8-1"
   },
   {
@@ -986,7 +986,7 @@ export const quiz = [
       "Java 17"
     ],
     "correct": 3,
-    "explanation": "Reconstructed answer: Java 17. A sealed type restricts its direct subclasses to a declared permits set or the same compilation unit.",
+    "explanation": "Sealed classes and interfaces were finalized in Java 17, after preview releases.",
     "sectionAnchor": "section-8-24"
   },
   {
@@ -999,7 +999,7 @@ export const quiz = [
       "static"
     ],
     "correct": 2,
-    "explanation": "Reconstructed answer: non-sealed. A sealed type restricts its direct subclasses to a declared permits set or the same compilation unit.",
+    "explanation": "non-sealed removes the direct sealed restriction at that permitted branch, allowing ordinary extension of that subtype.",
     "sectionAnchor": "section-8-24"
   },
   {
@@ -1012,7 +1012,7 @@ export const quiz = [
       "Java 16"
     ],
     "correct": 3,
-    "explanation": "Reconstructed answer: Java 16. Java 8 standardized lambdas, functional interfaces, streams and java.time; later syntax and APIs require their own release targets.",
+    "explanation": "Java 16 introduced Stream.toList, which produces an unmodifiable list according to its API contract.",
     "sectionAnchor": "section-8-7"
   },
   {
@@ -1025,7 +1025,7 @@ export const quiz = [
       "Java 21"
     ],
     "correct": 3,
-    "explanation": "Reconstructed answer: Java 21. A switch expression yields a value, uses arrow rules, and must be exhaustive.",
+    "explanation": "Pattern matching for switch became a final Java language feature in Java 21.",
     "sectionAnchor": "section-8-20"
   }
 ]

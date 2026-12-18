@@ -89,3 +89,10 @@ An int variable cannot hold null.
 Text is useful when the program needs more than a single character. Java represents text with String objects. A string reference can be passed to methods that inspect or transform its sequence of characters.
 
 `String name = "Amit"; int length = name.length();` retrieves a reference to a string and asks that object for its UTF-16 length. Explain why the name variable and the text object have separate identities.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+name is a variable containing a reference. The String instance represents the text Amit and has its own identity. Assigning a different reference to name leaves the original text unchanged if another reference still reaches it.
+
+</details>

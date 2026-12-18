@@ -102,3 +102,10 @@ A source file contains text for humans and the compiler. A class file contains b
 Run javac Home.java, then javap -c Home. The disassembly is a readable view of the bytecode. When java Home starts, the runtime resolves the needed class and method references, creates a frame for main and executes its instructions.
 
 Distinguish compile-time rejection, class loading failure, and an exception during execution.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+A malformed source statement fails at compile time. Missing `Home.class` can cause the launcher or class-loading process to fail. A null reference dereferenced in running code produces an exception during execution.
+
+</details>

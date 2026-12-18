@@ -181,3 +181,10 @@ Capturing a variable does not make the operation pure or thread-safe.
 A lambda is a compact expression that supplies an implementation of the single abstract operation expected by a functional interface. The compiler uses the target interface's parameter and return types to interpret the lambda.
 
 `Predicate<Integer> pass = n -> n >= 40;` creates a usable reference to an implementation of that interface. Calling pass.test(45) runs its behavior. Explain when the lambda body is executed and why assigning the lambda alone does not evaluate its test on a number.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The assignment creates or obtains a reference representing the predicate behavior. The comparison runs when test is invoked with a value, so test(45) returns true. Defining the lambda alone provides no element to test.
+
+</details>

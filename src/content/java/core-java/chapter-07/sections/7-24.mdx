@@ -7,11 +7,9 @@ These concepts are often confused.
 
 
 ```java
-
- List<String> names = new ArrayList<>();
- names.add("Amit");
- names.remove("Amit");
-
+List<String> names = new ArrayList<>();
+names.add("Amit");
+names.remove("Amit");
 ```
 
 Both structural modification and element replacement are supported.
@@ -21,19 +19,10 @@ Both structural modification and element replacement are supported.
 
 
 ```java
-
- String[] array = {"Amit", "Neha"};
-
-```
-
-List&lt;String&gt; names =
-
-```java
-
- Arrays.asList(array);
- names.set(0, "Rahul");
- System.out.println(array[0]);
-
+String[] array = {"Amit", "Neha"};
+List<String> names = Arrays.asList(array);
+names.set(0, "Rahul");
+System.out.println(array[0]);
 ```
 
 **Output:**
@@ -61,20 +50,11 @@ The list's size cannot grow.
 
 
 ```java
-
- List<String> original = new ArrayList<>();
- original.add("Amit");
-
-```
-
-List&lt;String&gt; view =
-
-```java
-
- Collections.unmodifiableList(original);
- original.add("Neha");
- System.out.println(view);
-
+List<String> original = new ArrayList<>();
+original.add("Amit");
+List<String> view = Collections.unmodifiableList(original);
+original.add("Neha");
+System.out.println(view);
 ```
 
 **Output:**
@@ -88,20 +68,11 @@ The view does not permit modification through its own interface, but it reflects
 
 
 ```java
-
- List<String> original = new ArrayList<>();
- original.add("Amit");
-
-```
-
-List&lt;String&gt; snapshot =
-
-```java
-
- List.copyOf(original);
- original.add("Neha");
- System.out.println(snapshot);
-
+List<String> original = new ArrayList<>();
+original.add("Amit");
+List<String> snapshot = List.copyOf(original);
+original.add("Neha");
+System.out.println(snapshot);
 ```
 
 **Output:**
@@ -144,36 +115,13 @@ Notice that the view changes with the original, while an existing snapshot retai
 
 Introduced in Java 9:
 
-List&lt;String&gt; names =
-
 ```java
+List<String> names = List.of("Amit", "Neha");
+Set<Integer> numbers = Set.of(10, 20, 30);
+Map<Integer, String> students = Map.of(
+    101, "Amit", 102, "Neha"
 
- List.of("Amit", "Neha");
-
-```
-
-Set&lt;Integer&gt; numbers =
-
-```java
-
- Set.of(10, 20, 30);
-
-```
-
-Map&lt;Integer, String&gt; students =
-
-```java
-
- Map.of(
-
-```
-
-101, "Amit", 102, "Neha"
-
-```java
-
- );
-
+);
 ```
 
 These methods create unmodifiable collections.
@@ -181,11 +129,9 @@ These methods create unmodifiable collections.
 Important restrictions:
 
 ```java
-
- List.of("Java", null); // NullPointerException
- Set.of(10, 10);        // IllegalArgumentException
- Map.of(1, "A", 1, "B"); // IllegalArgumentException
-
+List.of("Java", null); // NullPointerException
+Set.of(10, 10);        // IllegalArgumentException
+Map.of(1, "A", 1, "B"); // IllegalArgumentException
 ```
 
 Map.of() prohibits duplicate keys and null keys or values. Set.of() rejects duplicate elements and null. List.of() permits duplicates but not null.
@@ -196,14 +142,10 @@ Do not rely on iteration order for Set.of() or Map.of().
 
 
 
-List&lt;StringBuilder&gt; builders =
-
 ```java
-
- List.of(new StringBuilder("Java"));
- builders.get(0).append(" Rocks");
- System.out.println(builders.get(0));
-
+List<StringBuilder> builders = List.of(new StringBuilder("Java"));
+builders.get(0).append(" Rocks");
+System.out.println(builders.get(0));
 ```
 
 **Output:**
@@ -262,20 +204,11 @@ List.copyOf(list)
 No No Not later structural changes
 
 ```java
-
 Also remember that subList() normally creates a backed range view:
-
-```
-
-List&lt;Integer&gt; numbers =
-
-```java
-
- new ArrayList<>(List.of(10, 20, 30, 40));
- List<Integer> range = numbers.subList(1, 3);
- range.clear();
- System.out.println(numbers);
-
+List<Integer> numbers = new ArrayList<>(List.of(10, 20, 30, 40));
+List<Integer> range = numbers.subList(1, 3);
+range.clear();
+System.out.println(numbers);
 ```
 
 **Output:**
@@ -284,11 +217,8 @@ List&lt;Integer&gt; numbers =
 
 For an independent range, use:
 
-List&lt;Integer&gt; copy =
-
 ```java
-
- new ArrayList<>(numbers.subList(0, 1));
+ List<Integer> copy = new ArrayList<>(numbers.subList(0, 1));
 
 ```
 
@@ -304,3 +234,10 @@ Structural modifications of the backing list outside the sublist can invalidate 
 Fixed-size means the number of elements cannot change through the supplied interface. Unmodifiable prevents mutation through that reference, while an unmodifiable view can still reflect changes to an underlying mutable collection. An immutable data model also considers the elements' own state.
 
 A List.of list rejects adding an element. If its elements are mutable, their fields can still change. Explain which object is protected by the collection API.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The List.of result rejects mutations through its List API, and its size cannot change. If an element refers to a mutable Student, changes to that Student can still be observed. Protecting list structure and protecting element state are separate responsibilities.
+
+</details>

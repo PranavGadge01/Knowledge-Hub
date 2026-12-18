@@ -44,3 +44,10 @@ A hidden form field carries a value only when that form is submitted. It can pre
 HTTP requests are independent exchanges. Cookies can let a browser return small pieces of state or identifiers with later requests according to cookie scope rules. URL rewriting and hidden form fields can carry values through links or forms in certain flows.
 
 A server sends a session ID in a cookie, and a later request returns it if the cookie applies. The server can use the ID to find corresponding session state. Explain why that identifier must be protected and why clients can modify untrusted input.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+A cookie can carry a session identifier with subsequent requests under its scope and security rules. The server uses that identifier to find session state. Protect identifiers against disclosure or fixation, and validate all client-controlled values before use.
+
+</details>

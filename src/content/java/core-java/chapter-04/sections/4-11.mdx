@@ -142,3 +142,10 @@ Do not choose a collector solely based on popularity or theoretical benchmarks. 
 A garbage collector chooses how to balance throughput, pause duration and memory overhead. A stop-the-world phase pauses relevant application execution, whereas concurrent work can overlap with application activity and requires coordination.
 
 A batch processing program may tolerate longer pauses to maximize throughput. An interactive server may prioritize shorter pauses. Explain the trade-off and measure actual workload behavior before choosing a collector.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Throughput is the amount of useful application work completed over time. Pause duration affects how long relevant application threads stop. Collectors trade between these and resource use. Measure the application's allocation, latency and actual runtime behavior.
+
+</details>

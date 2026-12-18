@@ -1,6 +1,4 @@
-This is the most important section for understanding how Java generics work internally.
-
-Generics are not implemented by creating a completely new JVM class for every type argument.
+Suppose the same generic `Box` class is used to hold text in one part of a program and numbers in another. How can the compiler enforce the two different type contracts using one class definition at runtime? Type erasure explains this translation.
 
 #### 5.25.1 What is type erasure?
 
@@ -255,3 +253,10 @@ Bridge methods preserve the required overriding and polymorphic behavior after g
 Type erasure translates many generic type relationships into erased runtime types while preserving compile-time restrictions. The compiler can insert casts at the use site and bridge methods when needed to preserve overriding behavior across erasure.
 
 A subclass implementing a generic method for String can need an erased bridge that accepts Object and delegates after a cast. Explain why two differently parameterized uses normally share one runtime class.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Both generic uses ordinarily have the same erased runtime class. The compiler preserves compatible source typing, inserts necessary casts and generates bridges where required so virtual method overriding still behaves correctly after erasure.
+
+</details>

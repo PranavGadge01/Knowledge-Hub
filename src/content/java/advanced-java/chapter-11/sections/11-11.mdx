@@ -48,3 +48,10 @@ Use getReader for a character body or getInputStream for bytes, following API ru
 A parameter is a name-value input supplied as part of a request. Depending on content type and method, the servlet container may parse query strings or supported form bodies into parameters. The body itself can be read as a stream where appropriate.
 
 Submit a form containing name=Neha. Retrieving the parameter yields text, which application code validates before constructing a Student. Explain why receiving a parameter does not establish that its value is safe or valid.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The container makes parsed parameter text available according to the request rules. The application must check presence, format and domain constraints before using it. A client can supply unexpected or malformed values, even when a form normally limits inputs.
+
+</details>

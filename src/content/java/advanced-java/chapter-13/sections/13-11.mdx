@@ -62,3 +62,10 @@ Unidirectional relationships expose one navigation direction. Bidirectional ones
 An association maps references between entities to relational relationships. Usually a foreign key or join table represents the connection. The owning side determines which relationship changes the mapping uses for database updates. Cascades and orphan-removal rules are additional lifecycle choices.
 
 Attach a student to a department and ensure the owning side holds the intended association. Explain how a Java reference change corresponds to a foreign-key update and why both sides of a bidirectional object relationship need consistent state.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The relationship's owning side determines the database association for the mapping. When one side's Java reference changes, the eventual SQL can alter its foreign key or join table. Keep both sides consistent in memory and choose cascade and removal rules deliberately.
+
+</details>

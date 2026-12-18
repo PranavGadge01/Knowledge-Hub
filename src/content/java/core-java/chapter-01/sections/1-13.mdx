@@ -84,3 +84,10 @@ Debugging starts by locating the stage of failure. A compiler diagnostic means a
 For example, a missing closing parenthesis is found by javac. Running an unavailable class name fails during launching. Dividing an integer by zero at runtime throws ArithmeticException. Read the diagnostic and locate the first relevant line of your own code.
 
 Explain the stage and responsible tool before attempting a fix.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Identify whether the failure occurs while compiling, locating a class, initializing it or executing its code. Fix the cause at that stage. For a runtime exception, the relevant stack frame and exception type usually narrow the search.
+
+</details>

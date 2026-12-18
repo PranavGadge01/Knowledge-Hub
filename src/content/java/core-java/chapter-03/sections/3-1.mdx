@@ -49,3 +49,10 @@ These four concepts work together. We will learn not only their individual defin
 An object groups state (values it holds) and behavior (methods that operate on that state). A class defines a common structure and operations for its instances. A reference lets one part of the program communicate with an object.
 
 Imagine two Student objects. Their marks may be equal, but a call to update the first student's marks affects that particular instance. This lets a college system keep each student's records and operations together. Explain how a class declaration differs from the creation and use of an individual student.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+A class declares the available state and operations. Constructing a Student produces a particular object with its own instance state. A reference identifies that student, and calling an instance method supplies that object as the receiver.
+
+</details>

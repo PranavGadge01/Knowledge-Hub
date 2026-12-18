@@ -43,3 +43,10 @@ Try this sequence: create A → begin → persist → modify → flush. Inspect 
 A Session represents a persistence context and operations on managed entities. A transaction establishes a database unit of work. The session cooperates with transaction and connection management to execute database actions.
 
 Open a session, begin a transaction, perform a change, commit or roll back, and close resources according to ownership rules. Explain which object tracks managed entity state and which component determines database durability.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The Session or EntityManager tracks managed entities and synchronizes persistence operations. The database transaction determines the commit or rollback outcome through its contract. Managing the session lifecycle and transaction boundary consistently keeps both responsibilities clear.
+
+</details>

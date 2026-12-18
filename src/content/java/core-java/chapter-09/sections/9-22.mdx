@@ -110,3 +110,10 @@ Simply increasing the pool size may hide the issue without eliminating it.
 Thread-safe design starts with the state ownership and invariants of the application. Prefer immutable shared values or confined mutable state when possible. Use suitable locks or atomic operations when multiple threads must coordinate mutations.
 
 In a backend service, two requests can call the same service object. If both update one shared collection, explain what complete operation must be protected and how request-specific state can remain local.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Request input and intermediate state can live in invocation-local objects when they need not be shared. A shared collection or cached state needs a coordinated operation covering its invariant. Identify ownership before selecting a synchronization mechanism.
+
+</details>

@@ -265,3 +265,10 @@ They have the same relevant method signature.
 Overloading lets the same method name support different parameter lists. javac chooses an applicable signature from available declarations using the argument types and overload rules. Varargs allow a method to receive a variable number of arguments as an array.
 
 Given `print(int n)` and `print(String s)`, `print(7)` selects the int declaration. A call to `sum(1, 2, 3)` with an int varargs parameter passes a three-element array. Explain that selection happens before execution, with ordinary virtual dispatch applying afterward when relevant.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The compiler considers applicable parameter signatures, so a call with an int selects `print(int)` when that is the matching choice. A varargs method receives an array, which can be constructed by the compiler at the call site. Runtime dispatch can occur for the selected virtual signature.
+
+</details>

@@ -31,3 +31,10 @@ Spring and later course topics stay in the roadmap. Do not skip to them until yo
 Explain ORM as a complete state transition: a new Student object is associated with a persistence context, its state is synchronized through SQL, the database transaction commits, and the object may become detached when the context closes.
 
 Then describe how a second context reads the row into its own managed state, how dirty checking detects a change, and how version checks can protect concurrent updates. Connect these steps to the JDBC and OOP concepts established earlier.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+A new entity becomes managed through a persistence operation. Its state can become SQL work when flushed, and commit establishes the database result. A later context loads its own managed representation, tracks changes and coordinates concurrent updates using the configured persistence and locking contracts.
+
+</details>

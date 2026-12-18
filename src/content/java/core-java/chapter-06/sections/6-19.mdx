@@ -39,22 +39,20 @@ It uses int so that:
 
 
 ```java
-
- import java.io.FileInputStream;
- import java.io.IOException;
- public class ByteReadDemo {
- public static void main(String[] args)
- throws IOException {
- try (FileInputStream input =
- new FileInputStream("notes.txt")) {
- int value;
- while ((value = input.read()) != -1) {
- System.out.println(value);
- }
- }
- }
- }
-
+import java.io.FileInputStream;
+import java.io.IOException;
+public class ByteReadDemo {
+    public static void main(String[] args)
+    throws IOException {
+        try (FileInputStream input =
+            new FileInputStream("notes.txt")) {
+            int value;
+            while ((value = input.read()) != -1) {
+                System.out.println(value);
+            }
+        }
+    }
+}
 ```
 
 If notes.txt contains the ASCII text "Java" with no newline, the output is:
@@ -206,3 +204,10 @@ The manual buffer loop remains valuable because it demonstrates how streaming tr
 InputStream reads bytes, and OutputStream writes bytes. A single-byte read returns an int so it can supply all byte values 0–255 and a separate -1 end marker. A bulk read can return fewer bytes than requested.
 
 If a read with a ten-byte buffer returns three, process only those three positions. Explain why treating the rest of the buffer as data can corrupt the result.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Only the first three buffer bytes belong to the reported read. The remaining positions may contain earlier data or other unchanged values. Passing the entire ten-byte buffer onward can produce extra incorrect bytes.
+
+</details>

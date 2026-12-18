@@ -211,3 +211,10 @@ Understanding Java references first makes this behavior much easier to understan
 A parameter is a local variable initialized from an argument value. When an int is passed, a copy of the number is used. When an array or object is passed, a copy of the reference value is used.
 
 Suppose a method receives `int[] values`, changes `values[0]` to 7, and then assigns `values = new int[1];`. The first action mutates the shared array. The second changes only the method's own copy of the reference. Explain why the caller retains its original array reference.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The parameter starts with a copied reference to the caller's array. Mutating its first element is visible through the caller's reference. Reassigning the parameter changes only the local copy, leaving the caller's variable pointing to the original array.
+
+</details>

@@ -363,3 +363,10 @@ Java30
 An expression combines operands and operators to produce a value. In `2 + 3 * 4`, multiplication groups first; in `(2 + 3) * 4`, the parentheses make addition group first. Precedence determines grouping, while Java's evaluation rules determine the order in which operands are evaluated.
 
 With `boolean ok = value != 0 && 100 / value > 2;`, Java evaluates the right side only when the left side is true. Explain why the guard can prevent an attempted division by zero.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+With value equal to zero, the first condition is false, so Java skips the division. With a nonzero value, the second condition is evaluated. This behavior comes from the short-circuit semantics of `&&`.
+
+</details>

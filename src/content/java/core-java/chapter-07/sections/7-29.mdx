@@ -1,590 +1,658 @@
-Coding challenges
+### Coding challenges
 
 Assume the required imports and enclosing method or class declarations are present.
 
 Predict the output before revealing the answer.
 
-Challenge 1 of 20 ArrayList capacity
+### Challenge 1 — ArrayList capacity
 
 ```java
-
-   List<Integer> list = new ArrayList<>(10);
-   System.out.println(list.size());
-
+List<Integer> list = new ArrayList<>(10);
+System.out.println(list.size());
 ```
 
-Reveal output
+<RevealOutput output={"0"}>{"The logical size is zero. Capacity is ten in this OpenJDK-style construction, but capacity is not exposed by the List API."}</RevealOutput>
 
-Challenge 2 of 20
-
-Remove by index
+### Challenge 2 — Remove by index
 
 ```java
-
-   List<Integer> a = new ArrayList<>(List.of(10,20,30));
-   a.remove(1);
-   System.out.println(a);
-
+List<Integer> a = new ArrayList<>(List.of(10,20,30));
+a.remove(1);
+System.out.println(a);
 ```
 
-Reveal output
+<RevealOutput output={"[10, 30]"}>{"remove(1) selects the overload that removes the element at index 1."}</RevealOutput>
 
-Challenge 3 of 20
-
-Remove by value
+### Challenge 3 — Remove by value
 
 ```java
-
-   List<Integer> a = new ArrayList<>(List.of(10,20,30));
-   a.remove(Integer.valueOf(20));
-   System.out.println(a);
-
+List<Integer> a = new ArrayList<>(List.of(10,20,30));
+a.remove(Integer.valueOf(20));
+System.out.println(a);
 ```
 
-Reveal output
+<RevealOutput output={"[10, 30]"}>{"Integer.valueOf(20) selects remove(Object), so the matching value is removed."}</RevealOutput>
 
-Challenge 4 of 20
-
-ArrayList aliasing
+### Challenge 4 — ArrayList aliasing
 
 ```java
-
-   List<Integer> a = new ArrayList<>();
-   List<Integer> b = a;
-   b.add(10);
-   System.out.println(a);
-
+List<Integer> a = new ArrayList<>();
+List<Integer> b = a;
+b.add(10);
+System.out.println(a);
 ```
 
-Reveal output
+<RevealOutput output={"[10]"}>{"Both variables refer to the same ArrayList object."}</RevealOutput>
 
-Challenge 5 of 20
-
-HashSet duplicates
+### Challenge 5 — HashSet duplicates
 
 ```java
-
-   Set<Integer> s = new HashSet<>();
-   s.add(10);
-   s.add(10);
-   System.out.println(s.size());
-
+Set<Integer> s = new HashSet<>();
+s.add(10);
+s.add(10);
+System.out.println(s.size());
 ```
 
-Reveal output
+<RevealOutput output={"1"}>{"A Set stores a value equal to an existing element only once."}</RevealOutput>
 
-Challenge 6 of 20
-
-LinkedHashSet order
+### Challenge 6 — LinkedHashSet order
 
 ```java
-
-   Set<Integer> s = new LinkedHashSet<>();
-   s.add(30);
-   s.add(10);
-   s.add(30);
-   s.add(20);
-   System.out.println(s);
-
+Set<Integer> s = new LinkedHashSet<>();
+s.add(30);
+s.add(10);
+s.add(30);
+s.add(20);
+System.out.println(s);
 ```
 
-Reveal output
+<RevealOutput output={"[30, 10, 20]"}>{"LinkedHashSet preserves first insertion order; the duplicate 30 does not move."}</RevealOutput>
 
-Challenge 7 of 20
-
-TreeSet sorting
+### Challenge 7 — TreeSet sorting
 
 ```java
-
-   Set<Integer> s = new TreeSet<>(List.of(30,10,20,10));
-   System.out.println(s);
-
+Set<Integer> s = new TreeSet<>(List.of(30,10,20,10));
+System.out.println(s);
 ```
 
-Reveal output
+<RevealOutput output={"[10, 20, 30]"}>{"TreeSet stores distinct values in natural sorted order."}</RevealOutput>
 
-Challenge 8 of 20
-
-TreeSet comparator equivalence
+### Challenge 8 — TreeSet comparator equivalence
 
 ```java
-
-   Set<String> s = new TreeSet<>(Comparator.comparingInt(String::length));
-   s.add("Java");
-   s.add("Core");
-   System.out.println(s.size());
-
+Set<String> s = new TreeSet<>(Comparator.comparingInt(String::length));
+s.add("Java");
+s.add("Core");
+System.out.println(s.size());
 ```
 
-Reveal output
+<RevealOutput output={"1"}>{"The comparator returns zero for both four-character strings, so they occupy one TreeSet equivalence class."}</RevealOutput>
 
-Challenge 9 of 20
-
-Queue underflow
+### Challenge 9 — Queue underflow
 
 ```java
-
-   Queue<Integer> q = new ArrayDeque<>();
-   System.out.println(q.poll());
-
+Queue<Integer> q = new ArrayDeque<>();
+System.out.println(q.poll());
 ```
 
-Reveal output
+<RevealOutput output={"null"}>{"Queue.poll() returns null when the queue is empty."}</RevealOutput>
 
-Challenge 10 of 20
-
-Stack using Deque
+### Challenge 10 — Stack using Deque
 
 ```java
-
-   Deque<Integer> s = new ArrayDeque<>();
-   s.push(10);
-   s.push(20);
-   System.out.println(s.pop());
-
+Deque<Integer> s = new ArrayDeque<>();
+s.push(10);
+s.push(20);
+System.out.println(s.pop());
 ```
 
-Reveal output
+<RevealOutput output={"20"}>{"push adds to the head, and pop removes the most recently pushed value."}</RevealOutput>
 
-Challenge 11 of 20
-
-PriorityQueue head
+### Challenge 11 — PriorityQueue head
 
 ```java
-
-   Queue<Integer> q = new PriorityQueue<>(List.of(30,10,20));
-   System.out.println(q.peek());
-
+Queue<Integer> q = new PriorityQueue<>(List.of(30,10,20));
+System.out.println(q.peek());
 ```
 
-Reveal output
+<RevealOutput output={"10"}>{"The natural-order PriorityQueue exposes the least element at its head."}</RevealOutput>
 
-Challenge 12 of 20
-
-Duplicate map key
+### Challenge 12 — Duplicate map key
 
 ```java
-
-   Map<Integer,String> m = new HashMap<>();
-   m.put(1,"A");
-   m.put(1,"B");
-   System.out.println(m.size());
-   System.out.println(m.get(1));
-
+Map<Integer,String> m = new HashMap<>();
+m.put(1,"A");
+m.put(1,"B");
+System.out.println(m.size());
+System.out.println(m.get(1));
 ```
 
-Reveal output
+<RevealOutput output={"1\nB"}>{"The second put replaces the value for key 1; map size remains one."}</RevealOutput>
 
-Challenge 13 of 20
-
-HashMap null value
+### Challenge 13 — HashMap null value
 
 ```java
-
-   Map<String,Integer> m = new HashMap<>();
-   m.put("A",null);
-   System.out.println(m.getOrDefault("A",0));
-
+Map<String,Integer> m = new HashMap<>();
+m.put("A",null);
+System.out.println(m.getOrDefault("A",0));
 ```
 
-Reveal output
+<RevealOutput output={"null"}>{"getOrDefault uses the default only when there is no mapping; an existing null mapping returns null."}</RevealOutput>
 
-Challenge 14 of 20 Access-order LinkedHashMap
+### Challenge 14 — Access-order LinkedHashMap
 
 ```java
-
-   Map<String,Integer> m = new LinkedHashMap<>(16,0.75f,true);
-   m.put("A",1);
-   m.put("B",2);
-   m.get("A");
-   System.out.println(m);
-
+Map<String,Integer> m = new LinkedHashMap<>(16,0.75f,true);
+m.put("A",1);
+m.put("B",2);
+m.get("A");
+System.out.println(m);
 ```
 
-Reveal output
+<RevealOutput output={"{B=2, A=1}"}>{"Reconstructed expected behavior from the visible code and Java API semantics."}</RevealOutput>
 
-Challenge 15 of 20
-
-Map merge
+### Challenge 15 — Map merge
 
 ```java
-
-   Map<String,Integer> m = new HashMap<>();
-   m.merge("Java",1,Integer::sum);
-   m.merge("Java",1,Integer::sum);
-   System.out.println(m.get("Java"));
-
+Map<String,Integer> m = new HashMap<>();
+m.merge("Java",1,Integer::sum);
+m.merge("Java",1,Integer::sum);
+System.out.println(m.get("Java"));
 ```
 
-Reveal output
+<RevealOutput output={"2"}>{"merge combines the existing value and the new value with Integer::sum."}</RevealOutput>
 
-Challenge 16 of 20
-
-Fail-fast example
+### Challenge 16 — Fail-fast example
 
 ```java
-
-   List<Integer> list = new ArrayList<>(List.of(1,2,3));
-   Iterator<Integer> it = list.iterator();
-   it.next();
-   list.add(4);
-   it.next();
-
+List<Integer> list = new ArrayList<>(List.of(1,2,3));
+Iterator<Integer> it = list.iterator();
+it.next();
+list.add(4);
+it.next();
 ```
 
-Reveal output
+<RevealOutput output={"ConcurrentModificationException"}>{"A structural modification outside the iterator invalidates the expected modification count; fail-fast is best effort."}</RevealOutput>
 
-Challenge 17 of 20 Fixed-size list
+### Challenge 17 — Fixed-size list
 
 ```java
-
-   List<String> a = Arrays.asList("A","B");
-   a.add("C");
-
+List<String> a = Arrays.asList("A","B");
+a.add("C");
 ```
 
-Reveal output
+<RevealOutput output={"UnsupportedOperationException"}>{"Arrays.asList supports element replacement but not structural growth."}</RevealOutput>
 
-Challenge 18 of 20
-
-Unmodifiable view
+### Challenge 18 — Unmodifiable view
 
 ```java
-
-   List<Integer> a = new ArrayList<>(List.of(1));
-   List<Integer> b = Collections.unmodifiableList(a);
-   a.add(2);
-   System.out.println(b);
-
+List<Integer> a = new ArrayList<>(List.of(1));
+List<Integer> b = Collections.unmodifiableList(a);
+a.add(2);
+System.out.println(b);
 ```
 
-Reveal output
+<RevealOutput output={"[1, 2]"}>{"The wrapper rejects writes through the view but reflects changes made to the backing list."}</RevealOutput>
 
-Challenge 19 of 20
-
-Unmodifiable snapshot
+### Challenge 19 — Unmodifiable snapshot
 
 ```java
-
-   List<Integer> a = new ArrayList<>(List.of(1));
-   List<Integer> b = List.copyOf(a);
-   a.add(2);
-   System.out.println(b);
-
+List<Integer> a = new ArrayList<>(List.of(1));
+List<Integer> b = List.copyOf(a);
+a.add(2);
+System.out.println(b);
 ```
 
-Reveal output
+<RevealOutput output={"[1]"}>{"List.copyOf creates an unmodifiable shallow snapshot of the source element sequence."}</RevealOutput>
 
-Challenge 20 of 20
-
-Binary search
+### Challenge 20 — Binary search
 
 ```java
-
-   List<Integer> a = List.of(10,20,30,40);
-   System.out.println(Collections.binarySearch(a,25));
-
+List<Integer> a = List.of(10,20,30,40);
+System.out.println(Collections.binarySearch(a,25));
 ```
 
-Reveal output
+<RevealOutput output={"2"}>{"30 is present at index 2 in the sorted list."}</RevealOutput>
 
-Interactive MCQ assessment — Chapter 7
+### Chapter 7 — multiple-choice assessment
 
-Collections Framework knowledge check 0/30
+[Take the interactive 30-question quiz and receive a score](/library/java/core-java/collections-framework?mode=practice#quiz). The original questions are also available below for self-paced review.
 
-1. Which interface is not a subtype of Collection?
+<details className="answer-reveal">
 
-List
+<summary>Review all 30 questions and explanations</summary>
 
-Set
+<h4>{"1. Which interface is not a subtype of Collection?"}</h4>
 
-Queue
+<ul><li>{"List"}</li><li>{"Set"}</li><li>{"Queue"}</li><li>{"Map"}</li></ul>
 
-Map
+<details className="answer-reveal">
 
-2. What is the underlying structure of ArrayList?
+<summary>Check answer</summary>
 
-Red-black tree
+<p><strong>{"Map"}</strong></p>
 
-Resizable reference array
+<p>{"Map models key-value associations and is a separate interface from Collection, even though both are part of the Collections Framework."}</p>
 
-Doubly linked nodes
+</details>
 
-Binary heap
+<h4>{"2. What is the underlying structure of ArrayList?"}</h4>
 
-3. What is the amortized complexity of ArrayList append?
+<ul><li>{"Red-black tree"}</li><li>{"Resizable reference array"}</li><li>{"Doubly linked nodes"}</li><li>{"Binary heap"}</li></ul>
 
-O(1)
+<details className="answer-reveal">
 
-O(log n)
+<summary>Check answer</summary>
 
-O(n)
+<p><strong>{"Resizable reference array"}</strong></p>
 
-O(n²)
+<p>{"ArrayList maintains a resizable backing array of element references and tracks how many are currently in use."}</p>
 
-4. What is the worst-case indexed access complexity of LinkedList?
+</details>
 
-O(1)
+<h4>{"3. What is the amortized complexity of ArrayList append?"}</h4>
 
-O(log n)
+<ul><li>{"O(1)"}</li><li>{"O(log n)"}</li><li>{"O(n)"}</li><li>{"O(n²)"}</li></ul>
 
-O(n)
+<details className="answer-reveal">
 
-O(n²) 5. Which legacy collection extends Vector?
+<summary>Check answer</summary>
 
-HashSet
+<p><strong>{"O(1)"}</strong></p>
 
-Stack
+<p>{"Most appends fill an available array position. Occasional geometric resizes copy references, but averaged across many appends the cost remains constant."}</p>
 
-ArrayDeque
+</details>
 
-TreeMap
+<h4>{"4. What is the worst-case indexed access complexity of LinkedList?"}</h4>
 
-6. Which data structure prevents duplicate elements?
+<ul><li>{"O(1)"}</li><li>{"O(log n)"}</li><li>{"O(n)"}</li><li>{"O(n²)"}</li></ul>
 
-ArrayList
+<details className="answer-reveal">
 
-Stack
+<summary>Check answer</summary>
 
-Set
+<p><strong>{"O(n)"}</strong></p>
 
-Vector
+<p>{"Finding an arbitrary LinkedList index requires following nodes from a suitable end, so worst-case work grows linearly with list size."}</p>
 
-7. Which map implementation backs ordinary HashSet?
+</details>
 
-TreeMap
+<h4>{"5. Which legacy collection extends Vector?"}</h4>
 
-Hashtable
+<ul><li>{"HashSet"}</li><li>{"Stack"}</li><li>{"ArrayDeque"}</li><li>{"TreeMap"}</li></ul>
 
-HashMap
+<details className="answer-reveal">
 
-EnumMap
+<summary>Check answer</summary>
 
-8. Which set preserves insertion order?
+<p><strong>{"Stack"}</strong></p>
 
-HashSet
+<p>{"Stack is the legacy class extending Vector. Its push and pop operations provide LIFO behavior."}</p>
 
-TreeSet
+</details>
 
-LinkedHashSet
+<h4>{"6. Which data structure prevents duplicate elements?"}</h4>
 
-Set.of()
+<ul><li>{"ArrayList"}</li><li>{"Stack"}</li><li>{"Set"}</li><li>{"Vector"}</li></ul>
 
-9. Which data structure underlies TreeMap?
+<details className="answer-reveal">
 
-Dynamic array
+<summary>Check answer</summary>
 
-Red-black tree
+<p><strong>{"Set"}</strong></p>
 
-Circular array
+<p>{"Set defines uniqueness through its equality or comparison rules. A repeated equivalent element does not increase its size."}</p>
 
-Binary heap 10. What does Queue.poll() return when empty?
+</details>
 
--1
+<h4>{"7. Which map implementation backs ordinary HashSet?"}</h4>
 
-0
+<ul><li>{"TreeMap"}</li><li>{"Hashtable"}</li><li>{"HashMap"}</li><li>{"EnumMap"}</li></ul>
 
-null
+<details className="answer-reveal">
 
-Always an exception
+<summary>Check answer</summary>
 
-11. Which collection is suitable for modern single-threaded stack operations?
+<p><strong>{"HashMap"}</strong></p>
 
-TreeMap
+<p>{"Ordinary HashSet uses a HashMap with the set's elements as keys. The backing map manages hashing and equality checks."}</p>
 
-HashSet
+</details>
 
-ArrayDeque
+<h4>{"8. Which set preserves insertion order?"}</h4>
 
-HashMap
+<ul><li>{"HashSet"}</li><li>{"TreeSet"}</li><li>{"LinkedHashSet"}</li><li>{"Set.of()"}</li></ul>
 
-12. What is the underlying structure of PriorityQueue?
+<details className="answer-reveal">
 
-Binary heap
+<summary>Check answer</summary>
 
-Hash table
+<p><strong>{"LinkedHashSet"}</strong></p>
 
-Doubly linked list
+<p>{"LinkedHashSet maintains its insertion-order encounter sequence in addition to hash-based membership."}</p>
 
-Red-black search tree
+</details>
 
-13. Does PriorityQueue guarantee sorted iterator traversal?
+<h4>{"9. Which data structure underlies TreeMap?"}</h4>
 
-Yes
+<ul><li>{"Dynamic array"}</li><li>{"Red-black tree"}</li><li>{"Circular array"}</li><li>{"Binary heap"}</li></ul>
 
-No
+<details className="answer-reveal">
 
-Only for Integer
+<summary>Check answer</summary>
 
-Only if empty
+<p><strong>{"Red-black tree"}</strong></p>
 
-14. What is HashMap's default load factor?
+<p>{"TreeMap uses a balanced red-black search tree, which organizes entries by key comparison and maintains logarithmic search behavior."}</p>
 
-0.25
+</details>
 
-0.5
+<h4>{"10. What does Queue.poll() return when empty?"}</h4>
 
-0.75
+<ul><li>{"-1"}</li><li>{"0"}</li><li>{"null"}</li><li>{"Always an exception"}</li></ul>
 
-1.5 15. What is the default resize threshold for an allocated 16-bucket HashMap?
+<details className="answer-reveal">
 
-8
+<summary>Check answer</summary>
 
-12
+<p><strong>{"null"}</strong></p>
 
-16
+<p>{"Queue.poll reports an empty queue by returning null under its contract, while remove throws NoSuchElementException."}</p>
 
-24
+</details>
 
-16. Which operator is used in OpenJDK HashMap bucket selection?
+<h4>{"11. Which collection is suitable for modern single-threaded stack operations?"}</h4>
 
-Bitwise AND
+<ul><li>{"TreeMap"}</li><li>{"HashSet"}</li><li>{"ArrayDeque"}</li><li>{"HashMap"}</li></ul>
 
-Logical OR
+<details className="answer-reveal">
 
-Multiplication only
+<summary>Check answer</summary>
 
-Bitwise complement only
+<p><strong>{"ArrayDeque"}</strong></p>
 
-17. Can unequal objects have identical hash codes?
+<p>{"ArrayDeque implements Deque and provides efficient end operations. Using the same end for push and pop produces LIFO stack behavior."}</p>
 
-Yes
+</details>
 
-No
+<h4>{"12. What is the underlying structure of PriorityQueue?"}</h4>
 
-Only if null
+<ul><li>{"Binary heap"}</li><li>{"Hash table"}</li><li>{"Doubly linked list"}</li><li>{"Red-black search tree"}</li></ul>
 
-Only in TreeMap
+<details className="answer-reveal">
 
-18. What is OpenJDK 17's MIN_TREEIFY_CAPACITY?
+<summary>Check answer</summary>
 
-8
+<p><strong>{"Binary heap"}</strong></p>
 
-16
+<p>{"PriorityQueue maintains a binary heap under its comparator or natural ordering. The root gives the next element for polling."}</p>
 
-32
+</details>
 
-64
+<h4>{"13. Does PriorityQueue guarantee sorted iterator traversal?"}</h4>
 
-19. Which map can maintain access order?
+<ul><li>{"Yes"}</li><li>{"No"}</li><li>{"Only for Integer"}</li><li>{"Only if empty"}</li></ul>
 
-TreeMap
+<details className="answer-reveal">
 
-LinkedHashMap
+<summary>Check answer</summary>
 
-Hashtable
+<p><strong>{"No"}</strong></p>
 
-EnumMap 20. Which map is appropriate for concurrent shared-key updates?
+<p>{"Its internal heap only guarantees the priority relationship required for its operations. Iterator traversal is not guaranteed to be sorted."}</p>
 
-Ordinary HashMap without synchronization
+</details>
 
-TreeMap without synchronization
+<h4>{"14. What is HashMap's default load factor?"}</h4>
 
-ConcurrentHashMap
+<ul><li>{"0.25"}</li><li>{"0.5"}</li><li>{"0.75"}</li><li>{"1.5"}</li></ul>
 
-IdentityHashMap without synchronization
+<details className="answer-reveal">
 
-21. Which method can safely remove the last returned element from a supported iterator?
+<summary>Check answer</summary>
 
-iterator.clear()
+<p><strong>{"0.75"}</strong></p>
 
-iterator.remove()
+<p>{"OpenJDK's default load factor is 0.75. It helps determine the threshold at which additional mappings normally trigger resizing."}</p>
 
-iterator.delete()
+</details>
 
-iterator.next()
+<h4>{"15. What is the default resize threshold for an allocated 16-bucket HashMap?"}</h4>
 
-22. What is the method used by Comparable?
+<ul><li>{"8"}</li><li>{"12"}</li><li>{"16"}</li><li>{"24"}</li></ul>
 
-compare()
+<details className="answer-reveal">
 
-compareTo()
+<summary>Check answer</summary>
 
-equalsTo()
+<p><strong>{"12"}</strong></p>
 
-sort()
+<p>{"With 16 buckets and load factor 0.75, the ordinary threshold is 16 times 0.75, or 12. A typical insertion raising size above 12 triggers growth."}</p>
 
-23. What does List.copyOf() return?
+</details>
 
-An ordinary mutable list
+<h4>{"16. Which operator is used in OpenJDK HashMap bucket selection?"}</h4>
 
-A backed mutable view
+<ul><li>{"Bitwise AND"}</li><li>{"Logical OR"}</li><li>{"Multiplication only"}</li><li>{"Bitwise complement only"}</li></ul>
 
-An unmodifiable shallow snapshot of the element sequence
+<details className="answer-reveal">
 
-A deep clone of every object
+<summary>Check answer</summary>
 
-24. Does an unmodifiable list make all its elements immutable?
+<p><strong>{"Bitwise AND"}</strong></p>
 
-Yes
+<p>{"OpenJDK HashMap uses a spread hash and a bitwise AND with length minus one when computing the bucket index in a power-of-two table."}</p>
 
-No
+</details>
 
-Only for records
+<h4>{"17. Can unequal objects have identical hash codes?"}</h4>
 
-Only for ArrayList 25. Which iterator mechanism is used by CopyOnWriteArrayList?
+<ul><li>{"Yes"}</li><li>{"No"}</li><li>{"Only if null"}</li><li>{"Only in TreeMap"}</li></ul>
 
-Snapshot
+<details className="answer-reveal">
 
-Treeification
+<summary>Check answer</summary>
 
-Primitive indexing only
+<p><strong>{"Yes"}</strong></p>
 
-Always fail-fast
+<p>{"Unequal objects may collide and return identical hash codes. equals decides logical equality after a hash-based candidate lookup."}</p>
 
-26. Which method waits for an element from an empty BlockingQueue?
+</details>
 
-peek()
+<h4>{"18. What is OpenJDK 17's MIN_TREEIFY_CAPACITY?"}</h4>
 
-element()
+<ul><li>{"8"}</li><li>{"16"}</li><li>{"32"}</li><li>{"64"}</li></ul>
 
-take()
+<details className="answer-reveal">
 
-contains()
+<summary>Check answer</summary>
 
-27. Which collection is best suited to sorted-key range queries?
+<p><strong>{"64"}</strong></p>
 
-HashMap
+<p>{"In OpenJDK 17, MIN_TREEIFY_CAPACITY is 64. A densely occupied bin in a smaller table may trigger resizing instead of treeification."}</p>
 
-ArrayList
+</details>
 
-TreeMap
+<h4>{"19. Which map can maintain access order?"}</h4>
 
-ArrayDeque
+<ul><li>{"TreeMap"}</li><li>{"LinkedHashMap"}</li><li>{"Hashtable"}</li><li>{"EnumMap"}</li></ul>
 
-28. What happens when the same key is supplied to Map.put() again?
+<details className="answer-reveal">
 
-A duplicate key is added
+<summary>Check answer</summary>
 
-Its associated value is replaced
+<p><strong>{"LinkedHashMap"}</strong></p>
 
-The entire map is cleared
+<p>{"LinkedHashMap supports a constructor option for access ordering. A linked ordering structure tracks entries alongside the hash lookup structure."}</p>
 
-An exception is always thrown
+</details>
 
-29. Which method returns a backed view of map keys?
+<h4>{"20. Which map is appropriate for concurrent shared-key updates?"}</h4>
 
-keysArray()
+<ul><li>{"Ordinary HashMap without synchronization"}</li><li>{"TreeMap without synchronization"}</li><li>{"ConcurrentHashMap"}</li><li>{"IdentityHashMap without synchronization"}</li></ul>
 
-keySet()
+<details className="answer-reveal">
 
-getKeys()
+<summary>Check answer</summary>
 
-values()
+<p><strong>{"ConcurrentHashMap"}</strong></p>
 
-30. Which collection generally supports faster arbitrary indexed access? LinkedList
+<p>{"ConcurrentHashMap supports concurrent calls and suitable atomic per-key operations such as merge or compute for shared updates."}</p>
 
-ArrayList
+</details>
 
-HashSet
+<h4>{"21. Which method can safely remove the last returned element from a supported iterator?"}</h4>
 
-PriorityQueue
+<ul><li>{"iterator.clear()"}</li><li>{"iterator.remove()"}</li><li>{"iterator.delete()"}</li><li>{"iterator.next()"}</li></ul>
 
-Submit assessment
+<details className="answer-reveal">
 
+<summary>Check answer</summary>
+
+<p><strong>{"iterator.remove()"}</strong></p>
+
+<p>{"After next returns an element, iterator.remove can remove that element if the iterator supports the operation, allowing its traversal state to remain coordinated."}</p>
+
+</details>
+
+<h4>{"22. What is the method used by Comparable?"}</h4>
+
+<ul><li>{"compare()"}</li><li>{"compareTo()"}</li><li>{"equalsTo()"}</li><li>{"sort()"}</li></ul>
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+<p><strong>{"compareTo()"}</strong></p>
+
+<p>{"Comparable defines the natural-order method compareTo, which reports the sign of the ordering comparison."}</p>
+
+</details>
+
+<h4>{"23. What does List.copyOf() return?"}</h4>
+
+<ul><li>{"An ordinary mutable list"}</li><li>{"A backed mutable view"}</li><li>{"An unmodifiable shallow snapshot of the element sequence"}</li><li>{"A deep clone of every object"}</li></ul>
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+<p><strong>{"An unmodifiable shallow snapshot of the element sequence"}</strong></p>
+
+<p>{"List.copyOf returns an unmodifiable list of the supplied element references. Later structural changes to a mutable source are not reflected in the copy."}</p>
+
+</details>
+
+<h4>{"24. Does an unmodifiable list make all its elements immutable?"}</h4>
+
+<ul><li>{"Yes"}</li><li>{"No"}</li><li>{"Only for records"}</li><li>{"Only for ArrayList"}</li></ul>
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+<p><strong>{"No"}</strong></p>
+
+<p>{"The list structure cannot be modified through its unmodifiable contract, but mutable element objects may still be changed through another permitted reference."}</p>
+
+</details>
+
+<h4>{"25. Which iterator mechanism is used by CopyOnWriteArrayList?"}</h4>
+
+<ul><li>{"Snapshot"}</li><li>{"Treeification"}</li><li>{"Primitive indexing only"}</li><li>{"Always fail-fast"}</li></ul>
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+<p><strong>{"Snapshot"}</strong></p>
+
+<p>{"CopyOnWriteArrayList iterators observe the array snapshot captured when they are created. Later collection updates do not alter their traversal snapshot."}</p>
+
+</details>
+
+<h4>{"26. Which method waits for an element from an empty BlockingQueue?"}</h4>
+
+<ul><li>{"peek()"}</li><li>{"element()"}</li><li>{"take()"}</li><li>{"contains()"}</li></ul>
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+<p><strong>{"take()"}</strong></p>
+
+<p>{"take waits for an element if necessary and removes the head according to the queue's implementation. It can be interrupted."}</p>
+
+</details>
+
+<h4>{"27. Which collection is best suited to sorted-key range queries?"}</h4>
+
+<ul><li>{"HashMap"}</li><li>{"ArrayList"}</li><li>{"TreeMap"}</li><li>{"ArrayDeque"}</li></ul>
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+<p><strong>{"TreeMap"}</strong></p>
+
+<p>{"TreeMap supports sorted keys and NavigableMap operations such as subMap, which allow key-range traversal in comparator order."}</p>
+
+</details>
+
+<h4>{"28. What happens when the same key is supplied to Map.put() again?"}</h4>
+
+<ul><li>{"A duplicate key is added"}</li><li>{"Its associated value is replaced"}</li><li>{"The entire map is cleared"}</li><li>{"An exception is always thrown"}</li></ul>
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+<p><strong>{"Its associated value is replaced"}</strong></p>
+
+<p>{"Putting a value under an equivalent existing key updates that mapping's associated value. The number of mappings generally does not increase."}</p>
+
+</details>
+
+<h4>{"29. Which method returns a backed view of map keys?"}</h4>
+
+<ul><li>{"keysArray()"}</li><li>{"keySet()"}</li><li>{"getKeys()"}</li><li>{"values()"}</li></ul>
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+<p><strong>{"keySet()"}</strong></p>
+
+<p>{"keySet provides a backed key view. Compatible supported removals through that view alter the underlying map mappings."}</p>
+
+</details>
+
+<h4>{"30. Which collection generally supports faster arbitrary indexed access?"}</h4>
+
+<ul><li>{"LinkedList"}</li><li>{"ArrayList"}</li><li>{"HashSet"}</li><li>{"PriorityQueue"}</li></ul>
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+<p><strong>{"ArrayList"}</strong></p>
+
+<p>{"ArrayList uses direct indexed backing-array access, whereas LinkedList may traverse nodes to reach a given position."}</p>
+
+</details>
+
+</details>
 
 ### Understand the why and how
 
 Trace each collection operation by writing the logical entries after every statement. Distinguish insertion order, sorted order and unspecified encounter order. Evaluate equality and hashing rules before predicting size or lookup.
 
 Explain which API contract guarantees each predicted output and which observations could vary by implementation.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Track entries after each operation and compare membership using the relevant equality or ordering contract. Linked insertion order or sorted order can justify an exact iteration prediction. For an unspecified encounter order, only the supported membership properties are guaranteed.
+
+</details>

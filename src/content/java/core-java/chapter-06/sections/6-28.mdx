@@ -1,8 +1,10 @@
 Complete these exercises in increasing order of difficulty.
 
-Chapter 6 practical lab tracker 0/32
+### Practice and track your progress
 
-Level 1 — Exception fundamentals 0/6
+[Open the interactive assignment tracker](/library/java/core-java/exception-handling-and-file-handling?mode=practice#assignments). It records your completion of the 32 exercises as you work through the levels below.
+
+### Level 1 — Exception fundamentals (6 assignments)
 
 Safe division calculator
 
@@ -26,7 +28,9 @@ Build a four-method call chain and observe which methods complete abruptly.
 
 Bytecode inspection
 
-Compile the original division-by-zero example and inspect the exception table using javap - c. Level 2 — Advanced exception handling 0/6
+Compile the original division-by-zero example and inspect the exception table using javap - c.
+
+### Level 2 — Advanced exception handling (6 assignments)
 
 Custom exception
 
@@ -56,7 +60,7 @@ Resource initialization failure
 
 Simulate failure when constructing the second resource and observe closing of the first.
 
-Level 3 — File operations 0/8
+### Level 3 — File operations (8 assignments)
 
 File metadata viewer
 
@@ -102,7 +106,7 @@ Random-access binary records
 
 ```
 
-Level 4 — Advanced I/O and reliability 0/7
+### Level 4 — Advanced I/O and reliability (7 assignments)
 
 Buffered I/O experiment
 
@@ -132,7 +136,7 @@ Safe report publication
 
 Write to a temporary file and replace an existing report only after successful completion.
 
-Level 5 — Mini-project extensions 0/5
+### Level 5 — Mini-project extensions (5 assignments)
 
 StudentFileApp extension
 
@@ -354,3 +358,10 @@ Start Chapter 7
 When implementing an assignment, define the success contract and a failure contract first. Identify input validation, expected exception types, resource ownership and cleanup.
 
 Run one valid input, one malformed input and one missing or inaccessible file case. Explain which operation detects each condition and which caller is responsible for handling it.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+A valid input reaches the intended result. Invalid text is rejected at parse or validation. An absent or inaccessible file fails at the filesystem operation. The selected layer handles, reports or propagates each failure and closes owned resources.
+
+</details>

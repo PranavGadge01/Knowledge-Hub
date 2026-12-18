@@ -137,3 +137,10 @@ CompletableFuture's documented execution policies and completion contracts are i
 CompletableFuture represents an eventual result and supports composing dependent stages. A later stage receives the preceding result when its triggering condition is met. Different variants control whether execution can occur asynchronously through an executor.
 
 Start a stage returning 2, then apply a function multiplying it by 3. The derived future completes with 6. Explain how thenApply differs from thenCompose when the callback itself returns another future.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+thenApply transforms a completed value and completes a derived future with that transformation's result. thenCompose accepts a transformation that produces another completion stage and combines its eventual outcome without leaving nested future values.
+
+</details>

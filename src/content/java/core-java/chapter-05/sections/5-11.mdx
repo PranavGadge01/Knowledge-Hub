@@ -216,3 +216,10 @@ Directly based on pages 9–12 of your original Java.BasicAdv.pdf notes.
 Regular expressions describe a set of matching character sequences. Pattern compiles the expression and Matcher applies that compiled pattern to an input. A formatting method instead takes values and a format specification to produce a text representation.
 
 Match a string containing digits against a digit pattern, then format an integer with a width specifier. Explain why one operation validates text while the other produces it, and why a Java string literal may need escaped backslashes in a regex.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The regex matcher interprets a pattern and checks whether input follows its rules. Formatting builds text from typed values. Java source parsing also interprets backslashes inside ordinary string literals, so regex escapes may require source-level escaping.
+
+</details>

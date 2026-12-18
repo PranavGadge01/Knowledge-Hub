@@ -27,41 +27,27 @@ Real operating systems also cache and buffer I/O. The diagram illustrates the ro
 
 
 ```java
-
- import java.io.*;
- import java.nio.file.*;
- public class BufferedCopyDemo {
- public static void main(String[] args)
- throws IOException {
- Path source = Path.of("source.bin");
- Path destination = Path.of("copy.bin");
- try (
-
-```
-
-BufferedInputStream input =
-
-```java
-
- new BufferedInputStream(
- Files.newInputStream(source)
- );
-
-```
-
-BufferedOutputStream output =
-
-```java
-
- new BufferedOutputStream(
- Files.newOutputStream(destination)
- )
- ) {
- input.transferTo(output);
- }
- }
- }
-
+import java.io.*;
+import java.nio.file.*;
+public class BufferedCopyDemo {
+    public static void main(String[] args)
+    throws IOException {
+        Path source = Path.of("source.bin");
+        Path destination = Path.of("copy.bin");
+        try (
+            BufferedInputStream input =
+            new BufferedInputStream(
+            Files.newInputStream(source)
+        );
+            BufferedOutputStream output =
+            new BufferedOutputStream(
+            Files.newOutputStream(destination)
+        )
+        ) {
+            input.transferTo(output);
+        }
+    }
+}
 ```
 
 The BufferedInputStream wraps an existing InputStream.
@@ -79,36 +65,28 @@ The benefits depend on access patterns. A buffer may provide limited additional 
 BufferedReader is particularly convenient for reading text line by line.
 
 ```java
-
- import java.io.BufferedReader;
- import java.io.IOException;
- import java.nio.file.Files;
- import java.nio.file.Path;
- public class LineReaderDemo {
- public static void main(String[] args)
- throws IOException {
- try (BufferedReader reader =
- Files.newBufferedReader(
- Path.of("students.txt")
- )) {
- String line;
- int lineNumber = 1;
- while ((line = reader.readLine()) != null) {
- System.out.println(
-
-```
-
-lineNumber + ": " + line
-
-```java
-
- );
- lineNumber++;
- }
- }
- }
- }
-
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+public class LineReaderDemo {
+    public static void main(String[] args)
+    throws IOException {
+        try (BufferedReader reader =
+            Files.newBufferedReader(
+            Path.of("students.txt")
+        )) {
+            String line;
+            int lineNumber = 1;
+            while ((line = reader.readLine()) != null) {
+                System.out.println(
+                    lineNumber + ": " + line
+                );
+                lineNumber++;
+            }
+        }
+    }
+}
 ```
 
 Given students.txt:
@@ -134,29 +112,28 @@ An empty line returns an empty String, not null.
 
 
 ```java
-
- import java.io.BufferedWriter;
- import java.io.IOException;
- import java.nio.file.Files;
- import java.nio.file.Path;
- public class LineWriterDemo {
- public static void main(String[] args)
- throws IOException {
- try (BufferedWriter writer =
- Files.newBufferedWriter(
- Path.of("students.txt")
- )) {
- writer.write("Amit");
- writer.newLine();
- writer.write("Neha");
- writer.newLine();
- writer.write("Rahul");
- }
- }
- }
-newLine() writes the platform-specific line separator.
-
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+public class LineWriterDemo {
+    public static void main(String[] args)
+    throws IOException {
+        try (BufferedWriter writer =
+            Files.newBufferedWriter(
+            Path.of("students.txt")
+        )) {
+            writer.write("Amit");
+            writer.newLine();
+            writer.write("Neha");
+            writer.newLine();
+            writer.write("Rahul");
+        }
+    }
+}
 ```
+
+`newLine()` writes the platform-specific line separator.
 
 If you are writing a file format that requires LF specifically, write "\n" explicitly.
 
@@ -187,27 +164,9 @@ Can be called during a session Usually called at the end of ownership
 
 Does not guarantee physical disk durability Also does not universally guarantee physical durability
 
-Interactive output buffer simulator
+### Follow buffered output
 
-Virtual buffered writer — UTF-16 units for illustration
-
-Text to write
-
-Java Java output buffer
-
-(empty)
-
-0 pending units Downstream output
-
-(empty)
-
-0 delivered units
-
-Writer open
-
-write() flush() close()
-
-Reset
+The output-buffer experiment below starts with an open writer, an empty buffer and empty downstream output. Write text and compare the pending and delivered UTF-16 units, then flush or close the writer to see the transition.
 
 Educational 16-unit buffer. Actual Java buffering and forwarding strategies differ. Downstream output is not necessarily durable disk storage.
 
@@ -218,14 +177,12 @@ Educational 16-unit buffer. Actual Java buffering and forwarding strategies diff
 Both can be used to read text.
 
 ```java
-
- try (Scanner scanner =
- new Scanner(Path.of("students.txt"))) {
- while (scanner.hasNextLine()) {
- System.out.println(scanner.nextLine());
- }
- }
-
+try (Scanner scanner =
+    new Scanner(Path.of("students.txt"))) {
+    while (scanner.hasNextLine()) {
+        System.out.println(scanner.nextLine());
+    }
+}
 ```
 
 Scanner provides convenient token parsing, including nextInt() and nextDouble().
@@ -246,12 +203,10 @@ After reading the number, nextLine() may consume the remaining part of that same
 For line-oriented input, a reliable alternative is:
 
 ```java
-
- int age = Integer.parseInt(
- scanner.nextLine().strip()
- );
- String name = scanner.nextLine();
-
+int age = Integer.parseInt(
+    scanner.nextLine().strip()
+);
+String name = scanner.nextLine();
 ```
 
 #### 6.21.7 PrintWriter and formatted output
@@ -259,29 +214,21 @@ For line-oriented input, a reliable alternative is:
 
 
 ```java
-
- import java.io.PrintWriter;
- import java.nio.charset.StandardCharsets;
- try (PrintWriter writer =
- new PrintWriter(
- "report.txt",
-
-```
-
-StandardCharsets.UTF_8
-
-```java
-
- )) {
- writer.println("STUDENT REPORT");
- writer.printf("Marks: %d%n", 85);
- if (writer.checkError()) {
- throw new IllegalStateException(
- "Report writing failed"
- );
- }
- }
-
+import java.io.PrintWriter;
+import java.nio.charset.StandardCharsets;
+try (PrintWriter writer =
+    new PrintWriter(
+    "report.txt",
+    StandardCharsets.UTF_8
+)) {
+    writer.println("STUDENT REPORT");
+    writer.printf("Marks: %d%n", 85);
+    if (writer.checkError()) {
+        throw new IllegalStateException(
+            "Report writing failed"
+        );
+    }
+}
 ```
 
 PrintWriter offers convenient print(), println() and printf() methods.
@@ -298,3 +245,10 @@ However, it commonly records I/O failures internally rather than throwing IOExce
 Buffering stores units of data temporarily to reduce repeated calls to the underlying input or output resource. A reader may refill its buffer when needed, and a buffered writer may accumulate written content until a flush or close.
 
 If you write a short line and immediately inspect the destination, some data can remain buffered. Calling flush sends pending data through the wrapped writer. Explain why flushing a Java writer does not by itself establish a durable disk commit.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Flush passes pending Java-buffered data to the underlying stream as documented. That is distinct from forcing operating-system caches or storage hardware to commit the data durably. Closing also releases the appropriate resource.
+
+</details>

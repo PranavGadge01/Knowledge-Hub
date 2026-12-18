@@ -295,3 +295,10 @@ Also note that `Double.MIN_VALUE` represents the smallest positive nonzero doubl
 Parsing reads a text representation according to rules and creates a typed value. A cast performs a type conversion on a value already represented in the program.
 
 `Integer.parseInt("42")` returns the integer 42, but a malformed string such as "4x" causes a NumberFormatException. A conversion of a double to int instead follows numeric conversion rules. Explain which operation needs to interpret characters.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Parsing examines characters to decide whether they encode a valid number. Numeric conversion operates on an existing numeric value. The text 4x fails integer parsing, while conversion of an existing double follows specified numeric rules rather than inspecting characters.
+
+</details>

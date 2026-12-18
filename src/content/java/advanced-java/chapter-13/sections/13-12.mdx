@@ -41,3 +41,10 @@ Do not fix every lazy-loading failure by making every association eager. Choose 
 Lazy loading postpones retrieving certain associated state until an operation requires it, using mechanisms such as proxies or persistent collection wrappers. A usable persistence context is often needed for the delayed load.
 
 Retrieving ten students and then accessing each lazy association may trigger extra individual queries, creating an N+1 pattern. Explain how a suitable fetch plan can obtain the needed state before the application traverses it and why loading every association eagerly can also waste work.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The initial student query may return ten entities. Accessing a lazy association one by one can request further queries under that fetch strategy. A deliberate fetch plan such as a suitable join fetch or batch strategy can reduce additional round trips without indiscriminately loading every relationship.
+
+</details>

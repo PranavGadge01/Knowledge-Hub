@@ -6,7 +6,17 @@ It is especially useful for simple shared status flags or publishing an independ
 
 A worker can check this flag:
 
+```java
+while (!stopRequested) {
+    doSmallUnitOfWork();
+}
+```
+
 Another thread can request termination:
+
+```java
+stopRequested = true;
+```
 
 Appropriate volatile reads observe the published update according to Java's memory model.
 
@@ -32,7 +42,7 @@ Thread.onSpinWait(), introduced in Java 9, is only a runtime hint. It does not e
 
 No.
 
-The operation: is still a read-modify-write sequence.
+The operation `count++` is still a read-modify-write sequence.
 
 Two threads may read the same value and overwrite each other's updates.
 
@@ -40,27 +50,44 @@ Volatile provides visibility and ordering guarantees, not automatic mutual exclu
 
 #### 9.10.4 AtomicInteger
 
-Java provides atomic variable classes under:
+Java provides atomic variable classes under `java.util.concurrent.atomic`.
 
-AtomicInteger supports indivisible updates such as:
+`AtomicInteger` supports indivisible updates such as:
 
-Complete atomic counter program
+```java
+AtomicInteger count = new AtomicInteger();
+int current = count.incrementAndGet();
+```
 
-**Expected output:**
+The returned value is the new counter value. Other threads cannot interleave another update inside that single `incrementAndGet()` operation.
 
-I verified both the synchronized and AtomicInteger counter approaches with two concurrent workers performing 100,000 increments each.
+In the complete counter program, two workers each perform 100,000 increments, so the expected final value is 200,000.
+
 
 #### 9.10.5 Compare-and-set — CAS
 
 CAS is an atomic operation that conditionally updates a value only when it still matches an expected value.
 
-**Result:**
+For example, if the value starts at 10 and another operation changes it to 20 before the CAS runs:
 
-Another operation: returns false because the current value is now 20.
+```java
+boolean changed = value.compareAndSet(10, 11);
+```
+
+`changed` is `false` because the current value is now 20. The stale expected value does not overwrite the newer value.
 
 This enables concurrent update algorithms that retry when another thread has changed the state.
 
 Conceptual increment:
+
+```java
+while (true) {
+    int current = value.get();
+    if (value.compareAndSet(current, current + 1)) {
+        break;
+    }
+}
+```
 
 AtomicInteger's actual implementation can use different JVM intrinsics and processor- level atomic operations. The loop illustrates the algorithm rather than reproducing its exact source.
 
@@ -121,3 +148,10 @@ Do not replace a lock protecting multiple related variables with separate atomic
 Volatile gives specified visibility and ordering for reads and writes of a field. It does not combine a multi-step calculation into one atomic action. AtomicInteger exposes operations that can perform a coordinated update.
 
 Two threads incrementing a volatile int may still lose an update. Using incrementAndGet on one AtomicInteger makes the increment a single atomic operation under its contract. Explain why the two mechanisms address different needs.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Volatile provides visibility and ordering for the field's reads and writes. The increment expression combines several actions, so a lost update remains possible. AtomicInteger.incrementAndGet provides an atomic increment relative to other operations under its contract.
+
+</details>

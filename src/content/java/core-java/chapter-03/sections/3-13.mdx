@@ -179,3 +179,10 @@ Compare the [overload-resolution experiment in Chapter 2](/library/java/core-jav
 Overloading gives one method name several parameter signatures. javac examines the arguments' compile-time types and applicable methods, then chooses the most specific applicable signature under the language rules.
 
 For overloads `show(Object o)` and `show(String s)`, an Object variable containing a String selects the Object signature. If that selected signature is virtual and overridden, runtime dispatch can choose its overriding implementation. Explain the two separate decisions.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The compiler selects `show(Object)` because the argument expression is declared Object, even if its runtime value refers to a String. If the chosen signature is virtual, the actual receiver determines its overriding implementation.
+
+</details>

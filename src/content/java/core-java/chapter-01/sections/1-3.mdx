@@ -183,3 +183,10 @@ A feature has value when it solves a real problem. Type checking catches incompa
 Consider a variable declared as int. javac can reject assigning a String to it. A legal array access with an invalid index is different because the runtime must check the index when the expression executes.
 
 Explain which mechanism catches each failure and why portability still depends on a compatible runtime.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+An incompatible assignment can be rejected by javac when it checks types. Access to an array at a runtime-dependent invalid index is detected during execution and throws an exception. The JVM also needs to support the class-file version and APIs used.
+
+</details>

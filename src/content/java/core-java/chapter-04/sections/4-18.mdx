@@ -126,3 +126,10 @@ A helper class can also be launched directly if it is loadable and provides a va
 Access control restricts which code can refer to declarations. A private member belongs to its declaring class's access boundary, while public, protected and package access have distinct rules.
 
 A class may keep a counter private and expose a public increment method that maintains its rules. The object's field remains allocated regardless of which external caller can access it. Explain the difference between a visibility rule and the lifetime of stored data.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Access rules control whether a declaration can be used by source or linked code. A private field still exists as part of its object's state. It remains available to allowed code for the appropriate lifetime regardless of visibility to unrelated callers.
+
+</details>

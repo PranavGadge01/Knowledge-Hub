@@ -22,11 +22,9 @@ There is no separate ByteStream, ShortStream, CharStream or FloatStream.
 
 
 ```java
-
- IntStream.of(10, 20, 30);
- IntStream.range(1, 5);
- IntStream.rangeClosed(1, 5);
-
+IntStream.of(10, 20, 30);
+IntStream.range(1, 5);
+IntStream.rangeClosed(1, 5);
 ```
 
 Difference:
@@ -49,14 +47,10 @@ IntStream primitive = numbers.stream().mapToInt(Integer::intValue);
 
 Going back to reference values:
 
-List&lt;Integer&gt; numbers =
-
 ```java
-
- IntStream.rangeClosed(1, 5)
- .boxed()
- .collect(Collectors.toList());
-
+List<Integer> numbers = IntStream.rangeClosed(1, 5)
+.boxed()
+.collect(Collectors.toList());
 ```
 
 Stream&lt;Integer&gt;
@@ -136,3 +130,10 @@ Use an appropriate wider type or checked arithmetic when overflow must be detect
 Primitive streams such as IntStream move primitive values through numeric operations and can reduce the need for wrapper objects. Their APIs provide specialized numeric methods.
 
 Mapping student records to int marks with mapToInt lets sum combine ints directly. A stream of Integer objects instead has reference values and may require unboxing. Explain why the result can be the same and how the representation differs.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+IntStream represents numeric elements through primitive-specialized operations. It can sum without requiring an Integer reference for every stream value. `Stream<Integer>` has reference elements that may need unboxing when participating in arithmetic.
+
+</details>

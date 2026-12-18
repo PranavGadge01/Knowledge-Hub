@@ -19,50 +19,33 @@ We will study the complete Java concurrency model in Chapter 9. For now, underst
 
 
 
-List&lt;Integer&gt; list =
-
 ```java
-
- Collections.synchronizedList(
- new ArrayList<>()
- );
-
+List<Integer> list = Collections.synchronizedList(
+    new ArrayList<>()
+);
 ```
 
 This wraps the underlying collection with synchronization for applicable operations.
 
 Similar wrappers exist for sets and maps:
 
-Set&lt;Integer&gt; set =
-
 ```java
-
- Collections.synchronizedSet(
- new HashSet<>()
- );
-
-```
-
-Map&lt;Integer, String&gt; map =
-
-```java
-
- Collections.synchronizedMap(
- new HashMap<>()
- );
-
+Set<Integer> set = Collections.synchronizedSet(
+    new HashSet<>()
+);
+Map<Integer, String> map = Collections.synchronizedMap(
+    new HashMap<>()
+);
 ```
 
 However, iteration over a synchronized list generally requires explicit synchronization on the returned wrapper:
 
 ```java
-
- synchronized (list) {
- for (Integer value : list) {
- System.out.println(value);
- }
- }
-
+synchronized (list) {
+    for (Integer value : list) {
+        System.out.println(value);
+    }
+}
 ```
 
 All access must follow the applicable synchronization discipline. Directly modifying the original backing collection can bypass the wrapper.
@@ -83,37 +66,21 @@ Conceptually, a modification publishes a new backing-array state instead of chan
 Complete snapshot-iteration example
 
 ```java
-
- import java.util.Iterator;
- import java.util.concurrent.CopyOnWriteArrayList;
- public class CopyOnWriteDemo {
- public static void main(String[] args) {
-
-```
-
-CopyOnWriteArrayList&lt;String&gt; names =
-
-```java
-
- new CopyOnWriteArrayList<>();
- names.add("Amit");
- names.add("Neha");
-
-```
-
-Iterator&lt;String&gt; iterator =
-
-```java
-
- names.iterator();
- names.add("Rahul");
- while (iterator.hasNext()) {
- System.out.println(iterator.next());
- }
- System.out.println("Current: " + names);
- }
- }
-
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
+public class CopyOnWriteDemo {
+    public static void main(String[] args) {
+        CopyOnWriteArrayList<String> names = new CopyOnWriteArrayList<>();
+        names.add("Amit");
+        names.add("Neha");
+        Iterator<String> iterator = names.iterator();
+        names.add("Rahul");
+        while (iterator.hasNext()) {
+            System.out.println(iterator.next());
+        }
+        System.out.println("Current: " + names);
+    }
+}
 ```
 
 **Expected output:**
@@ -156,11 +123,8 @@ A BlockingQueue can coordinate producers and consumers.
 
 Suppose one thread accepts incoming jobs, while another thread processes them.
 
-BlockingQueue&lt;String&gt; jobs =
-
 ```java
-
- new ArrayBlockingQueue<>(10);
+ BlockingQueue<String> jobs = new ArrayBlockingQueue<>(10);
 
 ```
 
@@ -187,42 +151,33 @@ These operations can be interrupted.
 Complete producer-consumer example
 
 ```java
-
- import java.util.concurrent.*;
- public class BlockingQueueDemo {
- public static void main(String[] args)
- throws InterruptedException {
-
-```
-
-BlockingQueue&lt;String&gt; queue =
-
-```java
-
- new ArrayBlockingQueue<>(2);
- Thread producer = new Thread(() -> {
- try {
- queue.put("Job A");
- queue.put("Job B");
- queue.put("DONE");
- } catch (InterruptedException e) {
- Thread.currentThread().interrupt();
- }
- });
- producer.start();
- while (true) {
- String job = queue.take();
- if ("DONE".equals(job)) {
- break;
- }
- System.out.println(
- "Processing: " + job
- );
- }
- producer.join();
- }
- }
-
+import java.util.concurrent.*;
+public class BlockingQueueDemo {
+    public static void main(String[] args)
+    throws InterruptedException {
+        BlockingQueue<String> queue = new ArrayBlockingQueue<>(2);
+        Thread producer = new Thread(() -> {
+                try {
+                    queue.put("Job A");
+                    queue.put("Job B");
+                    queue.put("DONE");
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                }
+            });
+        producer.start();
+        while (true) {
+            String job = queue.take();
+            if ("DONE".equals(job)) {
+                break;
+            }
+            System.out.println(
+                "Processing: " + job
+            );
+        }
+        producer.join();
+    }
+}
 ```
 
 Expected output under ordinary uninterrupted execution:
@@ -257,3 +212,10 @@ These collections provide different concurrency and traversal contracts; thread-
 Thread-safe collections coordinate their own documented operations. Compound workflows involving multiple separate calls may still require atomic APIs or external coordination.
 
 Two threads can read a shared count and each write the incremented value, losing one update even when each individual access is synchronized. Explain why an atomic update operation protects a broader invariant.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+An individually synchronized read and write does not make their combination atomic. Both threads can read the same old value and overwrite each other's updates. Use a suitable atomic operation or a shared lock that covers the full invariant.
+
+</details>

@@ -68,3 +68,10 @@ Important: `Student b = a;` does not copy the Student object. It copies the refe
 In `Student a = new Student(); Student b = a;`, the second assignment copies a reference value. Both names can reach the same Student. If `b.name = "Neha";`, reading the name through a observes the same changed object, assuming the field is accessible.
 
 Then assigning `b = new Student();` changes which object b refers to. It leaves a referring to the first Student. Draw two variable boxes and two object boxes and explain the arrows after each statement.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+After the first two assignments, a and b both point to Student A. Mutating it through b changes Student A. The second new expression creates Student B and reassigns b, leaving a's route to Student A intact.
+
+</details>

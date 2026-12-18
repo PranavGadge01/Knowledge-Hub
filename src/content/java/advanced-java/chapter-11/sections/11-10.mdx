@@ -49,3 +49,10 @@ Do not open one JDBC Connection in init and share it across every request. Confi
 The servlet lifecycle defines who controls the object over time. The container creates the servlet instance, initializes it, invokes request-handling methods when requests arrive, and eventually destroys it. An initialization callback can arrange shared resources needed during service.
 
 A single initialized servlet can handle many requests. Each invocation receives request-specific objects. Explain why storing a request-specific ID in an instance field can allow requests to interfere with each other.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The servlet object can be reused for many requests. A mutable instance field therefore can be shared by concurrent invocations, while ordinary invocation-local request references are specific to a call. Keeping one request's data in a shared field can expose it to another request.
+
+</details>

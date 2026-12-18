@@ -21,28 +21,19 @@ A PriorityQueue can efficiently retrieve the next job according to that rule.
 
 
 ```java
-
- import java.util.PriorityQueue;
- public class PriorityDemo {
- public static void main(String[] args) {
-
-```
-
-PriorityQueue&lt;Integer&gt; queue =
-
-```java
-
- new PriorityQueue<>();
- queue.offer(40);
- queue.offer(10);
- queue.offer(30);
- queue.offer(20);
- while (!queue.isEmpty()) {
- System.out.println(queue.poll());
- }
- }
- }
-
+import java.util.PriorityQueue;
+public class PriorityDemo {
+    public static void main(String[] args) {
+        PriorityQueue<Integer> queue = new PriorityQueue<>();
+        queue.offer(40);
+        queue.offer(10);
+        queue.offer(30);
+        queue.offer(20);
+        while (!queue.isEmpty()) {
+            System.out.println(queue.poll());
+        }
+    }
+}
 ```
 
 **Output:**
@@ -139,18 +130,14 @@ Implements the basic binary min-heap algorithm. The exact internal ordering of e
 
 
 
-PriorityQueue&lt;Integer&gt; queue =
-
 ```java
-
- new PriorityQueue<>(
- Comparator.reverseOrder()
- );
- queue.offer(10);
- queue.offer(40);
- queue.offer(20);
- System.out.println(queue.poll());
-
+PriorityQueue<Integer> queue = new PriorityQueue<>(
+    Comparator.reverseOrder()
+);
+queue.offer(10);
+queue.offer(40);
+queue.offer(20);
+System.out.println(queue.poll());
 ```
 
 **Output:**
@@ -164,49 +151,27 @@ Instead of implementing a separate max-heap class, we provide the reversed order
 
 
 ```java
-
- import java.util.*;
- public class PrintQueueDemo {
- record PrintJob(
-
-```
-
-int id, String name, int pages
-
-```java
-
- ) {}
- public static void main(String[] args) {
-
-```
-
-Comparator&lt;PrintJob&gt; order =
-
-```java
-
- Comparator.comparingInt(PrintJob::pages)
- .thenComparingInt(PrintJob::id);
-
-```
-
-Queue&lt;PrintJob&gt; jobs =
-
-```java
-
- new PriorityQueue<>(order);
- jobs.offer(new PrintJob(1, "Assignment", 20));
- jobs.offer(new PrintJob(2, "Resume", 2));
- jobs.offer(new PrintJob(3, "Notes", 50));
- jobs.offer(new PrintJob(4, "Form", 1));
- while (!jobs.isEmpty()) {
- PrintJob job = jobs.poll();
- System.out.println(
- job.name() + ": " + job.pages()
- );
- }
- }
- }
-
+import java.util.*;
+public class PrintQueueDemo {
+    record PrintJob(
+        int id, String name, int pages
+    ) {}
+    public static void main(String[] args) {
+        Comparator<PrintJob> order = Comparator.comparingInt(PrintJob::pages)
+        .thenComparingInt(PrintJob::id);
+        Queue<PrintJob> jobs = new PriorityQueue<>(order);
+        jobs.offer(new PrintJob(1, "Assignment", 20));
+        jobs.offer(new PrintJob(2, "Resume", 2));
+        jobs.offer(new PrintJob(3, "Notes", 50));
+        jobs.offer(new PrintJob(4, "Form", 1));
+        while (!jobs.isEmpty()) {
+            PrintJob job = jobs.poll();
+            System.out.println(
+                job.name() + ": " + job.pages()
+            );
+        }
+    }
+}
 ```
 
 **Output:**
@@ -260,3 +225,10 @@ PART V — MAP INTERFACE
 A priority queue maintains enough heap ordering for its next element to be found efficiently. In a min-heap, each parent compares no greater than its children. Insertion may sift a value upward, and removing the root may move another value into its position and sift downward.
 
 Offer priorities 5, 2 and 4. The head is 2. Explain why the internal array need not be fully sorted for the smallest element to be available.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The minimum head is 2. Parent-child heap ordering ensures no descendant can compare smaller than the minimum root. Other array positions need not be in full sorted order, so traversal is not necessarily priority-sorted.
+
+</details>

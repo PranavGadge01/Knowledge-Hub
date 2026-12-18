@@ -91,3 +91,10 @@ The original header fragment says “Website Header / Welcome to our website!”
 RequestDispatcher transfers server-side execution to a resource within the container. A forward asks the target to handle the same request and response exchange, while an include lets the target contribute output to a response controlled by the caller.
 
 The target sees request information and attributes under the dispatch contract. A forward requires an uncommitted response, and the include target has restrictions on modifying response status and headers. Explain who sends the eventual response to the browser.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Forward delegates handling of an existing exchange to the target under the response-state rules. Include invokes a resource to contribute body content while the caller continues handling the response. The container ultimately transmits the output of that one exchange.
+
+</details>

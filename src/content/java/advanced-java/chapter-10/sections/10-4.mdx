@@ -98,3 +98,10 @@ With unchanged seed rows, the expected output is 1 · Asha Rao · asha@example.e
 A Connection represents the application's interaction with a database session according to the driver. A PreparedStatement represents a parameterizable SQL command. Parameter binding passes values separately from the SQL structure under the API's contract.
 
 Prepare a query with a placeholder for a student's ID, then bind an integer and execute. The database evaluates the query using that value. Explain why user-provided input belongs in bound value parameters and why identifiers need separate handling.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The SQL command defines structure, while setInt or another binding operation supplies a value for a placeholder. Treating supplied input as a value prevents it from becoming arbitrary SQL structure in that position. SQL identifiers require selection or validation through other safe mechanisms.
+
+</details>

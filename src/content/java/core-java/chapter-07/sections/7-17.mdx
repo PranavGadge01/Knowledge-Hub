@@ -6,17 +6,13 @@ It provides predictable iteration order while retaining efficient hash-based loo
 
 
 
-Map&lt;Integer, String&gt; map =
-
 ```java
-
- new LinkedHashMap<>();
- map.put(30, "C");
- map.put(10, "A");
- map.put(20, "B");
- map.put(10, "Updated A");
- System.out.println(map);
-
+Map<Integer, String> map = new LinkedHashMap<>();
+map.put(30, "C");
+map.put(10, "A");
+map.put(20, "B");
+map.put(10, "Updated A");
+System.out.println(map);
 ```
 
 **Output:**
@@ -57,20 +53,12 @@ The hash table supports lookup. The linked structure determines iteration order.
 
 LinkedHashMap can also maintain access order:
 
-LinkedHashMap&lt;Integer, String&gt; cache =
-
 ```java
+LinkedHashMap<Integer, String> cache = new LinkedHashMap<>(
 
- new LinkedHashMap<>(
+    16, 0.75f, true
 
-```
-
-16, 0.75f, true
-
-```java
-
- );
-
+);
 ```
 
 The third constructor argument selects access-order behavior.
@@ -106,46 +94,37 @@ C → A → D
 Complete LRU cache implementation
 
 ```java
-
- import java.util.*;
- public class LruDemo {
- static class LruCache<K, V>
- extends LinkedHashMap<K, V> {
- private static final long serialVersionUID = 1L;
- private final int limit;
- LruCache(int limit) {
- super(16, 0.75f, true);
- if (limit <= 0) {
- throw new IllegalArgumentException(
- "Limit must be positive"
- );
- }
- this.limit = limit;
- }
- @Override
- protected boolean removeEldestEntry(
- Map.Entry<K, V> eldest) {
- return size() > limit;
- }
- }
- public static void main(String[] args) {
-
-```
-
-LruCache&lt;String, Integer&gt; cache =
-
-```java
-
- new LruCache<>(3);
- cache.put("A", 10);
- cache.put("B", 20);
- cache.put("C", 30);
- cache.get("A");
- cache.put("D", 40);
- System.out.println(cache);
- }
- }
-
+import java.util.*;
+public class LruDemo {
+    static class LruCache<K, V>
+    extends LinkedHashMap<K, V> {
+        private static final long serialVersionUID = 1L;
+        private final int limit;
+        LruCache(int limit) {
+            super(16, 0.75f, true);
+            if (limit <= 0) {
+                throw new IllegalArgumentException(
+                    "Limit must be positive"
+                );
+            }
+            this.limit = limit;
+        }
+        @Override
+        protected boolean removeEldestEntry(
+            Map.Entry<K, V> eldest) {
+            return size() > limit;
+        }
+    }
+    public static void main(String[] args) {
+        LruCache<String, Integer> cache = new LruCache<>(3);
+        cache.put("A", 10);
+        cache.put("B", 20);
+        cache.put("C", 30);
+        cache.get("A");
+        cache.put("D", 40);
+        System.out.println(cache);
+    }
+}
 ```
 
 **Expected output:**
@@ -170,3 +149,10 @@ This is a useful foundation for understanding application caching. For productio
 LinkedHashMap maintains a linked iteration order in addition to hash lookup. With access-order enabled, reading an entry can move it toward the most recently accessed end. A bounded cache can evict entries according to that order.
 
 In a capacity-two LRU cache, access A after inserting A and B, then insert C. B is the least recently used. Explain why tracking access order changes the eviction decision.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+After inserting A and B and accessing A, B becomes least recently accessed. Inserting C into a bounded access-ordered cache can evict B. LinkedHashMap supplies order tracking, while the application supplies the eviction policy.
+
+</details>

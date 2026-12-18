@@ -60,3 +60,10 @@ CATALINA_HOME identifies the installation; CATALINA_BASE can separate an instanc
 A WAR is a web application archive containing compiled classes, resources, configuration and relevant dependencies in the expected structure. Maven can compile, test and package the project according to its build configuration. Tomcat loads the deployed application and reads its configuration.
 
 If a servlet compiles but its mapping is unavailable, inspect deployment and context paths as well as source code. Explain why Maven's successful packaging and Tomcat's successful deployment are distinct events.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Maven creates the compiled and packaged application artifact. Tomcat must successfully deploy and map it at the appropriate context. A valid WAR on disk does not establish that the running server loaded it or that the external request path matches its mapping.
+
+</details>

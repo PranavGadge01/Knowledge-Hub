@@ -3,13 +3,11 @@ A List represents an ordered sequence of elements.
 Its primary characteristics are positional access, preservation of sequence order and support for duplicate elements.
 
 ```java
-
- List<String> names = new ArrayList<>();
- names.add("Amit");
- names.add("Neha");
- names.add("Amit");
- System.out.println(names);
-
+List<String> names = new ArrayList<>();
+names.add("Amit");
+names.add("Neha");
+names.add("Amit");
+System.out.println(names);
 ```
 
 **Output:**
@@ -111,30 +109,21 @@ Transforms each element
 
 
 ```java
-
- import java.util.*;
- public class ListDemo {
- public static void main(String[] args) {
-
-```
-
-List&lt;String&gt; names =
-
-```java
-
- new ArrayList<>();
- names.add("Amit");
- names.add("Neha");
- names.add("Rahul");
- names.add(1, "Priya");
- names.set(0, "Arjun");
- System.out.println(names);
- System.out.println(names.get(2));
- names.remove("Rahul");
- System.out.println(names);
- }
- }
-
+import java.util.*;
+public class ListDemo {
+    public static void main(String[] args) {
+        List<String> names = new ArrayList<>();
+        names.add("Amit");
+        names.add("Neha");
+        names.add("Rahul");
+        names.add(1, "Priya");
+        names.set(0, "Arjun");
+        System.out.println(names);
+        System.out.println(names.get(2));
+        names.remove("Rahul");
+        System.out.println(names);
+    }
+}
 ```
 
 **Output:**
@@ -147,3 +136,10 @@ List&lt;String&gt; names =
 List represents an ordered sequence with positions. It permits indexed operations and commonly allows repeated element values. Different implementations offer different storage and performance characteristics.
 
 Add "A", "B", "A" to a list. The positions are 0, 1 and 2. Removing index 1 changes the sequence and shifts the logical positions of later entries. Explain why List behavior differs from uniqueness in a Set.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The list starts A, B, A. Removing position 1 leaves A, A. Both entries remain because List is a sequence, while a Set enforcing equality would keep only one equivalent value.
+
+</details>

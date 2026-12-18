@@ -28,3 +28,10 @@ Connection refused: inspect process/port and network reachability. 404: inspect 
 Layered web design assigns responsibilities to the controller, service and data-access components. The controller handles request and response representation, the service applies business rules and a DAO or repository performs persistence work.
 
 For a missing Student, the DAO may report absence, the service interprets it according to the use case, and the controller selects a suitable HTTP result. Explain why each layer communicates its outcome to the next.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The DAO communicates data access outcomes, the service decides what those outcomes mean for the use case, and the controller maps the service result into the HTTP response. Each layer can change its implementation while respecting its caller's contract.
+
+</details>

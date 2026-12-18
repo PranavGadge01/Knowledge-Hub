@@ -11,11 +11,9 @@ For new filesystem-oriented applications, these APIs are usually a good starting
 | `Files` | Static utility methods that perform filesystem operations |
 
 ```java
-
- Path path = Path.of("notes.txt");
- Files.writeString(path, "Hello Java");
- String text = Files.readString(path);
-
+Path path = Path.of("notes.txt");
+Files.writeString(path, "Hello Java");
+String text = Files.readString(path);
 ```
 
 Path identifies the location, while Files performs the actual operation.
@@ -27,21 +25,17 @@ Path identifies the location, while Files performs the actual operation.
 An absolute path identifies a location using a complete pathname according to the filesystem. Windows example:
 
 ```java
-
- Path path = Path.of(
- "C:\\Users\\Student\\notes.txt"
- );
-
+Path path = Path.of(
+    "C:\\Users\\Student\\notes.txt"
+);
 ```
 
 Linux example:
 
 ```java
-
- Path path = Path.of(
- "/home/student/notes.txt"
- );
-
+Path path = Path.of(
+    "/home/student/notes.txt"
+);
 ```
 
 Relative path:
@@ -57,11 +51,9 @@ A relative path is resolved against the applicable working directory when requir
 Inspect the current directory using:
 
 ```java
-
- System.out.println(
- Path.of("").toAbsolutePath()
- );
-
+System.out.println(
+    Path.of("").toAbsolutePath()
+);
 ```
 
 Use Path.of() with separate path components instead of manually constructing paths using slash characters.
@@ -131,3 +123,10 @@ A normalized path is not necessarily a secure or existing path. We revisit this 
 Path represents a filesystem path, while Files supplies operations that act on those paths. A file system provider connects these Java APIs to the actual storage implementation.
 
 With `Path p = Path.of("students.txt");`, p stores path information. `Files.readString(p)` opens and reads the file under its API contract. Explain why building a path can succeed even if the later read fails.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Path.of builds a valid path representation, usually without requiring the target to exist. Files.readString asks the filesystem to open and read data, where access rights, absence or I/O failures can cause the operation to fail.
+
+</details>

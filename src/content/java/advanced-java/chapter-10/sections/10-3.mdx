@@ -4,9 +4,15 @@
 
 JDBC is the standard Java database API. It defines types such as Connection, Statement, PreparedStatement, CallableStatement, ResultSet and SQLException. A driver supplies the database-specific implementation behind those contracts. This is why application code can hold a variable of type Connection even though the object at runtime is implemented by the MySQL Connector/J driver.
 
-<Flow steps={['Our Java code', 'java.sql JDBC interfaces', 'MySQL Connector/J', 'MySQL server', 'ResultSet and update counts']} />
+**Request path**
 
-The arrows go both ways: a request travels toward the database; rows, counts and errors travel back. The original page 1 drawing communicates this application/API/driver/database boundary, with examples of Oracle, SQL and MariaDB drivers. Its colors distinguish a few classes from interfaces, but it does not describe every class's implementation. The semantic flow above keeps that important boundary and avoids implying that every database uses the same wire protocol.
+<Flow steps={['Application invokes JDBC method', 'MySQL Connector/J driver', 'MySQL server executes SQL']} />
+
+**Response path**
+
+<Flow steps={['MySQL server returns data or status', 'Driver exposes JDBC result', 'Application reads rows, counts or exceptions']} />
+
+The server processes SQL and returns database-protocol information. The driver adapts that information into JDBC objects and values the Java application can use. The original page 1 drawing communicates this application/API/driver/database boundary, with examples of Oracle, SQL and MariaDB drivers. Its colors distinguish a few classes from interfaces, but it does not describe every class's implementation. The semantic flow above keeps that important boundary and avoids implying that every database uses the same wire protocol.
 
 The second source image lists DriverManager and SQLException as classes. It lists Connection, Statement, PreparedStatement, CallableStatement, ResultSet, ResultSetMetaData and DatabaseMetaData as interfaces. The handwritten caption says “Red classes and blue interfaces”. That is a visual distinction between API kinds; it is not a runtime rule. DriverManager finds a driver, Connection represents the session, statement interfaces execute work, ResultSet exposes returned rows, metadata interfaces describe the database or result columns, and SQLException reports access errors. We introduce each type when the program needs that responsibility.
 
@@ -66,3 +72,10 @@ Official references: [Java 17 java.sql API](https://docs.oracle.com/en/java/java
 JDBC defines Java interfaces that applications use for database connections, commands and results. A JDBC driver implements the required behavior for a database and handles communication. The database server executes the requested SQL.
 
 When DriverManager obtains a connection for a JDBC URL, a compatible driver supplies a connection object. Calling its methods ultimately sends requests through the driver's communication path. Explain the responsibilities of application, driver and database.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The application calls JDBC interfaces. The selected driver supplies their implementation and manages communication with a database. The database processes commands and its responses come back through the driver as JDBC results or exceptions.
+
+</details>

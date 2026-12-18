@@ -9,13 +9,11 @@ It is usually an excellent default when you need an ordinary mutable list.
 A simplified representation of OpenJDK's implementation is:
 
 ```java
-
- class SimpleArrayList<E> {
- private Object[] elementData;
- private int size;
- // Operations
- }
-
+class SimpleArrayList<E> {
+    private Object[] elementData;
+    private int size;
+    // Operations
+}
 ```
 
 The actual OpenJDK class has additional state, inherited functionality and optimized methods.
@@ -50,11 +48,8 @@ Notice that the backing array contains references, while the actual String objec
 
 These are two different concepts.
 
-ArrayList&lt;Integer&gt; list =
-
 ```java
-
- new ArrayList<>(10);
+ ArrayList<Integer> list = new ArrayList<>(10);
 
 ```
 
@@ -268,11 +263,8 @@ Insert 99 Remove Reset Select an index and operation.
 
 This is an important coding question.
 
-List&lt;Integer&gt; numbers =
-
 ```java
-
- new ArrayList<>(List.of(10, 20, 30));
+ List<Integer> numbers = new ArrayList<>(List.of(10, 20, 30));
  numbers.remove(1);
 
 ```
@@ -366,13 +358,11 @@ clear()
 Capacity management methods
 
 ```java
-
- ArrayList<String> names = new ArrayList<>();
- names.ensureCapacity(1000);
- // Add elements
- names.trimToSize();
+ArrayList<String> names = new ArrayList<>();
+names.ensureCapacity(1000);
+// Add elements
+names.trimToSize();
 ensureCapacity() can reduce repeated allocations when an approximate element
-
 ```
 
 count is known.
@@ -397,3 +387,10 @@ Do not call trimToSize() repeatedly during growth, as doing so may create unnece
 ArrayList maintains an array of element references and a logical size. When there is insufficient capacity, it can allocate a larger backing array and copy the stored references. This preserves the elements themselves.
 
 Adding at the end can often fill an unused slot. Inserting near the beginning usually shifts later references. Explain why indexed access is quick and why a single resize can cost more than a typical append.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Indexing an array directly locates a component by its position. An append can use remaining capacity, while growth can allocate a larger array and copy references. Inserting at the front usually moves existing references to make room.
+
+</details>

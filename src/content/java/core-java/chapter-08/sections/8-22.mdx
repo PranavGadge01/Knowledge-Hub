@@ -140,3 +140,10 @@ Records are useful for API request/response models, query results, immutable com
 A record declares a class whose components describe its state. Java supplies component accessors, a canonical constructor and value-oriented methods by default. A record instance remains an ordinary Java object and its reference components may point to mutable objects.
 
 `record Point(int x, int y) {}` defines a Point with two components. `new Point(2, 3)` initializes one object. Explain why the generated accessor `x()` returns a component and why records provide shallow immutability of their component fields.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The canonical constructor initializes the two Point components, and the generated accessor x() returns 2. Record component fields are final but any mutable objects they reference can still change through aliases, so records are shallowly immutable.
+
+</details>

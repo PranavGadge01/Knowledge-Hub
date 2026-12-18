@@ -93,3 +93,10 @@ Java 11 allows var in implicitly typed lambda parameter declarations. You cannot
 `var` lets javac infer a local variable's static type from the initializer. It is a source-level convenience with ordinary compile-time typing afterward.
 
 `var names = new ArrayList<String>();` infers `ArrayList<String>`. Code can call its compatible methods, but cannot assign an unrelated value to names later. Explain why the compiler needs an initializer that provides sufficient type information.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The compiler infers `ArrayList<String>` from the initializer and checks later uses according to that static type. An initializer such as just null cannot establish the required inferred type. Changing later assignments does not re-infer a local's type.
+
+</details>

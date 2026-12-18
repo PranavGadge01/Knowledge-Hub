@@ -289,3 +289,10 @@ These experiments demonstrate how filtering, reduction, grouping and Optional co
 Trace one order from its original object through the analytics pipeline. Identify the predicate deciding inclusion, the mapping function calculating its value and the collector accumulating the result.
 
 Compare an empty order list with a list containing one matching and one excluded order. Explain which operations run and why the final grouping or total changes.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Each selected order contributes according to its mapped values and collector. An empty source yields the collector or reduction's defined empty result. Excluded orders do not contribute to later stages after the filtering condition rejects them.
+
+</details>

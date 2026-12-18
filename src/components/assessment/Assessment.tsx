@@ -65,6 +65,8 @@ export function ChapterAssessment({ assessment, chapterId, ChallengeContent }: {
         <summary>{index + 1}. {item.question}{data.interviews.includes(prefix + item.id) && <Check size={17} aria-label="Revised" />}</summary>
         <div>
           <p>{item.answer}</p>
+          {item.whyAsked && <p className="interview-coaching"><strong>Why interviewers ask</strong> {item.whyAsked}</p>}
+          {item.followUps?.length && <div className="interview-coaching"><strong>Follow-up questions</strong><ul>{item.followUps.map(followUp => <li key={followUp}>{followUp}</li>)}</ul></div>}
           {item.sectionAnchor && <p><Link to={{ search: '', hash: '#' + item.sectionAnchor }}>Review the related concept</Link></p>}
           <label className="inline-check"><input type="checkbox" checked={data.interviews.includes(prefix + item.id)} onChange={() => toggle('interviews', prefix + item.id)} /> Mark as revised</label>
         </div>

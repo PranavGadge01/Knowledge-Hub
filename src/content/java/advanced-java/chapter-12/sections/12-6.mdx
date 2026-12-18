@@ -56,3 +56,10 @@ Async processing starts with `request.startAsync()` only when the servlet and re
 Filters wrap request processing and can perform work before or after invoking the next element in the chain. Listeners observe lifecycle events. Asynchronous servlet processing permits work to continue outside the initial synchronous request-handling path under the container's contract.
 
 An authentication filter checks the request and either continues the chain or produces a suitable response. A listener may initialize application-wide resources as the context starts. Explain which component acts for each request and which reacts to a lifecycle event.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+A filter participates in the chain for matched requests and may continue or short-circuit it. A listener reacts to the specified lifecycle event. Async processing changes the request's completion coordination under the container contract, so code must manage context and resources accordingly.
+
+</details>

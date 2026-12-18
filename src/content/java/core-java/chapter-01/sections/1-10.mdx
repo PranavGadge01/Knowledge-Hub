@@ -101,3 +101,10 @@ An interpreter repeatedly reads bytecode instructions and performs their operati
 Think of a loop that adds numbers thousands of times. A runtime can initially interpret its instructions, then execute compiled machine code after the loop becomes hot. The required Java result stays the same.
 
 Explain why timing the first invocation may differ from timing a warmed-up program and why interpretation and compilation can coexist.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The first run may pay for class loading, interpretation and compilation. Later calls may execute optimized native instructions created by the JIT. Different paths can coexist while preserving Java's required observable behavior.
+
+</details>

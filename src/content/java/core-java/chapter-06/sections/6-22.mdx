@@ -11,34 +11,32 @@ Data streams allow primitive values to be written in defined binary representati
 DataStreamDemo.java
 
 ```java
-
- import java.io.*;
- import java.nio.file.*;
- public class DataStreamDemo {
- public static void main(String[] args)
- throws IOException {
- Path file = Path.of("student.dat");
- try (DataOutputStream output =
- new DataOutputStream(
- Files.newOutputStream(file)
- )) {
- output.writeInt(101);
- output.writeDouble(85.5);
- output.writeBoolean(true);
- output.writeUTF("Amit");
- }
- try (DataInputStream input =
- new DataInputStream(
- Files.newInputStream(file)
- )) {
- System.out.println(input.readInt());
- System.out.println(input.readDouble());
- System.out.println(input.readBoolean());
- System.out.println(input.readUTF());
- }
- }
- }
-
+import java.io.*;
+import java.nio.file.*;
+public class DataStreamDemo {
+    public static void main(String[] args)
+    throws IOException {
+        Path file = Path.of("student.dat");
+        try (DataOutputStream output =
+            new DataOutputStream(
+            Files.newOutputStream(file)
+        )) {
+            output.writeInt(101);
+            output.writeDouble(85.5);
+            output.writeBoolean(true);
+            output.writeUTF("Amit");
+        }
+        try (DataInputStream input =
+            new DataInputStream(
+            Files.newInputStream(file)
+        )) {
+            System.out.println(input.readInt());
+            System.out.println(input.readDouble());
+            System.out.println(input.readBoolean());
+            System.out.println(input.readUTF());
+        }
+    }
+}
 ```
 
 **Expected output:**
@@ -76,34 +74,32 @@ Reading a binary format using incorrect types or an incorrect order can produce 
 Most examples so far have read a file sequentially. RandomAccessFile allows the application to move a file pointer to a particular byte offset.
 
 ```java
-
- import java.io.IOException;
- import java.io.RandomAccessFile;
- public class RandomAccessDemo {
- public static void main(String[] args)
- throws IOException {
- try (RandomAccessFile file =
- new RandomAccessFile(
- "numbers.dat", "rw"
- )) {
- file.setLength(0);
- file.writeInt(10);
- file.writeInt(20);
- file.writeInt(30);
- // Move to second integer
- file.seek(4);
- System.out.println(file.readInt());
- // Replace second integer
- file.seek(4);
- file.writeInt(99);
- file.seek(0);
- System.out.println(file.readInt());
- System.out.println(file.readInt());
- System.out.println(file.readInt());
- }
- }
- }
-
+import java.io.IOException;
+import java.io.RandomAccessFile;
+public class RandomAccessDemo {
+    public static void main(String[] args)
+    throws IOException {
+        try (RandomAccessFile file =
+            new RandomAccessFile(
+            "numbers.dat", "rw"
+        )) {
+            file.setLength(0);
+            file.writeInt(10);
+            file.writeInt(20);
+            file.writeInt(30);
+            // Move to second integer
+            file.seek(4);
+            System.out.println(file.readInt());
+            // Replace second integer
+            file.seek(4);
+            file.writeInt(99);
+            file.seek(0);
+            System.out.println(file.readInt());
+            System.out.println(file.readInt());
+            System.out.println(file.readInt());
+        }
+    }
+}
 ```
 
 **Output:**
@@ -132,84 +128,53 @@ A FileChannel can transfer data using a ByteBuffer.
 
 ByteBuffer maintains important state:
 
-Property Meaning
+| Buffer state or operation | Meaning |
+| --- | --- |
+| Capacity | Maximum number of elements the buffer can hold |
+| Position | Index of the next applicable read or write |
+| Limit | Boundary beyond which the next operation cannot proceed |
+| `flip()` | Sets the limit to the old position and resets position to zero for reading |
+| `clear()` | Sets position to zero and limit to capacity for reuse. It does not erase the stored bytes. |
+| `compact()` | Moves unread elements to the beginning and prepares the buffer for additional writing. |
 
-Capacity Maximum number of elements in the buffer
+<Flow steps={['Allocate buffer', 'Read bytes into buffer', 'flip for reading', 'Write or consume bytes', 'clear for reuse']} />
 
-Position Index of the next applicable operation
-
-Limit Boundary beyond which operations are not allowed
-
-```java
-
-flip()
-
-```
-
-Sets the limit to the current position and resets position for reading Property Meaning
-
-```java
-
-clear()
-          Prepares the buffer for reuse; does not erase its contents
-compact()
-
-```
-
-Retains unread data while preparing for more writes
+If only part of the readable buffer is consumed, `compact()` can preserve its unread bytes while preparing for more input.
 
 Complete FileChannel copy example
 
 ```java
+import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.channels.FileChannel;
+import java.nio.file.*;
+public class ChannelCopyDemo {
+    public static void main(String[] args)
+    throws IOException {
+        try (
+            FileChannel source = FileChannel.open(
+            Path.of("source.bin"),
+            StandardOpenOption.READ
+        );
+            FileChannel target = FileChannel.open(
+            Path.of("channel-copy.bin"),
 
- import java.io.IOException;
- import java.nio.ByteBuffer;
- import java.nio.channels.FileChannel;
- import java.nio.file.*;
- public class ChannelCopyDemo {
- public static void main(String[] args)
- throws IOException {
- try (
- FileChannel source = FileChannel.open(
- Path.of("source.bin"),
+            StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING, StandardOpenOption.WRITE
 
-```
+        )
+        ) {
 
-StandardOpenOption.READ
-
-```java
-
- );
- FileChannel target = FileChannel.open(
- Path.of("channel-copy.bin"),
-
-```
-
-StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING, StandardOpenOption.WRITE
-
-```java
-
- )
- ) {
-
-```
-
-ByteBuffer buffer =
-
-```java
-
- ByteBuffer.allocate(8192);
- while (source.read(buffer) != -1) {
- buffer.flip();
- while (buffer.hasRemaining()) {
- target.write(buffer);
- }
- buffer.clear();
- }
- }
- }
- }
-
+            ByteBuffer buffer = ByteBuffer.allocate(8192);
+            while (source.read(buffer) != -1) {
+                buffer.flip();
+                while (buffer.hasRemaining()) {
+                    target.write(buffer);
+                }
+                buffer.clear();
+            }
+        }
+    }
+}
 ```
 
 The inner while loop handles the possibility of a partial channel write.
@@ -264,3 +229,10 @@ NIO includes multiple abstractions, some of which support non-blocking operation
 A data stream provides typed binary operations, while random-access and NIO facilities can support seeking or working with explicit buffers. Choose the abstraction based on how the data is organized and accessed.
 
 Writing an integer followed by a double creates a format the reader must follow in the same order and representation. Explain why consuming the bytes with different type methods changes interpretation.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+A binary int and double have different representations and byte widths under the DataOutput/DataInput protocol. The reader must consume the corresponding format in order. Reading using a different type changes the byte interpretation and shifts later reads.
+
+</details>

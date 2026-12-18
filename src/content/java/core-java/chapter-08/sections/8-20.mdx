@@ -107,3 +107,10 @@ Pattern matching for switch was previewed in Java 17. Our examples intentionally
 A switch expression evaluates a selector and produces a value from a matching branch. Arrow cases allow one branch's expression or block to supply that result without ordinary statement fall-through. A block can use yield to provide the value.
 
 A day code can map to a human-readable label using an exhaustive switch expression. Trace selector 2 and explain how the chosen branch result becomes the initialized variable.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The selector is evaluated and the matching branch supplies a value. An arrow-case expression can produce it directly, or a block can yield it. That result initializes or participates in the enclosing expression.
+
+</details>

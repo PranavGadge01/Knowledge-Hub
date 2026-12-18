@@ -79,3 +79,10 @@ PART IV — MODERN JAVA (JAVA 9 TO JAVA 17)
 Java 8 introduced additional library methods that expose recurring operations more directly, such as computing a map value if absent or comparing values using supplied behavior. Their contracts still specify when callbacks execute and how results are stored or returned.
 
 With a word-count map, merge can install the initial value or invoke a combining function for an existing key. Explain which branch executes for a missing word and which executes on its next occurrence.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+When a word's map entry is absent or mapped to null, merge uses its supplied initial non-null value. For an existing non-null value it invokes the remapping function, which can combine the count. The map method then manages the association.
+
+</details>

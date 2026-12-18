@@ -226,3 +226,10 @@ Tap a question to reveal its answer.
 Explain exception handling as a control-flow story. Pick a failing file read and trace the thrown exception through calls, a compatible handler and resource closing. Then trace the success path using the same methods.
 
 In an interview, compare checked declarations, runtime propagation, try-with-resources and suppressed failures using those two traces.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+A checked declaration describes a potential escaped failure. Runtime propagation follows active calls and compatible handlers. Try-with-resources invokes close, and a secondary close failure may be suppressed behind the primary body exception.
+
+</details>

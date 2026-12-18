@@ -99,3 +99,10 @@ PART VII — PRACTICAL APPLICATION
 Time complexity expresses how the amount of work grows with input size. It is useful for comparing access by index, membership tests, sorted iteration and insertion behavior. Constants, allocation, data distribution and the actual workload also matter.
 
 A hash map is often a good fit for frequent exact-key lookups, while a tree map supports ordered ranges. Explain which operation dominates a student-record feature before choosing its structure.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Choose according to the main required operation and constraints. An indexed list suits position-based access, a HashMap often suits exact-key lookup, and an ordered map suits range navigation. Benchmark actual workload effects when performance is consequential.
+
+</details>

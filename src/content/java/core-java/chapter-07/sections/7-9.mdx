@@ -1,26 +1,17 @@
 LinkedHashSet provides uniqueness together with predictable insertion-order traversal.
 
 ```java
-
- import java.util.*;
- public class LinkedHashSetDemo {
- public static void main(String[] args) {
-
-```
-
-Set&lt;Integer&gt; numbers =
-
-```java
-
- new LinkedHashSet<>();
- numbers.add(30);
- numbers.add(10);
- numbers.add(20);
- numbers.add(10);
- System.out.println(numbers);
- }
- }
-
+import java.util.*;
+public class LinkedHashSetDemo {
+    public static void main(String[] args) {
+        Set<Integer> numbers = new LinkedHashSet<>();
+        numbers.add(30);
+        numbers.add(10);
+        numbers.add(20);
+        numbers.add(10);
+        System.out.println(numbers);
+    }
+}
 ```
 
 **Output:**
@@ -55,14 +46,10 @@ Collecting distinct records in their encounter order.
 
 A particularly useful one-line conversion is:
 
-List&lt;String&gt; uniqueNames =
-
 ```java
-
- new ArrayList<>(
- new LinkedHashSet<>(names)
- );
-
+List<String> uniqueNames = new ArrayList<>(
+    new LinkedHashSet<>(names)
+);
 ```
 
 
@@ -71,3 +58,10 @@ List&lt;String&gt; uniqueNames =
 LinkedHashSet adds a predictable encounter order to hash-based membership. Its internal linked order lets traversal follow insertion order while the lookup still uses the hash structure.
 
 Add B, A and B again. The existing B is retained in its original position. Explain how membership and iteration order provide different guarantees.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Adding B, A, then B again leaves B followed by A. Membership rejects a duplicate equal B, while the linked order retains the original insertion position for traversal.
+
+</details>

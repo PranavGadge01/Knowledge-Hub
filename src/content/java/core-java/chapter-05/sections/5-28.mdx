@@ -363,3 +363,10 @@ These are deliberate simplifications to focus on the concepts of Chapter 5.
 Follow one score from its input String through parsing into a numeric value and into a generic collection or transformation. Identify where a wrapper object may be used, where a primitive value is needed, and where a new String result is produced.
 
 Test valid, malformed and null inputs and explain which operation is responsible for each observed outcome.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+A valid numeric string can be parsed and boxed when needed by a generic collection. Malformed text fails parsing. Null requires handling before operations such as unboxing or accessing instance methods, according to the project's input rules.
+
+</details>

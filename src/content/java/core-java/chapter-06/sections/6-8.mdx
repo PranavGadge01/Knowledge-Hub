@@ -33,25 +33,23 @@ Describes the exception contract.
 
 
 ```java
-
- public class ValidationDemo {
- static void validateMarks(int marks) {
- if (marks < 0 || marks > 100) {
- throw new IllegalArgumentException(
- "Marks must be between 0 and 100"
- );
- }
- System.out.println("Valid marks");
- }
- public static void main(String[] args) {
- try {
- validateMarks(120);
- } catch (IllegalArgumentException e) {
- System.out.println(e.getMessage());
- }
- }
- }
-
+public class ValidationDemo {
+    static void validateMarks(int marks) {
+        if (marks < 0 || marks > 100) {
+            throw new IllegalArgumentException(
+                "Marks must be between 0 and 100"
+            );
+        }
+        System.out.println("Valid marks");
+    }
+    public static void main(String[] args) {
+        try {
+            validateMarks(120);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+}
 ```
 
 **Output:**
@@ -65,29 +63,27 @@ The throw statement immediately transfers execution into exception handling.
 
 
 ```java
-
- import java.io.IOException;
- import java.nio.file.Files;
- import java.nio.file.Path;
- public class ThrowsDemo {
- static String readFile(String filename)
- throws IOException {
- return Files.readString(
- Path.of(filename)
- );
- }
- public static void main(String[] args) {
- try {
- String text = readFile("notes.txt");
- System.out.println(text);
- } catch (IOException e) {
- System.out.println(
- "Unable to load notes"
- );
- }
- }
- }
-
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+public class ThrowsDemo {
+    static String readFile(String filename)
+    throws IOException {
+        return Files.readString(
+            Path.of(filename)
+        );
+    }
+    public static void main(String[] args) {
+        try {
+            String text = readFile("notes.txt");
+            System.out.println(text);
+        } catch (IOException e) {
+            System.out.println(
+                "Unable to load notes"
+            );
+        }
+    }
+}
 ```
 
 The readFile() method does not know whether the application should retry, create a new file, display an error or terminate.
@@ -130,3 +126,10 @@ This compiles, but execution throws NullPointerException because there is no act
 `throw` is an executable statement that transfers control using a throwable object. `throws` is a declaration describing exception types that a method may allow to escape.
 
 In `throw new IllegalArgumentException("bad age");`, new constructs the exception object and throw starts propagation. A method declaring `throws IOException` may complete normally every time for a particular input. Explain why declarations alone do not produce thrown objects.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The `throw new` expression constructs an exception and the throw statement initiates abrupt completion. `throws IOException` in a method declaration describes a checked-exception possibility. That declaration does not execute or allocate an exception.
+
+</details>

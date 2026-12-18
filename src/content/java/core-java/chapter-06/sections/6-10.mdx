@@ -23,32 +23,30 @@ A custom exception can communicate exactly which operation failed.
 CustomExceptionDemo.java
 
 ```java
-
- class InvalidMarksException extends Exception {
- private static final long serialVersionUID = 1L;
- InvalidMarksException(String message) {
- super(message);
- }
- }
- public class CustomExceptionDemo {
- static void validate(int marks)
- throws InvalidMarksException {
- if (marks < 0 || marks > 100) {
- throw new InvalidMarksException(
- "Marks must be between 0 and 100"
- );
- }
- }
- public static void main(String[] args) {
- try {
- validate(120);
- System.out.println("Marks saved");
- } catch (InvalidMarksException e) {
- System.out.println(e.getMessage());
- }
- }
- }
-
+class InvalidMarksException extends Exception {
+    private static final long serialVersionUID = 1L;
+    InvalidMarksException(String message) {
+        super(message);
+    }
+}
+public class CustomExceptionDemo {
+    static void validate(int marks)
+    throws InvalidMarksException {
+        if (marks < 0 || marks > 100) {
+            throw new InvalidMarksException(
+                "Marks must be between 0 and 100"
+            );
+        }
+    }
+    public static void main(String[] args) {
+        try {
+            validate(120);
+            System.out.println("Marks saved");
+        } catch (InvalidMarksException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+}
 ```
 
 **Output:**
@@ -59,42 +57,33 @@ How it works
 
 The custom class extends Exception and therefore inherits the standard exception APIs.
 
-```java
+Calling `super(message)` initializes the inherited exception detail message. The `validate()` method declares the checked exception, so Java requires its caller to catch it or declare it too. The caller chooses the recovery action. The `serialVersionUID` field relates to Java serialization, which we will cover later in this chapter.
 
-Calling super(message) initializes the inherited exception detail message.
-
-```
-
-The validate() method declares the checked exception, while its caller chooses how to handle the failure. The serialVersionUID field relates to Java serialization, which we will cover later in this chapter.
 
 #### 6.10.2 Creating an unchecked custom exception
 
 
 
 ```java
-
- class StudentNotFoundException
- extends RuntimeException {
- private static final long serialVersionUID = 1L;
- StudentNotFoundException(String message) {
- super(message);
- }
- }
-
+class StudentNotFoundException
+extends RuntimeException {
+    private static final long serialVersionUID = 1L;
+    StudentNotFoundException(String message) {
+        super(message);
+    }
+}
 ```
 
 Usage:
 
 ```java
-
- static void findStudent(int id) {
- if (id == 0) {
- throw new StudentNotFoundException(
- "Student not found"
- );
- }
- }
-
+static void findStudent(int id) {
+    if (id == 0) {
+        throw new StudentNotFoundException(
+            "Student not found"
+        );
+    }
+}
 ```
 
 Because it extends RuntimeException, Java does not require callers to catch or declare it.
@@ -103,17 +92,13 @@ However, it remains important to document its meaning and expected handling.
 
 Checked or unchecked — which should you choose?
 
-Situation Possible choice
-
-Caller is expected to make an explicit recovery decision Checked exception
-
-Invalid method argument IllegalArgumentException or related unchecked exception Situation Possible choice
-
-Invalid object state IllegalStateException or related unchecked exception
-
-Domain failure handled at an application boundary Custom checked or unchecked exception, depending on API design
-
-Serious JVM failure Do not model ordinary business logic using Error
+| Situation | Possible choice |
+| --- | --- |
+| The caller is expected to make an explicit recovery decision | A checked exception |
+| The caller supplied an invalid method argument | `IllegalArgumentException` or a related unchecked exception |
+| The object is in an invalid state for the requested operation | `IllegalStateException` or a related unchecked exception |
+| A domain failure is handled at an application boundary | A custom checked or unchecked exception, depending on the API design |
+| The JVM or runtime has a serious failure | Do not model ordinary business logic with `Error` |
 
 Spring applications commonly use unchecked domain exceptions and centralized handlers, which we will cover in the Spring MVC chapter.
 
@@ -128,85 +113,65 @@ At the service layer, the more meaningful application-level failure is that stud
 We can wrap the original exception while preserving its cause.
 
 ```java
-
- import java.io.IOException;
- import java.nio.file.Files;
- import java.nio.file.Path;
- public class ChainingDemo {
- static class StudentDataException
- extends Exception {
- private static final long serialVersionUID = 1L;
- StudentDataException(
-
-```
-
-String message,
-
-```java
-
- Throwable cause) {
- super(message, cause);
- }
- }
- static String loadStudents(Path path)
- throws StudentDataException {
- try {
- return Files.readString(path);
- } catch (IOException e) {
- throw new StudentDataException(
- "Student data could not be loaded",
-
-```
-
-e
-
-```java
-
- );
- }
- }
- public static void main(String[] args) {
- try {
- loadStudents(Path.of("missing.txt"));
- } catch (StudentDataException e) {
- System.out.println(e.getMessage());
- System.out.println(
- "Cause: "
- + e.getCause().getClass().getSimpleName()
- );
- }
- }
- }
-
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+public class ChainingDemo {
+    static class StudentDataException
+    extends Exception {
+        private static final long serialVersionUID = 1L;
+        StudentDataException(
+            String message,
+            Throwable cause) {
+            super(message, cause);
+        }
+    }
+    static String loadStudents(Path path)
+    throws StudentDataException {
+        try {
+            return Files.readString(path);
+        } catch (IOException e) {
+            throw new StudentDataException(
+                "Student data could not be loaded",
+                e
+            );
+        }
+    }
+    public static void main(String[] args) {
+        try {
+            loadStudents(Path.of("missing.txt"));
+        } catch (StudentDataException e) {
+            System.out.println(e.getMessage());
+            System.out.println(
+                "Cause: "
+                + e.getCause().getClass().getSimpleName()
+            );
+        }
+    }
+}
 ```
 
 Possible output, assuming the file is missing:
 
-Student data could not be loaded Cause: NoSuchFileException Application StudentDataException
+```text
+Student data could not be loaded
+Cause: NoSuchFileException
+```
 
-Cause NoSuchFileException
-
-Underlying failure Requested file is missing
+The `StudentDataException` is the application-level failure. Its cause is the `NoSuchFileException`, which identifies the underlying missing-file event.
 
 Exception chaining allows higher layers to understand the application's failure without losing its technical origin.
 
 Incorrect wrapping
 
 ```java
+catch (IOException e) {
+    throw new StudentDataException(
+        "Could not load students",
+        null
 
- catch (IOException e) {
- throw new StudentDataException(
- "Could not load students",
-
-```
-
-null
-
-```java
-
- );
- }
-
+    );
+}
 ```
 
 This loses the original exception.
@@ -214,18 +179,12 @@ This loses the original exception.
 Prefer preserving the cause:
 
 ```java
+throw new StudentDataException(
+    "Could not load students",
 
- throw new StudentDataException(
- "Could not load students",
+    e
 
-```
-
-e
-
-```java
-
- );
-
+);
 ```
 
 #### 6.10.4 Rethrowing an exception
@@ -235,12 +194,10 @@ e
 A catch block can perform an action and rethrow the same exception object:
 
 ```java
-
- catch (IOException e) {
- System.err.println("Read operation failed");
- throw e;
- }
-
+catch (IOException e) {
+    System.err.println("Read operation failed");
+    throw e;
+}
 ```
 
 The enclosing method must still obey the applicable exception-checking rules.
@@ -255,3 +212,10 @@ Avoid logging the same exception repeatedly at every application layer.
 A custom exception gives a domain-specific name to a meaningful failure, such as invalid marks. It can carry a message, a cause or additional context. Exception chaining preserves the lower-level cause when an abstraction translates the failure.
 
 A file parser can catch an IOException and throw a StudentLoadException with that exception as its cause. Explain which failure the caller needs to know about and how the diagnostic chain preserves the underlying event.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The caller may need a domain failure such as StudentLoadException and its relevant context. Setting the original IOException as its cause preserves the underlying file-related diagnosis for debugging.
+
+</details>

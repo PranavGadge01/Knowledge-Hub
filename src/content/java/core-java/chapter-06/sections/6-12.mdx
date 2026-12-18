@@ -2,12 +2,8 @@ The problem with traditional resource handling
 
 Consider opening a file:
 
-FileInputStream input =
-
 ```java
-
- new FileInputStream("notes.txt");
-
+FileInputStream input = new FileInputStream("notes.txt");
 ```
 
 When the stream opens successfully, the application may acquire an operating-system file handle. The stream is a Java object, but its underlying resource is not simply ordinary heap memory.
@@ -21,28 +17,20 @@ Garbage collection is not a substitute for deterministic resource cleanup.
 
 
 ```java
-
- import java.io.FileInputStream;
- import java.io.IOException;
- public class ManualCloseDemo {
- public static void main(String[] args)
- throws IOException {
-
-```
-
-FileInputStream input =
-
-```java
-
- new FileInputStream("notes.txt");
- try {
- System.out.println(input.read());
- } finally {
- input.close();
- }
- }
- }
-
+import java.io.FileInputStream;
+import java.io.IOException;
+public class ManualCloseDemo {
+    public static void main(String[] args)
+    throws IOException {
+        FileInputStream input =
+        new FileInputStream("notes.txt");
+        try {
+            System.out.println(input.read());
+        } finally {
+            input.close();
+        }
+    }
+}
 ```
 
 The finally block attempts to close the stream even if reading fails.
@@ -58,11 +46,9 @@ This is one reason Java introduced try-with-resources in Java 7.
 
 
 ```java
-
- try (ResourceType resource = openResource()) {
- // Use resource
- }
-
+try (ResourceType resource = openResource()) {
+    // Use resource
+}
 ```
 
 The resource must be compatible with AutoCloseable.
@@ -72,37 +58,29 @@ When execution leaves the try body, Java automatically attempts to close the suc
 Complete file-reading example
 
 ```java
-
- import java.io.BufferedReader;
- import java.io.IOException;
- import java.nio.file.Files;
- import java.nio.file.Path;
- import java.nio.charset.StandardCharsets;
- public class ResourceReadDemo {
- public static void main(String[] args) {
- Path file = Path.of("notes.txt");
- try (BufferedReader reader =
- Files.newBufferedReader(
-
-```
-
-file, StandardCharsets.UTF_8
-
-```java
-
- )) {
- String line;
- while ((line = reader.readLine()) != null) {
- System.out.println(line);
- }
- } catch (IOException e) {
- System.err.println(
- "Read failed: " + e.getMessage()
- );
- }
- }
- }
-
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.charset.StandardCharsets;
+public class ResourceReadDemo {
+    public static void main(String[] args) {
+        Path file = Path.of("notes.txt");
+        try (BufferedReader reader =
+            Files.newBufferedReader(
+            file, StandardCharsets.UTF_8
+        )) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                System.out.println(line);
+            }
+        } catch (IOException e) {
+            System.err.println(
+                "Read failed: " + e.getMessage()
+            );
+        }
+    }
+}
 ```
 
 No explicit reader.close() is required in the application code.
@@ -132,29 +110,27 @@ AutoCloseable does not universally impose that same idempotency requirement, alt
 
 
 ```java
-
- public class CustomResourceDemo {
- static class DatabaseSession
- implements AutoCloseable {
- DatabaseSession() {
- System.out.println("Session opened");
- }
- void execute() {
- System.out.println("Operation executed");
- }
- @Override
- public void close() {
- System.out.println("Session closed");
- }
- }
- public static void main(String[] args) {
- try (DatabaseSession session =
- new DatabaseSession()) {
- session.execute();
- }
- }
- }
-
+public class CustomResourceDemo {
+    static class DatabaseSession
+    implements AutoCloseable {
+        DatabaseSession() {
+            System.out.println("Session opened");
+        }
+        void execute() {
+            System.out.println("Operation executed");
+        }
+        @Override
+        public void close() {
+            System.out.println("Session closed");
+        }
+    }
+    public static void main(String[] args) {
+        try (DatabaseSession session =
+            new DatabaseSession()) {
+            session.execute();
+        }
+    }
+}
 ```
 
 **Output:**
@@ -168,15 +144,13 @@ This is a simulated resource, not an actual database connection.
 
 
 ```java
-
- try (
- Resource a = new Resource("A");
- Resource b = new Resource("B");
- Resource c = new Resource("C")
- ) {
- // Use resources
- }
-
+try (
+    Resource a = new Resource("A");
+    Resource b = new Resource("B");
+    Resource c = new Resource("C")
+) {
+    // Use resources
+}
 ```
 
 Initialization occurs in declaration order: A, B, C. Closing occurs in reverse order: C, B, A.
@@ -195,15 +169,11 @@ If the try statement includes a catch or finally block, automatic resource closi
 
 In Java 9 and later, an existing final or effectively final resource variable can be used directly.
 
-BufferedReader reader =
-
 ```java
-
- Files.newBufferedReader(Path.of("notes.txt"));
- try (reader) {
- System.out.println(reader.readLine());
- }
-
+BufferedReader reader = Files.newBufferedReader(Path.of("notes.txt"));
+try (reader) {
+    System.out.println(reader.readLine());
+}
 ```
 
 The variable must satisfy the applicable final or effectively final rule.
@@ -216,3 +186,10 @@ Try-with-resources is normally the preferred approach for files, sockets, JDBC c
 A resource can own external state such as a file handle. Try-with-resources uses the AutoCloseable contract to invoke close when execution leaves the statement. Resources initialized successfully are closed in reverse order.
 
 Open a reader in the resource declaration, then read a line. Even if reading throws, the closing action is attempted. Explain why memory collection cannot guarantee timely release and why ownership determines who should close a stream.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The resource-owning try statement arranges closure on both normal and abrupt completion. An external handle must be closed when the operation finishes, independently of object reachability. Borrowed resources need an explicit ownership agreement before closing.
+
+</details>

@@ -138,3 +138,10 @@ Use a deliberate error-handling and observability strategy, and shut down the sc
 A thread pool reuses execution threads and can queue pending tasks. Its thread counts, queue capacity and rejection policy determine what happens when submitted work exceeds current processing capacity.
 
 If all workers are busy and a bounded queue is full, another submission may be rejected depending on configuration. Explain how a bounded queue exposes overload and why an unbounded queue can accumulate memory pressure.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+When available workers and bounded storage are exhausted, the configured rejection policy handles excess work. An unbounded queue can keep accepting tasks while latency and memory demand grow. Capacity is a workload-admission decision.
+
+</details>

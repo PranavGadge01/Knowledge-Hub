@@ -120,3 +120,10 @@ Repeated accumulation using immutable concatenation can have quadratic copying c
 Concatenation produces a string representing combined text. The compiler and runtime can optimize a concatenation expression, but repeatedly building a growing immutable result in a loop can require copying cumulative content.
 
 Imagine appending one character a thousand times. A StringBuilder can grow mutable storage and create the final String when requested. Explain which results must remain immutable and why performance should be measured on the actual workload.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+A StringBuilder accumulates text through mutable backing state and can produce the final immutable String with toString. Repeated immutable concatenation may build and copy growing intermediate results. Compiler optimization and workload size affect the actual cost.
+
+</details>

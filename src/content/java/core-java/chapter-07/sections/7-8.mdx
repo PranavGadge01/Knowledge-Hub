@@ -6,30 +6,22 @@ A Set represents a collection that does not contain duplicate elements according
 
 Imagine maintaining student roll numbers.
 
-List&lt;Integer&gt; rollNumbers =
-
 ```java
-
- new ArrayList<>();
- rollNumbers.add(101);
- rollNumbers.add(102);
- rollNumbers.add(101);
-
+List<Integer> rollNumbers = new ArrayList<>();
+rollNumbers.add(101);
+rollNumbers.add(102);
+rollNumbers.add(101);
 ```
 
 A List accepts the duplicate.
 
 A Set prevents it:
 
-Set&lt;Integer&gt; rollNumbers =
-
 ```java
-
- new HashSet<>();
- rollNumbers.add(101);
- rollNumbers.add(102);
- boolean added = rollNumbers.add(101);
-
+Set<Integer> rollNumbers = new HashSet<>();
+rollNumbers.add(101);
+rollNumbers.add(102);
+boolean added = rollNumbers.add(101);
 ```
 
 The final add() returns false because 101 is already present.
@@ -69,20 +61,18 @@ A shared placeholder object acts as the value.
 Simplified conceptual implementation:
 
 ```java
-
- class SimpleHashSet<E> {
- private final HashMap<E, Object> map =
- new HashMap<>();
- private static final Object PRESENT =
- new Object();
- public boolean add(E element) {
- return map.put(element, PRESENT) == null;
- }
- public boolean contains(Object element) {
- return map.containsKey(element);
- }
- }
-
+class SimpleHashSet<E> {
+    private final HashMap<E, Object> map =
+    new HashMap<>();
+    private static final Object PRESENT =
+    new Object();
+    public boolean add(E element) {
+        return map.put(element, PRESENT) == null;
+    }
+    public boolean contains(Object element) {
+        return map.containsKey(element);
+    }
+}
 ```
 
 This explains why HashSet depends on hashing and equality.
@@ -108,27 +98,25 @@ We will examine HashMap's complete internal working in Section 7.15.
 
 
 ```java
-
- import java.util.*;
- public class HashSetDemo {
- public static void main(String[] args) {
- Set<String> emails = new HashSet<>();
- System.out.println(
- emails.add("amit@example.com")
- );
- System.out.println(
- emails.add("neha@example.com")
- );
- System.out.println(
- emails.add("amit@example.com")
- );
- System.out.println(emails.size());
- System.out.println(
- emails.contains("neha@example.com")
- );
- }
- }
-
+import java.util.*;
+public class HashSetDemo {
+    public static void main(String[] args) {
+        Set<String> emails = new HashSet<>();
+        System.out.println(
+            emails.add("amit@example.com")
+        );
+        System.out.println(
+            emails.add("neha@example.com")
+        );
+        System.out.println(
+            emails.add("amit@example.com")
+        );
+        System.out.println(emails.size());
+        System.out.println(
+            emails.contains("neha@example.com")
+        );
+    }
+}
 ```
 
 **Output:**
@@ -210,3 +198,10 @@ Result
 HashSet stores unique elements by using hashing and equality. It typically uses a HashMap internally, storing set elements as keys. Hashing narrows where to look, while equality distinguishes matching items.
 
 Add two separate String instances containing the same content. Their compatible hash codes and equals results allow the set to recognize the second as an existing element. Explain why a set should not rely only on unequal references.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+When equal Strings are added, their compatible hashes let lookup locate candidates and equals recognizes the existing logical element. The set rejects another equal entry even when the references identify different objects.
+
+</details>

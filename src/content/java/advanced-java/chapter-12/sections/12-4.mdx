@@ -46,3 +46,10 @@ One user can open two tabs, and their requests may run at the same time. Contain
 HttpSession associates server-side application state with a logical client session. The container manages session creation and lookup, commonly using a session ID received in a cookie. Application code stores and retrieves attribute values from the session.
 
 After authentication succeeds, the application attaches identifying session state using its security design and should rotate the session identifier when appropriate. Explain why multiple simultaneous requests for the same session may still require coordination.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The container associates requests with session state using the session mechanism. Concurrent requests can access attributes in the same session. Application code must coordinate changes to mutable session state, and session IDs must be rotated or protected as appropriate during authentication.
+
+</details>

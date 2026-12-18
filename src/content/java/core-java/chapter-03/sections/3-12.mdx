@@ -141,3 +141,10 @@ Both ultimately operate in relation to the same object during normal instance ex
 `super` gives a subclass access to superclass constructors or accessible inherited members under Java's rules. In a constructor `super(name)` invokes the superclass constructor on the same object being initialized. In a method, `super.display()` selects the superclass implementation.
 
 Picture one Student object containing inherited Person state and its own student state. The superclass constructor initializes the inherited portion. Explain why calling super does not create a separate Person instance.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+`super(name)` invokes a superclass constructor for the same allocated Student instance. A superclass and subclass form parts of that object's initialization chain. No separate Person allocation is required for that constructor call.
+
+</details>

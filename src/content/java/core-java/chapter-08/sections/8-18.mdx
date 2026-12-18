@@ -39,3 +39,10 @@ The `--release` compiler option, introduced in JDK 9, checks applicable language
 A Java feature can affect source syntax, class-file format, standard library APIs or runtime implementation. A newer compiler may support source features and generate class files targeted to a selected release.
 
 For code using a record, check the targeted source release and runtime compatibility. Explain why knowing the version in which a feature was introduced helps determine whether older toolchains can compile or run it.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+A compiler must understand the requested source syntax and APIs, and the generated class file must be compatible with the target JVM. For example, records require an appropriate language release, so ordinary Java 8 compilation cannot accept that declaration.
+
+</details>

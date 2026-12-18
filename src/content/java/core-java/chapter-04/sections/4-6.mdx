@@ -1,8 +1,6 @@
-Your original notes on pages 8–9 explicitly state:
+What happens when two students share a class-level `college` field? Java creates separate instance state for each student, while one static field belongs to the loaded class.
 
-Static variables — Method Area (Metaspace). NOT in heap.
-
-This needs a significant technical correction.
+The original notes placed static variables exclusively in Metaspace. That is an overly specific memory model. Java defines which class owns a static field, and the JVM implementation determines its physical representation.
 
 #### 4.6.1 Where are static variables actually stored?
 
@@ -135,3 +133,10 @@ We will return to these issues in Chapter 5.
 A static field is shared by the class, while each instance has separate instance fields. In HotSpot, the physical storage details of static values depend on runtime representation, so distinguish semantic ownership from diagram placement.
 
 With static count and instance name, new Student calls may change count and initialize each name separately. A static reference can also keep a heap object reachable. Explain what justifies calling the field class-level.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The static count is a field associated with the class rather than separate fields on each Student. Each new object has its own name. A static field containing an object reference can form a root-related path that retains the referenced object.
+
+</details>

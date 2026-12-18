@@ -12,16 +12,12 @@ For example: Roll number Student
 
 Instead of searching a List of students every time we need a particular roll number, we can use a Map.
 
-Map&lt;Integer, String&gt; students =
-
 ```java
-
- new HashMap<>();
- students.put(101, "Amit");
- students.put(102, "Neha");
- students.put(103, "Rahul");
- System.out.println(students.get(102));
-
+Map<Integer, String> students = new HashMap<>();
+students.put(101, "Amit");
+students.put(102, "Neha");
+students.put(103, "Rahul");
+System.out.println(students.get(102));
 ```
 
 **Output:**
@@ -183,31 +179,22 @@ Processes key-value pairs
 
 
 ```java
-
- import java.util.*;
- public class MapDemo {
- public static void main(String[] args) {
-
-```
-
-Map&lt;Integer, String&gt; students =
-
-```java
-
- new LinkedHashMap<>();
- students.put(101, "Amit");
- students.put(102, "Neha");
- students.put(103, "Rahul");
- for (Map.Entry<Integer, String> entry
- : students.entrySet()) {
- System.out.println(
- entry.getKey() + ": "
- + entry.getValue()
- );
- }
- }
- }
-
+import java.util.*;
+public class MapDemo {
+    public static void main(String[] args) {
+        Map<Integer, String> students = new LinkedHashMap<>();
+        students.put(101, "Amit");
+        students.put(102, "Neha");
+        students.put(103, "Rahul");
+        for (Map.Entry<Integer, String> entry
+            : students.entrySet()) {
+            System.out.println(
+                entry.getKey() + ": "
+                + entry.getValue()
+            );
+        }
+    }
+}
 ```
 
 **Output:**
@@ -220,16 +207,12 @@ We used LinkedHashMap here to make the demonstrated output order predictable.
 
 
 
-Map&lt;Integer, String&gt; map =
-
 ```java
-
- new HashMap<>();
- map.put(101, "Amit");
- Set<Integer> keys = map.keySet();
- keys.remove(101);
- System.out.println(map.isEmpty());
-
+Map<Integer, String> map = new HashMap<>();
+map.put(101, "Amit");
+Set<Integer> keys = map.keySet();
+keys.remove(101);
+System.out.println(map.isEmpty());
 ```
 
 **Output:**
@@ -246,11 +229,8 @@ Similarly, applicable modifications through entrySet() or values() can affect th
 
 HashMap permits null values.
 
-Map&lt;String, Integer&gt; marks =
-
 ```java
-
- new HashMap<>();
+ Map<String, Integer> marks = new HashMap<>();
  marks.put("Amit", null);
 
 ```
@@ -284,3 +264,10 @@ with a null value. It does not universally replace null with the default.
 Map associates unique keys with values. A key's equality or ordering contract determines which entry a lookup refers to. A value may itself be a reference to an object.
 
 `map.put("id1", student)` stores a reference under the key. Putting another value for an equal key replaces the association. Explain why a map size counts key mappings and why values can repeat.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Putting a new value for an equal key updates that key's association. The map still contains one mapping for the key, even if another mapping uses the same value reference. Size counts mappings, not distinct value identities.
+
+</details>

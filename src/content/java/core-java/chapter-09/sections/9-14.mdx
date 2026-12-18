@@ -79,3 +79,10 @@ Use the working coordination lab below to compare a one-shot latch with reusable
 Coordination utilities express relationships between tasks more directly than manually combining locks and flags. A CountDownLatch lets threads await completion signals, a CyclicBarrier supports repeated meeting points, and a Semaphore controls permits for access.
 
 With a latch count of two, two workers each signal completion and an awaiting thread proceeds once the count reaches zero. Explain what is counted and why the latch does not itself perform the workers' tasks.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Each worker counts down after the relevant completion step. When both signals occur, the count becomes zero and waiting code can proceed under the latch contract. The latch coordinates progress but does not itself execute or submit any tasks.
+
+</details>

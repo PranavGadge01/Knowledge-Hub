@@ -38,3 +38,10 @@ The servlet’s own configuration is available through GenericServlet convenienc
 Scope defines which component owns a value and how long it remains accessible. Request attributes belong to one request. Session attributes belong to a session. Application attributes in ServletContext can be shared across the web application. ServletConfig supplies configuration for a particular servlet.
 
 Store a request-specific message in the request, a user preference in an appropriate session context, and shared service configuration in an application-level holder. Explain why visibility to more requests changes the thread-safety responsibility.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+A request attribute is associated with one request's scope. Session scope spans a related session and application scope spans the web application. Shared access creates distinct thread-safety responsibilities. ServletConfig supplies configuration for an individual servlet declaration.
+
+</details>

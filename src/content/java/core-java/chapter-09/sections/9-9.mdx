@@ -1,8 +1,4 @@
-ADVANCED CORE JAVA · HIGH-PRIORITY INTERVIEW TOPIC Understanding locks is not enough to understand concurrent Java programs.
-
-We must also understand when changes made by one thread become observable to another thread.
-
-This is where the Java Memory Model becomes important.
+Imagine a worker computing a result while the main thread waits to use it. The program needs a specified way to know when the worker's result is available. The Java Memory Model defines the visibility and ordering relationships that make communication between execution paths reliable.
 
 #### 9.9.1 JVM memory areas vs Java Memory Model
 
@@ -127,3 +123,10 @@ For example, starting a worker from a constructor that immediately accesses part
 The Java Memory Model defines which shared-memory outcomes are permitted and how thread actions are ordered for visibility. A happens-before relationship gives specified ordering and visibility between actions. Without proper coordination, shared accesses can observe surprising results.
 
 One thread can write a data value and then publish a signal through a suitable volatile write. A second thread reading the corresponding volatile signal can observe preceding writes under the model. Explain why execution timing alone cannot guarantee visibility.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+A volatile write followed by the corresponding read can establish the synchronization relationship required to observe preceding writes. Elapsed time or an apparent execution sequence alone is not a Java memory-order guarantee.
+
+</details>

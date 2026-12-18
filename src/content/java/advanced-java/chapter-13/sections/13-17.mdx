@@ -34,3 +34,10 @@ Keep a failed operation’s error response separate from the successful redirect
 Diagnose ORM failures by locating the stage. Bootstrap can fail because configuration or mappings are invalid. An operation can fail due to entity state, query syntax or constraint errors. Lazy loading can fail when the required persistence context is unavailable.
 
 Reproduce one failure and inspect the exception cause chain and relevant SQL or mapping information. Explain which component detects it and whether a rollback and a new unit of work are required.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Mapping issues arise during bootstrap or entity metadata processing, invalid state and queries during operations, and constraints can fail during SQL or commit. Identify the actual exception and cause before retrying. A failed unit of work often must be rolled back and discarded under provider rules.
+
+</details>

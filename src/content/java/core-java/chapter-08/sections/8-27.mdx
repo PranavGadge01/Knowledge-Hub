@@ -1,701 +1,765 @@
-Coding challenges
+### Coding challenges
 
 Assume the required imports and enclosing class or method declarations are present.
 
 Try predicting each result before revealing the answer.
 
-Challenge 1 of 25
-
-Lambda execution
+### Challenge 1 — Lambda execution
 
 ```java
-
-   Function<Integer,Integer> f = n -> n * n;
-   System.out.println(f.apply(5));
-
+Function<Integer,Integer> f = n -> n * n;
+System.out.println(f.apply(5));
 ```
 
-Reveal output
+<RevealOutput output={"25"}>{"The Function squares its argument: 5 × 5."}</RevealOutput>
 
-Challenge 2 of 25
-
-Predicate composition
+### Challenge 2 — Predicate composition
 
 ```java
-
-   Predicate<Integer> p = n -> n > 0;
-   Predicate<Integer> q = n -> n % 2 == 0;
-   System.out.println(p.and(q).test(-4));
-
+Predicate<Integer> p = n -> n > 0;
+Predicate<Integer> q = n -> n % 2 == 0;
+System.out.println(p.and(q).test(-4));
 ```
 
-Reveal output
+<RevealOutput output={"false"}>{"-4 is even, but it fails the positive predicate; and() requires both predicates to pass."}</RevealOutput>
 
-Challenge 3 of 25
-
-Function composition
+### Challenge 3 — Function composition
 
 ```java
-
-   Function<Integer,Integer> f = n -> n * 2;
-   Function<Integer,Integer> g = n -> n + 5;
-   System.out.println(f.compose(g).apply(10));
-
+Function<Integer,Integer> f = n -> n * 2;
+Function<Integer,Integer> g = n -> n + 5;
+System.out.println(f.compose(g).apply(10));
 ```
 
-Reveal output
+<RevealOutput output={"30"}>{"compose applies g first: 10 + 5 = 15; f then doubles it to 30."}</RevealOutput>
 
-Challenge 4 of 25
-
-Captured variable
+### Challenge 4 — Captured variable
 
 ```java
-
-   int x = 10;
-   Supplier<Integer> s = () -> x;
-   x = 20;
-
+int x = 10;
+Supplier<Integer> s = () -> x;
+x = 20;
 ```
 
-Reveal output
+<RevealOutput output={"Compilation error"}>{"A captured local variable must be final or effectively final; x is reassigned."}</RevealOutput>
 
-Challenge 5 of 25
-
-Supplier laziness
+### Challenge 5 — Supplier laziness
 
 ```java
-
-   Supplier<String> s = () -> {
-   System.out.println("Executed");
-   return "Java";
-   };
-   System.out.println("Created");
-
+Supplier<String> s = () -> {
+    System.out.println("Executed");
+    return "Java";
+};
+System.out.println("Created");
 ```
 
-Reveal output
+<RevealOutput output={"Created"}>{"Constructing a Supplier does not execute its body."}</RevealOutput>
 
-Challenge 6 of 25
-
-Lazy stream
+### Challenge 6 — Lazy stream
 
 ```java
-
-   Stream.of(1,2,3).filter(n -> {
-   System.out.println(n);
-   return true;
-   });
-   System.out.println("Done");
-
+Stream.of(1,2,3).filter(n -> {
+        System.out.println(n);
+        return true;
+    });
+System.out.println("Done");
 ```
 
-Reveal output
+<RevealOutput output={"Done"}>{"Creating a stream pipeline without a terminal operation does not traverse the source."}</RevealOutput>
 
-Challenge 7 of 25
-
-Filter and map
+### Challenge 7 — Filter and map
 
 ```java
-
-   System.out.println(Stream.of(1,2,3,4)
-   .filter(n -> n % 2 == 0)
-   .map(n -> n * 10)
-   .toList());
-
+System.out.println(Stream.of(1,2,3,4)
+    .filter(n -> n % 2 == 0)
+    .map(n -> n * 10)
+    .toList());
 ```
 
-Reveal output
+<RevealOutput output={"[20, 40]"}>{"Only even values remain, and each is multiplied by ten."}</RevealOutput>
 
-Challenge 8 of 25
-
-Operation order
+### Challenge 8 — Operation order
 
 ```java
-
-   System.out.println(Stream.of(30,10,20)
-   .limit(2).sorted().toList());
-
+System.out.println(Stream.of(30,10,20)
+    .limit(2).sorted().toList());
 ```
 
-Reveal output
+<RevealOutput output={"[10, 30]"}>{"limit(2) keeps 30 and 10 before sorted() orders those two values."}</RevealOutput>
 
-Challenge 9 of 25
-
-Flattening
+### Challenge 9 — Flattening
 
 ```java
-
-   System.out.println(Stream.of(List.of(1,2),List.of(3,4))
-   .flatMap(List::stream).toList());
-
+System.out.println(Stream.of(List.of(1,2),List.of(3,4))
+    .flatMap(List::stream).toList());
 ```
 
-Reveal output
+<RevealOutput output={"[1, 2, 3, 4]"}>{"flatMap turns the two inner lists into one sequential stream."}</RevealOutput>
 
-Challenge 10 of 25
-
-Distinct elements
+### Challenge 10 — Distinct elements
 
 ```java
-
-   System.out.println(Stream.of(3,1,3,2,1)
-   .distinct().toList());
-
+System.out.println(Stream.of(3,1,3,2,1)
+    .distinct().toList());
 ```
 
-Reveal output
+<RevealOutput output={"[3, 1, 2]"}>{"distinct preserves the first occurrence order for this ordered stream."}</RevealOutput>
 
-Challenge 11 of 25
-
-Stream reuse
+### Challenge 11 — Stream reuse
 
 ```java
-
-   Stream<Integer> s = Stream.of(1,2,3);
-   s.count();
-   s.count();
-
+Stream<Integer> s = Stream.of(1,2,3);
+s.count();
+s.count();
 ```
 
-Reveal output
+<RevealOutput output={"IllegalStateException"}>{"A terminal operation consumes the stream; a second terminal operation cannot reuse it."}</RevealOutput>
 
-Challenge 12 of 25
-
-Empty stream matching
+### Challenge 12 — Empty stream matching
 
 ```java
-
-   System.out.println(Stream.empty().allMatch(x -> false));
-   System.out.println(Stream.empty().anyMatch(x -> true));
-
+System.out.println(Stream.empty().allMatch(x -> false));
+System.out.println(Stream.empty().anyMatch(x -> true));
 ```
 
-Reveal output
+<RevealOutput output={"true\nfalse"}>{"allMatch is vacuously true for no elements; anyMatch is false because no element matches."}</RevealOutput>
 
-Challenge 13 of 25
-
-Reduction identity
+### Challenge 13 — Reduction identity
 
 ```java
-
-   System.out.println(Stream.of(2,3,4)
-   .reduce(1, (a,b) -> a*b));
-
+System.out.println(Stream.of(2,3,4)
+    .reduce(1, (a,b) -> a*b));
 ```
 
-Reveal output
+<RevealOutput output={"24"}>{"The identity 1 is multiplied by 2, 3 and 4."}</RevealOutput>
 
-Challenge 14 of 25
-
-Primitive range
+### Challenge 14 — Primitive range
 
 ```java
-
-   System.out.println(IntStream.range(1,5).sum());
-
+System.out.println(IntStream.range(1,5).sum());
 ```
 
-Reveal output
+<RevealOutput output={"10"}>{"IntStream.range(1, 5) includes 1 through 4 and excludes 5."}</RevealOutput>
 
-Challenge 15 of 25
-
-Duplicate map keys
+### Challenge 15 — Duplicate map keys
 
 ```java
-
-   Stream.of("A","A").collect(
-   Collectors.toMap(Function.identity(),String::length)
-   );
-
+Stream.of("A","A").collect(
+    Collectors.toMap(Function.identity(),String::length)
+);
 ```
 
-Reveal output
+<RevealOutput output={"IllegalStateException: Duplicate key A"}>{"Collectors.toMap without a merge function rejects duplicate keys."}</RevealOutput>
 
-Challenge 16 of 25
-
-Unmodifiable stream result
+### Challenge 16 — Unmodifiable stream result
 
 ```java
-
-   List<Integer> list = Stream.of(1,2).toList();
-   list.add(3);
-
+List<Integer> list = Stream.of(1,2).toList();
+list.add(3);
 ```
 
-Reveal output
+<RevealOutput output={"UnsupportedOperationException"}>{"Stream.toList() returns an unmodifiable list."}</RevealOutput>
 
-Challenge 17 of 25
-
-Optional empty value
+### Challenge 17 — Optional empty value
 
 ```java
-
-   System.out.println(Optional.ofNullable(null).orElse("Guest"));
-
+System.out.println(Optional.ofNullable(null).orElse("Guest"));
 ```
 
-Reveal output
+<RevealOutput output={"Guest"}>{"ofNullable(null) produces Optional.empty(), so orElse supplies Guest."}</RevealOutput>
 
-Challenge 18 of 25
-
-Optional transformation
+### Challenge 18 — Optional transformation
 
 ```java
-
-   System.out.println(Optional.of("Java")
-   .map(String::length).orElse(0));
-
+System.out.println(Optional.of("Java")
+    .map(String::length).orElse(0));
 ```
 
-Reveal output
+<RevealOutput output={"4"}>{"map applies String.length to Java."}</RevealOutput>
 
-Challenge 19 of 25
-
-Optional null mapping
+### Challenge 19 — Optional null mapping
 
 ```java
-
-   System.out.println(Optional.of("Java").map(s -> null));
-
+System.out.println(Optional.of("Java").map(s -> null));
 ```
 
-Reveal output
+<RevealOutput output={"Optional.empty"}>{"Optional.map converts a null mapper result into an empty Optional."}</RevealOutput>
 
-Challenge 20 of 25
-
-Immutable date
+### Challenge 20 — Immutable date
 
 ```java
-
-   LocalDate d = LocalDate.of(2026,1,10);
-   d.plusDays(5);
-   System.out.println(d);
-
+LocalDate d = LocalDate.of(2026,1,10);
+d.plusDays(5);
+System.out.println(d);
 ```
 
-Reveal output
+<RevealOutput output={"2026-01-10"}>{"plusDays returns a new LocalDate; ignoring that return value leaves d unchanged."}</RevealOutput>
 
-Challenge 21 of 25
-
-Local type inference
+### Challenge 21 — Local type inference
 
 ```java
-
-   var n = 10;
-   n = "Java";
-
+var n = 10;
+n = "Java";
 ```
 
-Reveal output
+<RevealOutput output={"Compilation error"}>{"var infers int from 10; assigning a String later is not type-compatible."}</RevealOutput>
 
-Challenge 22 of 25
-
-Switch expression
+### Challenge 22 — Switch expression
 
 ```java
-
-   int n = 2;
-   String s = switch(n) {
-   case 1 -> "One";
-   case 2 -> "Two";
-   default -> "Other";
-   };
-   System.out.println(s);
-
+int n = 2;
+String s = switch(n) {
+    case 1 -> "One";
+    case 2 -> "Two";
+    default -> "Other";
+};
+System.out.println(s);
 ```
 
-Reveal output
+<RevealOutput output={"Two"}>{"The value 2 selects the matching arrow rule."}</RevealOutput>
 
-Challenge 23 of 25
-
-Record equality
+### Challenge 23 — Record equality
 
 ```java
-
-   record Point(int x,int y) {}
-   Point a = new Point(1,2);
-   Point b = new Point(1,2);
-   System.out.println(a.equals(b));
-   System.out.println(a == b);
-
+record Point(int x,int y) {}
+Point a = new Point(1,2);
+Point b = new Point(1,2);
+System.out.println(a.equals(b));
+System.out.println(a == b);
 ```
 
-Reveal output
+<RevealOutput output={"true\nfalse"}>{"Record equals compares component values; == compares distinct object identity."}</RevealOutput>
 
-Challenge 24 of 25
-
-Pattern matching
+### Challenge 24 — Pattern matching
 
 ```java
-
-   Object o = "Java";
-   if(o instanceof String s && s.length() > 2) {
-   System.out.println(s.length());
-   }
-
+Object o = "Java";
+if(o instanceof String s && s.length() > 2) {
+    System.out.println(s.length());
+}
 ```
 
-Reveal output
+<RevealOutput output={"4"}>{"The String pattern succeeds, and the bound variable s has length four."}</RevealOutput>
 
-Challenge 25 of 25
-
-Sealed class restriction
+### Challenge 25 — Sealed class restriction
 
 ```java
-
-   sealed class A permits B {}
-   final class B extends A {}
-   final class C extends A {}
-
+sealed class A permits B {}
+final class B extends A {}
+final class C extends A {}
 ```
 
-Reveal output
+<RevealOutput output={"Compilation error"}>{"C is not listed in the sealed superclass A permits clause."}</RevealOutput>
 
-Interactive MCQ assessment — Chapter 8
+### Chapter 8 — multiple-choice assessment
 
-Modern Java knowledge check 0/35
+[Take the interactive 35-question quiz and receive a score](/library/java/core-java/modern-java-features?mode=practice#quiz). The original questions are also available below for self-paced review.
 
-1. Which feature was introduced in Java 8?
+<details className="answer-reveal">
 
-Records
+<summary>Review all 35 questions and explanations</summary>
 
-Sealed classes
+<h4>{"1. Which feature was introduced in Java 8?"}</h4>
 
-Lambda expressions
+<ul><li>{"Records"}</li><li>{"Sealed classes"}</li><li>{"Lambda expressions"}</li><li>{"Local variable var"}</li></ul>
 
-Local variable var
+<details className="answer-reveal">
 
-2. How many logical abstract method contracts does a functional interface have?
+<summary>Check answer</summary>
 
-Zero One
+<p><strong>{"Lambda expressions"}</strong></p>
 
-Exactly two
+<p>{"Lambda expressions became a permanent Java language feature in Java 8 and provide concise behavior for functional interface targets."}</p>
 
-Unlimited
+</details>
 
-3. Which functional interface returns a boolean?
+<h4>{"2. How many logical abstract method contracts does a functional interface have?"}</h4>
 
-Consumer
+<ul><li>{"Zero"}</li><li>{"One"}</li><li>{"Exactly two"}</li><li>{"Unlimited"}</li></ul>
 
-Supplier
+<details className="answer-reveal">
 
-Predicate
+<summary>Check answer</summary>
 
-BiFunction
+<p><strong>{"One"}</strong></p>
 
-4. Which functional interface accepts no input and returns a value?
+<p>{"A functional interface has one logical abstract method contract under Java's counting rules; default and static methods do not add abstract contracts."}</p>
 
-Supplier
+</details>
 
-Consumer
+<h4>{"3. Which functional interface returns a boolean?"}</h4>
 
-Predicate
+<ul><li>{"Consumer"}</li><li>{"Supplier"}</li><li>{"Predicate"}</li><li>{"BiFunction"}</li></ul>
 
-BiConsumer
+<details className="answer-reveal">
 
-5. Which method belongs to Function?
+<summary>Check answer</summary>
 
-test()
+<p><strong>{"Predicate"}</strong></p>
 
-accept()
+<p>{"Predicate.test takes its input and returns a boolean, which suits a filtering or validation decision."}</p>
 
-apply()
+</details>
 
-get()
+<h4>{"4. Which functional interface accepts no input and returns a value?"}</h4>
 
-6. What does Consumer.accept() return?
+<ul><li>{"Supplier"}</li><li>{"Consumer"}</li><li>{"Predicate"}</li><li>{"BiConsumer"}</li></ul>
 
-int
+<details className="answer-reveal">
 
-boolean
+<summary>Check answer</summary>
 
-String
+<p><strong>{"Supplier"}</strong></p>
 
-void
+<p>{"Supplier.get produces a value without receiving an input parameter."}</p>
 
-7. Which notation represents a method reference?
+</details>
 
--&gt;
+<h4>{"5. Which method belongs to Function?"}</h4>
 
-:: =&gt;
+<ul><li>{"test()"}</li><li>{"accept()"}</li><li>{"apply()"}</li><li>{"get()"}</li></ul>
 
-**
+<details className="answer-reveal">
 
-8. What condition applies to local variables captured by lambdas?
+<summary>Check answer</summary>
 
-They must always be static
+<p><strong>{"apply()"}</strong></p>
 
-They must be final or effectively final
+<p>{"Function.apply takes an argument and supplies the transformed result under the Function<T,R> contract."}</p>
 
-They must be public
+</details>
 
-They must be primitive
+<h4>{"6. What does Consumer.accept() return?"}</h4>
 
-9. When were interface default methods introduced?
+<ul><li>{"int"}</li><li>{"boolean"}</li><li>{"String"}</li><li>{"void"}</li></ul>
 
-Java 5
+<details className="answer-reveal">
 
-Java 7
+<summary>Check answer</summary>
 
-Java 8
+<p><strong>{"void"}</strong></p>
 
-Java 17
+<p>{"Consumer.accept returns void because it represents an action performed with the supplied input rather than a returned value."}</p>
 
-10. Which operation is terminal?
+</details>
 
-filter()
+<h4>{"7. Which notation represents a method reference?"}</h4>
 
-map()
+<ul><li>{"->"}</li><li>{"::"}</li><li>{"=>"}</li><li>{"**"}</li></ul>
 
-sorted()
+<details className="answer-reveal">
 
-collect()
+<summary>Check answer</summary>
 
-11. Which operation retains elements satisfying a condition?
+<p><strong>{"::"}</strong></p>
 
-map()
+<p>{"The double-colon syntax identifies a compatible method or constructor reference, such as String::length."}</p>
 
-filter()
+</details>
 
-reduce()
+<h4>{"8. What condition applies to local variables captured by lambdas?"}</h4>
 
-count()
+<ul><li>{"They must always be static"}</li><li>{"They must be final or effectively final"}</li><li>{"They must be public"}</li><li>{"They must be primitive"}</li></ul>
 
-12. Which operation flattens nested element sequences?
+<details className="answer-reveal">
 
-sorted()
+<summary>Check answer</summary>
 
-flatMap() distinct()
+<p><strong>{"They must be final or effectively final"}</strong></p>
 
-skip()
+<p>{"Captured local variables must be final or effectively final. This restricts reassignment of the local value, while an accessible referenced object can still be mutable."}</p>
 
-13. What is lazy stream evaluation?
+</details>
 
-Processing occurs only during compilation
+<h4>{"9. When were interface default methods introduced?"}</h4>
 
-Intermediate stages defer element processing until needed
+<ul><li>{"Java 5"}</li><li>{"Java 7"}</li><li>{"Java 8"}</li><li>{"Java 17"}</li></ul>
 
-Every stage immediately copies the whole source
+<details className="answer-reveal">
 
-Streams never execute
+<summary>Check answer</summary>
 
-14. Which is a stateful intermediate operation?
+<p><strong>{"Java 8"}</strong></p>
 
-map()
+<p>{"Java 8 introduced interface default methods to let interfaces provide instance implementations that compatible classes can inherit or override."}</p>
 
-filter()
+</details>
 
-sorted()
+<h4>{"10. Which operation is terminal?"}</h4>
 
-forEach()
+<ul><li>{"filter()"}</li><li>{"map()"}</li><li>{"sorted()"}</li><li>{"collect()"}</li></ul>
 
-15. Can a consumed stream pipeline be reused?
+<details className="answer-reveal">
 
-Yes
+<summary>Check answer</summary>
 
-No
+<p><strong>{"collect()"}</strong></p>
 
-Only if parallel
+<p>{"collect is terminal because it requests traversal or equivalent evaluation and produces the accumulated result."}</p>
 
-Only if its elements are Strings
+</details>
 
-16. What does anyMatch() return for an empty stream?
+<h4>{"11. Which operation retains elements satisfying a condition?"}</h4>
 
-true
+<ul><li>{"map()"}</li><li>{"filter()"}</li><li>{"reduce()"}</li><li>{"count()"}</li></ul>
 
-false
+<details className="answer-reveal">
 
-null
+<summary>Check answer</summary>
 
-It always throws
+<p><strong>{"filter()"}</strong></p>
 
-17. What is the correct identity for multiplication?
+<p>{"filter invokes a Predicate for relevant elements and keeps those whose predicate returns true."}</p>
 
-0
+</details>
 
-1
+<h4>{"12. Which operation flattens nested element sequences?"}</h4>
 
--1 10
+<ul><li>{"sorted()"}</li><li>{"flatMap()"}</li><li>{"distinct()"}</li><li>{"skip()"}</li></ul>
 
-18. Which operation groups elements using classification keys?
+<details className="answer-reveal">
 
-Collectors.groupingBy()
+<summary>Check answer</summary>
 
-Collectors.joining()
+<p><strong>{"flatMap()"}</strong></p>
 
-Stream.skip()
+<p>{"flatMap turns each input into a nested stream and flattens the produced element sequences into one stream."}</p>
 
-Optional.map()
+</details>
 
-19. Which collector creates true and false partitions?
+<h4>{"13. What is lazy stream evaluation?"}</h4>
 
-counting()
+<ul><li>{"Processing occurs only during compilation"}</li><li>{"Intermediate stages defer element processing until needed"}</li><li>{"Every stage immediately copies the whole source"}</li><li>{"Streams never execute"}</li></ul>
 
-partitioningBy()
+<details className="answer-reveal">
 
-summingInt()
+<summary>Check answer</summary>
 
-toSet()
+<p><strong>{"Intermediate stages defer element processing until needed"}</strong></p>
 
-20. Which values are produced by IntStream.range(1,4)?
+<p>{"Intermediate stages normally specify transformations without traversing their source until a terminal operation requires evaluation."}</p>
 
-1,2,3,4
+</details>
 
-0,1,2,3
+<h4>{"14. Which is a stateful intermediate operation?"}</h4>
 
-1,2,3
+<ul><li>{"map()"}</li><li>{"filter()"}</li><li>{"sorted()"}</li><li>{"forEach()"}</li></ul>
 
-2,3,4
+<details className="answer-reveal">
 
-21. Are parallel streams guaranteed to outperform sequential streams?
+<summary>Check answer</summary>
 
-Always
+<p><strong>{"sorted()"}</strong></p>
 
-No
+<p>{"sorted must account for ordering across elements, so it can require retaining information about multiple values before emitting the result."}</p>
 
-Only for three elements
+</details>
 
-Only on Windows
+<h4>{"15. Can a consumed stream pipeline be reused?"}</h4>
 
-22. What happens when Optional.of(null) executes?
+<ul><li>{"Yes"}</li><li>{"No"}</li><li>{"Only if parallel"}</li><li>{"Only if its elements are Strings"}</li></ul>
 
-Returns Optional.empty()
+<details className="answer-reveal">
 
-Returns null
+<summary>Check answer</summary>
 
-Throws NullPointerException Returns an empty String
+<p><strong>{"No"}</strong></p>
 
-23. Which method evaluates its fallback supplier only when Optional is empty?
+<p>{"A stream is intended for a single use. A new stream is needed for a separate terminal traversal after consuming the first."}</p>
 
-orElse()
+</details>
 
-orElseGet()
+<h4>{"16. What does anyMatch() return for an empty stream?"}</h4>
 
-get()
+<ul><li>{"true"}</li><li>{"false"}</li><li>{"null"}</li><li>{"It always throws"}</li></ul>
 
-isPresent()
+<details className="answer-reveal">
 
-24. Which date/time type identifies a point on the global timeline?
+<summary>Check answer</summary>
 
-LocalTime
+<p><strong>{"false"}</strong></p>
 
-LocalDate
+<p>{"An empty stream has no element satisfying the given predicate, so anyMatch returns false without invoking it."}</p>
 
-LocalDateTime
+</details>
 
-Instant
+<h4>{"17. What is the correct identity for multiplication?"}</h4>
 
-25. Which type represents a calendar-based amount such as two months?
+<ul><li>{"0"}</li><li>{"1"}</li><li>{"-1"}</li><li>{"10"}</li></ul>
 
-Duration
+<details className="answer-reveal">
 
-Period
+<summary>Check answer</summary>
 
-Instant
+<p><strong>{"1"}</strong></p>
 
-LocalTime
+<p>{"One is neutral for multiplication because one times any value equals that value."}</p>
 
-26. Which release introduced local variable var?
+</details>
 
-Java 8
+<h4>{"18. Which operation groups elements using classification keys?"}</h4>
 
-Java 9
+<ul><li>{"Collectors.groupingBy()"}</li><li>{"Collectors.joining()"}</li><li>{"Stream.skip()"}</li><li>{"Optional.map()"}</li></ul>
 
-Java 10
+<details className="answer-reveal">
 
-Java 17
+<summary>Check answer</summary>
 
-27. Which keyword supplies a value from a block inside a switch expression?
+<p><strong>{"Collectors.groupingBy()"}</strong></p>
 
-break
+<p>{"groupingBy applies the classifier to derive group keys and accumulates elements under those keys using the downstream result."}</p>
 
-continue yield
+</details>
 
-throw
+<h4>{"19. Which collector creates true and false partitions?"}</h4>
 
-28. Which type is produced by a text block?
+<ul><li>{"counting()"}</li><li>{"partitioningBy()"}</li><li>{"summingInt()"}</li><li>{"toSet()"}</li></ul>
 
-TextBlock
+<details className="answer-reveal">
 
-StringBuilder
+<summary>Check answer</summary>
 
-String
+<p><strong>{"partitioningBy()"}</strong></p>
 
-char[]
+<p>{"partitioningBy uses a predicate to classify elements into true and false collections or downstream results."}</p>
 
-29. In which version were records finalized?
+</details>
 
-Java 8
+<h4>{"20. Which values are produced by IntStream.range(1,4)?"}</h4>
 
-Java 11
+<ul><li>{"1,2,3,4"}</li><li>{"0,1,2,3"}</li><li>{"1,2,3"}</li><li>{"2,3,4"}</li></ul>
 
-Java 15
+<details className="answer-reveal">
 
-Java 16
+<summary>Check answer</summary>
 
-30. Are records necessarily deeply immutable?
+<p><strong>{"1,2,3"}</strong></p>
 
-Yes
+<p>{"IntStream.range includes its first bound and excludes its second, so the elements are 1, 2 and 3."}</p>
 
-No
+</details>
 
-Only if they implement Runnable
+<h4>{"21. Are parallel streams guaranteed to outperform sequential streams?"}</h4>
 
-Only in Java 17
+<ul><li>{"Always"}</li><li>{"No"}</li><li>{"Only for three elements"}</li><li>{"Only on Windows"}</li></ul>
 
-31. What does instanceof return for a null reference?
+<details className="answer-reveal">
 
-true
+<summary>Check answer</summary>
 
-false
+<p><strong>{"No"}</strong></p>
 
-null
+<p>{"Parallel evaluation has splitting, scheduling and combining overhead. Its speed depends on the workload and resources, so performance must be measured."}</p>
 
-It always throws
+</details>
 
-32. In which Java release were sealed classes finalized?
+<h4>{"22. What happens when Optional.of(null) executes?"}</h4>
 
-Java 8
+<ul><li>{"Returns Optional.empty()"}</li><li>{"Returns null"}</li><li>{"Throws NullPointerException"}</li><li>{"Returns an empty String"}</li></ul>
 
-Java 10
+<details className="answer-reveal">
 
-Java 16 Java 17
+<summary>Check answer</summary>
 
-33. Which modifier reopens a permitted sealed subclass for ordinary inheritance?
+<p><strong>{"Throws NullPointerException"}</strong></p>
 
-final
+<p>{"Optional.of requires a present non-null value. Use ofNullable when absence is a possible input."}</p>
 
-abstract
+</details>
 
-non-sealed
+<h4>{"23. Which method evaluates its fallback supplier only when Optional is empty?"}</h4>
 
-static
+<ul><li>{"orElse()"}</li><li>{"orElseGet()"}</li><li>{"get()"}</li><li>{"isPresent()"}</li></ul>
 
-34. Which version introduced Stream.toList()?
+<details className="answer-reveal">
 
-Java 8
+<summary>Check answer</summary>
 
-Java 9
+<p><strong>{"orElseGet()"}</strong></p>
 
-Java 11
+<p>{"orElseGet invokes its supplied Supplier only if the Optional is empty, avoiding an eagerly evaluated fallback."}</p>
 
-Java 16
+</details>
 
-35. What is the permanent Java release for pattern matching in switch?
+<h4>{"24. Which date/time type identifies a point on the global timeline?"}</h4>
 
-Java 8
+<ul><li>{"LocalTime"}</li><li>{"LocalDate"}</li><li>{"LocalDateTime"}</li><li>{"Instant"}</li></ul>
 
-Java 14
+<details className="answer-reveal">
 
-Java 17
+<summary>Check answer</summary>
 
-Java 21
+<p><strong>{"Instant"}</strong></p>
 
-Submit assessment
+<p>{"Instant represents a specific timeline point and can be converted to a display time for a chosen time zone."}</p>
 
+</details>
+
+<h4>{"25. Which type represents a calendar-based amount such as two months?"}</h4>
+
+<ul><li>{"Duration"}</li><li>{"Period"}</li><li>{"Instant"}</li><li>{"LocalTime"}</li></ul>
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+<p><strong>{"Period"}</strong></p>
+
+<p>{"Period describes calendar-based years, months and days. Duration instead describes time-based seconds and nanoseconds."}</p>
+
+</details>
+
+<h4>{"26. Which release introduced local variable var?"}</h4>
+
+<ul><li>{"Java 8"}</li><li>{"Java 9"}</li><li>{"Java 10"}</li><li>{"Java 17"}</li></ul>
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+<p><strong>{"Java 10"}</strong></p>
+
+<p>{"Java 10 introduced local variable type inference with var; later assignments remain statically type-checked."}</p>
+
+</details>
+
+<h4>{"27. Which keyword supplies a value from a block inside a switch expression?"}</h4>
+
+<ul><li>{"break"}</li><li>{"continue"}</li><li>{"yield"}</li><li>{"throw"}</li></ul>
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+<p><strong>{"yield"}</strong></p>
+
+<p>{"yield exits the chosen switch-expression block with its supplied result value."}</p>
+
+</details>
+
+<h4>{"28. Which type is produced by a text block?"}</h4>
+
+<ul><li>{"TextBlock"}</li><li>{"StringBuilder"}</li><li>{"String"}</li><li>{"char[]"}</li></ul>
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+<p><strong>{"String"}</strong></p>
+
+<p>{"A text block is an alternative literal syntax for an ordinary String containing text and processed line endings and indentation."}</p>
+
+</details>
+
+<h4>{"29. In which version were records finalized?"}</h4>
+
+<ul><li>{"Java 8"}</li><li>{"Java 11"}</li><li>{"Java 15"}</li><li>{"Java 16"}</li></ul>
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+<p><strong>{"Java 16"}</strong></p>
+
+<p>{"Records became final in Java 16 after preview releases, with generated component and value-oriented behavior."}</p>
+
+</details>
+
+<h4>{"30. Are records necessarily deeply immutable?"}</h4>
+
+<ul><li>{"Yes"}</li><li>{"No"}</li><li>{"Only if they implement Runnable"}</li><li>{"Only in Java 17"}</li></ul>
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+<p><strong>{"No"}</strong></p>
+
+<p>{"Final component fields cannot be reassigned after construction, but mutable referenced component objects may still be changed."}</p>
+
+</details>
+
+<h4>{"31. What does instanceof return for a null reference?"}</h4>
+
+<ul><li>{"true"}</li><li>{"false"}</li><li>{"null"}</li><li>{"It always throws"}</li></ul>
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+<p><strong>{"false"}</strong></p>
+
+<p>{"instanceof returns false for null because no object exists to satisfy the tested type."}</p>
+
+</details>
+
+<h4>{"32. In which Java release were sealed classes finalized?"}</h4>
+
+<ul><li>{"Java 8"}</li><li>{"Java 10"}</li><li>{"Java 16"}</li><li>{"Java 17"}</li></ul>
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+<p><strong>{"Java 17"}</strong></p>
+
+<p>{"Sealed classes and interfaces were finalized in Java 17, after preview releases."}</p>
+
+</details>
+
+<h4>{"33. Which modifier reopens a permitted sealed subclass for ordinary inheritance?"}</h4>
+
+<ul><li>{"final"}</li><li>{"abstract"}</li><li>{"non-sealed"}</li><li>{"static"}</li></ul>
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+<p><strong>{"non-sealed"}</strong></p>
+
+<p>{"non-sealed removes the direct sealed restriction at that permitted branch, allowing ordinary extension of that subtype."}</p>
+
+</details>
+
+<h4>{"34. Which version introduced Stream.toList()?"}</h4>
+
+<ul><li>{"Java 8"}</li><li>{"Java 9"}</li><li>{"Java 11"}</li><li>{"Java 16"}</li></ul>
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+<p><strong>{"Java 16"}</strong></p>
+
+<p>{"Java 16 introduced Stream.toList, which produces an unmodifiable list according to its API contract."}</p>
+
+</details>
+
+<h4>{"35. What is the permanent Java release for pattern matching in switch?"}</h4>
+
+<ul><li>{"Java 8"}</li><li>{"Java 14"}</li><li>{"Java 17"}</li><li>{"Java 21"}</li></ul>
+
+<details className="answer-reveal">
+
+<summary>Check answer</summary>
+
+<p><strong>{"Java 21"}</strong></p>
+
+<p>{"Pattern matching for switch became a final Java language feature in Java 21."}</p>
+
+</details>
+
+</details>
 
 ### Understand the why and how
 
 Predict stream outputs by tracing a small input element through the selected intermediate operations and the terminal operation. Consider lazy stages, short-circuiting, equality and ordering.
 
 Explain any callback that runs, its argument and the value it returns. For modern syntax questions, identify the type known by the compiler and what remains at runtime.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Trace only values that actually progress through each stage under the specified ordering and short-circuit rules. Check the callback's target interface, input type and result before deciding whether it runs and whether another element is needed.
+
+</details>

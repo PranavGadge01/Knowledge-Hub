@@ -141,3 +141,10 @@ Box<String> box = new Box<>();
 Generics allow one type or method definition to work with many reference types while preserving compile-time checks. Before generics, a collection accepting Object required callers to cast values back to the expected type.
 
 `List<String> names` constrains the list operations to strings and allows getting an element as String. javac checks those expressions and inserts necessary casts after erasure. Explain which mistake is detected earlier because of the type parameter.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Attempting to add an Integer through `List<String>` fails the ordinary compile-time API check. Retrieval is statically known as String, so the compiler can enforce the expected type and insert the necessary erased-runtime cast.
+
+</details>

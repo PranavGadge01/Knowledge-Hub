@@ -1,5 +1,9 @@
 ## A Java program that the container calls
 
+<Flow steps={['Browser sends HTTP request', 'Container maps request to servlet', 'Container invokes servlet method', 'Servlet writes response data', 'Container sends HTTP response']} />
+
+The servlet implements request-specific behavior. The running container provides networking, request routing and servlet lifecycle support.
+
 A servlet is a Java component managed by a servlet container. Its lifecycle contract lets the container initialize it, pass requests to it and destroy it. HTTP servlets specialize this contract for HTTP requests and responses. They often generate dynamic content, but they can also delegate, stream a file or return no content.
 
 Our ordinary main method is not automatically an HTTP listener. Someone must accept connections, parse messages, map URLs and call our code. Tomcat provides that infrastructure, so the servlet does not need to start its own listener or define main(). Tomcat itself is a running Java application with its own startup machinery.
@@ -35,3 +39,10 @@ Tomcat can provide TLS connectors, sessions, configured authentication realms, t
 A servlet is a Java component whose lifecycle and request handling are managed by a servlet container. The Servlet API supplies contracts, and a container implementation such as Tomcat provides the machinery that receives HTTP requests and invokes servlet code.
 
 A servlet class defines methods, and the container creates instances according to its lifecycle rules. Explain why running the container is what enables a browser to communicate with the servlet and why the servlet can focus on application behavior.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Tomcat implements the container behavior that receives HTTP requests and manages servlet lifecycle and invocation. The servlet implements application-specific handling against the Servlet API. Its class does not start listening for web requests just because it was defined.
+
+</details>

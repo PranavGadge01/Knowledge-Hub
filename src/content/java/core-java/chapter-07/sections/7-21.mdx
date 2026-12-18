@@ -43,35 +43,19 @@ forEachRemaining()
 Processes the remaining elements
 
 ```java
-
- import java.util.*;
- public class IteratorDemo {
- public static void main(String[] args) {
-
-```
-
-List&lt;Integer&gt; numbers =
-
-```java
-
- new ArrayList<>(
- List.of(10, 20, 30, 40)
- );
-
-```
-
-Iterator&lt;Integer&gt; iterator =
-
-```java
-
- numbers.iterator();
- while (iterator.hasNext()) {
- int number = iterator.next();
- System.out.println(number);
- }
- }
- }
-
+import java.util.*;
+public class IteratorDemo {
+    public static void main(String[] args) {
+        List<Integer> numbers = new ArrayList<>(
+            List.of(10, 20, 30, 40)
+        );
+        Iterator<Integer> iterator = numbers.iterator();
+        while (iterator.hasNext()) {
+            int number = iterator.next();
+            System.out.println(number);
+        }
+    }
+}
 ```
 
 **Output:**
@@ -87,13 +71,11 @@ Calling next() when there is no remaining element throws NoSuchElementException.
 Consider this incorrect implementation:
 
 ```java
-
- for (Integer number : numbers) {
- if (number % 2 == 0) {
- numbers.remove(number);
- }
- }
-
+for (Integer number : numbers) {
+    if (number % 2 == 0) {
+        numbers.remove(number);
+    }
+}
 ```
 
 This modifies the list directly while its iterator is traversing it.
@@ -102,18 +84,14 @@ Depending on the implementation and execution path, it may cause ConcurrentModif
 
 Correct:
 
-Iterator&lt;Integer&gt; iterator =
-
 ```java
-
- numbers.iterator();
- while (iterator.hasNext()) {
- Integer number = iterator.next();
- if (number % 2 == 0) {
- iterator.remove();
- }
- }
-
+Iterator<Integer> iterator = numbers.iterator();
+while (iterator.hasNext()) {
+    Integer number = iterator.next();
+    if (number % 2 == 0) {
+        iterator.remove();
+    }
+}
 ```
 
 For an ordinary mutable ArrayList, iterator.remove() updates the collection and the iterator's relevant internal state together.
@@ -139,11 +117,9 @@ An iterator maintains its own expected modification count, commonly named expect
 Conceptually:
 
 ```java
-
- if (modCount != expectedModCount) {
- throw new ConcurrentModificationException();
- }
-
+if (modCount != expectedModCount) {
+    throw new ConcurrentModificationException();
+}
 ```
 
 A structural modification through the collection can invalidate an existing iterator.
@@ -207,15 +183,13 @@ No.
 A single thread can produce this exception.
 
 ```java
-
- List<String> names = new ArrayList<>(
- List.of("Amit", "Neha", "Rahul")
- );
- Iterator<String> iterator = names.iterator();
- iterator.next();
- names.add("Priya");
- iterator.next();
-
+List<String> names = new ArrayList<>(
+    List.of("Amit", "Neha", "Rahul")
+);
+Iterator<String> iterator = names.iterator();
+iterator.next();
+names.add("Priya");
+iterator.next();
 ```
 
 The second next() call normally throws ConcurrentModificationException in OpenJDK's ArrayList implementation.
@@ -233,33 +207,24 @@ ListIterator is a specialized iterator for List implementations.
 It supports forward and backward traversal and applicable positional modifications.
 
 ```java
-
- import java.util.*;
- public class ListIteratorDemo {
- public static void main(String[] args) {
- List<String> names = new ArrayList<>(
- List.of("Amit", "Neha", "Rahul")
- );
-
-```
-
-ListIterator&lt;String&gt; iterator =
-
-```java
-
- names.listIterator();
- while (iterator.hasNext()) {
- System.out.println(iterator.next());
- }
- System.out.println("--- Reverse ---");
- while (iterator.hasPrevious()) {
- System.out.println(
- iterator.previous()
- );
- }
- }
- }
-
+import java.util.*;
+public class ListIteratorDemo {
+    public static void main(String[] args) {
+        List<String> names = new ArrayList<>(
+            List.of("Amit", "Neha", "Rahul")
+        );
+        ListIterator<String> iterator = names.listIterator();
+        while (iterator.hasNext()) {
+            System.out.println(iterator.next());
+        }
+        System.out.println("--- Reverse ---");
+        while (iterator.hasPrevious()) {
+            System.out.println(
+                iterator.previous()
+            );
+        }
+    }
+}
 ```
 
 **Output:**
@@ -307,12 +272,10 @@ Spliterator, introduced in Java 8, supports traversal and partitioning of elemen
 Important methods include:
 
 ```java
-
- tryAdvance();
- trySplit();
- estimateSize();
- characteristics();
-
+tryAdvance();
+trySplit();
+estimateSize();
+characteristics();
 ```
 
 Spliterator and the Stream API will receive additional coverage in Chapter 8.
@@ -327,3 +290,10 @@ Spliterator and the Stream API will receive additional coverage in Chapter 8.
 An iterator holds traversal state separate from the collection's external caller. It can advance through elements and, when supported, remove through the iterator's contract. Fail-fast behavior can detect certain unexpected structural modifications on a best-effort basis.
 
 If a list is modified directly while an iterator is walking it, the iterator's stored traversal assumptions can become stale. Explain why an iterator supporting remove provides the coordinated modification path.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+An iterator's traversal state can become inconsistent when the backing collection is structurally changed through another path. When supported, iterator.remove coordinates the change with its own traversal. Fail-fast detection is best effort and cannot replace thread-safety rules.
+
+</details>

@@ -133,3 +133,10 @@ Integer division by zero throws `ArithmeticException` during execution. Because 
 Checked exceptions create a compile-time obligation for code that may allow them to escape. The compiler checks the declared exception types and handlers. Unchecked exceptions may also occur at runtime but do not impose that same catch-or-declare rule.
 
 Calling a method declaring IOException requires handling or declaring the possibility. A NullPointerException can still occur even if no throws clause appears. Explain who checks each obligation and when the actual exception object is created.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+javac enforces the catch-or-declare obligation for checked exception types. The execution operation or library still creates or throws the actual exception when a failure occurs. An unchecked exception can propagate without a throws clause.
+
+</details>

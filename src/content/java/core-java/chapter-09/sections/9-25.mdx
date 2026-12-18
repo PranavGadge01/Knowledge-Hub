@@ -113,3 +113,10 @@ These limitations keep the example focused on concurrency. Database transactions
 Trace one print job from admission through scheduling, processing and completion. Identify the shared queue, the worker that receives a job, and how the job's status reaches other threads.
 
 Submit two jobs simultaneously and predict what happens if the manager is at capacity. Explain how its synchronization and admission rules prevent duplicate or inconsistent work.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Track job admission, queue membership, unique identity, status and completion. A capacity rule determines whether an additional job waits or is rejected. Synchronization or atomic operations help ensure that simultaneous tasks cannot independently violate those constraints.
+
+</details>

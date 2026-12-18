@@ -38,3 +38,10 @@ This EL/JSTL section is a roadmap-required teaching supplement, verified against
 Expression Language evaluates values in a page's context, including scoped attributes and properties. JSTL supplies reusable tag operations such as iteration and conditional output. Output encoding is the separate process of representing values safely in the target output context.
 
 A JSP iterates a collection of students and displays each name. The iteration supplies the current student to the template, and appropriate encoding prevents markup in a name from being interpreted as unintended page structure. Explain who prepares the list and who renders it.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The controller prepares the list and exposes it in a suitable scope. The JSP evaluates expressions and iterates using view operations. Output encoding adapts each displayed value to its actual context so untrusted text cannot turn into unintended markup.
+
+</details>

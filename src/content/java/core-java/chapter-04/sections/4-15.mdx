@@ -374,3 +374,10 @@ Now we will understand how Java organizes classes, files, packages and nested ty
 Diagnostic tools observe different kinds of runtime state. A thread dump helps locate execution and blocking, a heap dump can show retained object graphs, and garbage-collection logs show collection events and timing.
 
 If a server slows while memory grows, compare retained object paths and GC activity over time. A large heap at one moment alone cannot establish a leak. Explain what evidence would demonstrate that unused objects remain reachable.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Compare retained memory over representative periods, ideally after suitable collection activity, and inspect the paths retaining suspect objects in heap data. Repeated growth of unnecessary reachable objects supports a leak diagnosis. A single high-memory reading is insufficient.
+
+</details>

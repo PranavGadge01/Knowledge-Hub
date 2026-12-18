@@ -55,3 +55,10 @@ Commit an initial row, detach A, modify A, begin a transaction, merge A into B a
 Entity state describes how an object relates to a persistence context. A new transient instance is unmanaged, a managed instance is associated with the current context, a detached instance was previously managed and is now outside it, and a removed entity is scheduled for deletion under the lifecycle rules.
 
 Persist a new Student, end the session, then modify the detached object. Explain why later changes are not automatically tracked by the closed context and how a new managed instance may be obtained through the appropriate operation.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+A detached object is no longer associated with that closed persistence context. Mutating it changes its Java fields without automatic tracking by the closed session. A new persistence context can load or merge appropriate state under the entity lifecycle rules.
+
+</details>

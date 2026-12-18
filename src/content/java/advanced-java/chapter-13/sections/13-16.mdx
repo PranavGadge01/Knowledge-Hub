@@ -58,3 +58,10 @@ Start with an entity and its table, then `HibernateStore` and its transaction he
 Trace a student operation using Hibernate from creation of an application request and opening the unit of work to an entity lookup or mutation, flush, commit and resource closure. Identify the Java object, its persistent ID, the associated session and the database row.
 
 Compare the trace to the earlier JDBC project. Explain which mapping and statement-generation steps Hibernate handles, and which validation and transaction decisions the service must still make.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Hibernate manages the mapping from entity state, identity and tracked changes to database commands. The service still decides what action is valid, when the transaction begins or ends and how errors are handled. The resulting SQL is executed through database access infrastructure.
+
+</details>

@@ -366,3 +366,10 @@ The semicolon creates an empty loop body. The following block executes separatel
 A loop repeats a body under a condition or for each element. In `for (int i = 0; i < 3; i++)`, initialization runs once, the condition is checked before each body, and the update takes place after each normal iteration. The body sees 0, 1 and 2.
 
 `continue` skips the remainder of the current iteration, while `break` leaves the loop. Explain which code runs after each statement in this particular for loop and why a missing update can create an infinite loop.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+In this for loop, continue skips the rest of the body and proceeds to the update expression before the next condition check. Break exits the loop immediately. If a continuing loop never changes the value used by its condition, it may repeat indefinitely.
+
+</details>

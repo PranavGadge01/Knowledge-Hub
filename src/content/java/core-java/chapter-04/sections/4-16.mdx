@@ -223,3 +223,10 @@ For a personal practice project, `com.example` is a conventional placeholder.
 A package gives classes a namespace and influences access. The binary names `school.Student` and `office.Student` identify distinct classes. Code in one package can refer to an accessible class in the other with its qualified name.
 
 Place a Student class in package school and compile using a matching output structure. Explain why the actual package declaration determines its binary name and why a similarly named file in another package can coexist.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The declared package combines with the simple class name to form the binary class name. Output directories or JAR entries commonly follow that path so the loader can resolve it. Identical simple names in distinct packages can identify different types.
+
+</details>

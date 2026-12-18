@@ -48,3 +48,10 @@ More threads do not automatically mean more performance.
 Concurrency means multiple tasks can make progress during overlapping periods. Parallelism means work is actually executing at the same time, usually using multiple hardware execution resources. Scheduling determines which runnable work executes.
 
 Two tasks on one CPU core can be interleaved and complete concurrently without simultaneously executing instructions. On multiple cores they may execute in parallel. Explain why starting two threads does not guarantee parallelism.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+On one core, the scheduler can interleave two tasks so both progress without executing at the same physical instant. On multiple cores their instructions may run simultaneously. Scheduling, available processors and workload determine actual parallel execution.
+
+</details>

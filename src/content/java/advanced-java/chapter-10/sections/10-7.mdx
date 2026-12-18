@@ -86,3 +86,10 @@ JDBC is explicit and gives us direct control over SQL, parameters, results and t
 Batching groups repeated commands to reduce per-command overhead. A connection pool manages a reusable set of connections so requests need not always establish physical connections. A DAO organizes database access behind application operations.
 
 In a student DAO, borrow a connection, bind values, execute SQL and return resources according to the pool contract. Explain why closing a pooled logical connection usually returns it to the pool and why the DAO should respect transaction ownership.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The pool owns usable physical connection resources, and callers borrow logical access according to its rules. Closing the pooled connection handle typically returns it for reuse. The DAO must use the correct transaction scope and avoid prematurely ending a transaction it does not own.
+
+</details>

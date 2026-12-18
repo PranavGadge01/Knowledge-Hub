@@ -37,3 +37,10 @@ Reference: [Hibernate schema management](https://docs.hibernate.org/orm/7.4/user
 Schema management establishes and changes database structures that entity mappings rely on. Schema validation checks correspondence, while migration tools apply ordered changes intended to preserve existing data. Automatic schema-generation modes have different effects.
 
 Adding a non-null field to an existing Student table requires handling existing rows before enforcing the new constraint. Explain why editing the Java class alone does not safely migrate previously stored data.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Existing rows must satisfy the new schema constraint. A reviewed migration can introduce a column, backfill allowed values and then enforce non-null requirements where appropriate. Updating the entity class describes mapping expectations but cannot safely determine arbitrary changes to existing data.
+
+</details>

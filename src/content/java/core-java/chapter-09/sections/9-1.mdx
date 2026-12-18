@@ -66,3 +66,10 @@ These concepts overlap. Multithreading is not exclusive to Java, and multitaskin
 A process is a running program with its own execution resources and address space. A thread is an execution path within a process. Java threads have their own logical call stacks while sharing the process's heap objects.
 
 Two threads can invoke a method at the same time with independent local parameters. If both reach the same mutable object through references, they can access shared state. Explain why local variables and shared object fields have different coordination needs.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Each thread has its own active frames and local variables. Both can carry copied references reaching the same heap object. A local reference slot has thread-local invocation state, while the referenced object may be shared and need coordination.
+
+</details>

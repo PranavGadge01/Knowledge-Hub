@@ -174,3 +174,10 @@ System.out.println("Java".contentEquals(a));
 StringBuilder is a mutable text buffer with methods that add, remove or replace text in that builder. It keeps a current length and enough internal capacity for stored text, growing as required.
 
 `StringBuilder b = new StringBuilder(); b.append("Hi"); b.append("!");` modifies one builder and toString yields a String representation. Explain why later edits to the builder do not change the resulting String.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The builder has current text Hi!. Calling toString obtains an immutable String representation of that content. A later append changes only the builder's state, because the returned String must retain its own text value.
+
+</details>

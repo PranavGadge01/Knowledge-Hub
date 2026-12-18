@@ -188,3 +188,10 @@ These behaviors follow the Java conversion rules rather than a general assumptio
 Autoboxing is compiler-supported conversion of a primitive to its wrapper type. Unboxing extracts the corresponding primitive value from a wrapper reference. Library factory methods can reuse wrapper instances where permitted.
 
 `Integer n = 3; int total = n + 2;` boxes three, unboxes the stored value during addition and produces five. Explain the role of javac in inserting the appropriate conversions.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+javac allows assignment of int to Integer by boxing and inserts an appropriate conversion. The addition needs a primitive value, so n is unboxed. Its value 3 and the literal 2 produce the result 5.
+
+</details>

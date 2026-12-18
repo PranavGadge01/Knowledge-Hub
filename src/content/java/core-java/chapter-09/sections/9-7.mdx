@@ -102,3 +102,10 @@ Do not treat older explanations of biased locking as a universal description of 
 Every Java object has an associated intrinsic monitor that synchronized code can acquire. Only one thread can hold the relevant lock at a time, except reentrant acquisition by the owning thread. Lock release and later acquisition of the same monitor also establish visibility rules.
 
 Put a shared count increment under synchronization on one common lock. Explain why synchronizing on two separate objects would allow both threads into their own critical sections concurrently.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+A monitor protects code only among threads coordinating on that same monitor. Locking different objects creates independent exclusion boundaries. Use one consistent lock for the shared invariant so conflicting increments cannot overlap in the protected region.
+
+</details>

@@ -65,3 +65,10 @@ The source reads email during init and reuses it in doGet. This is appropriate f
 A servlet mapping associates allowed request paths with a servlet declaration. The container interprets mapping metadata and determines which servlet is responsible for an incoming request based on its application context and matching rules.
 
 If a web application is deployed under `/school` and a servlet maps to `/students`, the browser uses the combined application path. Explain why the servlet mapping alone does not identify the entire external URL.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+The application context path identifies the deployed web application, and the servlet's mapping is interpreted within that context. Together they can produce `/school/students`. Server host, port and any reverse-proxy path rules are additional external URL considerations.
+
+</details>

@@ -45,3 +45,10 @@ Borrow a JDBC Connection for a unit of work, perform operations, commit or roll 
 Servlet containers can invoke the same servlet instance concurrently. Invocation-local references belong to each executing request, but fields of a shared servlet instance can be accessed by many request threads.
 
 If a servlet stores the current user's name in a mutable field, another request can overwrite it before the first reads it. Use request-local variables and appropriately coordinated shared collaborators. Explain exactly which object contains the shared field.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+A servlet instance is potentially shared. Two request threads can hold distinct request objects but reach the same servlet field. A later write by one request could change the value another request reads. Use request-local data or correctly protected shared state.
+
+</details>

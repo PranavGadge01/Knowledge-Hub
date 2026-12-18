@@ -216,3 +216,10 @@ For our initial Spring Boot learning journey, ordinary classpath-based projects 
 An import helps the compiler resolve a simple source-level name. It neither copies a class nor creates an instance. The classpath tells tools where to find classes and resources, while modules organize named dependencies and accessibility rules.
 
 `import java.util.List;` allows List to stand for that type in source. At runtime the appropriate class loader and module configuration determine whether the required definition is available. Explain which part would change if a dependency JAR were missing.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Imports guide compile-time source-name resolution. A classpath or module path helps tools find dependencies, and module declarations constrain accessibility. A missing runtime dependency can fail class resolution even when the source import compiled earlier.
+
+</details>

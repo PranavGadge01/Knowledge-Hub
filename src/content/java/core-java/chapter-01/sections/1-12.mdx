@@ -114,3 +114,10 @@ A class loader needs a mapping from binary class names to definitions. If the na
 With java -cp app.jar com.example.Home, the shell first finds java through its executable lookup. The JVM then uses the given classpath to locate Home. PATH handles executable lookup, while the classpath handles class and resource lookup.
 
 Predict which setting to inspect when java itself is missing versus when java runs but cannot find your named class.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+If the shell reports that java is unavailable, inspect PATH or the selected executable. If the launcher reports it cannot find the named class, inspect the binary class name, classpath roots and packaged class files.
+
+</details>

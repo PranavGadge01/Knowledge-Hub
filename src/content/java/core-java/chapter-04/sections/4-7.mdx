@@ -158,3 +158,10 @@ This is one way a Java application can develop a Metaspace leak.
 A class definition must become available before Java can use its fields and methods normally. Loading obtains the definition, linking verifies and prepares it and resolves symbolic references as needed, and initialization executes the class initialization actions.
 
 If a class defines a static field initialized by a method, that method runs during appropriate class initialization. Subsequent instances use the class already initialized. Explain which phase establishes the initial field value.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Preparation establishes relevant static storage and its initial default or specified constant values. Class initialization performs executable initialization actions, such as evaluating a method call that assigns a static field. Later object creation can use the already initialized class.
+
+</details>

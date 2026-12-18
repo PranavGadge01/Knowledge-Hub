@@ -128,3 +128,10 @@ PART II — SHARED MEMORY AND SYNCHRONIZATION
 Thread methods communicate with executing tasks in different ways. join lets one thread await another's termination, interrupt requests cooperative attention, and sleep pauses the current thread subject to interruption and scheduling.
 
 After starting a worker that computes a value, joining it lets the caller wait for completion with the specified memory-order guarantees. Explain why interrupt alone does not forcibly stop arbitrary Java code.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+Join waits for the worker to terminate, subject to interruption and its overload conditions. Successful detection of termination gives the specified happens-before relationship for the worker's actions. Interrupt sets or communicates an interruption request that the target must respond to cooperatively.
+
+</details>

@@ -173,3 +173,10 @@ Not every final variable is a compile-time constant.
 Interning provides a canonical representative for equal string content. String literals and constant string expressions use interned instances. Calling intern returns the representative for that text.
 
 With `String a = "Java"; String b = new String("Java");`, the contents are equal while the instances have distinct identities. After `b = b.intern();`, the reference identifies the canonical instance. Explain why equals remains correct for arbitrary text comparison.
+
+<details className="answer-reveal tutor-answer">
+<summary>Check your reasoning</summary>
+
+a and b begin with equal text but distinct references. b.intern returns the canonical representative, and reassigning b then gives both variables the same reference. For text comparison, equals works regardless of whether a String was interned.
+
+</details>
