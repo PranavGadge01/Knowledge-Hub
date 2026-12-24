@@ -1,11 +1,14 @@
+import { LockGraph } from './LockGraph'
+import { Flow } from './VisualFlow'
+export { Flow } from './VisualFlow'
 import { useState } from 'react'
-import { ArrowDown, ArrowRight, Cable, CircuitBoard, Cpu, FileArchive, Layers3 } from 'lucide-react'
+import { ArrowDown, Cable, CircuitBoard, Cpu, FileArchive, Layers3 } from 'lucide-react'
 
 type Item = { label: string; detail?: string }
 const platformItems = [
   { label: 'Windows', detail: 'Windows JVM → Windows OS / CPU' },
   { label: 'Linux', detail: 'Linux JVM → Linux OS / CPU' },
-  { label: 'macOS', detail: 'macOS JVM → macOS OS / CPU' },
+  { label: 'macOS', detail: 'macOS JVM → macOS / CPU' },
 ]
 const timeline: [string, string, string][] = [
   ['1995', 'Java introduced', 'Portability and object-oriented programming.'],
@@ -18,54 +21,61 @@ const timeline: [string, string, string][] = [
   ['2025', 'Java 25 · LTS', 'Language and JVM improvements.'],
 ]
 
-export function Flow({ steps }: { steps: string[] }) {
-  return <ol className="flow">{steps.map((step, i) => <li key={`${i}-${step}`}>{i > 0 && <ArrowRight size={16} aria-hidden="true" />}<span>{step}</span></li>)}</ol>
-}
-
 function DiagramCard({ title, items }: { title: string; items: Item[] }) {
   return <div className="diagram-card"><strong>{title}</strong><ul>{items.map(item => <li key={item.label}><b>{item.label}</b>{item.detail && <span>{item.detail}</span>}</li>)}</ul></div>
 }
 
 function Platform() {
-  return <figure className="diagram">
+  const [target, setTarget] = useState(1)
+  const system = platformItems[target].label
+  return <figure className="diagram platform-comparison">
+    <div className="sim-controls" role="group" aria-label="Choose the target operating system">
+      <strong>Run on</strong>
+      {platformItems.map(({label},i)=><button type="button" className="button" key={label}
+        onClick={()=>setTarget(i)} aria-pressed={target===i}>{label}</button>)}
+    </div>
     <div className="diagram-grid">
-      <div><h4>Native C++ executable</h4><Flow steps={['C++ source', 'Windows compiler', 'Application.exe']} /><DiagramCard title="Run the Windows binary" items={platformItems.map((item, i) => ({ label: item.label, detail: i === 0 ? 'Runs on its target' : 'Requires a suitable rebuild or compatibility layer' }))} /></div>
-      <div><h4>Java bytecode</h4><Flow steps={['Main.java', 'javac', 'Main.class']} /><DiagramCard title="Run the same class file" items={platformItems} /></div>
+      <div><h4>Native C++ executable</h4><Flow steps={['C++ source', 'Windows compiler', 'Application.exe']} />
+        <div className="platform-result" data-supported={target===0} aria-live="polite">
+          <b>{target===0?'Runs on Windows':'Cannot run directly on '+system}</b>
+          {target===0?'The binary matches its target.':'Rebuild for '+system+' or use a compatibility layer.'}
+        </div>
+      </div>
+      <div><h4>Java bytecode</h4><Flow steps={['Main.java', 'javac', 'Main.class']} />
+        <div className="platform-result" data-supported="true" aria-live="polite">
+          <b>Same class file</b>{platformItems[target].detail}
+        </div>
+      </div>
     </div>
     <figcaption>Java moves the platform-specific work to a compatible JVM implementation. Libraries, native code and OS assumptions can still limit portability.</figcaption>
   </figure>
 }
 
+const pauses = [
+  { cause:'Busy monitor', state:'BLOCKED', reason:'Another thread holds the monitor. This thread becomes runnable when it acquires that monitor.' },
+  { cause:'join()', state:'WAITING', reason:'The target thread is still alive. Once it finishes, the joining thread can continue.' },
+  { cause:'sleep(100)', state:'TIMED_WAITING', reason:'The requested sleep lasts 100 ms. When the timer expires the thread is eligible to run again.' },
+]
+
 function ThreadLifecycleDiagram() {
+  const [index, select] = useState(0)
+  const pause = pauses[index]
   return <figure className="diagram">
-    <div className="diagram-grid">
-      <DiagramCard title="Creation and execution" items={[
-        { label: 'NEW', detail: 'Thread object constructed; no independent execution yet.' },
-        { label: 'start() → RUNNABLE', detail: 'Eligible to run or currently running. Java does not expose separate READY and RUNNING states.' },
-        { label: 'run() returns → TERMINATED', detail: 'Execution ends normally or through an uncaught failure.' },
-      ]} />
-      <DiagramCard title="Temporary waiting states" items={[
-        { label: 'BLOCKED', detail: 'Waiting to acquire an intrinsic monitor.' },
-        { label: 'WAITING', detail: 'For example, wait() or join() without a timeout.' },
-        { label: 'TIMED_WAITING', detail: 'For example, sleep(), timed wait(), or timed join().' },
-        { label: 'Condition completes → RUNNABLE', detail: 'Notification, lock availability, timeout or interruption may allow progress.' },
-      ]} />
+    <h4>What makes a thread pause?</h4>
+    <div className="sim-controls" role="group" aria-label="Reason for waiting">
+      {pauses.map(({cause},i)=><button key={cause} type="button" className="button"
+        aria-pressed={i===index} onClick={()=>select(i)}>{cause}</button>)}
     </div>
-    <figcaption>These are the six Java Thread.State values, not a complete operating-system scheduler model.</figcaption>
+    <Flow key={index} steps={['NEW','RUNNABLE',pause.state,'RUNNABLE','TERMINATED']}/>
+    <div className="sim-stage" aria-live="polite"><strong>{pause.state}</strong><p>{pause.reason}</p></div>
+    <figcaption>Calling start() makes a new thread runnable. RUNNABLE covers both eligibility and execution. When run() returns, the thread terminates.</figcaption>
   </figure>
 }
 
 function DeadlockCycleDiagram() {
-  return <figure className="diagram diagram-grid">
-    <DiagramCard title="Thread 1" items={[
-      { label: 'Owns Lock A', detail: 'The lock is unavailable to other threads.' },
-      { label: 'Waits for Lock B', detail: 'Thread 2 currently owns B.' },
-    ]} />
-    <DiagramCard title="Thread 2" items={[
-      { label: 'Owns Lock B', detail: 'The lock is unavailable to other threads.' },
-      { label: 'Waits for Lock A', detail: 'Thread 1 currently owns A.' },
-    ]} />
-    <figcaption>Wait-for cycle: T1 → B (held by T2) → A (held by T1). Neither thread can finish and release its lock.</figcaption>
+  return <figure className="diagram">
+    <LockGraph cyclic first="B" second="A"/>
+    <figcaption>Thread 1 holds A and needs B. Thread 2 holds B and needs A. Neither can finish and release its lock.</figcaption>
   </figure>
 }
 

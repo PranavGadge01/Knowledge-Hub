@@ -55,6 +55,10 @@ export function SearchBox({ query, change, modal = false, close }: {
       {!hasQuery ? 'Enter at least two characters to search.' : !ready ? 'Searching…' :
         hits.length ? `${hits.length} ${hits.length === 1 ? 'result' : 'results'}${modal ? ' shown' : ''}` : 'No results found.'}
     </div>
+    {!query && <div className="suggested-searches">
+      {['JVM', 'Collections', 'Threads', 'Hibernate', 'Maven'].map(term =>
+        <button type="button" className="button" key={term} onClick={() => { change(term); input.current?.focus() }}>{term}</button>)}
+    </div>}
     <ul id={resultsId} ref={list} className="search-results" aria-label="Search results" aria-busy={!ready}>
       {hasQuery && ready && hits.map(hit => <li key={hit.id}>
         <Link className="search-result" to={hit.href} onClick={close}>

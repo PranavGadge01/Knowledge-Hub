@@ -6,7 +6,8 @@ export const javaChapter06: Chapter = {
   "volumeId": "core-java",
   "path": "/library/java/core-java/exception-handling-and-file-handling",
   "title": "Exception Handling and File Handling",
-  "description": "Detailed Java notes for exception handling and file handling, with runnable examples, simulations, a complete project and practice.",
+  "description": "Follow an exception through the call stack, close resources safely and build a file-backed student records app.",
+  "sourceIntro": true,
   "number": 6,
   "tags": [
     "Java 17",

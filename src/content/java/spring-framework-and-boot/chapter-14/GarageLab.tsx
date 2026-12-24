@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowDown, Download } from 'lucide-react'
+import { ArrowDown, BatteryCharging, CarFront, CircleSlash, Download, Fuel } from 'lucide-react'
 import { CodeBlock } from '../../../../components/content/Code'
 import CodeTabs from '../../../../components/content/CodeTabs'
 import './garage.css'
@@ -117,6 +117,16 @@ public final class Car {
     <div className="garage-trace" aria-live="polite">
       <span>Step {step + 1} of {steps.length} · <code>{current}</code></span>
       <strong>{description}</strong>
+    </div>
+    <div className="assembly" data-state={stored ? 'connected' : missing && complete ? 'failed' : 'pending'}>
+      <div><CarFront size={32} aria-hidden="true"/>
+        {injected && !step?'Waiting for Car':missing && complete?'Construction failed':stored?'C1 · Car':'Building C1'}</div>
+      <div className="assembly-path">
+        {stored ? step === steps.length-3 ? 'start()' : step === steps.length-2 ? 'returns' : 'engine' : missing && complete ? 'rejected' : 'unassigned'}
+        <i data-back={stored && step===steps.length-2} aria-hidden="true"/>
+      </div>
+      <div>{missing ? <CircleSlash size={28}/> : choice==='Electric' ? <BatteryCharging size={32}/> : <Fuel size={28}/>}
+        {missing ? 'null' : !injected && !step ? 'No instance' : 'E1 · '+choice}</div>
     </div>
     <div className="sim-controls">
       <button type="button" className="button" disabled={step === 0} onClick={() => setStep(step - 1)}>Previous step</button>

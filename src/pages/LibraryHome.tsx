@@ -1,98 +1,135 @@
-import { ArrowRight, BookOpen, Bookmark, ChevronRight, Clock3, CodeXml, Coffee, Cpu, FileCode2, LibraryBig, ListChecks, Map, NotebookText, TriangleRight } from 'lucide-react'
+import { ArrowRight, BookOpen, Bookmark, Check, ChevronRight, Clock3, LibraryBig, Map } from 'lucide-react'
+import { Tabs, TabsList, TabsTrigger, TabsContent } from 'fumadocs-ui/components/tabs'
 import { Link } from 'react-router-dom'
-import { site } from '../app/config'
-import { chapters, chapterOf, sectionsCount, subjectOf, subjectPath, subjects } from '../content/library'
+import { BrandName } from '../components/layout/Brand'
+import { chapters, chapterOf, subjectPath, subjects } from '../content/library'
+import type { Subject } from '../content/types'
 import { useProgress } from '../progress/context'
-import { Breadcrumbs } from '../components/layout/Layout'
+import { PolarArt, VolumeArt } from '../components/layout/Illustrations'
 
-export function PipelineArt() {
-  return <div className="pipeline-art" aria-hidden="true">
-    <div className="pipeline-node pipeline-source"><FileCode2 size={20} /><span>Source</span><small>.java</small></div>
-    <div className="pipeline-node pipeline-bytecode"><CodeXml size={20} /><span>Bytecode</span><small>.class</small></div>
-    <div className="pipeline-node pipeline-jvm"><Cpu size={25} /><span>JVM</span><small>Runtime</small></div>
-    <div className="pipeline-line line-a" /><div className="pipeline-line line-b" /><div className="pipeline-line line-c" />
-    <div className="pipeline-terminal"><span>›</span> Hello Java</div>
-  </div>
+const summaries = [
+  'Language fundamentals, objects, collections and concurrency.',
+  'JDBC, servlets, JSP and persistence with Hibernate.',
+  'Dependency injection, Maven and Spring Boot.',
+  'REST APIs, data access, testing and security.',
+  'Service boundaries, messaging and resilience.',
+  'Deploy and operate a complete application.',
+]
+
+function VolumeShelf({ subject }: { subject: Subject }) {
+  const root = subjectPath(subject.id)
+  return <div className="volume-shelf">{subject.volumes.map((volume, i) => {
+    const available = chapters.filter(c => c.subjectId === subject.id && c.volumeId === volume.id)
+    return <Link key={volume.id} to={root+(available.length ? '#'+volume.id : '/roadmap#'+volume.id)} className={'volume-cover tone-'+i}>
+      <div className="cover-art"><span className="micro">Vol. {String(i+1).padStart(2,'0')}</span><VolumeArt index={i}/></div>
+      <div className="cover-info">
+        <h3>{volume.title}</h3>
+        <p>{subject.id==='java' ? summaries[i] : volume.description}</p>
+        <div>{available.length ? available.length + (available.length===1 ? ' chapter' : ' chapters') : 'Upcoming'}
+          {!!available.length && <span>{available.reduce((n,c) => n+c.sections.length,0)} sections</span>}
+          <ArrowRight className="push" size={18}/></div>
+      </div>
+    </Link>
+  })}</div>
+}
+
+function VolumeBrowser({ subject, currentVolume }: { subject: Subject; currentVolume?: string }) {
+  const { data } = useProgress()
+  const volumes = subject.volumes.map((v, index) => ({
+    ...v, index,
+    entries: chapters.filter(chapter => chapter.subjectId === subject.id && chapter.volumeId === v.id),
+  })).filter(v => v.entries.length)
+  if (!volumes.length) return null
+  const start = volumes.find(v => v.id === currentVolume) ?? volumes[0]
+  return <Tabs defaultValue={start.id} className="volume-browser">
+    <TabsList className="volume-choices" aria-label="Available volumes" activateOnFocus>
+      {volumes.map(v => <TabsTrigger className={'volume-choice tone-'+v.index} key={v.id} value={v.id} aria-label={v.title}>
+        <span className="spine"><VolumeArt index={v.index}/></span>
+        <span className="volume-text">
+          <span className="micro">Vol. {String(v.index+1).padStart(2,'0')}</span>
+          <strong>{v.title}</strong>
+          <span className="mobile-title">{v.id === 'spring-framework-and-boot' ? 'Spring' : v.title}</span>
+          <small>{v.entries.length} {v.entries.length === 1 ? 'chapter' : 'chapters'}</small>
+        </span>
+        <ChevronRight size={17} className="push"/>
+      </TabsTrigger>)}
+    </TabsList>
+    {volumes.map(v => <TabsContent className={'volume-panel tone-'+v.index} key={v.id} value={v.id}>
+      <ol>
+        {v.entries.map(chapter => {
+          const complete = data.chapters.includes(chapter.id)
+          const count = chapter.sections.filter(s => data.sections.includes(s.id)).length
+          return <li key={chapter.id}><Link to={chapter.path}>
+            <span className="index-number">{String(chapter.number).padStart(2,'0')}</span>
+            <span>{chapter.title}</span>
+            <small>{complete ? <><Check size={15}/> Complete</> : (count ? count+' / ' : '') +chapter.sections.length+' sections'}</small>
+            <ArrowRight size={16}/>
+          </Link></li>
+        })}
+      </ol>
+      {v.chapters.length > v.entries.length && <Link className="upcoming-chapters" to={subjectPath(subject.id)+'/roadmap#'+v.id}>
+        <Map size={16}/>View {v.chapters.length-v.entries.length} upcoming chapters on the roadmap<ChevronRight size={15}/>
+      </Link>}
+    </TabsContent>)}
+  </Tabs>
 }
 
 export function LibraryHome({ catalog = false }: { catalog?: boolean }) {
   const { data } = useProgress()
-  const last = data.visits[0]
-  const resume = last && chapterOf(last.chapterId)
-  const first = chapters[0]
-  const current = resume ?? first
-  const currentSubject = current ? subjectOf(current.subjectId) : undefined
-  const currentVolume = currentSubject?.volumes.find(volume => volume.id === current.volumeId)
-  const available = chapters.length
-  const count = subjects.reduce((sum, subject) => sum + subject.volumes.reduce((n, volume) => n + volume.chapters.length, 0), 0)
-  const completed = chapters.filter(chapter => data.chapters.includes(chapter.id)).length
-  const doneSections = chapters.reduce((total, chapter) => total + chapter.sections.filter(section => data.sections.includes(section.id)).length, 0)
-  const bookmarks = chapters.flatMap(chapter => [
-    ...(data.bookmarks.includes(chapter.id) ? [{ title: chapter.title, to: chapter.path }] : []),
-    ...chapter.sections.filter(section => data.bookmarks.includes(section.id)).map(section => ({ title: section.title, to: `${chapter.path}#${section.anchor}` })),
-  ])
-  const visited = data.visits.flatMap(visit => {
-    const chapter = chapterOf(visit.chapterId)
-    return chapter ? [{ title: chapter.title, to: `${chapter.path}?resume=1` }] : []
-  })
-  return <div className="page home-page">
-    {catalog ? <Breadcrumbs items={[{ label: 'Library' }]} /> : <div className="eyebrow home-kicker"><LibraryBig size={16} /> Personal learning library</div>}
-    <header className="home-intro">
-      <h1>{catalog ? 'The library' : site.name}</h1>
-      <p>{site.description}</p>
-    </header>
-    <div className="section-title"><h2>Subjects</h2><span>{subjects.length} {subjects.length === 1 ? 'subject' : 'subjects'}</span></div>
-    <div className="home-grid">
-      <div className="subject-grid">
-        {subjects.map(subject => {
-          const live = chapters.filter(chapter => chapter.subjectId === subject.id).length
-          return <article key={subject.id} className="featured-subject">
-            <div className="featured-copy">
-              <span className="featured-icon"><Coffee size={21} /></span>
-              <h3>{subject.name}</h3>
-              <p>{subject.description}</p>
-              <div className="featured-meta"><span>{subject.volumes.length} volumes</span><span>{live} {live === 1 ? 'chapter' : 'chapters'} available</span></div>
-              <Link className="featured-link" to={subjectPath(subject.id)}>Explore {subject.shortName}<ArrowRight size={16} /></Link>
-            </div>
-            {subject.id === 'java' && <PipelineArt />}
-          </article>
-        })}
+  if (catalog) return <div className="page catalog-page">
+    <header className="subpage-intro"><h1>The library</h1><p>Open a volume to find a chapter, or follow the roadmap from the beginning.</p></header>
+    {subjects.map(subject => <section key={subject.id}>
+      <div className="section-title">
+        <h2>{subject.name}</h2>
+        <Link className="text-link" to={subjectPath(subject.id)}>Explore {subject.shortName}<ArrowRight size={16}/></Link>
       </div>
-      <section className="surface learn-panel">
-        <div className="learn-heading"><span className="tile-icon"><ListChecks size={19} /></span><h3>Your learning</h3></div>
-        <div className="learn-stat"><strong>{completed}</strong><span> / {available}</span></div>
-        <p>Available chapters completed</p>
-        <progress className="meter" max={available || 1} value={completed} aria-label="Available chapters completed" />
-        <div className="learn-breakdown">
-          <span>Sections completed <b>{doneSections}/{sectionsCount}</b></span>
-          <span>Chapters published <b>{available}/{count}</b></span>
-        </div>
-        <Link to="/progress" className="subtle-link">View learning progress <ChevronRight size={15} /></Link>
-      </section>
-    </div>
-    {current && currentSubject && <section className="home-reading">
-      <div className="section-title"><h2>{resume ? 'Continue reading' : 'Start learning'}</h2>{!catalog && <Link className="subtle-link" to="/library">Browse library <ChevronRight size={15} /></Link>}</div>
-      <div className="quick-grid">
-        <Link className="surface quick-tile" to={resume ? `${resume.path}?resume=1` : current.path}>
-          <span className="tile-icon"><BookOpen size={19} /></span><span><small>{currentVolume?.title} · Chapter {current.number}</small><strong>{current.title}</strong></span><ChevronRight size={17} className="push" />
-        </Link>
-        <Link className="surface quick-tile" to={`${subjectPath(current.subjectId)}/roadmap`}>
-          <span className="tile-icon lilac"><Map size={19} /></span><span><small>{currentSubject.name}</small><strong>Handbook roadmap</strong></span><ChevronRight size={17} className="push" />
-        </Link>
-        <Link className="surface quick-tile" to={`${subjectPath(current.subjectId)}/handbook-guide`}>
-          <span className="tile-icon sand"><NotebookText size={19} /></span><span><small>{currentSubject.name}</small><strong>Handbook guide</strong></span><ChevronRight size={17} className="push" />
-        </Link>
+      <VolumeShelf subject={subject}/>
+      <div className="catalog-actions">
+        <Link to={subjectPath(subject.id)+'/roadmap'}><Map size={18}/>Handbook roadmap<ChevronRight className="push" size={16}/></Link>
+        <Link to={subjectPath(subject.id)+'/handbook-guide'}><BookOpen size={18}/>Handbook guide<ChevronRight className="push" size={16}/></Link>
       </div>
-    </section>}
-    <div className="home-discovery">
-      <Shelf title="Recently read" icon={<Clock3 size={18} />} entries={visited} fallback="Chapters you open will appear here." />
-      <Shelf title="Bookmarked topics" icon={<Bookmark size={18} />} entries={bookmarks} fallback="Bookmark a chapter or section to find it here." />
-    </div>
+    </section>)}
   </div>
-}
 
-function Shelf({ title, icon, entries, fallback }: { title: string; icon: React.ReactNode; entries: { title: string; to: string }[]; fallback: string }) {
-  return <section className="shelf"><h2>{icon}{title}</h2>
-    {entries.length ? <ul>{entries.slice(0, 4).map(entry => <li key={entry.to}><Link to={entry.to}><TriangleRight size={13} />{entry.title}</Link></li>)}</ul> : <p>{fallback}</p>}
-  </section>
+  const visit = data.visits[0]
+  const last = visit && chapterOf(visit.chapterId)
+  const current = last || chapters[0]
+  const section = last?.sections.find(item => item.anchor === visit?.anchor)
+  const recent = data.visits.slice(1,5).flatMap(item => {
+    const chapter = chapterOf(item.chapterId)
+    return chapter ? [{ title: chapter.title, to: chapter.path+'?resume=1' }] : []
+  })
+  const saved = chapters.flatMap(c => [
+    ...(data.bookmarks.includes(c.id) ? [{ title: c.title, to: c.path }] : []),
+    ...c.sections.filter(s => data.bookmarks.includes(s.id)).map(s => ({ title: s.title, to: c.path+'#'+s.anchor })),
+  ])
+  return <div className="page home-page">
+    <header className="home-hero">
+      <div className="hero-copy">
+        <div className="micro"><span/>{subjects[0].name}</div>
+        <h1><BrandName/></h1>
+        <p>Learn Java from the JVM to Spring Boot with illustrated notes, runnable examples and hands-on practice.</p>
+        <div className="hero-links">
+          <Link className="button primary" to={last ? last.path+'?resume=1' : current.path}>{last ? 'Resume chapter' : 'Start reading'}<ArrowRight size={17}/></Link>
+          <Link className="button" to="/library"><LibraryBig size={17}/>Browse library</Link>
+        </div>
+      </div>
+      <div className="hero-illustration"><PolarArt/></div>
+    </header>
+    {last && <section className="home-reading">
+      <h2><Clock3 size={17}/>Continue reading</h2>
+      <Link to={last.path+'?resume=1'}><strong>{last.title}</strong>
+        <span>{section ? section.number+' '+section.title : 'Chapter '+last.number}</span><ArrowRight size={18}/></Link>
+    </section>}
+    {subjects.map(subject => <section key={subject.id}>
+      <div className="section-title">
+        <h2>Explore volumes</h2><Link className="text-link" to={subjectPath(subject.id)}>All chapters<ArrowRight size={16}/></Link>
+      </div>
+      <VolumeBrowser subject={subject} currentVolume={last?.volumeId}/>
+    </section>)}
+    {(recent.length > 0 || saved.length > 0) && <div className="personal-lists">
+      {[{ title: 'Recently read', icon: Clock3, list: recent },{ title: 'Bookmarks', icon: Bookmark, list: saved }].map(({title,icon:Icon,list}) =>
+        list.length > 0 && <section key={title}><h2><Icon size={18}/>{title}</h2>{list.slice(0,4).map(e=><Link key={e.to} to={e.to}>{e.title}<ChevronRight size={15}/></Link>)}</section>)}
+    </div>}
+  </div>
 }

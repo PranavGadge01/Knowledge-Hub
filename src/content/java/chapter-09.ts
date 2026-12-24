@@ -6,7 +6,8 @@ export const javaChapter09: Chapter = {
   "volumeId": "core-java",
   "path": "/library/java/core-java/multithreading-and-concurrency",
   "title": "Multithreading and Concurrency",
-  "description": "Detailed Java notes for multithreading and concurrency, with runnable examples, simulations, a complete project and practice.",
+  "description": "Trace two threads sharing state, diagnose a race and build a print manager that coordinates concurrent work.",
+  "sourceIntro": true,
   "number": 9,
   "tags": [
     "Java 17",

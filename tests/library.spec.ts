@@ -15,6 +15,23 @@ async function openSection(page: Page, number: number) {
   return section
 }
 
+test('Javerium keeps the original browser history and theme across the rebrand', async ({ page }) => {
+  await page.goto('/')
+  await page.evaluate(() => localStorage.setItem('knowledge-hub.progress', JSON.stringify({
+    version: 1, theme: 'dark', sections: [], chapters: [], bookmarks: [],
+    assignments: [], interviews: [], challenges: [], visits: [], attempts: [{ chapterId: 'chapter-1', score: 8, total: 10, at: 1000 }],
+  })))
+  await page.goto('/progress')
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+  await expect(page.locator('#history')).toContainText('8 / 10')
+  await expect(page).toHaveTitle(/Javerium$/)
+  await page.locator('.topbar').getByRole('link', {name: 'Javerium', exact: true}).click()
+  await expect(page.getByRole('heading', {level: 1, name: 'Javerium', exact: true})).toBeVisible()
+  await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute('content', 'Javerium')
+  await expect(page.locator('.topbar .brand img')).toHaveJSProperty('complete', true)
+  await expect(page.locator('.topbar .brand img')).not.toHaveJSProperty('naturalWidth', 0)
+})
+
 test('navigates from home to the library, roadmap, chapter and direct section', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('main').getByRole('link', { name: 'Browse library' }).click()
@@ -77,17 +94,19 @@ test('exports, resets and imports progress through the browser controls', async 
   const section = await openSection(page, 1)
   await section.getByRole('button', { name: /mark.*complete/i }).click()
   await page.getByRole('navigation', { name: 'Quick links' }).getByRole('link', { name: 'Learning progress' }).click()
-  const progress = page.getByText(/1 \/ 14 sections complete/)
+  const progress = page.locator('#chapters').getByText(/1 \/ 14 sections complete/)
   await expect(progress).toBeVisible()
   const downloadReady = page.waitForEvent('download')
   await page.getByRole('button', { name: 'Export progress' }).click()
-  const downloaded = await (await downloadReady).path()
+  const download = await downloadReady
+  expect(download.suggestedFilename()).toBe('javerium-progress.json')
+  const downloaded = await download.path()
   expect(downloaded).not.toBeNull()
   const backup = await readFile(downloaded!)
 
   page.once('dialog', dialog => dialog.accept())
   await page.getByRole('button', { name: 'Reset all progress' }).click()
-  await expect(page.getByText(/0 \/ 14 sections complete/)).toBeVisible()
+  await expect(page.locator('#chapters').getByText(/0 \/ 14 sections complete/)).toBeVisible()
 
   const chooserReady = page.waitForEvent('filechooser')
   await page.getByRole('button', { name: 'Import progress' }).click()

@@ -1,5 +1,6 @@
 import { Bookmark, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { VolumeArt } from '../components/layout/Illustrations'
 import { Breadcrumbs } from '../components/layout/Layout'
 import { chapters, sectionHref, subjectOf } from '../content/library'
 import { useProgress } from '../progress/context'
@@ -19,6 +20,6 @@ export default function Bookmarks() {
     {items.length ? <ul className="surface saved-list">{items.map(item => <li key={item.id}>
       <span className="tile-icon"><Bookmark size={18} /></span><span><small>{item.label}</small><Link to={item.to}>{item.title}</Link></span>
       <button type="button" className="icon-button push" title="Remove bookmark" aria-label={`Remove bookmark for ${item.title}`} onClick={() => toggle('bookmarks', item.id)}><X size={18} /></button>
-    </li>)}</ul> : <section className="empty surface"><Bookmark size={26} /><h2>No bookmarks yet</h2><p>Use the bookmark button next to a chapter or section title.</p><Link className="button primary" to="/library">Browse library</Link></section>}
+    </li>)}</ul> : <section className="empty surface tone-0"><VolumeArt index={0}/><h2>No bookmarks yet</h2><p>Use the bookmark button next to a chapter or section title.</p><Link className="button primary" to="/library">Browse library</Link></section>}
   </div>
 }

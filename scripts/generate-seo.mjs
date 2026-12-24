@@ -70,7 +70,7 @@ try {
     '## Library', '', links(publicPages.filter(page => page.type === 'website')), '',
     '## Lessons and guides', '', links(publicPages.filter(page => page.type === 'article')), '',
   ].join('\n'))
-  const missing = { path: '/404', title: 'Page unavailable · Knowledge Hub', description: 'This page is unavailable.', type: 'website', noindex: true }
+  const missing = { path: '/404', title: `Page unavailable · ${site.name}`, description: 'This page is unavailable.', type: 'website', noindex: true }
   await writeFile(path.join(dist, '404.html'), htmlFor(missing, '<main><h1>Page unavailable</h1><a href="/library">Open library</a></main>'))
   console.log(`Generated ${publicPages.length} public pages, ${utilityPages.length} private pages, sitemap and robots file.`)
 } finally {

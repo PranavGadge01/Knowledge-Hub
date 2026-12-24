@@ -1,5 +1,8 @@
-import { useEffect, useState, type ComponentProps, type ReactNode } from 'react'
-import { Check, Copy, Download as DownloadIcon, FileCode2, Folder, Terminal } from 'lucide-react'
+import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react'
+import { Check, Copy, Download as DownloadIcon, FileCode2, Folder, Maximize2, Terminal, WrapText, X } from 'lucide-react'
+import { createPortal } from 'react-dom'
+import { CodeBlock as FumaCodeBlock, Pre } from 'fumadocs-ui/components/codeblock'
+import { File, Files, Folder as SourceFolder } from 'fumadocs-ui/components/files'
 
 const sources = import.meta.glob<string>('../../content/**/examples/**/*.java', { query: '?url', import: 'default', eager: true })
 
@@ -20,6 +23,19 @@ function CopyButton({ source }: { source: string }) {
 
 type PreProps = ComponentProps<'pre'> & { 'data-source'?: string; 'data-language'?: string; 'data-meta'?: string }
 
+function CodeViewer({ title, children, close }: { title: string; children: ReactNode; close: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    const dialog = ref.current!
+    dialog.showModal()
+    return () => dialog.close()
+  }, [])
+  return createPortal(<dialog className="code-viewer" aria-label={title} ref={ref} onClose={close}
+    onClick={event => { if (event.target === event.currentTarget) ref.current?.close() }}>
+    {children}
+  </dialog>, document.body)
+}
+
 export function CodeBlock({ children, 'data-source': source, 'data-language': lang = 'text', 'data-meta': meta = '' }: PreProps) {
   const filename = /(?:^|\s)filename=(?:"([^"]+)"|([^\s]+))/.exec(meta)
   const lineSpec = /(?:^|\s)lines=([^\s]+)/.exec(meta)?.[1]
@@ -29,15 +45,28 @@ export function CodeBlock({ children, 'data-source': source, 'data-language': la
   })
   const count = source?.split('\n').length ?? 0
   const label = ({ text: 'Output / text', bash: 'Terminal', java: 'Java' } as Record<string, string>)[lang] || lang
-  const block = <figure className={`code-block ${lang === 'text' ? 'terminal-block' : ''}`}>
-    <figcaption>{lang === 'bash' || lang === 'text' ? <Terminal size={15} /> : <FileCode2 size={15} />}<span>{filename?.[1] || filename?.[2] || label}</span>{filename && <small>{label}</small>}
-      {source !== undefined && <CopyButton source={source} />}
-    </figcaption>
-    <div className="code-scroll" tabIndex={0} aria-label={`${label} code`}>
-      {lang !== 'text' && <span className="line-numbers" aria-hidden="true">{Array.from({ length: count }, (_, i) => <span key={i} className={lineNumbers?.includes(i + 1) ? 'active' : undefined}>{i + 1}</span>)}</span>}
-      <pre>{children}</pre>
-    </div>
-  </figure>
+  const [wrap, setWrap] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 600px)').matches)
+  const [zoom, setZoom] = useState(false)
+  const title = filename?.[1] || filename?.[2] || label
+  const terminal = ['text', 'bash', 'shell','powershell'].includes(lang)
+  function renderBlock(full = false) {
+    return <FumaCodeBlock className={'code-block lesson-code' + (terminal ? ' terminal-block' : '')}
+      data-wrap={wrap} allowCopy={false}
+      icon={terminal ? <Terminal size={16} /> : <FileCode2 size={16} />}
+      title={<><span>{title}</span>{filename && <small>{label}</small>}</>}
+      viewportProps={{ className: 'code-scroll', 'aria-label': label+' code' }}
+      Actions={() => <div className="code-actions">
+        <button type="button" className="icon-button" title="Wrap lines" aria-label="Wrap lines" aria-pressed={wrap} onClick={() => setWrap(!wrap)}><WrapText size={16}/></button>
+        {source !== undefined && <CopyButton source={source} />}
+        {full ? <button type="button" className="icon-button" title="Close code viewer" aria-label="Close code viewer" onClick={e => e.currentTarget.closest('dialog')?.close()}><X size={17}/></button> :
+          <button type="button" className="icon-button" aria-label="Expand code" title="Expand code" onClick={() => setZoom(true)}><Maximize2 size={14}/></button>}
+      </div>}>
+      {lang !== 'text' && <span className="line-numbers" aria-hidden="true">{Array.from({ length: count }, (_, i) =>
+        <span key={i} className={lineNumbers?.includes(i + 1) ? 'active' : undefined}>{i + 1}</span>)}</span>}
+      <Pre>{children}</Pre>
+    </FumaCodeBlock>
+  }
+  const block = <>{renderBlock()}{zoom && <CodeViewer title={title} close={() => setZoom(false)}>{renderBlock(true)}</CodeViewer>}</>
   return count > 36 ? <details className="long-code"><summary>Show {count} lines of {label}</summary>{block}</details> : block
 }
 
@@ -53,10 +82,12 @@ export function Download({ id, folder }: { id: string; folder?: string }) {
 type Node = { name: string; detail: string; directory: boolean; children: Map<string, Node> }
 
 function childrenList(nodes: Map<string, Node>): ReactNode {
-  return <ul>{[...nodes.values()].map(node => <li key={node.name}>
-    {node.directory ? <details open><summary><Folder size={15} /><code>{node.name}/</code>{node.detail && <small>{node.detail}</small>}</summary>{node.children.size > 0 && childrenList(node.children)}</details> :
-      <div><FileCode2 size={15} /><code>{node.name}</code>{node.detail && <small>{node.detail}</small>}</div>}
-  </li>)}</ul>
+  return [...nodes.values()].map(node => {
+    const name = node.name + (node.directory ? '/' : '') + (node.detail ? ' · '+node.detail : '')
+    return node.directory
+      ? <SourceFolder key={node.name} className="file-folder" defaultOpen name={name}>{childrenList(node.children)}</SourceFolder>
+      : <File key={node.name} className="file-leaf" icon={<FileCode2 size={15}/>} name={name}/>
+  })
 }
 
 export function FileTree({ entries }: { entries: string[] }) {
@@ -77,7 +108,7 @@ export function FileTree({ entries }: { entries: string[] }) {
     }
     parents[indent + 1] = children
   }
-  return <figure className="file-tree"><figcaption><Folder size={15} /> File tree</figcaption>{childrenList(root)}</figure>
+  return <figure className="file-tree"><figcaption><Folder size={16} /> Project files</figcaption><Files className="project-tree">{childrenList(root)}</Files></figure>
 }
 
 const homeCode = ['public class Home {', '    public static void main(String[] args) {', '        System.out.println("Hello Java");', '    }', '}']

@@ -217,9 +217,9 @@ test('new chapter reading progress and bookmarks survive reload without changing
   await expect(earlierSection.getByRole('button', { name: /undo|incomplete|completed/i })).toBeVisible()
 })
 
-test('new routes stay within the viewport on desktop, tablet and mobile in both themes', async ({ page }) => {
-  test.setTimeout(120_000)
-  for (const [index, chapter] of routes.entries()) {
+for (const [index, chapter] of routes.entries()) {
+  test(`Chapter ${index + 6} fits desktop, tablet and mobile in both themes`, async ({ page }) => {
+    test.setTimeout(120_000)
     await page.goto(chapter.url)
     await expect(page.getByRole('heading', { level: 1, name: chapter.title })).toBeVisible()
     await expect(page.locator('.reading-section').first()).toBeVisible()
@@ -238,5 +238,5 @@ test('new routes stay within the viewport on desktop, tablet and mobile in both 
         })
       }
     }
-  }
-})
+  })
+}

@@ -1,6 +1,7 @@
-import { use, useLayoutEffect, useRef, useState } from 'react'
-import { Link, useLocation, useSearchParams } from 'react-router-dom'
-import { ArrowUp, BookOpen, Bookmark, Check, ChevronDown, ChevronRight, ClipboardPenLine, Clock3, Hash, Link2, List, NotebookPen } from 'lucide-react'
+import { use, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom'
+import { ArrowLeft, ArrowRight, ArrowUp, BookOpen, Bookmark, Check, ChevronDown, ChevronRight, ClipboardPenLine, Maximize, Minimize, Link2, List, NotebookPen } from 'lucide-react'
+import { Lightbox } from 'fumadocs-ui/components/image-zoom'
 import { NotFound } from '../app/App'
 import { Article } from '../components/content/Article'
 import { ChapterAssessment } from '../components/assessment/Assessment'
@@ -8,7 +9,7 @@ import { loadJavaFundamentals } from '../components/interactive/java-fundamental
 import { loadJavaOop } from '../components/interactive/java-oop/JavaOop'
 import { loadJavaNextLabs } from '../components/interactive/java-core-next/JavaNextLab'
 import { loadJavaAdvancedLabs } from '../components/interactive/java-advanced/JavaAdvancedLab'
-import { Breadcrumbs } from '../components/layout/Layout'
+import { VolumeArt } from '../components/layout/Illustrations'
 import { loadAssessment } from '../content/article-modules'
 import { loadArticle } from '../content/articles'
 import { availableChapter, chapters, subjectOf, subjectPath } from '../content/library'
@@ -41,7 +42,7 @@ async function prepareNotes(chapter: Chapter) {
 }
 function prepare(chapter: Chapter, mode: Mode) {
   if (mode === 'notes' && !notes.has(chapter.id)) notes.set(chapter.id, prepareNotes(chapter))
-  if (mode !== 'revision' && !assessments.has(chapter.id)) assessments.set(chapter.id, loadAssessment(chapterFolder(chapter)))
+  if (mode === 'practice' && !assessments.has(chapter.id)) assessments.set(chapter.id, loadAssessment(chapterFolder(chapter)))
   if (mode !== 'practice' && chapter.revision && !revisions.has(chapter.id)) revisions.set(chapter.id, loadArticle(chapter.revision))
   if (mode === 'practice' && chapter.practice && !practices.has(chapter.id)) {
     practices.set(chapter.id, Promise.all([
@@ -49,7 +50,7 @@ function prepare(chapter: Chapter, mode: Mode) {
       chapter.simulationSet && simulationLoaders[chapter.simulationSet](chapter.number),
     ]).then(([content]) => content))
   }
-  if (mode !== 'revision' && chapter.challenges && !challenges.has(chapter.id)) challenges.set(chapter.id, loadArticle(chapter.challenges))
+  if (mode === 'practice' && chapter.challenges && !challenges.has(chapter.id)) challenges.set(chapter.id, loadArticle(chapter.challenges))
 }
 
 function BookmarkButton({ id, kind }: { id: string; kind: 'chapter' | 'section' }) {
@@ -75,8 +76,8 @@ function useReadingPosition(chapter: Chapter, mode: Mode, hash: string, resume: 
     } else {
       window.scrollTo(0, !hash ? saved?.offset ?? 0 : 0)
     }
-    if (mode !== 'notes') return
-    const elements = chapter.sections.flatMap(section => {
+    const headings = mode === 'notes' ? chapter.sections : mode === 'practice' ? practiceLinks : [{anchor: 'revision'}]
+    const elements = headings.flatMap(section => {
       const node = document.getElementById(section.anchor)
       return node ? [{ anchor: section.anchor, node }] : []
     })
@@ -94,7 +95,7 @@ function useReadingPosition(chapter: Chapter, mode: Mode, hash: string, resume: 
       const next = current?.anchor || ''
       const offset = current ? Math.max(0, Math.round(threshold - current.node.getBoundingClientRect().top)) : Math.max(0, Math.round(window.scrollY))
       setActive(next)
-      if ((force || loaded || Math.abs(window.scrollY) > 0) && (next !== lastAnchor || Math.abs(offset - lastOffset) > 3)) {
+      if (mode === 'notes' && (force || loaded || Math.abs(window.scrollY) > 0) && (next !== lastAnchor || Math.abs(offset - lastOffset) > 3)) {
         loaded = true
         lastAnchor = next
         lastOffset = offset
@@ -118,21 +119,71 @@ function useReadingPosition(chapter: Chapter, mode: Mode, hash: string, resume: 
   return active
 }
 
+const practiceLinks = [
+  { anchor: 'quiz', title: 'Chapter quiz' },
+  { anchor: 'interview', title: 'Interview questions' },
+  { anchor: 'challenges', title: 'Predict the output' },
+  { anchor: 'assignments', title: 'Practical assignments' },
+  { anchor: 'experiments', title: 'Simulations' },
+]
+
 function Outline({ chapter, active, mode, compact = false }: { chapter: Chapter; active: string; mode: Mode; compact?: boolean }) {
   const { data } = useProgress()
-  const items = mode === 'notes' ? chapter.sections.map(section => ({ id: section.id, anchor: section.anchor, title: `${section.number} ${section.title}` })) :
-    mode === 'practice' ? [{ id: 'quiz', anchor: 'quiz', title: 'Chapter quiz' }, { id: 'interview', anchor: 'interview', title: 'Interview questions' }, ...(chapter.challenges ? [{ id: 'challenges', anchor: 'challenges', title: 'Predict the output' }] : []), { id: 'assignments', anchor: 'assignments', title: 'Practical assignments' }, { id: 'experiments', anchor: 'experiments', title: 'Simulations' }] :
-      [{ id: 'revision', anchor: 'revision', title: 'Mental model and cheat sheet' }]
-  const links = <ul>{items.map(item => <li key={item.id}>
-    <Link to={`${chapter.path}${mode === 'notes' ? '' : `?mode=${mode}`}#${item.anchor}`} className={item.anchor === active ? 'current' : undefined} aria-current={item.anchor === active ? 'location' : undefined}>
-      {data.sections.includes(item.id) && <Check size={13} />}{item.title}</Link>
+  const menu = useRef<HTMLDetailsElement>(null)
+  const list = useRef<HTMLUListElement>(null)
+  const count = chapter.sections.filter(s => data.sections.includes(s.id)).length
+  const items: Array<{ anchor: string; title: string; id?: string; number?: string }> = mode === 'practice'
+    ? practiceLinks.filter(l => (l.anchor !== 'challenges' || chapter.challenges) && (l.anchor !== 'experiments' || chapter.practice))
+    : chapter.sections
+  const title = mode === 'revision' ? 'Review sections' : 'On this page'
+  useLayoutEffect(() => {
+    const target = list.current?.querySelector('.current')
+    if (target && list.current) {
+      const bounds = list.current.getBoundingClientRect()
+      const row = target.getBoundingClientRect()
+      if (row.bottom > bounds.bottom || row.top < bounds.top) list.current.scrollTop += row.top - bounds.top - 36
+    }
+  }, [active])
+  useEffect(() => {
+    if (!compact) return
+    const close = (event: Event) => {
+      if (menu.current?.open && !menu.current.contains(event.target as Node)) menu.current.open = false
+    }
+    document.addEventListener('pointerdown', close)
+    document.addEventListener('focusin', close)
+    return () => {
+      document.removeEventListener('pointerdown', close)
+      document.removeEventListener('focusin', close)
+    }
+  }, [compact])
+  const links = <ul ref={list}>
+    {mode === 'notes' && <li><Link to={chapter.path} className={!active ? 'current' : undefined}
+      aria-current={!active ? 'location' : undefined} onClick={() => {
+        if (menu.current) menu.current.open = false
+        window.scrollTo(0,0)
+      }}>Overview</Link></li>}
+    {items.map(item => <li key={item.anchor}>
+    <Link to={chapter.path + (mode === 'practice' ? '?mode=practice' : '') + '#'+item.anchor}
+      onClick={() => { if (menu.current) menu.current.open = false }}
+      className={item.anchor === active ? 'current' : undefined} aria-current={item.anchor === active ? 'location' : undefined}>
+      {item.number && <span>{item.id && data.sections.includes(item.id) ? <Check size={14} /> : item.number}</span>}{item.title}
+    </Link>
   </li>)}</ul>
-  if (compact) return <details className="outline-mobile"><summary><List size={17} /> On this page<ChevronDown size={16} /></summary><nav aria-label="Chapter sections">{links}</nav></details>
-  return <aside className="chapter-outline"><div><nav aria-label="On this page"><h2><List size={16} /> On this page</h2>{links}</nav>
-      <div className="outline-actions"><BookmarkButton id={chapter.id} kind="chapter" />
-        <Link to={`${chapter.path}?mode=revision`}>Revision</Link><Link to={`${chapter.path}?mode=practice#assignments`}>Exercises</Link></div>
-      <button className="back-top" type="button" onClick={() => window.scrollTo(0, 0)}><ArrowUp size={15} /> Back to top</button></div>
-    </aside>
+  const progress = <div className="outline-progress">
+    <progress className="meter" value={count} max={chapter.sections.length} aria-label="Chapter sections completed" />
+    <span>{count} / {chapter.sections.length} sections complete</span>
+  </div>
+  if (compact) return <details className="outline-mobile" ref={menu} onKeyDown={e => {
+    if (e.key === 'Escape') { e.preventDefault(); e.currentTarget.open = false; e.currentTarget.querySelector('summary')?.focus() }
+  }}>
+    <summary className="icon-button" aria-label={title} title={title}><List size={19}/></summary>
+    <nav aria-label="Chapter sections">{links}{progress}</nav>
+  </details>
+  return <aside className="chapter-outline">
+    <nav aria-label={title}><h2><List size={16}/>{title}</h2>{links}</nav>
+    {progress}
+    <button className="back-top" type="button" onClick={() => window.scrollTo(0, 0)}><ArrowUp size={15} /> Back to top</button>
+  </aside>
 }
 
 function SectionTitle({ section, path }: { section: Section; path: string }) {
@@ -158,63 +209,122 @@ function ChapterBody({ chapter, mode, hash, resume }: { chapter: Chapter; mode: 
   prepare(chapter, mode)
   const page = useRef<HTMLDivElement>(null)
   const Contents = use(mode === 'notes' ? notes.get(chapter.id)! : resolvedEmpty)
-  const Assessment = use(mode !== 'revision' ? assessments.get(chapter.id)! : resolvedEmpty)
+  const Assessment = use(mode === 'practice' ? assessments.get(chapter.id)! : resolvedEmpty)
   const Revision = use(mode !== 'practice' && chapter.revision ? revisions.get(chapter.id)! : resolvedEmpty)
   const Practice = use(mode === 'practice' && chapter.practice ? practices.get(chapter.id)! : resolvedEmpty)
-  const ChallengeContent = use(mode !== 'revision' && chapter.challenges ? challenges.get(chapter.id)! : resolvedEmpty)
+  const ChallengeContent = use(mode === 'practice' && chapter.challenges ? challenges.get(chapter.id)! : resolvedEmpty)
   const progress = useProgress()
   const active = useReadingPosition(chapter, mode, hash, resume)
   const subject = subjectOf(chapter.subjectId)!
   const volume = subject.volumes.find(entry => entry.id === chapter.volumeId)!
-  const sectionsDone = chapter.sections.filter(section => progress.data.sections.includes(section.id)).length
   const done = progress.data.chapters.includes(chapter.id)
   const folder = chapterFolder(chapter)
   const previous = availableChapter(chapter.subjectId, chapter.number - 1)
   const next = availableChapter(chapter.subjectId, chapter.number + 1)
   const upcoming = subject.volumes.flatMap(entry => entry.chapters).find(entry => entry.number === chapter.number + 1)
-  return <div className="chapter-grid">
+  // Start the decorative snow once per section, even when opening a deep link.
+  useEffect(() => {
+    if (!page.current || typeof IntersectionObserver === 'undefined') return
+    const sections = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        entry.target.setAttribute('data-seen', '')
+        sections.unobserve(entry.target)
+      }
+    })
+    page.current.querySelectorAll(':scope > section, :scope > footer').forEach(node => sections.observe(node))
+    return () => sections.disconnect()
+  }, [])
+
+  const [focused,setFocused] = useState(false)
+  const [expanded,setExpanded] = useState(false)
+  const restore = useRef<{element: Element; top: number} | null>(null)
+  const toggleFocus = () => {
+    const element = document.elementFromPoint(window.innerWidth/2,145)
+    if (element && window.scrollY > 250) restore.current = { element, top: element.getBoundingClientRect().top }
+    setFocused(value => !value)
+  }
+  useLayoutEffect(() => {
+    if (restore.current) {
+      window.scrollBy(0, restore.current.element.getBoundingClientRect().top - restore.current.top)
+      restore.current = null
+    }
+  }, [focused])
+  useEffect(() => {
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && focused && !document.querySelector('dialog[open], [role="dialog"][data-open]') && !event.defaultPrevented) toggleFocus()
+    }
+    window.addEventListener('keydown',escape)
+    return () => window.removeEventListener('keydown',escape)
+  }, [focused])
+  const volumeIndex = subject.volumes.indexOf(volume)
+  return <div className={'chapter-grid'+(focused ? ' focus-mode' : '')}>
     <Outline chapter={chapter} active={active} mode={mode} />
     <div className="chapter-page" ref={page}>
-      <Breadcrumbs items={[{ label: 'Library', to: '/library' }, { label: subject.name, to: subjectPath(subject.id) }, { label: volume.title, to: `${subjectPath(subject.id)}/roadmap#${volume.id}` }, { label: `Chapter ${chapter.number}` }]} />
-      <header className="chapter-header">
-        <div className="chapter-label"><span className="eyebrow"><BookOpen size={15} /> Chapter {String(chapter.number).padStart(2, '0')}</span><BookmarkButton id={chapter.id} kind="chapter" /></div>
-        <h1>{chapter.title}</h1>
-        <p>{chapter.description}</p>
-        <div className="chapter-meta"><span><List size={15} /> {chapter.sections.length} sections</span><span><Clock3 size={15} /> Study at your own pace</span><span><Hash size={14} /> {chapter.tags[0]}</span></div>
-        <div className="chapter-progress"><progress className="meter" value={sectionsDone} max={chapter.sections.length} aria-label="Chapter sections completed" /><span>{sectionsDone}/{chapter.sections.length} sections complete</span></div>
+      <header className={'chapter-header tone-'+volumeIndex}>
+        <div className="chapter-label">
+          <span className="micro">Chapter {String(chapter.number).padStart(2,'0')}</span>
+          <ChevronRight size={14} />
+          <Link to={subjectPath(subject.id)+'#'+volume.id}>{volume.title}</Link>
+          <BookmarkButton id={chapter.id} kind="chapter" />
+        </div>
+        <div className="chapter-heading"><div><h1>{chapter.title}</h1><p>{chapter.description}</p></div>
+          <div className="chapter-illustration"><VolumeArt index={volumeIndex}/></div>
+        </div>
       </header>
-      <nav className="mode-tabs" aria-label="Learning mode">
-        {chapter.modes.map(item => {
-          const Icon = modeIcons[item]
-          return <Link key={item} className={item === mode ? 'current' : undefined} aria-current={item === mode ? 'page' : undefined} to={`${chapter.path}${item === 'notes' ? '' : `?mode=${item}`}`}><Icon size={16} />{modeLabels[item]}</Link>
-        })}
-      </nav>
-      <Outline chapter={chapter} active={active} mode={mode} compact />
+      <div className="reader-tools">
+        <nav className="mode-tabs" aria-label="Learning mode">
+          {chapter.modes.map(item => {
+            const Icon = modeIcons[item]
+            return <Link key={item} aria-label={modeLabels[item]} className={item === mode ? 'current' : undefined} aria-current={item === mode ? 'page' : undefined} to={chapter.path+(item === 'notes' ? '' : '?mode='+item)}>
+              <Icon size={16} /><span>{modeLabels[item]}</span><span>{{notes:'Notes',revision:'Revision',practice:'Practice'}[item]}</span>
+            </Link>
+          })}
+        </nav>
+        <Outline chapter={chapter} active={active} mode={mode} compact />
+        <button type="button" className="icon-button focus-button" title={focused ? 'Exit focus mode' : 'Focus mode'} aria-label={focused ? 'Exit focus mode' : 'Focus mode'} aria-pressed={focused} onClick={toggleFocus}>
+          {focused ? <Minimize size={17}/> : <Maximize size={17}/>}
+        </button>
+      </div>
       {mode === 'notes' && Contents && <>
-        <button type="button" className="button secondary expand-technical-details" onClick={() => {
-          page.current?.querySelectorAll<HTMLDetailsElement>(technicalDetails).forEach(detail => { detail.open = true })
-        }}>Expand all technical details</button>
-        <section className="chapter-intro"><div className="prerequisites"><strong>Prerequisites</strong><span>{chapter.prerequisites.join(' ')}</span></div>
-          <div className="learning-objectives"><h2>Learning objectives</h2><ul>{chapter.objectives.map(objective => <li key={objective}><Check size={15} />{objective}</li>)}</ul></div>
-          <Article Content={Contents[0]} folder={folder} />
-        </section>
+        <div className="overview">
+          <details className="objectives"><summary><ChevronDown size={15}/>Before you start</summary>
+            <div><h2>Prerequisites</h2><p>{chapter.prerequisites.join(' ')}</p>
+            <h2>Learning objectives</h2><ul>{chapter.objectives.map(objective => <li key={objective}><Check size={15} />{objective}</li>)}</ul></div>
+          </details>
+          <button type="button" className="expand-technical-details" aria-pressed={expanded} onClick={() => {
+            page.current?.querySelectorAll<HTMLDetailsElement>(technicalDetails).forEach(detail => { detail.open = !expanded })
+            setExpanded(!expanded)
+          }}><span aria-hidden="true"/>Expand all technical details</button>
+        </div>
+        {!chapter.sourceIntro && <section className="chapter-intro"><Article Content={Contents[0]} folder={folder}/></section>}
         {chapter.sections.map((section, index) => <section className="reading-section" key={section.id} id={section.anchor}>
           <SectionTitle section={section} path={chapter.path} />
           <Article Content={Contents[index + 1]} folder={folder} extra={Revision ? { Revision: () => <Article Content={Revision} folder={folder} /> } : undefined} />
-          {index === chapter.sections.length - 1 && Assessment && <ChapterAssessment chapterId={chapter.id} assessment={Assessment} ChallengeContent={ChallengeContent ?? undefined} />}
           {section.sources?.length ? <div className="source-page">{section.sources.map(source => sourceCaption(source)).join(' · ')}</div> : section.pages && <div className="source-page">Source PDF · {section.pages[0] === section.pages[1] ? `p. ${section.pages[0]}` : `pp. ${section.pages[0]}–${section.pages[1]}`}</div>}
         </section>)}
       </>}
       {mode === 'revision' && <section className="learning-view" id="revision"><h2>Quick revision</h2>{Revision && <Article Content={Revision} folder={folder} />}</section>}
-      {mode === 'practice' && <section className="learning-view"><h2>Practice and interview</h2>
+      {mode === 'practice' && <section className="learning-view"><h2 className="sr-only">Practice and interview</h2>
         {Assessment && <ChapterAssessment chapterId={chapter.id} assessment={Assessment} ChallengeContent={ChallengeContent ?? undefined} />}
         {Practice && <div id="experiments" className="practice-experiments"><Article Content={Practice} folder={folder} /></div>}
       </section>}
       <footer className="chapter-footer">
+        {mode !== 'practice' && <Link className="button" to={chapter.path+'?mode=practice'}><ClipboardPenLine size={16}/>Start practice</Link>}
         <button type="button" className={`button ${done ? 'selected' : 'primary'}`} aria-pressed={done} onClick={() => progress.toggle('chapters', chapter.id)}><Check size={17} /> {done ? 'Chapter completed' : 'Mark chapter complete'}</button>
+        {chapter.sourceIntro && Contents && <details className="source-notes">
+          <summary>About the source notes</summary><Article Content={Contents[0]} folder={folder}/>
+        </details>}
         <p>Sources · {[chapter.source, ...(chapter.additionalSources ?? [])].map(source => sourceCaption(source, true)).join('; ')}</p>
-        <nav aria-label="Chapter navigation">{previous && <Link className="button" to={previous.path}>Previous chapter</Link>}
-          {next ? <Link className="button" to={next.path}>Next · {next.title}<ChevronRight size={16} /></Link> : upcoming && <Link className="button" to={`${subjectPath(subject.id)}/roadmap#chapter-${upcoming.number}`}>Upcoming · {upcoming.title}<ChevronRight size={16} /></Link>}
+        <nav aria-label="Chapter navigation">
+          {previous && <Link to={previous.path} className="prev-chapter">
+            <span><ArrowLeft size={15}/>Previous chapter</span><strong>{previous.title}</strong>
+          </Link>}
+          {next ? <Link to={next.path} className="next-chapter">
+            <span>Next chapter<ArrowRight size={15}/></span><strong>{next.title}</strong>
+          </Link> : upcoming && <Link className="next-chapter" to={subjectPath(subject.id)+'/roadmap#chapter-'+upcoming.number}>
+            <span>Upcoming<ArrowRight size={15}/></span><strong>{upcoming.title}</strong>
+          </Link>}
         </nav>
       </footer>
     </div>
@@ -229,5 +339,9 @@ export default function ChapterPage() {
   const chapter = chapters.find(entry => entry.path === pathname.replace(/\/$/, ''))
   const requested = search.get('mode') as Mode
   const mode = chapter?.modes.includes(requested) ? requested : 'notes'
-  return chapter ? <ChapterBody key={`${chapter.id}-${mode}`} chapter={chapter} mode={mode} hash={hash} resume={search.get('resume') === '1'} /> : <NotFound />
+  const fragment = hash.slice(1)
+  if (chapter && mode === 'notes' && (practiceLinks.some(link => link.anchor === fragment) || /^(quiz|assignment|interview|challenge)-/.test(fragment))) {
+    return <Navigate replace to={chapter.path+'?mode=practice'+hash}/>
+  }
+  return chapter ? <Lightbox key={chapter.id+'-'+mode}><ChapterBody chapter={chapter} mode={mode} hash={hash} resume={search.get('resume') === '1'} /></Lightbox> : <NotFound />
 }

@@ -15,7 +15,7 @@ function Quiz({ questions, chapterId }: { questions: Question[]; chapterId: stri
   const result = scoreQuiz(questions, answers)
   const latest = data.attempts.find(attempt => attempt.chapterId === chapterId)
   return <section className="assessment-card" aria-labelledby="quiz">
-    <header><span className="tile-icon"><ClipboardCheck size={20} /></span><div><h3 id="quiz">Chapter quiz</h3><p>Original questions and choices with reconstructed solutions and explanations.</p></div></header>
+    <header><span className="tile-icon"><ClipboardCheck size={20} /></span><div><h3 id="quiz">Chapter quiz</h3><p>Choose one answer per question. Submit to see your score and explanations.</p></div></header>
     <div className="quiz-summary"><strong>{result.answered} / {result.total} answered</strong>{latest && <span>Latest saved score {latest.score}/{latest.total}</span>}</div>
     <progress className="meter" value={result.answered} max={result.total} aria-label="Questions answered" />
     {submitted && <div className="quiz-feedback" role="status"><strong>Score {result.score} / {result.total}</strong><span>Attempt saved in this browser.</span>
@@ -26,6 +26,7 @@ function Quiz({ questions, chapterId }: { questions: Question[]; chapterId: stri
       if (submitted || result.answered !== result.total) return
       setSubmitted(true)
       saveAttempt({ chapterId, score: result.score, total: result.total, at: Date.now() })
+      requestAnimationFrame(() => document.getElementById('quiz')?.scrollIntoView())
     }}>
       {questions.map((question, i) => (!mistakesOnly || !result.rows[i].correct) && <fieldset key={question.id} id={`quiz-${question.id}`} disabled={submitted}>
         <legend>{i + 1}. {question.question}</legend>
@@ -62,7 +63,7 @@ export function ChapterAssessment({ assessment, chapterId, ChallengeContent }: {
   return <div className="assessment">
     {assessment.quiz.length > 0 && <Quiz questions={assessment.quiz} chapterId={chapterId} />}
     {assessment.interview.length > 0 && <section className="assessment-card" aria-labelledby="interview">
-      <h3 id="interview">Interview questions</h3><p>Original prompts. Expand a question for a supplementary answer reconstructed from the chapter and Java specifications.</p>
+      <h3 id="interview">Interview questions</h3><p>Try answering aloud, then expand each question to compare your answer with the suggested response.</p>
       <div className="interview-list">{assessment.interview.map((item, index) => <details id={`interview-${item.id}`} key={item.id}>
         <summary>{index + 1}. {item.question}{data.interviews.includes(prefix + item.id) && <Check size={17} aria-label="Revised" />}</summary>
         <div>

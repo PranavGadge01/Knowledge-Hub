@@ -1,5 +1,5 @@
 {
-  "name": "knowledge-hub",
+  "name": "javerium",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -19,14 +19,17 @@
     "visual-manifest": "node scripts/sync-visual-learning-manifest.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/inter": "^5.2.6",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
     "express": "^5.1.0",
+    "fumadocs-core": "^17.0.2",
+    "fumadocs-ui": "^17.0.2",
     "fuse.js": "^7.1.0",
     "lucide-react": "^0.468.0",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "react-router-dom": "^7.9.0",
-    "shiki": "^3.12.0"
+    "shiki": "^4.6.1"
   },
   "devDependencies": {
     "@eslint/js": "^9.35.0",

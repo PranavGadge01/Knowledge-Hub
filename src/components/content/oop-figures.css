@@ -16,7 +16,7 @@
   margin: 0 0 .7rem;
 }
 
-.oop-figure > img {
+.oop-figure > [role="button"] {
   width: min(100%, 320px);
   display: block;
   margin-inline: auto;

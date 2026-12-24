@@ -6,7 +6,8 @@ export const javaChapter07: Chapter = {
   "volumeId": "core-java",
   "path": "/library/java/core-java/collections-framework",
   "title": "Collections Framework",
-  "description": "Detailed Java notes for collections framework, with runnable examples, simulations, a complete project and practice.",
+  "description": "Choose a collection by the operations it needs to support. Follow a print job through a queue and look up its status by ID.",
+  "sourceIntro": true,
   "number": 7,
   "tags": [
     "Java 17",

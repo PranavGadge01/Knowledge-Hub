@@ -5,7 +5,20 @@ import tailwind from '@tailwindcss/vite'
 import gfm from 'remark-gfm'
 import highlight from './scripts/highlight.mjs'
 
-const mdxPlugin = mdx({ remarkPlugins: [gfm], rehypePlugins: [highlight] })
+// Explicit JSX images bypass MDX's img component map. Give lesson figures the same viewer as Markdown images.
+function lessonImages() {
+  return (tree: import('mdast').Root) => {
+    function visit(node: import('mdast').Nodes) {
+      if ((node.type === 'mdxJsxFlowElement' || node.type === 'mdxJsxTextElement') && node.name === 'img') {
+        node.name = 'LessonImage'
+      }
+      if ('children' in node) node.children.forEach(visit)
+    }
+    visit(tree)
+  }
+}
+
+const mdxPlugin = mdx({ remarkPlugins: [gfm, lessonImages], rehypePlugins: [highlight] })
 
 export default defineConfig({
   plugins: [

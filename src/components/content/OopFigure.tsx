@@ -1,19 +1,12 @@
-import { Flow } from './Diagrams'
+import { ImageZoom } from 'fumadocs-ui/components/image-zoom'
+import { Flow } from './VisualFlow'
+import { Pillars } from './Pillars'
 import { ObjectGraph } from '../interactive/java-oop/late/Graph'
 import { OopUml, isOopUml } from './OopUml'
 import './oop-figures.css'
 
 type Card = { title: string; lines: string[]; asset?: { name: string; alt: string } }
 const cards: Record<string, { cards: Card[]; caption: string }> = {
-  pillars: {
-    cards: [
-      { title: 'Encapsulation', lines: ['Protect state'] },
-      { title: 'Abstraction', lines: ['Hide complexity'] },
-      { title: 'Inheritance', lines: ['Extend behavior'] },
-      { title: 'Polymorphism', lines: ['Use a common operation with different implementations'] },
-    ],
-    caption: 'The four pillars of object-oriented programming.',
-  },
   'procedural-oop': {
     cards: [
       { title: 'Procedural approach', lines: ['Names[], RollNumbers[], Marks[]', 'calculateGrade(), displayDetails()', 'Data and operations can be organized separately.'] },
@@ -135,12 +128,14 @@ const flows: Record<string, { steps: string[]; caption: string }> = {
 }
 
 export function OopFigure({ id }: { id: string }) {
+  if (id === 'pillars') return <Pillars />
   if (isOopUml(id)) return <OopUml id={id} />
   const comparison = cards[id]
-  if (comparison) return <figure className="diagram oop-figure">
+  if (comparison) return <figure className="diagram oop-figure" data-topic={id}>
     <div className="diagram-grid">
-      {comparison.cards.map(card => <div className="diagram-card" key={card.title}>
-        {card.asset && <img src={'/assets/java/oop/' + card.asset.name + '.webp'} alt={card.asset.alt} width={320} height={180} decoding="async" loading="lazy" />}
+      {comparison.cards.map((card,i) => <div className="diagram-card" key={card.title}>
+        {!card.asset && <span aria-hidden="true" className="card-label">{id==='solid'?'SOLID'[i]:String(i+1).padStart(2,'0')}</span>}
+        {card.asset && <ImageZoom src={'/assets/java/oop/' + card.asset.name + '.webp'} alt={card.asset.alt} width={320} height={180} decoding="async" loading="lazy" />}
         <strong>{card.title}</strong>
         {card.lines.map(line => <p key={line}>{line}</p>)}
       </div>)}
@@ -181,7 +176,7 @@ export function OopFigure({ id }: { id: string }) {
       <figcaption>The compiler selects the most specific applicable overload in the first successful resolution phase.</figcaption>
     </figure>
     case 'driving': return <figure className="diagram oop-figure">
-      <img src="/assets/java/oop/driving-controls.webp" width={320} height={180} loading="lazy" decoding="async" alt="Diagram of dashboard, steering wheel, pedals and other driver controls" />
+      <ImageZoom src="/assets/java/oop/driving-controls.webp" width={320} height={180} loading="lazy" decoding="async" alt="Diagram of dashboard, steering wheel, pedals and other driver controls" />
       <figcaption>A driver uses the steering wheel, accelerator and brake without manually controlling fuel injection, engine timing or combustion.</figcaption>
     </figure>
     case 'coupling': return <figure className="diagram">

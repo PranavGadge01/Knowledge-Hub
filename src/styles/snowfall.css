@@ -1,0 +1,88 @@
+/* Drift two small repeating tiles behind the UI, without a per-frame script. */
+.snowfall { display:none; }
+@media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  [data-theme=dark] .app-shell { isolation:isolate; }
+  [data-theme=dark] .app-shell:not(:has(.focus-mode)) > .snowfall {
+    display:block; position:fixed; inset:var(--header) 0 0; overflow:hidden;
+    pointer-events:none; z-index:-1;
+  }
+  .snowfall::before,.snowfall::after {
+    --tile:360px;
+    content:""; position:absolute; inset:calc(-1 * var(--tile)) -20px 0;
+    background:url("./snow.svg") repeat 0 0 / auto var(--tile);
+    opacity:.32;
+    animation:snow-fall 40s linear infinite, snow-drift 12s ease-in-out infinite alternate;
+  }
+  .snowfall::after {
+    --tile:480px;
+    opacity:.56; background-position:117px 61px;
+    animation-duration:32s,9s; animation-delay:-17s,-6s;
+  }
+
+  /* Let the snow show in the header and gutters while keeping lessons still. */
+  [data-theme=dark] :is(.chapter-page > section,.overview,.chapter-footer,.chapter-outline,.guide-layout) {
+    background-color:var(--bg);
+  }
+
+  /* Anchor the base of each drift on the border as the snow builds up. */
+  [data-theme=dark] .app-shell:not(:has(.focus-mode)) {
+    /* Long chapters can have hundreds of boxes. Animate each section on first view. */
+    .chapter-page > :is(section,footer):not([data-seen]) { --accumulation:none; --snow-height:.26; }
+
+    :where(.global-search, .volume-choice, .volume-cover, .chapter-directory h3, .roadmap-volume summary,
+        .article > :is(.diagram,.sim,.callout,.code-block,.code-tabs,.file-tree),
+        .oop-figure .diagram-card, .chapter-footer nav a) {
+      position:relative;
+      --depth:13px;
+      --bank:min(41%,220px);
+      --dust:min(28%,144px);
+      --wind:1;
+      --settle:17s;
+      &::after {
+        content:""; position:absolute; pointer-events:none; z-index:1;
+        inset:-1px 8px auto; height:var(--depth); translate:0 -71%;
+        background:url("./snow-drift.svg") left / var(--bank) 100% no-repeat,
+                   url("./snow-dusting.svg") right / var(--dust) 100% no-repeat;
+        transform-origin:50% 71%; scale:var(--wind) 1; opacity:.95;
+        transform:scaleY(var(--snow-height,1));
+        animation:var(--accumulation,snow-settle) var(--settle) ease-out;
+      }
+      &:where(:nth-child(even)) {
+        --wind:-1; --settle:21s; --bank:min(35%,178px); --dust:min(32%,160px);
+      }
+      &:where(:nth-child(3n)) {
+        --depth:10px; --settle:14s; --bank:min(52%,250px); --dust:min(21%,94px);
+      }
+    }
+    :is(.volume-choice,.chapter-footer nav a) { --depth:10px; }
+    .article > .callout { --wind:1; --depth:10px; --bank:min(33%,138px); --dust:min(39%,190px); }
+    .article > :is(.diagram,.sim):where(:nth-child(odd))::after { background-position:6% 0,98% 0; }
+    :is(.oop-figure .diagram-card,.global-search) {
+      --depth:8px; --bank:min(38%,122px); --dust:0px;
+      &:nth-child(3n) { --wind:-1; --bank:0px; --dust:min(32%,92px); }
+      &:nth-child(4n) { --wind:1; --bank:0px; --dust:min(48%,132px); }
+    }
+
+    /* Clip the contents at the corners, leaving the top edge exposed. */
+    .volume-cover, .article > :is(.code-block,.code-tabs,.file-tree) { overflow:visible; }
+    .volume-cover .cover-art { border-radius:13px 13px 0 0; overflow:hidden; }
+    .article > :is(.code-block,.code-tabs,.file-tree) > :first-child { border-radius:11px 11px 0 0; }
+    .article > :is(.code-block,.code-tabs,.file-tree) > :last-child { border-radius:0 0 11px 11px; }
+
+    @media(max-width:800px) {
+      .volume-choice { --depth:8px; --bank:66%; --dust:0px; }
+      .volume-cover .cover-art { border-radius:13px 0 0 13px; }
+    }
+    @media(max-width:680px) {
+      .global-search::after { content:none; }
+    }
+  }
+}
+@keyframes snow-settle {
+  from { transform:scaleY(.26); opacity:.68; }
+  30% { transform:scaleY(.59); opacity:.87; }
+  65% { transform:scaleY(.83); }
+  to { transform:scaleY(1); }
+}
+@keyframes snow-fall { to { transform:translateY(var(--tile)); } }
+@keyframes snow-drift { from { translate:-14px; } to { translate:14px; } }

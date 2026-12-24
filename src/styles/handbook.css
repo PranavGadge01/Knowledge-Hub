@@ -1,0 +1,104 @@
+/* Surfaces for the Fumadocs MDX components */
+.callout {
+  --note:var(--accent);
+  --wash:var(--accent-soft);
+  background:color-mix(in srgb,var(--wash) 62%,var(--bg));
+  border:1px solid color-mix(in srgb,var(--note) 20%,var(--bg));
+  border-radius:11px; display:flex; gap:12px; align-items:flex-start;
+  padding:17px 19px; font-size:.95rem; line-height:1.67;
+}
+.callout.doubt,.callout.analogy { --note:var(--violet); --wash:var(--violet-soft); }
+.callout.warning,.callout.important { --note:var(--sand); --wash:var(--sand-soft); }
+.callout.clarification { --note:var(--success); --wash:var(--success-soft); }
+.callout > [role=none] { display:none; }
+.callout > svg { color:var(--note); margin-top:1px; }
+.callout > div:last-child { gap:0; min-width:0; flex:1; }
+.callout-title small { display:block; font-size:.78rem; color:var(--note); font-weight:610; line-height:1.5; }
+.callout-title strong { display:block; font-size:1rem; line-height:1.45; font-weight:610; margin-top:5px; letter-spacing:-.015em; }
+.callout .callout-content { margin-top:6px; color:var(--body); }
+.callout-content > :last-child { margin-bottom:0; }
+.callout-content .code-block { margin-block:12px; }
+.callout-content .table-scroll { margin-block:12px; }
+
+/* Keep the editor palette independent from the surrounding page. */
+.lesson-code,.code-tabs {
+  --editor:#171d2b; --editor-header:#202838; --editor-rule:#343e52;
+  --editor-label:#b6c2d7; --editor-active:#a9c5ff;
+  background:var(--editor); color:#e2e8f3; border:1px solid var(--editor-rule);
+  border-radius:12px; min-width:0; overflow:hidden;
+}
+[data-theme=dark] :is(.lesson-code,.code-tabs) { --editor:#050712; --editor-header:#0e162b; --editor-rule:#223452; }
+.lesson-code > div:first-child {
+  display:flex; align-items:center; gap:10px; min-height:42px;
+  border-bottom:1px solid var(--editor-rule); background:var(--editor-header); padding:5px 9px 5px 16px;
+}
+.lesson-code > div:first-child > svg { color:var(--editor-active); }
+.lesson-code.terminal-block > div:first-child > svg { color:#81dac5; }
+.lesson-code figcaption {
+  min-height:0; min-width:0; margin:0; padding:0; border:0; font:500 .8rem/1.45 var(--mono);
+  color:#e3ebf9; letter-spacing:0; background:none; gap:13px; overflow-wrap:anywhere;
+}
+.lesson-code figcaption small { color:var(--editor-label); border-left:1px solid #4b576c; padding-left:12px; }
+.code-actions { margin-left:auto; display:flex; gap:2px; align-items:center; flex-shrink:0; }
+.code-actions .icon-button { width:31px; height:30px; color:var(--editor-label); margin:0; border-radius:6px; }
+.code-actions .icon-button:hover,.code-actions [aria-pressed=true] { color:white; background:#ffffff21; }
+.code-actions .copied { color:#82e5c4; background:#185747; }
+.lesson-code .code-scroll { padding:0; max-height:min(62dvh,620px); line-height:1.78; tab-size:4; }
+.lesson-code .code-scroll:focus-visible { outline-offset:-2px; outline-color:var(--editor-active); }
+.lesson-code .code-scroll pre { padding:16px 19px; white-space:pre; font:inherit; background:none; color:#d8e1f1; }
+ .lesson-code .code-scroll pre code { display:block; width:auto; min-width:0; white-space:inherit; background:transparent; }
+.lesson-code .code-scroll span[style*="--shiki-dark"] { color:var(--shiki-dark); }
+.lesson-code .line-numbers { font-size:inherit; color:#8594ad; min-width:42px; padding:16px 11px; border:0; opacity:1; background:#0001; }
+.lesson-code .line-numbers .active { color:var(--editor-active); font-weight:620; }
+.lesson-code[data-wrap=true] .code-scroll pre { min-width:0; width:100%; white-space:pre-wrap; overflow-wrap:anywhere; }
+.lesson-code[data-wrap=true] .line-numbers { display:none; }
+.lesson-code:focus { outline:none; }
+body:has(.code-viewer[open]) { overflow:hidden; }
+.code-viewer { position:fixed; margin:auto; padding:0; background:transparent; width:min(1100px,94vw); max-height:94dvh; border-radius:12px; box-shadow:0 24px 90px #060e2499; }
+.code-viewer::backdrop { background:#070e23a8; backdrop-filter:blur(4px); }
+.code-viewer .code-scroll { max-height:78dvh; font-size:clamp(.88rem,1.2vw,1.04rem); }
+.code-viewer .lesson-code > div:first-child { min-height:50px; }
+.article .code-tabs { margin:1.5rem 0; }
+.code-tabs [role=tablist] { display:flex; gap:1px; padding:0 6px; border-bottom:1px solid var(--editor-rule); overflow-x:auto; scrollbar-color:#617089 transparent; }
+.code-tabs [role=tab] {
+  display:flex; gap:7px; align-items:center; flex-shrink:0; min-height:44px; padding:0 13px; position:relative;
+  color:var(--editor-label); font:500 .79rem var(--mono); border-bottom:2px solid transparent;
+}
+.code-tabs [role=tab][aria-selected=true] { color:#fff; border-color:var(--editor-active); background:#ffffff0a; }
+.code-tabs [role=tab]:hover { color:white; }
+.code-tabs [role=tab] svg { color:var(--editor-active); }
+.code-tabs [role=tab]:focus-visible,.code-tabs [role=tabpanel]:focus-visible { outline-offset:-3px; outline-color:var(--editor-active); }
+.code-tabs [role=tabpanel][hidden] { display:none; }
+.code-tabs [role=tabpanel] > .lesson-code { margin:0; border:0; border-radius:0; }
+.code-tabs [role=tabpanel] > .long-code { margin:0; color:var(--ink); border-radius:0; }
+.file-tree { border:1px solid var(--line); border-radius:11px; overflow:hidden; }
+.article .file-tree figcaption { margin:0; display:flex; align-items:center; gap:9px; background:var(--rail); padding:12px 16px; font-size:.85rem; color:var(--ink); font-weight:575; border-bottom:1px solid var(--line); }
+.file-tree figcaption svg,.file-folder button svg { color:var(--accent); }
+.file-tree .project-tree { padding:12px; border:0; border-radius:0; background:var(--surface); }
+.file-folder > button,.file-leaf { display:flex; gap:9px; text-align:start; font:450 .81rem/1.6 var(--mono); align-items:center; min-height:34px; padding:6px 9px; border-radius:6px; width:100%; overflow-wrap:anywhere; }
+.file-folder button svg { width:16px; height:16px; }
+.file-leaf { color:var(--body); }
+.file-leaf svg { color:var(--muted); }
+.file-folder > button:hover,.file-leaf:hover { background:var(--rail); }
+.file-folder > div > div { border-left:1px solid var(--line); margin-left:16px; padding-left:9px; }
+.article figure [role=button]:has(>img) { display:block; position:relative; max-width:100%; cursor:zoom-in; }
+.article figure [role=button]:has(>img)::after {
+  content:""; position:absolute; bottom:11px; right:11px; width:31px; height:31px; border-radius:8px;
+  border:1px solid #dfe4ee; opacity:0; transition:opacity .15s;
+  background:#fffffff2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 24 24' fill='none' stroke='%231f3048' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='m15 15 6 6M7 10h6M10 7v6'/%3E%3C/svg%3E") center no-repeat; pointer-events:none;
+}
+.article figure [role=button]:is(:hover,:focus-visible)::after { opacity:1; }
+.article figure [role=button]:focus-visible { outline:2px solid var(--accent); }
+@media(max-width:650px) {
+  .callout { padding:14px; gap:9px; font-size:.91rem; }
+  .lesson-code > div:first-child { padding-left:11px; gap:7px; }
+  .lesson-code figcaption { font-size:.72rem; }
+  .lesson-code figcaption small { display:none; }
+  .lesson-code .line-numbers { min-width:32px; padding:13px 7px; }
+  .lesson-code .code-scroll pre { padding:13px; }
+  .file-folder > div > div { margin-left:9px; padding-left:3px; }
+  .file-folder > button,.file-leaf { font-size:.74rem; }
+  .file-tree .project-tree { padding:7px; }
+  .code-actions .icon-button { width:29px; }
+  .code-viewer .code-scroll { font-size:.8rem; }
+}

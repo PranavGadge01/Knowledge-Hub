@@ -1,6 +1,4 @@
-.chapter-page:has(.garage-lab) :is(#experiments, .assessment [id]) { scroll-margin-top: 64px; }
 @media (max-width: 520px) {
-  .reading-section[id^="section-14-"] { scroll-margin-top: 34px; }
   .garage-lab .garage-tree ul { padding-left: .45rem; }
   .garage-tree li > details[class] { padding-inline: .4rem; }
 }

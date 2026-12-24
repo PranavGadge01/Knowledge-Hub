@@ -1,6 +1,6 @@
-# Knowledge Hub
+# Javerium
 
-Knowledge Hub is a database-free technical handbook. The first collection is Java Master Notes, with a six-volume, 36-chapter roadmap, a Handbook Guide, and fourteen available chapters across Core Java, Advanced Java and Spring. Chapters 15–36 are upcoming.
+Javerium is a database-free technical handbook. The first collection is Java Master Notes, with a six-volume, 36-chapter roadmap, a Handbook Guide, and fourteen available chapters across Core Java, Advanced Java and Spring. Chapters 15–36 are upcoming.
 
 Chapter 1 offers detailed notes, quick revision, and practice. Its hands-on lessons cover command-line arguments, compilation, object reachability, stack frames, the operand stack, and Java version compatibility. The Handbook Guide includes the dependency injection sample. Chapter 1 includes the original 16 interview questions, 10 multiple-choice questions, and nine practical assignments. The guide and chapter explain where behavior, answers, or code were reconstructed.
 

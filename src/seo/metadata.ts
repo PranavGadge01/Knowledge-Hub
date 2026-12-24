@@ -23,8 +23,8 @@ export const pageUrl = (path: string) => new URL(path, canonicalOrigin).href
 const branded = (title: string) => `${title} · ${site.name}`
 
 export const publicPages: SeoPage[] = [
-  { path: '/', title: 'Knowledge Hub | Java Master Notes, Diagrams & Practice', description: 'Explore Java Master Notes with detailed lessons, interactive diagrams, quizzes, and hands-on practice covering core and advanced Java topics.', type: 'website' },
-  { path: '/library', title: branded('Library'), description: 'Browse the Knowledge Hub technical library, Java subjects, chapters and learning resources.', type: 'website' },
+  { path: '/', title: `${site.name} | Java Master Notes, Diagrams & Practice`, description: 'Explore Java Master Notes with detailed lessons, interactive diagrams, quizzes, and hands-on practice covering core and advanced Java topics.', type: 'website' },
+  { path: '/library', title: branded('Library'), description: `Browse the ${site.name} library of Java lessons, examples and practice exercises.`, type: 'website' },
   ...subjects.flatMap(subject => [
     { path: subjectPath(subject.id), title: branded(subject.name), description: subject.description, type: 'website' as const },
     { path: `${subjectPath(subject.id)}/roadmap`, title: branded('Handbook roadmap'), description: `Explore the ${subject.name} roadmap, volumes and available chapters.`, type: 'website' as const },

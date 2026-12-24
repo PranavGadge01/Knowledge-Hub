@@ -1,4 +1,6 @@
 import { AlertTriangle, BookOpen, CircleHelp, Info, Lightbulb, ShieldCheck } from 'lucide-react'
+import { CalloutContainer, CalloutTitle, CalloutDescription } from 'fumadocs-ui/components/callout'
+import { ImageZoom } from 'fumadocs-ui/components/image-zoom'
 import type { MDXComponents, MDXContent } from 'mdx/types'
 import type { ComponentProps, ReactNode } from 'react'
 import { Link } from 'react-router-dom'
@@ -11,6 +13,7 @@ import { JavaAdvancedLab } from '../interactive/java-advanced/JavaAdvancedLab'
 import { RevealOutput } from '../assessment/PredictOutput'
 import { CodeBlock, Download, FileTree, Walkthrough } from './Code'
 import { Diagram, Flow } from './Diagrams'
+import { SourceFigure } from './SourceFigure'
 import { DecisionFlow } from './DecisionFlow'
 import CodeTabs from './CodeTabs'
 import { OopFigure } from './OopFigure'
@@ -20,7 +23,10 @@ const calloutLabels = { note: 'Note', important: 'Important', doubt: 'Original d
 
 function Callout({ kind = 'note', title, children }: { kind?: keyof typeof calloutIcons; title?: string; children: ReactNode }) {
   const Icon = calloutIcons[kind] || Info
-  return <aside className={`callout ${kind}`}><div><Icon size={18} /><span><small>{calloutLabels[kind]}</small>{title && <strong>{title}</strong>}</span></div><div className="callout-content">{children}</div></aside>
+  return <CalloutContainer role="note" className={'callout '+kind} icon={<Icon size={18} />}>
+    <CalloutTitle className="callout-title"><small>{calloutLabels[kind]}</small>{title && <strong>{title}</strong>}</CalloutTitle>
+    <CalloutDescription className="callout-content">{children}</CalloutDescription>
+  </CalloutContainer>
 }
 
 function ArticleLink({ href, children, ...rest }: ComponentProps<'a'>) {
@@ -28,12 +34,8 @@ function ArticleLink({ href, children, ...rest }: ComponentProps<'a'>) {
   return <a href={href} {...rest}>{children}</a>
 }
 
-function SourceFigure({ src, description, width, height }: { src: string; description: string; width: number; height: number }) {
-  return <figure className="source-figure"><img src={src} alt={description} width={width} height={height} loading="lazy" /></figure>
-}
-
 const components: MDXComponents = {
-  Callout, Diagram, Flow, DecisionFlow, FileTree, Simulation, JavaFundamentals, JavaOop, JavaCoreLab, JavaNextLab, JavaAdvancedLab, OopFigure, SourceFigure, CodeTabs, RevealOutput, Walkthrough, pre: CodeBlock, a: ArticleLink,
+  Callout, LessonImage: ImageZoom, img: ImageZoom, Diagram, Flow, DecisionFlow, FileTree, Simulation, JavaFundamentals, JavaOop, JavaCoreLab, JavaNextLab, JavaAdvancedLab, OopFigure, SourceFigure, CodeTabs, RevealOutput, Walkthrough, pre: CodeBlock, a: ArticleLink,
   table: ({ children, ...props }) => <div className="table-scroll" tabIndex={0} aria-label="Scrollable comparison table"><table {...props}>{children}</table></div>,
 }
 

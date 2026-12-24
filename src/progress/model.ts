@@ -1,3 +1,4 @@
+// Preserve existing bookmarks, theme and study history across the Javerium rebrand.
 export const storageKey = 'knowledge-hub.progress'
 export type Theme = 'light' | 'dark' | 'system'
 export type Visit = { chapterId: string; anchor: string; offset: number; at: number }

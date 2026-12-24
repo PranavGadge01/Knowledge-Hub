@@ -6,7 +6,8 @@ export const javaChapter08: Chapter = {
   "volumeId": "core-java",
   "path": "/library/java/core-java/modern-java-features",
   "title": "Java 8 and Modern Java Features",
-  "description": "Detailed Java notes for java 8 and modern java features, with runnable examples, simulations, a complete project and practice.",
+  "description": "Turn a loop into a stream pipeline, group orders by customer and see how records and pattern matching simplify Java code.",
+  "sourceIntro": true,
   "number": 8,
   "tags": [
     "Java 17",

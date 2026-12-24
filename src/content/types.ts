@@ -9,6 +9,7 @@ export type Chapter = {
   tags: string[]; prerequisites: string[]; objectives: string[]; intro: string; sections: Section[]
   source: SourceReference; additionalSources?: SourceReference[]
   relatedChapters: { volumeId: string; number: number; title: string }[]
+  sourceIntro?: boolean
   revision?: string
   practice?: string
   challenges?: string

@@ -25,7 +25,6 @@
 }
 
 .food-gateway,
-.food-service,
 .food-deploy {
   border-color: var(--accent);
   background: var(--accent-soft);
@@ -65,7 +64,15 @@
 
 .food-architecture .food-broker,
 .food-architecture .food-deploy { justify-self: stretch; }
-.food-architecture .food-broker { border-style: dashed; }
+.food-architecture .food-broker { border:1px dashed var(--strong-line); padding:14px; text-align:start; }
+.food-architecture .food-broker strong { color:var(--accent-strong); display:block; margin-bottom:4px; }
+.food-architecture .food-service { display:grid; justify-items:center; gap:6px; align-content:center; min-height:78px; font-weight:600; }
+.food-architecture .food-service:hover { border-color:var(--accent); }
+.food-architecture li[data-current=true] .food-service { background:var(--accent-soft); border-color:var(--accent); color:var(--accent-strong); }
+.food-architecture li[data-current=true] > svg { color:var(--accent); }
+.food-architecture li[data-current=true] .food-database { color:var(--success); background:var(--success-soft); border-color:var(--success); }
+.food-architecture .food-database { font-size:.81rem; }
+.food-architecture .food-tier code { display:block; margin-top:5px; }
 .food-architecture figcaption { text-align: start; }
 
 @media (max-width: 720px) {

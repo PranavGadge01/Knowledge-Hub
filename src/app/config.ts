@@ -1,4 +1,4 @@
 export const site = {
-  name: 'Knowledge Hub',
-  description: 'Detailed notes, interactive diagrams, and hands-on practice for technical subjects.',
+  name: 'Javerium',
+  description: 'Learn Java with illustrated lessons, runnable examples and hands-on practice.',
 }

@@ -244,7 +244,7 @@ We intentionally separated the logic into methods rather than implementing every
 1. `main()` reads the name as a complete line. Each `readInt()` invocation loops until it gets an integer in the permitted range. It discards invalid tokens and reports end of input.
 2. `main()` allocates exactly one array slot per subject and fills it by index. `sum()` traverses the filled array and `(double) total / n` keeps fractional places in the average.
 3. `highest()` starts at the first mark because the array is guaranteed to contain at least one element. `passedAll()` returns immediately when a mark falls below 40.
-4. `grade()` checks for any failed subject first and then compares the average in descending threshold order. `printf()` uses `Locale.C:/Users/prana/Documents/ChatGPT/knowledgehub/` to print the average with two places and a consistent decimal point.
+4. `grade()` checks for any failed subject first and then compares the average in descending threshold order. `printf()` uses `Locale.ROOT` to print the average with two places and a consistent decimal point.
 
 This is an introduction to the separation of responsibilities that we will later use in Spring's Controller, Service and Repository architecture.
 

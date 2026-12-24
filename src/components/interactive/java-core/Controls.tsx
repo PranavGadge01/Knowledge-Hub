@@ -30,6 +30,7 @@ export function StepControls({ step, last, onStep, runAll = false }: {
   step: number; last: number; onStep: (step: number) => void; runAll?: boolean
 }) {
   return <div className="sim-controls">
+    <div className="step-meter"><progress aria-label="Simulation progress" max={last+1} value={step+1}/><span>{step+1} / {last+1}</span></div>
     <Action onClick={() => onStep(0)}>Reset</Action>
     <Action onClick={() => onStep(step - 1)} disabled={step === 0}>Back</Action>
     <Action onClick={() => onStep(step + 1)} disabled={step === last}>Next step</Action>

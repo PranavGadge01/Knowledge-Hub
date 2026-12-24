@@ -1,4 +1,4 @@
-import { useId } from 'react'
+import { useId, useState } from 'react'
 import './late-simulations.css'
 
 export type GraphNode = {
@@ -16,6 +16,11 @@ export type GraphEdge = {
   label?: string
 }
 
+const relation = {
+  reference: 'points to', aggregation: 'groups', composition: 'contains', realization: 'implements',
+  generalization: 'extends', association: 'is associated with', dependency: 'depends on', invalid: 'cannot link to',
+}
+
 export function ObjectGraph({ description, rows, edges, columnGap = 16, caption }: {
   description: string
   rows: readonly (readonly (GraphNode | null)[])[]
@@ -24,6 +29,9 @@ export function ObjectGraph({ description, rows, edges, columnGap = 16, caption 
   caption?: string
 }) {
   const id = useId()
+  const [selected, select] = useState('')
+  const edgeKey = (e: GraphEdge) => [e.from,e.to,e.style,e.label].join('/')
+  const active = edges.find(e=>edgeKey(e)===selected)
   const width = 350
   const padding = 8
   const rowGap = 30
@@ -73,7 +81,7 @@ export function ObjectGraph({ description, rows, edges, columnGap = 16, caption 
         const endMarker = style === 'reference' || style === 'dependency' ? 'arrow' : style === 'realization' || style === 'generalization' ? 'triangle' : undefined
         const middle = diamond ? y1 + (down ? 16 : -16) : (y1 + y2) / 2
         const path = sideways ? `M${x1} ${y1} H${x2}` : `M${x1} ${y1} V${middle} H${x2} V${y2}`
-        return <g key={`${from}-${to}-${style}`}>
+        return <g key={`${from}-${to}-${style}`} opacity={active && (active.from!==from || active.to!==to) ? .2 : 1}>
           <path d={path} className={`java-oop-line ${style} ${inactive ? 'inactive' : ''}`}
             markerStart={diamond ? `url(#${id}-${diamond})` : undefined}
             markerEnd={endMarker ? `url(#${id}-${endMarker})` : undefined} />
@@ -81,7 +89,7 @@ export function ObjectGraph({ description, rows, edges, columnGap = 16, caption 
             y={sideways ? y1 - 5 : down ? y2 - 3 : y2 + 11} textAnchor={sideways ? 'middle' : 'start'}>{label}</text>}
         </g>
       })}
-      {nodes.map(node => <g key={node.id} className={`java-oop-node ${node.kind || 'object'}`}>
+      {nodes.map(node => <g key={node.id} opacity={active && node.id!==active.from && node.id!==active.to ? .35 : 1} className={`java-oop-node ${node.kind || 'object'}`}>
         <rect x={node.x} y={node.y} width={node.width} height={node.height} rx="7" />
         <text x={node.x + node.width / 2} y={node.y + (node.details?.length ? 23 : 24)} textAnchor="middle">
           <tspan className="java-oop-node-title">{node.title}</tspan>
@@ -89,6 +97,19 @@ export function ObjectGraph({ description, rows, edges, columnGap = 16, caption 
         </text>
       </g>)}
     </svg>
+    {edges.length>1 && <details className="graph-paths" onToggle={e=>{if(!e.currentTarget.open) select('')}}>
+      <summary>Trace a connection</summary>
+      {edges.map(edge=>{
+        const key = edgeKey(edge)
+        const start = position.get(edge.from)
+        const end = position.get(edge.to)
+        if (!start || !end) return null
+        return <button type="button" key={key} aria-pressed={selected===key} onClick={()=>select(key===selected?'':key)}>
+          <b>{start.title}</b> {relation[edge.style??'reference']} <b>{end.title}</b>
+          {edge.inactive?' (inactive)':''}
+        </button>
+      })}
+    </details>}
     {caption && <figcaption>{caption}</figcaption>}
   </figure>
 }

@@ -29,7 +29,7 @@ test('opens the project by its section URL and verifies the report and validatio
   await page.reload()
   await expect(project.getByRole('button', { name: 'Mark section incomplete' })).toBeVisible()
   await expect(project.getByRole('button', { name: 'Remove section bookmark' })).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Next · Object-Oriented Programming in Java' })).toHaveAttribute('href', '/library/java/core-java/object-oriented-programming')
+  await expect(page.getByRole('link', { name: 'Next chapter Object-Oriented Programming in Java' })).toHaveAttribute('href', '/library/java/core-java/object-oriented-programming')
   expect(errors).toEqual([])
 })
 
