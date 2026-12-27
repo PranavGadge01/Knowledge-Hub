@@ -1,0 +1,263 @@
+{
+  "chapter": 31,
+  "id": "java-systems-31",
+  "route": "/library/java/microservices-and-distributed-systems/monitoring-and-distributed-tracing",
+  "project": "course-network",
+  "origin": "Original teaching material developed from a syllabus outline and chapter plan. The PDF pages identify scope, not the source of the worked examples.",
+  "review": "The tracing outline repeats Actuator bullets. Add span relationships, propagation, sampling and exporters. The p95 example uses nearest rank over five samples. The project exposes probes only.",
+  "exercise": "Compare readiness with a fresh POST and an existing receipt during an outage.",
+  "modelSource": "src/components/distributed/chapter31.ts",
+  "topics": [
+    {
+      "number": "31.1",
+      "title": "Actuator probes",
+      "sources": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            4,
+            4
+          ]
+        },
+        {
+          "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+          "pages": [
+            16,
+            16
+          ]
+        }
+      ],
+      "design": "Take the catalog down. Compare a mandatory dependency with an optional one and inspect readiness and liveness.",
+      "reference": "https://docs.spring.io/spring-boot/3.5/reference/actuator/endpoints.html",
+      "outcome": "Readiness governs traffic eligibility while liveness diagnoses process recovery.",
+      "check": "Which probe can remove an unhealthy replica from normal traffic without requesting a restart?",
+      "article": "src/content/java/microservices-and-distributed-systems/chapter-31/sections/31-1.mdx",
+      "goal": "Choose between restarting a process and removing it from traffic.",
+      "experiment": {
+        "number": "31.1",
+        "question": "Should this container be restarted?",
+        "control": "Dependency",
+        "rangeOrCases": [
+          "Required",
+          "Optional",
+          "Process stuck"
+        ],
+        "stages": [
+          "Healthy",
+          "Fault",
+          "Probe"
+        ],
+        "initialValue": 0,
+        "visualTypes": [
+          "path",
+          "ledger"
+        ],
+        "frameCount": 9,
+        "distinctFrames": 7
+      },
+      "revision": "Make Catalog optional. Is a failing dependency sufficient reason to restart Enrollment?",
+      "anchor": "section-31-1"
+    },
+    {
+      "number": "31.2",
+      "title": "Micrometer and latency",
+      "sources": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            4,
+            4
+          ]
+        },
+        {
+          "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+          "pages": [
+            16,
+            16
+          ]
+        }
+      ],
+      "design": "Adjust one slow observation. Recompute total, mean, max and percentile from samples.",
+      "reference": "https://docs.micrometer.io/micrometer/reference/concepts/timers.html",
+      "outcome": "Count and total yield the mean. A few large samples can dominate the tail.",
+      "check": "What is the mean of four 50 ms calls and one 600 ms call?",
+      "article": "src/content/java/microservices-and-distributed-systems/chapter-31/sections/31-2.mdx",
+      "goal": "Compare the mean and the tail of a small latency sample.",
+      "experiment": {
+        "number": "31.2",
+        "question": "Can a mean hide a slow request?",
+        "control": "Fifth sample",
+        "rangeOrCases": {
+          "min": 50,
+          "max": 1000,
+          "step": 50,
+          "unit": " ms"
+        },
+        "stages": [
+          "Collect",
+          "Slow call",
+          "Summarize"
+        ],
+        "initialValue": 600,
+        "visualTypes": [
+          "scale",
+          "ledger"
+        ],
+        "frameCount": 60,
+        "distinctFrames": 41
+      },
+      "revision": "Increase only the fifth sample to 1,000 ms. Compare the mean with the nearest-rank p95.",
+      "anchor": "section-31-2"
+    },
+    {
+      "number": "31.3",
+      "title": "Correlating logs",
+      "sources": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            4,
+            4
+          ]
+        },
+        {
+          "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+          "pages": [
+            16,
+            16
+          ]
+        }
+      ],
+      "design": "Interleave two requests. Follow a correlation ID across process logs with and without propagation.",
+      "reference": "https://docs.spring.io/spring-boot/3.5/reference/actuator/tracing.html",
+      "outcome": "A stable identifier connects related log events even when other requests interleave.",
+      "check": "Which field should you filter by to find one call across services?",
+      "article": "src/content/java/microservices-and-distributed-systems/chapter-31/sections/31-3.mdx",
+      "goal": "Find where a missing ID breaks a request’s log history.",
+      "experiment": {
+        "number": "31.3",
+        "question": "Can you find the catalog error for request A?",
+        "control": "Context",
+        "rangeOrCases": [
+          "Forward ID",
+          "Drop ID"
+        ],
+        "stages": [
+          "Ingress",
+          "Interleave",
+          "Filter A"
+        ],
+        "initialValue": 0,
+        "visualTypes": [
+          "path",
+          "ledger"
+        ],
+        "frameCount": 6,
+        "distinctFrames": 6
+      },
+      "revision": "Drop the ID, then filter on A. Find the missing error under its new ID.",
+      "anchor": "section-31-3"
+    },
+    {
+      "number": "31.4",
+      "title": "Distributed trace waterfall",
+      "sources": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            4,
+            4
+          ]
+        },
+        {
+          "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+          "pages": [
+            16,
+            16
+          ]
+        }
+      ],
+      "design": "Move a slow child span. Compute the critical path for parallel and sequential branches.",
+      "reference": "https://opentelemetry.io/docs/concepts/signals/traces/",
+      "outcome": "The critical path includes non-overlapped overhead and the longest required parallel branch.",
+      "check": "With concurrent 180 and 120 ms children plus 20 ms overhead, what is the root duration?",
+      "article": "src/content/java/microservices-and-distributed-systems/chapter-31/sections/31-4.mdx",
+      "goal": "Locate the operation that determines the end-to-end duration.",
+      "experiment": {
+        "number": "31.4",
+        "question": "Which child controls the response time?",
+        "control": "Catalog duration",
+        "rangeOrCases": {
+          "min": 30,
+          "max": 300,
+          "step": 30,
+          "unit": " ms"
+        },
+        "stages": [
+          "Sequential",
+          "Parallel",
+          "Join"
+        ],
+        "initialValue": 180,
+        "visualTypes": [
+          "scale",
+          "ledger"
+        ],
+        "frameCount": 30,
+        "distinctFrames": 30
+      },
+      "revision": "Use a 90 ms catalog and a 120 ms policy. Which optimization now reduces response time?",
+      "anchor": "section-31-4"
+    },
+    {
+      "number": "31.5",
+      "title": "Sampling and export",
+      "sources": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            4,
+            4
+          ]
+        },
+        {
+          "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+          "pages": [
+            16,
+            16
+          ]
+        }
+      ],
+      "design": "Vary the sample decision and exporter status. Follow spans through OpenTelemetry to Zipkin or Jaeger.",
+      "reference": "https://docs.spring.io/spring-boot/3.5/reference/actuator/tracing.html",
+      "outcome": "A recorded span still needs a functioning export pipeline before it becomes searchable.",
+      "check": "Which component forwards recorded spans out of the application?",
+      "article": "src/content/java/microservices-and-distributed-systems/chapter-31/sections/31-5.mdx",
+      "goal": "Find out why an otherwise successful request has no trace.",
+      "experiment": {
+        "number": "31.5",
+        "question": "Why did a successful request leave no trace?",
+        "control": "Telemetry",
+        "rangeOrCases": [
+          "Exported",
+          "Not sampled",
+          "Exporter down"
+        ],
+        "stages": [
+          "Instrument",
+          "Sample",
+          "Export"
+        ],
+        "initialValue": 0,
+        "visualTypes": [
+          "path",
+          "ledger"
+        ],
+        "frameCount": 9,
+        "distinctFrames": 6
+      },
+      "revision": "Compare a sampling decision with a failed exporter. Are any spans recorded in each case?",
+      "anchor": "section-31-5"
+    }
+  ]
+}

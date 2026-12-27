@@ -1,0 +1,31 @@
+import { NetworkLab } from '../../../../../components/distributed/NetworkLab'
+import { chapter30 } from '../../../../../components/distributed/chapter30'
+
+<NetworkLab experiment={chapter30[4]} />
+
+A rate limiter places a budget on arrivals over time. In a fixed refresh cycle the budget is renewed at a boundary. A burst can exhaust it immediately. A second burst just after the boundary can also pass. The two bursts can be much closer than one second.
+
+```java
+var policy = RateLimiterConfig.custom()
+    .limitForPeriod(3)
+    .limitRefreshPeriod(Duration.ofSeconds(1))
+    .timeoutDuration(Duration.ZERO).build();
+var limiter = RateLimiter.of("lookup", policy);
+return limiter.executeSupplier(() -> lookup(id));
+```
+
+The example uses a Resilience4j limiter with no waiting. At the HTTP edge, a customer quota rejection may become 429 with sensible retry guidance. A local limiter on each of four independent replicas can collectively grant twelve calls a second. Decide whether the policy is local, per tenant or shared.
+
+<ReasoningCheck>
+
+Does three starts per second mean only three in progress?
+
+<ReasoningAnswer>
+
+No. If each call lasts ten seconds, multiple cycles can remain in flight. Use a concurrency limit as well.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Reference · RateLimiter](https://resilience4j.readme.io/docs/ratelimiter)

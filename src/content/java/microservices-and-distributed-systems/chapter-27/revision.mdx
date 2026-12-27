@@ -1,0 +1,78 @@
+### 27.1 One release or two?
+
+[Try 27.1](/library/java/microservices-and-distributed-systems/microservices-architecture#section-27-1) · Deploy both ways. Which version of Enrollment is still running after the catalog-only release?
+
+Independent deployment depends on a compatible contract and ownership of change.
+
+**Recall** What is strong evidence of a useful service boundary?
+
+<details>
+<summary>Show answer</summary>
+
+One service can release while its consumers keep working
+
+</details>
+
+### 27.2 Where does the rule belong?
+
+[Try 27.2](/library/java/microservices-and-distributed-systems/microservices-architecture#section-27-2) · Let B request the final seat. Change the locking rule and compare receipts with the count.
+
+Read the contested state and enforce the invariant within one owner’s transaction.
+
+**Recall** Where should the last-seat check execute?
+
+<details>
+<summary>Show answer</summary>
+
+Inside the transaction that claims the seat
+
+</details>
+
+### 27.3 Database per service
+
+[Try 27.3](/library/java/microservices-and-distributed-systems/microservices-architecture#section-27-3) · Pause at Read. Which title appears before the rename event arrives?
+
+Versioned projections handle stale events, while freshness still depends on delivery.
+
+**Recall** Why store a projection revision?
+
+<details>
+<summary>Show answer</summary>
+
+To prevent a late event from undoing newer data
+
+</details>
+
+### 27.4 Extract the catalog safely
+
+[Try 27.4](/library/java/microservices-and-distributed-systems/microservices-architecture#section-27-4) · Remove the name from a successful response. Should the remote receive any traffic?
+
+A stable interface and a reversible read cutover reduce migration risk.
+
+**Recall** What should precede redirecting a read path?
+
+<details>
+<summary>Show answer</summary>
+
+Run the consumer contract against both providers
+
+</details>
+
+### 27.5 What does a dependency cost?
+
+[Try 27.5](/library/java/microservices-and-distributed-systems/microservices-architecture#section-27-5) · Set six required services. How many minutes does a shared outage change the estimate by?
+
+A reliability estimate depends on which calls are required and how their failures correlate.
+
+**Recall** When can required-call success rates be multiplied directly?
+
+<details>
+<summary>Show answer</summary>
+
+When the modeled success events are independent
+
+</details>
+
+### Further reading
+
+[Strangler fig migration](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/strangler-fig.html) · [Transactional outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [Spring Cloud release trains](https://spring.io/projects/spring-cloud)

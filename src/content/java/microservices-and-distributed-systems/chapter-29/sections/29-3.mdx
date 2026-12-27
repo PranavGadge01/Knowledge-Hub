@@ -1,0 +1,32 @@
+import { NetworkLab } from '../../../../../components/distributed/NetworkLab'
+import { chapter29 } from '../../../../../components/distributed/chapter29'
+
+<NetworkLab experiment={chapter29[2]} />
+
+The registry supplies candidates. A load balancer chooses a target. Round robin cycles through the current eligible list. Equal counts can still produce unequal CPU use if requests have different costs.
+
+Use the Spring Cloud LoadBalancer starter and a discovery implementation for the following bean. Its logical host is `catalog`. A load-balancing interceptor selects the physical endpoint.
+
+```java
+@Bean
+@LoadBalanced
+RestClient.Builder catalogBuilder() {
+    return RestClient.builder().baseUrl("http://catalog");
+}
+```
+
+The fragment isolates resolution. In an application preserve the Boot builder customizations for tracing and timeouts. The project uses one configured URL for local reproducibility. The diagram resets its rotation after a refresh. Real clients can choose different initial positions and observe membership changes at different times.
+
+<ReasoningCheck>
+
+Does six requests divided by three replicas guarantee two requests per replica?
+
+<ReasoningAnswer>
+
+Only under the model’s stable rotation. Multiple clients, changing membership, retries and weighted policies can skew distribution.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Reference · Spring Cloud LoadBalancer](https://docs.spring.io/spring-cloud-commons/reference/spring-cloud-commons/loadbalancer.html)

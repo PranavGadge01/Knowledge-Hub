@@ -1,0 +1,30 @@
+import { NetworkLab } from '../../../../../components/distributed/NetworkLab'
+import { chapter32 } from '../../../../../components/distributed/chapter32'
+
+<NetworkLab experiment={chapter32[4]} />
+
+Redrive means sending a parked message back for processing. Try the repair case and check both the parked count and the number of applied effects.
+
+Separate transient failures from permanent ones. A timeout might clear. Malformed input will usually fail until a producer or transformation is fixed. Cap attempts, delay retries and inspect the oldest pending record. An immediate requeue loop can consume every worker.
+
+```text
+seat-events → attempt 1 → delayed retry → attempt 2
+                                      ↘ failed → seat-events.dead
+operator checks cause → replay original event ID → verify effect
+```
+
+In RabbitMQ a dead-letter exchange routes rejected messages according to bindings. Configure its destination, permissions and policy before rejecting without requeue. In Kafka, a dead-letter topic and retry policy are typically implemented by the consumer framework or application. Decide explicitly whether skipping a record can break ordering. Parking a record without an alert or owner only hides the failure.
+
+<ReasoningCheck>
+
+Should an invalid payload always use every retry?
+
+<ReasoningAnswer>
+
+No. The diagram shows a fixed budget to expose the transitions. Classify deterministic schema errors early and route them to a controlled review path.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Reference · RabbitMQ dead lettering](https://www.rabbitmq.com/docs/dlx)

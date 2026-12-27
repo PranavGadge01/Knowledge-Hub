@@ -1,0 +1,30 @@
+import { NetworkLab } from '../../../../../components/distributed/NetworkLab'
+import { chapter30 } from '../../../../../components/distributed/chapter30'
+
+<NetworkLab experiment={chapter30[5]} />
+
+A bulkhead limits concurrent use of a resource. Four slow catalog calls can occupy all four shared workers. Reserving capacity for enrollment trades one denied read for a write that can still make progress. This only helps when that write does not also require the saturated dependency.
+
+```java
+var config = BulkheadConfig.custom()
+    .maxConcurrentCalls(3)
+    .maxWaitDuration(Duration.ZERO).build();
+var reads = Bulkhead.of("catalog-reads", config);
+return reads.executeSupplier(() -> lookup(id));
+```
+
+A semaphore bulkhead guards entry in the current thread. A thread-pool bulkhead uses a bounded pool and queue. A three-permit semaphore alone cannot reserve an unrelated executor slot. Arrange the executor and connection pools to honor the same policy. Hystrix appears in older designs that combine isolation with circuit breaking. In this track configure each protection separately.
+
+<ReasoningCheck>
+
+What can go wrong with a huge worker queue?
+
+<ReasoningAnswer>
+
+Expired requests still occupy memory and may run after their callers have left. Bound the queue and discard work that can no longer finish usefully.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Reference · Bulkhead](https://resilience4j.readme.io/docs/bulkhead)

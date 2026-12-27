@@ -18,7 +18,7 @@ const summaries = [
   'JDBC, servlets, JSP and persistence with Hibernate.',
   'Dependency injection, Maven and Spring Boot.',
   'REST APIs, data access, testing and security.',
-  'Service boundaries, messaging and resilience.',
+  'Split a course app into services, trace a booking and recover from failures without reserving the same seat twice.',
   'Deploy and operate a complete application.',
 ]
 
@@ -64,7 +64,11 @@ function VolumeBrowser({ subject, currentVolume }: { subject: Subject; currentVo
         <VolumeArt index={v.index}/>
         <span className="volume-caption">
           <small>Volume {String(v.index+1).padStart(2,'0')}</small>
-          <strong>{v.id === 'spring-framework-and-boot'?'Spring Boot':v.id === 'professional-backend-development'?'Backend':v.title}</strong>
+          <strong>{({
+            'spring-framework-and-boot': 'Spring Boot',
+            'professional-backend-development': 'Backend',
+            'microservices-and-distributed-systems': 'Microservices',
+          } as Record<string,string>)[v.id] ?? v.title}</strong>
           <em>{v.entries.length} {v.entries.length === 1 ? 'chapter' : 'chapters'}</em>
         </span>
       </TabsTrigger>)}

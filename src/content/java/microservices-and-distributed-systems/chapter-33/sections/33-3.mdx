@@ -1,0 +1,30 @@
+import { NetworkLab } from '../../../../../components/distributed/NetworkLab'
+import { chapter33 } from '../../../../../components/distributed/chapter33'
+
+<NetworkLab experiment={chapter33[2]} />
+
+The gateway can deny anonymous traffic early, enforce broad limits and forward an appropriate access token. The service that owns the booking still validates its credentials and compares the caller with the record owner. Bind the comparison to a trusted subject and tenant. Avoid relying on a client-supplied owner header.
+
+```java
+http.authorizeHttpRequests(rules -> rules
+    .requestMatchers(HttpMethod.GET, "/bookings/**")
+        .hasAuthority("SCOPE_bookings.read")
+    .anyRequest().denyAll())
+    .oauth2ResourceServer(oauth -> oauth.jwt(Customizer.withDefaults()));
+```
+
+This illustrative JWT filter chain needs a decoder and the appropriate starter. Spring’s default scope mapping commonly prefixes authorities with `SCOPE_`. In the service query by booking ID and the authenticated subject together. Here an invalid or absent credential produces 401 and an authenticated caller without permission receives 403. Some APIs conceal a resource with 404 by policy. The local anonymous, fictional booking lab is a separate exercise.
+
+<ReasoningCheck>
+
+Why repeat checks inside the service?
+
+<ReasoningAnswer>
+
+Another internal route can reach the service. Only the owner has current knowledge of the record and its access rules.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Reference · JWT resource server](https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/jwt.html)

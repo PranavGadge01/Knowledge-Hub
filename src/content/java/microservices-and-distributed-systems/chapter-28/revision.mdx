@@ -1,0 +1,78 @@
+### 28.1 Waiting and acceptance
+
+[Try 28.1](/library/java/microservices-and-distributed-systems/inter-service-communication#section-28-1) · Use a 900 ms worker. Compare the time of acceptance with the time a receipt is ready.
+
+Acceptance and successful completion are different observable events.
+
+**Recall** What does 202 communicate here?
+
+<details>
+<summary>Show answer</summary>
+
+The request was accepted for processing
+
+</details>
+
+### 28.2 RestClient and RestTemplate
+
+[Try 28.2](/library/java/microservices-and-distributed-systems/inter-service-communication#section-28-2) · Change a missing course to a read timeout. Which response would justify correcting the course ID?
+
+Classify a known domain absence separately from a transport failure.
+
+**Recall** Which signal establishes that the catalog explicitly rejected this course ID?
+
+<details>
+<summary>Show answer</summary>
+
+A defined 404 from the course endpoint
+
+</details>
+
+### 28.3 WebClient and concurrency
+
+[Try 28.3](/library/java/microservices-and-distributed-systems/inter-service-communication#section-28-3) · Schedule four requests with two in flight. Which calls overlap at 100 ms?
+
+Concurrency and output ordering are different design choices.
+
+**Recall** Which operation can overlap requests and still emit results in source order?
+
+<details>
+<summary>Show answer</summary>
+
+flatMapSequential
+
+</details>
+
+### 28.4 Feign and HTTP interfaces
+
+[Try 28.4](/library/java/microservices-and-distributed-systems/inter-service-communication#section-28-4) · Move the provider to v2. Which URL does the existing client still send?
+
+A declarative contract describes expectations. The server must still satisfy them.
+
+**Recall** What still needs a consumer test after generating a client proxy?
+
+<details>
+<summary>Show answer</summary>
+
+The provider’s actual HTTP contract
+
+</details>
+
+### 28.5 Deadlines and ambiguous results
+
+[Try 28.5](/library/java/microservices-and-distributed-systems/inter-service-communication#section-28-5) · Try 250, 400 and 600 ms. In which cases do the caller and database disagree about what is known?
+
+A timeout describes the caller’s observation. It cannot establish whether a remote transaction committed.
+
+**Recall** The response timed out after commit. What should the caller do first?
+
+<details>
+<summary>Show answer</summary>
+
+Look up the original operation ID
+
+</details>
+
+### Further reading
+
+[Spring HTTP clients](https://docs.spring.io/spring-framework/reference/integration/rest-clients.html) · [Spring Cloud OpenFeign](https://docs.spring.io/spring-cloud-openfeign/reference/) · [Retry](https://resilience4j.readme.io/docs/retry)

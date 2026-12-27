@@ -1,0 +1,19 @@
+### Define the access matrix
+
+Separate student reads from a machine publishing reservation events.
+
+[Download Course Network](/assets/java/course-network.zip). Run `mvn clean verify` from its root. The integration tests start both JARs and exercise real requests.
+
+Run the existing verification suite to observe the local catalog challenge. On paper extend it with three principals, a course reader, a booking owner and an event relay. Record intended audiences and scopes, then design one forbidden test for each.
+
+<ReasoningCheck>
+
+What evidence would confirm this change?
+
+<ReasoningAnswer>
+
+A catalog reader cannot publish, a student cannot read a different owner’s booking and the relay cannot use its event grant as a student. Distinguish missing credentials from insufficient rights.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

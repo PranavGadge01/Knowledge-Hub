@@ -1,0 +1,35 @@
+import { NetworkLab } from '../../../../../components/distributed/NetworkLab'
+import { chapter28 } from '../../../../../components/distributed/chapter28'
+
+<NetworkLab experiment={chapter28[3]} />
+
+A declarative client describes an HTTP contract in a Java interface. A generated proxy selects a target, expands parameters, performs I/O and decodes the result. The call still crosses a network and can time out.
+
+```java
+@FeignClient(name = "catalog")
+interface CatalogApi {
+    @GetMapping("/courses/{id}")
+    Course find(@PathVariable("id") long id);
+}
+
+interface CatalogHttp {
+    @GetExchange("/courses/{id}")
+    Course find(@PathVariable("id") long id);
+}
+```
+
+The Feign example assumes the OpenFeign starter, `@EnableFeignClients` and either an explicit URL or service discovery with a load balancer. For Spring HTTP interfaces build a proxy through `HttpServiceProxyFactory` and a configured adapter. Spring Cloud OpenFeign is feature-complete. Evaluate Spring HTTP interfaces for new work. Test the path, error mapping and request headers at the wire.
+
+<ReasoningCheck>
+
+Will a renamed Java method break the HTTP endpoint?
+
+<ReasoningAnswer>
+
+Its annotated verb, path and binding define the request. A change to those mappings can break compatibility even if the Java method name stays the same.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Reference · Spring Cloud OpenFeign](https://docs.spring.io/spring-cloud-openfeign/reference/)

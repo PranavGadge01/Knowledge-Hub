@@ -1,0 +1,32 @@
+import { NetworkLab } from '../../../../../components/distributed/NetworkLab'
+import { chapter30 } from '../../../../../components/distributed/chapter30'
+
+<NetworkLab experiment={chapter30[2]} />
+
+A circuit breaker observes completed calls. Closed permits normal traffic. Open fails fast for a configured wait. Half-open admits limited probes to discover whether the dependency recovered. It protects capacity by refusing calls unlikely to succeed.
+
+```java
+var settings = CircuitBreakerConfig.custom()
+    .slidingWindowSize(4).minimumNumberOfCalls(4)
+    .failureRateThreshold(50)
+    .waitDurationInOpenState(Duration.ofSeconds(10))
+    .permittedNumberOfCallsInHalfOpenState(1).build();
+var breaker = CircuitBreaker.of("catalog", settings);
+Course result = breaker.executeSupplier(() -> lookup(id));
+```
+
+This uses Resilience4j CircuitBreaker. Keep one shared breaker per meaningful dependency operation. A new breaker on every request forgets its history. Two failures in four calls cross the inclusive threshold. With default demand-driven transitions a call after the wait triggers the trial. Exclude expected domain outcomes such as a normal missing course from the failure count as appropriate.
+
+<ReasoningCheck>
+
+Does the breaker stop a call already waiting on a socket?
+
+<ReasoningAnswer>
+
+No. A transport timeout bounds that wait. The breaker governs admission of later attempts.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Reference · CircuitBreaker](https://resilience4j.readme.io/docs/circuitbreaker)

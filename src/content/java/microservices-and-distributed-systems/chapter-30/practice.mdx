@@ -1,0 +1,19 @@
+### Measure a smaller timeout
+
+Compare a successful course read with a deliberately slow dependency in a test environment.
+
+[Download Course Network](/assets/java/course-network.zip). Run `mvn clean verify` from its root. The integration tests start both JARs and exercise real requests.
+
+Open `BookingStoreTest.slowCatalog`. A loopback stub waits 500 ms before replying with a valid course. Compare clients with 400 ms and 1500 ms read timeouts. Before reading the assertions, predict which booking ID you can retrieve. Try changing the delay to 100 ms and predict which assertion will now fail. Restore the delay after the experiment.
+
+<ReasoningCheck>
+
+What evidence would confirm this change?
+
+<ReasoningAnswer>
+
+The short timeout should yield 503 and no booking. The longer timeout should admit the valid request. Record elapsed time and allow for scheduling overhead.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

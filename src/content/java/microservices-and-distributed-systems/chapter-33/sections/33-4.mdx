@@ -1,0 +1,31 @@
+import { NetworkLab } from '../../../../../components/distributed/NetworkLab'
+import { chapter33 } from '../../../../../components/distributed/chapter33'
+
+<NetworkLab experiment={chapter33[3]} />
+
+A scheduled relay runs on behalf of the service. Register it as a confidential client, enable a narrowly scoped service account and request a token for the event API. A client-credentials grant contains no interactive user delegation. Retain a user identity only through a separately authorized flow.
+
+```properties
+spring.security.oauth2.client.registration.relay.provider=academy
+spring.security.oauth2.client.registration.relay.client-id=relay-job
+spring.security.oauth2.client.registration.relay.client-secret=${RELAY_SECRET}
+spring.security.oauth2.client.registration.relay.authorization-grant-type=client_credentials
+spring.security.oauth2.client.registration.relay.scope=events.write
+spring.security.oauth2.client.provider.academy.issuer-uri=https://id.example/realms/academy
+```
+
+This Spring Security OAuth client configuration is for a trusted server. Supply the secret from a protected runtime source or choose an appropriate stronger client authentication method. Use an authorized-client manager that supports background work to obtain and renew access. Restrict both audience and scope. Avoid forwarding a user token to a service for which it was never issued.
+
+<ReasoningCheck>
+
+Should the relay inherit the permissions of whichever student last used the portal?
+
+<ReasoningAnswer>
+
+No. Each job needs an explicit principal and policy. The relay publishes events under its own narrowly authorized identity.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Reference · Spring Security OAuth clients](https://docs.spring.io/spring-security/reference/servlet/oauth2/client/core.html)

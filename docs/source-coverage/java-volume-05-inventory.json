@@ -1,0 +1,131 @@
+{
+  "volume": 5,
+  "id": "microservices-and-distributed-systems",
+  "chapters": [
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33
+  ],
+  "coverage": "38 new lessons. Existing PDF copies reused with original names. No dedicated Week 6–9 export located.",
+  "sources": [
+    {
+      "file": "cwd syllabus(1).pdf",
+      "sha256": "a787a729113193ae473fafcc8b705eed4fb9589f5400cfa0ec1c8d1d9fcba1a2",
+      "review": "Five image-based pages inspected visually. The outline has no embedded program or lesson diagram to transcribe for this volume.",
+      "pages": [
+        {
+          "page": 1,
+          "scope": "Spring setup and foundational concepts",
+          "disposition": "Prerequisite material from Volume 3"
+        },
+        {
+          "page": 2,
+          "scope": "Access, persistence, MVC and validation",
+          "disposition": "Volume 4"
+        },
+        {
+          "page": 3,
+          "scope": "Security and Week 6 architecture, setup, extraction, remote calls, Eureka, gateway",
+          "chapters": [
+            27,
+            28,
+            29
+          ],
+          "disposition": "Chapter 26 handles the preceding security material."
+        },
+        {
+          "page": 4,
+          "scope": "Zuul, both Week 7 sections, Week 8 messaging and Week 9 security",
+          "chapters": [
+            29,
+            30,
+            31,
+            32,
+            33
+          ],
+          "disposition": "Preserve both Week 7 headings and note corrections in the chapter reviews. Later container deployment belongs to Volume 6."
+        },
+        {
+          "page": 5,
+          "scope": "CI/CD, mini-projects and food delivery project",
+          "disposition": "Volume 6. No deployment or capstone completion claimed."
+        }
+      ]
+    },
+    {
+      "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+      "sha256": "5128e73b4fe387a81f814e734799ada6371c9c983393360665249173189a7684",
+      "review": "Existing handbook planning source. Used the Volume 5 scope on physical page 16 and checked the boundary on pages 17–18. The rest of the proposal belongs to the existing guide.",
+      "pages": [
+        {
+          "page": 16,
+          "scope": "Chapters 27–33, project extraction, additional technical detail including an optional outbox introduction",
+          "chapters": [
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ]
+        }
+      ]
+    }
+  ],
+  "additions": [
+    {
+      "chapter": 27,
+      "manifest": "java-chapter-27.json",
+      "review": "Chapter 26 is a starting point for extraction. Its original download stays intact. The new services share an HTTP course contract and own separate stores. The uptime calculation states its independence assumption.",
+      "lessons": 5,
+      "tests": 42
+    },
+    {
+      "chapter": 28,
+      "manifest": "java-chapter-28.json",
+      "review": "Distinguish acceptance from completion and a nonblocking transport from an asynchronous workflow. Discuss RestTemplate in the context of the Framework version. Contrast client-side timeouts with remote commits.",
+      "lessons": 5,
+      "tests": 93
+    },
+    {
+      "chapter": 29,
+      "manifest": "java-chapter-29.json",
+      "review": "Eureka registration, eviction, client cache refresh and target selection are separate. The simplified lease clock and round-robin policy are examples. Zuul is historical context for gateway routing.",
+      "lessons": 5,
+      "tests": 42
+    },
+    {
+      "chapter": 30,
+      "manifest": "java-chapter-30.json",
+      "review": "Read the syllabus typo in the configuration heading as fault tolerance. Keep the original second Week 7 block for Chapter 31. Give the circuit a four-call minimum and separate retry caps from elapsed-time budgets.",
+      "lessons": 6,
+      "tests": 75
+    },
+    {
+      "chapter": 31,
+      "manifest": "java-chapter-31.json",
+      "review": "The tracing outline repeats Actuator bullets. Add span relationships, propagation, sampling and exporters. The p95 example uses nearest rank over five samples. The project exposes probes only.",
+      "lessons": 5,
+      "tests": 114
+    },
+    {
+      "chapter": 32,
+      "manifest": "java-chapter-32.json",
+      "review": "Keep queue acknowledgements, publisher confirmation and Kafka commits separate. Show recovery after a crash and explain the supplemental outbox with a rollback test. Kafka and RabbitMQ exercises require separate installations.",
+      "lessons": 7,
+      "tests": 75
+    },
+    {
+      "chapter": 33,
+      "manifest": "java-chapter-33.json",
+      "review": "Use the spelling Keycloak. Separate access tokens from ID tokens, authentication from authorization and channel identity from operation permission. The project uses a local service account. OAuth, Keycloak and mutual TLS are teaching models.",
+      "lessons": 5,
+      "tests": 69
+    }
+  ]
+}

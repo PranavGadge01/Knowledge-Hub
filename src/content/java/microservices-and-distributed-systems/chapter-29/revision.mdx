@@ -1,0 +1,78 @@
+### 29.1 Eureka registration and leases
+
+[Try 29.1](/library/java/microservices-and-distributed-systems/discovery-and-api-gateway#section-29-1) · Disconnect at registration. At the lease check, which list still contains the instance?
+
+A heartbeat renews a registration. Removing a dead instance takes additional steps.
+
+**Recall** What renews an instance lease?
+
+<details>
+<summary>Show answer</summary>
+
+Periodic client heartbeats
+
+</details>
+
+### 29.2 Discovery caches
+
+[Try 29.2](/library/java/microservices-and-distributed-systems/discovery-and-api-gateway#section-29-2) · Move Catalog to 8110. Refresh A only, then predict what B connects to.
+
+A registry update reaches clients on their own refresh schedules.
+
+**Recall** What explains a successful request from A and a refused connection from B?
+
+<details>
+<summary>Show answer</summary>
+
+Their discovery snapshots differ
+
+</details>
+
+### 29.3 Balancing a pool
+
+[Try 29.3](/library/java/microservices-and-distributed-systems/discovery-and-api-gateway#section-29-3) · Remove B after three requests. Count historical and new calls to each target separately.
+
+Discovery provides candidates. A selection policy chooses one eligible instance.
+
+**Recall** Which component chooses an address for a client-side request?
+
+<details>
+<summary>Show answer</summary>
+
+The client load balancer
+
+</details>
+
+### 29.4 Gateway route predicates
+
+[Try 29.4](/library/java/microservices-and-distributed-systems/discovery-and-api-gateway#section-29-4) · Place the catch-all first. Does the course prefix still disappear?
+
+The route matches the public path and its filter changes what the upstream receives.
+
+**Recall** When is the prefix removed in this route?
+
+<details>
+<summary>Show answer</summary>
+
+After predicates select the route
+
+</details>
+
+### 29.5 Filter order and the return path
+
+[Try 29.5](/library/java/microservices-and-distributed-systems/discovery-and-api-gateway#section-29-5) · Deny the request. Which timer still sees the response with no upstream call?
+
+A surrounding filter sees completion even if an inner policy ends the chain early.
+
+**Recall** Which component can measure both denials and successful upstream calls?
+
+<details>
+<summary>Show answer</summary>
+
+A timer wrapping authorization
+
+</details>
+
+### Further reading
+
+[Spring Cloud Netflix](https://docs.spring.io/spring-cloud-netflix/reference/spring-cloud-netflix.html) · [Spring Cloud LoadBalancer](https://docs.spring.io/spring-cloud-commons/reference/spring-cloud-commons/loadbalancer.html) · [Spring Cloud Gateway](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/how-it-works.html)

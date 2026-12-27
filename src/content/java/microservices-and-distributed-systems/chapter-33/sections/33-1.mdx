@@ -1,0 +1,31 @@
+import { NetworkLab } from '../../../../../components/distributed/NetworkLab'
+import { chapter33 } from '../../../../../components/distributed/chapter33'
+
+<NetworkLab experiment={chapter33[0]} />
+
+OAuth 2.0 delegates access. OpenID Connect adds sign-in and an ID token for the client. Keycloak can provide both. A realm contains users and clients. Register a portal with exact redirect URIs, enable the authorization code flow, require PKCE with S256 and define a separate enrollment API audience.
+
+```text
+Portal → Keycloak    authorization request, state, nonce, challenge
+Keycloak → portal    authorization code and state
+Portal → token URL   code, redirect URI and verifier
+Portal → API         Authorization header with access token
+```
+
+The client generates the verifier, retains it and sends the derived challenge at authorization. At exchange the provider checks the verifier. A confidential client must also authenticate as configured. Use a maintained OIDC library for discovery, state and nonce checks, signature validation and token handling. Keep credentials out of frontend bundles.
+
+The lab uses labels only. The ID token is for the portal. The API expects an access token minted for enrollment.
+
+<ReasoningCheck>
+
+Does a successful sign-in entitle a user to every API?
+
+<ReasoningAnswer>
+
+No. Check the intended resource, granted scopes and object-level rules independently of the portal login.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Reference · Keycloak administration](https://www.keycloak.org/docs/latest/server_admin/)

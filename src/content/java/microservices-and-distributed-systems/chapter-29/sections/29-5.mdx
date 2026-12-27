@@ -1,0 +1,32 @@
+import { NetworkLab } from '../../../../../components/distributed/NetworkLab'
+import { chapter29 } from '../../../../../components/distributed/chapter29'
+
+<NetworkLab experiment={chapter29[4]} />
+
+A Gateway filter can run before delegating and again when downstream processing completes. Think of nested functions. If timing wraps authorization and routing, the timer can record a denied response even though no upstream connection was opened.
+
+```java
+GatewayFilter timing = (exchange, chain) -> {
+    long start = System.nanoTime();
+    return chain.filter(exchange).doFinally(signal ->
+        timer.record(System.nanoTime() - start, TimeUnit.NANOSECONDS));
+};
+```
+
+The timer is an injected Micrometer Timer. Record cancellations separately from successful responses. Keep blocking calls off the reactive event loop. A gateway is a useful boundary for broad access rules, limits and correlation. The resource server still checks the caller’s permission for the specific object.
+
+The syllabus also names Zuul. Recognize the older Spring Cloud Netflix Zuul routing and filter model when maintaining legacy systems. Use the Gateway APIs shown here for this track.
+
+<ReasoningCheck>
+
+Can a response filter observe a denied request?
+
+<ReasoningAnswer>
+
+An outer filter that already delegated can observe completion. A filter later in the skipped chain never runs.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Reference · Spring Cloud Gateway](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/how-it-works.html)

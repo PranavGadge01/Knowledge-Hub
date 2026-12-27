@@ -1,0 +1,19 @@
+### Diagnose a catalog outage
+
+Correlate probe status with application outcomes during an outage.
+
+[Download Course Network](/assets/java/course-network.zip). Run `mvn clean verify` from its root. The integration tests start both JARs and exercise real requests.
+
+Fetch `http://127.0.0.1:8102/actuator/health/readiness`. Stop Catalog and request a fresh booking, then fetch readiness again. Compare an existing booking GET with the new booking result. Record which business operations still function. Compare your results with `NetworkIT.outagePreservesPriorResults`.
+
+<ReasoningCheck>
+
+What evidence would confirm this change?
+
+<ReasoningAnswer>
+
+The built-in probe can remain UP while the POST returns 503. A previously committed receipt can still return 200. This shows why probes and business metrics answer different questions.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

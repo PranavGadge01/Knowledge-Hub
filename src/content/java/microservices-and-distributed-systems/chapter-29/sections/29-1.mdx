@@ -1,0 +1,30 @@
+import { NetworkLab } from '../../../../../components/distributed/NetworkLab'
+import { chapter29 } from '../../../../../components/distributed/chapter29'
+
+<NetworkLab experiment={chapter29[0]} />
+
+Eureka maintains a directory of service instances. Each catalog replica registers a service ID, instance identity and reachable host and port. It renews a lease. Losing the process and removing its registry entry are separate events.
+
+For a standalone teaching registry use the Eureka server starter and `@EnableEurekaServer`. Run it separately from clients. The properties below keep this single server from trying to register with another registry.
+
+```properties
+server.port=8761
+eureka.client.register-with-eureka=false
+eureka.client.fetch-registry=false
+```
+
+For the catalog add `spring-cloud-starter-netflix-eureka-client`. Give it a unique instance identity and set `spring.application.name=catalog`. The simulation uses short illustrative lease intervals. Real eviction depends on server checks, renewal thresholds and self-preservation. A registry entry cannot guarantee an application is ready.
+
+<ReasoningCheck>
+
+Why might a dead catalog still receive calls?
+
+<ReasoningAnswer>
+
+An eviction check may be pending, self-preservation may retain the entry, or a client may still hold an older list.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Reference · Spring Cloud Netflix](https://docs.spring.io/spring-cloud-netflix/reference/spring-cloud-netflix.html)

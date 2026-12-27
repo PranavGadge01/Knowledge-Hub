@@ -297,9 +297,22 @@
 .arctic .libtitle {align-items:baseline;padding-bottom:30px;border:0}
 .arctic .libtitle h2 {font-weight:570;letter-spacing:-.055em}
 .arctic .libtitle p {color:var(--muted)}
-.arctic #library .volumes {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;border:0;height:auto}
+.arctic #library .volumes {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;border:0;height:auto}
+@media(min-width:1121px) {
+  .arctic #library .vol .volume-art {width:32%;bottom:0;right:0}
+  .arctic #library .vol .volume-caption strong {font-size:clamp(1rem,1.28vw,1.25rem)}
+}
 @media(max-width:1120px) {
+  .arctic #library .volumes {grid-template-columns:repeat(6,minmax(0,1fr))}
+  .arctic #library .vol {grid-column:span 2}
+  .arctic #library .vol:nth-last-child(-n+2) {grid-column:span 3}
+}
+@media(max-width:560px) {
   .arctic #library .volumes {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .arctic #library .vol,.arctic #library .vol:nth-last-child(-n+2) {grid-column:span 1}
+  .arctic #library .vol:last-child {grid-column:1/-1;flex-direction:row;justify-content:center;gap:12px;padding:6px 12px}
+  .arctic #library .vol:last-child .volume-caption {align-items:flex-start;flex:none}
+  .arctic #library .vol:last-child .volume-caption strong {min-height:0}
 }
 .arctic #library .vol {
   background:var(--rail);

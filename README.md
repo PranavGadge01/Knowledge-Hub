@@ -1,6 +1,6 @@
 # Javerium
 
-Javerium is a database-free technical handbook. Java Master Notes includes a Handbook Guide and a six-volume, 36-chapter roadmap. The first four volumes contain 26 available chapters and 353 topics. Chapters 27–36 are upcoming.
+Javerium is a database-free technical handbook. Java Master Notes includes a Handbook Guide and a six-volume, 36-chapter roadmap. The first five volumes contain 33 available chapters and 391 topics. Chapters 34–36 are upcoming.
 
 Chapter 1 offers detailed notes, quick revision, and practice. Its hands-on lessons cover command-line arguments, compilation, object reachability, stack frames, the operand stack, and Java version compatibility. The Handbook Guide includes the dependency injection sample. Chapter 1 includes the original 16 interview questions, 10 multiple-choice questions, and nine practical assignments. The guide and chapter explain where behavior, answers, or code were reconstructed.
 
@@ -33,6 +33,8 @@ Chapter 14 opens Volume 03 with Spring and Maven. Nine sections trace object con
 Chapters 15–18 complete Volume 03. They cover dependency injection, bean configuration, Spring Boot and aspect-oriented programming. The [Product Desk project](public/assets/java/product-desk.zip) includes runnable examples and tests for wiring, profiles and advice.
 
 Chapters 19–26 cover professional backend development. Follow a course from a parameterized JDBC insert through JPA, MVC, validation, tests and Spring Security. Edit a hospital join table, page through tied course names and experiment with permissions. The [Course API project](public/assets/java/course-api.zip) uses a disposable H2 database and runs locally.
+
+Chapters 27–33 follow a booking across two microservices. In 38 interactive lessons, race for the last seat, change a deadline, remove a replica, trip a circuit breaker, trace a slow call, recover a message and check access. Each revision prompt links back to its experiment. The [Course Network project](public/assets/java/course-network.zip) runs Catalog and Enrollment as separate Spring Boot processes. See the [run instructions](src/content/java/microservices-and-distributed-systems/chapter-33/examples/course-network/README.md), [source audit](docs/implementation/volume-05-plan.md) and [verification record](docs/implementation/volume-05-verification.md) for the tested features and external integrations.
 
 The [Spring and backend coverage report](docs/implementation/spring-volumes.md) links the original source page inventories, chapter audits, project instructions, test results and remaining limits. Run `python -X utf8 scripts/check-spring-volumes.py` to verify the source mappings, worked cases and downloads.
 
@@ -71,6 +73,10 @@ Open [the local development site](http://127.0.0.1:5173). Adjust the URL if Vite
 | Chapter 15 notes | `/library/java/spring-framework-and-boot/inversion-of-control-and-dependency-injection` |
 | Volume 04 opening chapter | `/library/java/professional-backend-development/spring-jdbc-and-spring-data-jdbc` |
 | Chapter 26 notes | `/library/java/professional-backend-development/spring-security` |
+| Volume 5 | `/library/java#microservices-and-distributed-systems` |
+| Chapter 27 notes | `/library/java/microservices-and-distributed-systems/microservices-architecture` |
+| Circuit breaker experiment | `/library/java/microservices-and-distributed-systems/configuration-and-resilience#section-30-3` |
+| Chapter 33 practice | `/library/java/microservices-and-distributed-systems/microservices-security?mode=practice` |
 | Revision and practice | Append `?mode=revision` or `?mode=practice` to the chapter route |
 | Search | `/search` or Ctrl+K / Cmd+K |
 | Bookmarks and learning progress | `/bookmarks` and `/progress` |

@@ -41,6 +41,8 @@
 .outline-mobile nav { position:absolute; top:100%; right:0; width:min(345px,100%); padding:18px; background:var(--surface); border:1px solid var(--line); border-radius:10px; box-shadow:var(--shadow-lg); }
 .outline-mobile .outline-progress { margin:14px 0 0; }
 .outline-mobile ul { max-height:52dvh; }
+.lesson-goal { margin:10px 0 0; color:var(--body); font-size:.98rem; line-height:1.6; text-wrap:pretty; }
+.lesson-goal strong { color:var(--accent); font-size:.86rem; margin-right:.4rem; }
 .overview { margin:18px 0 26px; position:relative; color:var(--muted); }
 .objectives summary { width:fit-content; }
 .overview summary,.expand-technical-details { display:flex; align-items:center; gap:6px; list-style:none; font-weight:500; font-size:.84rem; min-height:28px; }

@@ -1,0 +1,30 @@
+import { NetworkLab } from '../../../../../components/distributed/NetworkLab'
+import { chapter27 } from '../../../../../components/distributed/chapter27'
+
+<NetworkLab experiment={chapter27[2]} />
+
+Database per service means the owner controls writes, migrations and access. Separate credentials and schemas can enforce this even on one database server. Separate physical servers provide further operational isolation. A direct cross-service table join couples two release schedules to the same schema.
+
+For a current title, query the catalog. For a fast read, maintain an enrollment-side projection and accept a defined lag. For a receipt, keep the title as it was when the booking was made. These are different promises.
+
+```sql
+-- A version check prevents an older event overwriting a newer projection.
+update course_view set title = ?, revision = ?
+where course_id = ? and revision < ?;
+```
+
+The update assumes a row already exists and binds the incoming revision twice. Handle missing rows and gaps separately. A complete projection needs a rebuild path. Course Network stores the booking-time title, so restarting the catalog never changes that receipt.
+
+<ReasoningCheck>
+
+Should an old receipt change after a spelling correction?
+
+<ReasoningAnswer>
+
+Decide the business requirement first. A historical receipt preserves the original value. A current catalog page should use the corrected one.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Reference · Transactional outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)

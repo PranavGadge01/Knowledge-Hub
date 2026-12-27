@@ -1,0 +1,30 @@
+import { NetworkLab } from '../../../../../components/distributed/NetworkLab'
+import { chapter27 } from '../../../../../components/distributed/chapter27'
+
+<NetworkLab experiment={chapter27[0]} />
+
+A monolith can have excellent module boundaries. In the Course API, course lookup and registration could run in one JVM and call each other directly. One build produces one release, so a catalog change also restarts the registration code.
+
+A microservice owns a business capability and can be released independently. In the downloadable project, a catalog supplies course facts and enrollment accepts seat reservations. Each runs its own Boot application. A network boundary buys independent deployment and introduces timeouts, version skew and another process to observe.
+
+```text
+Before   academy.jar       catalog + enrollment
+After    catalog.jar       GET /courses/{id}
+         enrollment.jar    POST /enrollments/{courseId}
+```
+
+Start with the release history. If the same team always changes both sides together, splitting can turn ordinary refactoring into coordinated releases. If reads grow independently, extra catalog replicas can scale that work without scaling the enrollment writer. Replicas still need a consistent source of data.
+
+<ReasoningCheck>
+
+Do two JARs prove independence?
+
+<ReasoningAnswer>
+
+Try deploying the new catalog while the old enrollment service is running. If their versions must advance together, there is still a release dependency.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Reference · Strangler fig migration](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/strangler-fig.html)

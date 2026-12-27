@@ -1,0 +1,28 @@
+import { NetworkLab } from '../../../../../components/distributed/NetworkLab'
+import { chapter31 } from '../../../../../components/distributed/chapter31'
+
+<NetworkLab experiment={chapter31[0]} />
+
+Liveness asks whether restarting this process is likely to help. Readiness asks whether to send it traffic. If the catalog is temporarily unavailable, restarting every enrollment replica can amplify the outage. A process that still serves receipts might remain ready and reject only new bookings.
+
+```properties
+management.endpoints.web.exposure.include=health
+management.endpoint.health.probes.enabled=true
+management.endpoint.health.show-details=never
+```
+
+With the Actuator starter, inspect `/actuator/health/liveness` and `/actuator/health/readiness`. The demo uses the standard indicators. The mandatory dependency check in the diagram is a design alternative. Add a bounded `HealthIndicator` and include it in a health group only after deciding what routing decision it should trigger. Exposure and authorization are separate controls. Keep management data restricted.
+
+<ReasoningCheck>
+
+Which endpoint proves a user can enroll?
+
+<ReasoningAnswer>
+
+Neither probe runs the business transaction. Use a controlled end-to-end check or a real booking success metric alongside health.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Reference · Spring Boot Actuator](https://docs.spring.io/spring-boot/3.5/reference/actuator/endpoints.html)

@@ -1,6 +1,6 @@
 {
   "title": "Java Master Notes visual-learning transformation",
-  "standard": "Information-preserving, visual-first teaching across Chapters 1–26.",
+  "standard": "Information-preserving, visual-first teaching across Chapters 1–33.",
   "chapters": [
     {
       "id": "java-core-01",
@@ -34433,6 +34433,3203 @@
             },
             "status": "reviewed",
             "record": "docs/implementation/visual-review-ch19-26.json"
+          }
+        }
+      ]
+    },
+    {
+      "id": "java-systems-27",
+      "number": 27,
+      "title": "Microservices Architecture",
+      "route": "/library/java/microservices-and-distributed-systems/microservices-architecture",
+      "milestone": "E",
+      "sourceCoverage": "docs/source-coverage/java-chapter-27.md",
+      "visualInventory": "docs/source-coverage/java-chapter-27.md",
+      "sectionCount": 5,
+      "status": "reviewed",
+      "sections": [
+        {
+          "id": "java-systems-27:27-1",
+          "number": "27.1",
+          "title": "One release or two?",
+          "anchor": "section-27-1",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-27/sections/27-1.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "cwd syllabus(1).pdf",
+              "pages": [
+                3,
+                3
+              ]
+            },
+            {
+              "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+              "pages": [
+                16,
+                16
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "",
+            "headings": [],
+            "words": 216,
+            "fencedBlocks": 1,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "NetworkLab",
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "One release or two?",
+              "How much changes with a new course title?"
+            ],
+            "representationDecision": "Deploy a catalog edit with a shared release or split services. Count the processes touched.",
+            "transformation": "Deploy both ways. Which version of Enrollment is still running after the catalog-only release?",
+            "visualization": "NetworkLab · queue, ledger",
+            "preservedTechnicalDetails": [
+              "Independent deployment depends on a compatible contract and ownership of change.",
+              "Predict which modules restart when a catalog change ships."
+            ],
+            "redundancyRemoved": "The syllabus supplies the outline. The diagram, example, explanation and check are original.",
+            "verification": {
+              "content": "Mapped in docs/source-coverage/java-chapter-27.json",
+              "siteRender": "passed",
+              "behavior": "6 input and stage combinations tested. Desktop and mobile controls exercised in tests/distributed.spec.ts."
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "id": "java-systems-27:27-2",
+          "number": "27.2",
+          "title": "Where does the rule belong?",
+          "anchor": "section-27-2",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-27/sections/27-2.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "cwd syllabus(1).pdf",
+              "pages": [
+                3,
+                3
+              ]
+            },
+            {
+              "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+              "pages": [
+                16,
+                16
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "",
+            "headings": [],
+            "words": 232,
+            "fencedBlocks": 1,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "NetworkLab",
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Where does the rule belong?",
+              "Can two people claim the final seat?"
+            ],
+            "representationDecision": "Move the seat invariant between a local owner and a check across two services. Race two buyers.",
+            "transformation": "Let B request the final seat. Change the locking rule and compare receipts with the count.",
+            "visualization": "NetworkLab · exchange, gauge, ledger",
+            "preservedTechnicalDetails": [
+              "Read the contested state and enforce the invariant within one owner’s transaction.",
+              "Catch a double booking by following the reads and writes for one remaining seat."
+            ],
+            "redundancyRemoved": "The syllabus supplies the outline. The diagram, example, explanation and check are original.",
+            "verification": {
+              "content": "Mapped in docs/source-coverage/java-chapter-27.json",
+              "siteRender": "passed",
+              "behavior": "6 input and stage combinations tested. Desktop and mobile controls exercised in tests/distributed.spec.ts."
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "id": "java-systems-27:27-3",
+          "number": "27.3",
+          "title": "Database per service",
+          "anchor": "section-27-3",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-27/sections/27-3.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "cwd syllabus(1).pdf",
+              "pages": [
+                3,
+                3
+              ]
+            },
+            {
+              "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+              "pages": [
+                16,
+                16
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "",
+            "headings": [],
+            "words": 212,
+            "fencedBlocks": 1,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "NetworkLab",
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Database per service",
+              "Who sees the new course name?"
+            ],
+            "representationDecision": "Compare a live lookup with a projection after a rename. Expose the stale copy and delivery gap.",
+            "transformation": "Pause at Read. Which title appears before the rename event arrives?",
+            "visualization": "NetworkLab · path, ledger",
+            "preservedTechnicalDetails": [
+              "Versioned projections handle stale events, while freshness still depends on delivery.",
+              "Decide whether a local copy can lag behind the course catalog."
+            ],
+            "redundancyRemoved": "The syllabus supplies the outline. The diagram, example, explanation and check are original.",
+            "verification": {
+              "content": "Mapped in docs/source-coverage/java-chapter-27.json",
+              "siteRender": "passed",
+              "behavior": "6 input and stage combinations tested. Desktop and mobile controls exercised in tests/distributed.spec.ts."
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "id": "java-systems-27:27-4",
+          "number": "27.4",
+          "title": "Extract the catalog safely",
+          "anchor": "section-27-4",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-27/sections/27-4.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "cwd syllabus(1).pdf",
+              "pages": [
+                3,
+                3
+              ]
+            },
+            {
+              "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+              "pages": [
+                16,
+                16
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "",
+            "headings": [],
+            "words": 216,
+            "fencedBlocks": 1,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "NetworkLab",
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Extract the catalog safely",
+              "Should traffic move to the new process?"
+            ],
+            "representationDecision": "Turn a local module into a Boot process behind a port. Break its contract, cut traffic over and roll back.",
+            "transformation": "Remove the name from a successful response. Should the remote receive any traffic?",
+            "visualization": "NetworkLab · routes, ledger",
+            "preservedTechnicalDetails": [
+              "A stable interface and a reversible read cutover reduce migration risk.",
+              "Check an extracted service before switching traffic to it."
+            ],
+            "redundancyRemoved": "The syllabus supplies the outline. The diagram, example, explanation and check are original.",
+            "verification": {
+              "content": "Mapped in docs/source-coverage/java-chapter-27.json",
+              "siteRender": "passed",
+              "behavior": "6 input and stage combinations tested. Desktop and mobile controls exercised in tests/distributed.spec.ts."
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "id": "java-systems-27:27-5",
+          "number": "27.5",
+          "title": "What does a dependency cost?",
+          "anchor": "section-27-5",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-27/sections/27-5.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "cwd syllabus(1).pdf",
+              "pages": [
+                3,
+                3
+              ]
+            },
+            {
+              "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+              "pages": [
+                16,
+                16
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "",
+            "headings": [],
+            "words": 187,
+            "fencedBlocks": 1,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "NetworkLab",
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "What does a dependency cost?",
+              "How reliable is a chain of required calls?"
+            ],
+            "representationDecision": "Add required dependencies with independent availability. Calculate joint uptime and reveal the shared-failure assumption.",
+            "transformation": "Set six required services. How many minutes does a shared outage change the estimate by?",
+            "visualization": "NetworkLab · queue, gauge, scale",
+            "preservedTechnicalDetails": [
+              "A reliability estimate depends on which calls are required and how their failures correlate.",
+              "Estimate downtime when one request depends on several services."
+            ],
+            "redundancyRemoved": "The syllabus supplies the outline. The diagram, example, explanation and check are original.",
+            "verification": {
+              "content": "Mapped in docs/source-coverage/java-chapter-27.json",
+              "siteRender": "passed",
+              "behavior": "18 input and stage combinations tested. Desktop and mobile controls exercised in tests/distributed.spec.ts."
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        }
+      ],
+      "supplementalArticles": [
+        {
+          "kind": "intro",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-27/sections/intro.mdx",
+          "existingInventory": {
+            "heading": "",
+            "headings": [],
+            "words": 68,
+            "fencedBlocks": 0,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Service boundaries",
+              "project context"
+            ],
+            "representationDecision": "Predict which modules restart when a catalog change ships.",
+            "verification": {
+              "content": "docs/source-coverage/java-chapter-27.md",
+              "siteRender": "passed",
+              "behavior": "Initial chapter route and lesson render"
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "kind": "revision",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-27/revision.mdx",
+          "existingInventory": {
+            "heading": "27.1 One release or two?",
+            "headings": [
+              {
+                "level": 3,
+                "title": "27.1 One release or two?"
+              },
+              {
+                "level": 3,
+                "title": "27.2 Where does the rule belong?"
+              },
+              {
+                "level": 3,
+                "title": "27.3 Database per service"
+              },
+              {
+                "level": 3,
+                "title": "27.4 Extract the catalog safely"
+              },
+              {
+                "level": 3,
+                "title": "27.5 What does a dependency cost?"
+              },
+              {
+                "level": 3,
+                "title": "Further reading"
+              }
+            ],
+            "words": 387,
+            "fencedBlocks": 0,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Service boundaries",
+              "applied recall"
+            ],
+            "representationDecision": "Link each prediction prompt back to the matching lesson and keep recall answers hidden until requested.",
+            "verification": {
+              "content": "docs/source-coverage/java-chapter-27.md",
+              "siteRender": "passed",
+              "behavior": "Final recall link returns to the matching lab"
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "kind": "practice",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-27/practice.mdx",
+          "existingInventory": {
+            "heading": "Prove the extraction boundary",
+            "headings": [
+              {
+                "level": 3,
+                "title": "Prove the extraction boundary"
+              }
+            ],
+            "words": 103,
+            "fencedBlocks": 0,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Service boundaries",
+              "practice"
+            ],
+            "representationDecision": "Stop Catalog and compare a saved receipt with a new booking.",
+            "verification": {
+              "content": "docs/source-coverage/java-chapter-27.md",
+              "siteRender": "passed",
+              "behavior": "Course Network exercise, interviews and quiz loaded"
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        }
+      ]
+    },
+    {
+      "id": "java-systems-28",
+      "number": 28,
+      "title": "Inter-Service Communication",
+      "route": "/library/java/microservices-and-distributed-systems/inter-service-communication",
+      "milestone": "E",
+      "sourceCoverage": "docs/source-coverage/java-chapter-28.md",
+      "visualInventory": "docs/source-coverage/java-chapter-28.md",
+      "sectionCount": 5,
+      "status": "reviewed",
+      "sections": [
+        {
+          "id": "java-systems-28:28-1",
+          "number": "28.1",
+          "title": "Waiting and acceptance",
+          "anchor": "section-28-1",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-28/sections/28-1.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "cwd syllabus(1).pdf",
+              "pages": [
+                3,
+                3
+              ]
+            },
+            {
+              "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+              "pages": [
+                16,
+                16
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "",
+            "headings": [],
+            "words": 184,
+            "fencedBlocks": 1,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "NetworkLab",
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Waiting and acceptance",
+              "How long is the student waiting?"
+            ],
+            "representationDecision": "Change worker duration. Compare the user wait in a synchronous call and an accepted job.",
+            "transformation": "Use a 900 ms worker. Compare the time of acceptance with the time a receipt is ready.",
+            "visualization": "NetworkLab · scale, ledger",
+            "preservedTechnicalDetails": [
+              "Acceptance and successful completion are different observable events.",
+              "Compare time to acceptance with time to completion."
+            ],
+            "redundancyRemoved": "The syllabus supplies the outline. The diagram, example, explanation and check are original.",
+            "verification": {
+              "content": "Mapped in docs/source-coverage/java-chapter-28.json",
+              "siteRender": "passed",
+              "behavior": "27 input and stage combinations tested. Desktop and mobile controls exercised in tests/distributed.spec.ts."
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "id": "java-systems-28:28-2",
+          "number": "28.2",
+          "title": "RestClient and RestTemplate",
+          "anchor": "section-28-2",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-28/sections/28-2.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "cwd syllabus(1).pdf",
+              "pages": [
+                3,
+                3
+              ]
+            },
+            {
+              "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+              "pages": [
+                16,
+                16
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "",
+            "headings": [],
+            "words": 192,
+            "fencedBlocks": 1,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "NetworkLab",
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "RestClient and RestTemplate",
+              "Which outcome should the client return?"
+            ],
+            "representationDecision": "Select a catalog response. Watch a blocking call distinguish data, absence and unavailability.",
+            "transformation": "Change a missing course to a read timeout. Which response would justify correcting the course ID?",
+            "visualization": "NetworkLab · path, scale, ledger",
+            "preservedTechnicalDetails": [
+              "Classify a known domain absence separately from a transport failure.",
+              "Map a missing course and a failed lookup to different responses."
+            ],
+            "redundancyRemoved": "The syllabus supplies the outline. The diagram, example, explanation and check are original.",
+            "verification": {
+              "content": "Mapped in docs/source-coverage/java-chapter-28.json",
+              "siteRender": "passed",
+              "behavior": "9 input and stage combinations tested. Desktop and mobile controls exercised in tests/distributed.spec.ts."
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "id": "java-systems-28:28-3",
+          "number": "28.3",
+          "title": "WebClient and concurrency",
+          "anchor": "section-28-3",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-28/sections/28-3.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "cwd syllabus(1).pdf",
+              "pages": [
+                3,
+                3
+              ]
+            },
+            {
+              "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+              "pages": [
+                16,
+                16
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "",
+            "headings": [],
+            "words": 169,
+            "fencedBlocks": 1,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "NetworkLab",
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "WebClient and concurrency",
+              "Can requests overlap on the same event loop?"
+            ],
+            "representationDecision": "Schedule four lookups on one or two lanes. Predict wall time and peak in-flight work.",
+            "transformation": "Schedule four requests with two in flight. Which calls overlap at 100 ms?",
+            "visualization": "NetworkLab · scale, queue",
+            "preservedTechnicalDetails": [
+              "Concurrency and output ordering are different design choices.",
+              "Measure how bounded concurrency changes completion time."
+            ],
+            "redundancyRemoved": "The syllabus supplies the outline. The diagram, example, explanation and check are original.",
+            "verification": {
+              "content": "Mapped in docs/source-coverage/java-chapter-28.json",
+              "siteRender": "passed",
+              "behavior": "6 input and stage combinations tested. Desktop and mobile controls exercised in tests/distributed.spec.ts."
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "id": "java-systems-28:28-4",
+          "number": "28.4",
+          "title": "Feign and HTTP interfaces",
+          "anchor": "section-28-4",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-28/sections/28-4.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "cwd syllabus(1).pdf",
+              "pages": [
+                3,
+                3
+              ]
+            },
+            {
+              "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+              "pages": [
+                16,
+                16
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "",
+            "headings": [],
+            "words": 186,
+            "fencedBlocks": 1,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "NetworkLab",
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Feign and HTTP interfaces",
+              "What does a declarative call actually send?"
+            ],
+            "representationDecision": "Change the provider path independently of the contract. Resolve the outgoing request and failure.",
+            "transformation": "Move the provider to v2. Which URL does the existing client still send?",
+            "visualization": "NetworkLab · path, ledger",
+            "preservedTechnicalDetails": [
+              "A declarative contract describes expectations. The server must still satisfy them.",
+              "Translate a Java interface into a request and spot a broken contract."
+            ],
+            "redundancyRemoved": "The syllabus supplies the outline. The diagram, example, explanation and check are original.",
+            "verification": {
+              "content": "Mapped in docs/source-coverage/java-chapter-28.json",
+              "siteRender": "passed",
+              "behavior": "6 input and stage combinations tested. Desktop and mobile controls exercised in tests/distributed.spec.ts."
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "id": "java-systems-28:28-5",
+          "number": "28.5",
+          "title": "Deadlines and ambiguous results",
+          "anchor": "section-28-5",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-28/sections/28-5.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "cwd syllabus(1).pdf",
+              "pages": [
+                3,
+                3
+              ]
+            },
+            {
+              "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+              "pages": [
+                16,
+                16
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "",
+            "headings": [],
+            "words": 203,
+            "fencedBlocks": 1,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "NetworkLab",
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Deadlines and ambiguous results",
+              "Did the write finish before the timeout?"
+            ],
+            "representationDecision": "Move the deadline across commit and reply. Inspect what the caller knows versus what actually happened.",
+            "transformation": "Try 250, 400 and 600 ms. In which cases do the caller and database disagree about what is known?",
+            "visualization": "NetworkLab · scale, ledger",
+            "preservedTechnicalDetails": [
+              "A timeout describes the caller’s observation. It cannot establish whether a remote transaction committed.",
+              "Determine what a timeout tells the caller about a remote write."
+            ],
+            "redundancyRemoved": "The syllabus supplies the outline. The diagram, example, explanation and check are original.",
+            "verification": {
+              "content": "Mapped in docs/source-coverage/java-chapter-28.json",
+              "siteRender": "passed",
+              "behavior": "45 input and stage combinations tested. Desktop and mobile controls exercised in tests/distributed.spec.ts."
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        }
+      ],
+      "supplementalArticles": [
+        {
+          "kind": "intro",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-28/sections/intro.mdx",
+          "existingInventory": {
+            "heading": "",
+            "headings": [],
+            "words": 72,
+            "fencedBlocks": 0,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Calling another service",
+              "project context"
+            ],
+            "representationDecision": "Compare time to acceptance with time to completion.",
+            "verification": {
+              "content": "docs/source-coverage/java-chapter-28.md",
+              "siteRender": "passed",
+              "behavior": "Initial chapter route and lesson render"
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "kind": "revision",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-28/revision.mdx",
+          "existingInventory": {
+            "heading": "28.1 Waiting and acceptance",
+            "headings": [
+              {
+                "level": 3,
+                "title": "28.1 Waiting and acceptance"
+              },
+              {
+                "level": 3,
+                "title": "28.2 RestClient and RestTemplate"
+              },
+              {
+                "level": 3,
+                "title": "28.3 WebClient and concurrency"
+              },
+              {
+                "level": 3,
+                "title": "28.4 Feign and HTTP interfaces"
+              },
+              {
+                "level": 3,
+                "title": "28.5 Deadlines and ambiguous results"
+              },
+              {
+                "level": 3,
+                "title": "Further reading"
+              }
+            ],
+            "words": 378,
+            "fencedBlocks": 0,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Calling another service",
+              "applied recall"
+            ],
+            "representationDecision": "Link each prediction prompt back to the matching lesson and keep recall answers hidden until requested.",
+            "verification": {
+              "content": "docs/source-coverage/java-chapter-28.md",
+              "siteRender": "passed",
+              "behavior": "Final recall link returns to the matching lab"
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "kind": "practice",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-28/practice.mdx",
+          "existingInventory": {
+            "heading": "Preserve a retry identity",
+            "headings": [
+              {
+                "level": 3,
+                "title": "Preserve a retry identity"
+              }
+            ],
+            "words": 112,
+            "fencedBlocks": 0,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Calling another service",
+              "practice"
+            ],
+            "representationDecision": "Race two requests with one key. Compare with a race for the last seat.",
+            "verification": {
+              "content": "docs/source-coverage/java-chapter-28.md",
+              "siteRender": "passed",
+              "behavior": "Course Network exercise, interviews and quiz loaded"
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        }
+      ]
+    },
+    {
+      "id": "java-systems-29",
+      "number": 29,
+      "title": "Discovery and API Gateway",
+      "route": "/library/java/microservices-and-distributed-systems/discovery-and-api-gateway",
+      "milestone": "E",
+      "sourceCoverage": "docs/source-coverage/java-chapter-29.md",
+      "visualInventory": "docs/source-coverage/java-chapter-29.md",
+      "sectionCount": 5,
+      "status": "reviewed",
+      "sections": [
+        {
+          "id": "java-systems-29:29-1",
+          "number": "29.1",
+          "title": "Eureka registration and leases",
+          "anchor": "section-29-1",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-29/sections/29-1.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "cwd syllabus(1).pdf",
+              "pages": [
+                3,
+                3
+              ]
+            },
+            {
+              "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+              "pages": [
+                16,
+                16
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "",
+            "headings": [],
+            "words": 196,
+            "fencedBlocks": 1,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "NetworkLab",
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Eureka registration and leases",
+              "Does a lost heartbeat remove an instance immediately?"
+            ],
+            "representationDecision": "Stop heartbeats and step through the lease, eviction check and registry snapshot.",
+            "transformation": "Disconnect at registration. At the lease check, which list still contains the instance?",
+            "visualization": "NetworkLab · path, gauge, ledger",
+            "preservedTechnicalDetails": [
+              "A heartbeat renews a registration. Removing a dead instance takes additional steps.",
+              "Follow an instance from registration through lease expiry."
+            ],
+            "redundancyRemoved": "The syllabus supplies the outline. The diagram, example, explanation and check are original.",
+            "verification": {
+              "content": "Mapped in docs/source-coverage/java-chapter-29.json",
+              "siteRender": "passed",
+              "behavior": "8 input and stage combinations tested. Desktop and mobile controls exercised in tests/distributed.spec.ts."
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "id": "java-systems-29:29-2",
+          "number": "29.2",
+          "title": "Discovery caches",
+          "anchor": "section-29-2",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-29/sections/29-2.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "cwd syllabus(1).pdf",
+              "pages": [
+                3,
+                3
+              ]
+            },
+            {
+              "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+              "pages": [
+                16,
+                16
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "",
+            "headings": [],
+            "words": 182,
+            "fencedBlocks": 1,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "NetworkLab",
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Discovery caches",
+              "Why do two callers see different addresses?"
+            ],
+            "representationDecision": "Change the catalog address and refresh one reader. Show why stale lists cause failed calls.",
+            "transformation": "Move Catalog to 8110. Refresh A only, then predict what B connects to.",
+            "visualization": "NetworkLab · queue, ledger",
+            "preservedTechnicalDetails": [
+              "A registry update reaches clients on their own refresh schedules.",
+              "Find the stale address after a service moves."
+            ],
+            "redundancyRemoved": "The syllabus supplies the outline. The diagram, example, explanation and check are original.",
+            "verification": {
+              "content": "Mapped in docs/source-coverage/java-chapter-29.json",
+              "siteRender": "passed",
+              "behavior": "8 input and stage combinations tested. Desktop and mobile controls exercised in tests/distributed.spec.ts."
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "id": "java-systems-29:29-3",
+          "number": "29.3",
+          "title": "Balancing a pool",
+          "anchor": "section-29-3",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-29/sections/29-3.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "cwd syllabus(1).pdf",
+              "pages": [
+                3,
+                3
+              ]
+            },
+            {
+              "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+              "pages": [
+                16,
+                16
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "",
+            "headings": [],
+            "words": 184,
+            "fencedBlocks": 1,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "NetworkLab",
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Balancing a pool",
+              "How many requests reach each instance?"
+            ],
+            "representationDecision": "Change pool membership during six round-robin selections. Inspect counts and health exclusions.",
+            "transformation": "Remove B after three requests. Count historical and new calls to each target separately.",
+            "visualization": "NetworkLab · routes, queue",
+            "preservedTechnicalDetails": [
+              "Discovery provides candidates. A selection policy chooses one eligible instance.",
+              "Predict how a pool update redistributes requests."
+            ],
+            "redundancyRemoved": "The syllabus supplies the outline. The diagram, example, explanation and check are original.",
+            "verification": {
+              "content": "Mapped in docs/source-coverage/java-chapter-29.json",
+              "siteRender": "passed",
+              "behavior": "9 input and stage combinations tested. Desktop and mobile controls exercised in tests/distributed.spec.ts."
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "id": "java-systems-29:29-4",
+          "number": "29.4",
+          "title": "Gateway route predicates",
+          "anchor": "section-29-4",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-29/sections/29-4.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "cwd syllabus(1).pdf",
+              "pages": [
+                3,
+                4
+              ]
+            },
+            {
+              "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+              "pages": [
+                16,
+                16
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "",
+            "headings": [],
+            "words": 181,
+            "fencedBlocks": 1,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "NetworkLab",
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Gateway route predicates",
+              "Which route handles /api/courses/1?"
+            ],
+            "representationDecision": "Vary method and route order. Resolve the first matching route before stripping a prefix.",
+            "transformation": "Place the catch-all first. Does the course prefix still disappear?",
+            "visualization": "NetworkLab · routes, ledger",
+            "preservedTechnicalDetails": [
+              "The route matches the public path and its filter changes what the upstream receives.",
+              "Work out which route wins and what path the upstream receives."
+            ],
+            "redundancyRemoved": "The syllabus supplies the outline. The diagram, example, explanation and check are original.",
+            "verification": {
+              "content": "Mapped in docs/source-coverage/java-chapter-29.json",
+              "siteRender": "passed",
+              "behavior": "9 input and stage combinations tested. Desktop and mobile controls exercised in tests/distributed.spec.ts."
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "id": "java-systems-29:29-5",
+          "number": "29.5",
+          "title": "Filter order and the return path",
+          "anchor": "section-29-5",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-29/sections/29-5.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "cwd syllabus(1).pdf",
+              "pages": [
+                3,
+                4
+              ]
+            },
+            {
+              "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+              "pages": [
+                16,
+                16
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "",
+            "headings": [],
+            "words": 202,
+            "fencedBlocks": 1,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "NetworkLab",
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Filter order and the return path",
+              "Which filters observe the response?"
+            ],
+            "representationDecision": "Animate inbound checks and reverse response filters. Short-circuit a request at the edge and place Zuul in context.",
+            "transformation": "Deny the request. Which timer still sees the response with no upstream call?",
+            "visualization": "NetworkLab · exchange, ledger",
+            "preservedTechnicalDetails": [
+              "A surrounding filter sees completion even if an inner policy ends the chain early.",
+              "Trace the response through filters after a denied request."
+            ],
+            "redundancyRemoved": "The syllabus supplies the outline. The diagram, example, explanation and check are original.",
+            "verification": {
+              "content": "Mapped in docs/source-coverage/java-chapter-29.json",
+              "siteRender": "passed",
+              "behavior": "8 input and stage combinations tested. Desktop and mobile controls exercised in tests/distributed.spec.ts."
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        }
+      ],
+      "supplementalArticles": [
+        {
+          "kind": "intro",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-29/sections/intro.mdx",
+          "existingInventory": {
+            "heading": "",
+            "headings": [],
+            "words": 69,
+            "fencedBlocks": 0,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Finding and routing traffic",
+              "project context"
+            ],
+            "representationDecision": "Follow an instance from registration through lease expiry.",
+            "verification": {
+              "content": "docs/source-coverage/java-chapter-29.md",
+              "siteRender": "passed",
+              "behavior": "Initial chapter route and lesson render"
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "kind": "revision",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-29/revision.mdx",
+          "existingInventory": {
+            "heading": "29.1 Eureka registration and leases",
+            "headings": [
+              {
+                "level": 3,
+                "title": "29.1 Eureka registration and leases"
+              },
+              {
+                "level": 3,
+                "title": "29.2 Discovery caches"
+              },
+              {
+                "level": 3,
+                "title": "29.3 Balancing a pool"
+              },
+              {
+                "level": 3,
+                "title": "29.4 Gateway route predicates"
+              },
+              {
+                "level": 3,
+                "title": "29.5 Filter order and the return path"
+              },
+              {
+                "level": 3,
+                "title": "Further reading"
+              }
+            ],
+            "words": 386,
+            "fencedBlocks": 0,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Finding and routing traffic",
+              "applied recall"
+            ],
+            "representationDecision": "Link each prediction prompt back to the matching lesson and keep recall answers hidden until requested.",
+            "verification": {
+              "content": "docs/source-coverage/java-chapter-29.md",
+              "siteRender": "passed",
+              "behavior": "Final recall link returns to the matching lab"
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "kind": "practice",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-29/practice.mdx",
+          "existingInventory": {
+            "heading": "Audit a route migration",
+            "headings": [
+              {
+                "level": 3,
+                "title": "Audit a route migration"
+              }
+            ],
+            "words": 116,
+            "fencedBlocks": 0,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Finding and routing traffic",
+              "practice"
+            ],
+            "representationDecision": "Trace /api/courses/1 through a proposed gateway route. The local project has no gateway.",
+            "verification": {
+              "content": "docs/source-coverage/java-chapter-29.md",
+              "siteRender": "passed",
+              "behavior": "Course Network exercise, interviews and quiz loaded"
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        }
+      ]
+    },
+    {
+      "id": "java-systems-30",
+      "number": 30,
+      "title": "Configuration and Resilience",
+      "route": "/library/java/microservices-and-distributed-systems/configuration-and-resilience",
+      "milestone": "E",
+      "sourceCoverage": "docs/source-coverage/java-chapter-30.md",
+      "visualInventory": "docs/source-coverage/java-chapter-30.md",
+      "sectionCount": 6,
+      "status": "reviewed",
+      "sections": [
+        {
+          "id": "java-systems-30:30-1",
+          "number": "30.1",
+          "title": "Config Server resolution",
+          "anchor": "section-30-1",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-30/sections/30-1.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "cwd syllabus(1).pdf",
+              "pages": [
+                4,
+                4
+              ]
+            },
+            {
+              "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+              "pages": [
+                16,
+                16
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "",
+            "headings": [],
+            "words": 206,
+            "fencedBlocks": 1,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "NetworkLab",
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Config Server resolution",
+              "Which timeout will this process use?"
+            ],
+            "representationDecision": "Switch profile and repository label. Show the winning property and effect of a fetch failure.",
+            "transformation": "Compare prod on main and v1, then make the configuration server unavailable.",
+            "visualization": "NetworkLab · path, ledger",
+            "preservedTechnicalDetails": [
+              "Application, profile and label answer different questions about which configuration to load.",
+              "Resolve one property from an application, profile and revision."
+            ],
+            "redundancyRemoved": "The syllabus supplies the outline. The diagram, example, explanation and check are original.",
+            "verification": {
+              "content": "Mapped in docs/source-coverage/java-chapter-30.json",
+              "siteRender": "passed",
+              "behavior": "12 input and stage combinations tested. Desktop and mobile controls exercised in tests/distributed.spec.ts."
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "id": "java-systems-30:30-2",
+          "number": "30.2",
+          "title": "Rolling out a property change",
+          "anchor": "section-30-2",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-30/sections/30-2.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "cwd syllabus(1).pdf",
+              "pages": [
+                4,
+                4
+              ]
+            },
+            {
+              "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+              "pages": [
+                16,
+                16
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "Replica A after replacement",
+            "headings": [
+              {
+                "level": 1,
+                "title": "Replica A after replacement"
+              },
+              {
+                "level": 1,
+                "title": "Previous revision used 600ms"
+              }
+            ],
+            "words": 198,
+            "fencedBlocks": 1,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "NetworkLab",
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Rolling out a property change",
+              "Does a commit update every replica?"
+            ],
+            "representationDecision": "Move replicas between two config revisions and observe a mixed fleet before convergence.",
+            "transformation": "Replace only A. Route a 500 ms call to both instances and compare results.",
+            "visualization": "NetworkLab · scale, queue",
+            "preservedTechnicalDetails": [
+              "Configuration rollout can temporarily produce different behavior from identical code.",
+              "Diagnose inconsistent behavior during a rolling restart."
+            ],
+            "redundancyRemoved": "The syllabus supplies the outline. The diagram, example, explanation and check are original.",
+            "verification": {
+              "content": "Mapped in docs/source-coverage/java-chapter-30.json",
+              "siteRender": "passed",
+              "behavior": "9 input and stage combinations tested. Desktop and mobile controls exercised in tests/distributed.spec.ts."
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "id": "java-systems-30:30-3",
+          "number": "30.3",
+          "title": "Circuit breaker states",
+          "anchor": "section-30-3",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-30/sections/30-3.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "cwd syllabus(1).pdf",
+              "pages": [
+                4,
+                4
+              ]
+            },
+            {
+              "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+              "pages": [
+                16,
+                16
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "",
+            "headings": [],
+            "words": 179,
+            "fencedBlocks": 1,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "NetworkLab",
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Circuit breaker states",
+              "When does the breaker permit another call?"
+            ],
+            "representationDecision": "Walk through minimum calls, sliding-window failures, open wait and a permitted recovery probe.",
+            "transformation": "Fail the recovery probe. Follow the next ordinary call back to the open switch.",
+            "visualization": "NetworkLab · queue, gauge, breaker",
+            "preservedTechnicalDetails": [
+              "A failure percentage is evaluated only after the configured minimum number of calls.",
+              "Predict when a circuit opens and how a probe can close it."
+            ],
+            "redundancyRemoved": "The syllabus supplies the outline. The diagram, example, explanation and check are original.",
+            "verification": {
+              "content": "Mapped in docs/source-coverage/java-chapter-30.json",
+              "siteRender": "passed",
+              "behavior": "12 input and stage combinations tested. Desktop and mobile controls exercised in tests/distributed.spec.ts."
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "id": "java-systems-30:30-4",
+          "number": "30.4",
+          "title": "Retries and backoff",
+          "anchor": "section-30-4",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-30/sections/30-4.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "cwd syllabus(1).pdf",
+              "pages": [
+                4,
+                4
+              ]
+            },
+            {
+              "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+              "pages": [
+                16,
+                16
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "",
+            "headings": [],
+            "words": 196,
+            "fencedBlocks": 1,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "NetworkLab",
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Retries and backoff",
+              "Should another attempt fit the budget?"
+            ],
+            "representationDecision": "Change the attempt cap and transient outage. Separate spent time from backoff and stop on permanent failure.",
+            "transformation": "Keep the dependency down. Can a third 100 ms call plus backoff finish by 400 ms?",
+            "visualization": "NetworkLab · scale, ledger",
+            "preservedTechnicalDetails": [
+              "A retry budget must include time already spent and all future waits.",
+              "Fit a retry and its delay into a fixed deadline."
+            ],
+            "redundancyRemoved": "The syllabus supplies the outline. The diagram, example, explanation and check are original.",
+            "verification": {
+              "content": "Mapped in docs/source-coverage/java-chapter-30.json",
+              "siteRender": "passed",
+              "behavior": "12 input and stage combinations tested. Desktop and mobile controls exercised in tests/distributed.spec.ts."
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "id": "java-systems-30:30-5",
+          "number": "30.5",
+          "title": "Rate limits",
+          "anchor": "section-30-5",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-30/sections/30-5.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "cwd syllabus(1).pdf",
+              "pages": [
+                4,
+                4
+              ]
+            },
+            {
+              "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+              "pages": [
+                16,
+                16
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "",
+            "headings": [],
+            "words": 181,
+            "fencedBlocks": 1,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "NetworkLab",
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Rate limits",
+              "Which arrivals get a permit?"
+            ],
+            "representationDecision": "Slide arrival count across a refill boundary. Count admissions and rejections.",
+            "transformation": "Send eight requests before the refill and two after. Count the rejections in each window.",
+            "visualization": "NetworkLab · queue, gauge",
+            "preservedTechnicalDetails": [
+              "A fixed period grants a finite number of starts. Zero wait rejects excess arrivals.",
+              "Count accepted requests on either side of a refill."
+            ],
+            "redundancyRemoved": "The syllabus supplies the outline. The diagram, example, explanation and check are original.",
+            "verification": {
+              "content": "Mapped in docs/source-coverage/java-chapter-30.json",
+              "siteRender": "passed",
+              "behavior": "24 input and stage combinations tested. Desktop and mobile controls exercised in tests/distributed.spec.ts."
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "id": "java-systems-30:30-6",
+          "number": "30.6",
+          "title": "Bulkheads and isolation",
+          "anchor": "section-30-6",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-30/sections/30-6.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "cwd syllabus(1).pdf",
+              "pages": [
+                4,
+                4
+              ]
+            },
+            {
+              "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+              "pages": [
+                16,
+                16
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "",
+            "headings": [],
+            "words": 191,
+            "fencedBlocks": 1,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "NetworkLab",
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Bulkheads and isolation",
+              "Can enrollment still obtain a thread?"
+            ],
+            "representationDecision": "Compete for shared or reserved slots. Identify stranded capacity and protect enrollment.",
+            "transformation": "Reserve one slot. Which read loses capacity, and which write now succeeds?",
+            "visualization": "NetworkLab · queue, ledger",
+            "preservedTechnicalDetails": [
+              "Concurrency caps protect scarce shared resources even when requests take longer than usual.",
+              "Reserve capacity for a write while slow reads occupy the pool."
+            ],
+            "redundancyRemoved": "The syllabus supplies the outline. The diagram, example, explanation and check are original.",
+            "verification": {
+              "content": "Mapped in docs/source-coverage/java-chapter-30.json",
+              "siteRender": "passed",
+              "behavior": "6 input and stage combinations tested. Desktop and mobile controls exercised in tests/distributed.spec.ts."
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        }
+      ],
+      "supplementalArticles": [
+        {
+          "kind": "intro",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-30/sections/intro.mdx",
+          "existingInventory": {
+            "heading": "",
+            "headings": [],
+            "words": 66,
+            "fencedBlocks": 0,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Configuration and failure control",
+              "project context"
+            ],
+            "representationDecision": "Resolve one property from an application, profile and revision.",
+            "verification": {
+              "content": "docs/source-coverage/java-chapter-30.md",
+              "siteRender": "passed",
+              "behavior": "Initial chapter route and lesson render"
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "kind": "revision",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-30/revision.mdx",
+          "existingInventory": {
+            "heading": "30.1 Config Server resolution",
+            "headings": [
+              {
+                "level": 3,
+                "title": "30.1 Config Server resolution"
+              },
+              {
+                "level": 3,
+                "title": "30.2 Rolling out a property change"
+              },
+              {
+                "level": 3,
+                "title": "30.3 Circuit breaker states"
+              },
+              {
+                "level": 3,
+                "title": "30.4 Retries and backoff"
+              },
+              {
+                "level": 3,
+                "title": "30.5 Rate limits"
+              },
+              {
+                "level": 3,
+                "title": "30.6 Bulkheads and isolation"
+              },
+              {
+                "level": 3,
+                "title": "Further reading"
+              }
+            ],
+            "words": 481,
+            "fencedBlocks": 0,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Configuration and failure control",
+              "applied recall"
+            ],
+            "representationDecision": "Link each prediction prompt back to the matching lesson and keep recall answers hidden until requested.",
+            "verification": {
+              "content": "docs/source-coverage/java-chapter-30.md",
+              "siteRender": "passed",
+              "behavior": "Final recall link returns to the matching lab"
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "kind": "practice",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-30/practice.mdx",
+          "existingInventory": {
+            "heading": "Measure a smaller timeout",
+            "headings": [
+              {
+                "level": 3,
+                "title": "Measure a smaller timeout"
+              }
+            ],
+            "words": 134,
+            "fencedBlocks": 0,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Configuration and failure control",
+              "practice"
+            ],
+            "representationDecision": "Use a delayed loopback response to compare 400 ms and 1500 ms.",
+            "verification": {
+              "content": "docs/source-coverage/java-chapter-30.md",
+              "siteRender": "passed",
+              "behavior": "Course Network exercise, interviews and quiz loaded"
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        }
+      ]
+    },
+    {
+      "id": "java-systems-31",
+      "number": 31,
+      "title": "Monitoring and Distributed Tracing",
+      "route": "/library/java/microservices-and-distributed-systems/monitoring-and-distributed-tracing",
+      "milestone": "E",
+      "sourceCoverage": "docs/source-coverage/java-chapter-31.md",
+      "visualInventory": "docs/source-coverage/java-chapter-31.md",
+      "sectionCount": 5,
+      "status": "reviewed",
+      "sections": [
+        {
+          "id": "java-systems-31:31-1",
+          "number": "31.1",
+          "title": "Actuator probes",
+          "anchor": "section-31-1",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-31/sections/31-1.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "cwd syllabus(1).pdf",
+              "pages": [
+                4,
+                4
+              ]
+            },
+            {
+              "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+              "pages": [
+                16,
+                16
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "",
+            "headings": [],
+            "words": 187,
+            "fencedBlocks": 1,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "NetworkLab",
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Actuator probes",
+              "Should this container be restarted?"
+            ],
+            "representationDecision": "Take the catalog down. Compare a mandatory dependency with an optional one and inspect readiness and liveness.",
+            "transformation": "Make Catalog optional. Is a failing dependency sufficient reason to restart Enrollment?",
+            "visualization": "NetworkLab · path, ledger",
+            "preservedTechnicalDetails": [
+              "Readiness governs traffic eligibility while liveness diagnoses process recovery.",
+              "Choose between restarting a process and removing it from traffic."
+            ],
+            "redundancyRemoved": "The syllabus supplies the outline. The diagram, example, explanation and check are original.",
+            "verification": {
+              "content": "Mapped in docs/source-coverage/java-chapter-31.json",
+              "siteRender": "passed",
+              "behavior": "9 input and stage combinations tested. Desktop and mobile controls exercised in tests/distributed.spec.ts."
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "id": "java-systems-31:31-2",
+          "number": "31.2",
+          "title": "Micrometer and latency",
+          "anchor": "section-31-2",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-31/sections/31-2.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "cwd syllabus(1).pdf",
+              "pages": [
+                4,
+                4
+              ]
+            },
+            {
+              "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+              "pages": [
+                16,
+                16
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "",
+            "headings": [],
+            "words": 186,
+            "fencedBlocks": 1,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "NetworkLab",
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Micrometer and latency",
+              "Can a mean hide a slow request?"
+            ],
+            "representationDecision": "Adjust one slow observation. Recompute total, mean, max and percentile from samples.",
+            "transformation": "Increase only the fifth sample to 1,000 ms. Compare the mean with the nearest-rank p95.",
+            "visualization": "NetworkLab · scale, ledger",
+            "preservedTechnicalDetails": [
+              "Count and total yield the mean. A few large samples can dominate the tail.",
+              "Compare the mean and the tail of a small latency sample."
+            ],
+            "redundancyRemoved": "The syllabus supplies the outline. The diagram, example, explanation and check are original.",
+            "verification": {
+              "content": "Mapped in docs/source-coverage/java-chapter-31.json",
+              "siteRender": "passed",
+              "behavior": "60 input and stage combinations tested. Desktop and mobile controls exercised in tests/distributed.spec.ts."
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "id": "java-systems-31:31-3",
+          "number": "31.3",
+          "title": "Correlating logs",
+          "anchor": "section-31-3",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-31/sections/31-3.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "cwd syllabus(1).pdf",
+              "pages": [
+                4,
+                4
+              ]
+            },
+            {
+              "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+              "pages": [
+                16,
+                16
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "",
+            "headings": [],
+            "words": 183,
+            "fencedBlocks": 1,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "NetworkLab",
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Correlating logs",
+              "Can you find the catalog error for request A?"
+            ],
+            "representationDecision": "Interleave two requests. Follow a correlation ID across process logs with and without propagation.",
+            "transformation": "Drop the ID, then filter on A. Find the missing error under its new ID.",
+            "visualization": "NetworkLab · path, ledger",
+            "preservedTechnicalDetails": [
+              "A stable identifier connects related log events even when other requests interleave.",
+              "Find where a missing ID breaks a request’s log history."
+            ],
+            "redundancyRemoved": "The syllabus supplies the outline. The diagram, example, explanation and check are original.",
+            "verification": {
+              "content": "Mapped in docs/source-coverage/java-chapter-31.json",
+              "siteRender": "passed",
+              "behavior": "6 input and stage combinations tested. Desktop and mobile controls exercised in tests/distributed.spec.ts."
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "id": "java-systems-31:31-4",
+          "number": "31.4",
+          "title": "Distributed trace waterfall",
+          "anchor": "section-31-4",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-31/sections/31-4.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "cwd syllabus(1).pdf",
+              "pages": [
+                4,
+                4
+              ]
+            },
+            {
+              "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+              "pages": [
+                16,
+                16
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "",
+            "headings": [],
+            "words": 188,
+            "fencedBlocks": 1,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "NetworkLab",
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Distributed trace waterfall",
+              "Which child controls the response time?"
+            ],
+            "representationDecision": "Move a slow child span. Compute the critical path for parallel and sequential branches.",
+            "transformation": "Use a 90 ms catalog and a 120 ms policy. Which optimization now reduces response time?",
+            "visualization": "NetworkLab · scale, ledger",
+            "preservedTechnicalDetails": [
+              "The critical path includes non-overlapped overhead and the longest required parallel branch.",
+              "Locate the operation that determines the end-to-end duration."
+            ],
+            "redundancyRemoved": "The syllabus supplies the outline. The diagram, example, explanation and check are original.",
+            "verification": {
+              "content": "Mapped in docs/source-coverage/java-chapter-31.json",
+              "siteRender": "passed",
+              "behavior": "30 input and stage combinations tested. Desktop and mobile controls exercised in tests/distributed.spec.ts."
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "id": "java-systems-31:31-5",
+          "number": "31.5",
+          "title": "Sampling and export",
+          "anchor": "section-31-5",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-31/sections/31-5.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "cwd syllabus(1).pdf",
+              "pages": [
+                4,
+                4
+              ]
+            },
+            {
+              "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+              "pages": [
+                16,
+                16
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "Isolated local observation exercise with a compatible tracing bridge and exporter",
+            "headings": [
+              {
+                "level": 1,
+                "title": "Isolated local observation exercise with a compatible tracing bridge and exporter"
+              }
+            ],
+            "words": 198,
+            "fencedBlocks": 1,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "NetworkLab",
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Sampling and export",
+              "Why did a successful request leave no trace?"
+            ],
+            "representationDecision": "Vary the sample decision and exporter status. Follow spans through OpenTelemetry to Zipkin or Jaeger.",
+            "transformation": "Compare a sampling decision with a failed exporter. Are any spans recorded in each case?",
+            "visualization": "NetworkLab · path, ledger",
+            "preservedTechnicalDetails": [
+              "A recorded span still needs a functioning export pipeline before it becomes searchable.",
+              "Find out why an otherwise successful request has no trace."
+            ],
+            "redundancyRemoved": "The syllabus supplies the outline. The diagram, example, explanation and check are original.",
+            "verification": {
+              "content": "Mapped in docs/source-coverage/java-chapter-31.json",
+              "siteRender": "passed",
+              "behavior": "9 input and stage combinations tested. Desktop and mobile controls exercised in tests/distributed.spec.ts."
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        }
+      ],
+      "supplementalArticles": [
+        {
+          "kind": "intro",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-31/sections/intro.mdx",
+          "existingInventory": {
+            "heading": "",
+            "headings": [],
+            "words": 70,
+            "fencedBlocks": 0,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Operational evidence",
+              "project context"
+            ],
+            "representationDecision": "Choose between restarting a process and removing it from traffic.",
+            "verification": {
+              "content": "docs/source-coverage/java-chapter-31.md",
+              "siteRender": "passed",
+              "behavior": "Initial chapter route and lesson render"
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "kind": "revision",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-31/revision.mdx",
+          "existingInventory": {
+            "heading": "31.1 Actuator probes",
+            "headings": [
+              {
+                "level": 3,
+                "title": "31.1 Actuator probes"
+              },
+              {
+                "level": 3,
+                "title": "31.2 Micrometer and latency"
+              },
+              {
+                "level": 3,
+                "title": "31.3 Correlating logs"
+              },
+              {
+                "level": 3,
+                "title": "31.4 Distributed trace waterfall"
+              },
+              {
+                "level": 3,
+                "title": "31.5 Sampling and export"
+              },
+              {
+                "level": 3,
+                "title": "Further reading"
+              }
+            ],
+            "words": 402,
+            "fencedBlocks": 0,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Operational evidence",
+              "applied recall"
+            ],
+            "representationDecision": "Link each prediction prompt back to the matching lesson and keep recall answers hidden until requested.",
+            "verification": {
+              "content": "docs/source-coverage/java-chapter-31.md",
+              "siteRender": "passed",
+              "behavior": "Final recall link returns to the matching lab"
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "kind": "practice",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-31/practice.mdx",
+          "existingInventory": {
+            "heading": "Diagnose a catalog outage",
+            "headings": [
+              {
+                "level": 3,
+                "title": "Diagnose a catalog outage"
+              }
+            ],
+            "words": 121,
+            "fencedBlocks": 0,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Operational evidence",
+              "practice"
+            ],
+            "representationDecision": "Compare readiness with a fresh POST and an existing receipt during an outage.",
+            "verification": {
+              "content": "docs/source-coverage/java-chapter-31.md",
+              "siteRender": "passed",
+              "behavior": "Course Network exercise, interviews and quiz loaded"
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        }
+      ]
+    },
+    {
+      "id": "java-systems-32",
+      "number": 32,
+      "title": "Event-Driven Architecture",
+      "route": "/library/java/microservices-and-distributed-systems/event-driven-architecture",
+      "milestone": "E",
+      "sourceCoverage": "docs/source-coverage/java-chapter-32.md",
+      "visualInventory": "docs/source-coverage/java-chapter-32.md",
+      "sectionCount": 7,
+      "status": "reviewed",
+      "sections": [
+        {
+          "id": "java-systems-32:32-1",
+          "number": "32.1",
+          "title": "Queue delivery and log replay",
+          "anchor": "section-32-1",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-32/sections/32-1.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "cwd syllabus(1).pdf",
+              "pages": [
+                4,
+                4
+              ]
+            },
+            {
+              "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+              "pages": [
+                16,
+                16
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "Try a second reader",
+            "headings": [
+              {
+                "level": 3,
+                "title": "Try a second reader"
+              }
+            ],
+            "words": 472,
+            "fencedBlocks": 3,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "NetworkLab",
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Queue delivery and log replay",
+              "Can a new reader replay a processed event?"
+            ],
+            "representationDecision": "Compare competing RabbitMQ workers with independent Kafka subscription positions.",
+            "transformation": "Add a reader after processing. Which history remains available to it?",
+            "visualization": "NetworkLab · queue, ledger",
+            "preservedTechnicalDetails": [
+              "Independent group positions allow different applications to read the same retained event history.",
+              "Predict what a late subscriber can read."
+            ],
+            "redundancyRemoved": "The syllabus supplies the outline. The diagram, example, explanation and check are original.",
+            "verification": {
+              "content": "Mapped in docs/source-coverage/java-chapter-32.json",
+              "siteRender": "passed",
+              "behavior": "6 input and stage combinations tested. Desktop and mobile controls exercised in tests/distributed.spec.ts."
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "id": "java-systems-32:32-2",
+          "number": "32.2",
+          "title": "Partitions and ordering",
+          "anchor": "section-32-2",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-32/sections/32-2.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "cwd syllabus(1).pdf",
+              "pages": [
+                4,
+                4
+              ]
+            },
+            {
+              "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+              "pages": [
+                16,
+                16
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "",
+            "headings": [],
+            "words": 229,
+            "fencedBlocks": 1,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "NetworkLab",
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Partitions and ordering",
+              "Which partition receives the next event?"
+            ],
+            "representationDecision": "Route keyed events to partitions. Check per-key order and observe a hot partition.",
+            "transformation": "Send all six events with one hot key. Locate the offset of the final record.",
+            "visualization": "NetworkLab · routes, queue",
+            "preservedTechnicalDetails": [
+              "Ordering is local to a partition. Key distribution controls which events share that order.",
+              "Track a keyed record to a partition and its local offset."
+            ],
+            "redundancyRemoved": "The syllabus supplies the outline. The diagram, example, explanation and check are original.",
+            "verification": {
+              "content": "Mapped in docs/source-coverage/java-chapter-32.json",
+              "siteRender": "passed",
+              "behavior": "9 input and stage combinations tested. Desktop and mobile controls exercised in tests/distributed.spec.ts."
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "id": "java-systems-32:32-3",
+          "number": "32.3",
+          "title": "Offsets and consumer groups",
+          "anchor": "section-32-3",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-32/sections/32-3.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "cwd syllabus(1).pdf",
+              "pages": [
+                4,
+                4
+              ]
+            },
+            {
+              "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+              "pages": [
+                16,
+                16
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "",
+            "headings": [],
+            "words": 264,
+            "fencedBlocks": 1,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "NetworkLab",
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Offsets and consumer groups",
+              "When does an extra consumer become idle?"
+            ],
+            "representationDecision": "Assign three partitions to a changing group and inspect lag and idle consumers.",
+            "transformation": "Assign five consumers to three partitions. Compare lag just before and after commit.",
+            "visualization": "NetworkLab · queue, ledger",
+            "preservedTechnicalDetails": [
+              "The committed position identifies the next record to read after recovery.",
+              "Assign partitions to consumers and calculate committed lag."
+            ],
+            "redundancyRemoved": "The syllabus supplies the outline. The diagram, example, explanation and check are original.",
+            "verification": {
+              "content": "Mapped in docs/source-coverage/java-chapter-32.json",
+              "siteRender": "passed",
+              "behavior": "15 input and stage combinations tested. Desktop and mobile controls exercised in tests/distributed.spec.ts."
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "id": "java-systems-32:32-4",
+          "number": "32.4",
+          "title": "Publisher confirms and consumer acknowledgements",
+          "anchor": "section-32-4",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-32/sections/32-4.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "cwd syllabus(1).pdf",
+              "pages": [
+                4,
+                4
+              ]
+            },
+            {
+              "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+              "pages": [
+                16,
+                16
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "",
+            "headings": [],
+            "words": 192,
+            "fencedBlocks": 1,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "NetworkLab",
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Publisher confirms and consumer acknowledgements",
+              "What survives a consumer crash?"
+            ],
+            "representationDecision": "Crash a worker on either side of its write and acknowledgement. Identify loss and redelivery.",
+            "transformation": "Crash after the database commit. Does a redelivery produce a second effect?",
+            "visualization": "NetworkLab · path, ledger",
+            "preservedTechnicalDetails": [
+              "A late acknowledgement permits recovery. Deduplication protects against repeated effects.",
+              "Choose when to acknowledge a delivery so a crash can be recovered."
+            ],
+            "redundancyRemoved": "The syllabus supplies the outline. The diagram, example, explanation and check are original.",
+            "verification": {
+              "content": "Mapped in docs/source-coverage/java-chapter-32.json",
+              "siteRender": "passed",
+              "behavior": "9 input and stage combinations tested. Desktop and mobile controls exercised in tests/distributed.spec.ts."
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "id": "java-systems-32:32-5",
+          "number": "32.5",
+          "title": "Bounded retries and dead letters",
+          "anchor": "section-32-5",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-32/sections/32-5.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "cwd syllabus(1).pdf",
+              "pages": [
+                4,
+                4
+              ]
+            },
+            {
+              "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+              "pages": [
+                16,
+                16
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "",
+            "headings": [],
+            "words": 210,
+            "fencedBlocks": 1,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "NetworkLab",
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Bounded retries and dead letters",
+              "When should a failing delivery be parked?"
+            ],
+            "representationDecision": "Break processing, exhaust attempts or recover. Trace the parked message into a controlled replay.",
+            "transformation": "Park the bad payload, repair the cause and replay. Count successful effects.",
+            "visualization": "NetworkLab · queue, ledger",
+            "preservedTechnicalDetails": [
+              "A bounded retry and dead-letter process needs an explicit recovery owner and stable event identity.",
+              "Bound retries and decide when a parked message can be replayed."
+            ],
+            "redundancyRemoved": "The syllabus supplies the outline. The diagram, example, explanation and check are original.",
+            "verification": {
+              "content": "Mapped in docs/source-coverage/java-chapter-32.json",
+              "siteRender": "passed",
+              "behavior": "12 input and stage combinations tested. Desktop and mobile controls exercised in tests/distributed.spec.ts."
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "id": "java-systems-32:32-6",
+          "number": "32.6",
+          "title": "Saga compensation",
+          "anchor": "section-32-6",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-32/sections/32-6.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "cwd syllabus(1).pdf",
+              "pages": [
+                4,
+                4
+              ]
+            },
+            {
+              "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+              "pages": [
+                16,
+                16
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "",
+            "headings": [],
+            "words": 188,
+            "fencedBlocks": 1,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "NetworkLab",
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Saga compensation",
+              "Who returns a seat after payment fails?"
+            ],
+            "representationDecision": "Fail a step in a seat reservation. Follow durable business actions and pending compensation.",
+            "transformation": "Delay the release after a decline. At which stage is the seat actually free?",
+            "visualization": "NetworkLab · gauge, ledger",
+            "preservedTechnicalDetails": [
+              "A saga tracks unresolved compensation until the compensating action is known to have completed.",
+              "Recover a held seat when a separate payment fails."
+            ],
+            "redundancyRemoved": "The syllabus supplies the outline. The diagram, example, explanation and check are original.",
+            "verification": {
+              "content": "Mapped in docs/source-coverage/java-chapter-32.json",
+              "siteRender": "passed",
+              "behavior": "12 input and stage combinations tested. Desktop and mobile controls exercised in tests/distributed.spec.ts."
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "id": "java-systems-32:32-7",
+          "number": "32.7",
+          "title": "Transactional outbox",
+          "anchor": "section-32-7",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-32/sections/32-7.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "cwd syllabus(1).pdf",
+              "pages": [
+                4,
+                4
+              ]
+            },
+            {
+              "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+              "pages": [
+                16,
+                16
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "",
+            "headings": [],
+            "words": 212,
+            "fencedBlocks": 1,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "NetworkLab",
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Transactional outbox",
+              "Can the database and broker disagree?"
+            ],
+            "representationDecision": "Crash between database commit, publish and marking a row sent. Contrast dual writes with a deduplicated relay.",
+            "transformation": "Lose the confirmation after publishing. Compare delivery count and consumer effects.",
+            "visualization": "NetworkLab · path, ledger",
+            "preservedTechnicalDetails": [
+              "Recording the intended event atomically closes one failure window. Relay delivery can still repeat.",
+              "Close the gap between committing a booking and publishing its event."
+            ],
+            "redundancyRemoved": "The syllabus supplies the outline. The diagram, example, explanation and check are original.",
+            "verification": {
+              "content": "Mapped in docs/source-coverage/java-chapter-32.json",
+              "siteRender": "passed",
+              "behavior": "12 input and stage combinations tested. Desktop and mobile controls exercised in tests/distributed.spec.ts."
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        }
+      ],
+      "supplementalArticles": [
+        {
+          "kind": "intro",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-32/sections/intro.mdx",
+          "existingInventory": {
+            "heading": "",
+            "headings": [],
+            "words": 74,
+            "fencedBlocks": 0,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Events and consistency",
+              "project context"
+            ],
+            "representationDecision": "Predict what a late subscriber can read.",
+            "verification": {
+              "content": "docs/source-coverage/java-chapter-32.md",
+              "siteRender": "passed",
+              "behavior": "Initial chapter route and lesson render"
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "kind": "revision",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-32/revision.mdx",
+          "existingInventory": {
+            "heading": "32.1 Queue delivery and log replay",
+            "headings": [
+              {
+                "level": 3,
+                "title": "32.1 Queue delivery and log replay"
+              },
+              {
+                "level": 3,
+                "title": "32.2 Partitions and ordering"
+              },
+              {
+                "level": 3,
+                "title": "32.3 Offsets and consumer groups"
+              },
+              {
+                "level": 3,
+                "title": "32.4 Publisher confirms and consumer acknowledgements"
+              },
+              {
+                "level": 3,
+                "title": "32.5 Bounded retries and dead letters"
+              },
+              {
+                "level": 3,
+                "title": "32.6 Saga compensation"
+              },
+              {
+                "level": 3,
+                "title": "32.7 Transactional outbox"
+              },
+              {
+                "level": 3,
+                "title": "Further reading"
+              }
+            ],
+            "words": 547,
+            "fencedBlocks": 0,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Events and consistency",
+              "applied recall"
+            ],
+            "representationDecision": "Link each prediction prompt back to the matching lesson and keep recall answers hidden until requested.",
+            "verification": {
+              "content": "docs/source-coverage/java-chapter-32.md",
+              "siteRender": "passed",
+              "behavior": "Final recall link returns to the matching lab"
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "kind": "practice",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-32/practice.mdx",
+          "existingInventory": {
+            "heading": "Inspect the outbox transaction",
+            "headings": [
+              {
+                "level": 3,
+                "title": "Inspect the outbox transaction"
+              }
+            ],
+            "words": 125,
+            "fencedBlocks": 0,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Events and consistency",
+              "practice"
+            ],
+            "representationDecision": "Force an outbox insert failure in H2 and verify the seat and booking roll back.",
+            "verification": {
+              "content": "docs/source-coverage/java-chapter-32.md",
+              "siteRender": "passed",
+              "behavior": "Course Network exercise, interviews and quiz loaded"
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        }
+      ]
+    },
+    {
+      "id": "java-systems-33",
+      "number": 33,
+      "title": "Microservices Security",
+      "route": "/library/java/microservices-and-distributed-systems/microservices-security",
+      "milestone": "E",
+      "sourceCoverage": "docs/source-coverage/java-chapter-33.md",
+      "visualInventory": "docs/source-coverage/java-chapter-33.md",
+      "sectionCount": 5,
+      "status": "reviewed",
+      "sections": [
+        {
+          "id": "java-systems-33:33-1",
+          "number": "33.1",
+          "title": "Keycloak and delegated access",
+          "anchor": "section-33-1",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-33/sections/33-1.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "cwd syllabus(1).pdf",
+              "pages": [
+                3,
+                4
+              ]
+            },
+            {
+              "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+              "pages": [
+                16,
+                16
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "",
+            "headings": [],
+            "words": 208,
+            "fencedBlocks": 1,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "NetworkLab",
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Keycloak and delegated access",
+              "Which token belongs at the enrollment API?"
+            ],
+            "representationDecision": "Follow authorization code with PKCE through the browser, provider and client. Separate identity and API tokens.",
+            "transformation": "Change the verifier, then try an ID token. Which failure reaches the API?",
+            "visualization": "NetworkLab · exchange, ledger",
+            "preservedTechnicalDetails": [
+              "An ID token describes a sign-in to the client. An API accepts an appropriate access token.",
+              "Follow the authorization code and choose the token for the API."
+            ],
+            "redundancyRemoved": "The syllabus supplies the outline. The diagram, example, explanation and check are original.",
+            "verification": {
+              "content": "Mapped in docs/source-coverage/java-chapter-33.json",
+              "siteRender": "passed",
+              "behavior": "12 input and stage combinations tested. Desktop and mobile controls exercised in tests/distributed.spec.ts."
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "id": "java-systems-33:33-2",
+          "number": "33.2",
+          "title": "JWT acceptance rules",
+          "anchor": "section-33-2",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-33/sections/33-2.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "cwd syllabus(1).pdf",
+              "pages": [
+                4,
+                4
+              ]
+            },
+            {
+              "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+              "pages": [
+                16,
+                16
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "",
+            "headings": [],
+            "words": 200,
+            "fencedBlocks": 1,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "NetworkLab",
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "JWT acceptance rules",
+              "Which trust check stops this access token?"
+            ],
+            "representationDecision": "Change a token claim. Inspect trust, time, issuer and audience gates independently.",
+            "transformation": "Use the wrong audience. Which three checks can pass before rejection?",
+            "visualization": "NetworkLab · queue, ledger",
+            "preservedTechnicalDetails": [
+              "A trusted signature is only one condition. Validate issuer, validity and intended audience before accepting claims.",
+              "Check a token’s issuer, intended recipient and validity."
+            ],
+            "redundancyRemoved": "The syllabus supplies the outline. The diagram, example, explanation and check are original.",
+            "verification": {
+              "content": "Mapped in docs/source-coverage/java-chapter-33.json",
+              "siteRender": "passed",
+              "behavior": "20 input and stage combinations tested. Desktop and mobile controls exercised in tests/distributed.spec.ts."
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "id": "java-systems-33:33-3",
+          "number": "33.3",
+          "title": "Gateway and resource server",
+          "anchor": "section-33-3",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-33/sections/33-3.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "cwd syllabus(1).pdf",
+              "pages": [
+                4,
+                4
+              ]
+            },
+            {
+              "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+              "pages": [
+                16,
+                16
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "",
+            "headings": [],
+            "words": 203,
+            "fencedBlocks": 1,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "NetworkLab",
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Gateway and resource server",
+              "May this caller read booking 7?"
+            ],
+            "representationDecision": "Choose the requested resource, scope and owner. Check for a 401, 403 or successful read.",
+            "transformation": "Try a different owner with the correct scope. Which service has enough information to refuse?",
+            "visualization": "NetworkLab · path, ledger",
+            "preservedTechnicalDetails": [
+              "A scope grants a class of operations. Authorization must still hold for the target object.",
+              "Separate authentication, permission and resource ownership."
+            ],
+            "redundancyRemoved": "The syllabus supplies the outline. The diagram, example, explanation and check are original.",
+            "verification": {
+              "content": "Mapped in docs/source-coverage/java-chapter-33.json",
+              "siteRender": "passed",
+              "behavior": "16 input and stage combinations tested. Desktop and mobile controls exercised in tests/distributed.spec.ts."
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "id": "java-systems-33:33-4",
+          "number": "33.4",
+          "title": "Client credentials",
+          "anchor": "section-33-4",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-33/sections/33-4.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "cwd syllabus(1).pdf",
+              "pages": [
+                4,
+                4
+              ]
+            },
+            {
+              "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+              "pages": [
+                16,
+                16
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "",
+            "headings": [],
+            "words": 237,
+            "fencedBlocks": 1,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "NetworkLab",
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Client credentials",
+              "Whose authority does a background job carry?"
+            ],
+            "representationDecision": "Compare a scheduled worker with a delegated caller. Choose the intended API and machine scope.",
+            "transformation": "Give the service account a read-only scope. Does the identity change when the write fails?",
+            "visualization": "NetworkLab · path, ledger",
+            "preservedTechnicalDetails": [
+              "A service principal acts under its own grants. It cannot invent user delegation.",
+              "Choose an identity for a background task."
+            ],
+            "redundancyRemoved": "The syllabus supplies the outline. The diagram, example, explanation and check are original.",
+            "verification": {
+              "content": "Mapped in docs/source-coverage/java-chapter-33.json",
+              "siteRender": "passed",
+              "behavior": "9 input and stage combinations tested. Desktop and mobile controls exercised in tests/distributed.spec.ts."
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "id": "java-systems-33:33-5",
+          "number": "33.5",
+          "title": "Transport and service identity",
+          "anchor": "section-33-5",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-33/sections/33-5.mdx",
+          "sourcePages": [],
+          "sources": [
+            {
+              "file": "cwd syllabus(1).pdf",
+              "pages": [
+                4,
+                4
+              ]
+            },
+            {
+              "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+              "pages": [
+                16,
+                16
+              ]
+            }
+          ],
+          "existingInventory": {
+            "heading": "",
+            "headings": [],
+            "words": 202,
+            "fencedBlocks": 1,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "NetworkLab",
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Transport and service identity",
+              "Does a protected channel guarantee access?"
+            ],
+            "representationDecision": "Vary the peer certificate and caller policy. Separate encrypted transport, mutual identity and application access.",
+            "transformation": "Compare a missing client certificate with missing permission. Which failure can produce HTTP 403?",
+            "visualization": "NetworkLab · queue, ledger",
+            "preservedTechnicalDetails": [
+              "Transport trust and resource authorization are separate requirements. A failed handshake can precede HTTP.",
+              "Distinguish transport authentication from permission to read a course."
+            ],
+            "redundancyRemoved": "The syllabus supplies the outline. The diagram, example, explanation and check are original.",
+            "verification": {
+              "content": "Mapped in docs/source-coverage/java-chapter-33.json",
+              "siteRender": "passed",
+              "behavior": "12 input and stage combinations tested. Desktop and mobile controls exercised in tests/distributed.spec.ts."
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        }
+      ],
+      "supplementalArticles": [
+        {
+          "kind": "intro",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-33/sections/intro.mdx",
+          "existingInventory": {
+            "heading": "",
+            "headings": [],
+            "words": 68,
+            "fencedBlocks": 0,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Trust between services",
+              "project context"
+            ],
+            "representationDecision": "Follow the authorization code and choose the token for the API.",
+            "verification": {
+              "content": "docs/source-coverage/java-chapter-33.md",
+              "siteRender": "passed",
+              "behavior": "Initial chapter route and lesson render"
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "kind": "revision",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-33/revision.mdx",
+          "existingInventory": {
+            "heading": "33.1 Keycloak and delegated access",
+            "headings": [
+              {
+                "level": 3,
+                "title": "33.1 Keycloak and delegated access"
+              },
+              {
+                "level": 3,
+                "title": "33.2 JWT acceptance rules"
+              },
+              {
+                "level": 3,
+                "title": "33.3 Gateway and resource server"
+              },
+              {
+                "level": 3,
+                "title": "33.4 Client credentials"
+              },
+              {
+                "level": 3,
+                "title": "33.5 Transport and service identity"
+              },
+              {
+                "level": 3,
+                "title": "Further reading"
+              }
+            ],
+            "words": 409,
+            "fencedBlocks": 0,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Trust between services",
+              "applied recall"
+            ],
+            "representationDecision": "Link each prediction prompt back to the matching lesson and keep recall answers hidden until requested.",
+            "verification": {
+              "content": "docs/source-coverage/java-chapter-33.md",
+              "siteRender": "passed",
+              "behavior": "Final recall link returns to the matching lab"
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
+          }
+        },
+        {
+          "kind": "practice",
+          "article": "src/content/java/microservices-and-distributed-systems/chapter-33/practice.mdx",
+          "existingInventory": {
+            "heading": "Define the access matrix",
+            "headings": [
+              {
+                "level": 3,
+                "title": "Define the access matrix"
+              }
+            ],
+            "words": 119,
+            "fencedBlocks": 0,
+            "tableRows": 0,
+            "imageFigures": 0,
+            "components": [
+              "ReasoningCheck",
+              "ReasoningAnswer"
+            ],
+            "embeddedLabs": []
+          },
+          "review": {
+            "originalConcepts": [
+              "Trust between services",
+              "practice"
+            ],
+            "representationDecision": "Check the real catalog authentication challenge and design a scope and ownership matrix.",
+            "verification": {
+              "content": "docs/source-coverage/java-chapter-33.md",
+              "siteRender": "passed",
+              "behavior": "Course Network exercise, interviews and quiz loaded"
+            },
+            "status": "reviewed",
+            "record": "docs/implementation/visual-review-ch27-33.json"
           }
         }
       ]

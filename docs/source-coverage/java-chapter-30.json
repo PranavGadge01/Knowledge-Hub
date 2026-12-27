@@ -1,0 +1,316 @@
+{
+  "chapter": 30,
+  "id": "java-systems-30",
+  "route": "/library/java/microservices-and-distributed-systems/configuration-and-resilience",
+  "project": "course-network",
+  "origin": "Original teaching material developed from a syllabus outline and chapter plan. The PDF pages identify scope, not the source of the worked examples.",
+  "review": "Read the syllabus typo in the configuration heading as fault tolerance. Keep the original second Week 7 block for Chapter 31. Give the circuit a four-call minimum and separate retry caps from elapsed-time budgets.",
+  "exercise": "Use a delayed loopback response to compare 400 ms and 1500 ms.",
+  "modelSource": "src/components/distributed/chapter30.ts",
+  "topics": [
+    {
+      "number": "30.1",
+      "title": "Config Server resolution",
+      "sources": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            4,
+            4
+          ]
+        },
+        {
+          "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+          "pages": [
+            16,
+            16
+          ]
+        }
+      ],
+      "design": "Switch profile and repository label. Show the winning property and effect of a fetch failure.",
+      "reference": "https://docs.spring.io/spring-cloud-config/reference/server/environment-repository.html",
+      "outcome": "Application, profile and label answer different questions about which configuration to load.",
+      "check": "Which identifier selects the production environment here?",
+      "article": "src/content/java/microservices-and-distributed-systems/chapter-30/sections/30-1.mdx",
+      "goal": "Resolve one property from an application, profile and revision.",
+      "experiment": {
+        "number": "30.1",
+        "question": "Which timeout will this process use?",
+        "control": "Config request",
+        "rangeOrCases": [
+          "Dev · main",
+          "Prod · main",
+          "Prod · v1",
+          "Server down"
+        ],
+        "stages": [
+          "Local",
+          "Fetch",
+          "Resolve"
+        ],
+        "initialValue": 0,
+        "visualTypes": [
+          "path",
+          "ledger"
+        ],
+        "frameCount": 12,
+        "distinctFrames": 11
+      },
+      "revision": "Compare prod on main and v1, then make the configuration server unavailable.",
+      "anchor": "section-30-1"
+    },
+    {
+      "number": "30.2",
+      "title": "Rolling out a property change",
+      "sources": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            4,
+            4
+          ]
+        },
+        {
+          "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+          "pages": [
+            16,
+            16
+          ]
+        }
+      ],
+      "design": "Move replicas between two config revisions and observe a mixed fleet before convergence.",
+      "reference": "https://docs.spring.io/spring-cloud-config/reference/client.html",
+      "outcome": "Configuration rollout can temporarily produce different behavior from identical code.",
+      "check": "Why would only one replica time out?",
+      "article": "src/content/java/microservices-and-distributed-systems/chapter-30/sections/30-2.mdx",
+      "goal": "Diagnose inconsistent behavior during a rolling restart.",
+      "experiment": {
+        "number": "30.2",
+        "question": "Does a commit update every replica?",
+        "control": "Rollout",
+        "rangeOrCases": [
+          "Restart one",
+          "Restart both",
+          "Roll back"
+        ],
+        "stages": [
+          "Publish",
+          "Replace A",
+          "Reconcile"
+        ],
+        "initialValue": 0,
+        "visualTypes": [
+          "scale",
+          "queue"
+        ],
+        "frameCount": 9,
+        "distinctFrames": 3
+      },
+      "revision": "Replace only A. Route a 500 ms call to both instances and compare results.",
+      "anchor": "section-30-2"
+    },
+    {
+      "number": "30.3",
+      "title": "Circuit breaker states",
+      "sources": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            4,
+            4
+          ]
+        },
+        {
+          "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+          "pages": [
+            16,
+            16
+          ]
+        }
+      ],
+      "design": "Walk through minimum calls, sliding-window failures, open wait and a permitted recovery probe.",
+      "reference": "https://resilience4j.readme.io/docs/circuitbreaker",
+      "outcome": "A failure percentage is evaluated only after the configured minimum number of calls.",
+      "check": "Three of three calls failed with a configured minimum of four. What happens to the failure-rate rule?",
+      "article": "src/content/java/microservices-and-distributed-systems/chapter-30/sections/30-3.mdx",
+      "goal": "Predict when a circuit opens and how a probe can close it.",
+      "experiment": {
+        "number": "30.3",
+        "question": "When does the breaker permit another call?",
+        "control": "Recovery",
+        "rangeOrCases": [
+          "Probe succeeds",
+          "Probe fails",
+          "Below threshold"
+        ],
+        "stages": [
+          "Observe",
+          "Evaluate",
+          "After 10 s",
+          "Probe"
+        ],
+        "initialValue": 0,
+        "visualTypes": [
+          "queue",
+          "gauge",
+          "breaker"
+        ],
+        "frameCount": 12,
+        "distinctFrames": 6
+      },
+      "revision": "Fail the recovery probe. Follow the next ordinary call back to the open switch.",
+      "anchor": "section-30-3"
+    },
+    {
+      "number": "30.4",
+      "title": "Retries and backoff",
+      "sources": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            4,
+            4
+          ]
+        },
+        {
+          "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+          "pages": [
+            16,
+            16
+          ]
+        }
+      ],
+      "design": "Change the attempt cap and transient outage. Separate spent time from backoff and stop on permanent failure.",
+      "reference": "https://resilience4j.readme.io/docs/retry",
+      "outcome": "A retry budget must include time already spent and all future waits.",
+      "check": "Two 100 ms calls plus a 50 ms delay have elapsed. Can a 100 ms wait and 100 ms call fit a 400 ms deadline?",
+      "article": "src/content/java/microservices-and-distributed-systems/chapter-30/sections/30-4.mdx",
+      "goal": "Fit a retry and its delay into a fixed deadline.",
+      "experiment": {
+        "number": "30.4",
+        "question": "Should another attempt fit the budget?",
+        "control": "Failure",
+        "rangeOrCases": [
+          "503 then OK",
+          "Still down",
+          "Invalid input"
+        ],
+        "stages": [
+          "Attempt 1",
+          "Back off",
+          "Attempt 2",
+          "Budget"
+        ],
+        "initialValue": 0,
+        "visualTypes": [
+          "scale",
+          "ledger"
+        ],
+        "frameCount": 12,
+        "distinctFrames": 8
+      },
+      "revision": "Keep the dependency down. Can a third 100 ms call plus backoff finish by 400 ms?",
+      "anchor": "section-30-4"
+    },
+    {
+      "number": "30.5",
+      "title": "Rate limits",
+      "sources": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            4,
+            4
+          ]
+        },
+        {
+          "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+          "pages": [
+            16,
+            16
+          ]
+        }
+      ],
+      "design": "Slide arrival count across a refill boundary. Count admissions and rejections.",
+      "reference": "https://resilience4j.readme.io/docs/ratelimiter",
+      "outcome": "A fixed period grants a finite number of starts. Zero wait rejects excess arrivals.",
+      "check": "What happens to a fourth arrival before the next refill here?",
+      "article": "src/content/java/microservices-and-distributed-systems/chapter-30/sections/30-5.mdx",
+      "goal": "Count accepted requests on either side of a refill.",
+      "experiment": {
+        "number": "30.5",
+        "question": "Which arrivals get a permit?",
+        "control": "Requests in the first second",
+        "rangeOrCases": {
+          "min": 1,
+          "max": 8,
+          "step": 1,
+          "unit": ""
+        },
+        "stages": [
+          "Burst",
+          "Refill",
+          "Two more"
+        ],
+        "initialValue": 5,
+        "visualTypes": [
+          "queue",
+          "gauge"
+        ],
+        "frameCount": 24,
+        "distinctFrames": 24
+      },
+      "revision": "Send eight requests before the refill and two after. Count the rejections in each window.",
+      "anchor": "section-30-5"
+    },
+    {
+      "number": "30.6",
+      "title": "Bulkheads and isolation",
+      "sources": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            4,
+            4
+          ]
+        },
+        {
+          "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+          "pages": [
+            16,
+            16
+          ]
+        }
+      ],
+      "design": "Compete for shared or reserved slots. Identify stranded capacity and protect enrollment.",
+      "reference": "https://resilience4j.readme.io/docs/bulkhead",
+      "outcome": "Concurrency caps protect scarce shared resources even when requests take longer than usual.",
+      "check": "Which protection directly caps simultaneous calls?",
+      "article": "src/content/java/microservices-and-distributed-systems/chapter-30/sections/30-6.mdx",
+      "goal": "Reserve capacity for a write while slow reads occupy the pool.",
+      "experiment": {
+        "number": "30.6",
+        "question": "Can enrollment still obtain a thread?",
+        "control": "Four slots",
+        "rangeOrCases": [
+          "Shared",
+          "Reserve one"
+        ],
+        "stages": [
+          "Slow reads",
+          "New write",
+          "Release"
+        ],
+        "initialValue": 0,
+        "visualTypes": [
+          "queue",
+          "ledger"
+        ],
+        "frameCount": 6,
+        "distinctFrames": 6
+      },
+      "revision": "Reserve one slot. Which read loses capacity, and which write now succeeds?",
+      "anchor": "section-30-6"
+    }
+  ]
+}

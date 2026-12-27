@@ -1,0 +1,31 @@
+import { NetworkLab } from '../../../../../components/distributed/NetworkLab'
+import { chapter32 } from '../../../../../components/distributed/chapter32'
+
+<NetworkLab experiment={chapter32[2]} />
+
+Within a standard Kafka consumer group a partition is assigned to one active member at a time. More members than partitions leave some idle. Different groups receive their own assignments and maintain their own offsets.
+
+Each partition contains offsets zero through three. Its end position is four. Here the poll returns offset zero from each assigned partition, moving the consumer’s position to one before the application finishes its work. The committed position stays at zero. After processing succeeds, committing one tells the next owner to resume from offset one.
+
+Stop at **Process**. A crash here sends the next owner back to zero, even though the first effect already happened. Now choose **Commit**. The three partitions each have three remaining records, so the total committed lag falls from twelve to nine.
+
+```java
+var tp = new TopicPartition("seat-events", record.partition());
+consumer.commitSync(Map.of(tp, new OffsetAndMetadata(record.offset() + 1)));
+```
+
+This fragment assumes ordered processing of that partition, completed earlier records and disabled auto-commit. Never commit past unfinished work. For this dense log, committed lag is the sum of end position minus committed next offset. A rebalance may transfer the partition before a commit, so duplicate processing must be safe.
+
+<ReasoningCheck>
+
+Why is lag unchanged immediately after processing in the diagram?
+
+<ReasoningAnswer>
+
+It uses committed positions. The process completed the effects but has yet to persist the new resume points.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Reference · KafkaConsumer](https://kafka.apache.org/41/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)

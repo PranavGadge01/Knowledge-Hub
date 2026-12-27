@@ -1,0 +1,269 @@
+{
+  "chapter": 33,
+  "id": "java-systems-33",
+  "route": "/library/java/microservices-and-distributed-systems/microservices-security",
+  "project": "course-network",
+  "origin": "Original teaching material developed from a syllabus outline and chapter plan. The PDF pages identify scope, not the source of the worked examples.",
+  "review": "Use the spelling Keycloak. Separate access tokens from ID tokens, authentication from authorization and channel identity from operation permission. The project uses a local service account. OAuth, Keycloak and mutual TLS are teaching models.",
+  "exercise": "Check the real catalog authentication challenge and design a scope and ownership matrix.",
+  "modelSource": "src/components/distributed/chapter33.ts",
+  "topics": [
+    {
+      "number": "33.1",
+      "title": "Keycloak and delegated access",
+      "sources": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            3,
+            4
+          ]
+        },
+        {
+          "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+          "pages": [
+            16,
+            16
+          ]
+        }
+      ],
+      "design": "Follow authorization code with PKCE through the browser, provider and client. Separate identity and API tokens.",
+      "reference": "https://www.keycloak.org/docs/latest/server_admin/",
+      "outcome": "An ID token describes a sign-in to the client. An API accepts an appropriate access token.",
+      "check": "Which credential does the portal send to the enrollment API?",
+      "article": "src/content/java/microservices-and-distributed-systems/chapter-33/sections/33-1.mdx",
+      "goal": "Follow the authorization code and choose the token for the API.",
+      "experiment": {
+        "number": "33.1",
+        "question": "Which token belongs at the enrollment API?",
+        "control": "Client",
+        "rangeOrCases": [
+          "Valid flow",
+          "Wrong verifier",
+          "Send ID token"
+        ],
+        "stages": [
+          "Authorize",
+          "Return code",
+          "Exchange",
+          "Use token"
+        ],
+        "initialValue": 0,
+        "visualTypes": [
+          "exchange",
+          "ledger"
+        ],
+        "frameCount": 12,
+        "distinctFrames": 6
+      },
+      "revision": "Change the verifier, then try an ID token. Which failure reaches the API?",
+      "anchor": "section-33-1"
+    },
+    {
+      "number": "33.2",
+      "title": "JWT acceptance rules",
+      "sources": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            4,
+            4
+          ]
+        },
+        {
+          "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+          "pages": [
+            16,
+            16
+          ]
+        }
+      ],
+      "design": "Change a token claim. Inspect trust, time, issuer and audience gates independently.",
+      "reference": "https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/jwt.html",
+      "outcome": "A trusted signature is only one condition. Validate issuer, validity and intended audience before accepting claims.",
+      "check": "Which claim identifies the intended resource audience?",
+      "article": "src/content/java/microservices-and-distributed-systems/chapter-33/sections/33-2.mdx",
+      "goal": "Check a token’s issuer, intended recipient and validity.",
+      "experiment": {
+        "number": "33.2",
+        "question": "Which trust check stops this access token?",
+        "control": "Token",
+        "rangeOrCases": [
+          "Valid",
+          "Untrusted",
+          "Expired",
+          "Wrong issuer",
+          "Wrong audience"
+        ],
+        "stages": [
+          "Signature",
+          "Time",
+          "Issuer",
+          "Audience"
+        ],
+        "initialValue": 0,
+        "visualTypes": [
+          "queue",
+          "ledger"
+        ],
+        "frameCount": 20,
+        "distinctFrames": 14
+      },
+      "revision": "Use the wrong audience. Which three checks can pass before rejection?",
+      "anchor": "section-33-2"
+    },
+    {
+      "number": "33.3",
+      "title": "Gateway and resource server",
+      "sources": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            4,
+            4
+          ]
+        },
+        {
+          "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+          "pages": [
+            16,
+            16
+          ]
+        }
+      ],
+      "design": "Choose the requested resource, scope and owner. Check for a 401, 403 or successful read.",
+      "reference": "https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/jwt.html",
+      "outcome": "A scope grants a class of operations. Authorization must still hold for the target object.",
+      "check": "A valid reader requests another student’s private booking. What should decide access?",
+      "article": "src/content/java/microservices-and-distributed-systems/chapter-33/sections/33-3.mdx",
+      "goal": "Separate authentication, permission and resource ownership.",
+      "experiment": {
+        "number": "33.3",
+        "question": "May this caller read booking 7?",
+        "control": "Caller",
+        "rangeOrCases": [
+          "Owner",
+          "Anonymous",
+          "Missing scope",
+          "Other owner"
+        ],
+        "stages": [
+          "Gateway",
+          "Resource server",
+          "Permission",
+          "Owner"
+        ],
+        "initialValue": 0,
+        "visualTypes": [
+          "path",
+          "ledger"
+        ],
+        "frameCount": 16,
+        "distinctFrames": 12
+      },
+      "revision": "Try a different owner with the correct scope. Which service has enough information to refuse?",
+      "anchor": "section-33-3"
+    },
+    {
+      "number": "33.4",
+      "title": "Client credentials",
+      "sources": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            4,
+            4
+          ]
+        },
+        {
+          "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+          "pages": [
+            16,
+            16
+          ]
+        }
+      ],
+      "design": "Compare a scheduled worker with a delegated caller. Choose the intended API and machine scope.",
+      "reference": "https://docs.spring.io/spring-security/reference/servlet/oauth2/client/core.html",
+      "outcome": "A service principal acts under its own grants. It cannot invent user delegation.",
+      "check": "Which flow suits a confidential scheduled client acting for itself?",
+      "article": "src/content/java/microservices-and-distributed-systems/chapter-33/sections/33-4.mdx",
+      "goal": "Choose an identity for a background task.",
+      "experiment": {
+        "number": "33.4",
+        "question": "Whose authority does a background job carry?",
+        "control": "Grant",
+        "rangeOrCases": [
+          "Service account",
+          "User delegation",
+          "Wrong scope"
+        ],
+        "stages": [
+          "Choose grant",
+          "Acquire",
+          "Call"
+        ],
+        "initialValue": 0,
+        "visualTypes": [
+          "path",
+          "ledger"
+        ],
+        "frameCount": 9,
+        "distinctFrames": 8
+      },
+      "revision": "Give the service account a read-only scope. Does the identity change when the write fails?",
+      "anchor": "section-33-4"
+    },
+    {
+      "number": "33.5",
+      "title": "Transport and service identity",
+      "sources": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            4,
+            4
+          ]
+        },
+        {
+          "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+          "pages": [
+            16,
+            16
+          ]
+        }
+      ],
+      "design": "Vary the peer certificate and caller policy. Separate encrypted transport, mutual identity and application access.",
+      "reference": "https://www.rfc-editor.org/rfc/rfc9700.html",
+      "outcome": "Transport trust and resource authorization are separate requirements. A failed handshake can precede HTTP.",
+      "check": "A hostname check fails before a request is sent. What should the client do?",
+      "article": "src/content/java/microservices-and-distributed-systems/chapter-33/sections/33-5.mdx",
+      "goal": "Distinguish transport authentication from permission to read a course.",
+      "experiment": {
+        "number": "33.5",
+        "question": "Does a protected channel guarantee access?",
+        "control": "Peer",
+        "rangeOrCases": [
+          "Trusted worker",
+          "Wrong hostname",
+          "No client cert",
+          "No permission"
+        ],
+        "stages": [
+          "Server TLS",
+          "Client mTLS",
+          "Policy"
+        ],
+        "initialValue": 0,
+        "visualTypes": [
+          "queue",
+          "ledger"
+        ],
+        "frameCount": 12,
+        "distinctFrames": 7
+      },
+      "revision": "Compare a missing client certificate with missing permission. Which failure can produce HTTP 403?",
+      "anchor": "section-33-5"
+    }
+  ]
+}

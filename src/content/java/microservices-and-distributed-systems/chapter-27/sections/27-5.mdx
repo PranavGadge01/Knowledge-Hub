@@ -1,0 +1,30 @@
+import { NetworkLab } from '../../../../../components/distributed/NetworkLab'
+import { chapter27 } from '../../../../../components/distributed/chapter27'
+
+<NetworkLab experiment={chapter27[4]} />
+
+A distributed system can fail partially. The enrollment process can be healthy while its catalog connection is down. Require both for every request and both must be available. Under the simplifying assumption of independent failures, multiply their success probabilities.
+
+```text
+Two required dependencies at 99.9% each
+0.999 × 0.999 = 0.998001
+43,200 minutes × (1 − 0.998001) ≈ 86.36 minutes
+```
+
+The diagram uses a 30-day window, identical availability and no retries. Shared DNS, power or deployment failures violate independence. The shared-outage case assumes complete overlap. Measure actual successful requests alongside dependency uptime.
+
+Classify reads separately. Booking history can use the local snapshot even when creating a new booking is impossible. The outage test exercises this distinction.
+
+<ReasoningCheck>
+
+Would adding a replica always improve availability?
+
+<ReasoningAnswer>
+
+Only if traffic can reach a healthy copy and failures are sufficiently independent. Replicas behind one broken upstream still share that failure.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Reference · Strangler fig migration](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/strangler-fig.html)

@@ -1,0 +1,108 @@
+### 32.1 Queue delivery and log replay
+
+[Try 32.1](/library/java/microservices-and-distributed-systems/event-driven-architecture#section-32-1) · Add a reader after processing. Which history remains available to it?
+
+Independent group positions allow different applications to read the same retained event history.
+
+**Recall** Which design lets a new application revisit retained Kafka records independently?
+
+<details>
+<summary>Show answer</summary>
+
+A separate group with a suitable starting offset
+
+</details>
+
+### 32.2 Partitions and ordering
+
+[Try 32.2](/library/java/microservices-and-distributed-systems/event-driven-architecture#section-32-2) · Send all six events with one hot key. Locate the offset of the final record.
+
+Ordering is local to a partition. Key distribution controls which events share that order.
+
+**Recall** What does the broker’s partition order establish?
+
+<details>
+<summary>Show answer</summary>
+
+Append order within one partition
+
+</details>
+
+### 32.3 Offsets and consumer groups
+
+[Try 32.3](/library/java/microservices-and-distributed-systems/event-driven-architecture#section-32-3) · Assign five consumers to three partitions. Compare lag just before and after commit.
+
+The committed position identifies the next record to read after recovery.
+
+**Recall** After processing offset 7 in order, which offset should this consumer commit?
+
+<details>
+<summary>Show answer</summary>
+
+8
+
+</details>
+
+### 32.4 Publisher confirms and consumer acknowledgements
+
+[Try 32.4](/library/java/microservices-and-distributed-systems/event-driven-architecture#section-32-4) · Crash after the database commit. Does a redelivery produce a second effect?
+
+A late acknowledgement permits recovery. Deduplication protects against repeated effects.
+
+**Recall** When should a worker acknowledge a durable local effect?
+
+<details>
+<summary>Show answer</summary>
+
+After its transaction commits
+
+</details>
+
+### 32.5 Bounded retries and dead letters
+
+[Try 32.5](/library/java/microservices-and-distributed-systems/event-driven-architecture#section-32-5) · Park the bad payload, repair the cause and replay. Count successful effects.
+
+A bounded retry and dead-letter process needs an explicit recovery owner and stable event identity.
+
+**Recall** What must be preserved when replaying the same business event?
+
+<details>
+<summary>Show answer</summary>
+
+Its stable event identity
+
+</details>
+
+### 32.6 Saga compensation
+
+[Try 32.6](/library/java/microservices-and-distributed-systems/event-driven-architecture#section-32-6) · Delay the release after a decline. At which stage is the seat actually free?
+
+A saga tracks unresolved compensation until the compensating action is known to have completed.
+
+**Recall** Payment failed and the release timed out. Which state is honest?
+
+<details>
+<summary>Show answer</summary>
+
+Release pending
+
+</details>
+
+### 32.7 Transactional outbox
+
+[Try 32.7](/library/java/microservices-and-distributed-systems/event-driven-architecture#section-32-7) · Lose the confirmation after publishing. Compare delivery count and consumer effects.
+
+Recording the intended event atomically closes one failure window. Relay delivery can still repeat.
+
+**Recall** Which operations must share the local transaction?
+
+<details>
+<summary>Show answer</summary>
+
+Booking write and outbox insert
+
+</details>
+
+### Further reading
+
+[Kafka introduction](https://kafka.apache.org/41/getting-started/introduction/) · [KafkaConsumer](https://kafka.apache.org/41/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html) · [RabbitMQ acknowledgement semantics](https://www.rabbitmq.com/docs/confirms) · [RabbitMQ dead lettering](https://www.rabbitmq.com/docs/dlx) · [Saga orchestration](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [Transactional outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)

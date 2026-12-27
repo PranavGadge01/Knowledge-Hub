@@ -1,0 +1,31 @@
+import { NetworkLab } from '../../../../../components/distributed/NetworkLab'
+import { chapter27 } from '../../../../../components/distributed/chapter27'
+
+<NetworkLab experiment={chapter27[1]} />
+
+A useful service boundary encloses a rule that must always hold. Here the rule is **at most one confirmed booking for the last seat**. A read of capacity from one service followed by a write to another leaves a race window. Both buyers can read one before either writes.
+
+Enrollment owns the remaining count and the booking row. It reads the course title remotely first, then locks the local capacity row and checks it again within a transaction.
+
+```sql
+select remaining from capacity where course_id = ? for update;
+-- In the same transaction, after checking the request ID and remaining count
+update capacity set remaining = remaining - 1 where course_id = ?;
+insert into booking(request_id, course_id, title) values (?, ?, ?);
+```
+
+All writers have to follow the same rule. The download adds a check constraint and records a unique request ID. It also writes a pending event in that transaction. The catalog can rename a course independently because a title change cannot create a seat.
+
+<ReasoningCheck>
+
+Why keep the HTTP request outside the lock?
+
+<ReasoningAnswer>
+
+Network delays would extend the time other writers must wait. If course availability also needs a strict guarantee, define an explicit reservation protocol or change the ownership boundary.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Reference · Strangler fig migration](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/strangler-fig.html)

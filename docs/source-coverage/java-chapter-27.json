@@ -1,0 +1,261 @@
+{
+  "chapter": 27,
+  "id": "java-systems-27",
+  "route": "/library/java/microservices-and-distributed-systems/microservices-architecture",
+  "project": "course-network",
+  "origin": "Original teaching material developed from a syllabus outline and chapter plan. The PDF pages identify scope, not the source of the worked examples.",
+  "review": "Chapter 26 is a starting point for extraction. Its original download stays intact. The new services share an HTTP course contract and own separate stores. The uptime calculation states its independence assumption.",
+  "exercise": "Stop Catalog and compare a saved receipt with a new booking.",
+  "modelSource": "src/components/distributed/chapter27.ts",
+  "topics": [
+    {
+      "number": "27.1",
+      "title": "One release or two?",
+      "sources": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            3,
+            3
+          ]
+        },
+        {
+          "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+          "pages": [
+            16,
+            16
+          ]
+        }
+      ],
+      "design": "Deploy a catalog edit with a shared release or split services. Count the processes touched.",
+      "reference": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/strangler-fig.html",
+      "outcome": "Independent deployment depends on a compatible contract and ownership of change.",
+      "check": "What is strong evidence of a useful service boundary?",
+      "article": "src/content/java/microservices-and-distributed-systems/chapter-27/sections/27-1.mdx",
+      "goal": "Predict which modules restart when a catalog change ships.",
+      "experiment": {
+        "number": "27.1",
+        "question": "How much changes with a new course title?",
+        "control": "Release unit",
+        "rangeOrCases": [
+          "One application",
+          "Two services"
+        ],
+        "stages": [
+          "Edit",
+          "Build",
+          "Deploy"
+        ],
+        "initialValue": 0,
+        "visualTypes": [
+          "queue",
+          "ledger"
+        ],
+        "frameCount": 6,
+        "distinctFrames": 6
+      },
+      "revision": "Deploy both ways. Which version of Enrollment is still running after the catalog-only release?",
+      "anchor": "section-27-1"
+    },
+    {
+      "number": "27.2",
+      "title": "Where does the rule belong?",
+      "sources": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            3,
+            3
+          ]
+        },
+        {
+          "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+          "pages": [
+            16,
+            16
+          ]
+        }
+      ],
+      "design": "Move the seat invariant between a local owner and a check across two services. Race two buyers.",
+      "reference": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/strangler-fig.html",
+      "outcome": "Read the contested state and enforce the invariant within one owner’s transaction.",
+      "check": "Where should the last-seat check execute?",
+      "article": "src/content/java/microservices-and-distributed-systems/chapter-27/sections/27-2.mdx",
+      "goal": "Catch a double booking by following the reads and writes for one remaining seat.",
+      "experiment": {
+        "number": "27.2",
+        "question": "Can two people claim the final seat?",
+        "control": "Decision",
+        "rangeOrCases": [
+          "Separate reads",
+          "Lock and recheck"
+        ],
+        "stages": [
+          "Read",
+          "A books",
+          "B requests"
+        ],
+        "initialValue": 0,
+        "visualTypes": [
+          "exchange",
+          "gauge",
+          "ledger"
+        ],
+        "frameCount": 6,
+        "distinctFrames": 6
+      },
+      "revision": "Let B request the final seat. Change the locking rule and compare receipts with the count.",
+      "anchor": "section-27-2"
+    },
+    {
+      "number": "27.3",
+      "title": "Database per service",
+      "sources": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            3,
+            3
+          ]
+        },
+        {
+          "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+          "pages": [
+            16,
+            16
+          ]
+        }
+      ],
+      "design": "Compare a live lookup with a projection after a rename. Expose the stale copy and delivery gap.",
+      "reference": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html",
+      "outcome": "Versioned projections handle stale events, while freshness still depends on delivery.",
+      "check": "Why store a projection revision?",
+      "article": "src/content/java/microservices-and-distributed-systems/chapter-27/sections/27-3.mdx",
+      "goal": "Decide whether a local copy can lag behind the course catalog.",
+      "experiment": {
+        "number": "27.3",
+        "question": "Who sees the new course name?",
+        "control": "Read model",
+        "rangeOrCases": [
+          "Live lookup",
+          "Local projection"
+        ],
+        "stages": [
+          "Rename",
+          "Read",
+          "Deliver event"
+        ],
+        "initialValue": 0,
+        "visualTypes": [
+          "path",
+          "ledger"
+        ],
+        "frameCount": 6,
+        "distinctFrames": 6
+      },
+      "revision": "Pause at Read. Which title appears before the rename event arrives?",
+      "anchor": "section-27-3"
+    },
+    {
+      "number": "27.4",
+      "title": "Extract the catalog safely",
+      "sources": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            3,
+            3
+          ]
+        },
+        {
+          "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+          "pages": [
+            16,
+            16
+          ]
+        }
+      ],
+      "design": "Turn a local module into a Boot process behind a port. Break its contract, cut traffic over and roll back.",
+      "reference": "https://spring.io/projects/spring-cloud",
+      "outcome": "A stable interface and a reversible read cutover reduce migration risk.",
+      "check": "What should precede redirecting a read path?",
+      "article": "src/content/java/microservices-and-distributed-systems/chapter-27/sections/27-4.mdx",
+      "goal": "Check an extracted service before switching traffic to it.",
+      "experiment": {
+        "number": "27.4",
+        "question": "Should traffic move to the new process?",
+        "control": "Contract",
+        "rangeOrCases": [
+          "Compatible",
+          "Missing name"
+        ],
+        "stages": [
+          "Local",
+          "Probe v2",
+          "Decide"
+        ],
+        "initialValue": 0,
+        "visualTypes": [
+          "routes",
+          "ledger"
+        ],
+        "frameCount": 6,
+        "distinctFrames": 6
+      },
+      "revision": "Remove the name from a successful response. Should the remote receive any traffic?",
+      "anchor": "section-27-4"
+    },
+    {
+      "number": "27.5",
+      "title": "What does a dependency cost?",
+      "sources": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            3,
+            3
+          ]
+        },
+        {
+          "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+          "pages": [
+            16,
+            16
+          ]
+        }
+      ],
+      "design": "Add required dependencies with independent availability. Calculate joint uptime and reveal the shared-failure assumption.",
+      "reference": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/strangler-fig.html",
+      "outcome": "A reliability estimate depends on which calls are required and how their failures correlate.",
+      "check": "When can required-call success rates be multiplied directly?",
+      "article": "src/content/java/microservices-and-distributed-systems/chapter-27/sections/27-5.mdx",
+      "goal": "Estimate downtime when one request depends on several services.",
+      "experiment": {
+        "number": "27.5",
+        "question": "How reliable is a chain of required calls?",
+        "control": "Required services",
+        "rangeOrCases": {
+          "min": 1,
+          "max": 6,
+          "step": 1,
+          "unit": ""
+        },
+        "stages": [
+          "One service",
+          "Independent",
+          "Shared outage"
+        ],
+        "initialValue": 3,
+        "visualTypes": [
+          "queue",
+          "gauge",
+          "scale"
+        ],
+        "frameCount": 18,
+        "distinctFrames": 13
+      },
+      "revision": "Set six required services. How many minutes does a shared outage change the estimate by?",
+      "anchor": "section-27-5"
+    }
+  ]
+}

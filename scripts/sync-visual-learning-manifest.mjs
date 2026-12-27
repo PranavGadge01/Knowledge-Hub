@@ -45,6 +45,8 @@ const pendingReview = () => ({
 const server = await createServer({
   configFile: path.join(root, 'vite.config.ts'),
   root,
+  // This script loads the registry through SSR only. No browser entries need scanning.
+  optimizeDeps: { noDiscovery: true, include: [] },
   server: { middlewareMode: true, hmr: false, watch: null },
   appType: 'custom',
 })

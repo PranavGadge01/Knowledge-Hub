@@ -1,0 +1,28 @@
+import { NetworkLab } from '../../../../../components/distributed/NetworkLab'
+import { chapter28 } from '../../../../../components/distributed/chapter28'
+
+<NetworkLab experiment={chapter28[2]} />
+
+WebClient returns a reactive publisher. The following pipeline requests up to two courses at once. Subscription starts the work. A nonblocking transport can reuse a small set of event-loop threads while sockets wait.
+
+```java
+Flux<Course> courses = Flux.just(1L, 2L, 3L, 4L)
+    .flatMap(id -> client.get().uri("/courses/{id}", id)
+        .retrieve().bodyToMono(Course.class), 2);
+```
+
+Four equally slow calls take roughly 400 ms one after another and 200 ms in pairs before overhead. `flatMap` can change emission order. Use `flatMapSequential` to preserve source order when needed, or `concatMap` to run sequentially. Avoid blocking JDBC or `block()` on an event loop. The snippet assumes WebFlux and Reactor, separate from the MVC project.
+
+<ReasoningCheck>
+
+Can doubling concurrency make latency worse?
+
+<ReasoningAnswer>
+
+Yes. Downstream connection pools, queues and rate limits may saturate. Bound concurrency using measured capacity.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Reference · Spring HTTP clients](https://docs.spring.io/spring-framework/reference/integration/rest-clients.html)

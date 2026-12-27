@@ -1,0 +1,30 @@
+import { NetworkLab } from '../../../../../components/distributed/NetworkLab'
+import { chapter32 } from '../../../../../components/distributed/chapter32'
+
+<NetworkLab experiment={chapter32[6]} />
+
+**Supplementary pattern.** A database commit followed by a broker publish leaves a crash window. A transactional outbox stores a pending event in the same local transaction as the booking. If either insert fails, both roll back.
+
+```java
+@Transactional
+public void record(UUID key, long course, String title) {
+    db.update("insert into booking values (?, ?, ?)", key, course, title);
+    db.update("insert into outbox values (?, 'SeatReserved', ?)", key, course);
+}
+```
+
+Course Network writes both records in `BookingStore.reserve` together with the capacity change. It stops at the durable intent within the running database. Its in-memory store is discarded on shutdown. A production relay would claim unsent rows or use change data capture, publish with confirmation, then mark progress. Use persistent storage, retries and a cleanup policy. A relay crash after broker acceptance can duplicate the publication. The consumer still needs a stable event ID and atomic deduplication.
+
+<ReasoningCheck>
+
+Can an outbox alone promise one email per booking?
+
+<ReasoningAnswer>
+
+It closes the local commit-to-intent gap. An email provider can still receive duplicates, so design a repeat-safe external delivery process.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Reference · Transactional outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)

@@ -13,6 +13,7 @@ import { loadJavaNextLabs } from '../components/interactive/java-core-next/JavaN
 import { loadJavaAdvancedLabs } from '../components/interactive/java-advanced/JavaAdvancedLab'
 import { loadAssessment } from '../content/article-modules'
 import { loadArticle } from '../content/articles'
+import { lessonGoals } from '../content/java/lesson-goals'
 import { availableChapter, chapters, subjectOf, subjectPath } from '../content/library'
 import type { Chapter, Mode, Section, SourceReference } from '../content/types'
 import { useProgress } from '../progress/context'
@@ -328,6 +329,8 @@ function ChapterBody({ chapter, mode, hash, resume }: { chapter: Chapter; mode: 
         <section className="reading-section" key={topic.id} id={topic.anchor} tabIndex={-1} aria-labelledby={topic.anchor + "-heading"}>
           <TopicNavigation chapter={chapter} index={index} compact />
           <SectionTitle section={topic} path={chapter.path} />
+          {subject.id === 'java' && lessonGoals[topic.number] &&
+            <p className="lesson-goal"><strong>In this topic</strong> {lessonGoals[topic.number]}</p>}
           <div className="overview">
             {index === 0 && <details className="objectives"><summary><ChevronDown size={15}/>Before you start</summary>
               <div><p>{chapter.description}</p><h2>Prerequisites</h2><p>{chapter.prerequisites.join(' ')}</p>

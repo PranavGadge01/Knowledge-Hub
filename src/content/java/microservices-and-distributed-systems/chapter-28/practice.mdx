@@ -1,0 +1,19 @@
+### Preserve a retry identity
+
+Compare one request retried twice with two independent attempts.
+
+[Download Course Network](/assets/java/course-network.zip). Run `mvn clean verify` from its root. The integration tests start both JARs and exercise real requests.
+
+Read `NetworkIT.deduplicate`. It sends two concurrent requests with the same UUID for course 2. Predict the status pair and check whether another seat is still available. Try changing the second UUID in a disposable copy. Which assertions change?
+
+<ReasoningCheck>
+
+What evidence would confirm this change?
+
+<ReasoningAnswer>
+
+A new key produces 201, a matching replay returns 200 and a different payload under that key gives 409. One seat remains after the duplicate.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

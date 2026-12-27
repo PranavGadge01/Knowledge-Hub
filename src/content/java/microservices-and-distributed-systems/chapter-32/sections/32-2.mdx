@@ -1,0 +1,33 @@
+import { NetworkLab } from '../../../../../components/distributed/NetworkLab'
+import { chapter32 } from '../../../../../components/distributed/chapter32'
+
+<NetworkLab experiment={chapter32[1]} />
+
+Read `2 → C1·5` as offset 2 in this partition, course 1, fifth event sent overall. Change the key rule at the last stage and watch where the sixth event lands. Each partition starts counting at zero.
+
+A Kafka topic is split into ordered partition logs. An offset identifies a position inside one partition. Publish records for the same course with a consistent key when order matters for that course. The diagram uses a teaching rule based on the numeric ID. The real partitioner depends on serialization, client configuration and partition count.
+
+```java
+var record = new ProducerRecord<String, String>(
+    "seat-events", String.valueOf(courseId), eventJson);
+producer.send(record, (metadata, error) -> {
+    if (error != null) onFailure(error);
+    else recordPosition(metadata.partition(), metadata.offset());
+});
+```
+
+One popular course can overload its partition while the other partitions idle. Increasing the partition count can remap keys. Plan migrations for ordering-sensitive workloads. A stable partition does not prevent an application from reordering effects through parallel processing.
+
+<ReasoningCheck>
+
+If event X has offset 30 and event Y has offset 20, which came first?
+
+<ReasoningAnswer>
+
+Compare the two numbers only if both records belong to the same topic partition. Across partitions the offsets do not establish global order.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Reference · Kafka introduction](https://kafka.apache.org/41/getting-started/introduction/)

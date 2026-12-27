@@ -1,0 +1,27 @@
+import { NetworkLab } from '../../../../../components/distributed/NetworkLab'
+import { chapter33 } from '../../../../../components/distributed/chapter33'
+
+<NetworkLab experiment={chapter33[1]} />
+
+A JWT is a representation of claims. Reading the payload does not establish trust. Configure a Spring Security resource server to use a trusted issuer, approved keys and algorithms, validity times and the audience of the receiving API. Treat signed claims as readable unless an explicit encryption scheme is used.
+
+```properties
+spring.security.oauth2.resourceserver.jwt.issuer-uri=https://id.example/realms/academy
+spring.security.oauth2.resourceserver.jwt.audiences[0]=enrollment
+```
+
+These Boot 3.5 properties assume the OAuth2 Resource Server starter and JWT support. The address is illustrative. Provision discovery metadata and publish an audience for enrollment in the identity provider. Use a trusted clock, bounded skew and managed key rotation. Keep raw credentials out of logs. The diagram isolates one invalid property at a time and assumes the rest pass.
+
+<ReasoningCheck>
+
+Why reject a valid token issued for catalog by the same realm?
+
+<ReasoningAnswer>
+
+The catalog is a different intended recipient. Trusting the issuer alone would extend authority beyond the token’s target.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Reference · JWT resource server](https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/jwt.html)

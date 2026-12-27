@@ -1,0 +1,28 @@
+import { NetworkLab } from '../../../../../components/distributed/NetworkLab'
+import { chapter31 } from '../../../../../components/distributed/chapter31'
+
+<NetworkLab experiment={chapter31[3]} />
+
+A distributed trace groups spans under a shared trace ID. A span records a timed operation and its own span ID. Parent links explain causality. In the example, two children have no dependency on one another, so they can run together. The slower branch determines when the parent can finish.
+
+```text
+Sequential   10 + 180 + 120 + 10 = 320 ms
+Concurrent   10 + max(180, 120) + 10 = 200 ms
+Saving       120 ms
+```
+
+Trace context typically travels in `traceparent`. In Boot use a managed `RestClient.Builder` with a tracing bridge so the client instrumentation can carry context. Constructing a raw client may lose it. Overlapping spans account for the same wall time, so summing all durations can exaggerate latency. Look for waits between child spans too.
+
+<ReasoningCheck>
+
+If catalog time drops from 180 to 90 ms, how much faster is the concurrent request?
+
+<ReasoningAnswer>
+
+The policy call now dominates at 120 ms. Total latency falls from 200 to 140 ms, a 60 ms gain.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Reference · OpenTelemetry traces](https://opentelemetry.io/docs/concepts/signals/traces/)

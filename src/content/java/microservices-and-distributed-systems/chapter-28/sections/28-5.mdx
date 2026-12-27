@@ -1,0 +1,31 @@
+import { NetworkLab } from '../../../../../components/distributed/NetworkLab'
+import { chapter28 } from '../../../../../components/distributed/chapter28'
+
+<NetworkLab experiment={chapter28[4]} />
+
+A connect timeout bounds connection establishment. A socket read timeout bounds particular waits for input. Neither alone guarantees a total deadline across resolution, connection, response and retries. Reserve time for the caller to return its own response.
+
+In the diagram the server commits at 300 ms. Move the client deadline to 400 ms and step through a reply at 600 ms. The booking exists even though the caller does not know its outcome.
+
+```java
+var transport = new SimpleClientHttpRequestFactory();
+transport.setConnectTimeout(Duration.ofMillis(500));
+transport.setReadTimeout(Duration.ofMillis(1500));
+RestClient catalog = builder.requestFactory(transport).build();
+```
+
+For a retryable command, create one `Idempotency-Key` per intended action. Store it with the outcome and compare the request payload on reuse. The project treats a second course ID under an existing key as a conflict. In production scope keys to the authenticated tenant and define a retention window.
+
+<ReasoningCheck>
+
+Can a timed-out caller safely invent a second key?
+
+<ReasoningAnswer>
+
+A fresh key expresses a second action. Check the original result or retry with the original key while it remains valid.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Reference · Retry](https://resilience4j.readme.io/docs/retry)

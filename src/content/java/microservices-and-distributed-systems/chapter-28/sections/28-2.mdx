@@ -1,0 +1,30 @@
+import { NetworkLab } from '../../../../../components/distributed/NetworkLab'
+import { chapter28 } from '../../../../../components/distributed/chapter28'
+
+<NetworkLab experiment={chapter28[1]} />
+
+`RestClient` is the fluent synchronous API used by Course Network. The call to `body` waits for the response and converts JSON to the requested type. A 404 from this particular endpoint means the course is absent. A connection error or timeout leaves its existence unknown.
+
+```java
+Course course = catalog.get().uri("/courses/{id}", id)
+    .retrieve().body(Course.class);
+
+// Earlier synchronous style, assuming a configured RestTemplate
+Course same = template.getForObject("/courses/{id}", Course.class, id);
+```
+
+Both examples need a configured base URL and credentials. With the default status handlers, unsuccessful HTTP responses can throw. The project catches `HttpClientErrorException.NotFound` before the broader `RestClientException`. It checks the returned ID and name before entering the transaction. Framework 6.2 supports both clients. Framework 7 deprecates RestTemplate in favor of RestClient.
+
+<ReasoningCheck>
+
+Why avoid returning an empty course when the connection fails?
+
+<ReasoningAnswer>
+
+That would make an unavailable catalog look like a valid response. It could let a booking commit against invented data.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Reference · Spring HTTP clients](https://docs.spring.io/spring-framework/reference/integration/rest-clients.html)

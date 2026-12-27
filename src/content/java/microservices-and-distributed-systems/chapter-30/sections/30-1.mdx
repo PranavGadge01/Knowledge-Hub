@@ -1,0 +1,31 @@
+import { NetworkLab } from '../../../../../components/distributed/NetworkLab'
+import { chapter30 } from '../../../../../components/distributed/chapter30'
+
+<NetworkLab experiment={chapter30[0]} />
+
+Spring Cloud Config Server exposes configuration selected by application, profile and label. In a Git-backed repository, a label can select a branch, tag or commit. A lookup at `/enrollment/prod/main` requests the production profile of enrollment at the main revision.
+
+Create a separate application with the Config Server dependency, `@EnableConfigServer` and `spring.cloud.config.server.git.uri` pointing to a reviewed repository. Put a timeout in `enrollment-prod.properties`. The following properties belong to a Config Client application.
+
+```properties
+spring.application.name=enrollment
+spring.profiles.active=prod
+spring.cloud.config.label=main
+spring.config.import=configserver:http://localhost:8888
+```
+
+The import is required. Using `optional:configserver:` permits startup without this source when a suitable fallback exists. Imported configuration can override its importing document. Command-line arguments or another higher-priority property source can still win. Do not put secrets into ordinary Git configuration.
+
+<ReasoningCheck>
+
+Does the label always identify an immutable version?
+
+<ReasoningAnswer>
+
+A branch can move. Resolve or pin a commit when you need byte-for-byte reproducibility.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Reference · Config Server environment repository](https://docs.spring.io/spring-cloud-config/reference/server/environment-repository.html)

@@ -1,0 +1,33 @@
+import { NetworkLab } from '../../../../../components/distributed/NetworkLab'
+import { chapter30 } from '../../../../../components/distributed/chapter30'
+
+<NetworkLab experiment={chapter30[3]} />
+
+A retry creates more load exactly when capacity may be scarce. Classify the failure, confirm repeat safety and subtract elapsed time from one overall deadline. A validation error needs different input. A transient connection failure on a safe read may justify a second attempt.
+
+```java
+var config = RetryConfig.custom()
+    .maxAttempts(2)
+    .waitDuration(Duration.ofMillis(50))
+    .retryExceptions(ResourceAccessException.class,
+        HttpServerErrorException.ServiceUnavailable.class)
+    .build();
+var retry = Retry.of("course-read", config);
+Course result = retry.executeSupplier(() -> lookup(id));
+```
+
+The cap includes the first call. The fragment uses one fixed wait. The diagram also prices a hypothetical third call with a doubled delay. Real clients should check the remaining deadline separately, add bounded jitter where appropriate and respect applicable server retry guidance. If three layers each make three attempts, one user action can create 27 downstream attempts.
+
+<ReasoningCheck>
+
+Should a breaker surround the entire retry or each try?
+
+<ReasoningAnswer>
+
+Around the whole operation it sees one final outcome. Inside it sees each physical attempt. Choose which failure signal and load you need to limit.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Reference · Retry](https://resilience4j.readme.io/docs/retry)

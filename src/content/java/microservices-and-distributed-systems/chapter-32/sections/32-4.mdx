@@ -1,0 +1,28 @@
+import { NetworkLab } from '../../../../../components/distributed/NetworkLab'
+import { chapter32 } from '../../../../../components/distributed/chapter32'
+
+<NetworkLab experiment={chapter32[3]} />
+
+RabbitMQ publisher confirms and consumer acknowledgements serve separate purposes. A confirm reports the publisher’s interaction with the broker. A consumer ack lets the broker settle a delivery. Use mandatory publishing and handle returned messages when routing matters. A positive confirm alone does not guarantee delivery to the intended queue.
+
+```java
+// Manual acknowledgement on the delivery channel
+saveEffectAndEventIdInOneTransaction(event);
+channel.basicAck(delivery.getEnvelope().getDeliveryTag(), false);
+```
+
+A crash before the write leaves work to be attempted again. A crash after commit and before ack can cause redelivery. Store the event ID and the local effect atomically, with a uniqueness rule. If the effect is external, such as an email or payment, use the provider’s idempotency mechanism or a durable handoff. An early ack risks losing the work entirely.
+
+<ReasoningCheck>
+
+Why can the second attempt safely acknowledge an already processed event?
+
+<ReasoningAnswer>
+
+A committed deduplication record proves the local effect was applied in the same transaction. The consumer can skip repeating it and acknowledge delivery.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Reference · RabbitMQ acknowledgement semantics](https://www.rabbitmq.com/docs/confirms)

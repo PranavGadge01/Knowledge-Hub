@@ -1,0 +1,19 @@
+### Audit a route migration
+
+Write a route table that preserves the Course Network read contract.
+
+[Download Course Network](/assets/java/course-network.zip). Run `mvn clean verify` from its root. The integration tests start both JARs and exercise real requests.
+
+Run Catalog on 8101. Write out the expected upstream for GET and POST on `/api/courses/1`. Use the gateway DSL in 29.4 as a separate extension and keep a fallback last. For a single address replace the discovery URI with the local Catalog URL.
+
+<ReasoningCheck>
+
+What evidence would confirm this change?
+
+<ReasoningAnswer>
+
+GET reaches `/courses/1`. The POST must miss the read route. Without internal credentials the protected catalog still requires authentication.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

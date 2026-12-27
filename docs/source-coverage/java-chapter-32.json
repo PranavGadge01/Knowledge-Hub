@@ -1,0 +1,365 @@
+{
+  "chapter": 32,
+  "id": "java-systems-32",
+  "route": "/library/java/microservices-and-distributed-systems/event-driven-architecture",
+  "project": "course-network",
+  "origin": "Original teaching material developed from a syllabus outline and chapter plan. The PDF pages identify scope, not the source of the worked examples.",
+  "review": "Keep queue acknowledgements, publisher confirmation and Kafka commits separate. Show recovery after a crash and explain the supplemental outbox with a rollback test. Kafka and RabbitMQ exercises require separate installations.",
+  "exercise": "Force an outbox insert failure in H2 and verify the seat and booking roll back.",
+  "modelSource": "src/components/distributed/chapter32.ts",
+  "topics": [
+    {
+      "number": "32.1",
+      "title": "Queue delivery and log replay",
+      "sources": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            4,
+            4
+          ]
+        },
+        {
+          "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+          "pages": [
+            16,
+            16
+          ]
+        }
+      ],
+      "design": "Compare competing RabbitMQ workers with independent Kafka subscription positions.",
+      "reference": "https://kafka.apache.org/41/getting-started/introduction/",
+      "outcome": "Independent group positions allow different applications to read the same retained event history.",
+      "check": "Which design lets a new application revisit retained Kafka records independently?",
+      "article": "src/content/java/microservices-and-distributed-systems/chapter-32/sections/32-1.mdx",
+      "goal": "Predict what a late subscriber can read.",
+      "experiment": {
+        "number": "32.1",
+        "question": "Can a new reader replay a processed event?",
+        "control": "Broker model",
+        "rangeOrCases": [
+          "RabbitMQ queue",
+          "Kafka log"
+        ],
+        "stages": [
+          "Publish",
+          "Consume",
+          "New reader"
+        ],
+        "initialValue": 0,
+        "visualTypes": [
+          "queue",
+          "ledger"
+        ],
+        "frameCount": 6,
+        "distinctFrames": 6
+      },
+      "revision": "Add a reader after processing. Which history remains available to it?",
+      "anchor": "section-32-1"
+    },
+    {
+      "number": "32.2",
+      "title": "Partitions and ordering",
+      "sources": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            4,
+            4
+          ]
+        },
+        {
+          "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+          "pages": [
+            16,
+            16
+          ]
+        }
+      ],
+      "design": "Route keyed events to partitions. Check per-key order and observe a hot partition.",
+      "reference": "https://kafka.apache.org/41/getting-started/introduction/",
+      "outcome": "Ordering is local to a partition. Key distribution controls which events share that order.",
+      "check": "What does the broker’s partition order establish?",
+      "article": "src/content/java/microservices-and-distributed-systems/chapter-32/sections/32-2.mdx",
+      "goal": "Track a keyed record to a partition and its local offset.",
+      "experiment": {
+        "number": "32.2",
+        "question": "Which partition receives the next event?",
+        "control": "Key distribution",
+        "rangeOrCases": [
+          "Alternating IDs",
+          "One hot course",
+          "No stable key"
+        ],
+        "stages": [
+          "First pair",
+          "Four events",
+          "All six"
+        ],
+        "initialValue": 0,
+        "visualTypes": [
+          "routes",
+          "queue"
+        ],
+        "frameCount": 9,
+        "distinctFrames": 9
+      },
+      "revision": "Send all six events with one hot key. Locate the offset of the final record.",
+      "anchor": "section-32-2"
+    },
+    {
+      "number": "32.3",
+      "title": "Offsets and consumer groups",
+      "sources": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            4,
+            4
+          ]
+        },
+        {
+          "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+          "pages": [
+            16,
+            16
+          ]
+        }
+      ],
+      "design": "Assign three partitions to a changing group and inspect lag and idle consumers.",
+      "reference": "https://kafka.apache.org/41/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html",
+      "outcome": "The committed position identifies the next record to read after recovery.",
+      "check": "After processing offset 7 in order, which offset should this consumer commit?",
+      "article": "src/content/java/microservices-and-distributed-systems/chapter-32/sections/32-3.mdx",
+      "goal": "Assign partitions to consumers and calculate committed lag.",
+      "experiment": {
+        "number": "32.3",
+        "question": "When does an extra consumer become idle?",
+        "control": "Consumers in one group",
+        "rangeOrCases": {
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "unit": ""
+        },
+        "stages": [
+          "Assign",
+          "Process",
+          "Commit"
+        ],
+        "initialValue": 4,
+        "visualTypes": [
+          "queue",
+          "ledger"
+        ],
+        "frameCount": 15,
+        "distinctFrames": 15
+      },
+      "revision": "Assign five consumers to three partitions. Compare lag just before and after commit.",
+      "anchor": "section-32-3"
+    },
+    {
+      "number": "32.4",
+      "title": "Publisher confirms and consumer acknowledgements",
+      "sources": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            4,
+            4
+          ]
+        },
+        {
+          "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+          "pages": [
+            16,
+            16
+          ]
+        }
+      ],
+      "design": "Crash a worker on either side of its write and acknowledgement. Identify loss and redelivery.",
+      "reference": "https://www.rabbitmq.com/docs/confirms",
+      "outcome": "A late acknowledgement permits recovery. Deduplication protects against repeated effects.",
+      "check": "When should a worker acknowledge a durable local effect?",
+      "article": "src/content/java/microservices-and-distributed-systems/chapter-32/sections/32-4.mdx",
+      "goal": "Choose when to acknowledge a delivery so a crash can be recovered.",
+      "experiment": {
+        "number": "32.4",
+        "question": "What survives a consumer crash?",
+        "control": "Crash point",
+        "rangeOrCases": [
+          "Before write",
+          "After commit",
+          "Ack too early"
+        ],
+        "stages": [
+          "Confirm",
+          "Crash",
+          "Redeliver"
+        ],
+        "initialValue": 0,
+        "visualTypes": [
+          "path",
+          "ledger"
+        ],
+        "frameCount": 9,
+        "distinctFrames": 8
+      },
+      "revision": "Crash after the database commit. Does a redelivery produce a second effect?",
+      "anchor": "section-32-4"
+    },
+    {
+      "number": "32.5",
+      "title": "Bounded retries and dead letters",
+      "sources": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            4,
+            4
+          ]
+        },
+        {
+          "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+          "pages": [
+            16,
+            16
+          ]
+        }
+      ],
+      "design": "Break processing, exhaust attempts or recover. Trace the parked message into a controlled replay.",
+      "reference": "https://www.rabbitmq.com/docs/dlx",
+      "outcome": "A bounded retry and dead-letter process needs an explicit recovery owner and stable event identity.",
+      "check": "What must be preserved when replaying the same business event?",
+      "article": "src/content/java/microservices-and-distributed-systems/chapter-32/sections/32-5.mdx",
+      "goal": "Bound retries and decide when a parked message can be replayed.",
+      "experiment": {
+        "number": "32.5",
+        "question": "When should a failing delivery be parked?",
+        "control": "Failure",
+        "rangeOrCases": [
+          "Transient",
+          "Bad payload",
+          "Repair and replay"
+        ],
+        "stages": [
+          "Try",
+          "Retry",
+          "Park",
+          "Redrive"
+        ],
+        "initialValue": 0,
+        "visualTypes": [
+          "queue",
+          "ledger"
+        ],
+        "frameCount": 12,
+        "distinctFrames": 5
+      },
+      "revision": "Park the bad payload, repair the cause and replay. Count successful effects.",
+      "anchor": "section-32-5"
+    },
+    {
+      "number": "32.6",
+      "title": "Saga compensation",
+      "sources": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            4,
+            4
+          ]
+        },
+        {
+          "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+          "pages": [
+            16,
+            16
+          ]
+        }
+      ],
+      "design": "Fail a step in a seat reservation. Follow durable business actions and pending compensation.",
+      "reference": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html",
+      "outcome": "A saga tracks unresolved compensation until the compensating action is known to have completed.",
+      "check": "Payment failed and the release timed out. Which state is honest?",
+      "article": "src/content/java/microservices-and-distributed-systems/chapter-32/sections/32-6.mdx",
+      "goal": "Recover a held seat when a separate payment fails.",
+      "experiment": {
+        "number": "32.6",
+        "question": "Who returns a seat after payment fails?",
+        "control": "Payment",
+        "rangeOrCases": [
+          "Success",
+          "Declined",
+          "Release delayed"
+        ],
+        "stages": [
+          "Hold",
+          "Charge",
+          "Compensate",
+          "Reconcile"
+        ],
+        "initialValue": 0,
+        "visualTypes": [
+          "gauge",
+          "ledger"
+        ],
+        "frameCount": 12,
+        "distinctFrames": 5
+      },
+      "revision": "Delay the release after a decline. At which stage is the seat actually free?",
+      "anchor": "section-32-6"
+    },
+    {
+      "number": "32.7",
+      "title": "Transactional outbox",
+      "sources": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            4,
+            4
+          ]
+        },
+        {
+          "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+          "pages": [
+            16,
+            16
+          ]
+        }
+      ],
+      "design": "Crash between database commit, publish and marking a row sent. Contrast dual writes with a deduplicated relay.",
+      "reference": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html",
+      "outcome": "Recording the intended event atomically closes one failure window. Relay delivery can still repeat.",
+      "check": "Which operations must share the local transaction?",
+      "article": "src/content/java/microservices-and-distributed-systems/chapter-32/sections/32-7.mdx",
+      "goal": "Close the gap between committing a booking and publishing its event.",
+      "experiment": {
+        "number": "32.7",
+        "question": "Can the database and broker disagree?",
+        "control": "Delivery",
+        "rangeOrCases": [
+          "Two writes",
+          "Outbox",
+          "Lost confirmation"
+        ],
+        "stages": [
+          "Commit",
+          "Crash",
+          "Relay",
+          "Recover"
+        ],
+        "initialValue": 0,
+        "visualTypes": [
+          "path",
+          "ledger"
+        ],
+        "frameCount": 12,
+        "distinctFrames": 7
+      },
+      "revision": "Lose the confirmation after publishing. Compare delivery count and consumer effects.",
+      "anchor": "section-32-7"
+    }
+  ]
+}

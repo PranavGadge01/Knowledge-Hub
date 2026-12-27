@@ -1,0 +1,19 @@
+### Prove the extraction boundary
+
+Demonstrate that a catalog outage blocks new work while local receipts remain available.
+
+[Download Course Network](/assets/java/course-network.zip). Run `mvn clean verify` from its root. The integration tests start both JARs and exercise real requests.
+
+Read `NetworkIT.outagePreservesPriorResults`. In a local session reserve a seat for course 2. Stop only Catalog, read the receipt, retry the same key and then request another seat with a fresh key.
+
+<ReasoningCheck>
+
+What evidence would confirm this change?
+
+<ReasoningAnswer>
+
+The GET and replay return 200. The fresh write returns 503. A lookup by its new key returns 404.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

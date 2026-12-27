@@ -1,0 +1,93 @@
+### 30.1 Config Server resolution
+
+[Try 30.1](/library/java/microservices-and-distributed-systems/configuration-and-resilience#section-30-1) · Compare prod on main and v1, then make the configuration server unavailable.
+
+Application, profile and label answer different questions about which configuration to load.
+
+**Recall** Which identifier selects the production environment here?
+
+<details>
+<summary>Show answer</summary>
+
+The prod profile
+
+</details>
+
+### 30.2 Rolling out a property change
+
+[Try 30.2](/library/java/microservices-and-distributed-systems/configuration-and-resilience#section-30-2) · Replace only A. Route a 500 ms call to both instances and compare results.
+
+Configuration rollout can temporarily produce different behavior from identical code.
+
+**Recall** Why would only one replica time out?
+
+<details>
+<summary>Show answer</summary>
+
+Only that replica applied the shorter deadline
+
+</details>
+
+### 30.3 Circuit breaker states
+
+[Try 30.3](/library/java/microservices-and-distributed-systems/configuration-and-resilience#section-30-3) · Fail the recovery probe. Follow the next ordinary call back to the open switch.
+
+A failure percentage is evaluated only after the configured minimum number of calls.
+
+**Recall** Three of three calls failed with a configured minimum of four. What happens to the failure-rate rule?
+
+<details>
+<summary>Show answer</summary>
+
+It waits for a fourth sample
+
+</details>
+
+### 30.4 Retries and backoff
+
+[Try 30.4](/library/java/microservices-and-distributed-systems/configuration-and-resilience#section-30-4) · Keep the dependency down. Can a third 100 ms call plus backoff finish by 400 ms?
+
+A retry budget must include time already spent and all future waits.
+
+**Recall** Two 100 ms calls plus a 50 ms delay have elapsed. Can a 100 ms wait and 100 ms call fit a 400 ms deadline?
+
+<details>
+<summary>Show answer</summary>
+
+No, the total would be 450 ms
+
+</details>
+
+### 30.5 Rate limits
+
+[Try 30.5](/library/java/microservices-and-distributed-systems/configuration-and-resilience#section-30-5) · Send eight requests before the refill and two after. Count the rejections in each window.
+
+A fixed period grants a finite number of starts. Zero wait rejects excess arrivals.
+
+**Recall** What happens to a fourth arrival before the next refill here?
+
+<details>
+<summary>Show answer</summary>
+
+It is rejected immediately
+
+</details>
+
+### 30.6 Bulkheads and isolation
+
+[Try 30.6](/library/java/microservices-and-distributed-systems/configuration-and-resilience#section-30-6) · Reserve one slot. Which read loses capacity, and which write now succeeds?
+
+Concurrency caps protect scarce shared resources even when requests take longer than usual.
+
+**Recall** Which protection directly caps simultaneous calls?
+
+<details>
+<summary>Show answer</summary>
+
+A bulkhead
+
+</details>
+
+### Further reading
+
+[Config Server environment repository](https://docs.spring.io/spring-cloud-config/reference/server/environment-repository.html) · [Config Client](https://docs.spring.io/spring-cloud-config/reference/client.html) · [CircuitBreaker](https://resilience4j.readme.io/docs/circuitbreaker) · [Retry](https://resilience4j.readme.io/docs/retry) · [RateLimiter](https://resilience4j.readme.io/docs/ratelimiter) · [Bulkhead](https://resilience4j.readme.io/docs/bulkhead)

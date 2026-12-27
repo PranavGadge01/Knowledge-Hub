@@ -1,0 +1,29 @@
+import { NetworkLab } from '../../../../../components/distributed/NetworkLab'
+import { chapter29 } from '../../../../../components/distributed/chapter29'
+
+<NetworkLab experiment={chapter29[1]} />
+
+A service name is stable while a process address can change. Configure each Eureka client with its registry URL. Clients fetch registration data and can cache it. An enrollment replica can make a selection without contacting the registry on every request.
+
+```properties
+spring.application.name=enrollment
+eureka.client.serviceUrl.defaultZone=http://localhost:8761/eureka/
+eureka.client.register-with-eureka=true
+eureka.client.fetch-registry=true
+```
+
+The map key `defaultZone` is case-sensitive. The example uses one local registry. Separate hosts require reachable addresses. A gateway, discovery client and load balancer may each retain a snapshot. Compare the instance ID chosen by the caller with the server list during diagnosis. Avoid stacking redundant caches.
+
+<ReasoningCheck>
+
+If Eureka is unavailable, must all calls fail at once?
+
+<ReasoningAnswer>
+
+A client with usable cached addresses can continue temporarily. A new client with an empty cache may be unable to find any instance.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Reference · Spring Cloud Netflix](https://docs.spring.io/spring-cloud-netflix/reference/spring-cloud-netflix.html)

@@ -1,0 +1,78 @@
+### 33.1 Keycloak and delegated access
+
+[Try 33.1](/library/java/microservices-and-distributed-systems/microservices-security#section-33-1) · Change the verifier, then try an ID token. Which failure reaches the API?
+
+An ID token describes a sign-in to the client. An API accepts an appropriate access token.
+
+**Recall** Which credential does the portal send to the enrollment API?
+
+<details>
+<summary>Show answer</summary>
+
+An access token intended for enrollment
+
+</details>
+
+### 33.2 JWT acceptance rules
+
+[Try 33.2](/library/java/microservices-and-distributed-systems/microservices-security#section-33-2) · Use the wrong audience. Which three checks can pass before rejection?
+
+A trusted signature is only one condition. Validate issuer, validity and intended audience before accepting claims.
+
+**Recall** Which claim identifies the intended resource audience?
+
+<details>
+<summary>Show answer</summary>
+
+aud
+
+</details>
+
+### 33.3 Gateway and resource server
+
+[Try 33.3](/library/java/microservices-and-distributed-systems/microservices-security#section-33-3) · Try a different owner with the correct scope. Which service has enough information to refuse?
+
+A scope grants a class of operations. Authorization must still hold for the target object.
+
+**Recall** A valid reader requests another student’s private booking. What should decide access?
+
+<details>
+<summary>Show answer</summary>
+
+An ownership check against the authenticated subject
+
+</details>
+
+### 33.4 Client credentials
+
+[Try 33.4](/library/java/microservices-and-distributed-systems/microservices-security#section-33-4) · Give the service account a read-only scope. Does the identity change when the write fails?
+
+A service principal acts under its own grants. It cannot invent user delegation.
+
+**Recall** Which flow suits a confidential scheduled client acting for itself?
+
+<details>
+<summary>Show answer</summary>
+
+Client credentials
+
+</details>
+
+### 33.5 Transport and service identity
+
+[Try 33.5](/library/java/microservices-and-distributed-systems/microservices-security#section-33-5) · Compare a missing client certificate with missing permission. Which failure can produce HTTP 403?
+
+Transport trust and resource authorization are separate requirements. A failed handshake can precede HTTP.
+
+**Recall** A hostname check fails before a request is sent. What should the client do?
+
+<details>
+<summary>Show answer</summary>
+
+Stop the connection and report the trust failure
+
+</details>
+
+### Further reading
+
+[Keycloak administration](https://www.keycloak.org/docs/latest/server_admin/) · [JWT resource server](https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/jwt.html) · [Spring Security OAuth clients](https://docs.spring.io/spring-security/reference/servlet/oauth2/client/core.html) · [OAuth security best practice](https://www.rfc-editor.org/rfc/rfc9700.html)

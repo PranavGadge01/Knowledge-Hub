@@ -1,0 +1,19 @@
+### Inspect the outbox transaction
+
+Prove a failed outbox insert cannot consume the final seat.
+
+[Download Course Network](/assets/java/course-network.zip). Run `mvn clean verify` from its root. The integration tests start both JARs and exercise real requests.
+
+Open `BookingStoreTest.failedEventRollsBackTheSeat`. It preloads an event with a duplicate ID to force a failure at the last insert in `BookingStore`. Predict the seat count and the result of looking up the booking after the exception. Then check the assertions against the running H2 database.
+
+<ReasoningCheck>
+
+What evidence would confirm this change?
+
+<ReasoningAnswer>
+
+The failed transaction leaves no booking record. Course 1 still has its single seat. A new ID can now claim it, and exactly one event is associated with that successful booking.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

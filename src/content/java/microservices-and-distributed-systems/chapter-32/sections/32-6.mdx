@@ -1,0 +1,29 @@
+import { NetworkLab } from '../../../../../components/distributed/NetworkLab'
+import { chapter32 } from '../../../../../components/distributed/chapter32'
+
+<NetworkLab experiment={chapter32[5]} />
+
+A saga coordinates local transactions that cannot share one commit. Enrollment places a hold. A payment service captures or declines the charge. A decline requires a release. Each service durably records what it did. A failed release leaves a visible pending state until reconciliation.
+
+```text
+PENDING → SEAT_HELD → PAID → CONFIRMED
+                   ↘ DECLINED → RELEASE_PENDING → CANCELLED
+```
+
+An orchestrator can persist the next command and inspect timeouts. In choreography, subscribers react to facts from other services. Both approaches need duplicate-safe handlers and a way to resolve late replies. Use a reservation ID when releasing a seat. An unconditional increment for every duplicate cancellation can create capacity that never existed.
+
+Payment is a simulated extension of the booking story. The two-service download makes no financial requests.
+
+<ReasoningCheck>
+
+Why is compensation different from rollback?
+
+<ReasoningAnswer>
+
+Other observers may already have seen the first commit. Releasing the hold creates another business fact, which can itself fail and require retry.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Reference · Saga orchestration](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html)

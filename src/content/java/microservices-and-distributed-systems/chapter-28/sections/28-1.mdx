@@ -1,0 +1,32 @@
+import { NetworkLab } from '../../../../../components/distributed/NetworkLab'
+import { chapter28 } from '../../../../../components/distributed/chapter28'
+
+<NetworkLab experiment={chapter28[0]} />
+
+Synchronous work keeps the business decision waiting for a result. An asynchronous contract lets the caller continue and receive the outcome later. These choices are independent of which thread waits. A reactive client can still require a catalog response before accepting a booking.
+
+Suppose accepting an email job takes 50 ms and sending takes 500 ms. The student can receive a tracking URL after 50 ms. A successful delivery is a later fact.
+
+```http
+HTTP/1.1 202 Accepted
+Location: /jobs/71
+Content-Type: application/json
+
+{"id":71,"state":"PENDING"}
+```
+
+Persist the job before acknowledging durable acceptance. Provide a way to retrieve a final state such as SENT or FAILED. A queue absorbs short bursts but sustained arrivals above processing capacity increase age and backlog.
+
+<ReasoningCheck>
+
+Would returning 202 make booking confirmation instant?
+
+<ReasoningAnswer>
+
+It could acknowledge a pending booking attempt. Only the component that commits the seat can confirm it.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Reference · Spring HTTP clients](https://docs.spring.io/spring-framework/reference/integration/rest-clients.html)

@@ -1,0 +1,27 @@
+import { NetworkLab } from '../../../../../components/distributed/NetworkLab'
+import { chapter31 } from '../../../../../components/distributed/chapter31'
+
+<NetworkLab experiment={chapter31[2]} />
+
+Concurrent requests interleave. A timestamp alone cannot identify which controller caused a catalog log line. Establish a trace or correlation ID at ingress, propagate it on outbound calls and write it with service name, operation, outcome and duration. Aggregate structured events in a searchable store.
+
+```json
+{"service":"enrollment","requestId":"A","operation":"reserve","result":"pending"}
+{"service":"catalog","requestId":"A","operation":"find","result":"timeout"}
+```
+
+The two lines represent separate events. Filter by A and sort within the request. Different hosts can have clock skew. A trace provides parentage that a shared ID alone cannot infer. Clear diagnostic context after a request and propagate it deliberately across executors. Validate incoming identifiers and omit tokens, credentials and personal fields.
+
+<ReasoningCheck>
+
+Why does a pooled thread create a logging hazard?
+
+<ReasoningAnswer>
+
+Thread-local context can survive into an unrelated request if cleanup is skipped. Reactor also needs context propagation when work changes threads.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Reference · Tracing in Spring Boot](https://docs.spring.io/spring-boot/3.5/reference/actuator/tracing.html)

@@ -1,0 +1,31 @@
+import { NetworkLab } from '../../../../../components/distributed/NetworkLab'
+import { chapter31 } from '../../../../../components/distributed/chapter31'
+
+<NetworkLab experiment={chapter31[1]} />
+
+A counter records how often something happens. A gauge samples a current value such as active requests. A Micrometer `Timer` records the count and total duration of timed operations and can publish additional distributions. Compute a mean from total time divided by count over the same interval.
+
+```java
+Timer.Sample sample = Timer.start(registry);
+try {
+    return catalog.find(id);
+} finally {
+    sample.stop(registry.timer("catalog.lookup", "operation", "byId"));
+}
+```
+
+Choose bounded tags such as operation and outcome. A unique request ID per metric creates an unbounded number of time series. Put it in logs and traces instead. The lab computes a nearest-rank percentile from five values. For fleet-wide percentiles aggregate compatible histogram buckets. Averaging per-instance p95 values does not reconstruct the fleet distribution.
+
+<ReasoningCheck>
+
+Why include failed lookups in the timer?
+
+<ReasoningAnswer>
+
+A failing request may consume the full timeout. Omitting it would make the graph look healthier precisely when students are waiting longest.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Reference · Micrometer timers](https://docs.micrometer.io/micrometer/reference/concepts/timers.html)

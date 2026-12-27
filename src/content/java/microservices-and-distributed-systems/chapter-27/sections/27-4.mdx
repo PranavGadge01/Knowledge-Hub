@@ -1,0 +1,31 @@
+import { NetworkLab } from '../../../../../components/distributed/NetworkLab'
+import { chapter27 } from '../../../../../components/distributed/chapter27'
+
+<NetworkLab experiment={chapter27[3]} />
+
+Extract one read path first. In the Chapter 26 application the course DAO, service and controller live together. Retain the public DTO, introduce a catalog lookup interface and run the same contract tests against its local and HTTP implementations. A migration can redirect a small percentage of read traffic before completing the switch.
+
+```java
+record Course(long id, String name, int duration) {}
+interface CourseLookup {
+    Optional<Course> find(long id);
+}
+```
+
+The project uses `spring-boot-starter-web`, JDBC, H2 and Actuator in two independently packaged modules. Catalog additionally uses Security. Give each a unique `spring.application.name`, port and store. Run `mvn clean verify` at the project root. Check the resulting catalog and enrollment JARs under their own `target` folders.
+
+Spring Cloud supplies optional discovery, routing and configuration integrations. For Boot 3.5 use a compatible 2025.0.x dependency BOM when adding those starters. Keep rollback simple by keeping one writer authoritative during a cutover.
+
+<ReasoningCheck>
+
+Is a 200 response sufficient to switch traffic?
+
+<ReasoningAnswer>
+
+Compare IDs, required fields, nullability, authorization and missing-course behavior. Returning the wrong object with a successful status still breaks the contract.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Reference · Spring Cloud release trains](https://spring.io/projects/spring-cloud)

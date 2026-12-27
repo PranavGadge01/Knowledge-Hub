@@ -1,0 +1,31 @@
+import { NetworkLab } from '../../../../../components/distributed/NetworkLab'
+import { chapter33 } from '../../../../../components/distributed/chapter33'
+
+<NetworkLab experiment={chapter33[4]} />
+
+TLS protects traffic in transit and normally authenticates the server to the client. Check the trust chain, validity period and expected hostname. Mutual TLS additionally authenticates a client certificate. A service still needs a policy mapping the authenticated peer to allowed operations.
+
+```text
+Peer name       catalog.internal
+Caller identity enrollment
+Allowed         GET /courses/{id}
+Denied          DELETE /courses/{id}
+```
+
+Provision identities from a managed trust domain and rotate certificates with overlapping trust where necessary. Keep private keys in a workload-specific secret store. A TLS failure can occur before an HTTP status exists. A valid channel can still carry a request that receives 403.
+
+Course Network deliberately binds to loopback and uses a disposable local password for the catalog. It demonstrates a service boundary without configuring TLS, Keycloak or an external token provider. Do not expose that exercise to a network.
+
+<ReasoningCheck>
+
+Does the client certificate prove a student owns a booking?
+
+<ReasoningAnswer>
+
+It identifies the calling workload. User authorization requires a trusted end-user context and a check against the record.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Reference · OAuth security best practice](https://www.rfc-editor.org/rfc/rfc9700.html)

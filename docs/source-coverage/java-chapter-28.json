@@ -1,0 +1,263 @@
+{
+  "chapter": 28,
+  "id": "java-systems-28",
+  "route": "/library/java/microservices-and-distributed-systems/inter-service-communication",
+  "project": "course-network",
+  "origin": "Original teaching material developed from a syllabus outline and chapter plan. The PDF pages identify scope, not the source of the worked examples.",
+  "review": "Distinguish acceptance from completion and a nonblocking transport from an asynchronous workflow. Discuss RestTemplate in the context of the Framework version. Contrast client-side timeouts with remote commits.",
+  "exercise": "Race two requests with one key. Compare with a race for the last seat.",
+  "modelSource": "src/components/distributed/chapter28.ts",
+  "topics": [
+    {
+      "number": "28.1",
+      "title": "Waiting and acceptance",
+      "sources": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            3,
+            3
+          ]
+        },
+        {
+          "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+          "pages": [
+            16,
+            16
+          ]
+        }
+      ],
+      "design": "Change worker duration. Compare the user wait in a synchronous call and an accepted job.",
+      "reference": "https://docs.spring.io/spring-framework/reference/integration/rest-clients.html",
+      "outcome": "Acceptance and successful completion are different observable events.",
+      "check": "What does 202 communicate here?",
+      "article": "src/content/java/microservices-and-distributed-systems/chapter-28/sections/28-1.mdx",
+      "goal": "Compare time to acceptance with time to completion.",
+      "experiment": {
+        "number": "28.1",
+        "question": "How long is the student waiting?",
+        "control": "Worker time",
+        "rangeOrCases": {
+          "min": 100,
+          "max": 900,
+          "step": 100,
+          "unit": " ms"
+        },
+        "stages": [
+          "Blocking",
+          "Accepted",
+          "Finished"
+        ],
+        "initialValue": 500,
+        "visualTypes": [
+          "scale",
+          "ledger"
+        ],
+        "frameCount": 27,
+        "distinctFrames": 19
+      },
+      "revision": "Use a 900 ms worker. Compare the time of acceptance with the time a receipt is ready.",
+      "anchor": "section-28-1"
+    },
+    {
+      "number": "28.2",
+      "title": "RestClient and RestTemplate",
+      "sources": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            3,
+            3
+          ]
+        },
+        {
+          "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+          "pages": [
+            16,
+            16
+          ]
+        }
+      ],
+      "design": "Select a catalog response. Watch a blocking call distinguish data, absence and unavailability.",
+      "reference": "https://docs.spring.io/spring-framework/reference/integration/rest-clients.html",
+      "outcome": "Classify a known domain absence separately from a transport failure.",
+      "check": "Which signal establishes that the catalog explicitly rejected this course ID?",
+      "article": "src/content/java/microservices-and-distributed-systems/chapter-28/sections/28-2.mdx",
+      "goal": "Map a missing course and a failed lookup to different responses.",
+      "experiment": {
+        "number": "28.2",
+        "question": "Which outcome should the client return?",
+        "control": "Upstream",
+        "rangeOrCases": [
+          "200 with JSON",
+          "404 missing",
+          "Read timeout"
+        ],
+        "stages": [
+          "Send GET",
+          "Wait",
+          "Map result"
+        ],
+        "initialValue": 0,
+        "visualTypes": [
+          "path",
+          "scale",
+          "ledger"
+        ],
+        "frameCount": 9,
+        "distinctFrames": 7
+      },
+      "revision": "Change a missing course to a read timeout. Which response would justify correcting the course ID?",
+      "anchor": "section-28-2"
+    },
+    {
+      "number": "28.3",
+      "title": "WebClient and concurrency",
+      "sources": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            3,
+            3
+          ]
+        },
+        {
+          "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+          "pages": [
+            16,
+            16
+          ]
+        }
+      ],
+      "design": "Schedule four lookups on one or two lanes. Predict wall time and peak in-flight work.",
+      "reference": "https://docs.spring.io/spring-framework/reference/integration/rest-clients.html",
+      "outcome": "Concurrency and output ordering are different design choices.",
+      "check": "Which operation can overlap requests and still emit results in source order?",
+      "article": "src/content/java/microservices-and-distributed-systems/chapter-28/sections/28-3.mdx",
+      "goal": "Measure how bounded concurrency changes completion time.",
+      "experiment": {
+        "number": "28.3",
+        "question": "Can requests overlap on the same event loop?",
+        "control": "Parallelism",
+        "rangeOrCases": [
+          "One at a time",
+          "Two in flight"
+        ],
+        "stages": [
+          "Subscribe",
+          "First batch",
+          "All four"
+        ],
+        "initialValue": 0,
+        "visualTypes": [
+          "scale",
+          "queue"
+        ],
+        "frameCount": 6,
+        "distinctFrames": 6
+      },
+      "revision": "Schedule four requests with two in flight. Which calls overlap at 100 ms?",
+      "anchor": "section-28-3"
+    },
+    {
+      "number": "28.4",
+      "title": "Feign and HTTP interfaces",
+      "sources": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            3,
+            3
+          ]
+        },
+        {
+          "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+          "pages": [
+            16,
+            16
+          ]
+        }
+      ],
+      "design": "Change the provider path independently of the contract. Resolve the outgoing request and failure.",
+      "reference": "https://docs.spring.io/spring-cloud-openfeign/reference/",
+      "outcome": "A declarative contract describes expectations. The server must still satisfy them.",
+      "check": "What still needs a consumer test after generating a client proxy?",
+      "article": "src/content/java/microservices-and-distributed-systems/chapter-28/sections/28-4.mdx",
+      "goal": "Translate a Java interface into a request and spot a broken contract.",
+      "experiment": {
+        "number": "28.4",
+        "question": "What does a declarative call actually send?",
+        "control": "Provider route",
+        "rangeOrCases": [
+          "/courses/1",
+          "/v2/courses/1"
+        ],
+        "stages": [
+          "Interface",
+          "Resolve",
+          "Exchange"
+        ],
+        "initialValue": 0,
+        "visualTypes": [
+          "path",
+          "ledger"
+        ],
+        "frameCount": 6,
+        "distinctFrames": 6
+      },
+      "revision": "Move the provider to v2. Which URL does the existing client still send?",
+      "anchor": "section-28-4"
+    },
+    {
+      "number": "28.5",
+      "title": "Deadlines and ambiguous results",
+      "sources": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            3,
+            3
+          ]
+        },
+        {
+          "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+          "pages": [
+            16,
+            16
+          ]
+        }
+      ],
+      "design": "Move the deadline across commit and reply. Inspect what the caller knows versus what actually happened.",
+      "reference": "https://resilience4j.readme.io/docs/retry",
+      "outcome": "A timeout describes the caller’s observation. It cannot establish whether a remote transaction committed.",
+      "check": "The response timed out after commit. What should the caller do first?",
+      "article": "src/content/java/microservices-and-distributed-systems/chapter-28/sections/28-5.mdx",
+      "goal": "Determine what a timeout tells the caller about a remote write.",
+      "experiment": {
+        "number": "28.5",
+        "question": "Did the write finish before the timeout?",
+        "control": "Caller deadline",
+        "rangeOrCases": {
+          "min": 100,
+          "max": 800,
+          "step": 50,
+          "unit": " ms"
+        },
+        "stages": [
+          "Send",
+          "Commit",
+          "Response"
+        ],
+        "initialValue": 400,
+        "visualTypes": [
+          "scale",
+          "ledger"
+        ],
+        "frameCount": 45,
+        "distinctFrames": 45
+      },
+      "revision": "Try 250, 400 and 600 ms. In which cases do the caller and database disagree about what is known?",
+      "anchor": "section-28-5"
+    }
+  ]
+}

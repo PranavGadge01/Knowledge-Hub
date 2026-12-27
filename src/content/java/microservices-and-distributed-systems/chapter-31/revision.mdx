@@ -1,0 +1,78 @@
+### 31.1 Actuator probes
+
+[Try 31.1](/library/java/microservices-and-distributed-systems/monitoring-and-distributed-tracing#section-31-1) · Make Catalog optional. Is a failing dependency sufficient reason to restart Enrollment?
+
+Readiness governs traffic eligibility while liveness diagnoses process recovery.
+
+**Recall** Which probe can remove an unhealthy replica from normal traffic without requesting a restart?
+
+<details>
+<summary>Show answer</summary>
+
+Readiness
+
+</details>
+
+### 31.2 Micrometer and latency
+
+[Try 31.2](/library/java/microservices-and-distributed-systems/monitoring-and-distributed-tracing#section-31-2) · Increase only the fifth sample to 1,000 ms. Compare the mean with the nearest-rank p95.
+
+Count and total yield the mean. A few large samples can dominate the tail.
+
+**Recall** What is the mean of four 50 ms calls and one 600 ms call?
+
+<details>
+<summary>Show answer</summary>
+
+160 ms
+
+</details>
+
+### 31.3 Correlating logs
+
+[Try 31.3](/library/java/microservices-and-distributed-systems/monitoring-and-distributed-tracing#section-31-3) · Drop the ID, then filter on A. Find the missing error under its new ID.
+
+A stable identifier connects related log events even when other requests interleave.
+
+**Recall** Which field should you filter by to find one call across services?
+
+<details>
+<summary>Show answer</summary>
+
+A propagated correlation ID
+
+</details>
+
+### 31.4 Distributed trace waterfall
+
+[Try 31.4](/library/java/microservices-and-distributed-systems/monitoring-and-distributed-tracing#section-31-4) · Use a 90 ms catalog and a 120 ms policy. Which optimization now reduces response time?
+
+The critical path includes non-overlapped overhead and the longest required parallel branch.
+
+**Recall** With concurrent 180 and 120 ms children plus 20 ms overhead, what is the root duration?
+
+<details>
+<summary>Show answer</summary>
+
+200 ms
+
+</details>
+
+### 31.5 Sampling and export
+
+[Try 31.5](/library/java/microservices-and-distributed-systems/monitoring-and-distributed-tracing#section-31-5) · Compare a sampling decision with a failed exporter. Are any spans recorded in each case?
+
+A recorded span still needs a functioning export pipeline before it becomes searchable.
+
+**Recall** Which component forwards recorded spans out of the application?
+
+<details>
+<summary>Show answer</summary>
+
+Exporter
+
+</details>
+
+### Further reading
+
+[Spring Boot Actuator](https://docs.spring.io/spring-boot/3.5/reference/actuator/endpoints.html) · [Micrometer timers](https://docs.micrometer.io/micrometer/reference/concepts/timers.html) · [Tracing in Spring Boot](https://docs.spring.io/spring-boot/3.5/reference/actuator/tracing.html) · [OpenTelemetry traces](https://opentelemetry.io/docs/concepts/signals/traces/)

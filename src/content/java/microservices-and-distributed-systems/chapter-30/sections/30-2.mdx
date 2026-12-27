@@ -1,0 +1,30 @@
+import { NetworkLab } from '../../../../../components/distributed/NetworkLab'
+import { chapter30 } from '../../../../../components/distributed/chapter30'
+
+<NetworkLab experiment={chapter30[1]} />
+
+Publishing a value and activating it are two different changes. A value used to construct an HTTP transport may remain bound for the life of that bean. A process restart or a deliberately configured refresh mechanism can recreate it.
+
+In this rollout each replica gets a 500 ms response. The old timeout accepts that response. The new value rejects it. During rollout an identical request can alternate between success and failure.
+
+```properties
+# Replica A after replacement
+catalog.read-timeout=400ms
+# Previous revision used 600ms
+```
+
+For the downloadable services run a second Enrollment instance with `--server.port=8103 --catalog.read-timeout=400ms`. Its H2 store is isolated, so use this only to compare settings. A real replicated writer needs a common authoritative store or a partitioned ownership protocol. Record a non-secret config revision with every deployment.
+
+<ReasoningCheck>
+
+Will committing a rollback repair an already created transport?
+
+<ReasoningAnswer>
+
+Only after the process applies the old value and rebuilds the relevant client. Confirm the effective configuration on each replica.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Reference · Config Client](https://docs.spring.io/spring-cloud-config/reference/client.html)

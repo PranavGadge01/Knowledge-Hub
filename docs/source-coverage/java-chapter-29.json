@@ -1,0 +1,263 @@
+{
+  "chapter": 29,
+  "id": "java-systems-29",
+  "route": "/library/java/microservices-and-distributed-systems/discovery-and-api-gateway",
+  "project": "course-network",
+  "origin": "Original teaching material developed from a syllabus outline and chapter plan. The PDF pages identify scope, not the source of the worked examples.",
+  "review": "Eureka registration, eviction, client cache refresh and target selection are separate. The simplified lease clock and round-robin policy are examples. Zuul is historical context for gateway routing.",
+  "exercise": "Trace /api/courses/1 through a proposed gateway route. The local project has no gateway.",
+  "modelSource": "src/components/distributed/chapter29.ts",
+  "topics": [
+    {
+      "number": "29.1",
+      "title": "Eureka registration and leases",
+      "sources": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            3,
+            3
+          ]
+        },
+        {
+          "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+          "pages": [
+            16,
+            16
+          ]
+        }
+      ],
+      "design": "Stop heartbeats and step through the lease, eviction check and registry snapshot.",
+      "reference": "https://docs.spring.io/spring-cloud-netflix/reference/spring-cloud-netflix.html",
+      "outcome": "A heartbeat renews a registration. Removing a dead instance takes additional steps.",
+      "check": "What renews an instance lease?",
+      "article": "src/content/java/microservices-and-distributed-systems/chapter-29/sections/29-1.mdx",
+      "goal": "Follow an instance from registration through lease expiry.",
+      "experiment": {
+        "number": "29.1",
+        "question": "Does a lost heartbeat remove an instance immediately?",
+        "control": "Heartbeat",
+        "rangeOrCases": [
+          "Keep renewing",
+          "Disconnect"
+        ],
+        "stages": [
+          "Register",
+          "Renewal due",
+          "Check lease",
+          "Fetch list"
+        ],
+        "initialValue": 0,
+        "visualTypes": [
+          "path",
+          "gauge",
+          "ledger"
+        ],
+        "frameCount": 8,
+        "distinctFrames": 7
+      },
+      "revision": "Disconnect at registration. At the lease check, which list still contains the instance?",
+      "anchor": "section-29-1"
+    },
+    {
+      "number": "29.2",
+      "title": "Discovery caches",
+      "sources": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            3,
+            3
+          ]
+        },
+        {
+          "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+          "pages": [
+            16,
+            16
+          ]
+        }
+      ],
+      "design": "Change the catalog address and refresh one reader. Show why stale lists cause failed calls.",
+      "reference": "https://docs.spring.io/spring-cloud-netflix/reference/spring-cloud-netflix.html",
+      "outcome": "A registry update reaches clients on their own refresh schedules.",
+      "check": "What explains a successful request from A and a refused connection from B?",
+      "article": "src/content/java/microservices-and-distributed-systems/chapter-29/sections/29-2.mdx",
+      "goal": "Find the stale address after a service moves.",
+      "experiment": {
+        "number": "29.2",
+        "question": "Why do two callers see different addresses?",
+        "control": "Catalog address",
+        "rangeOrCases": [
+          "Keep :8101",
+          "Move to :8110"
+        ],
+        "stages": [
+          "Register",
+          "Refresh A",
+          "Call B",
+          "Refresh B"
+        ],
+        "initialValue": 0,
+        "visualTypes": [
+          "queue",
+          "ledger"
+        ],
+        "frameCount": 8,
+        "distinctFrames": 6
+      },
+      "revision": "Move Catalog to 8110. Refresh A only, then predict what B connects to.",
+      "anchor": "section-29-2"
+    },
+    {
+      "number": "29.3",
+      "title": "Balancing a pool",
+      "sources": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            3,
+            3
+          ]
+        },
+        {
+          "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+          "pages": [
+            16,
+            16
+          ]
+        }
+      ],
+      "design": "Change pool membership during six round-robin selections. Inspect counts and health exclusions.",
+      "reference": "https://docs.spring.io/spring-cloud-commons/reference/spring-cloud-commons/loadbalancer.html",
+      "outcome": "Discovery provides candidates. A selection policy chooses one eligible instance.",
+      "check": "Which component chooses an address for a client-side request?",
+      "article": "src/content/java/microservices-and-distributed-systems/chapter-29/sections/29-3.mdx",
+      "goal": "Predict how a pool update redistributes requests.",
+      "experiment": {
+        "number": "29.3",
+        "question": "How many requests reach each instance?",
+        "control": "Pool after request 3",
+        "rangeOrCases": [
+          "A, B and C",
+          "Remove B",
+          "Only A"
+        ],
+        "stages": [
+          "First three",
+          "Update pool",
+          "Next three"
+        ],
+        "initialValue": 0,
+        "visualTypes": [
+          "routes",
+          "queue"
+        ],
+        "frameCount": 9,
+        "distinctFrames": 7
+      },
+      "revision": "Remove B after three requests. Count historical and new calls to each target separately.",
+      "anchor": "section-29-3"
+    },
+    {
+      "number": "29.4",
+      "title": "Gateway route predicates",
+      "sources": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            3,
+            4
+          ]
+        },
+        {
+          "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+          "pages": [
+            16,
+            16
+          ]
+        }
+      ],
+      "design": "Vary method and route order. Resolve the first matching route before stripping a prefix.",
+      "reference": "https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/how-it-works.html",
+      "outcome": "The route matches the public path and its filter changes what the upstream receives.",
+      "check": "When is the prefix removed in this route?",
+      "article": "src/content/java/microservices-and-distributed-systems/chapter-29/sections/29-4.mdx",
+      "goal": "Work out which route wins and what path the upstream receives.",
+      "experiment": {
+        "number": "29.4",
+        "question": "Which route handles /api/courses/1?",
+        "control": "Routing",
+        "rangeOrCases": [
+          "GET first",
+          "POST request",
+          "Catch-all first"
+        ],
+        "stages": [
+          "Match",
+          "Select",
+          "Forward"
+        ],
+        "initialValue": 0,
+        "visualTypes": [
+          "routes",
+          "ledger"
+        ],
+        "frameCount": 9,
+        "distinctFrames": 9
+      },
+      "revision": "Place the catch-all first. Does the course prefix still disappear?",
+      "anchor": "section-29-4"
+    },
+    {
+      "number": "29.5",
+      "title": "Filter order and the return path",
+      "sources": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            3,
+            4
+          ]
+        },
+        {
+          "file": "ChatGPT-Structure Java Notes Plan-20261202-1732.pdf",
+          "pages": [
+            16,
+            16
+          ]
+        }
+      ],
+      "design": "Animate inbound checks and reverse response filters. Short-circuit a request at the edge and place Zuul in context.",
+      "reference": "https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/how-it-works.html",
+      "outcome": "A surrounding filter sees completion even if an inner policy ends the chain early.",
+      "check": "Which component can measure both denials and successful upstream calls?",
+      "article": "src/content/java/microservices-and-distributed-systems/chapter-29/sections/29-5.mdx",
+      "goal": "Trace the response through filters after a denied request.",
+      "experiment": {
+        "number": "29.5",
+        "question": "Which filters observe the response?",
+        "control": "Authorization",
+        "rangeOrCases": [
+          "Allow",
+          "Deny"
+        ],
+        "stages": [
+          "Start timer",
+          "Check access",
+          "Route",
+          "Unwind"
+        ],
+        "initialValue": 0,
+        "visualTypes": [
+          "exchange",
+          "ledger"
+        ],
+        "frameCount": 8,
+        "distinctFrames": 6
+      },
+      "revision": "Deny the request. Which timer still sees the response with no upstream call?",
+      "anchor": "section-29-5"
+    }
+  ]
+}

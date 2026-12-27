@@ -1,0 +1,55 @@
+import { NetworkLab } from '../../../../../components/distributed/NetworkLab'
+import { chapter32 } from '../../../../../components/distributed/chapter32'
+
+<NetworkLab experiment={chapter32[0]} />
+
+A producer records that something happened, for example `SeatReserved`. A broker decouples producer and consumer availability. An event should identify itself, its subject and its schema version. Keep payloads small and avoid sensitive fields.
+
+```json
+{"eventId":"E7","type":"SeatReserved","version":1,"courseId":1}
+```
+
+With RabbitMQ, publishers send messages to exchanges. Bind a queue using the intended routing key, then attach competing workers. Use separate queues when two subscribers each need a copy. With Kafka, create a topic, choose partition count and retention, then assign each independent application its own consumer group. Specify bootstrap addresses and agree on serializers before the first publish. A broker accepting data does not mean a worker finished.
+
+The diagram compares a conventional acknowledged queue and a retained topic. RabbitMQ streams and Kafka retention policies can change replay behavior.
+
+### Try a second reader
+
+For a disposable local Kafka 4.1 broker, follow the [Apache quickstart](https://kafka.apache.org/41/getting-started/quickstart/) through broker startup. In the Kafka distribution directory on a Unix shell, create a small topic and publish three events. These commands assume an isolated local listener on port 9092.
+
+```bash
+bin/kafka-topics.sh --bootstrap-server localhost:9092 --create \
+  --topic seat-events --partitions 2 --replication-factor 1
+printf 'E7\nE8\nE9\n' | bin/kafka-console-producer.sh \
+  --bootstrap-server localhost:9092 --topic seat-events
+bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 \
+  --topic seat-events --group audit-a --from-beginning --max-messages 3
+```
+
+Change the group to `audit-b` and run only the consumer command again. With all three records retained, the new group can read all three. Across two partitions, their display order can vary. Replication factor one is a local exercise with no redundant replica.
+
+For RabbitMQ, start with the [Java routing tutorial](https://www.rabbitmq.com/tutorials/tutorial-four-java). Given an open Java client channel and a disposable broker, use a direct exchange and a dedicated queue for audit.
+
+```java
+channel.exchangeDeclare("academy", BuiltinExchangeType.DIRECT, true);
+channel.queueDeclare("seat-audit", true, false, false, null);
+channel.queueBind("seat-audit", "academy", "seat.reserved");
+channel.basicPublish("academy", "seat.reserved", null,
+    "E7".getBytes(StandardCharsets.UTF_8));
+```
+
+Add a second queue with the same binding **after** E7. Publish E8. With both queues initially empty before binding and no active workers, the first queue has E7 and E8. The second has E8 alone. This example isolates routing. The message has no persistence flag or publisher confirmation. Lesson 32.4 covers settlement.
+
+<ReasoningCheck>
+
+Can a second RabbitMQ consumer see all earlier acknowledged deliveries by joining the same queue?
+
+<ReasoningAnswer>
+
+No. A separate bound queue can receive future copies. Historical replay needs retained data or a separate event store.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Reference · Kafka introduction](https://kafka.apache.org/41/getting-started/introduction/)

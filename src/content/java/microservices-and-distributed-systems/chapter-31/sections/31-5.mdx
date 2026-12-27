@@ -1,0 +1,27 @@
+import { NetworkLab } from '../../../../../components/distributed/NetworkLab'
+import { chapter31 } from '../../../../../components/distributed/chapter31'
+
+<NetworkLab experiment={chapter31[4]} />
+
+Actuator endpoints expose operational information. Tracing instrumentation creates spans. A sampler decides which traces are recorded for export. An exporter sends those spans to a collector or compatible backend. Zipkin and Jaeger let an operator search and inspect traces.
+
+```properties
+# Isolated local observation exercise with a compatible tracing bridge and exporter
+management.tracing.sampling.probability=1.0
+```
+
+For a Boot 3.5 integration choose Micrometer Tracing with its OpenTelemetry bridge and a compatible exporter. For an OTLP setup configure the collector receiver, transport and destination together. Check that the collector can forward to the selected backend. A full sample rate is useful in a small local exercise. In production weigh cost, sensitive attributes and coverage. The included apps ship health probes without an external trace backend.
+
+<ReasoningCheck>
+
+How can the HTTP count rise while the trace viewer is empty?
+
+<ReasoningAnswer>
+
+The request can succeed when sampling discards its trace or when export fails. Check the sampler, exporter and collector before concluding traffic stopped.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Reference · Tracing in Spring Boot](https://docs.spring.io/spring-boot/3.5/reference/actuator/tracing.html)
