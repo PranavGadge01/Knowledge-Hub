@@ -1,5 +1,7 @@
+import { TraceCode } from './TraceCode'
+import { FrameStack } from '../java-core/FrameStack'
 import { useMemo, useState, type ReactElement } from 'react'
-import { Action, JavaSample, Metrics, ResetButton, Select, SimConsole, Slider, SimulationShell, TextField } from './controls'
+import { Action, JavaSample, Metrics, ResetButton, Select, SimConsole, Slider, SimulationShell, StepControls, TextField } from './controls'
 import { analyzeStudentFile, estimateFile, javaIntDivide, normalizeUnixPath, simulateByteReads } from './models'
 
 const exceptions = [
@@ -24,26 +26,40 @@ function TryCatchExecution() {
   const [divisor,setDivisor]=useState(2);const [step,setStep]=useState(0)
   const result=javaIntDivide(10,divisor)
   const events=['Enter try block',result.error?'10 / divisor throws ArithmeticException':`10 / ${divisor} evaluates to ${result.value}`,...(result.error?['Skip remaining try statements','Run matching catch block']:['Print result','Run remaining try statements']),'Continue after try/catch']
-  const visible=events.slice(0,Math.min(step+1,events.length))
+  const active=(result.error ? [0,1,3,4,6] : [0,1,1,2,6])[step]
+  const output:string[]=[]
+  if(result.error){
+    if(step>=3) output.push('caught')
+  }else{
+    if(step>=2) output.push(String(result.value))
+    if(step>=3) output.push('after division')
+  }
+  if(step===4) output.push('continue')
   return <SimulationShell title="Try-catch execution lab" instruction="Set the divisor and step through normal or exceptional integer division.">
     <Slider label="Divisor" value={divisor} min={-10} max={10} onChange={value=>{setDivisor(value);setStep(0)}}/>
-    <JavaSample>{'try {\n  System.out.println(10 / '+divisor+');\n  System.out.println("after division");\n} catch (ArithmeticException ex) {\n  System.out.println("caught");\n}\nSystem.out.println("continue");'}</JavaSample>
-    <ol className="jn-list">{events.map((event,index)=><li key={index} aria-current={index===step?'step':undefined}>{index<step?'✓ ':index===step?'▶ ':'○ '}{event}</li>)}</ol>
-    <div className="sim-controls"><Action onClick={()=>setStep(Math.max(0,step-1))} disabled={!step}>Back</Action><Action onClick={()=>setStep(Math.min(events.length-1,step+1))} disabled={step===events.length-1}>Next step</Action><Action onClick={()=>setStep(events.length-1)}>Run all</Action><ResetButton onClick={()=>setStep(0)}/></div>
-    <SimConsole>{visible.join('\n')}</SimConsole>
+    <TraceCode label="Control through try and catch" current={active}
+      skipped={result.error && step>=2 ? [2] : !result.error && step>=4 ? [3,4] : []}
+      lines={['try {','  System.out.println(10 / '+divisor+');','  System.out.println("after division");',
+        '} catch (ArithmeticException ex) {','  System.out.println("caught");','}','System.out.println("continue");']}/>
+    <p role="status">{events[step]}</p>
+    <StepControls step={step} last={events.length-1} onStep={setStep} runAll/>
+    <SimConsole>{output.join('\n')||'No output yet'}</SimConsole>
+    <details><summary>Execution trace</summary><ol className="jn-list">{events.map((event,i)=>
+      <li key={i} aria-current={i===step?'step':undefined}>{i<step?'✓ ':''}{event}</li>)}</ol></details>
   </SimulationShell>
 }
 function StackUnwinding() {
   const [step,setStep]=useState(0)
   const frames=['main()','methodA()','methodB()','methodC()']
-  const events=['main calls methodA','methodA calls methodB','methodB calls methodC','methodC prints C starts','methodC throws IOException','methodC frame unwinds','methodB and methodA frames unwind','main catches; program continues']
+  const events=['main enters methodA','methodA prints A starts and calls methodB','methodB prints B starts and calls methodC','methodC prints C starts','10 / 0 throws ArithmeticException in methodC','methodC frame unwinds','methodB frame unwinds','methodA frame unwinds','main catches the exception','program continues']
   const logs=['A starts','B starts','C starts','Exception caught in main','Program continues']
-  const live=step<4?frames.slice(0,step+1):step<7?frames.slice(0,Math.max(1,7-step)):['main()']
+  const live=frames.slice(0,[2,3,4,4,4,3,2,1,1,1][step])
   return <SimulationShell title="Exception stack unwinding" instruction="Follow an exception from methodC through the four method frames until main handles it.">
+    <FrameStack frames={live.map((name,i)=>name+' · '+(i===0?'catches ArithmeticException':i===3?'divisor = 0':'no matching handler'))}/>
     <ol className="java-core-frames">{frames.map(frame=><li key={frame} data-active={live.includes(frame)}>{frame} {live.includes(frame)?'· frame active':step>=5&&frame!=='main()'?'· unwound':'· not yet entered'}</li>)}</ol>
-    <p role="status">Step {step+1} of 8 · {events[step]}</p>
-    <div className="sim-controls"><Action onClick={()=>setStep(Math.max(0,step-1))} disabled={!step}>Back</Action><Action onClick={()=>setStep(Math.min(7,step+1))} disabled={step===7}>Next step</Action><Action onClick={()=>setStep(7)}>Run all</Action><ResetButton onClick={()=>setStep(0)}/></div>
-    <SimConsole>{logs.slice(0,Math.min(5,Math.max(0,step-2))).join('\n')||'No output yet'}</SimConsole>
+    <p role="status">Step {step+1} of {events.length} · {events[step]}</p>
+    <StepControls step={step} last={events.length-1} onStep={setStep} runAll/>
+    <SimConsole>{logs.slice(0,[0,1,2,3,3,3,3,3,4,5][step]).join('\n')||'No output yet'}</SimConsole>
   </SimulationShell>
 }
 function ResourceFailures() {

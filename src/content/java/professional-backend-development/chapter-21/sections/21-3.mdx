@@ -1,0 +1,65 @@
+import { JoinTableExercise } from '../../../../../components/spring/PersistenceExercises'
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Which pairs reach department_doctor?"} view="route" runs={[
+  {
+    "input": "Add on owner",
+    "path": [
+      "Department 1|101, 102",
+      "Department 2|101",
+      "Join rows|(1,101) (1,102) (2,101)"
+    ],
+    "explanation": "The same doctor can belong to two departments."
+  },
+  {
+    "input": "Inverse only",
+    "path": [
+      "Doctor 102|adds 2",
+      "Department 2|still 101",
+      "New rows|0"
+    ],
+    "explanation": "The owning collection never acquired doctor 102.",
+    "failed": true
+  },
+  {
+    "input": "Duplicate pair",
+    "path": [
+      "Existing|(1,101)",
+      "Insert|(1,101)",
+      "Pair key|conflict"
+    ],
+    "explanation": "A unique pair prevents duplicate membership.",
+    "failed": true
+  }
+]} />
+
+**The join table has a composite key, so why does only ONE side control it?** A key determines which rows can coexist. JPA ownership determines which association supplies changes at flush. Assign the join table to one side and make the mirror refer to that side.
+
+```java
+// Department
+@ManyToMany
+@JoinTable(name = "department_doctor",
+    joinColumns = @JoinColumn(name = "dept_id"),
+    inverseJoinColumns = @JoinColumn(name = "doctor_id"))
+private Set<Doctor> doctors = new HashSet<>();
+
+// Doctor
+@ManyToMany(mappedBy = "doctors")
+private Set<Department> departments = new HashSet<>();
+```
+
+Update both sets through a helper. Two independently declared owners can issue competing writes. A composite primary key or unique constraint still belongs in the schema. The same pattern works for authors and books, employees and projects, or students and courses when the link only expresses membership.
+
+<JoinTableExercise />
+
+<ReasoningCheck>
+
+What if the same doctor joins two departments?
+
+<ReasoningAnswer>
+
+The pairs differ by department ID. A unique doctor ID on the join table would incorrectly forbid that membership.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

@@ -172,16 +172,16 @@ The operation still requires a mutable list with at least two elements.
 
 Oracle's generics guidance describes producer/consumer wildcard use and capture helper methods. \[Guidelines for Wildcard Use (The Java™ Tutorials \> Learning the Java Language \> Generics (Updated)); Wildcard Capture and Helper Methods (The Java™ Tutorials \> Learning the Java Language \> Generics (Updated))\]
 
-
-### Understand the why and how
-
 PECS helps choose a wildcard from the role a collection plays. A producer supplies values to your code, so an upper-bounded wildcard preserves safe reading. A consumer receives values, so a lower-bounded wildcard preserves safe writing.
+
+<ReasoningCheck>
 
 In a copy operation, the source produces T-compatible elements, and the destination consumes them. Explain why wildcard capture gives a helper method a name for one otherwise unknown type.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 A source declared with an upper bound can safely supply values of the target type. A destination with a lower bound can accept those values. Capture lets the compiler or a generic helper describe one consistent unknown type for that invocation.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

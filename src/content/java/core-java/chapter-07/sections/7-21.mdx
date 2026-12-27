@@ -146,29 +146,9 @@ Replacing an existing element through set() ordinarily does not change its size 
 
 Other implementations have their own applicable rules. For example, accessing an entry in an access-ordered LinkedHashMap can change its encounter order and invalidate an iterator.
 
-Interactive fail-fast iterator laboratory
+Imagine a new iterator over `[10, 20, 30]` with both modification counts at zero. Compare `iterator.next()` followed by `iterator.remove()` with an external `list.add(99)`. A fresh iterator records the current modification count.
 
-10
-
-Next 20
-
-1 30
-
-2
-
-modCount
-
-0 expectedModCount
-
-0
-
-iterator.next() iterator.remove()
-
-list.add(99) New iterator
-
-Iterator created.
-
-Reset laboratory
+<JavaNextLab chapter={7} id="fail-fast-iterator" />
 
 Simplified ArrayList iterator model. Real fail-fast detection is best effort and must not be used as a thread-safety mechanism.
 
@@ -280,20 +260,16 @@ characteristics();
 
 Spliterator and the Stream API will receive additional coverage in Chapter 8.
 
-## Interactive experiment
-
-<JavaNextLab chapter={7} id="fail-fast-iterator" />
-
-
-### Understand the why and how
-
 An iterator holds traversal state separate from the collection's external caller. It can advance through elements and, when supported, remove through the iterator's contract. Fail-fast behavior can detect certain unexpected structural modifications on a best-effort basis.
+
+<ReasoningCheck>
 
 If a list is modified directly while an iterator is walking it, the iterator's stored traversal assumptions can become stale. Explain why an iterator supporting remove provides the coordinated modification path.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 An iterator's traversal state can become inconsistent when the backing collection is structurally changed through another path. When supported, iterator.remove coordinates the change with its own traversal. Fail-fast detection is best effort and cannot replace thread-safety rules.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

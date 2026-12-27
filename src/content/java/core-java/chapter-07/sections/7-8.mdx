@@ -26,29 +26,11 @@ boolean added = rollNumbers.add(101);
 
 The final add() returns false because 101 is already present.
 
-Interactive List vs Set experiment
+The five inputs `10, 20, 10, 30, 20` stay in the list. The set keeps just three distinct values, `10, 20, 30`. Two duplicates are excluded.
 
-Enter comma-separated values
+<JavaNextLab chapter={7} id="list-vs-set" />
 
-10, 20, 10, 30, 20
-
-List — all values preserved
-
-10 20 10 30 20
-
-Set — unique values
-
-10 20 30
-
-List size
-
-5 Set size
-
-3 Duplicates excluded
-
-2
-
-Displays distinct text tokens in first-occurrence order, as LinkedHashSet would. HashSet itself does not guarantee iteration order.
+This example displays distinct text tokens in first-occurrence order, as LinkedHashSet would. HashSet itself does not guarantee iteration order.
 
 #### 7.8.2 HashSet internal working
 
@@ -165,43 +147,20 @@ Difference:
 
 ```
 
-Interactive set operation explorer
-
-Union Intersect A − B Symmetric 1
-
-2 3
-
-4 5 A B
-
-Highlighted elements belong to the result.
-
-Result
-
-{ 3, 4 }
-
-```java
-
-   result = new HashSet<>(a);
-   result.retainAll(b);
-
-```
-
-## Interactive experiment
-
-<JavaNextLab chapter={7} id="list-vs-set" />
+The overlap contains 3 and 4. Select a different operation to see which parts of the two sets it keeps.
 
 <JavaNextLab chapter={7} id="set-operations" />
 
-
-### Understand the why and how
-
 HashSet stores unique elements by using hashing and equality. It typically uses a HashMap internally, storing set elements as keys. Hashing narrows where to look, while equality distinguishes matching items.
+
+<ReasoningCheck>
 
 Add two separate String instances containing the same content. Their compatible hash codes and equals results allow the set to recognize the second as an existing element. Explain why a set should not rely only on unequal references.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 When equal Strings are added, their compatible hashes let lookup locate candidates and equals recognizes the existing logical element. The set rejects another equal entry even when the references identify different objects.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

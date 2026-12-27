@@ -258,16 +258,16 @@ Also remember that getOrDefault() returns the mapped null when a key is present
 
 with a null value. It does not universally replace null with the default.
 
-
-### Understand the why and how
-
 Map associates unique keys with values. A key's equality or ordering contract determines which entry a lookup refers to. A value may itself be a reference to an object.
+
+<ReasoningCheck>
 
 `map.put("id1", student)` stores a reference under the key. Putting another value for an equal key replaces the association. Explain why a map size counts key mappings and why values can repeat.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 Putting a new value for an equal key updates that key's association. The map still contains one mapping for the key, even if another mapping uses the same value reference. Size counts mappings, not distinct value identities.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

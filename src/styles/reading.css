@@ -259,8 +259,16 @@
 .answer-reveal { margin: 0 0 1.25rem; }
 .answer-reveal > summary { cursor: pointer; color: var(--accent-strong); font-weight: 660; }
 .answer-reveal[open] > summary { margin-bottom: .75rem; }
-.tutor-answer { padding: 12px 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
-.tutor-answer > p:last-child { margin-bottom: 0; }
+.article .reasoning-check {
+  margin: 1.5rem 0;
+  padding: .9rem 1.05rem;
+  border-inline-start: 2px solid var(--accent);
+  background: var(--rail);
+  border-radius: 0 8px 8px 0;
+  overflow-wrap: break-word;
+}
+.reasoning-check .reasoning-answer, .reasoning-check :is(p,ol,ul):last-child { margin-bottom: 0; }
+.article .flow .flow-state { margin: .75rem 0; color: var(--body); font-size: .88rem; }
 
 .predict-output { display: grid; gap: .6rem; margin-bottom: 1.5rem; }
 .predict-output label:first-child { display: grid; gap: .35rem; font-size: .85rem; font-weight: 620; }
@@ -419,8 +427,8 @@
 .sim-panel > code.instruction-active { background: var(--accent-soft); border-color: var(--accent); }
 
 .console {
-  background: #0d1914;
-  color: #e6f7ed;
+  background: var(--code);
+  color: var(--body);
   border: 1px solid #244033;
   padding: 11px 14px;
   border-radius: 12px;
@@ -434,14 +442,14 @@
   font-size: .74rem;
   font-weight: 640;
   letter-spacing: .02em;
-  color: #8fd4b0;
+  color: var(--success);
 }
 .console pre {
   margin: 6px 0 0;
   white-space: pre-wrap;
   font-size: .83rem;
   line-height: 1.58;
-  color: #effaf3;
+  color: var(--ink);
   overflow-wrap: anywhere;
 }
 

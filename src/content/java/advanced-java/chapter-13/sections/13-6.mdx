@@ -37,16 +37,16 @@ Try this sequence: create A → begin → persist → modify → flush. Inspect 
 
 **Connection to Chapter 10:** auto-commit, isolation, deadlocks and connection limits remain relevant. Hibernate does not make a long-running transaction inexpensive or protect an unbounded connection pool.
 
-
-### Understand the why and how
-
 A Session represents a persistence context and operations on managed entities. A transaction establishes a database unit of work. The session cooperates with transaction and connection management to execute database actions.
+
+<ReasoningCheck>
 
 Open a session, begin a transaction, perform a change, commit or roll back, and close resources according to ownership rules. Explain which object tracks managed entity state and which component determines database durability.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 The Session or EntityManager tracks managed entities and synchronizes persistence operations. The database transaction determines the commit or rollback outcome through its contract. Managing the session lifecycle and transaction boundary consistently keeps both responsibilities clear.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

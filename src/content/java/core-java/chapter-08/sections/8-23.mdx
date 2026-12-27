@@ -21,7 +21,7 @@ if (value instanceof String text) {
 
 The compiler introduces a pattern variable whose type is String when the match succeeds.
 
-<Flow steps={['Evaluate value instanceof String text', 'If false: no String binding is available', 'If true: text is bound as a String', 'Use text in the matching control-flow region']} />
+<Flow steps={['Evaluate value instanceof String text', 'If false: no String binding is available', 'If true: text is bound as a String', 'Use text in the matching control-flow region']} samples={["value = 42 or \"Java\"","42 → false","\"Java\" → true","text.length() → 4"]} states={["The pattern tests the actual object. Compare the two possible branches.","An Integer fails the test, so this branch gets no String variable.","For this alternative input the pattern binds text to the matched object.","The call is legal where the compiler knows the match succeeded."]} experiment="pattern" />
 
 #### 8.23.1 Pattern-variable scope
 
@@ -72,16 +72,16 @@ System.out.println(value instanceof String);
 
 **Output:** `false`. An instanceof type pattern also does not match null.
 
-
-### Understand the why and how
-
 A type pattern combines an instanceof test with a variable binding when the test succeeds. It lets a branch use the narrower type without repeating an explicit cast.
+
+<ReasoningCheck>
 
 If an Object o actually refers to a String, `o instanceof String text` can bind text to that same object for use where the pattern is in scope. Explain why the object is not converted into a new String and what happens when o is null.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 If o refers to a String, the pattern test succeeds and text is bound to the same reference in the appropriate scope. A null value makes instanceof false, so there is no matching object or bound variable on that branch.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

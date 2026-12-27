@@ -2,7 +2,7 @@
 
 Functional programming and lambdas lead into functional-interface contracts and method references. Streams apply those functions through source, intermediate and terminal stages; collectors and reductions organize results. Optional and java.time make absence and time explicit, while Java 9–17 adds language and data-model features.
 
-<Flow steps={['Functional programming and lambdas', 'Functional interfaces and method references', 'Stream pipelines and data processing', 'Optional and java.time', 'Java 9–17 language features']} />
+<Flow steps={['Functional programming and lambdas', 'Functional interfaces and method references', 'Stream pipelines and data processing', 'Optional and java.time', 'Java 9–17 language features']} samples={["input → behavior","String::length","[\"A\",\"Java\"] → [1,4]","findFirst() → Optional[1]","record Report(int total)"]} states={["Treat a transformation as a value you can pass.","A target such as ToIntFunction<String> fixes the required signature.","Mapping applies the chosen function to each demanded element.","Empty results can be handled explicitly. Dates can similarly be carried as typed LocalDate values.","A record can carry a summary out of the pipeline."]} experiment="report" />
 
 ### Quick revision cheat sheet
 
@@ -184,16 +184,16 @@ Tap each question to reveal the answer. There are 61 interview questions.
 
 61. When were records, text blocks and sealed classes finalized?
 
-
-### Understand the why and how
-
 Explain a complete stream operation independently of syntax. Describe source traversal, callback arguments, intermediate stages, termination and accumulated results. Then contrast a mutable builder, an immutable record component and an Optional result from the API's viewpoint.
+
+<ReasoningCheck>
 
 Return to the relevant section if you cannot tell who calls the lambda or when it executes.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 A terminal operation requests traversal and supplies or receives values from intermediate callbacks as needed. A builder can mutate its internal state, a record constrains component reassignment and an Optional expresses presence or absence. Follow each object's contract.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

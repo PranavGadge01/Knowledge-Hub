@@ -1,12 +1,10 @@
 import { useSearchParams } from 'react-router-dom'
-import { Breadcrumbs } from '../components/layout/Layout'
 import { SearchBox } from '../components/search/SearchBox'
 
 export default function SearchPage() {
   const [params, setParams] = useSearchParams()
   const query = (params.get('q') ?? '').slice(0, 160)
   return <div className="page search-page">
-    <Breadcrumbs items={[{ label: 'Search' }]} />
     <header className="search-page-header">
       <h1>Search</h1>
       <p>Find a section, code identifier, or assessment across the library.</p>

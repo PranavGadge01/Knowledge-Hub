@@ -1,0 +1,724 @@
+{
+  "sections": [
+    {
+      "id": "java-spring-15:15-1",
+      "review": {
+        "originalConcepts": [
+          "Moving construction to the caller",
+          "Who owns the engine choice?"
+        ],
+        "representationDecision": "route comparison of Inside Car / Constructor",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "Injection happens at the constructor boundary when the caller supplies an existing engine."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-15.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-spring-15:15-2",
+      "review": {
+        "originalConcepts": [
+          "Bean definitions and the container",
+          "At which point does the engine exist?"
+        ],
+        "representationDecision": "route comparison of Normal singleton / Lazy car",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "Assigning the context to a BeanFactory variable narrows the visible API while preserving the factory and its objects."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-15.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-spring-15:15-3",
+      "review": {
+        "originalConcepts": [
+          "Wiring by XML and component scanning",
+          "How does Spring discover the constructor argument?"
+        ],
+        "representationDecision": "route comparison of XML / Scan / Missing package",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "A constructor-arg ref resolves a named definition before the receiving constructor runs."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-15.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-spring-15:15-4",
+      "review": {
+        "originalConcepts": [
+          "Java configuration and third-party objects",
+          "Which engine reaches the factory method?"
+        ],
+        "representationDecision": "route comparison of Method parameter / Direct call in lite mode",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "Method parameters delegate candidate selection to the container even with configuration method proxying disabled."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-15.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-spring-15:15-5",
+      "review": {
+        "originalConcepts": [
+          "Constructor, setter and field injection",
+          "Can a Java caller forget the engine?"
+        ],
+        "representationDecision": "compare comparison of Constructor / Setter / Field",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "Spring performs field injection after construction. A plain new does not run the injection processor."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-15.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-spring-15:15-6",
+      "review": {
+        "originalConcepts": [
+          "Distinguishing missing, ambiguous and cyclic graphs",
+          "What stopped the context?"
+        ],
+        "representationDecision": "route comparison of Zero engines / Two engines / Constructor cycle",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "A constructor cycle leaves no object that can be built first, even with exactly one definition per type."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-15.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-spring-16:16-1",
+      "review": {
+        "originalConcepts": [
+          "Registration and stereotypes",
+          "What does a scan add?"
+        ],
+        "representationDecision": "route comparison of Service / Library / Plain class",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "A configuration method supplies an instance to Spring without requiring changes to the library."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-16.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-spring-16:16-2",
+      "review": {
+        "originalConcepts": [
+          "ColdDrink and candidate selection",
+          "What reaches the order constructor?"
+        ],
+        "representationDecision": "route comparison of By type / Primary Pepsi / Qualifier coke",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "The qualifier restricts eligible beans before a primary can break a tie."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-16.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-spring-16:16-3",
+      "review": {
+        "originalConcepts": [
+          "Scope and object identity",
+          "Two lookups, one object?"
+        ],
+        "representationDecision": "compare comparison of Singleton / Prototype / Request / Session",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "The singleton resolves its argument during construction. A provider moves that resolution to a later operation."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-16.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-spring-16:16-4",
+      "review": {
+        "originalConcepts": [
+          "From creation to a usable bean",
+          "When can the till use its setter?"
+        ],
+        "representationDecision": "timeline comparison of Constructor / Read too early",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "Dependency population precedes the usual initialization callbacks."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-16.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-spring-16:16-5",
+      "review": {
+        "originalConcepts": [
+          "Processors and destruction",
+          "Who cleans up the instance?"
+        ],
+        "representationDecision": "timeline comparison of Managed singleton / Prototype",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "Post-processing the instance after initialization is one opportunity to expose a proxy."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-16.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-spring-17:17-1",
+      "review": {
+        "originalConcepts": [
+          "Initializr and project structure",
+          "Where does each generated file belong?"
+        ],
+        "representationDecision": "compare comparison of Java / Configuration / Tests",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "Production resources are copied to the runtime classpath. Test output and editor metadata are separate."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-17.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-spring-17:17-2",
+      "review": {
+        "originalConcepts": [
+          "Starters, parent and auto-configuration",
+          "Does the classpath guarantee a server?"
+        ],
+        "representationDecision": "route comparison of Web starter / Non-web mode",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "A starter changes the available classes. Boot evaluates conditions at runtime to decide which defaults apply."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-17.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-spring-17:17-3",
+      "review": {
+        "originalConcepts": [
+          "The return type of SpringApplication.run",
+          "What does the reference let you call?"
+        ],
+        "representationDecision": "route comparison of ApplicationContext / Configurable context",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "ConfigurableApplicationContext extends ApplicationContext and exposes lifecycle control. Narrowing the reference preserves identity."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-17.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-spring-17:17-4",
+      "review": {
+        "originalConcepts": [
+          "Finding Temp and the outside package",
+          "Which package roots are searched?"
+        ],
+        "representationDecision": "route comparison of Default root / Explicit roots / Separate config",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "Default component scanning descends from the application package. An explicit additional root reaches its sibling."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-17.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-spring-17:17-5",
+      "review": {
+        "originalConcepts": [
+          "Properties, YAML and profiles",
+          "What does GET /home return?"
+        ],
+        "representationDecision": "route comparison of Default / Lab / Override",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "The command-line override outranks these packaged profile and base values."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-17.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-spring-17:17-6",
+      "review": {
+        "originalConcepts": [
+          "Packaging and the first HTTP response",
+          "Where does a returned String go?"
+        ],
+        "representationDecision": "route comparison of Controller / Response body / Wrong path",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "The Boot Maven plugin repackages the application with a launcher and runtime libraries."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-17.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-spring-18:18-1",
+      "review": {
+        "originalConcepts": [
+          "Business logic and cross-cutting concerns",
+          "Where should an announcement live?"
+        ],
+        "representationDecision": "timeline comparison of Inline / Aspect",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "Validation changes which products can exist. A timing policy can observe many operations independently."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-18.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-spring-18:18-2",
+      "review": {
+        "originalConcepts": [
+          "Join points, proxies and self-invocation",
+          "Does this call cross a proxy?"
+        ],
+        "representationDecision": "route comparison of Injected service / Manual instance / Internal call",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "An internal call does not enter the managed proxy a second time."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-18.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-spring-18:18-3",
+      "review": {
+        "originalConcepts": [
+          "Reading execution and within expressions",
+          "Which executions match the named pointcut?"
+        ],
+        "representationDecision": "route comparison of createProduct / remove / Other service",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "Two dots in the argument list allow any number of parameters, including zero."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-18.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-spring-18:18-4",
+      "review": {
+        "originalConcepts": [
+          "Before, after and the two exits",
+          "Which callback announces a failed product?"
+        ],
+        "representationDecision": "timeline comparison of Normal return / Rejected name / Original @After",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "After advice has finally semantics. Reserve an announcement about a returned product for a normal return."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-18.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-spring-18:18-5",
+      "review": {
+        "originalConcepts": [
+          "Around advice and Product Desk",
+          "What can proceed change?"
+        ],
+        "representationDecision": "timeline comparison of One call / Failure / Two calls",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "A finally block measures both exits. Returning from finally could hide the original failure."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-18.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    }
+  ],
+  "supplementalArticles": [
+    {
+      "chapterId": "java-spring-15",
+      "kind": "intro",
+      "review": {
+        "originalConcepts": [
+          "Moving construction to the caller",
+          "Bean definitions and the container",
+          "Wiring by XML and component scanning",
+          "Java configuration and third-party objects",
+          "Constructor, setter and field injection",
+          "Distinguishing missing, ambiguous and cyclic graphs"
+        ],
+        "representationDecision": "Identify the source and project.",
+        "verification": {
+          "siteRender": "passed",
+          "behavior": "Verified on both layouts in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "chapterId": "java-spring-15",
+      "kind": "practice",
+      "review": {
+        "originalConcepts": [
+          "Moving construction to the caller",
+          "Bean definitions and the container",
+          "Wiring by XML and component scanning",
+          "Java configuration and third-party objects",
+          "Constructor, setter and field injection",
+          "Distinguishing missing, ambiguous and cyclic graphs"
+        ],
+        "representationDecision": "Apply a controlled change to the project.",
+        "verification": {
+          "siteRender": "passed",
+          "behavior": "Verified on both layouts in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "chapterId": "java-spring-15",
+      "kind": "revision",
+      "review": {
+        "originalConcepts": [
+          "Moving construction to the caller",
+          "Bean definitions and the container",
+          "Wiring by XML and component scanning",
+          "Java configuration and third-party objects",
+          "Constructor, setter and field injection",
+          "Distinguishing missing, ambiguous and cyclic graphs"
+        ],
+        "representationDecision": "Recall and check each decision.",
+        "verification": {
+          "siteRender": "passed",
+          "behavior": "Verified on both layouts in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "chapterId": "java-spring-16",
+      "kind": "intro",
+      "review": {
+        "originalConcepts": [
+          "Registration and stereotypes",
+          "ColdDrink and candidate selection",
+          "Scope and object identity",
+          "From creation to a usable bean",
+          "Processors and destruction"
+        ],
+        "representationDecision": "Identify the source and project.",
+        "verification": {
+          "siteRender": "passed",
+          "behavior": "Verified on both layouts in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "chapterId": "java-spring-16",
+      "kind": "practice",
+      "review": {
+        "originalConcepts": [
+          "Registration and stereotypes",
+          "ColdDrink and candidate selection",
+          "Scope and object identity",
+          "From creation to a usable bean",
+          "Processors and destruction"
+        ],
+        "representationDecision": "Apply a controlled change to the project.",
+        "verification": {
+          "siteRender": "passed",
+          "behavior": "Verified on both layouts in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "chapterId": "java-spring-16",
+      "kind": "revision",
+      "review": {
+        "originalConcepts": [
+          "Registration and stereotypes",
+          "ColdDrink and candidate selection",
+          "Scope and object identity",
+          "From creation to a usable bean",
+          "Processors and destruction"
+        ],
+        "representationDecision": "Recall and check each decision.",
+        "verification": {
+          "siteRender": "passed",
+          "behavior": "Verified on both layouts in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "chapterId": "java-spring-17",
+      "kind": "intro",
+      "review": {
+        "originalConcepts": [
+          "Initializr and project structure",
+          "Starters, parent and auto-configuration",
+          "The return type of SpringApplication.run",
+          "Finding Temp and the outside package",
+          "Properties, YAML and profiles",
+          "Packaging and the first HTTP response"
+        ],
+        "representationDecision": "Identify the source and project.",
+        "verification": {
+          "siteRender": "passed",
+          "behavior": "Verified on both layouts in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "chapterId": "java-spring-17",
+      "kind": "practice",
+      "review": {
+        "originalConcepts": [
+          "Initializr and project structure",
+          "Starters, parent and auto-configuration",
+          "The return type of SpringApplication.run",
+          "Finding Temp and the outside package",
+          "Properties, YAML and profiles",
+          "Packaging and the first HTTP response"
+        ],
+        "representationDecision": "Apply a controlled change to the project.",
+        "verification": {
+          "siteRender": "passed",
+          "behavior": "Verified on both layouts in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "chapterId": "java-spring-17",
+      "kind": "revision",
+      "review": {
+        "originalConcepts": [
+          "Initializr and project structure",
+          "Starters, parent and auto-configuration",
+          "The return type of SpringApplication.run",
+          "Finding Temp and the outside package",
+          "Properties, YAML and profiles",
+          "Packaging and the first HTTP response"
+        ],
+        "representationDecision": "Recall and check each decision.",
+        "verification": {
+          "siteRender": "passed",
+          "behavior": "Verified on both layouts in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "chapterId": "java-spring-18",
+      "kind": "intro",
+      "review": {
+        "originalConcepts": [
+          "Business logic and cross-cutting concerns",
+          "Join points, proxies and self-invocation",
+          "Reading execution and within expressions",
+          "Before, after and the two exits",
+          "Around advice and Product Desk"
+        ],
+        "representationDecision": "Identify the source and project.",
+        "verification": {
+          "siteRender": "passed",
+          "behavior": "Verified on both layouts in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "chapterId": "java-spring-18",
+      "kind": "practice",
+      "review": {
+        "originalConcepts": [
+          "Business logic and cross-cutting concerns",
+          "Join points, proxies and self-invocation",
+          "Reading execution and within expressions",
+          "Before, after and the two exits",
+          "Around advice and Product Desk"
+        ],
+        "representationDecision": "Apply a controlled change to the project.",
+        "verification": {
+          "siteRender": "passed",
+          "behavior": "Verified on both layouts in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "chapterId": "java-spring-18",
+      "kind": "revision",
+      "review": {
+        "originalConcepts": [
+          "Business logic and cross-cutting concerns",
+          "Join points, proxies and self-invocation",
+          "Reading execution and within expressions",
+          "Before, after and the two exits",
+          "Around advice and Product Desk"
+        ],
+        "representationDecision": "Recall and check each decision.",
+        "verification": {
+          "siteRender": "passed",
+          "behavior": "Verified on both layouts in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    }
+  ]
+}

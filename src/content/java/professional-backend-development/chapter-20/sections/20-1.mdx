@@ -1,0 +1,52 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Who writes the select statement?"} view="route" runs={[
+  {
+    "input": "JDBC",
+    "path": [
+      "Developer|SQL and cursor",
+      "Driver|rows",
+      "Developer|new Patient"
+    ],
+    "explanation": "Manual code maps each row."
+  },
+  {
+    "input": "Spring JDBC",
+    "path": [
+      "Developer|SQL",
+      "Template|cursor",
+      "RowMapper|Patient"
+    ],
+    "explanation": "The template handles the repetitive work."
+  },
+  {
+    "input": "Spring Data JPA",
+    "path": [
+      "Repository|findById",
+      "EntityManager|find",
+      "Hibernate|SQL on a miss"
+    ],
+    "explanation": "The provider can also satisfy the lookup from managed state."
+  }
+]} />
+
+Object-relational mapping connects Java objects to relational tables. The notes call Jakarta Persistence the recipe book and Hibernate the chef. The specification defines the mapping annotations, contracts and lifecycle. A provider implements those contracts. Spring Data adds a repository abstraction above the provider.
+
+```java
+Patient patient = entityManager.find(Patient.class, 7L);
+Optional<Patient> found = patients.findById(7L);
+```
+
+The first call can return null. The second represents absence explicitly. Switching providers may still change generated SQL, fetch plans and supported extensions. Inspect those before changing a working system.
+
+<ReasoningCheck>
+
+Can you use JPA without Spring Data repositories?
+
+<ReasoningAnswer>
+
+Yes. Work directly through an EntityManager in a suitable transaction. Spring Data supplies reusable repository behavior.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

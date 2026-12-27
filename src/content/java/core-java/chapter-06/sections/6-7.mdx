@@ -171,16 +171,16 @@ Your original notes already identify that finalize() is unreliable. That is corr
 
 Do not use finalization for closing files or database connections. We will instead use explicit close() operations and try-with-resources.
 
-
-### Understand the why and how
-
 A finally block expresses cleanup that must usually happen as control leaves the associated try statement, whether execution completes normally, returns, or propagates an exception. A finally action can itself complete abruptly and change the eventual outcome.
+
+<ReasoningCheck>
 
 Trace a try that returns 7 and a finally that prints "cleanup". The print happens before the return completes. Explain why serious process termination can prevent cleanup and why returning from finally can obscure an earlier outcome.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 The return value 7 is evaluated and the finally block executes before it is returned. If finally itself throws or returns, the previous completion can be replaced. Process-level termination can also prevent normal Java cleanup.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

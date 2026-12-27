@@ -1,0 +1,35 @@
+import { expect, test } from '@playwright/test'
+
+const garage='/library/java/spring-framework-and-boot/introduction-to-spring-and-maven#section-14-'
+test('the operation picker follows dispatch and resets for a null engine',async({page})=>{
+  await page.goto(garage+'3')
+  const lab=page.locator('.garage-lab')
+  await lab.getByRole('tab').nth(2).click()
+  const run=lab.locator('.garage-run:visible')
+  await run.getByRole('button',{name:'Electric',exact:true}).click()
+  await run.locator('.engine-steps button').nth(5).click()
+  await expect(run.locator('.garage-trace')).toContainText('Electric engine started')
+  await run.getByText('Pass null',{exact:true}).click()
+  await expect(run.locator('.engine-steps button')).toHaveCount(3)
+  await expect(run.locator('.engine-steps [aria-current]')).toContainText('1')
+})
+
+test('POM, dependency scope and Maven goal controls show consistent evidence',async({page})=>{
+  await page.goto(garage+'5')
+  const tabs=page.locator('.garage-lab').getByRole('tab')
+  await tabs.nth(2).click()
+  await expect(page.locator('.pom-scope:visible')).toContainText('Spring + JUnit')
+  await page.goto(garage+'6')
+  await page.locator('.garage-tree-toggle').getByText('Main',{exact:true}).click()
+  await expect(page.locator('.scope-map [data-excluded=true]')).toContainText('junit-jupiter')
+  await page.goto(garage+'7')
+  await page.getByRole('button',{name:'Inspect package',exact:true}).click()
+  await expect(page.locator('.goal-trace')).toContainText('garage-1.0.0.jar')
+  await page.getByLabel('Make CarTest fail').check()
+  await expect(page.getByRole('button',{name:'Inspect package',exact:true})).toHaveCount(0)
+  await page.getByRole('button',{name:'Inspect test',exact:true}).click()
+  await expect(page.locator('.goal-trace')).toContainText('build stops here')
+  await page.goto(garage+'8')
+  await page.getByLabel('Project file').selectOption('CarTest.java')
+  await expect(page.locator('.file-purpose')).toContainText('Test source')
+})

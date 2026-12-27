@@ -4,7 +4,7 @@ A producer generates data.
 
 A consumer processes data. A shared buffer allows both sides to operate without needing to execute at exactly the same speed.
 
-<Flow steps={['Producer generates jobs', 'Bounded FIFO queue stores Job A, Job B and Job C', 'Consumer removes and processes jobs']} />
+<Flow steps={['Producer generates jobs', 'Bounded FIFO queue stores Job A, Job B and Job C', 'Consumer removes and processes jobs']} samples={["A → B → C","front [A B C] back","take() → A · [B C]"]} states={["The producer submits jobs in this order.","At capacity three, another blocking put must wait for space.","Removing the oldest job frees one position."]} experiment="take" />
 
 The producer waits if the buffer is full; the consumer waits if it is empty.
 
@@ -59,16 +59,16 @@ A poison pill alone also does not solve every failure or interruption scenario.
 
 <Download id="reconstructed-concurrency" />
 
-
-### Understand the why and how
-
 The producer-consumer problem separates generating work from processing work. A shared buffer holds tasks temporarily and requires a policy for empty and full states. BlockingQueue combines storage and waiting behavior so callers can coordinate safely.
+
+<ReasoningCheck>
 
 If a bounded queue is full, a blocking put waits for capacity until its conditions allow progress. A take removes an available item or waits. Explain how capacity limits prevent unrestricted growth when producers outpace consumers.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 The bounded buffer stores at most its configured capacity. Blocking insertion waits when it is full, while taking waits when empty. This creates backpressure on producers rather than allowing unlimited pending memory growth.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

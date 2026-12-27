@@ -1,0 +1,54 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Which layer owns each decision?"} view="timeline" runs={[
+  {
+    "input": "HTTP",
+    "path": [
+      "Controller|shape and status",
+      "Service|create once",
+      "DAO|bound insert",
+      "Response|201"
+    ],
+    "explanation": "The controller documents the transport contract."
+  },
+  {
+    "input": "Duplicate",
+    "path": [
+      "DAO|constraint",
+      "Service|transaction aborts",
+      "Advice|409"
+    ],
+    "explanation": "Document the conflict so a client can recover."
+  }
+]} />
+
+Describe paths, media types, request schemas, security requirements, pagination limits and failure responses in OpenAPI. Examples should include one happy path and one recoverable failure. The following is a response fragment for the course POST.
+
+```yaml
+responses:
+  '201':
+    description: Course created
+    headers:
+      Location:
+        schema: { type: string, format: uri-reference }
+  '400':
+    description: Invalid input
+  '409':
+    description: Course ID already exists
+```
+
+Document 401 and 403 alongside the Basic authentication and CSRF requirements. Check examples against the same MockMvc assertions as the endpoint. Keep business rules in the service so another client can reuse them.
+
+*Handbook extension based on the syllabus.*
+
+<ReasoningCheck>
+
+Why document errors alongside a successful response?
+
+<ReasoningAnswer>
+
+Clients need to distinguish a correction they can make from an authorization problem or a server failure.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

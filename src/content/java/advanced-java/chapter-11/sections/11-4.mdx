@@ -42,16 +42,16 @@ The source ProductServlet uses doGet, doPost, doPut and doDelete to illustrate d
 
 **Version addition:** Servlet 6.1 also provides doPatch for HTTP PATCH. PATCH requests describe partial changes and are not inherently safe or idempotent; the semantics of a particular patch format and operation matter. The original source table predates this addition. See the [Servlet 6.1 HttpServlet API](https://jakarta.ee/specifications/servlet/6.1/apidocs/jakarta.servlet/jakarta/servlet/http/HttpServlet.html).
 
-
-### Understand the why and how
-
 An HTTP method describes the request's intended semantics. GET is used for retrieval and POST commonly submits data for processing. A status code communicates the result at the HTTP protocol level. Content-Type describes the representation sent in a body.
+
+<ReasoningCheck>
 
 A POST creating a student may succeed with a creation status or fail because the input is invalid. Explain why a successful response, a response body and a successful business operation have related but distinct meanings.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 The HTTP status describes the protocol-level outcome, and the body can supply a representation or explanation of that outcome. A business operation such as creating a student should only be reported successful when the application actually completed its required work.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

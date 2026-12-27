@@ -18,6 +18,19 @@ function Quiz({ questions, chapterId }: { questions: Question[]; chapterId: stri
     <header><span className="tile-icon"><ClipboardCheck size={20} /></span><div><h3 id="quiz">Chapter quiz</h3><p>Choose one answer per question. Submit to see your score and explanations.</p></div></header>
     <div className="quiz-summary"><strong>{result.answered} / {result.total} answered</strong>{latest && <span>Latest saved score {latest.score}/{latest.total}</span>}</div>
     <progress className="meter" value={result.answered} max={result.total} aria-label="Questions answered" />
+    <nav className="quiz-map" aria-label="Jump to a quiz question">
+      {result.rows.map((row,i)=>{
+        if (mistakesOnly && row.correct) return null
+        const state = submitted ? (row.correct ? 'correct' : 'incorrect') : row.choice === null ? 'unanswered' : 'answered'
+        return <button key={row.id} type="button" data-state={state}
+          aria-label={'Question '+(i+1)+', '+state} title={'Question '+(i+1)+', '+state}
+          onClick={()=>{
+            const question = document.getElementById('quiz-'+row.id)
+            question?.scrollIntoView({block:'start'})
+            question?.querySelector('legend')?.focus({preventScroll:true})
+          }}>{i+1}</button>
+      })}
+    </nav>
     {submitted && <div className="quiz-feedback" role="status"><strong>Score {result.score} / {result.total}</strong><span>Attempt saved in this browser.</span>
       {result.score < result.total && <label className="inline-check"><input type="checkbox" checked={mistakesOnly} onChange={event => setMistakesOnly(event.target.checked)} /> Review incorrect answers</label>}
     </div>}
@@ -29,7 +42,7 @@ function Quiz({ questions, chapterId }: { questions: Question[]; chapterId: stri
       requestAnimationFrame(() => document.getElementById('quiz')?.scrollIntoView())
     }}>
       {questions.map((question, i) => (!mistakesOnly || !result.rows[i].correct) && <fieldset key={question.id} id={`quiz-${question.id}`} disabled={submitted}>
-        <legend>{i + 1}. {question.question}</legend>
+        <legend tabIndex={-1}>{i + 1}. {question.question}</legend>
         {question.options.map((option, index) => <label key={option} className={`quiz-option ${submitted && index === question.correct ? 'correct' : ''} ${submitted && answers[question.id] === index && index !== question.correct ? 'incorrect' : ''}`}>
           <input type="radio" name={`quiz-${chapterId}-${question.id}`} checked={answers[question.id] === index} onChange={() => setAnswers(previous => ({ ...previous, [question.id]: index }))} /> {option}
         </label>)}

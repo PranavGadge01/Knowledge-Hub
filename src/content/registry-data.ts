@@ -12,11 +12,25 @@ import { javaChapter11 } from './java/chapter-11'
 import { javaChapter12 } from './java/chapter-12'
 import { javaChapter13 } from './java/chapter-13'
 import { javaChapter14 } from './java/chapter-14'
+import { javaChapter15 } from './java/chapter-15'
+import { javaChapter16 } from './java/chapter-16'
+import { javaChapter17 } from './java/chapter-17'
+import { javaChapter18 } from './java/chapter-18'
+import { javaChapter19 } from './java/chapter-19'
+import { javaChapter20 } from './java/chapter-20'
+import { javaChapter21 } from './java/chapter-21'
+import { javaChapter22 } from './java/chapter-22'
+import { javaChapter23 } from './java/chapter-23'
+import { javaChapter24 } from './java/chapter-24'
+import { javaChapter25 } from './java/chapter-25'
+import { javaChapter26 } from './java/chapter-26'
 import { javaVolumes } from './java/roadmap'
 import type { Chapter, Subject } from './types'
 
 export const chapters: Chapter[] = [javaChapter, javaChapter02, javaChapter03, javaChapter04, javaChapter05,
-  javaChapter06, javaChapter07, javaChapter08, javaChapter09, javaChapter10, javaChapter11, javaChapter12, javaChapter13, javaChapter14]
+  javaChapter06, javaChapter07, javaChapter08, javaChapter09, javaChapter10, javaChapter11, javaChapter12, javaChapter13, javaChapter14,
+  javaChapter15, javaChapter16, javaChapter17, javaChapter18,
+  javaChapter19, javaChapter20, javaChapter21, javaChapter22, javaChapter23, javaChapter24, javaChapter25, javaChapter26]
 export const subjects: Subject[] = [{
   id: 'java',
   name: 'Java Master Notes',

@@ -9,6 +9,17 @@ export const sectionHref = (chapter: Chapter, anchor: string) => `${chapter.path
 export const availableChapter = (subjectId: string, number: number) => chapters.find(chapter => chapter.subjectId === subjectId && chapter.number === number)
 export const sectionsCount = chapters.reduce((sum, chapter) => sum + chapter.sections.length, 0)
 
+export function matchesTopic(section: Chapter['sections'][number], query: string) {
+  const term = query.trim().toLowerCase()
+  if (/^\d+\.\d+$/.test(term)) return section.number === term
+  return !!term && (section.number + ' ' + section.title).toLowerCase().includes(term)
+}
+
+export function topicProgress(entries: Chapter[], completed: Set<string>) {
+  const topics = entries.flatMap(chapter => chapter.sections)
+  return { count: topics.filter(topic => completed.has(topic.id)).length, total: topics.length }
+}
+
 export function validateRegistry(subjectList: Subject[], chapterList: Chapter[], files?: Set<string>) {
   const globalIds = new Set<string>()
   const paths = new Set<string>()

@@ -1,0 +1,21 @@
+### Swap an engine without editing Car
+
+Make the factory return an Engine subclass whose start method returns Quiet. Preserve the XML and scan results.
+
+[Download the Maven project](/assets/java/product-desk.zip). Unzip it and open the directory containing `pom.xml`. Run `mvn clean verify` before making changes.
+
+Change only `WiringTest.Factory.engine()` and split the assertion in `sameCarFourWays`. Run `mvn -Dtest=WiringTest test`.
+
+<ReasoningCheck>
+
+Which assertion should change if the contexts are independent?
+
+<ReasoningAnswer>
+
+Only the factory-created car should report Quiet. A changed result in every context suggests that you edited the shared Engine implementation instead.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Official reference](https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-collaborators.html).

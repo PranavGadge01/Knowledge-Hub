@@ -1,3 +1,4 @@
+import { StepPlayback } from '../../content/StepPlayback'
 import { useState, type CSSProperties, type ReactNode } from 'react'
 import { ArrowLeft, ArrowRight, RotateCcw, Terminal } from 'lucide-react'
 import { parseInt32 } from '../models'
@@ -40,6 +41,7 @@ function StepControls({ step, last, setStep, reset, next = 'Next step', other }:
   return <div className="sim-controls">
     <button className="button" type="button" disabled={step === 0} onClick={() => setStep(step - 1)}><ArrowLeft size={15} /> Previous step</button>
     <button className="button primary" type="button" disabled={step === last} onClick={() => setStep(step + 1)}>{next} <ArrowRight size={15} /></button>
+    <StepPlayback step={step} last={last} onStep={setStep}/>
     {other}
     <button className="button" type="button" onClick={reset}><RotateCcw size={15} /> Reset</button>
   </div>

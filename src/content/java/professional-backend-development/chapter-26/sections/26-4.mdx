@@ -1,0 +1,58 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Why can an authenticated editor still get 403?"} view="timeline" runs={[
+  {
+    "input": "Missing token",
+    "path": [
+      "Session|A",
+      "POST|no CSRF header",
+      "Response|403"
+    ],
+    "explanation": "The request lacks proof tied to this session.",
+    "failed": true
+  },
+  {
+    "input": "New session",
+    "path": [
+      "GET token|session A",
+      "POST|session B",
+      "Response|403"
+    ],
+    "explanation": "Fetch a fresh token for the current session.",
+    "failed": true
+  },
+  {
+    "input": "Same session",
+    "path": [
+      "GET /csrf|cookie and token",
+      "POST|matching header",
+      "Role|editor",
+      "Result|201 for new ID"
+    ],
+    "explanation": "Keep the cookie and use the returned header name."
+  }
+]} />
+
+A browser may attach cookies or cached Basic credentials automatically. CSRF defenses require an additional value for a state-changing request. Spring's servlet defaults enable this protection. The sample exposes a `CsrfToken` to an authenticated client through `GET /csrf`.
+
+```java
+mvc.perform(post("/courses").with(csrf())
+    .contentType("application/json").content(SPRING))
+    .andExpect(status().isCreated());
+```
+
+The test assumes an editor and a fresh ID. CORS controls which origins can read a response in a browser. Some cross-origin requests can be sent without preflight. Maintain CSRF protection for automatically authenticated requests even when CORS is restrictive.
+
+*Handbook extension based on the syllabus.*
+
+<ReasoningCheck>
+
+Why does a successful GET fail to prove POST will work?
+
+<ReasoningAnswer>
+
+GET is normally exempt from CSRF checks and the read rule is broader. A write must satisfy both additional conditions.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

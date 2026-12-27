@@ -4,7 +4,7 @@
 
 Intermediate operations do not ordinarily begin processing the source elements merely because the pipeline has been constructed. Consider:
 
-<Flow steps={['Construct the source and intermediate stages', 'No source elements are processed yet', 'A terminal operation starts traversal', 'Elements pass through the stages as needed']} />
+<Flow steps={['Construct the source and intermediate stages', 'No source elements are processed yet', 'A terminal operation starts traversal', 'Elements pass through the stages as needed']} samples={["[1,2,3] → filter(even)","predicate calls = 0","count()","1 ✕ · 2 ✓ · 3 ✕ → 1"]} states={["The pipeline stores the predicate.","Building the pipeline alone visits no elements.","This filter makes the output size depend on the data.","Only 2 contributes to the final count."]} experiment="lazy" />
 
 ```java
 import java.util.Arrays;
@@ -122,16 +122,16 @@ Select a terminal operation, then use Next step to follow the current Java line,
 
 The trace is a predefined sequential teaching model. Actual implementation optimizations and parallel evaluation can change internal execution. No arbitrary Java runs in the browser.
 
-
-### Understand the why and how
-
 Laziness means intermediate stream operations describe work whose execution is usually postponed until a terminal operation runs. A pipeline may process an element through several stages before advancing to another, and short-circuit operations can stop early.
 
-For filter followed by findFirst, once a matching element is found, later elements may be skipped. Explain why adding a print inside a predicate is a poor way to rely on all elements being visited.
+<ReasoningCheck>
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+For a sequential stream over `[1, 2, 3, 4]`, compare `filter(n -> n % 2 == 0).findFirst()` and the same filter followed by `count()`. What does each terminal operation need to know?
 
-findFirst needs only an appropriate first matching element, so traversal can stop after a result is found. Java also permits some optimizations of stream evaluation. Printing inside a predicate is unsuitable when the program needs a guaranteed action for every input.
+<ReasoningAnswer>
 
-</details>
+`findFirst()` returns `Optional[2]` once it has an encounter-order match. `count()` returns `2` because both even values qualify. A short-circuit result does not require visiting the rest, and the API permits optimizations that skip operations whose results cannot affect the outcome. Treat side effects in intermediate operations as unsuitable for required work. [Java 17 Stream package specification](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/stream/package-summary.html)
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

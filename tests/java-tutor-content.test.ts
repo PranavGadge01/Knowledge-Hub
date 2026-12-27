@@ -8,15 +8,27 @@ import * as chapter08 from '../src/content/java/core-java/chapter-08/assessment'
 import * as chapter09 from '../src/content/java/core-java/chapter-09/assessment'
 
 describe('Java tutorial reasoning and assessment feedback', () => {
-  it('has a reader-controlled reasoning answer in every reviewed section', () => {
-    const reviewed = chapters.filter(chapter => chapter.subjectId === 'java' && chapter.number <= 13)
-    expect(reviewed).toHaveLength(13)
-    for (const chapter of reviewed) {
+  it('gives every Java section a visible reasoning prompt and a separate answer', () => {
+    const prompts = new Set<string>()
+    const answers = new Set<string>()
+    for (const chapter of chapters.filter(chapter => chapter.subjectId === 'java')) {
       for (const section of chapter.sections) {
         const article = readFileSync(path.join(process.cwd(), 'src', 'content', section.file), 'utf8')
-        expect(article, section.id).toContain('### Understand the why and how')
-        expect(article, section.id).toContain('<details className="answer-reveal tutor-answer">')
-        expect(article, section.id).toContain('<summary>Check your reasoning</summary>')
+        expect(article, section.id).not.toMatch(/### Understand the why and how|tutor-answer/)
+        const checks = [...article.matchAll(/<ReasoningCheck>([\s\S]*?)<\/ReasoningCheck>/g)]
+        expect(checks.length, section.id).toBeGreaterThan(0)
+        for (const [source, contents] of checks) {
+          expect(contents.match(/<ReasoningAnswer>/g), section.id).toHaveLength(1)
+          expect(contents.trim(), section.id).toMatch(/^[^<][\s\S]+<ReasoningAnswer>\s*\S[\s\S]*<\/ReasoningAnswer>$/)
+          expect(source, section.id).not.toMatch(/<ReasoningCheck>[\s\S]*<ReasoningCheck>/)
+          const [prompt, answer] = contents.split('<ReasoningAnswer>').map(text =>
+            text.replace('</ReasoningAnswer>', '').replace(/\s+/g, ' ').trim())
+          expect(prompts.has(prompt), section.id + ' repeats a prediction prompt').toBe(false)
+          expect(answers.has(answer), section.id + ' repeats a reasoning answer').toBe(false)
+          prompts.add(prompt)
+          answers.add(answer)
+        }
+        expect(article.match(/<ReasoningAnswer>/g)?.length, section.id).toBe(checks.length)
       }
     }
   })

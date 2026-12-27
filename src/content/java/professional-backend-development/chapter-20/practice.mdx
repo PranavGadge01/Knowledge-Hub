@@ -1,0 +1,21 @@
+### Break the identity assertion
+
+Observe how clearing the persistence context changes reference identity.
+
+[Download the Maven project](/assets/java/course-api.zip). Unzip it and open the directory containing `pom.xml`. Run `mvn clean verify` before making changes.
+
+Inject `EntityManager` into `CourseApiTest`. In `identityAndRollback` clear it between reads and change the second assertion to `assertNotSame`. Keep the final rollback assertion.
+
+<ReasoningCheck>
+
+Does clearing end the transaction?
+
+<ReasoningAnswer>
+
+No. It detaches managed instances. The JDBC insert still belongs to the active transaction and rolls back.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Official reference](https://docs.spring.io/spring-data/jpa/reference/jpa/entity-persistence.html).

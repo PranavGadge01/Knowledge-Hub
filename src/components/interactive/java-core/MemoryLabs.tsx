@@ -1,3 +1,4 @@
+import { FrameStack } from './FrameStack'
 import { useState } from 'react'
 import { SimulationShell } from '../java-fundamentals/SimulationShell'
 import { parseInt32 } from '../models'
@@ -5,7 +6,7 @@ import { ObjectGraph } from '../java-oop/late/Graph'
 import { Action, CapacityBar, Choices, Input, JavaSample, Metrics, ResetButton, Select, SimConsole, Slider, Slots, StepControls } from './Controls'
 import {
   blockMiB, budget, bytecodeFrames, capacity, configAction, configStart, heapAfterSweep, heapObjects,
-  labStart, largestFreeRun, memoryLab, reachEdges, reachable, retainedEntries, youngCollection, youngStart,
+  labStart, largestFreeRun, memoryLab, reachEdges, markPaths, retainedEntries, youngCollection, youngStart,
 } from './memory-model'
 
 const stackMethods = ['main() · args', 'methodA() · a = 10', 'methodB() · b = 20', 'methodC() · c = 30']
@@ -17,6 +18,7 @@ function StackLab() {
   const frames = stackMethods.slice(0, stackDepths[step]).reverse()
   return <SimulationShell title="JVM stack simulator" instruction="Follow the logical application frames. Library and runtime infrastructure frames are omitted.">
     <p aria-live="polite">Step {step + 1} of 8 · {stackActions[step]}</p>
+    <FrameStack frames={[...frames].reverse()}/>
     <ol className="java-core-frames" aria-label="Frames from top to bottom">
       {frames.map((frame,i) => <li key={frame} className={i === 0 ? 'java-core-active' : undefined}>{frame}</li>)}
     </ol>
@@ -93,7 +95,8 @@ function Reachability() {
   const [enabled,setEnabled] = useState(allEdges)
   const [reclaimed,setReclaimed] = useState<string[]>([])
   const edges = reachEdges.filter((_,i) => enabled.includes(i))
-  const live = reachable(edges,reclaimed)
+  const live = markPaths(edges,reclaimed)
+  const trace = [...live.values()].map(path=>path.join(' → ')).join(' · ')
   const eligible = reachObjects.filter(id => !live.has(id) && !reclaimed.includes(id))
   return <SimulationShell title="GC reachability lab" instruction="Remove reference paths, then run collection to reclaim eligible objects.">
     <fieldset><legend>Live references</legend><div className="java-core-checks">
@@ -106,10 +109,20 @@ function Reachability() {
     <ObjectGraph description="GC root and objects A, B and C with currently enabled reference edges."
       rows={[[{id:'root',title:'GC roots',kind:'reference'}],
         reachObjects.map(id => ({ id, title:id, details:[reclaimed.includes(id) ? 'Reclaimed' : live.has(id) ? 'Reachable' : 'Eligible'], kind:live.has(id) ? 'object' : 'inactive' }))]}
-      edges={edges.filter(([a,b]) => !reclaimed.includes(a) && !reclaimed.includes(b)).map(([from,to]) => ({from,to}))} />
+      edges={edges.filter(([a,b]) => !reclaimed.includes(a) && !reclaimed.includes(b)).map(([from,to]) => {
+        const path = live.get(to)
+        return {from,to,markDepth:path?.at(-2)===from ? path.length-2 : undefined}
+      })} markKey={trace} />
+    <div className="gc-paths" aria-live="polite">
+      <b>Mark paths</b><span>{trace || 'No objects reachable from the root.'}</span>
+      {eligible.length>0 && <span>{eligible.join(', ')} · eligible, still in memory</span>}
+    </div>
     <Metrics rows={[[ 'Reachable', live.size ],['Eligible',eligible.length],['Reclaimed',reclaimed.length]]} />
     <div className="sim-controls">
-      <Action onClick={() => setReclaimed(previous => [...previous,...eligible])}>Run simulated garbage collection</Action>
+      <Action disabled={!eligible.length} onClick={() => {
+        setReclaimed(previous => [...previous,...eligible])
+        setEnabled(previous => previous.filter(i=>!reachEdges[i].some(node=>eligible.includes(node))))
+      }}>Run simulated garbage collection</Action>
       <ResetButton onClick={() => { setEnabled(allEdges);setReclaimed([]) }} />
     </div>
   </SimulationShell>

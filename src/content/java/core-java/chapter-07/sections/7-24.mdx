@@ -83,29 +83,9 @@ List.copyOf() returns an unmodifiable list whose element sequence is not affecte
 
 It is a shallow snapshot of element references, not necessarily a deep copy of the objects.
 
-Interactive view vs snapshot experiment
+Start with Amit and make both `Collections.unmodifiableList(original)` and `List.copyOf(original)`. Add Neha to the original. Compare the two results before taking a new snapshot or clearing the original.
 
-Original mutable list
-
-Amit
-
-```java
-
-  Collections.unmodifiableList(original)
-
-```
-
-Amit
-
-```java
-
-  List.copyOf(original)
-
-```
-
-Amit
-
-Neha Add to original Take new snapshot Clear original
+<JavaNextLab chapter={7} id="view-vs-snapshot" />
 
 Notice that the view changes with the original, while an existing snapshot retains its previous element sequence.
 
@@ -224,20 +204,16 @@ For an independent range, use:
 
 Structural modifications of the backing list outside the sublist can invalidate the view.
 
-## Interactive experiment
-
-<JavaNextLab chapter={7} id="view-vs-snapshot" />
-
-
-### Understand the why and how
-
 Fixed-size means the number of elements cannot change through the supplied interface. Unmodifiable prevents mutation through that reference, while an unmodifiable view can still reflect changes to an underlying mutable collection. An immutable data model also considers the elements' own state.
+
+<ReasoningCheck>
 
 A List.of list rejects adding an element. If its elements are mutable, their fields can still change. Explain which object is protected by the collection API.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 The List.of result rejects mutations through its List API, and its size cannot change. If an element refers to a mutable Student, changes to that Student can still be observed. Protecting list structure and protecting element state are separate responsibilities.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

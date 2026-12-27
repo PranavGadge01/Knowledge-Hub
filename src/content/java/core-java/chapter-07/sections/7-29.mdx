@@ -644,15 +644,16 @@ System.out.println(Collections.binarySearch(a,25));
 
 </details>
 
-### Understand the why and how
-
 Trace each collection operation by writing the logical entries after every statement. Distinguish insertion order, sorted order and unspecified encounter order. Evaluate equality and hashing rules before predicting size or lookup.
+
+<ReasoningCheck>
 
 Explain which API contract guarantees each predicted output and which observations could vary by implementation.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 Track entries after each operation and compare membership using the relevant equality or ordering contract. Linked insertion order or sorted order can justify an exact iteration prediction. For an unspecified encounter order, only the supported membership properties are guaranteed.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

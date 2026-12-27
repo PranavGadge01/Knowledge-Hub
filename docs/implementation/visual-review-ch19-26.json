@@ -1,0 +1,1442 @@
+{
+  "sections": [
+    {
+      "id": "java-backend-19:19-1",
+      "review": {
+        "originalConcepts": [
+          "What survives a restart?",
+          "Where is course 1 when the server starts again?"
+        ],
+        "representationDecision": "route comparison of Java list / Disk database / H2 demo",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "A primary key makes row identity unique and non-null."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-19.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-backend-19:19-2",
+      "review": {
+        "originalConcepts": [
+          "Connections, pooling and cleanup",
+          "When can the next request borrow a connection?"
+        ],
+        "representationDecision": "route comparison of Normal query / Unclosed handle / Missing driver",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "A pool reuses physical connections once borrowers release them."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-19.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-backend-19:19-3",
+      "review": {
+        "originalConcepts": [
+          "Rebuild the course request",
+          "What happens to the original Postman request?"
+        ],
+        "representationDecision": "timeline comparison of Original POST / Project POST / Repeat ID",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "An update count measures affected rows. This request already supplies its ID."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-19.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-backend-19:19-4",
+      "review": {
+        "originalConcepts": [
+          "Read one row or a collection",
+          "Which query contract matches the result?"
+        ],
+        "representationDecision": "route comparison of One ID / Missing ID / Expect one by name",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "JdbcTemplate iterates the result set and invokes the mapper for each current row."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-19.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-backend-19:19-5",
+      "review": {
+        "originalConcepts": [
+          "Failure across two writes",
+          "Will the first write survive a second failure?"
+        ],
+        "representationDecision": "route comparison of Two commits / One transaction",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "A service can put both writes in one unit of work."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-19.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-backend-19:19-6",
+      "review": {
+        "originalConcepts": [
+          "Choose an aggregate boundary",
+          "Does this child belong to the course?"
+        ],
+        "representationDecision": "route comparison of Lesson / Shared instructor",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "Independent lifecycles favor an ID reference between roots."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-19.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-backend-20:20-1",
+      "review": {
+        "originalConcepts": [
+          "From rows to Java objects",
+          "Who writes the select statement?"
+        ],
+        "representationDecision": "route comparison of JDBC / Spring JDBC / Spring Data JPA",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "Hibernate implements the persistence contract and translates mappings into database operations."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-20.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-backend-20:20-2",
+      "review": {
+        "originalConcepts": [
+          "Map identity and column names",
+          "Which name belongs in a seed script?"
+        ],
+        "representationDecision": "route comparison of JPQL / SQL / Old schema",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "JPQL follows persistent attributes. SQL follows physical columns."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-20.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-backend-20:20-3",
+      "review": {
+        "originalConcepts": [
+          "Seed data without losing rows",
+          "What happens when patient becomes Patient?"
+        ],
+        "representationDecision": "route comparison of Same physical name / Different names / Planned migration",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "Explicit migrations capture data movement that a mapping change cannot express."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-20.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-backend-20:20-4",
+      "review": {
+        "originalConcepts": [
+          "Why an interface can execute SQL",
+          "Which implementation receives this call?"
+        ],
+        "representationDecision": "route comparison of Inherited save / Derived method / Misspelling",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "The repository proxy can dispatch different methods to different implementations."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-20.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-backend-20:20-5",
+      "review": {
+        "originalConcepts": [
+          "Does p1 == p2 hold?",
+          "Count objects when ID 7 is read twice."
+        ],
+        "representationDecision": "timeline comparison of One context / Clear between",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "One persistence context maintains a single managed instance for an entity key."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-20.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-backend-20:20-6",
+      "review": {
+        "originalConcepts": [
+          "Persist, detach, merge and remove",
+          "Which object will dirty checking observe?"
+        ],
+        "representationDecision": "timeline comparison of Managed edit / Detached edit / Merge / Remove",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "Merge copies state to the managed result. A detached argument stays detached."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-20.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-backend-21:21-1",
+      "review": {
+        "originalConcepts": [
+          "Patient and insurance ownership",
+          "Which assignment can change patient.insurance_id?"
+        ],
+        "representationDecision": "route comparison of Set patient.insurance / Set insurance.patient",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "The inverse side names the exact association property on the owner."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-21.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-backend-21:21-2",
+      "review": {
+        "originalConcepts": [
+          "Reassign an appointment",
+          "Where is appointment 42 after a transfer?"
+        ],
+        "representationDecision": "timeline comparison of Change the FK only / Move all references",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "Many appointments point to a single doctor through their foreign key."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-21.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-backend-21:21-3",
+      "review": {
+        "originalConcepts": [
+          "Two keys, one join-table writer",
+          "Which pairs reach department_doctor?"
+        ],
+        "representationDecision": "route comparison of Add on owner / Inverse only / Duplicate pair",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab and JoinTableExercise",
+        "preservedTechnicalDetails": [
+          "JPA synchronizes the join table from the owning collection."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-21.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-backend-21:21-4",
+      "review": {
+        "originalConcepts": [
+          "When the link has its own data",
+          "What should disappear when a line is removed?"
+        ],
+        "representationDecision": "route comparison of Private order line / Delete order / Shared doctor",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "A line records a price at the time of an individual purchase."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-21.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-backend-21:21-5",
+      "review": {
+        "originalConcepts": [
+          "Predict N+1 and shape the fetch",
+          "How many selects load doctors for three departments?"
+        ],
+        "representationDecision": "route comparison of Lazy loop / Left fetch join / EntityGraph",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "Each uninitialized collection can trigger a separate select."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-21.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-backend-22:22-1",
+      "review": {
+        "originalConcepts": [
+          "Derived queries, JPQL and native SQL",
+          "Where does a birth-date filter get its name?"
+        ],
+        "representationDecision": "route comparison of Derived / JPQL / Native",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "An interface projection resolves the selected alias to its property."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-22.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-backend-22:22-2",
+      "review": {
+        "originalConcepts": [
+          "Compose filters and page ties",
+          "Which Spring course appears on page 1?"
+        ],
+        "representationDecision": "timeline comparison of size 1, page 0 / size 1, page 1 / size 51",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab and PageExercise",
+        "preservedTechnicalDetails": [
+          "The zero-based page index multiplied by page size gives the offset."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-22.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-backend-22:22-3",
+      "review": {
+        "originalConcepts": [
+          "Bulk updates and stale objects",
+          "What does the persistence context know after a bulk edit?"
+        ],
+        "representationDecision": "timeline comparison of Keep context / Flush and clear",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "A context clear affects all its managed entities."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-22.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-backend-22:22-4",
+      "review": {
+        "originalConcepts": [
+          "Transaction boundaries and isolation",
+          "Which changes survive an outer rollback?"
+        ],
+        "representationDecision": "route comparison of REQUIRED / REQUIRES_NEW",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "REQUIRED participates in the current transaction when one is present."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-22.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-backend-22:22-5",
+      "review": {
+        "originalConcepts": [
+          "Two requests, one remaining seat",
+          "Can both students reserve the last place?"
+        ],
+        "representationDecision": "timeline comparison of Unprotected / Optimistic / Pessimistic",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "A conflict invalidates the decision made from the earlier snapshot."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-22.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-backend-22:22-6",
+      "review": {
+        "originalConcepts": [
+          "Auditing and soft deletion",
+          "Can an archived row still appear in search?"
+        ],
+        "representationDecision": "route comparison of List only / Consistent policy",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "A deletion flag changes visibility only when a read path respects it."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-22.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-backend-23:23-1",
+      "review": {
+        "originalConcepts": [
+          "Inside DispatcherServlet",
+          "Which request reaches the handler?"
+        ],
+        "representationDecision": "timeline comparison of GET /courses/1 / PATCH /courses/1 / GET /courses/abc",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "The mapping selects a handler. The adapter invokes it."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-23.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-backend-23:23-2",
+      "review": {
+        "originalConcepts": [
+          "Render a view or return data",
+          "What will a browser receive for the string index?"
+        ],
+        "representationDecision": "timeline comparison of Controller / RestController",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "The view resolver locates a template using the logical name."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-23.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-backend-23:23-3",
+      "review": {
+        "originalConcepts": [
+          "Read a path, query and body",
+          "Which part of the request carries this value?"
+        ],
+        "representationDecision": "compare comparison of Student path / Course list / Signup",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "Query parameters belong to the URL and can be bound with RequestParam."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-23.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-backend-23:23-4",
+      "review": {
+        "originalConcepts": [
+          "Bind JSON to a request DTO",
+          "Will the signup handler receive a name?"
+        ],
+        "representationDecision": "route comparison of Matching key / Different key / Malformed JSON",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "A message converter uses Jackson to deserialize the request before invocation."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-23.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-backend-23:23-5",
+      "review": {
+        "originalConcepts": [
+          "Design the HTTP response",
+          "Which response lets the client find the resource?"
+        ],
+        "representationDecision": "route comparison of Create / Read missing / Delete",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "The Location header gives the new resource URL."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-23.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-backend-24:24-1",
+      "review": {
+        "originalConcepts": [
+          "Validate before writing",
+          "Which values reach CourseService?"
+        ],
+        "representationDecision": "route comparison of 30 hours / Zero hours / Broken JSON",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "NotBlank requires at least one character other than whitespace."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-24.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-backend-24:24-2",
+      "review": {
+        "originalConcepts": [
+          "Translate failures into ProblemDetail",
+          "Where should a client look for the cause?"
+        ],
+        "representationDecision": "route comparison of Missing / Conflict / Invalid",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "The request conflicts with an existing resource under the insert-only contract."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-24.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-backend-24:24-3",
+      "review": {
+        "originalConcepts": [
+          "Filters, interceptors and CORS",
+          "Who sees a cross-origin browser request first?"
+        ],
+        "representationDecision": "timeline comparison of Allowed origin / Unknown origin / Same origin",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "Filters run around the servlet and may finish a request before MVC."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-24.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-backend-24:24-4",
+      "review": {
+        "originalConcepts": [
+          "Plan a safe multipart endpoint",
+          "At which stage should an upload stop?"
+        ],
+        "representationDecision": "route comparison of Too large / Wrong content / Accepted",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "Server-generated keys separate storage locations from client-controlled filenames."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-24.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-backend-24:24-5",
+      "review": {
+        "originalConcepts": [
+          "Document the service contract",
+          "Which layer owns each decision?"
+        ],
+        "representationDecision": "timeline comparison of HTTP / Duplicate",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "The service coordinates the persistence changes for one business outcome."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-24.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-backend-25:25-1",
+      "review": {
+        "originalConcepts": [
+          "JUnit and a failing service contract",
+          "What should happen if the DAO reports zero writes?"
+        ],
+        "representationDecision": "route comparison of One row / Zero rows",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "A negative verification catches a call that must never follow failure."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-25.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-backend-25:25-2",
+      "review": {
+        "originalConcepts": [
+          "Select the right test slice",
+          "Which dependencies should the test start?"
+        ],
+        "representationDecision": "route comparison of Binding bug / Mapping bug / Transaction bug",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "A persistence slice exercises repository bootstrap and entity mappings."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-25.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-backend-25:25-3",
+      "review": {
+        "originalConcepts": [
+          "Prove the request reached validation",
+          "Why did the invalid request return 403 instead of 400?"
+        ],
+        "representationDecision": "timeline comparison of Token omitted / Token present",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "Earlier failures can mask the behavior you meant to test."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-25.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-backend-25:25-4",
+      "review": {
+        "originalConcepts": [
+          "Test the production database dialect",
+          "What can pass on H2 and fail on MySQL?"
+        ],
+        "representationDecision": "route comparison of H2 / MySQL container",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "SQL and isolation behavior can vary across engines."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-25.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-backend-25:25-5",
+      "review": {
+        "originalConcepts": [
+          "Postman and reproducible debugging",
+          "Where does the next inspection belong?"
+        ],
+        "representationDecision": "route comparison of 401 / 403 / 409",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "A conflicting ID plus a matching resource can indicate the earlier write committed."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-25.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-backend-26:26-1",
+      "review": {
+        "originalConcepts": [
+          "SecurityFilterChain and role checks",
+          "Can this request reach the course controller?"
+        ],
+        "representationDecision": "timeline comparison of Guest GET / Reader GET / Reader POST / Editor POST",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab and PermissionExercise",
+        "preservedTechnicalDetails": [
+          "The identity is known but lacks the required write authority."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-26.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-backend-26:26-2",
+      "review": {
+        "originalConcepts": [
+          "Providers and password verification",
+          "What does the password provider compare?"
+        ],
+        "representationDecision": "timeline comparison of Valid editor / Wrong password",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "A provider can obtain encoded credentials and authorities from UserDetailsService."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-26.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-backend-26:26-3",
+      "review": {
+        "originalConcepts": [
+          "Form login, Basic and sessions",
+          "What does the client send after login?"
+        ],
+        "representationDecision": "route comparison of Form login / Basic / Bearer",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "Form login commonly uses a server session and an interactive login page."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-26.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-backend-26:26-4",
+      "review": {
+        "originalConcepts": [
+          "CSRF and CORS check different things",
+          "Why can an authenticated editor still get 403?"
+        ],
+        "representationDecision": "timeline comparison of Missing token / New session / Same session",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "The token repository ties the expected token to the client's session."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-26.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-backend-26:26-5",
+      "review": {
+        "originalConcepts": [
+          "Access tokens and renewal",
+          "Which token belongs at the course API?"
+        ],
+        "representationDecision": "timeline comparison of Access token / Expired access / Refresh token",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "Refresh credentials obtain access tokens through the authorization server's token endpoint."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-26.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "id": "java-backend-26:26-6",
+      "review": {
+        "originalConcepts": [
+          "OAuth, OpenID Connect and Keycloak",
+          "Who proves identity and who authorizes an API call?"
+        ],
+        "representationDecision": "timeline comparison of Sign in / Call API",
+        "transformation": "Select a case, predict each value and check the reasoning separately.",
+        "visualization": "SpringLab",
+        "preservedTechnicalDetails": [
+          "An ID token conveys identity to its client. API authorization uses an access token."
+        ],
+        "redundancyRemoved": "Combined repeated labels and omitted notebook footers.",
+        "verification": {
+          "content": "Mapped in docs/source-coverage/java-chapter-26.json",
+          "siteRender": "passed",
+          "behavior": "Desktop and mobile branch traversal in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    }
+  ],
+  "supplementalArticles": [
+    {
+      "chapterId": "java-backend-19",
+      "kind": "intro",
+      "review": {
+        "originalConcepts": [
+          "What survives a restart?",
+          "Connections, pooling and cleanup",
+          "Rebuild the course request",
+          "Read one row or a collection",
+          "Failure across two writes",
+          "Choose an aggregate boundary"
+        ],
+        "representationDecision": "Identify the source and project.",
+        "verification": {
+          "siteRender": "passed",
+          "behavior": "Verified on both layouts in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "chapterId": "java-backend-19",
+      "kind": "practice",
+      "review": {
+        "originalConcepts": [
+          "What survives a restart?",
+          "Connections, pooling and cleanup",
+          "Rebuild the course request",
+          "Read one row or a collection",
+          "Failure across two writes",
+          "Choose an aggregate boundary"
+        ],
+        "representationDecision": "Apply a controlled change to the project.",
+        "verification": {
+          "siteRender": "passed",
+          "behavior": "Verified on both layouts in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "chapterId": "java-backend-19",
+      "kind": "revision",
+      "review": {
+        "originalConcepts": [
+          "What survives a restart?",
+          "Connections, pooling and cleanup",
+          "Rebuild the course request",
+          "Read one row or a collection",
+          "Failure across two writes",
+          "Choose an aggregate boundary"
+        ],
+        "representationDecision": "Recall and check each decision.",
+        "verification": {
+          "siteRender": "passed",
+          "behavior": "Verified on both layouts in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "chapterId": "java-backend-20",
+      "kind": "intro",
+      "review": {
+        "originalConcepts": [
+          "From rows to Java objects",
+          "Map identity and column names",
+          "Seed data without losing rows",
+          "Why an interface can execute SQL",
+          "Does p1 == p2 hold?",
+          "Persist, detach, merge and remove"
+        ],
+        "representationDecision": "Identify the source and project.",
+        "verification": {
+          "siteRender": "passed",
+          "behavior": "Verified on both layouts in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "chapterId": "java-backend-20",
+      "kind": "practice",
+      "review": {
+        "originalConcepts": [
+          "From rows to Java objects",
+          "Map identity and column names",
+          "Seed data without losing rows",
+          "Why an interface can execute SQL",
+          "Does p1 == p2 hold?",
+          "Persist, detach, merge and remove"
+        ],
+        "representationDecision": "Apply a controlled change to the project.",
+        "verification": {
+          "siteRender": "passed",
+          "behavior": "Verified on both layouts in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "chapterId": "java-backend-20",
+      "kind": "revision",
+      "review": {
+        "originalConcepts": [
+          "From rows to Java objects",
+          "Map identity and column names",
+          "Seed data without losing rows",
+          "Why an interface can execute SQL",
+          "Does p1 == p2 hold?",
+          "Persist, detach, merge and remove"
+        ],
+        "representationDecision": "Recall and check each decision.",
+        "verification": {
+          "siteRender": "passed",
+          "behavior": "Verified on both layouts in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "chapterId": "java-backend-21",
+      "kind": "intro",
+      "review": {
+        "originalConcepts": [
+          "Patient and insurance ownership",
+          "Reassign an appointment",
+          "Two keys, one join-table writer",
+          "When the link has its own data",
+          "Predict N+1 and shape the fetch"
+        ],
+        "representationDecision": "Identify the source and project.",
+        "verification": {
+          "siteRender": "passed",
+          "behavior": "Verified on both layouts in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "chapterId": "java-backend-21",
+      "kind": "practice",
+      "review": {
+        "originalConcepts": [
+          "Patient and insurance ownership",
+          "Reassign an appointment",
+          "Two keys, one join-table writer",
+          "When the link has its own data",
+          "Predict N+1 and shape the fetch"
+        ],
+        "representationDecision": "Apply a controlled change to the project.",
+        "verification": {
+          "siteRender": "passed",
+          "behavior": "Verified on both layouts in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "chapterId": "java-backend-21",
+      "kind": "revision",
+      "review": {
+        "originalConcepts": [
+          "Patient and insurance ownership",
+          "Reassign an appointment",
+          "Two keys, one join-table writer",
+          "When the link has its own data",
+          "Predict N+1 and shape the fetch"
+        ],
+        "representationDecision": "Recall and check each decision.",
+        "verification": {
+          "siteRender": "passed",
+          "behavior": "Verified on both layouts in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "chapterId": "java-backend-22",
+      "kind": "intro",
+      "review": {
+        "originalConcepts": [
+          "Derived queries, JPQL and native SQL",
+          "Compose filters and page ties",
+          "Bulk updates and stale objects",
+          "Transaction boundaries and isolation",
+          "Two requests, one remaining seat",
+          "Auditing and soft deletion"
+        ],
+        "representationDecision": "Identify the source and project.",
+        "verification": {
+          "siteRender": "passed",
+          "behavior": "Verified on both layouts in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "chapterId": "java-backend-22",
+      "kind": "practice",
+      "review": {
+        "originalConcepts": [
+          "Derived queries, JPQL and native SQL",
+          "Compose filters and page ties",
+          "Bulk updates and stale objects",
+          "Transaction boundaries and isolation",
+          "Two requests, one remaining seat",
+          "Auditing and soft deletion"
+        ],
+        "representationDecision": "Apply a controlled change to the project.",
+        "verification": {
+          "siteRender": "passed",
+          "behavior": "Verified on both layouts in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "chapterId": "java-backend-22",
+      "kind": "revision",
+      "review": {
+        "originalConcepts": [
+          "Derived queries, JPQL and native SQL",
+          "Compose filters and page ties",
+          "Bulk updates and stale objects",
+          "Transaction boundaries and isolation",
+          "Two requests, one remaining seat",
+          "Auditing and soft deletion"
+        ],
+        "representationDecision": "Recall and check each decision.",
+        "verification": {
+          "siteRender": "passed",
+          "behavior": "Verified on both layouts in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "chapterId": "java-backend-23",
+      "kind": "intro",
+      "review": {
+        "originalConcepts": [
+          "Inside DispatcherServlet",
+          "Render a view or return data",
+          "Read a path, query and body",
+          "Bind JSON to a request DTO",
+          "Design the HTTP response"
+        ],
+        "representationDecision": "Identify the source and project.",
+        "verification": {
+          "siteRender": "passed",
+          "behavior": "Verified on both layouts in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "chapterId": "java-backend-23",
+      "kind": "practice",
+      "review": {
+        "originalConcepts": [
+          "Inside DispatcherServlet",
+          "Render a view or return data",
+          "Read a path, query and body",
+          "Bind JSON to a request DTO",
+          "Design the HTTP response"
+        ],
+        "representationDecision": "Apply a controlled change to the project.",
+        "verification": {
+          "siteRender": "passed",
+          "behavior": "Verified on both layouts in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "chapterId": "java-backend-23",
+      "kind": "revision",
+      "review": {
+        "originalConcepts": [
+          "Inside DispatcherServlet",
+          "Render a view or return data",
+          "Read a path, query and body",
+          "Bind JSON to a request DTO",
+          "Design the HTTP response"
+        ],
+        "representationDecision": "Recall and check each decision.",
+        "verification": {
+          "siteRender": "passed",
+          "behavior": "Verified on both layouts in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "chapterId": "java-backend-24",
+      "kind": "intro",
+      "review": {
+        "originalConcepts": [
+          "Validate before writing",
+          "Translate failures into ProblemDetail",
+          "Filters, interceptors and CORS",
+          "Plan a safe multipart endpoint",
+          "Document the service contract"
+        ],
+        "representationDecision": "Identify the source and project.",
+        "verification": {
+          "siteRender": "passed",
+          "behavior": "Verified on both layouts in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "chapterId": "java-backend-24",
+      "kind": "practice",
+      "review": {
+        "originalConcepts": [
+          "Validate before writing",
+          "Translate failures into ProblemDetail",
+          "Filters, interceptors and CORS",
+          "Plan a safe multipart endpoint",
+          "Document the service contract"
+        ],
+        "representationDecision": "Apply a controlled change to the project.",
+        "verification": {
+          "siteRender": "passed",
+          "behavior": "Verified on both layouts in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "chapterId": "java-backend-24",
+      "kind": "revision",
+      "review": {
+        "originalConcepts": [
+          "Validate before writing",
+          "Translate failures into ProblemDetail",
+          "Filters, interceptors and CORS",
+          "Plan a safe multipart endpoint",
+          "Document the service contract"
+        ],
+        "representationDecision": "Recall and check each decision.",
+        "verification": {
+          "siteRender": "passed",
+          "behavior": "Verified on both layouts in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "chapterId": "java-backend-25",
+      "kind": "intro",
+      "review": {
+        "originalConcepts": [
+          "JUnit and a failing service contract",
+          "Select the right test slice",
+          "Prove the request reached validation",
+          "Test the production database dialect",
+          "Postman and reproducible debugging"
+        ],
+        "representationDecision": "Identify the source and project.",
+        "verification": {
+          "siteRender": "passed",
+          "behavior": "Verified on both layouts in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "chapterId": "java-backend-25",
+      "kind": "practice",
+      "review": {
+        "originalConcepts": [
+          "JUnit and a failing service contract",
+          "Select the right test slice",
+          "Prove the request reached validation",
+          "Test the production database dialect",
+          "Postman and reproducible debugging"
+        ],
+        "representationDecision": "Apply a controlled change to the project.",
+        "verification": {
+          "siteRender": "passed",
+          "behavior": "Verified on both layouts in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "chapterId": "java-backend-25",
+      "kind": "revision",
+      "review": {
+        "originalConcepts": [
+          "JUnit and a failing service contract",
+          "Select the right test slice",
+          "Prove the request reached validation",
+          "Test the production database dialect",
+          "Postman and reproducible debugging"
+        ],
+        "representationDecision": "Recall and check each decision.",
+        "verification": {
+          "siteRender": "passed",
+          "behavior": "Verified on both layouts in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "chapterId": "java-backend-26",
+      "kind": "intro",
+      "review": {
+        "originalConcepts": [
+          "SecurityFilterChain and role checks",
+          "Providers and password verification",
+          "Form login, Basic and sessions",
+          "CSRF and CORS check different things",
+          "Access tokens and renewal",
+          "OAuth, OpenID Connect and Keycloak"
+        ],
+        "representationDecision": "Identify the source and project.",
+        "verification": {
+          "siteRender": "passed",
+          "behavior": "Verified on both layouts in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "chapterId": "java-backend-26",
+      "kind": "practice",
+      "review": {
+        "originalConcepts": [
+          "SecurityFilterChain and role checks",
+          "Providers and password verification",
+          "Form login, Basic and sessions",
+          "CSRF and CORS check different things",
+          "Access tokens and renewal",
+          "OAuth, OpenID Connect and Keycloak"
+        ],
+        "representationDecision": "Apply a controlled change to the project.",
+        "verification": {
+          "siteRender": "passed",
+          "behavior": "Verified on both layouts in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    },
+    {
+      "chapterId": "java-backend-26",
+      "kind": "revision",
+      "review": {
+        "originalConcepts": [
+          "SecurityFilterChain and role checks",
+          "Providers and password verification",
+          "Form login, Basic and sessions",
+          "CSRF and CORS check different things",
+          "Access tokens and renewal",
+          "OAuth, OpenID Connect and Keycloak"
+        ],
+        "representationDecision": "Recall and check each decision.",
+        "verification": {
+          "siteRender": "passed",
+          "behavior": "Verified on both layouts in spring-continuation.spec.ts"
+        },
+        "status": "reviewed"
+      }
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Where does a returned String go?"} view="route" runs={[
+  {
+    "input": "Controller",
+    "path": [
+      "GET /home|matches",
+      "String|HOME PAGE",
+      "View|resolve name"
+    ],
+    "explanation": "A conventional MVC controller treats the returned string as a view name."
+  },
+  {
+    "input": "Response body",
+    "path": [
+      "GET /home|matches",
+      "String|HOME PAGE",
+      "Body|HOME PAGE"
+    ],
+    "explanation": "The message converter writes the string."
+  },
+  {
+    "input": "Wrong path",
+    "path": [
+      "GET /other|no matching handler",
+      "Response|404"
+    ],
+    "explanation": "No product controller mapping covers this URL.",
+    "failed": true
+  }
+]} />
+
+Run the Maven commands from the extracted project root. The Boot plugin repackages the output into an executable archive containing application classes and dependency JARs under `BOOT-INF`. Inspect it with `jar tf target/product-desk-1.0.0.jar`.
+
+```sh
+mvn clean verify
+java -jar target/product-desk-1.0.0.jar --spring.profiles.active=lab
+# In another terminal
+curl http://127.0.0.1:8081/home
+```
+
+The original PageController pairs `@Controller`, `@RequestMapping("/home")` and `@ResponseBody` to send `HOME PAGE`. Product Desk uses `@RestController` and `@GetMapping` to send the active label. Tomcat accepts HTTP, the MVC dispatcher finds the method, and a converter writes the response. For a port conflict stop the old process or pass `--server.port=8082` and adjust curl. Stop with Ctrl+C.
+
+<ReasoningCheck>
+
+The server logs a successful startup but a browser sees a view resolution error. What should you inspect?
+
+<ReasoningAnswer>
+
+Check whether a controller returned a view name when the client expected a body. Verify the response annotation and mapping before changing the port.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

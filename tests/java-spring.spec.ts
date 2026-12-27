@@ -7,10 +7,11 @@ test.use({ reducedMotion: 'reduce' })
 test('Spring chapter is available, searchable and restores saved progress', async ({ page }) => {
   test.setTimeout(90_000)
   await page.goto('/library/java/roadmap#chapter-14')
-  await expect(page.locator('#chapter-15')).toContainText('Upcoming')
+  await expect(page.locator('#chapter-15 a').first()).toHaveAttribute('href',/inversion-of-control-and-dependency-injection$/)
   await page.locator('#chapter-14 a').first().click()
-  await expect(page.locator('.reading-section')).toHaveCount(9)
-  await expect(page.getByRole('navigation', { name: 'Chapter navigation' })).toContainText('Upcoming')
+  await expect(page.locator('.reading-section')).toHaveCount(1)
+  await expect(page.locator('.chapter-outline ul a')).toHaveCount(9)
+  await expect(page.getByRole('navigation', { name: 'Chapter navigation' })).toContainText('Inversion of Control and Dependency Injection')
   for (const section of chapter.sections) {
     await page.locator('.chapter-outline a[href$="#' + section.anchor + '"]').click()
     await expect(page.locator('#' + section.anchor + ' h2').first()).toBeInViewport()
@@ -51,11 +52,13 @@ test('manual engine trace, artifact paths and lifecycle stop at the right operat
   await expect(run.locator('.garage-trace')).toContainText('Neither start nor println runs')
   await run.getByText('Reset').click()
   await expect(run.locator('.garage-trace')).toContainText('Step 1')
+  await page.locator('.chapter-outline a[href$="#section-14-6"]').click()
   const tree = page.locator('.garage-tree')
   for (const name of ['spring-context', 'spring-core', 'commons-logging']) {
     await tree.locator('summary').filter({ hasText: name }).first().press('Enter')
   }
   await expect(tree.getByText('garage → spring-context → spring-core → commons-logging')).toBeVisible()
+  await page.locator('.chapter-outline a[href$="#section-14-7"]').click()
   const build = page.locator('#section-14-7 .garage-lab')
   for (const command of ['compile', 'test', 'package', 'verify', 'clean package', 'dependency:tree']) {
     await build.getByRole('button', { name: command, exact: true }).click()
@@ -81,7 +84,14 @@ test('Garage practice, quiz feedback and mobile anchors work in both themes', as
     await expect(page.locator('#section-14-8 h2').first()).toBeInViewport()
     const bottom = await page.locator('.mode-tabs').evaluate(el => el.getBoundingClientRect().bottom)
     expect(await page.locator('#section-14-8 h2').first().evaluate(el => el.getBoundingClientRect().top)).toBeGreaterThanOrEqual(bottom)
+    await expect(page.getByText('Expand all technical details')).toBeHidden()
+    await page.locator('.topic-line .topic-next').click()
+    await expect(page.locator('#section-14-9')).toBeVisible()
     await page.getByText('Expand all technical details').click()
+    const firstDetail = page.locator('#section-14-9 .technical-details').first()
+    await expect(firstDetail).toHaveAttribute('open','')
+    await page.getByText('Expand all technical details').click()
+    await expect(firstDetail).not.toHaveAttribute('open','')
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
   }
   await page.goto(chapter.path + '?mode=practice')

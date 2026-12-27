@@ -1,0 +1,47 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"What should happen if the DAO reports zero writes?"} view="route" runs={[
+  {
+    "input": "One row",
+    "path": [
+      "Stub|returns 1",
+      "Service|reads back",
+      "Assert|saved course"
+    ],
+    "explanation": "The service reads a confirmed insert."
+  },
+  {
+    "input": "Zero rows",
+    "path": [
+      "Stub|returns 0",
+      "Service|throws",
+      "Verify|no lookup"
+    ],
+    "explanation": "The failure should halt the operation."
+  }
+]} />
+
+Arrange an input and collaborators, act once and assert the observable outcome. A stub supplies a result. A mock can also record interactions. Mockito lets the same test double play both roles. Use interaction assertions when a call or its absence matters to the contract.
+
+```java
+var dao = mock(CourseDao.class);
+var service = new CourseService(dao, mock(CourseRepository.class));
+var input = new CourseData(1L, "Spring", 30);
+when(dao.createCourse(input)).thenReturn(0);
+assertThrows(IllegalStateException.class, () -> service.create(input));
+verify(dao, never()).find(anyLong());
+```
+
+Run `mvn -Dtest=CourseServiceTest test`. The test constructs real service code with doubles. It requires neither a Spring context nor a database. It cannot exercise proxy transactions or verify the SQL.
+
+<ReasoningCheck>
+
+Why assert a specific exception type?
+
+<ReasoningAnswer>
+
+A broad assertion could accept an unrelated null dereference and allow broken behavior to pass.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

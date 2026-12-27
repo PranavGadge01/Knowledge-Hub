@@ -1,3 +1,4 @@
+import { StepPlayback } from '../../../../components/content/StepPlayback'
 import { useState } from 'react'
 import { ArrowDown, BatteryCharging, CarFront, CircleSlash, Download, Fuel } from 'lucide-react'
 import { CodeBlock } from '../../../../components/content/Code'
@@ -14,13 +15,29 @@ const sources = Object.fromEntries(Object.entries(files).map(([path, body]) =>
 const fileNames = ['Garage.java', 'Car.java', 'Engine.java', 'PetrolEngine.java', 'ElectricEngine.java',
   'LibraryProbe.java', 'CarTest.java', 'pom.xml', 'README.md', 'mvnw', 'mvnw.cmd', 'maven-wrapper.properties']
 
+const filePurpose: Record<string,string> = {
+  'Garage.java':'Entry point · creates the engine and passes it to Car.',
+  'Car.java':'Consumer · stores the injected Engine and delegates start().',
+  'Engine.java':'Contract · defines the operation shared by both implementations.',
+  'PetrolEngine.java':'Implementation · supplies the petrol response.',
+  'ElectricEngine.java':'Implementation · supplies the electric response.',
+  'LibraryProbe.java':'Classpath check · references the Spring types supplied by Maven.',
+  'CarTest.java':'Test source · JUnit runs this during the test phase.',
+  'pom.xml':'Build configuration · coordinates, dependencies and plugins.',
+  'README.md':'Project instructions · setup, commands and expected output.',
+  'mvnw':'Unix launcher · starts the Maven wrapper.',
+  'mvnw.cmd':'Windows launcher · starts the Maven wrapper.',
+  'maven-wrapper.properties':'Wrapper settings · selects the Maven distribution.',
+}
+
 function Source({ name, body = sources[name], lines = '', current = '' }: {
   name: string; body?: string; lines?: string; current?: string
 }) {
   const lang = name.endsWith('.java') ? 'java' : name.endsWith('.xml') ? 'xml' : name.split('.').at(-1)
   const rows = body.split('\n')
+  const [first,last]=lines.split('-').map(Number)
   return <CodeBlock data-source={body} data-language={lang} data-meta={`filename=${name} lines=${lines}`}>
-    <code>{rows.map((row, i) => <span key={i} className={current && row.includes(current) ? 'garage-running' : undefined}>
+    <code>{rows.map((row, i) => <span key={i} data-added={lang==='xml' && !!first && i+1>=first && i+1<=(last??first)} className={current && row.includes(current) ? 'garage-running' : undefined}>
       {row}{i < rows.length - 1 && '\n'}
     </span>)}</code>
   </CodeBlock>
@@ -36,8 +53,27 @@ export function Project() {
       </select></label>
       <a className="button primary" href="/assets/java/spring-framework-and-boot/chapter-14/garage.zip" download><Download size={16}/> Download garage.zip</a>
     </div>
-    <p>{path.replace('./examples/', '')}</p>
+    <div className="file-purpose" aria-live="polite"><div key={file}>
+      <code>{path.replace('./examples/', '')}</code>
+      <div>{filePurpose[file]}</div>
+    </div></div>
+    <div className="project-artifact" key={'artifact-'+file}>
+      <span>{file.endsWith('.java')?file==='CarTest.java'?'Test compilation':'Main compilation':file==='pom.xml'?'Maven project model':'Project support'}</span>
+      <b>{file.endsWith('.java')?'target/'+(file==='CarTest.java'?'test-classes':'classes')+'/…/'+file.replace('.java','.class'):file==='pom.xml'?'Dependencies and plugins':'No class generated'}</b>
+    </div>
     <Source key={file} name={file}/>
+  </div>
+}
+
+function PomScope({stage}:{stage:number}) {
+  return <div className="pom-scope" role="group" aria-label="Declared libraries">
+    <div><small>Main code</small><b>{stage?'spring-context':'No dependencies'}</b></div>
+    <div><small>Tests</small><b>{stage===2?'Spring + JUnit':stage?'Spring only':'No dependencies'}</b></div>
+    <div className="pom-availability">
+      {['LibraryProbe.java','CarTest.java'].map((file,i)=><span key={file} data-ready={stage>i}>
+        {file} · {stage>i?'Ready':i===0?'Needs Spring':'Needs JUnit'}
+      </span>)}
+    </div>
   </div>
 }
 
@@ -46,12 +82,12 @@ export function PomSteps() {
   const minimal = full.split('  <dependencies>')[0] + '</project>'
   const spring = full.split('    </dependency>')[0] + '    </dependency>\n  </dependencies>\n</project>'
   return <div className="garage-lab"><CodeTabs tabs={['1 · Project', '2 · Add Spring', '3 · Complete POM']}>
-    <div><p>Lines 2–6 identify the model and artifact. Lines 7–10 set Java 17 and UTF-8.</p>
+    <div><PomScope stage={0}/><p>Lines 2–6 identify the model and artifact. Lines 7–10 set Java 17 and UTF-8.</p>
       <Source name="pom.xml" body={minimal} lines="2-10"/></div>
-    <div><p>Lines 11–17 add one library to main compilation. Use this stage before adding the test source.</p>
-      <Source name="pom.xml" body={spring} lines="11-17"/></div>
-    <div><p>Lines 17–22 add JUnit for tests. The build section pins the plugins used by the lab.</p>
-      <Source name="pom.xml" lines="17-25"/></div>
+    <div><PomScope stage={1}/><p>Lines 11–16 add one library to main compilation. Use this stage before adding the test source.</p>
+      <Source name="pom.xml" body={spring} lines="11-16"/></div>
+    <div><PomScope stage={2}/><p>Lines 17–22 add JUnit for tests. The build section pins the plugins used by the lab.</p>
+      <Source name="pom.xml" lines="17-22"/></div>
   </CodeTabs></div>
 }
 
@@ -108,22 +144,29 @@ public final class Car {
 }`
   const implementation = (missing ? 'Petrol' : choice) + 'Engine.java'
   const output = missing ? 'NullPointerException: engine' : choice + ' engine started'
+  const owners = [injected?['main','main','Car']:['main','Car'],missing?[]:['main','Car',choice,'main']].flat()
   return <div className="garage-run">
     {injected ? <div role="group" aria-label="Supply an engine" className="sim-controls">
       {choices.map(c => <button key={c} type="button" aria-pressed={choice === c}
         className={'button' + (choice === c ? ' selected' : '')} onClick={() => { setChoice(c); setStep(0) }}>{c}</button>)}
     </div> : <p><strong>Car chooses petrol.</strong> Its no-argument constructor gives the caller no input.
       {variant === 1 ? ' Only the declared field type changed.' : ' The field type and the construction expression both name PetrolEngine.'}</p>}
+    <div className="engine-steps" role="group" aria-label="Jump to an operation">
+      {steps.map(([line],i)=><button type="button" key={line} onClick={()=>setStep(i)}
+        title={line} aria-label={(i+1)+' '+owners[i]+' · '+line} aria-current={step===i?'step':undefined} data-past={i<step}>
+        <small>{i+1}</small> {owners[i]}
+      </button>)}
+    </div>
     <div className="garage-trace" aria-live="polite">
       <span>Step {step + 1} of {steps.length} · <code>{current}</code></span>
       <strong>{description}</strong>
     </div>
-    <div className="assembly" data-state={stored ? 'connected' : missing && complete ? 'failed' : 'pending'}>
+    <div className="assembly" data-transfer={complete?'done':stored&&step===steps.length-3?'send':stored&&step===steps.length-2?'return':'hold'} data-state={stored ? 'connected' : missing && complete ? 'failed' : 'pending'}>
       <div><CarFront size={32} aria-hidden="true"/>
         {injected && !step?'Waiting for Car':missing && complete?'Construction failed':stored?'C1 · Car':'Building C1'}</div>
       <div className="assembly-path">
         {stored ? step === steps.length-3 ? 'start()' : step === steps.length-2 ? 'returns' : 'engine' : missing && complete ? 'rejected' : 'unassigned'}
-        <i data-back={stored && step===steps.length-2} aria-hidden="true"/>
+        <i key={current} data-back={stored && step===steps.length-2} aria-hidden="true"/>
       </div>
       <div>{missing ? <CircleSlash size={28}/> : choice==='Electric' ? <BatteryCharging size={32}/> : <Fuel size={28}/>}
         {missing ? 'null' : !injected && !step ? 'No instance' : 'E1 · '+choice}</div>
@@ -131,7 +174,12 @@ public final class Car {
     <div className="sim-controls">
       <button type="button" className="button" disabled={step === 0} onClick={() => setStep(step - 1)}>Previous step</button>
       <button type="button" className="button primary" disabled={complete} onClick={() => setStep(step + 1)}>Next step</button>
+      <StepPlayback step={step} last={steps.length-1} onStep={setStep}/>
       <button type="button" className="button" onClick={() => { setStep(0); setChoice('Petrol') }}>Reset</button>
+    </div>
+    <div className="execution-status" role="status">
+      <small>{complete?(missing?'Exception':'Console'):step===steps.length-2&&!missing?'Return value':'Console'}</small>
+      <code key={current}>{complete?output:step===steps.length-2&&!missing?'"'+output+'"':'No output yet'}</code>
     </div>
     <div className="garage-split">
       <div>
@@ -150,7 +198,7 @@ public final class Car {
           {injected && step === 1 && <p>Parameter → {missing ? 'null' : 'E1'}</p>}</div>
         {stored && <span><ArrowDown size={16}/> holds reference</span>}
         <div>{missing || (!injected && !step) ? 'No engine instance' : 'E1 · ' + choice + 'Engine'}</div>
-        <div className={missing ? 'garage-error' : 'garage-result'}>{complete ? missing ? 'Exception' : 'Output' : 'Predicted outcome'}<br/><strong>{output}</strong></div>
+        <div className={missing ? 'garage-error' : 'garage-result'}>{complete ? missing ? 'Exception' : 'Output' : 'Execution'}<br/><strong>{complete?output:'In progress'}</strong></div>
       </aside>
     </div>
     <details className="technical-details"><summary>Read the complete trace</summary>

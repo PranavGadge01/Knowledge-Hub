@@ -1,6 +1,6 @@
 ### Follow one object
 
-<Flow steps={['new: transient object', 'persist or successful find: managed identity', 'Edit: dirty-checking tracks changes', 'flush: execute pending SQL', 'commit or rollback: finish the transaction']} />
+<Flow steps={['new: transient object', 'persist or successful find: managed identity', 'Edit: dirty-checking tracks changes', 'flush: execute pending SQL', 'commit or rollback: finish the transaction']} samples={["A · no context","A · tracked","A.score = 90","UPDATE … · pending commit","commit ✓ or rollback ↩"]} states={["Constructing an entity alone schedules no database write.","Persist a new object or load an existing one to obtain a managed instance.","A change to a tracked property can be detected at flush.","SQL may reach the database before the transaction completes.","Commit makes the transaction durable on success. Rollback undoes transactional writes."]} experiment="tx-end" />
 
 `find` returns a managed identity or null. Rollback can undo flushed database work. `detach`, `clear` or closing the Session stops tracking. `merge` returns a managed copy, leaving the detached argument detached.
 

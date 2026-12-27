@@ -90,3 +90,74 @@
 @container (min-width: 610px) {
   .garage-split { grid-template-columns: minmax(0, 1fr) 12rem; }
 }
+
+.garage-lab :is(.engine-steps,.scope-map,.pom-scope) {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:5px;margin:14px 0}
+.garage-lab :is(.scope-map,.pom-scope)>div,.garage-lab .engine-steps button {display:grid;align-content:center;gap:3px;background:var(--rail);padding:10px;border-radius:8px;border:1px solid var(--line);color:var(--body);font-size:.86rem;line-height:1.45}
+.garage-lab :is(.scope-map,.pom-scope) small,.engine-steps small {color:var(--muted);font-size:.77rem}
+.garage-lab .scope-map [data-excluded=true] {background:none;border-style:dashed;color:var(--muted)}
+.garage-lab .scope-map [data-excluded=true] b {text-decoration:line-through}
+.garage-lab .engine-steps button {text-align:center;padding:7px 1px;min-height:44px;font:520 .76rem/1.4 var(--mono);color:var(--muted)}
+.garage-lab .engine-steps [data-past=true] {color:var(--success);border-bottom-color:var(--success)}
+.garage-lab .engine-steps button:is([aria-current],:hover),.goal-trace button:is([aria-pressed=true],:hover) {color:var(--accent-strong);background:var(--accent-soft);border-color:var(--accent)}
+.garage-lab .file-purpose,.goal-trace {margin:14px 0;padding:12px 14px;border-left:2px solid var(--accent);font-size:.87rem;line-height:1.55;background:var(--rail);border-radius:0 8px 8px 0}
+.file-purpose code {overflow-wrap:anywhere;white-space:normal}
+.file-purpose div div {margin-top:6px}
+.garage-lab .code-scroll [data-added=true] {color:var(--accent-strong);background:var(--accent-soft);box-shadow:inset 2px 0 var(--accent)}
+.garage-lab .dependency-route {font:550 .8rem/1.55 var(--mono);color:var(--accent-strong)}
+.garage-tree li:has(>details[open]) {border-left:2px solid var(--accent);padding-left:6px}
+.garage-lab .goal-trace > div:first-child {display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}
+.garage-lab .goal-trace button {min-height:32px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);font:500 .78rem/1.4 var(--mono);overflow-wrap:anywhere}
+.garage-lab .goal-trace button[aria-pressed=true] {background:var(--accent-soft);border-color:var(--accent)}
+.garage-lab .goal-trace button[data-failed=true] {color:var(--danger);border-color:var(--danger)}
+.garage-lab .goal-trace span {display:block;min-height:3.2em}
+@container (width < 495px) {
+  .garage-lab .engine-steps {display:flex;flex-wrap:wrap}
+  .garage-lab .engine-steps button {flex:1 1 22%;display:flex;justify-content:center;align-items:center;gap:4px;font-size:.71rem;min-height:38px}
+  .garage-lab .engine-steps button small {font-size:.69rem}
+  .garage-lab .engine-steps button:has(+button:last-child) {flex-grow:1}
+}
+@media (prefers-reduced-motion:no-preference) {
+  [data-motion=on] .garage-lab :is(.file-purpose > div,.goal-trace span,.dependency-route,.engine-steps [aria-current],.garage-running) {animation:core-reveal .3s ease-out}
+  [data-motion=on] .garage-lab .scope-map > div {transition:background .3s,border-color .3s}
+  [data-motion=on] [data-volume=spring-framework-and-boot] .code-tabs [role=tabpanel]:not([hidden]) :is(.pom-scope b,[data-added=true]) {animation:core-ink .8s ease-out}
+  [data-motion=on] [data-volume=spring-framework-and-boot] .code-tabs [role=tab][aria-selected=true] {animation:core-ink .35s ease-out}
+  [data-motion=on] [data-volume=spring-framework-and-boot] .trace-track {display:flex}
+  [data-motion=on] [data-volume=spring-framework-and-boot] .trace-track span {transform-origin:left;background:var(--accent);animation:core-duration linear forwards}
+}
+
+.article .garage-lab .garage-toolbar>* {min-width:0;max-width:100%}
+.article .garage-lab .garage-toolbar select {width:auto;max-width:100%;font-size:.88rem;min-height:40px}
+.article .garage-lab label.garage-toolbar {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center}
+.garage-lab .execution-status,.project-artifact,.goal-output {display:flex;align-items:baseline;gap:8px 14px;flex-wrap:wrap;border-left:2px solid var(--accent);background:var(--rail);padding:12px 14px;margin:12px 0;font-size:.84rem}
+.garage-lab .execution-status code,.goal-output code,.project-artifact b {color:var(--accent-strong);overflow-wrap:anywhere;white-space:pre-wrap}
+.goal-output strong {flex-basis:100%}
+.garage-lab .pom-scope {grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
+.garage-lab .pom-scope .pom-availability {grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));background:none;border:none;padding:3px 0;color:var(--muted);font-size:.8rem}
+.pom-availability [data-ready=true] {color:var(--success)}
+.garage-lab .dependency-walk ol,.garage-lab .failure-route {display:flex;flex-wrap:wrap;list-style:none;gap:5px;padding:0;margin:12px 0}
+.garage-lab .dependency-walk li,.garage-lab .failure-route li {margin:0;display:grid;flex:1 1 110px;min-width:0}
+.garage-lab .dependency-walk li {font-size:.82rem;padding:10px 8px;border-top:2px solid var(--accent);background:var(--accent-soft);color:var(--accent-strong)}
+.garage-lab .dependency-walk li[data-excluded=true] {background:none;border-color:var(--line);border-top-style:dashed;text-decoration:line-through;color:var(--muted)}
+.garage-lab .dependency-walk p {font-size:.84rem}
+.garage-lab .failure-route button {display:flex;align-items:center;justify-content:center;gap:5px;font-size:.83rem;min-height:40px;border:1px solid var(--line);border-radius:6px;color:var(--muted)}
+.garage-lab .failure-route [data-state=failed] button {color:var(--danger);background:var(--danger-soft);border-color:currentColor}
+.garage-lab .failure-route [data-state=passed] button {color:var(--success);background:var(--success-soft)}
+.garage-lab .failure-route button:hover {border-color:var(--accent)}
+.fixed-call {display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:20px;margin:16px 0}
+.fixed-call div {position:relative;border-block:2px solid var(--line);text-align:center;display:grid;align-items:center;min-width:0;padding:10px 0;font-size:clamp(.73rem,3cqi,.87rem)}
+.fixed-call [data-active=true] {background:var(--accent-soft);border-color:var(--accent);color:var(--accent-strong)}
+.fixed-call svg {position:absolute;left:-18px;top:calc(50% - 7px)}
+.fixed-call[data-return=true] svg {transform:rotate(180deg)}
+@container (max-width:440px) {
+ .article .garage-lab label.garage-toolbar {grid-template-columns:minmax(0,1fr)}
+ .article .garage-lab .garage-toolbar select {width:100%}
+ .garage-lab .garage-track>strong {width:100%}
+ .garage-lab .garage-node summary small {display:block;font-size:.76rem}
+}
+@keyframes dispatch-token {from {left:0}to{left:95%}}
+@media(prefers-reduced-motion:no-preference){
+
+ [data-motion=on] :is(.fixed-call [data-active=true] b,.goal-output code,.project-artifact b,.failure-route [data-state=passed] svg,.dependency-walk li) {animation:core-reveal .32s ease-out backwards}
+ [data-motion=on] .assembly:is([data-transfer=send],[data-transfer=return]) i::before {content:"";position:absolute;width:9px;height:9px;border-radius:100%;background:var(--accent);top:-5px;animation:dispatch-token .6s ease-in-out both}
+ [data-motion=on] [data-volume=spring-framework-and-boot] .project-insight strong {animation:core-ink .5s ease-out}
+}

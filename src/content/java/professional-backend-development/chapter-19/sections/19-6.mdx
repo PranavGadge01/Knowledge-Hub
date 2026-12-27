@@ -1,0 +1,47 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Does this child belong to the course?"} view="route" runs={[
+  {
+    "input": "Lesson",
+    "path": [
+      "Parent|course 1",
+      "Children|lesson 1, 2",
+      "Save|course aggregate"
+    ],
+    "explanation": "Private lessons follow the course lifecycle."
+  },
+  {
+    "input": "Shared instructor",
+    "path": [
+      "Course|1",
+      "Reference|instructor 9",
+      "Delete course|keep 9"
+    ],
+    "explanation": "A shared instructor is a separate root."
+  }
+]} />
+
+Spring Data JDBC maps an aggregate rooted at a repository entity. An aggregate groups objects that should change together. It has no JPA persistence context or lazy relationship proxies. Saving an existing root can delete and reinsert its dependent rows.
+
+```java
+// Separate Spring Data JDBC example
+@Table("course")
+record CourseRow(@Id Long id, String name, int duration) {}
+interface CourseRows extends CrudRepository<CourseRow, Long> {}
+```
+
+Use Spring Data's `org.springframework.data.annotation.Id` and relational `Table` here. With generated IDs, a null ID signals a new entity by default. For hand-assigned IDs consider an explicit insert or a newness strategy. The downloadable example uses explicit SQL for this reason.
+
+*Handbook extension based on the syllabus.*
+
+<ReasoningCheck>
+
+Why might a partial edit be risky with an aggregate save?
+
+<ReasoningAnswer>
+
+Missing children may be interpreted as removed. Load the complete aggregate or use a targeted update with a concurrency check.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

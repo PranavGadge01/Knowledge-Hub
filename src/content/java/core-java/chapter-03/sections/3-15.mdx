@@ -210,16 +210,16 @@ For the second call, the compiler can select the more specific `show(String)` ov
 
 Overloading determines which signature is selected. Runtime dispatch determines which implementation of an eligible selected instance method executes. [Chapter 15. Expressions](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html)
 
-
-### Understand the why and how
-
 Polymorphism lets the same calling code accept multiple implementations of a shared type. A method accepting Animal can call sound without knowing whether the receiver is a Dog or Cat. The compiled call identifies the permitted method, and runtime dispatch finds the appropriate implementation for the actual receiver.
 
-Replace a Dog argument with a Cat and trace what changes in the called method, and what remains unchanged in the calling code.
+<ReasoningCheck>
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+Using the `Parent` and `Child` overloads above, call `show` on a variable declared `Parent` that holds a `Child` instance and pass a String. Would changing just that variable's declared type to `Child` change the output?
 
-The caller is compiled against the Animal method contract. A Dog receiver selects Dog's implementation, and a Cat receiver can select Cat's implementation. The calling method and contract remain reusable while the receiver's behavior varies.
+<ReasoningAnswer>
 
-</details>
+Through `Parent`, the compiler can select only `show(Object)`. At runtime the `Child` override of that signature prints `Child Object`. Through `Child`, the compiler can choose the more specific `show(String)`, so the call prints `Child String`. The receiver class stayed the same. The set of signatures visible at compilation changed.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

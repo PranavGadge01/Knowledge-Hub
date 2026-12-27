@@ -120,7 +120,7 @@ flatMap() transforms each source element into a stream and combines the resultin
 | CE | [Rahul, Priya] | Rahul, Priya |
 | EXTC | [Arjun] | Arjun |
 
-<Flow steps={["Stream of department lists", "List::stream opens each list", "flatMap emits individual names", "One Stream<String> in encounter order"]} />
+<Flow steps={["Stream of department lists", "List::stream opens each list", "flatMap emits individual names", "One Stream<String> in encounter order"]} samples={["[[A,B],[],[C]]","[A,B] → A,B","[] → ∅ · [C] → C","[A,B,C]"]} states={["Each source element is itself a list.","Opening the first inner stream exposes its two names.","The empty list contributes nothing. The last list contributes one name.","One level of nesting disappears while encounter order is preserved."]} experiment="flatten" />
 
 Real backend use case
 
@@ -337,16 +337,16 @@ The source preset is preserved: [5,2,8,3,2,10,7] → even values [2,8,2,10] → 
 
 Stateless describes the operation category; user-supplied lambdas can still capture mutable state. See the lazy-evaluation lab in 8.8 for the element-by-element trace and its optimization caveats.
 
-
-### Understand the why and how
-
 Intermediate operations transform a stream into another stream. Filter selects elements, map transforms individual elements, flatMap can replace one element with zero or more values, and distinct uses equality to remove duplicates. Some operations need to retain state.
+
+<ReasoningCheck>
 
 Map names to their lengths, then filter lengths greater than three. Trace one short and one long name through both stages. Explain why stage order changes the values being tested.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 Map converts each name into an Integer length, then filter evaluates that numeric length. A short name fails the length rule and a longer name can pass. Placing filter first would mean filtering names rather than mapped lengths.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

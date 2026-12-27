@@ -55,13 +55,24 @@ Keep complete runnable programs as real source files. Distinguish their inputs, 
 
 Keep simulations controlled and client-side. Use buttons with accurate action names and keyboard controls, expose state and output in text, and cover important edge cases in tests. Java simulations model specified behavior and use no browser or server shell execution.
 
-### Tutor explanations alongside the visual notes
+### Explanation Master standard for Java lessons
 
-For each new or revised concept, teach from the learner's starting point. Define unfamiliar terms before relying on them, describe the problem that motivates the concept, explain the design choice, and identify the runtime or component responsible for each step. Build the explanation in layers from a simple mental model to the language or API rule, connected concepts, execution flow, and relevant internal behavior. Trace a small practical example and explain its important lines, output, state changes, and useful edge cases. Distinguish class, object, reference, variable, method and constructor wherever those concepts are relevant. Separate Java language guarantees, standard library behavior, JVM implementation details, operating-system behavior and illustrative simplifications. Use analogies only after the technical model is established and connect them back to the real behavior.
+The published MDX section owns its explanation, examples and conceptual question. Use the existing article, simulation and assessment components. Update the section when its explanation needs repair, and keep revision and interview material linked to the exact section anchor.
 
-Preserve the original examples, visuals, interactions, questions, anchors and technical details. Add missing explanations alongside the relevant lesson and use further depth only when it clarifies the concept. Mark essential knowledge, implementation knowledge and advanced details by how they affect learning or debugging rather than by length. Do not force a fixed template, analogy, diagram or quiz onto a small concept. Include a short prediction or explain-it-in-your-own-words prompt when it tests the concept naturally, and keep practice reader-controlled so follow-up questions and alternate explanations remain possible.
+Present the essential model and execution in the main text. Define the terms the learner needs, give the reason for the feature and identify the actors. For an operation with steps, trace the relevant before-and-after state and connect each step to the source or an existing visual. A `Flow` with `states` can show values that change at each step. Give the learner one useful condition to vary. Keep implementation detail and advanced cases in `technical-details` when readers can understand the primary mechanism without opening them.
 
-For each self-check, include an explicit reasoning answer hidden behind the reader-controlled reveal. During review, ensure complete examples appear in single readable code blocks and verify that original quiz and interview answers directly address their questions. Link follow-up explanations to the precise lesson section.
+Use `<ReasoningCheck>` around a visible prompt followed by one `<ReasoningAnswer>`. Ask the learner to predict a changed result or explain the mechanism. Give the answer and the reason it follows. The answer opens independently of the chapter's technical-details control. `npm test` checks coverage, the prompt/answer structure, duplicate prompts and answers, and older markup across the published Java sections.
+
+| Review criterion | Evidence to check before accepting a section |
+| --- | --- |
+| Definition, purpose and prerequisites | Identify the term, the problem it solves and the prior concept the learner needs. |
+| Mental model and mechanism | Name the participating entities and identify who performs each action. Distinguish the language, compiler, JVM, library and operating system where relevant. |
+| Execution, example and state | Trace a small real example in execution order. Check receiver, values, output and the state that survives. Keep diagrams consistent with the trace. |
+| Comparisons and edge cases | Change one meaningful input, declaration or receiver. Explain why the result changes. Cover the failure that would reveal the most likely misconception. |
+| Practical use and consolidation | Connect to a concrete Java use where it helps. Ask the learner to predict or explain independently before revealing the reasoning. |
+| Technical verification | Check complex claims against Java 17 JLS, JVMS or API documentation. Label HotSpot and newer Java behavior explicitly. Verify executable examples and their stated output. |
+
+A reviewer checks the evidence against the lesson itself. The automated checks validate structure and selected program behavior. For a standalone Java 17 example with fixed stdout, add `verify` and `filename=ClassName.java` to its Java fence and put the exact expected output in the next `text` fence. Run `npm run test:java-examples` with a JDK on PATH. It compiles the displayed code with `javac --release 17` and checks its stdout. Verify framework projects and environment-dependent commands with their own setup.
 
 ### Visual priorities for future Java volumes
 

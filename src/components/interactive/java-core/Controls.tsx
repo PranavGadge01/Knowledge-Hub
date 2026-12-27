@@ -1,3 +1,4 @@
+import { StepPlayback } from '../../content/StepPlayback'
 import type { ReactNode } from 'react'
 import { ObjectGraph, type GraphNode } from '../java-oop/late/Graph'
 export { Choices, JavaSample, ResetButton, SimConsole, Slider } from '../java-oop/late/Controls'
@@ -34,6 +35,7 @@ export function StepControls({ step, last, onStep, runAll = false }: {
     <Action onClick={() => onStep(0)}>Reset</Action>
     <Action onClick={() => onStep(step - 1)} disabled={step === 0}>Back</Action>
     <Action onClick={() => onStep(step + 1)} disabled={step === last}>Next step</Action>
+    <StepPlayback step={step} last={last} onStep={onStep}/>
     {runAll && <Action onClick={() => onStep(last)} disabled={step === last}>Run all</Action>}
   </div>
 }

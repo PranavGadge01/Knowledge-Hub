@@ -1,0 +1,21 @@
+### Model a course registration
+
+Sketch a student registration that stores a registration date and an optional grade.
+
+[Download the Maven project](/assets/java/course-api.zip). Unzip it and open the directory containing `pom.xml`. Run `mvn clean verify` before making changes.
+
+Add a Registration entity with two many-to-one references. Enforce a unique pair in the database for one attempt per course. Test removal by clearing the context and querying both parents again.
+
+<ReasoningCheck>
+
+What changes if retakes are allowed?
+
+<ReasoningAnswer>
+
+Include the attempt in the business key or store an independent attempt entity. A unique student-course pair alone would reject valid retakes.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Official reference](https://docs.hibernate.org/orm/6.6/userguide/html_single/Hibernate_User_Guide.html).

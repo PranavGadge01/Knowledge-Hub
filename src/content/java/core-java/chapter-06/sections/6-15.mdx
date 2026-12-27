@@ -114,16 +114,16 @@ java.util.stream.Stream&lt;T&gt; deals with processing sequences of elements usi
 
 They are different abstractions. We will study the Stream API in Chapter 8.
 
-
-### Understand the why and how
-
 A file is persistent external storage identified through the operating system's filesystem. A stream is a way for Java code to move a sequence of bytes or characters between the program and a source or destination.
+
+<ReasoningCheck>
 
 Opening a file stream obtains access to the file through the OS. Read operations return portions of its content, and closing releases resources. Explain why creating a File or Path value is different from opening a stream.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 File and Path values describe locations. Creating one does not necessarily open or create a real file. Opening an input or output stream establishes access to an external resource and enables data transfer.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

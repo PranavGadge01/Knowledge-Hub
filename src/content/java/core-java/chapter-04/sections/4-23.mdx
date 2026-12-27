@@ -281,16 +281,16 @@ It may mean that class initialization previously failed.
 
 This is particularly important when diagnosing Java and Spring Boot startup errors.
 
-
-### Understand the why and how
-
 Initialization has both class-level and instance-level steps. Class initialization runs when required and follows its ordering rules. Each new object gets default field values, the superclass construction chain, and the class's own instance initialization actions and constructor body.
+
+<ReasoningCheck>
 
 If both a static initializer and an instance initializer print a message, creating two instances after the class is initialized prints the instance message twice but the class message only once for that initialization. Explain which state is shared.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 Class initialization occurs at most once successfully for a given defining class identity. Instance initializers and constructors run for each successful new expression. Two new instances can therefore produce two instance-initializer messages after the same class is initialized.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

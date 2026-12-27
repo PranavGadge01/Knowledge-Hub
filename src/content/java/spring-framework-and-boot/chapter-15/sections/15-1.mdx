@@ -1,0 +1,46 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Who owns the engine choice?"} view="route" runs={[
+  {
+    "input": "Inside Car",
+    "path": [
+      "Caller|new Car()",
+      "Car|new Engine()",
+      "Choice|fixed inside Car"
+    ],
+    "explanation": "Replacing the engine requires editing the consumer."
+  },
+  {
+    "input": "Constructor",
+    "path": [
+      "Caller|new Engine()",
+      "Car|Car(engine)",
+      "Choice|at assembly"
+    ],
+    "explanation": "Pass an existing instance, including a test substitute."
+  }
+]} />
+
+The notes use a daily habit to explain dependence. In Java, identify the exact operation that a class cannot perform alone. A car delegates starting to an engine. A classpath can supply the definition of `Engine`. The car still needs an object.
+
+**Inversion of control** moves a decision such as construction or invocation out of the class doing the work. **Dependency injection** is the specific act of supplying its collaborators. The assembly point below is the composition root.
+
+```java
+Engine engine = new Engine();
+Car car = new Car(engine);
+System.out.println(car.drive()); // Ready
+```
+
+The example uses plain Java. A team can later replace the concrete parameter with an interface and select petrol or electric without editing the caller of `drive()`. A container helps when the same decisions repeat across hundreds of objects. Passing the whole container into Car to look up an engine would hide its dependency again.
+
+<ReasoningCheck>
+
+Two cars receive the same engine. If the first car changes its state, what does the second observe?
+
+<ReasoningAnswer>
+
+They hold the same reference. A change to the engine is visible through either car. Constructor injection alone promises no isolation.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

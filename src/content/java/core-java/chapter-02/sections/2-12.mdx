@@ -76,7 +76,7 @@ int result = add(10, 20);
 The values 10 and 20 are arguments.
 
 <figure className="diagram">
-  <Flow steps={["add(10, 20)", "Argument 10 → parameter int a", "Argument 20 → parameter int b"]} />
+  <Flow steps={["add(10, 20)", "Argument 10 → parameter int a", "Argument 20 → parameter int b"]} samples={["add(10, 20)","a = 10","b = 20 · a + b = 30"]} states={["The caller evaluates the arguments from left to right.","Changing this parameter would only change the local copy.","The body combines the two copied values and returns the sum."]} experiment="method" />
   <figcaption>Arguments are matched with formal parameters by position.</figcaption>
 </figure>
 
@@ -311,16 +311,16 @@ static void greet(String name) {
 
 This approach is commonly used for early exits and guard clauses.
 
-
-### Understand the why and how
-
 A method packages a reusable operation with parameters and an optional return value. For `static int square(int n)`, the caller evaluates an argument, the invocation creates execution state for the parameter n, the method computes a value and returns it. The caller can store that value or use it in another expression.
 
-The Java method signature includes its name and parameter types. A different return type alone cannot distinguish two ordinary overloads with the same parameter list. Explain where the argument 4 goes when calling `square(4)`.
+<ReasoningCheck>
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+For `int n = 4; int result = square(n);`, suppose `square` assigns `n = 6` to its parameter before returning `n * n`. What are the caller's `n` and `result` after the call?
 
-The argument value 4 is used to initialize the parameter n in the invoked square method's execution frame. The multiplication produces 16, and the method returns that value for the caller to use.
+<ReasoningAnswer>
 
-</details>
+The caller's `n` is still `4`. The parameter started with a copy of that value and was then changed inside the callee's frame. The method returns `36` and the caller stores it in `result`. [Trace caller and callee frames](/library/java/core-java/memory-management-and-class-structure#section-4-3).
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

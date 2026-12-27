@@ -1,0 +1,79 @@
+### 22.1 Derived queries, JPQL and native SQL
+
+An interface projection resolves the selected alias to its property.
+
+**Check** Which projection alias matches getName()?
+
+<details>
+<summary>Show answer</summary>
+
+name
+
+</details>
+
+### 22.2 Compose filters and page ties
+
+The zero-based page index multiplied by page size gives the offset.
+
+**Check** What is the offset for page 2 of size 10?
+
+<details>
+<summary>Show answer</summary>
+
+20
+
+</details>
+
+### 22.3 Bulk updates and stale objects
+
+A context clear affects all its managed entities.
+
+**Check** Which operation can detach other managed objects too?
+
+<details>
+<summary>Show answer</summary>
+
+Clearing the context
+
+</details>
+
+### 22.4 Transaction boundaries and isolation
+
+REQUIRED participates in the current transaction when one is present.
+
+**Check** What does the default REQUIRED propagation do with an existing transaction?
+
+<details>
+<summary>Show answer</summary>
+
+Joins it
+
+</details>
+
+### 22.5 Two requests, one remaining seat
+
+A conflict invalidates the decision made from the earlier snapshot.
+
+**Check** What should a retry check again?
+
+<details>
+<summary>Show answer</summary>
+
+Current availability
+
+</details>
+
+### 22.6 Auditing and soft deletion
+
+A deletion flag changes visibility only when a read path respects it.
+
+**Check** Which predicate selects active rows under this convention?
+
+<details>
+<summary>Show answer</summary>
+
+deleted = false
+
+</details>
+
+[Review the official reference](https://docs.spring.io/spring-data/jpa/reference/jpa/query-methods.html).

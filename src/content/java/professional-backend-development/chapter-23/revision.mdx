@@ -1,0 +1,66 @@
+### 23.1 Inside DispatcherServlet
+
+The mapping selects a handler. The adapter invokes it.
+
+**Check** Which component finds the matching handler?
+
+<details>
+<summary>Show answer</summary>
+
+HandlerMapping
+
+</details>
+
+### 23.2 Render a view or return data
+
+The view resolver locates a template using the logical name.
+
+**Check** What does a normal MVC view name identify?
+
+<details>
+<summary>Show answer</summary>
+
+A view to resolve
+
+</details>
+
+### 23.3 Read a path, query and body
+
+Query parameters belong to the URL and can be bound with RequestParam.
+
+**Check** Where does size live in /courses?size=10?
+
+<details>
+<summary>Show answer</summary>
+
+Query string
+
+</details>
+
+### 23.4 Bind JSON to a request DTO
+
+A message converter uses Jackson to deserialize the request before invocation.
+
+**Check** Which operation turns request JSON into a Signup record?
+
+<details>
+<summary>Show answer</summary>
+
+Deserialization
+
+</details>
+
+### 23.5 Design the HTTP response
+
+The Location header gives the new resource URL.
+
+**Check** What accompanies 201 in this project?
+
+<details>
+<summary>Show answer</summary>
+
+Location of the new course
+
+</details>
+
+[Review the official reference](https://docs.spring.io/spring-framework/reference/web/webmvc.html).

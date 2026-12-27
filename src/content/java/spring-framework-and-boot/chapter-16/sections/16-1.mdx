@@ -1,0 +1,56 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"What does a scan add?"} view="route" runs={[
+  {
+    "input": "Service",
+    "path": [
+      "Type|@Service",
+      "Scan|candidate",
+      "Registry|pricingService"
+    ],
+    "explanation": "A service is a specialized component."
+  },
+  {
+    "input": "Library",
+    "path": [
+      "Type|third-party",
+      "Configuration|@Bean",
+      "Registry|clock"
+    ],
+    "explanation": "Use a factory for a library class you cannot annotate."
+  },
+  {
+    "input": "Plain class",
+    "path": [
+      "Type|plain Receipt",
+      "Scan|ignored",
+      "Lookup|missing"
+    ],
+    "explanation": "A Java class can exist without a bean definition.",
+    "failed": true
+  }
+]} />
+
+A component scan searches selected packages for candidates. `@Component` is general, `@Service` communicates a business boundary, `@Repository` marks persistence code and `@Controller` identifies a web handler. The scanner recognizes the latter three through their component meta-annotations.
+
+```java
+@Configuration
+@ComponentScan(basePackageClasses = CounterMarker.class)
+class CounterConfig {
+    @Bean Clock clock() { return Clock.systemUTC(); }
+}
+```
+
+Use a marker type in the package to scan so moving it changes a compiler-checked reference. Repository exception translation also needs the appropriate infrastructure. A controller still needs a request mapping and MVC setup. The diagram in `10.pdf` means specialization, not Java inheritance.
+
+<ReasoningCheck>
+
+Can a private helper returned by a public bean method be managed without a stereotype on its implementation?
+
+<ReasoningAnswer>
+
+Yes. The factory method supplies the definition and exposes its declared type. The scanner need only find the configuration class.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

@@ -1,0 +1,277 @@
+{
+  "chapter": 21,
+  "project": "course-api",
+  "topics": [
+    {
+      "number": "21.1",
+      "name": "Patient and insurance ownership",
+      "source": [
+        {
+          "file": "12.pdf",
+          "pages": [
+            14,
+            17
+          ]
+        }
+      ],
+      "concept": "Which assignment can change patient.insurance_id?",
+      "visual": "route",
+      "branches": [
+        "Set patient.insurance",
+        "Set insurance.patient"
+      ],
+      "evidence": "The inverse side names the exact association property on the owner.",
+      "code": "java"
+    },
+    {
+      "number": "21.2",
+      "name": "Reassign an appointment",
+      "source": [
+        {
+          "file": "12.pdf",
+          "pages": [
+            16,
+            17
+          ]
+        },
+        {
+          "file": "12.pdf",
+          "pages": [
+            28,
+            31
+          ]
+        }
+      ],
+      "concept": "Where is appointment 42 after a transfer?",
+      "visual": "timeline",
+      "branches": [
+        "Change the FK only",
+        "Move all references"
+      ],
+      "evidence": "Many appointments point to a single doctor through their foreign key.",
+      "code": "java"
+    },
+    {
+      "number": "21.3",
+      "name": "Two keys, one join-table writer",
+      "source": [
+        {
+          "file": "12.pdf",
+          "pages": [
+            17,
+            25
+          ]
+        }
+      ],
+      "concept": "Which pairs reach department_doctor?",
+      "visual": "route",
+      "branches": [
+        "Add on owner",
+        "Inverse only",
+        "Duplicate pair"
+      ],
+      "evidence": "JPA synchronizes the join table from the owning collection.",
+      "code": "java",
+      "exercise": "JoinTableExercise"
+    },
+    {
+      "number": "21.4",
+      "name": "When the link has its own data",
+      "source": [
+        {
+          "file": "12.pdf",
+          "pages": [
+            18,
+            24
+          ]
+        },
+        {
+          "file": "12.pdf",
+          "pages": [
+            29,
+            31
+          ]
+        }
+      ],
+      "concept": "What should disappear when a line is removed?",
+      "visual": "route",
+      "branches": [
+        "Private order line",
+        "Delete order",
+        "Shared doctor"
+      ],
+      "evidence": "A line records a price at the time of an individual purchase.",
+      "code": "java"
+    },
+    {
+      "number": "21.5",
+      "name": "Predict N+1 and shape the fetch",
+      "source": [
+        {
+          "file": "12.pdf",
+          "pages": [
+            29,
+            31
+          ]
+        }
+      ],
+      "concept": "How many selects load doctors for three departments?",
+      "visual": "route",
+      "branches": [
+        "Lazy loop",
+        "Left fetch join",
+        "EntityGraph"
+      ],
+      "evidence": "Each uninitialized collection can trigger a separate select.",
+      "code": "java"
+    }
+  ],
+  "pages": [
+    {
+      "file": "12.pdf",
+      "page": 14,
+      "detail": "Patient and Insurance association.",
+      "topics": [
+        "21.1"
+      ]
+    },
+    {
+      "file": "12.pdf",
+      "page": 15,
+      "detail": "Foreign key ownership and inverse navigation.",
+      "topics": [
+        "21.1"
+      ]
+    },
+    {
+      "file": "12.pdf",
+      "page": 16,
+      "detail": "Hospital map and mappedBy.",
+      "topics": [
+        "21.1",
+        "21.2"
+      ]
+    },
+    {
+      "file": "12.pdf",
+      "page": 17,
+      "detail": "Inverse collection and many-to-many introduction.",
+      "topics": [
+        "21.1",
+        "21.2",
+        "21.3"
+      ]
+    },
+    {
+      "file": "12.pdf",
+      "page": 18,
+      "detail": "Author and book links vs order line quantity and price.",
+      "topics": [
+        "21.3",
+        "21.4"
+      ]
+    },
+    {
+      "file": "12.pdf",
+      "page": 19,
+      "detail": "Registration and company contacts.",
+      "topics": [
+        "21.3",
+        "21.4"
+      ]
+    },
+    {
+      "file": "12.pdf",
+      "page": 20,
+      "detail": "Department and Doctor join table with key pairs.",
+      "topics": [
+        "21.3",
+        "21.4"
+      ]
+    },
+    {
+      "file": "12.pdf",
+      "page": 21,
+      "detail": "Inverse-only edits.",
+      "topics": [
+        "21.3",
+        "21.4"
+      ]
+    },
+    {
+      "file": "12.pdf",
+      "page": 22,
+      "detail": "Composite key and single owning side doubt. Student registration.",
+      "topics": [
+        "21.3",
+        "21.4"
+      ]
+    },
+    {
+      "file": "12.pdf",
+      "page": 23,
+      "detail": "Employee projects, orders and authors.",
+      "topics": [
+        "21.3",
+        "21.4"
+      ]
+    },
+    {
+      "file": "12.pdf",
+      "page": 24,
+      "detail": "Cart lines and author navigation.",
+      "topics": [
+        "21.3",
+        "21.4"
+      ]
+    },
+    {
+      "file": "12.pdf",
+      "page": 25,
+      "detail": "Avoid competing writes to one join table.",
+      "topics": [
+        "21.3"
+      ]
+    },
+    {
+      "file": "12.pdf",
+      "page": 28,
+      "detail": "Lifecycle recap and reassigning an appointment.",
+      "topics": [
+        "21.2"
+      ]
+    },
+    {
+      "file": "12.pdf",
+      "page": 29,
+      "detail": "Synchronize the references, cascade and orphan removal.",
+      "topics": [
+        "21.2",
+        "21.4",
+        "21.5"
+      ]
+    },
+    {
+      "file": "12.pdf",
+      "page": 30,
+      "detail": "Lazy vs eager, N+1, department fetch join.",
+      "topics": [
+        "21.2",
+        "21.4",
+        "21.5"
+      ]
+    },
+    {
+      "file": "12.pdf",
+      "page": 31,
+      "detail": "Relationship and fetch recap.",
+      "topics": [
+        "21.2",
+        "21.4",
+        "21.5"
+      ]
+    }
+  ],
+  "corrections": "Insurance spelling is standardized. The original field and column were spelled insurence and insurence_id. The composite key limits stored pairs. The owning Java field controls synchronization. Updating an inverse reference alone is insufficient. Fetch strategy does not determine SQL count. The hospital model is illustrative.",
+  "report": "Course API targets Java 17 with Spring Boot 3.5.12. Microsoft JDK 21.0.10 and Maven 3.9.16 ran `mvn -B -ntp clean verify`. Nine tests passed including seven MockMvc and persistence cases, one isolated service test and one random-port HTTP test. A separate run of the packaged JAR on loopback returned 401 for anonymous GET, 403 for missing CSRF, 201 then 409 on the repeated insert, 200 for paging and the edit, 204 for delete and 404 on the final read. Desktop and phone tests traversed both reading and assessment modes and every worked branch."
+}

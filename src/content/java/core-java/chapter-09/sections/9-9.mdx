@@ -92,7 +92,7 @@ Why does this work even though result is not volatile?
 
 The worker's write happens-before the main thread continues after successfully joining the terminated worker.
 
-<Flow steps={['Main calls worker.start()', 'Worker writes result = 42', 'Worker terminates', 'Main returns from join()', 'Main reads result = 42']} />
+<Flow steps={['Main calls worker.start()', 'Worker writes result = 42', 'Worker terminates', 'Main returns from join()', 'Main reads result = 42']} samples={["start() → worker eligible","worker · result = 42","worker terminated","join() returns normally","main · result = 42"]} states={["Main can proceed before the worker has executed.","Only the worker has performed the write so far.","There will be no further writes by that thread.","Detecting termination orders the completed worker actions before subsequent main actions.","The completed join makes the write visible here, assuming no competing writer."]} experiment="join" />
 
 The happens-before edge runs from the worker's actions before termination to the main thread's actions after a successful join().
 
@@ -117,16 +117,16 @@ Do not allow this to escape from a constructor into another thread before initia
 
 For example, starting a worker from a constructor that immediately accesses partially initialized fields can create subtle bugs.
 
-
-### Understand the why and how
-
 The Java Memory Model defines which shared-memory outcomes are permitted and how thread actions are ordered for visibility. A happens-before relationship gives specified ordering and visibility between actions. Without proper coordination, shared accesses can observe surprising results.
+
+<ReasoningCheck>
 
 One thread can write a data value and then publish a signal through a suitable volatile write. A second thread reading the corresponding volatile signal can observe preceding writes under the model. Explain why execution timing alone cannot guarantee visibility.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 A volatile write followed by the corresponding read can establish the synchronization relationship required to observe preceding writes. Elapsed time or an apparent execution sequence alone is not a Java memory-order guarantee.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

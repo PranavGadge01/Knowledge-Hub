@@ -14,8 +14,11 @@ async function existingPath(...candidates) {
 }
 
 function inventory(source) {
-  const components = [...source.matchAll(/<([A-Z][A-Za-z0-9]*)\b/g)].map(match => match[1])
-  const labs = [...source.matchAll(/<(Simulation|JavaFundamentals|JavaOop|JavaCoreLab|JavaNextLab|JavaAdvancedLab)\b[^>]*>/g)]
+  // Java type arguments like Set<Doctor> inside examples are not MDX elements.
+  const markup = source.replace(/^ {0,3}(`{3,}|~{3,})[^\n]*\n[\s\S]*?^ {0,3}\1[ \t]*\r?$/gm, '')
+    .replace(/`[^`\n]*`/g, '')
+  const components = [...markup.matchAll(/<([A-Z][A-Za-z0-9]*)\b/g)].map(match => match[1])
+  const labs = [...markup.matchAll(/<(Simulation|JavaFundamentals|JavaOop|JavaCoreLab|JavaNextLab|JavaAdvancedLab)\b[^>]*>/g)]
   const embeddedLabs = labs.flatMap(match => {
     const id = match[0].match(/\bid=["']([^"']+)["']/)?.[1]
     return id ? [id] : []
@@ -42,7 +45,7 @@ const pendingReview = () => ({
 const server = await createServer({
   configFile: path.join(root, 'vite.config.ts'),
   root,
-  server: { middlewareMode: true },
+  server: { middlewareMode: true, hmr: false, watch: null },
   appType: 'custom',
 })
 
@@ -78,7 +81,7 @@ try {
 
   const next = {
     title: 'Java Master Notes visual-learning transformation',
-    standard: 'Information-preserving, visual-first teaching across Chapters 1–14.',
+    standard: 'Information-preserving, visual-first teaching across Chapters 1–'+chapters.length+'.',
     chapters: await Promise.all(chapters.map(async chapter => {
       const number = String(chapter.number).padStart(2, '0')
       const existing = previous.chapters.find(item => item.id === chapter.id)

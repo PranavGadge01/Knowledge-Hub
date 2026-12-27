@@ -22,16 +22,16 @@ The source’s warning includes an example exception mentioning sendRedirect aft
 
 **What happens if a stream fails mid-response?** An IOException may occur after some bytes are committed. Logging the failure and stopping is often more appropriate than attempting to send a second formatted error page.
 
-
-### Understand the why and how
-
 A response buffer holds output temporarily so the application can still arrange status and headers before sending them. The response becomes committed when the container has reached the commitment boundary, such as flushing or filling its buffer.
+
+<ReasoningCheck>
 
 Set the status and content type, write some text and flush. After commitment, changing headers or forwarding may no longer be permitted or effective under the API. Explain why the servlet's remaining Java statements can execute even though response metadata is already committed.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 Buffering permits some response decisions to remain pending while body content is accumulated. Commitment establishes the HTTP response's initial metadata. Later Java code may still execute, but response methods and forwarding are constrained by the committed state.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

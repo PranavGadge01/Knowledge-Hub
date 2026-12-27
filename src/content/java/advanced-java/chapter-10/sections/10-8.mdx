@@ -63,16 +63,16 @@ The original example hard-codes an employees INSERT and a query. This project us
 
 After reading the code, run the project once with an invalid department ID, duplicate email and unknown student ID. Observe which errors the Java service catches and which rule the database enforces. Then compare the JDBC path with Chapter 13's future Hibernate version.
 
-
-### Understand the why and how
-
 Follow a create-student operation through validation, constructing a Student object, binding SQL parameters, database execution, transaction completion and any returned identifier. Then trace a read back into a new Java object.
+
+<ReasoningCheck>
 
 Deliberately try invalid input or a duplicate key in the project's supported environment. Explain which layer detects each condition, where the exception is translated and how the transaction ends.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 Validation rejects domain input before or during service processing as designed. A duplicate key can be rejected by the database constraint while executing or completing the transaction. The appropriate layer propagates or translates the failure and ensures rollback and resource release as needed.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

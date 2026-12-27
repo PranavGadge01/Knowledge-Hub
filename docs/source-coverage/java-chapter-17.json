@@ -1,0 +1,273 @@
+{
+  "chapter": 17,
+  "project": "product-desk",
+  "topics": [
+    {
+      "number": "17.1",
+      "name": "Initializr and project structure",
+      "source": [
+        {
+          "file": "8.pdf",
+          "pages": [
+            1,
+            1
+          ]
+        },
+        {
+          "file": "10.pdf",
+          "pages": [
+            1,
+            2
+          ]
+        }
+      ],
+      "concept": "Where does each generated file belong?",
+      "visual": "compare",
+      "branches": [
+        "Java",
+        "Configuration",
+        "Tests"
+      ],
+      "evidence": "Production resources are copied to the runtime classpath. Test output and editor metadata are separate.",
+      "code": "text"
+    },
+    {
+      "number": "17.2",
+      "name": "Starters, parent and auto-configuration",
+      "source": [
+        {
+          "file": "8.pdf",
+          "pages": [
+            1,
+            1
+          ]
+        },
+        {
+          "file": "10.pdf",
+          "pages": [
+            1,
+            3
+          ]
+        }
+      ],
+      "concept": "Does the classpath guarantee a server?",
+      "visual": "route",
+      "branches": [
+        "Web starter",
+        "Non-web mode"
+      ],
+      "evidence": "A starter changes the available classes. Boot evaluates conditions at runtime to decide which defaults apply.",
+      "code": "xml"
+    },
+    {
+      "number": "17.3",
+      "name": "The return type of SpringApplication.run",
+      "source": [
+        {
+          "file": "8.pdf",
+          "pages": [
+            1,
+            1
+          ]
+        },
+        {
+          "file": "10.pdf",
+          "pages": [
+            2,
+            4
+          ]
+        }
+      ],
+      "concept": "What does the reference let you call?",
+      "visual": "route",
+      "branches": [
+        "ApplicationContext",
+        "Configurable context"
+      ],
+      "evidence": "ConfigurableApplicationContext extends ApplicationContext and exposes lifecycle control. Narrowing the reference preserves identity.",
+      "code": "java"
+    },
+    {
+      "number": "17.4",
+      "name": "Finding Temp and the outside package",
+      "source": [
+        {
+          "file": "8.pdf",
+          "pages": [
+            1,
+            1
+          ]
+        },
+        {
+          "file": "10.pdf",
+          "pages": [
+            3,
+            6
+          ]
+        }
+      ],
+      "concept": "Which package roots are searched?",
+      "visual": "route",
+      "branches": [
+        "Default root",
+        "Explicit roots",
+        "Separate config"
+      ],
+      "evidence": "Default component scanning descends from the application package. An explicit additional root reaches its sibling.",
+      "code": "java"
+    },
+    {
+      "number": "17.5",
+      "name": "Properties, YAML and profiles",
+      "source": [
+        {
+          "file": "8.pdf",
+          "pages": [
+            1,
+            1
+          ]
+        },
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            1,
+            1
+          ]
+        }
+      ],
+      "concept": "What does GET /home return?",
+      "visual": "route",
+      "branches": [
+        "Default",
+        "Lab",
+        "Override"
+      ],
+      "evidence": "The command-line override outranks these packaged profile and base values.",
+      "code": "yaml"
+    },
+    {
+      "number": "17.6",
+      "name": "Packaging and the first HTTP response",
+      "source": [
+        {
+          "file": "10.pdf",
+          "pages": [
+            7,
+            8
+          ]
+        },
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            1,
+            1
+          ]
+        }
+      ],
+      "concept": "Where does a returned String go?",
+      "visual": "route",
+      "branches": [
+        "Controller",
+        "Response body",
+        "Wrong path"
+      ],
+      "evidence": "The Boot Maven plugin repackages the application with a launcher and runtime libraries.",
+      "code": "sh"
+    }
+  ],
+  "pages": [
+    {
+      "file": "8.pdf",
+      "page": 1,
+      "detail": "Initializr, IntelliJ, Java baseline, main screenshot, context, properties, YAML and base packages.",
+      "topics": [
+        "17.1",
+        "17.2",
+        "17.3",
+        "17.4",
+        "17.5"
+      ]
+    },
+    {
+      "file": "10.pdf",
+      "page": 1,
+      "detail": "Manual configuration and dependency sketches, starter-web slide, parent POM and project tree continuing on page 2.",
+      "topics": [
+        "17.1",
+        "17.2"
+      ]
+    },
+    {
+      "file": "10.pdf",
+      "page": 2,
+      "detail": "Main screenshot, configurable result and reference question continues on page 3.",
+      "topics": [
+        "17.1",
+        "17.2",
+        "17.3"
+      ]
+    },
+    {
+      "file": "10.pdf",
+      "page": 3,
+      "detail": "Context comparison, composite annotation and Temp example continuing on page 4.",
+      "topics": [
+        "17.2",
+        "17.3",
+        "17.4"
+      ]
+    },
+    {
+      "file": "10.pdf",
+      "page": 4,
+      "detail": "Temp and outsideClass lookup, sibling package failure.",
+      "topics": [
+        "17.3",
+        "17.4"
+      ]
+    },
+    {
+      "file": "10.pdf",
+      "page": 5,
+      "detail": "Direct scan of both package roots and two Hello lines.",
+      "topics": [
+        "17.4"
+      ]
+    },
+    {
+      "file": "10.pdf",
+      "page": 6,
+      "detail": "Separate configuration and scan plus stereotype tree.",
+      "topics": [
+        "17.4"
+      ]
+    },
+    {
+      "file": "10.pdf",
+      "page": 7,
+      "detail": "PageController and HTTP request diagram continuing on page 8.",
+      "topics": [
+        "17.6"
+      ]
+    },
+    {
+      "file": "10.pdf",
+      "page": 8,
+      "detail": "Dispatcher, MVC structure and Product example split across pages 8 and 9.",
+      "topics": [
+        "17.6"
+      ]
+    },
+    {
+      "file": "cwd syllabus(1).pdf",
+      "page": 1,
+      "detail": "Prerequisites, Boot setup and core beans.",
+      "topics": [
+        "17.5",
+        "17.6"
+      ]
+    }
+  ],
+  "corrections": "Boot 3 uses Framework 6. The context class varies with application type. Scanning includes descendants. Plain imports do not extend roots. Properties and YAML precedence examples are added.",
+  "report": "Product Desk uses Boot 3.5.12 and targets Java 17. Maven 3.9.16 with Microsoft JDK 21.0.10 ran `mvn -B -ntp clean verify`. Four tests passed including all four wiring paths, qualifier and scope checks, profile resolution and successful and rejected product creation. The log showed Announcing product 1 and Rejected product on separate requests. Desktop and mobile browser tests traversed every simulation branch, revision and practice. Eight sampled axe scans across the volume reported no violations."
+}

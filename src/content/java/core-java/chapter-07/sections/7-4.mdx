@@ -130,16 +130,16 @@ public class ListDemo {
 
 [Arjun, Priya, Neha, Rahul] Neha [Arjun, Priya, Neha]
 
-
-### Understand the why and how
-
 List represents an ordered sequence with positions. It permits indexed operations and commonly allows repeated element values. Different implementations offer different storage and performance characteristics.
+
+<ReasoningCheck>
 
 Add "A", "B", "A" to a list. The positions are 0, 1 and 2. Removing index 1 changes the sequence and shifts the logical positions of later entries. Explain why List behavior differs from uniqueness in a Set.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 The list starts A, B, A. Removing position 1 leaves A, A. Both entries remain because List is a sequence, while a Set enforcing equality would keep only one equivalent value.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

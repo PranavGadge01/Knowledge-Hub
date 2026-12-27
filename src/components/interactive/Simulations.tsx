@@ -1,3 +1,4 @@
+import { StepPlayback } from '../content/StepPlayback'
 import { useState, type ReactNode } from 'react'
 import { ArrowLeft, ArrowRight, Box, Cpu, Play, Plus, RotateCcw, Terminal, X } from 'lucide-react'
 import DependencyInjection from './DependencyInjection'
@@ -13,6 +14,7 @@ function Console({ children }: { children: ReactNode }) {
 
 function Steps({ value, last, onChange, next = 'Next' }: { value: number; last: number; onChange: (stage: number) => void; next?: string }) {
   return <div className="sim-controls">
+    <StepPlayback step={value} last={last} onStep={onChange}/>
     <button className="button" type="button" disabled={value === 0} onClick={() => onChange(stepIndex(value, -1, last))}><ArrowLeft size={15} /> Previous</button>
     <button className="button primary" type="button" disabled={value === last} onClick={() => onChange(stepIndex(value, 1, last))}>{next} <ArrowRight size={15} /></button>
     <button className="button" type="button" onClick={() => onChange(0)}><RotateCcw size={15} /> Reset</button>

@@ -117,16 +117,16 @@ A normalized path is not necessarily a secure or existing path. We revisit this 
 
 <JavaNextLab chapter={6} id="path-normalization" />
 
-
-### Understand the why and how
-
 Path represents a filesystem path, while Files supplies operations that act on those paths. A file system provider connects these Java APIs to the actual storage implementation.
+
+<ReasoningCheck>
 
 With `Path p = Path.of("students.txt");`, p stores path information. `Files.readString(p)` opens and reads the file under its API contract. Explain why building a path can succeed even if the later read fails.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 Path.of builds a valid path representation, usually without requiring the target to exist. Files.readString asks the filesystem to open and read data, where access rights, absence or I/O failures can cause the operation to fail.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

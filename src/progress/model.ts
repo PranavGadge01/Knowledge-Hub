@@ -9,7 +9,7 @@ export type Progress = {
 }
 
 export const empty = (): Progress => ({
-  version: 1, theme: 'system', bookmarks: [], sections: [], chapters: [],
+  version: 1, theme: 'dark', bookmarks: [], sections: [], chapters: [],
   assignments: [], interviews: [], challenges: [], visits: [], attempts: [],
 })
 

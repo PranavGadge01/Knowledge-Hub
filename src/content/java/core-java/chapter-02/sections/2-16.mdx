@@ -25,7 +25,7 @@ For this example, a student must score at least 40 in every subject. This is an 
 ### Application architecture
 
 <figure className="diagram">
-  <Flow steps={["Read student details · Scanner", "Validate count and marks · while and if", "Store marks · int[] and for", "Process results · calculation methods", "Determine grade and pass status", "Print report · printf and println"]} />
+  <Flow steps={["Read student details · Scanner", "Validate count and marks · while and if", "Store marks · int[] and for", "Process results · calculation methods", "Determine grade and pass status", "Print report · printf and println"]} samples={["marks input · 80, 90","2 valid scores","marks[0] = 80 · marks[1] = 90","sum = 170 · average = 85","85 → grade rules","85.00"]} states={["Read the student and the two scores as separate inputs.","Reject out-of-range marks before they enter the calculation.","The loop writes each accepted mark once.","Use the number of accepted marks as the divisor.","Apply the configured thresholds and any per-subject pass checks.","Formatting the result to two decimals changes only its display."]} experiment="grade" />
   <figcaption>The application validates inputs before the analysis methods run.</figcaption>
 </figure>
 
@@ -266,16 +266,16 @@ The PDF reports compiling MarksReport using OpenJDK 21 with `--release 17` and r
 
 This console application becomes an object-oriented design in [Chapter 3](/library/java/roadmap#chapter-3). In later volumes, the same idea can evolve into a database-backed [REST API](/library/java/roadmap#chapter-23).
 
-
-### Understand the why and how
-
 Trace one student's input through the practical project. Identify the input parser, the variables that hold accepted values, the method that computes the result, the loop or condition that chooses a path, and the final output.
+
+<ReasoningCheck>
 
 Try an ordinary input, an exact boundary value and a malformed input. For each, predict the first meaningful change in state and the branch that follows. Explain each outcome before comparing it with the project.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 Valid input is parsed and passed to the computation. A boundary input follows the branch that includes or excludes the exact boundary. Malformed input must be rejected or handled before meaningful computation, depending on the project's validation contract.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

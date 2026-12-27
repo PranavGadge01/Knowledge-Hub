@@ -247,16 +247,16 @@ This confirms how the bridge forwards the erased invocation to the specialized i
 
 Bridge methods preserve the required overriding and polymorphic behavior after generic type erasure. \[Effects of Type Erasure and Bridge Methods (The Java™ Tutorials \> Learning the Java Language \> Generics (Updated))\]
 
-
-### Understand the why and how
-
 Type erasure translates many generic type relationships into erased runtime types while preserving compile-time restrictions. The compiler can insert casts at the use site and bridge methods when needed to preserve overriding behavior across erasure.
+
+<ReasoningCheck>
 
 A subclass implementing a generic method for String can need an erased bridge that accepts Object and delegates after a cast. Explain why two differently parameterized uses normally share one runtime class.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 Both generic uses ordinarily have the same erased runtime class. The compiler preserves compatible source typing, inserts necessary casts and generates bridges where required so virtual method overriding still behaves correctly after erasure.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

@@ -47,7 +47,7 @@ public class LiteralDemo {
 <Download id="literal-demo" />
 
 <Callout kind="warning" title="A leading zero can mean octal">
-  The ordinary integer literal `010` is octal and prints as the decimal value 8. [Java 17 Language Specification `3.10.1](https://docs.oracle.com/javase/specs/jls/se17/html/jls-3.html#jls-3.10.1)
+  The ordinary integer literal `010` is octal and prints as the decimal value 8. [Java 17 Language Specification §3.10.1](https://docs.oracle.com/javase/specs/jls/se17/html/jls-3.html#jls-3.10.1)
 </Callout>
 
 ~~~java
@@ -124,18 +124,18 @@ var x;           // Invalid: no initializer
 var y = null;    // Invalid: cannot infer a type
 ~~~
 
-`var` cannot serve as an ordinary field type, method return type, or ordinary method parameter type. Use it where the inferred type is clear from the initializer. [Java 17 Language Specification `14.4](https://docs.oracle.com/javase/specs/jls/se17/html/jls-14.html#jls-14.4)
-
-
-### Understand the why and how
+`var` cannot serve as an ordinary field type, method return type, or ordinary method parameter type. Use it where the inferred type is clear from the initializer. [Java 17 Language Specification §14.4](https://docs.oracle.com/javase/specs/jls/se17/html/jls-14.html#jls-14.4)
 
 A literal is a value written directly in source code. A variable can receive a literal, an expression result or a method's result. In `final int LIMIT = 10;`, final prevents assigning another value to LIMIT. In `var count = 10;`, javac infers the local variable's compile-time type as int.
 
+<ReasoningCheck>
+
 Change the initializer to `10L` and the inferred type becomes long. After inference it has an ordinary fixed type. Explain why `var count = 10; count = "ten";` cannot compile.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 javac inferred int from the initializer 10. The later assignment of a String fails type checking because the inferred type is fixed. The `final` modifier independently controls reassignment.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

@@ -85,7 +85,7 @@ Hello from Helper
 
 The hierarchy below follows a typical request from the application loader toward its parents. The parent gets an opportunity to return a class first.
 
-<Flow steps={['Application loader · application classes and dependencies', 'Platform loader · selected Java platform modules', 'Bootstrap loader · core Java platform classes']} />
+<Flow steps={['Application loader · application classes and dependencies', 'Platform loader · selected Java platform modules', 'Bootstrap loader · core Java platform classes']} samples={["App → parent","Platform → parent","String.class → caller"]} states={["In parent-first delegation, a request for java.lang.String travels up before the application loader searches its own path.","The platform loader passes the request to its parent too.","The bootstrap loader supplies String. The child loaders reuse that definition."]} experiment="parents" />
 
 | Built-in loader | Responsibility |
 | --- | --- |
@@ -135,18 +135,18 @@ Spring component scanning and Hibernate entity inspection rely on the runtime's 
 @Service
 ```
 
-
-### Understand the why and how
-
 When code first requires a class, the runtime must obtain its binary definition, establish that its structure is valid, resolve needed references, prepare static storage, and perform initialization when required. Loading and initialization are distinct phases.
+
+<ReasoningCheck>
 
 Imagine class Counter with static int total = 7. The prepared field begins with its default value before class initialization assigns 7. Invoking a static method that actively uses Counter can trigger initialization. Afterward, other threads observe the initialized class under the Java initialization rules.
 
 Explain why loading a class definition does not automatically mean that all of its initialization code has executed.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 Loading makes a class definition available. Linking verifies and prepares it and resolves references as needed. Initialization executes class initialization actions when required. For example, `Counter.class` alone does not trigger Counter initialization, whereas an appropriate active use of a nonconstant static member does.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

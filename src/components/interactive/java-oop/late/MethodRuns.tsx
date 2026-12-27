@@ -1,3 +1,4 @@
+import { StepPlayback } from '../../../content/StepPlayback'
 import { useState } from 'react'
 import { SimulationShell } from '../../java-fundamentals/SimulationShell'
 import { Choices, JavaSample, ResetButton, SimConsole } from './Controls'
@@ -92,6 +93,7 @@ export function ConstructorDispatch() {
     <div className="sim-controls">
       <button className="button" type="button" disabled={step === 0} onClick={() => setStep(step - 1)}>Previous step</button>
       <button className="button primary" type="button" disabled={step === last} onClick={() => setStep(step + 1)}>Next step</button>
+      <StepPlayback step={step} last={last} onStep={setStep}/>
       <ResetButton onClick={() => setStep(0)} />
     </div>
     <div className="sim-stage" role="status"><strong>{current.stage}</strong><code>{current.line}</code>

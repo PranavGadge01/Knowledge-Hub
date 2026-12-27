@@ -1,26 +1,9 @@
 import { Link } from 'react-router-dom'
 import { site } from '../../app/config'
 
-// Outlined lettering keeps the same proportions at every weight and screen size.
-export function BrandName() {
-  return <>
-    <span className="sr-only">{site.name}</span>
-    <svg aria-hidden="true" className="brand-name" viewBox="383 289 626 124" fill="currentColor" fillRule="evenodd">
-      <path d="M434 296h25.5v77c0 25-15.5 39-39 39-21 0-33.8-12.7-36.5-34.2l23.5-6c1.7 11.8 6 17 14.1 17 8.5 0 12.4-6 12.4-15.8Z"/>
-      <path d="M472 344c5.4-13.8 18.5-21 35-21 23.6 0 35.5 12 35.5 32.3V406h-23v-9c-5.1 7.4-13.2 11.1-23.4 11.1-16.5 0-27.5-10.4-27.5-25.3 0-16.7 12.9-26.6 36.9-26.6h13v-1.6c0-8.2-4.5-12.5-12.7-12.5-6.3 0-11.1 2.7-13.1 8.2Zm47 27h-12.4q-14.8 0-14.8 10 0 8.7 10.8 8.7c10.2 0 16.4-6.8 16.4-16Z"/>
-      <path d="M542.7 325H569l17 52 17.5-52H629l-31.9 81h-23.2Z"/>
-      <path d="M702.6 371h-53.5c1.4 11.4 7.9 17.9 18.5 17.9 7.1 0 12.4-2.9 16-8.2l17.1 9.3c-7 11.9-19 18-34 18-24.4 0-40.3-16.6-40.3-42.4 0-24.7 16.1-42.6 39.6-42.6 24.4 0 38.5 17.7 36.6 48ZM649 356.5h31.2c-.7-9.2-5.8-14.8-14.7-14.8-8.7 0-14.3 5.2-16.5 14.8Z"/>
-      <path d="M709 325h23v11.2c5.7-10.2 14.8-14.4 25.7-12l-1.8 22.6c-12.6-3.8-23 1.9-23 17.4V406H709Z"/>
-      <circle cx="778" cy="303" r="12.9"/>
-      <path d="M766 325h24v81h-24ZM800.5 325h24v46.2c0 10.8 4.5 16 12.4 16 8.7 0 14-6.6 14-18V325h24v81h-23v-9.3c-5.3 7.4-13.3 11.4-23.8 11.4-16.9 0-27.6-11.5-27.6-30Z"/>
-      <path d="M884 325h23v9c5.4-7.3 13.1-11 22.7-11 10.7 0 18.7 4.2 23.3 12.3 6.6-8.2 15.2-12.3 26.1-12.3 17.1 0 28.1 11.4 28.1 30.9V406h-24v-46.2c0-10.4-4.1-15.9-11.9-15.9-8.5 0-13.7 6.6-13.7 17.3V406h-24v-46.2c0-10.4-4-15.9-11.8-15.9-8.6 0-13.8 6.6-13.8 17.3V406h-24Z"/>
-    </svg>
-  </>
-}
-
-export function Wordmark() {
-  return <Link to="/" className="brand">
-    <img width="40" height="40" src="/favicon.svg?v=javerium" alt=""/>
-    <BrandName/>
+export function Wordmark({symbolOnly=false}:{symbolOnly?:boolean}){
+  return <Link to="/" className="brand" aria-label={site.name}>
+    <img id={symbolOnly?'bear':undefined} src="/arctic/mark.svg" width="38" height="32" alt=""/>
+    {!symbolOnly && <span>{site.name}</span>}
   </Link>
 }

@@ -84,16 +84,16 @@ The application must still preserve its business invariants.
 
 PART V — PROFESSIONAL CONCURRENT PROGRAMMING
 
-
-### Understand the why and how
-
 Concurrent collections provide specific operations that coordinate concurrent access. Their iteration consistency and atomicity contracts can differ from ordinary collections.
+
+<ReasoningCheck>
 
 A concurrent map can compute a value for a missing key using an atomic map operation, while a blocking queue coordinates task handoff. Explain which shared-state problem each contract solves.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 ConcurrentHashMap coordinates map operations including specified atomic updates to mappings. BlockingQueue coordinates handoff, blocking or capacity behavior between producers and consumers. Choose the structure whose contract expresses the needed shared-state operation.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

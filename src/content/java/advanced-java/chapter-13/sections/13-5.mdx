@@ -42,24 +42,24 @@ Hibernate can obtain connections through a configured DataSource or pool integra
 
 <figure className="diagram">
   <h4>Bootstrap and unit-of-work flow</h4>
-  <Flow steps={['Application startup: settings + entity mappings', 'Build one SessionFactory', 'For each unit of work: open a Session', 'Begin a transaction and perform work', 'Commit or roll back; close the Session', 'Application shutdown: close the SessionFactory']} />
+  <Flow steps={['Application startup: settings + entity mappings', 'Build one SessionFactory', 'For each unit of work: open a Session', 'Begin a transaction and perform work', 'Commit or roll back; close the Session', 'Application shutdown: close the SessionFactory']} samples={["mappings + settings","factory F1","session S1","transaction T1","T1 ends · S1 closes","F1 closes"]} states={["Read the persistence model and connection configuration once.","The expensive factory can serve many units of work.","This unit gets its own persistence context.","Group the related reads and writes together.","Commit on success or roll back after failure. Release the session either way.","Shutdown releases factory resources after work finishes."]} experiment="factory" />
   <p><strong>Database path during work</strong></p>
-  <Flow steps={['Session operation', 'Hibernate mapping + dialect', 'Configured JDBC DataSource or pool', 'Database']} />
+  <Flow steps={['Session operation', 'Hibernate mapping + dialect', 'Configured JDBC DataSource or pool', 'Database']} samples={["find(Student, 7)","Student → students","connection → prepared query","row → managed Student"]} states={["The caller requests an entity by identity.","For a cache miss the mapping and dialect shape the SQL.","The JDBC layer binds the ID and sends the query.","For a matching row, Hibernate materializes or reuses the tracked object."]} experiment="orm-read" />
   <figcaption>The factory is shared across work units; each Session belongs to one short unit of work. A configured DataSource supplies connections when the work needs them.</figcaption>
 </figure>
 
 Reference: [Hibernate 7.4 configuration and bootstrap](https://docs.hibernate.org/orm/7.4/userguide/html_single/Hibernate_User_Guide.html#bootstrap).
 
-
-### Understand the why and how
-
 A SessionFactory encapsulates Hibernate mappings and runtime infrastructure needed to create sessions. Bootstrap reads configuration, discovers or registers mappings and prepares services such as database connection access. This is typically shared over the application's lifetime.
+
+<ReasoningCheck>
 
 Open a session from an initialized factory to perform a unit of work. Explain why rebuilding the factory for every operation wastes setup effort and why the application owns its final shutdown.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 The factory holds reusable mapping and runtime services whose initialization can be substantial. Sessions are obtained from that shared factory for appropriate units of work. The application's lifecycle owner closes the factory when those services are no longer needed.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

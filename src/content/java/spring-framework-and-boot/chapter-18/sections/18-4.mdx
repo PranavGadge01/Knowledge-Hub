@@ -1,0 +1,57 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Which callback announces a failed product?"} view="timeline" runs={[
+  {
+    "input": "Normal return",
+    "path": [
+      "Before|creating",
+      "Target|id 1",
+      "AfterReturning|announce 1",
+      "After|finished"
+    ],
+    "explanation": "The target returned normally."
+  },
+  {
+    "input": "Rejected name",
+    "path": [
+      "Before|creating",
+      "Target|throws",
+      "AfterThrowing|record failure",
+      "After|finished"
+    ],
+    "explanation": "Success-only advice never sees a result."
+  },
+  {
+    "input": "Original @After",
+    "path": [
+      "Target|throws",
+      "After|announce anyway",
+      "Controller|400"
+    ],
+    "explanation": "A finally-style hook made a false success claim.",
+    "failed": true
+  }
+]} />
+
+The original sequence is user → `/product` → controller → intercepted `createProduct()` → target → announcement. The example below reproduces the original choice of advice with a named pointcut.
+
+```java
+@After("creation()")
+public void productAnnouncement() {
+    System.out.println("Announcing The Product");
+}
+```
+
+`@Before` runs on entry. `@After` behaves like finally. Move the announcement to `@AfterReturning(pointcut="creation()", returning="saved")` and bind the returned Product. Bind a compatible exception with `@AfterThrowing(pointcut="creation()", throwing="failure")`. `@AfterReturning` observes a normal method return, which alone cannot prove a surrounding database transaction committed.
+
+<ReasoningCheck>
+
+What happens when the method catches an exception and returns a fallback product?
+
+<ReasoningAnswer>
+
+The proxy sees a normal return. After-returning advice can run, while after-throwing advice cannot observe the swallowed failure.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

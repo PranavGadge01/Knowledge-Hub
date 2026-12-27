@@ -1,0 +1,151 @@
+/* Keep the illustration next to its experiment when both have room. */
+[data-volume=core-java] .article > figure:has(> .inspect [data-case]:is([data-case=james-gosling],[data-case=edition-java-se],[data-case=edition-java-me])) {
+  display:flex; align-items:center; flex-wrap:wrap; gap:10px 24px;
+}
+[data-volume=core-java] figure:has(> .inspect) > [data-ramka-trigger] {margin-inline:auto; max-width:100%}
+[data-volume=core-java] figure > [data-ramka-trigger] + .inspect {flex:1 1 325px}
+[data-volume=core-java] figure > .inspect + figcaption {flex-basis:100%}
+.article .release-history {container-type:inline-size; text-align:left}
+.release-readout {display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:4px; color:var(--ink)}
+.release-readout span,.release-years button,.loop-tape {font:550 .82rem/1.5 var(--mono);color:var(--muted)}
+.release-scale {height:3px; position:relative; margin:22px 6px; background:var(--line)}
+.release-scale i,.release-scale div::after {position:absolute; top:50%; width:7px; height:7px; border-radius:50%; background:var(--muted); transform:translate(-50%,-50%)}
+.release-scale div {position:relative; height:100%; background:var(--accent); transition:width .48s cubic-bezier(.22,.74,.2,1)}
+.release-scale div::after {content:''; left:100%; width:12px; height:12px; background:var(--accent); z-index:1; box-shadow:0 0 0 4px var(--accent-soft)}
+.release-years {display:grid; grid-template-columns:repeat(8,1fr); gap:4px}
+.release-years button {min-height:38px; border-radius:7px; background:var(--soft); color:var(--body)}
+.release-years button:hover {color:var(--accent-strong)}
+.release-years button[aria-pressed=true] {background:var(--brand-blue); color:white}
+@container (width < 450px) { .release-years {grid-template-columns:repeat(4,1fr)} }
+.release-feature {font-size:.9rem; line-height:1.6; min-height:8em; padding-block:16px; color:var(--ink)}
+.release-feature div div {margin-top:6px; color:var(--body)}
+.release-history details {border-top:1px solid var(--line); padding-top:10px; font-size:.85rem}
+.release-history summary {color:var(--accent-strong); cursor:pointer; margin-bottom:8px}
+.loop-tape {display:flex; align-items:center; gap:6px}
+.loop-tape code {display:grid; place-items:center; width:2em; height:2em}
+.loop-tape [data-printed=true] {background:var(--success-soft);color:var(--success)}
+.creation-memory {display:grid; grid-template-columns:1fr 12% 1fr; align-items:center; margin:16px 0; text-align:center}
+.creation-memory > div {display:grid; align-content:center; min-height:76px; padding:8px 3px; border:1px solid var(--line); border-radius:9px; font-size:.83rem; line-height:1.45}
+.creation-memory small {color:var(--muted); font-size:.76rem}
+.creation-memory [data-present=false] {border-style:dashed; color:var(--muted)}
+.creation-memory [data-present=true] {background:var(--accent-soft); color:var(--accent-strong); border-color:var(--accent)}
+.creation-memory svg {width:100%; color:var(--accent); opacity:0}
+.creation-memory[data-linked=true] svg {opacity:1}
+@media (prefers-reduced-motion:no-preference) {
+  [data-motion=on] .release-feature > div {animation:core-reveal .3s ease-out}
+  [data-motion=on] .decision-branches [data-active=true]::before {animation:core-fork .32s ease-out}
+  [data-motion=on] .decision-branches [data-active=true] .decision-node {animation:core-reveal .25s .22s backwards}
+  [data-motion=on] .decision-branches [data-active=true] .decision-node + .decision-node {animation-delay:.4s}
+  [data-motion=on] .loop-tape [data-printed=true] {animation:core-reveal .25s ease-out}
+  [data-motion=on] .creation-memory[data-linked=true] path {stroke-dasharray:1; animation:core-link .55s ease-out}
+  [data-motion=on] .creation-memory [data-present=true] {animation:core-reveal .36s ease-out}
+}
+@keyframes core-link {from {stroke-dashoffset:1} to {stroke-dashoffset:0}}
+@keyframes core-fork {from {clip-path:inset(0 0 0 100%)} 75% {clip-path:inset(0 0 80% 0)} to {clip-path:inset(0)}}
+@keyframes core-reveal {from {opacity:.45; transform:translateY(4px)} to {opacity:1; transform:none}}
+
+/* Memory: follow references from the roots, then distinguish occupied and free slots. */
+.gc-mark {animation-duration:.46s}
+.gc-paths {display:grid; gap:4px; font-size:.86rem; text-align:left}
+.gc-paths span {font-family:var(--mono); color:var(--accent-strong)}
+.gc-paths span + span {color:var(--sand)}
+.builder-storage {min-width:0}
+.builder-gauge {height:6px; overflow:hidden; background:var(--line); border-radius:4px}
+.builder-gauge div {height:100%; background:var(--accent); transition:width .45s ease}
+.builder-summary {display:flex; justify-content:space-between; font:500 .8rem/2 var(--mono); color:var(--muted)}
+.article .builder-units,.article .shift-slots {display:grid; grid-template-columns:repeat(auto-fill,minmax(46px,1fr)); gap:4px; list-style:none; padding:0; margin:6px 0}
+.article :is(.builder-units,.shift-slots) li {display:grid; min-width:0; gap:3px; text-align:center; font:550 .8rem/1.4 var(--mono); margin:0; padding:0}
+:is(.builder-units,.shift-slots) small {color:var(--muted); font-size:.72rem}
+.builder-units b,.shift-slots :is(b,em) {display:block; padding-block:7px; color:var(--muted); border:1px solid var(--line); border-radius:6px; font-style:normal}
+.builder-units [data-used=true] b,.shift-slots b {background:var(--accent-soft); color:var(--accent-strong)}
+.shift-slots li[data-target=true] small {color:var(--accent-strong); font-weight:bold}
+.shift-slots li[data-target=true] :is(b,em) {border-color:var(--accent)}
+.shift-slots em {border-style:dashed}
+.shift-slots + .sim-controls + [role=status] {min-height:3em; color:var(--body); font-size:.88rem}
+.article .lesson-trace {container-type:inline-size; min-width:0; max-width:100%; border:1px solid var(--line); background:var(--surface)}
+.lesson-trace > div {position:relative; min-width:100%; width:max-content}
+[data-volume=core-java] .article .sim .lesson-trace pre {
+  position:relative; padding:0 10px; height:34px; line-height:34px; background:transparent; border:0; margin:0;
+}
+.article .lesson-trace pre code {padding:0; font:inherit; font-family:var(--mono); background:none}
+.lesson-trace pre span {color:var(--muted)}
+.lesson-trace pre[data-active=true] code {color:var(--accent-strong)}
+.lesson-trace pre[data-skipped=true] code {color:var(--muted); text-decoration:line-through}
+.lesson-trace i {position:absolute; inset:0 0 auto; height:34px; background:var(--accent-soft); border-left:3px solid var(--accent); transition:transform .34s cubic-bezier(.2,.76,.32,1)}
+.stream-history {display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); text-align:center; gap:3px; container-type:inline-size}
+.stream-history > div {border-bottom:2px solid var(--line); display:grid; align-content:start; padding:6px 0; color:var(--muted)}
+.stream-history small {font-size:.72rem; overflow-wrap:anywhere}
+.stream-history [data-stage=sent] {border-color:var(--success); color:var(--success)}
+.stream-history [data-stage=rejected],.stream-route[data-reject=true] .ex-cells [data-lit=true] {border-color:var(--sand); color:var(--sand)}
+.stream-history [data-current=true] {background:var(--accent-soft); color:var(--accent-strong)}
+@container (width < 235px) { .stream-history small {font-size:.62rem} }
+.stream-route .ex-cells {position:relative; display:grid; grid-template-columns:repeat(4,minmax(0,1fr))}
+.stream-route .ex-cells:has(> :nth-child(5)) {grid-template-columns:repeat(5,minmax(0,1fr))}
+.stream-route .ex-cells > div {min-width:0; padding-inline:2px; overflow-wrap:anywhere}
+.race-transfer {text-align:center; font:550 .85rem/1.65 var(--mono); color:var(--accent-strong)}
+.race-route[data-stale=true] .race-transfer {color:var(--sand)}
+.article .race-steps {list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:4px}
+.article .race-steps li {margin:0; padding:6px 9px; font-size:.84rem; border-left:2px solid var(--line); color:var(--muted)}
+.article .race-steps li[data-done=true] {color:var(--body)}
+.article .race-steps li[aria-current] {background:var(--accent-soft); border-color:var(--accent); color:var(--accent-strong)}
+@media(prefers-reduced-motion:no-preference){
+  [data-motion=on] .builder-units [data-used=true] b {animation:core-reveal .3s ease-out}
+  .app-shell[data-motion=on] .article .stream-route .ex-cells [data-lit=true]:not(:first-child) b {animation:core-forward .33s ease-out}
+  [data-motion=on] .race-route:is([data-transfer=read-a],[data-transfer=write-b]) .race-transfer {animation:core-back .42s ease-out}
+  [data-motion=on] .race-route:is([data-transfer=read-b],[data-transfer=write-a]) .race-transfer {animation:core-forward .42s ease-out}
+}
+@keyframes core-forward {from {opacity:.25; transform:translateX(-18px)}}
+@keyframes core-back {from {opacity:.25; transform:translateX(18px)}}
+
+/* A shared reading rhythm for source, playback and prediction. */
+:is([data-volume=core-java],[data-volume=advanced-java],[data-volume=spring-framework-and-boot]) .code-scroll .line-numbers[title] span {cursor:pointer}
+:is([data-volume=core-java],[data-volume=advanced-java],[data-volume=spring-framework-and-boot]) .code-scroll .line-numbers span[data-marked] {color:var(--accent-strong); font-weight:bold}
+:is([data-volume=core-java],[data-volume=advanced-java],[data-volume=spring-framework-and-boot]) .code-scroll .line[data-marked] {
+  background:var(--accent-soft); box-shadow: -4px 0 var(--accent), 4px 0 var(--accent-soft);
+  box-decoration-break:clone; -webkit-box-decoration-break:clone;
+}
+[data-volume=core-java] .trace-track {display:flex}
+[data-volume=core-java] .trace-track i {transition:width .25s ease-out}
+[data-volume=core-java] .trace-track span {transform-origin:left; background:var(--accent); transform:scaleX(0)}
+/* Lines wrap on small screens. Let the line itself carry the highlight there. */
+@container (width < 360px) {
+  .lesson-trace > div {width:100%}
+  .lesson-trace i {display:none}
+  [data-volume=core-java] .article .sim .lesson-trace pre {
+    height:auto; line-height:1.65; padding:6px 6px 6px 3ch; text-indent:-2.4ch;
+    white-space:pre-wrap; overflow-wrap:anywhere; transition:background-color .28s; border-left:3px solid transparent
+  }
+  [data-volume=core-java] .article .sim .lesson-trace pre[data-active=true] {background:var(--accent-soft); border-left-color:var(--accent)}
+  .lesson-trace pre code {white-space:inherit}
+}
+[data-volume=core-java] .lesson-trace + p[role=status] {margin-block:9px}
+[data-volume=core-java] .article .sim .java-oop-metrics {container-type:inline-size; grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr)); gap:10px; padding:12px 14px}
+[data-volume=core-java] .article .sim .java-oop-metrics > div {display:grid; align-content:start; justify-content:stretch; gap:4px; padding:0; min-width:0; line-height:1.5}
+[data-volume=core-java] .article .sim .java-oop-metrics dt {color:var(--muted); font-size:.8rem}
+[data-volume=core-java] .article .sim .java-oop-metrics dd {text-align:left; font-size:.9rem; font-variant-numeric:tabular-nums}
+@container (width < 310px) {
+  [data-volume=core-java] .article .sim .java-oop-metrics > div {display:flex; align-items:baseline; justify-content:space-between; gap:4px 10px}
+}
+[data-volume=core-java] .article .sim .builder-units {grid-template-columns:repeat(8,minmax(0,1fr))}
+.builder-storage {container-type:inline-size}
+@container (width < 385px) { [data-volume=core-java] .article .sim .builder-units {grid-template-columns:repeat(4,minmax(0,1fr))} }
+[data-volume=core-java] .sim:has(.race-steps) .race-steps {grid-template-columns:repeat(2,minmax(0,1fr))}
+[data-volume=core-java] .article .reasoning-check {display:grid; grid-template-columns:repeat(2,minmax(0,1fr))}
+[data-volume=core-java] .reasoning-check > * {grid-column:1/-1; min-width:0}
+[data-volume=core-java] .reasoning-check .draft-toggle {justify-self:start}
+@media (min-width:1150px) {
+  [data-volume=core-java] .reasoning-check:has(.reasoning-answer[open]) .draft:not([hidden]) {grid-column:1}
+  [data-volume=core-java] .reasoning-check:has(.draft:not([hidden])) .reasoning-answer[open] {grid-column:2; border-top:0; padding-top:0}
+}
+@media(prefers-reduced-motion:no-preference) {
+  [data-motion=on] [data-volume=core-java] .trace-track:has(span) i {transition:none}
+  [data-motion=on] [data-volume=core-java] .trace-track span {animation:core-duration linear forwards}
+  [data-motion=on] [data-volume=core-java] .line[data-marked] {animation:core-ink .3s ease-out}
+  [data-motion=on] [data-volume=core-java] .draft:not([hidden]) {animation:core-reveal .25s ease-out}
+  [data-motion=on] [data-volume=core-java] .java-sort-bar[data-swap=left] {animation:swap-left .46s ease-in-out}
+  [data-motion=on] [data-volume=core-java] .java-sort-bar[data-swap=right] {animation:swap-right .46s ease-in-out}
+}
+@keyframes core-duration {to {transform:scaleX(1)}}
+@keyframes core-ink {from {background:color-mix(in srgb,var(--accent) 34%,transparent)}}
+@keyframes swap-left {from {transform:translateX(calc(100% + .55rem + 2px))} 50% {transform:translate(50%,6px)}}
+@keyframes swap-right {from {transform:translateX(calc(-100% - .55rem - 2px))} 50% {transform:translate(-50%,-6px)}}

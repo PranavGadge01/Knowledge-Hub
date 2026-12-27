@@ -1,6 +1,6 @@
 A **functional interface** defines one logical abstract method contract. It is often called a **SAM interface**, for Single Abstract Method. That contract gives a lambda its input and result types.
 
-<Flow steps={['Greeting: functional interface', 'greet(String name): one abstract contract', 'name → print greeting: lambda behavior', 'greeting.greet("Amit"): invoke the behavior']} />
+<Flow steps={['Greeting: functional interface', 'greet(String name): one abstract contract', 'name → print greeting: lambda behavior', 'greeting.greet("Amit"): invoke the behavior']} samples={["Greeting greeting","greet(String) → void","name → print greeting","greet(\"Amit\")"]} states={["A lambda needs a target contract.","The caller supplies one name and expects no return value.","The lambda describes the action. Creating it prints nothing.","Only invocation supplies the name to the printing code."]} experiment="greeting" />
 
 ~~~java
 @FunctionalInterface
@@ -104,16 +104,16 @@ Read each row as an input-to-output contract. The first nine interfaces are in <
 
 The [java.util.function package reference](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/package-summary.html) describes the Java 8 functional-interface families. Section 8.4 explores their behavior and composition in detail.
 
-
-### Understand the why and how
-
 A functional interface defines one abstract operation that a lambda can implement. Default and static methods can provide additional behavior without introducing another required abstract operation.
+
+<ReasoningCheck>
 
 A Runnable specifies a no-result run operation. `Runnable task = () -> System.out.println("Hi");` supplies behavior compatible with it. Calling task.run invokes it in the calling thread. Explain why creating a Runnable does not automatically launch a new thread.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 Runnable represents a task by describing run behavior. Executing task.run directly uses the current thread. Giving the task to a Thread and starting that thread arranges a separate execution path.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

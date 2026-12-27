@@ -1,0 +1,54 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"What should disappear when a line is removed?"} view="route" runs={[
+  {
+    "input": "Private order line",
+    "path": [
+      "Order 8|line 3",
+      "Remove line|orphan",
+      "Delete|line 3 only"
+    ],
+    "explanation": "The product remains available to other orders."
+  },
+  {
+    "input": "Delete order",
+    "path": [
+      "Parent|order 8",
+      "REMOVE|private lines",
+      "Product|retained"
+    ],
+    "explanation": "Removal propagates only along configured relationships."
+  },
+  {
+    "input": "Shared doctor",
+    "path": [
+      "Delete|department 2",
+      "Cascade remove|doctor 101",
+      "Department 1|loses doctor"
+    ],
+    "explanation": "Never cascade deletion into shared records without a matching lifecycle.",
+    "failed": true
+  }
+]} />
+
+A plain `author_book` link can represent membership. An order line carries quantity and the purchase price. A registration can have a grade. A company contact may have a role. Give these links an entity with two many-to-one references and their own attributes.
+
+```java
+@OneToMany(mappedBy = "order", cascade = CascadeType.ALL,
+           orphanRemoval = true)
+private List<OrderLine> lines = new ArrayList<>();
+```
+
+`PERSIST` and `MERGE` propagate the respective operation. `REMOVE` propagates parent deletion. `orphanRemoval` schedules deletion of a privately owned child removed from the association. Keep the back-reference synchronized. A cart line can be discarded without deleting the product it references.
+
+<ReasoningCheck>
+
+Why avoid REMOVE across many-to-many associations?
+
+<ReasoningAnswer>
+
+Other parents can still need the target. Remove the membership row and leave the shared object intact.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

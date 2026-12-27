@@ -1,0 +1,55 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"What does the client send after login?"} view="route" runs={[
+  {
+    "input": "Form login",
+    "path": [
+      "POST|credentials",
+      "Session|authenticated",
+      "Next request|session cookie"
+    ],
+    "explanation": "The server associates the session with an identity."
+  },
+  {
+    "input": "Basic",
+    "path": [
+      "Request|Authorization header",
+      "Provider|checks credentials",
+      "Next request|header again"
+    ],
+    "explanation": "Use TLS whenever credentials travel over a network."
+  },
+  {
+    "input": "Bearer",
+    "path": [
+      "Request|access token",
+      "Resource server|validate token",
+      "Decision|scope check"
+    ],
+    "explanation": "The application accepts a token intended for this API."
+  }
+]} />
+
+Form login normally redirects a browser to a login page and retains authentication in a session. An API using Basic can challenge with `WWW-Authenticate` and 401. A Basic header carries recoverable credentials. Limit the unencrypted exercise to loopback with disposable credentials.
+
+```java
+// Choose the entry point that suits the client.
+http.httpBasic(Customizer.withDefaults());
+// A browser application might use http.formLogin(Customizer.withDefaults()).
+```
+
+Basic authentication does not itself prohibit sessions. The sample keeps a session for CSRF. Use secure cookie settings for a deployed browser application and invalidate sessions on logout. Decide explicitly how the client should respond to expiry.
+
+*Handbook extension based on the syllabus.*
+
+<ReasoningCheck>
+
+Does changing Basic to a cookie solve every browser security concern?
+
+<ReasoningAnswer>
+
+Cookies are attached automatically under browser rules. Protect state-changing requests and use appropriate Secure, HttpOnly and SameSite settings.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

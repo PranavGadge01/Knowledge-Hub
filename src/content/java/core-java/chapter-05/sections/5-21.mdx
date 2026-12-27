@@ -20,7 +20,7 @@ T could represent String, Boolean, Student or another unrelated type.
 
 #### 5.21.2 Upper-bounded type parameters
 
-<Flow steps={['Caller supplies Integer or Double', 'Compiler checks the Number bound', 'Method receives a compatible reference', 'Calls Number.doubleValue()', 'Returns the numeric result']} />
+<Flow steps={['Caller supplies Integer or Double', 'Compiler checks the Number bound', 'Method receives a compatible reference', 'Calls Number.doubleValue()', 'Returns the numeric result']} samples={["7 or 7.5","T extends Number","Number view","value.doubleValue()","7.0 or 7.5"]} states={["The arguments can arrive as Integer or Double.","The compiler rejects a String even if it contains digits.","The body may rely on methods declared by Number.","Dispatch selects the actual wrapper’s implementation.","Both paths yield a primitive double."]} experiment="bound" />
 
 The bound helps the compiler know which operations are available. The object still retains its concrete runtime type, so an instance-method call uses the appropriate implementation.
 
@@ -164,16 +164,16 @@ The bound `Comparable<? super T>` is more flexible than `Comparable<T>` because 
 
 We will understand `? super T` in Section 5.23.
 
-
-### Understand the why and how
-
 A bound constrains the types that a type parameter may represent. With `T extends Number`, code can rely on Number operations even though the actual type argument may be Integer or Double.
+
+<ReasoningCheck>
 
 A generic method using `value.doubleValue()` works because the compiler knows every permitted T is a Number subtype. Explain why the same method would reject String as a type argument.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 The upper bound lets the compiler assume T supports Number's methods. String does not meet that bound, so it cannot be used as T. The method can invoke doubleValue without a separate unchecked assumption about the actual subtype.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

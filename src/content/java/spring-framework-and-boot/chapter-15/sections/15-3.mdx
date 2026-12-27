@@ -1,0 +1,55 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"How does Spring discover the constructor argument?"} view="route" runs={[
+  {
+    "input": "XML",
+    "path": [
+      "garage.xml|ref=engine",
+      "Resolution|named bean",
+      "Car|Ready"
+    ],
+    "explanation": "Registration and constructor reference are explicit."
+  },
+  {
+    "input": "Scan",
+    "path": [
+      "Package|garage",
+      "Candidate|Engine.class",
+      "Car|Ready"
+    ],
+    "explanation": "A single constructor and one matching bean suffice."
+  },
+  {
+    "input": "Missing package",
+    "path": [
+      "Package|workshop.empty",
+      "Registry|no Car",
+      "Lookup|no definition"
+    ],
+    "explanation": "Loading a class does not register that type as a bean.",
+    "failed": true
+  }
+]} />
+
+Open `src/test/resources/garage.xml`. In the XML approach the class names tell the container what to create. The constructor argument refers to another bean by ID. A literal `value="engine"` would supply text instead of that object.
+
+```xml
+<bean id="engine" class="garage.Engine"/>
+<bean id="car" class="garage.Car">
+  <constructor-arg ref="engine"/>
+</bean>
+```
+
+Load this file with `new ClassPathXmlApplicationContext("garage.xml")`. Compare the scan alternative in `sameCarFourWays`. Both classes carry `@Component` and the context scans `garage`. Only the XML definitions are registered in the XML context because no scan is enabled there. Keep the experiments in different contexts to avoid accidental duplicate candidates.
+
+<ReasoningCheck>
+
+The application runs after you remove both component annotations. Which of the two contexts should you inspect first?
+
+<ReasoningAnswer>
+
+Inspect the scanning context first. Explicit XML definitions still name the classes, but an ordinary scan loses the candidates.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

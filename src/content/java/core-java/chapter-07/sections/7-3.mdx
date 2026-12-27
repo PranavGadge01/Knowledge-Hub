@@ -133,34 +133,24 @@ public class CollectionMethodsDemo {
 
 [10, 20, 30, 40] true [10, 30, 40] [10, 30] true
 
-Interactive collection selector
-
-What does your application require?
-
-Fast access by index
-
-Suitable starting point
-
-ArrayList
-
-Fast indexed access and convenient append operations. Assumes ordinary single-threaded usage and mutable storage. Concurrent or specialized workloads may require different choices.
-
-PART II — LIST INTERFACE
-
-## Interactive experiment
+For fast indexed access and convenient appends, start with `ArrayList`. Change the requirement to see which trade-off matters.
 
 <JavaNextLab chapter={7} id="collection-selector" />
 
+Assumes ordinary single-threaded usage and mutable storage. Concurrent or specialized workloads may require different choices.
 
-### Understand the why and how
+PART II — LIST INTERFACE
 
 Collection operations use contracts to communicate a result. Add may report a change, contains answers a membership question, remove changes state when an appropriate matching value is present, and size reports the number of elements. Specific implementations define ordering and optional-operation support.
 
+<ReasoningCheck>
+
 When adding the same object twice to an ordinary List, both entries can remain. A Set may reject the second equal element. Explain how equality and the collection contract affect the result.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 A List can retain multiple entries containing equal values. A Set uses its equality or comparison contract to determine whether an addition changes its contents. Optional mutation and membership behavior depend on the implementation's documented rules.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

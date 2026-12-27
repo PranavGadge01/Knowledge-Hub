@@ -67,7 +67,7 @@ Applicable finally blocks and automatic resource cleanup execute during this pro
 
 ### Follow the call stack
 
-<Flow steps={['main calls methodA', 'A calls methodB', 'B calls methodC', 'C throws ArithmeticException', 'C, B and A unwind', 'main catches the exception']} />
+<Flow steps={['main calls methodA', 'A calls methodB', 'B calls methodC', 'C throws ArithmeticException', 'C, B and A unwind', 'main catches the exception']} samples={["main → A","main → A → B","main → A → B → C","C → exception","C ↩ B ↩ A ↩","main · catch"]} states={["A new frame remembers where to return.","B has its own locals and operand stack.","C is now the active invocation.","The throw starts the search for a matching handler.","These methods complete abruptly in turn. Applicable cleanup still runs.","The handler receives the exception even though the three frames are gone."]} experiment="unwind" />
 
 At startup, only `main` is on the illustrated stack and the console is empty. The interactive experiment below lets you follow each call and return of control.
 
@@ -84,6 +84,7 @@ The reference to that object can be passed between exception-handling mechanisms
     <div className="diagram-card"><strong>Handler frame</strong><code>Exception e</code><span>Reference to the thrown object →</span></div>
     <div className="diagram-card"><strong>ArithmeticException object</strong><span>Message: / by zero</span><span>Cause: null</span><span>Captured stack trace</span><span>Suppressed: none</span></div>
   </div>
+  <FigureGuide id="exception" />
   <figcaption>The reference is available in the handler even after the original failing method frame has been removed.</figcaption>
 </figure>
 
@@ -123,16 +124,16 @@ That distinction becomes important in multithreaded applications.
 
 <JavaNextLab chapter={6} id="stack-unwinding" />
 
-
-### Understand the why and how
-
 Each active method invocation has a frame. When an exception leaves a frame without a matching handler, execution unwinds that frame and continues searching the caller, performing applicable cleanup along the way.
+
+<ReasoningCheck>
 
 If main calls parseStudent, which calls parseInt, malformed text may throw from parseInt. A handler in main can receive the original exception object. Explain how the stack trace helps reconstruct this path.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 The exception originates in parseInt. The runtime sees no compatible handler there or in parseStudent and unwinds towards main, executing applicable finally blocks. The stack trace records invocation information that helps identify the original failure.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

@@ -1,0 +1,47 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Will the first write survive a second failure?"} view="route" runs={[
+  {
+    "input": "Two commits",
+    "path": [
+      "Course|committed",
+      "Registration|fails",
+      "Database|course only"
+    ],
+    "explanation": "The first transaction has already ended.",
+    "failed": true
+  },
+  {
+    "input": "One transaction",
+    "path": [
+      "Insert|pending",
+      "Second write|duplicate",
+      "Rollback|neither row"
+    ],
+    "explanation": "Let the translated runtime exception escape the transactional service."
+  }
+]} />
+
+Spring translates a vendor-specific `SQLException` to a `DataAccessException` subtype. A duplicate key often becomes `DuplicateKeyException`. Make the public service operation the transaction boundary when two data changes must succeed together.
+
+```java
+@Transactional
+public void open(CourseData data, long studentId) {
+    dao.createCourse(data);
+    registrations.add(studentId, data.id());
+}
+```
+
+This extension assumes a registration DAO sharing the same transaction manager and database. Spring normally rolls back on unchecked exceptions and errors. Configure `rollbackFor` when a checked exception should abort the operation. Catching a failure and returning success can hide it.
+
+<ReasoningCheck>
+
+Will database rollback recall a confirmation email?
+
+<ReasoningAnswer>
+
+No. Publish after commit or record an outbox event in the same transaction for later delivery.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

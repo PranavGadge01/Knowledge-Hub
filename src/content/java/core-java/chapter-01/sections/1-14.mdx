@@ -40,7 +40,8 @@ Chapter 1 is available in the six-volume handbook. Chapter 2 is upcoming. Its pr
   <summary>View the original Chapter 2 illustration</summary>
   <figure>
     <img src="/assets/java/chapter-02-cheat-sheet.jpg" alt="Java cheat sheet showing the structure of HelloWorld.java, the editor-to-compiler-to-JVM pipeline, data types and assignments, boolean and comparison operators, while and for loops, and a square-root method with parameters and a return value." loading="lazy" width="1091" height="1041" style={{maxWidth: '100%', height: 'auto'}} />
-    <figcaption>Java Cheat Sheet embedded in the source's Chapter 2 preview on page 98.</figcaption>
+    <FigureGuide id="chapter-02-cheat-sheet" />
+  <figcaption>Java Cheat Sheet embedded in the source's Chapter 2 preview on page 98.</figcaption>
   </figure>
 </details>
 
@@ -50,16 +51,16 @@ Chapter 1 is available in the six-volume handbook. Chapter 2 is upcoming. Its pr
 
 <Download id="preview-hello-world" />
 
-
-### Understand the why and how
-
 Build one execution story to check your understanding. Begin with Home.java, compile it into Home.class, start the virtual machine, locate and initialize Home, invoke main, retrieve the standard output reference and call println. Finally, the main frame completes and the ordinary non-daemon-thread lifecycle determines when the JVM exits.
+
+<ReasoningCheck>
 
 Close the notes and explain each stage in your own words. If a step feels mysterious, return to the corresponding section instead of memorizing the sequence.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 A complete explanation follows source through compilation, launcher startup, class loading, execution of the entry point, calls into the standard library, output to the operating system and eventual process termination.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

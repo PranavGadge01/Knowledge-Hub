@@ -52,7 +52,7 @@ if (number % 2 == 0) {
 Odd
 ~~~
 
-Java's `%` returns the remainder. A nonzero integer remainder has the dividend's sign. Use `Math.floorMod` when you need a nonnegative result with a positive divisor. [Java 17 Language Specification `15.17](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.17) · [Java 17 Math.floorMod](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Math.html#floorMod(int,int))
+Java's `%` returns the remainder. A nonzero integer remainder has the dividend's sign. Use `Math.floorMod` when you need a nonnegative result with a positive divisor. [Java 17 Language Specification §15.17](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.17) · [Java 17 Math.floorMod](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Math.html#floorMod(int,int))
 
 ~~~java
 System.out.println(-10 % 3);              // -1
@@ -104,6 +104,8 @@ System.out.println(x);
 <details className="diagram">
 <summary>Reveal answer</summary>
 
+<ConceptLab id="increment" />
+
 ~~~text
 5
 7
@@ -133,7 +135,7 @@ x += 5; // Valid
 // x = x + 5; // Compilation error
 ~~~
 
-A compound assignment evaluates its left-hand operand once. For example, with `values[index++] += 5`, the index increment happens once. Rewriting this as a plain assignment with `index++` on both sides would change behavior. [Java 17 Language Specification `15.26.2](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.26.2)
+A compound assignment evaluates its left-hand operand once. For example, with `values[index++] += 5`, the index increment happens once. Rewriting this as a plain assignment with `index++` on both sides would change behavior. [Java 17 Language Specification §15.26.2](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.26.2)
 
 ### 2.6.4 Relational operators
 
@@ -148,7 +150,7 @@ Relational and equality operators compare their operands and produce a `boolean`
 | `>=` | Greater than or equal | `10 >= 10` |
 | `<=` | Less than or equal | `5 <= 10` |
 
-The last example is reconstructed. The export preserves the operator and its meaning but clips the example after `5`. For object references, `==` and `!=` compare reference identity, including comparisons with `null`. [Java 17 Language Specification `15.20–15.21](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.20)
+The last example is reconstructed. The export preserves the operator and its meaning but clips the example after `5`. For object references, `==` and `!=` compare reference identity, including comparisons with `null`. [Java 17 Language Specification §15.20–15.21](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.20)
 
 ### 2.6.5 Logical operators
 
@@ -196,13 +198,13 @@ Java evaluates the left operand first. With `&&`, a false left operand is enough
 <figure className="diagram">
   <div className="diagram-card"><code>name != null</code></div>
   <div className="diagram-grid">
-    <Flow steps={['false', 'Stop · expression is false']} />
-    <Flow steps={['true', 'Evaluate name.length() > 0', 'Use its result']} />
+    <Flow steps={['false', 'Stop · expression is false']} samples={["name = null","false && … → false"]} states={["The left test fails.","Short-circuiting skips length(), so no null receiver is dereferenced."]} experiment="null-guard" />
+    <Flow steps={['true', 'Evaluate name.length() > 0', 'Use its result']} samples={["name = \"Hi\"","2 > 0","true && true → true"]} states={["The non-null test passes.","Now it is safe to invoke length().","An empty string would instead make the second test false."]} experiment="and-test" />
   </div>
   <figcaption>For conditional AND, the right operand is skipped when the left operand is false.</figcaption>
 </figure>
 
-[Java 17 Language Specification `15.23–15.24](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.23)
+[Java 17 Language Specification §15.23–15.24](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.23)
 
 ### 2.6.6 Bitwise operators
 
@@ -263,7 +265,7 @@ System.out.println(8 >> 1); // 4
 ~~~
 
 <figure className="diagram">
-  <Flow steps={['Before · 00000101 · 5', 'Shift left one place', 'After · 00001010 · 10']} />
+  <Flow steps={['Before · 00000101 · 5', 'Shift left one place', 'After · 00001010 · 10']} samples={["00000101","5 << 1","00001010"]} states={["Bits of weight four and one are set.","Both set bits move left. A zero enters on the right.","The displayed low byte now has weights eight and two set."]} experiment="shift" />
   <figcaption>The lowest eight bits are shown. Each 1 moves one place toward the higher end, and a 0 enters from the right.</figcaption>
 </figure>
 
@@ -275,7 +277,7 @@ System.out.println(1 << 32); // 1
 
 <JavaFundamentals id="shift" />
 
-[Java 17 Language Specification `15.19](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.19)
+[Java 17 Language Specification §15.19](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.19)
 
 ### 2.6.8 Ternary operator
 
@@ -339,7 +341,7 @@ Multiplication binds first. The expression groups as 10 + (5 × 2) = 20.
 int result = (10 + 5) * 2;
 ~~~
 
-With parentheses it groups as (10 + 5) × 2 = 30. Java evaluates a binary operator's left operand before its right operand. Grouping and operand evaluation order answer different questions. Parentheses can clarify the intended grouping. [Java 17 Language Specification `15.7](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.7)
+With parentheses it groups as (10 + 5) × 2 = 30. Java evaluates a binary operator's left operand before its right operand. Grouping and operand evaluation order answer different questions. Parentheses can clarify the intended grouping. [Java 17 Language Specification §15.7](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.7)
 
 #### String concatenation
 
@@ -357,16 +359,16 @@ Java30
 
 `+` adds numeric operands and concatenates eligible operands when either operand is a `String`. Without parentheses the additions group left to right. In the first case the numeric sum is computed first. In the second case concatenation starts immediately. In the third case parentheses make `10 + 20` a separate numeric expression.
 
-
-### Understand the why and how
-
 An expression combines operands and operators to produce a value. In `2 + 3 * 4`, multiplication groups first; in `(2 + 3) * 4`, the parentheses make addition group first. Precedence determines grouping, while Java's evaluation rules determine the order in which operands are evaluated.
+
+<ReasoningCheck>
 
 With `boolean ok = value != 0 && 100 / value > 2;`, Java evaluates the right side only when the left side is true. Explain why the guard can prevent an attempted division by zero.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 With value equal to zero, the first condition is false, so Java skips the division. With a nonzero value, the second condition is evaluated. This behavior comes from the short-circuit semantics of `&&`.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

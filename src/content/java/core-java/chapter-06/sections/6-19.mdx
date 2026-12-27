@@ -151,7 +151,7 @@ This example is intended for local, trusted paths. It overwrites an existing tar
 
 
 
-<Flow steps={['Source file on disk', 'input.read(buffer)', 'Reusable byte[] on the heap', 'output.write(buffer, 0, bytesRead)', 'Destination file on disk']} />
+<Flow steps={['Source file on disk', 'input.read(buffer)', 'Reusable byte[] on the heap', 'output.write(buffer, 0, bytesRead)', 'Destination file on disk']} samples={["41 42 43 44 45","bytesRead = 4","45 42 43 44","write(buffer, 0, 1)","41 42 43 44 45"]} states={["Five source bytes will require two reads with a four-byte buffer in this run.","The first read fills all four positions.","After writing the first chunk, the last read replaces only slot zero. Three old bytes remain.","Only the newly read byte belongs to the second chunk.","The destination has exactly five bytes. Writing the whole buffer twice would produce eight."]} experiment="partial" />
 
 The source can be much larger than the buffer. Each read reuses the same byte array; each write transfers only the bytes read in that iteration.
 
@@ -198,16 +198,16 @@ try (InputStream input = Files.newInputStream(source);
 
 The manual buffer loop remains valuable because it demonstrates how streaming transfer works and allows custom progress reporting, hashing or validation.
 
-
-### Understand the why and how
-
 InputStream reads bytes, and OutputStream writes bytes. A single-byte read returns an int so it can supply all byte values 0–255 and a separate -1 end marker. A bulk read can return fewer bytes than requested.
+
+<ReasoningCheck>
 
 If a read with a ten-byte buffer returns three, process only those three positions. Explain why treating the rest of the buffer as data can corrupt the result.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 Only the first three buffer bytes belong to the reported read. The remaining positions may contain earlier data or other unchanged values. Passing the entire ten-byte buffer onward can produce extra incorrect bytes.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

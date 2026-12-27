@@ -1,0 +1,21 @@
+### Prove unsuccessful creation stays silent
+
+Verify that a rejected request leaves the product list unchanged and writes no success log.
+
+[Download the Maven project](/assets/java/product-desk.zip). Unzip it and open the directory containing `pom.xml`. Run `mvn clean verify` before making changes.
+
+Extend `ProductTest.invalidName` with a GET before and after the rejected request. Compare the response bodies. Keep the captured-output assertion. Run `mvn -Dtest=ProductTest test`.
+
+<ReasoningCheck>
+
+What happens if you put the announcement in the unconditional after hook?
+
+<ReasoningAnswer>
+
+The HTTP response and list can stay correct while the log asserts success. The negative log assertion is what catches the regression.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Official reference](https://docs.spring.io/spring-framework/reference/core/aop.html).

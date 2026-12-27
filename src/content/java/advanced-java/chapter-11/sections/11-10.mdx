@@ -2,7 +2,7 @@
 
 The container loads the class, constructs the servlet, supplies its configuration and calls init. It must complete initialization successfully before calling service for requests. HttpServlet’s service dispatches to the method callback. Later the container calls destroy when taking a successfully initialized instance out of service in an orderly lifecycle.
 
-<Flow steps={['Load class', 'Construct instance', 'init()', 'service() for requests', 'destroy()']} />
+<Flow steps={['Load class', 'Construct instance', 'init()', 'service() for requests', 'destroy()']} samples={[".class → Class","new servlet","init completed","GET → service → doGet","destroy → release resources"]} states={["The container obtains the servlet definition.","Construction produces the instance before container initialization.","A failed initialization prevents this instance from serving requests.","Multiple requests can share the instance. Keep request-specific data local.","The container retires this instance. A later instance has a separate lifecycle."]} experiment="servlet-life" />
 
 The source says init is called once and requestCount increases on refresh. More precisely, init is called once **per servlet instance**. Redeployment can create a new class loader and instance. A servlet may be created lazily on first use or eagerly through load-on-startup. The source’s sample with no loadOnStartup does not guarantee an init log at server startup.
 
@@ -43,16 +43,16 @@ Do not open one JDBC Connection in init and share it across every request. Confi
 
 **What happens if init fails?** The servlet is not ready to serve. Log the configuration failure and fail initialization rather than leaving partially initialized fields. destroy is not a universal recovery callback for failed construction/initialization, and abrupt JVM termination cannot guarantee cleanup callbacks.
 
-
-### Understand the why and how
-
 The servlet lifecycle defines who controls the object over time. The container creates the servlet instance, initializes it, invokes request-handling methods when requests arrive, and eventually destroys it. An initialization callback can arrange shared resources needed during service.
+
+<ReasoningCheck>
 
 A single initialized servlet can handle many requests. Each invocation receives request-specific objects. Explain why storing a request-specific ID in an instance field can allow requests to interfere with each other.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 The servlet object can be reused for many requests. A mutable instance field therefore can be shared by concurrent invocations, while ordinary invocation-local request references are specific to a call. Keeping one request's data in a shared field can expose it to another request.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

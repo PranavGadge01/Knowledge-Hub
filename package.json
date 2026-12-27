@@ -15,6 +15,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:seo": "node scripts/check-seo.mjs",
+    "test:java-examples": "node scripts/check-java-examples.mjs",
     "test:e2e": "playwright test",
     "visual-manifest": "node scripts/sync-visual-learning-manifest.mjs"
   },
@@ -25,11 +26,13 @@
     "fumadocs-core": "^17.0.2",
     "fumadocs-ui": "^17.0.2",
     "fuse.js": "^7.1.0",
+    "gsap": "^3.15.1",
     "lucide-react": "^0.468.0",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "react-router-dom": "^7.9.0",
-    "shiki": "^4.6.1"
+    "shiki": "^4.6.1",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.35.0",
@@ -40,6 +43,7 @@
     "@types/node": "^22.18.0",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
+    "@types/three": "^0.188.0",
     "@vitejs/plugin-react": "^5.0.2",
     "eslint": "^9.35.0",
     "eslint-plugin-react-hooks": "^5.2.0",

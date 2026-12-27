@@ -1,0 +1,79 @@
+### 15.1 Moving construction to the caller
+
+Injection happens at the constructor boundary when the caller supplies an existing engine.
+
+**Check** Which statement actually injects a collaborator?
+
+<details>
+<summary>Show answer</summary>
+
+new Car(engine)
+
+</details>
+
+### 15.2 Bean definitions and the container
+
+Assigning the context to a BeanFactory variable narrows the visible API while preserving the factory and its objects.
+
+**Check** Two references to one refreshed context look up a default singleton. What changes?
+
+<details>
+<summary>Show answer</summary>
+
+Only the reference used for lookup
+
+</details>
+
+### 15.3 Wiring by XML and component scanning
+
+A constructor-arg ref resolves a named definition before the receiving constructor runs.
+
+**Check** Which XML attribute points at another managed object?
+
+<details>
+<summary>Show answer</summary>
+
+ref
+
+</details>
+
+### 15.4 Java configuration and third-party objects
+
+Method parameters delegate candidate selection to the container even with configuration method proxying disabled.
+
+**Check** How should a factory use an existing managed Engine in lite configuration?
+
+<details>
+<summary>Show answer</summary>
+
+Request Engine as a method parameter
+
+</details>
+
+### 15.5 Constructor, setter and field injection
+
+Spring performs field injection after construction. A plain new does not run the injection processor.
+
+**Check** When can an injected field first be used reliably?
+
+<details>
+<summary>Show answer</summary>
+
+After dependency population
+
+</details>
+
+### 15.6 Distinguishing missing, ambiguous and cyclic graphs
+
+A constructor cycle leaves no object that can be built first, even with exactly one definition per type.
+
+**Check** What distinguishes a constructor cycle from an ambiguous injection?
+
+<details>
+<summary>Show answer</summary>
+
+A dependency path leads back to an unfinished bean
+
+</details>
+
+[Review the official reference](https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-collaborators.html).

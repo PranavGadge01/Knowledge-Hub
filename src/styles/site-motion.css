@@ -1,0 +1,209 @@
+/* The header setting also applies when the OS defaults to reduced motion. */
+[data-motion=off] :is(.article,.page,.arctic-header,.chapter-header,.reader-tools,.chapter-outline,.sidebar,.topbar) *,
+[data-motion=off] .article *::before,
+[data-motion=off] .article *::after {
+  animation: none !important;
+  transition: none !important;
+}
+.arctic #replay-intro[hidden]{display:none}
+.arctic .utilities{gap:8px}
+.arctic #motion span,.app-shell #motion span {font-size:13px;font-weight:550}
+.arctic.paused #motion,.app-shell #motion:has(span) {width:auto;gap:6px;padding-inline:12px;border-radius:22px;color:var(--accent);background:var(--accent-soft)}
+@media(max-width:1160px){
+  .arctic .find span,.arctic .find kbd {display:none}
+}
+@media(max-width:800px){
+  .arctic .utilities{gap:3px}
+}
+@media(max-width:420px){
+  .arctic .utilities{gap:0}
+  .arctic .bar{gap:3px}
+  .arctic .utilities .icon,.arctic .find {width:34px;min-width:34px}
+  .arctic.paused #motion {padding-inline:8px;gap:3px}
+}
+@media(max-width:355px) {
+  .arctic .shell.bar {width:calc(100% - 16px)}
+  .arctic .bar .brand {font-size:17px;gap:4px}
+  .arctic .bar .brand img{width:25px}
+  .arctic .utilities .icon,.arctic .find{width:32px;min-width:32px}
+  .app-shell .topbar .brand {font-size:17px}
+  .app-shell #motion:has(span) {padding-inline:6px}
+}
+@media(min-width:801px) and (max-height:659px){
+  .arctic .lesson h2 {font-size:min(4.4vw,8svh)}
+  .arctic #trace pre {font-size:clamp(13px,2.4svh,15px);padding-block:10px;height:calc(13.59em + 20px)}
+  .arctic .editor {margin:10px 0 16px}
+  .arctic .file {padding-block:9px}
+  .arctic .explanation {min-height:105px}
+  .arctic .explanation h3 {font-size:1.25rem}
+}
+@media(max-height:659px) and (max-width:800px){
+  .arctic #trace .lesson h2 {font-size:clamp(23px,4.7vw,30px)}
+  .arctic #trace .lesson {align-self:end}
+}
+@keyframes section-arrival {from { opacity:.16; translate:0 10px }}
+@keyframes volume-arrival {from {opacity:.1;translate:-16px 0}}
+@keyframes meter-fill {from {scale:0 1}}
+@keyframes result-arrival {from {opacity:.1;translate:0 6px}}
+@keyframes index-light {from{filter:brightness(.45);opacity:.38} to{filter:brightness(1);opacity:1}}
+.app-shell[data-motion=on] :is(.chapter-heading,.chapter-label,.learning-view > h2,.guide-layout h1,.page h1,.search-page-header) {
+  animation:section-arrival .48s cubic-bezier(.2,.8,.2,1) backwards;
+}
+.app-shell[data-motion=on] :is(.volume-cover,.chapter-directory,.saved-list li,.progress-totals > div,.roadmap-volume > summary,.guide-index,.chapter-outline,.search-result) {
+  animation:volume-arrival .52s cubic-bezier(.2,.8,.2,1) backwards;
+}
+.app-shell[data-motion=on] :is(.volume-cover,.saved-list li,.progress-totals > div,.search-result):nth-child(2) {animation-delay:70ms}
+.app-shell[data-motion=on] :is(.volume-cover,.saved-list li,.progress-totals > div,.search-result):nth-child(3) {animation-delay:140ms}
+.app-shell[data-motion=on] :is(.volume-cover,.saved-list li,.progress-totals > div,.search-result):nth-child(n+4) {animation-delay:205ms}
+.app-shell[data-motion=on] :is(.mode-tabs a.current,.meter,.trace-track i) {transform-origin:left;animation:meter-fill .55s cubic-bezier(.2,.8,.2,1) backwards}
+.app-shell[data-motion=on] .mode-tabs a.current {animation-name:index-light}
+.app-shell[data-motion=on] .article .awaiting-view :is(.ex-wires path,.ex-bits b,.ex-cells b,.ex-funnel b,.m-draw,.inspect-result > span,.tx-grid b,.sum-result) {
+  animation:none;
+}
+.app-shell[data-motion=on] .article .in-view .ex-bars b {
+  transform-origin:left;animation:meter-fill .68s ease-out backwards;
+}
+.app-shell[data-motion=on] .article .in-view .ex-cells [data-lit=true] b {
+  animation:ex-write .48s .18s ease-out backwards;
+}
+.app-shell[data-motion=on] .article .in-view .ex-wires path:first-child {
+  stroke-dasharray:1;
+  animation:ex-link .76s ease-out both;
+}
+.app-shell[data-motion=on] .article .in-view .ex-wires > div:last-child span[data-lit=true] {
+  animation:result-arrival .35s .45s backwards;
+}
+.app-shell[data-motion=on] .article .in-view .ex-wires g[data-focus=true] path:last-child {
+  animation:ex-point .18s .62s backwards;
+}
+.app-shell[data-motion=on] .article .in-view .inspect-result > span {animation:result-arrival .42s ease-out}
+.app-shell[data-motion=on] .article .in-view .ex-verdict {animation:result-arrival .4s .4s ease-out backwards}
+.app-shell[data-motion=on] .article .in-view .bucket-map span[data-hit=true] {animation:mark-cell .65s ease-out}
+
+/* The first figure follows one piece of Java through three transformations. */
+.compilation-trace {
+  container-type:inline-size;
+  margin-block:12px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--surface);
+  color:var(--ink);
+  overflow:hidden;
+  --trace-state:paused;
+}
+.compilation-trace[data-playing=true]{--trace-state:running}
+.compilation-controls,.compilation-controls [role=group] {display:flex;align-items:center;gap:4px}
+.compilation-controls {justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line)}
+.compilation-controls button {
+  background:transparent; border:none; color:var(--muted); border-radius:7px;
+  display:inline-flex; align-items:center; justify-content:center; height:34px; padding:0 12px;
+  font-size:.875rem; font-weight:550;
+}
+.compilation-controls button:hover {color:var(--ink);background:var(--soft)}
+.compilation-controls button[aria-pressed=true] {background:var(--accent-soft);color:var(--accent)}
+.compilation-controls button.trace-toggle {padding:0;width:34px}
+.trace-toggle svg {width:16px;height:16px}
+.compilation-path {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  padding:28px 0 17px;
+  background:radial-gradient(circle at top,var(--accent-soft),transparent 78%);
+}
+.compilation-path > div {
+  font:500 clamp(.7rem,2.4cqw,.94rem)/1.5 var(--mono);
+  display:grid;justify-items:center;text-align:center;position:relative;
+  --lag:0s; --node:54px;
+}
+.compilation-path > div:nth-child(2){--lag:.9s}
+.compilation-path > div:nth-child(3){--lag:1.8s}
+.compilation-path span {
+  display:grid;place-items:center;color:var(--accent);background:var(--accent-soft);
+  border:1px solid color-mix(in srgb,var(--accent) 36%,transparent);border-radius:14px;
+  width:var(--node);height:var(--node);margin-bottom:9px;
+}
+.compilation-path > div:not(:last-child)::before,.compilation-path > div:not(:last-child)::after {
+  content:'';position:absolute;left:calc(50% + var(--node)/2);right:calc(-50% + var(--node)/2);
+  top:calc(var(--node)/2 - 1px);height:2px;background:var(--line);
+}
+.compilation-path > div:not(:last-child)::after {
+  background:var(--accent);
+  transform-origin:left;
+}
+.compilation-caption {padding:0 22px 16px;min-height:calc(3.1em + 16px);font-size:.92rem;line-height:1.55;color:var(--support)}
+.compilation-clock {height:3px;transform-origin:left;background:var(--star)}
+.compilation-original {color:var(--muted);font-size:.86rem}
+.article .compilation-original [role=button]:has(>img) {
+  display:inline-flex;align-items:center;gap:12px;color:var(--accent);font-weight:500;border-radius:6px;
+}
+.article .compilation-original [role=button]::before {content:"View original diagram";order:2}
+.article .compilation-original [role=button]:hover::before {text-decoration:underline}
+.article .compilation-original [role=button]:has(>img)::after {display:none}
+.compilation-original img {width:82px;height:auto;max-width:34%;border:1px solid var(--line);border-radius:5px}
+@keyframes compile-pulse {
+  0% {transform:scale(.84);opacity:.42;color:var(--muted);border-color:var(--line);background:var(--rail)}
+  55% {transform:scale(1.1);box-shadow:0 0 24px var(--accent-soft);color:var(--star);border-color:var(--star)}
+}
+@keyframes compile-link {from {transform:scaleX(0)}to{transform:scaleX(1)}}
+.compilation-frame[data-finished=false] .compilation-clock {
+  animation:compile-link 4.7s linear both var(--trace-state);
+}
+.compilation-frame .compilation-path span {
+  animation:compile-pulse .65s var(--lag) ease-out backwards var(--trace-state);
+}
+.compilation-frame .compilation-path > div:not(:last-child)::after {
+  animation:compile-link .55s calc(var(--lag) + .35s) ease-in-out backwards var(--trace-state);
+}
+@container(max-width:460px) {
+  .compilation-caption{padding:0 12px 14px;min-height:calc(4.65em + 14px);font-size:.86rem}
+  .compilation-path > div {--node:44px;font:550 .77rem/1.4 var(--sans)}
+  .compilation-controls {padding:8px}
+  .compilation-controls button {padding-inline:clamp(4px,1.6cqw,8px);font-size:.79rem}
+}
+@container(max-width:340px) {
+  .compilation-caption{min-height:calc(6.2em + 14px)}
+  .compilation-path > div {font-size:.7rem}
+  .compilation-controls [role=group] {gap:0}
+}
+
+
+.arctic .lesson {position:relative}
+@media(max-width:599px) and (max-height:659px){
+  .arctic #home #trace {padding-block:10px;gap:10px}
+  .arctic #trace .editor {margin-block:10px}
+  .arctic #trace .steps button {padding-block:9px}
+  .arctic #trace .explanation {min-height:98px}
+  .arctic #trace .explanation p {font-size:14px;margin-top:3px}
+  .arctic #trace .controls {margin-top:6px}
+}
+/* In landscape the controls sit opposite the editor so both stay visible. */
+@media(min-width:600px) and (max-height:570px), (min-width:600px) and (max-width:800px) and (max-height:659px) {
+  .arctic #home #trace {
+    max-width:1070px;
+    width:92%;
+    grid-template-columns:minmax(0, .93fr) minmax(0,1.07fr);
+    grid-template-rows:auto 1fr auto auto;
+    gap:6px 4%;
+    padding-block:12px;
+    align-content:center;
+  }
+  .arctic #home #trace .demo {display:contents}
+  .arctic #home #trace .static-stack {display:none}
+  .arctic #trace .lesson {grid-area:1 / 1 / 3 / 2;align-self:center}
+  .arctic #trace .eyebrow,.arctic #trace .lesson br {display:none}
+  .arctic #trace .lesson h2 {font-size:clamp(20px,3vw,33px);margin:0}
+  .arctic #trace .steps {grid-area:1 / 2}
+  .arctic #trace .steps button {padding-block:6px;font-size:14px}
+  .arctic #trace .editor {grid-area:2 / 2 / 5 / 3;align-self:stretch;margin:0;min-width:0}
+  .arctic #trace .file {padding:7px 9px;font-size:12px}
+  .arctic #trace .file small {font-size:10px}
+  .arctic #trace pre {min-height:0;height:calc(12.8em + 16px);font-size:clamp(12px,1.61vw,15px);line-height:1.56;padding:8px 6px}
+  .arctic #trace .line-number {width:16px;margin-right:8px}
+  .arctic #trace .demo > [aria-live] {grid-area:3 / 1}
+  .arctic #trace .explanation {min-height:88px}
+  .arctic #trace .explanation h3 {font-size:18px}
+  .arctic #trace .explanation p {margin:3px 0 0;font-size:14px;line-height:1.42}
+  .arctic #trace .controls {grid-area:4 / 1;margin:0;gap:12px}
+  .arctic #trace .controls .btn {min-height:38px;min-width:105px;font-size:14px;padding-inline:14px}
+  .arctic #trace .controls .plain {font-size:13px}
+}
+

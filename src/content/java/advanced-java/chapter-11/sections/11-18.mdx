@@ -28,16 +28,16 @@ Direct output.println HTML makes the HTTP boundary visible. As a page grows, Jav
 
 The source ProductServlet’s product/name/price snippets remain useful method examples; they are not a separate replacement project. We keep one Student Management System so each new technology solves a problem in the same application.
 
-
-### Understand the why and how
-
 Trace the complete student-management request. The browser sends input, the controller validates request data, the service applies business rules, the DAO communicates with persistence, and the controller returns a response.
+
+<ReasoningCheck>
 
 Then follow an invalid ID or database failure. Explain who detects the problem, which work is skipped, which resources get closed, and what the client receives.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 Invalid request input can be rejected before invoking persistence. Database errors occur during data work and must propagate or be translated. The resource owner handles cleanup and the controller presents the corresponding result to the client.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

@@ -204,48 +204,16 @@ The entry is still stored in the bucket selected when the key's ID was 1. The lo
 
 The Map contract does not specify behavior when a key is mutated in a way that affects equality while it is stored.
 
-Interactive mutable key demonstration
-
 ```java
-
-   Key key = new Key(1);
-   map.put(key, "Student");
-   key.id = 1;
-   map.get(key);
-
+Key key = new Key(1);
+map.put(key, "Student");
+key.id = 1;
+map.get(key);
 ```
 
-Current key ID 1
+The initial lookup returns `"Student"`. The entry stays in bucket 1 when you change the field. The lookup uses the current hash.
 
-1
-
-[1]
-
-Entry [2]
-
-— [3]
-
-— [4]
-
-— [5]
-
-— [6]
-
-— [7]
-
-— [8]
-
-—
-
-Lookup uses current hash; stored entry stays in bucket 1.
-
-```java
-
- Simulated get(key)
-
-```
-
-"Student"
+<JavaNextLab chapter={7} id="mutable-key" />
 
 Prefer immutable keys, or at least ensure that the fields used for equality and hashing do not change while the key is in the map.
 
@@ -278,20 +246,16 @@ Records are particularly useful for composite keys when their components are imm
 
 Remember that a record can still contain a reference to a mutable object. Record immutability is not automatically deep immutability.
 
-## Interactive experiment
-
-<JavaNextLab chapter={7} id="mutable-key" />
-
-
-### Understand the why and how
-
 The equals contract identifies logical equality. Compatibility requires objects that are equal to return equal hash codes. Different objects can still have equal hash codes, requiring an equality check to resolve the collision.
+
+<ReasoningCheck>
 
 If a Student key's mutable ID determines equality and hashing, changing that ID after insertion may make lookup unreliable. Explain why stable key equality information matters while a key is in a HashMap.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 Changing a key's ID can change its hash or equality relationship after it was placed in its original bucket. Search may then use a different bucket or inconsistent key comparison. Keep fields used for equality and hashing stable during membership.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

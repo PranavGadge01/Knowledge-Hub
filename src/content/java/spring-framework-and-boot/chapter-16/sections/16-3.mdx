@@ -1,0 +1,63 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Two lookups, one object?"} view="compare" runs={[
+  {
+    "input": "Singleton",
+    "path": [
+      "Receipt A|id 1",
+      "Receipt B|id 1"
+    ],
+    "explanation": "One instance per definition in that container."
+  },
+  {
+    "input": "Prototype",
+    "path": [
+      "Lookup A|id 1",
+      "Lookup B|id 2"
+    ],
+    "explanation": "Two explicit lookups ask for two instances."
+  },
+  {
+    "input": "Request",
+    "path": [
+      "Same request|ticket 1",
+      "New request|ticket 2"
+    ],
+    "explanation": "Scope follows the active HTTP request."
+  },
+  {
+    "input": "Session",
+    "path": [
+      "Second request|ticket 1",
+      "New session|ticket 2"
+    ],
+    "explanation": "Session scope survives requests in the same session."
+  }
+]} />
+
+Singleton is the usual default. A prototype is created for each resolution. Web-aware contexts also support request, session and application scopes. Application scope belongs to the servlet context, which may be shared by several Spring contexts. Scoped proxies let a long-lived object call into the active shorter scope.
+
+```java
+@Bean @Scope("prototype")
+StringBuilder ticket() { return new StringBuilder(); }
+// In a singleton, resolve at the operation boundary.
+StringBuilder next(ObjectProvider<StringBuilder> tickets) {
+    return tickets.getObject();
+}
+```
+
+Injecting a prototype directly into a singleton resolves it once. Its scope does not refresh the field on every call. Use a provider when a fresh mutable ticket is essential. A singleton is shared, so concurrent callers still require safe state management. Calling request-scoped code outside an active request can fail.
+
+*Handbook extension based on the syllabus.*
+
+<ReasoningCheck>
+
+One singleton controller prints the same ticket ID on every request. Is prototype scope broken?
+
+<ReasoningAnswer>
+
+Check when the dependency was resolved. A direct injection ran once during controller creation. Ask the provider for a new ticket on each request.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

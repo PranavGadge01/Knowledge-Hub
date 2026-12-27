@@ -1,0 +1,118 @@
+/* The desktop outline already lists every topic. Reserve the left rail for the course and current headings. */
+.course-expand {display:none}
+@media(min-width:1280px){
+  .app-shell:not(:has(.focus-mode)) .sidebar .course-branch[data-compact=true] > ol > li:not(:has(> [aria-current])) {display:none}
+  .app-shell:not(:has(.focus-mode)) .sidebar .course-expand {display:block;color:var(--accent-strong);padding:6px 8px;font-size:.78rem;border-radius:6px;text-align:left}
+  .sidebar .course-expand:hover {background:var(--soft)}
+}
+.topic-finish {display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:22px 0 8px}
+.topic-finish a {display:flex;align-items:center;gap:4px;font-size:.84rem;color:var(--muted)}
+.topic-finish a:hover {color:var(--accent-strong)}
+.topic-finish .button[aria-pressed=true] {color:var(--success);background:var(--success-soft);border-color:transparent}
+
+.study-overview {border-block:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;padding:26px 0;margin-top:24px}
+.study-return {min-width:0}
+.study-return .micro {color:var(--accent-strong)}
+.study-return h2 {margin:8px 0 18px;max-width:30ch;font-size:clamp(1.2rem,2vw,1.65rem);line-height:1.25;letter-spacing:-.03em;overflow-wrap:anywhere}
+.study-return > div {display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}
+.study-return .text-link {font-size:.82rem}
+.study-volumes {display:grid;gap:4px;min-width:0}
+.study-volumes a {display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:7px 10px;align-items:baseline;font-size:.9rem;border-radius:7px;padding:8px;line-height:1.4}
+.study-volumes a:hover {background:var(--soft)}
+.study-volumes small,.study-volumes strong {font:500 .76rem var(--mono);color:var(--muted)}
+.study-volumes .meter {grid-column:2/-1;height:4px}
+.study-volumes span {font-weight:550}
+.progress-page .progress-totals {border-top:0;margin-top:0}
+.progress-page .settings .tracking-help {font-size:.87rem;margin-top:-8px}
+.progress-volume,.progress-row {scroll-margin-top:calc(var(--head,60px) + 18px)}
+.progress-volume {padding-block:10px;margin-top:18px;font-size:1.08rem;letter-spacing:-.02em;color:var(--accent-strong);border-bottom:1px solid var(--line)}
+.progress-volume:target,.progress-row:target {background:var(--accent-soft)}
+.progress-page .progress-row {row-gap:0;padding-block:16px 10px}
+.progress-row .topic-controls {grid-column:2/-1;min-width:0}
+.chapter-directory .topic-controls {margin:0 0 12px 36px}
+.chapter-directory .directory-row {padding-bottom:2px;align-items:start;padding-top:18px}
+.chapter-directory .directory-row > div {flex:1;min-width:0}
+.chapter-directory .directory-row > div > p {font-size:.86rem;line-height:1.5;color:var(--muted);max-width:76ch}
+.chapter-directory .chapter-count {margin-top:3px;white-space:nowrap}
+.topic-controls .index-trigger {color:var(--accent-strong);display:inline-flex;align-items:center;gap:5px;padding:5px 0;font-weight:520;font-size:.81rem;min-height:32px}
+.index-trigger[aria-expanded=true] svg {transform:rotate(180deg)}
+.topic-index:not([hidden]) {border-left:2px solid var(--line);margin:5px 0 10px;padding-left:12px;min-width:0}
+.topic-index .topic-filter,.topic-index .topic-filter label {display:flex;gap:7px;flex-wrap:wrap;align-items:center;font-size:.8rem;color:var(--muted)}
+.topic-index .topic-filter {justify-content:space-between;padding:8px}
+.topic-index .topic-filter label,.topic-index input {cursor:pointer;accent-color:var(--accent)}
+.topic-index ol {list-style:none;padding:0;margin:0}
+.topic-index li,.topic-index li a {display:flex;align-items:center;gap:9px;min-width:0}
+.topic-index li {padding-inline:7px;border-radius:7px}
+.topic-index li:hover {background:var(--soft)}
+.topic-index li > svg,.topic-check[aria-pressed=true] {color:var(--success)}
+.topic-index li a {font-size:.87rem;flex:1;min-height:40px;line-height:1.45;color:var(--body);padding:7px 0;overflow-wrap:anywhere}
+.topic-index li a:hover {color:var(--accent-strong)}
+.topic-index li a span:first-child {color:var(--muted);min-width:4.6ch;font:500 .78rem var(--mono)}
+.topic-index li a span:nth-child(2) {margin-right:auto}
+.topic-index li a small {white-space:nowrap;color:var(--accent-strong)}
+.topic-index li a svg {flex:none;color:var(--muted)}
+.topic-index .topic-dot {width:7px;height:7px;flex:none;margin-inline:4px;border-radius:50%;border:1px solid var(--strong-line)}
+.topic-check {display:grid;place-items:center;width:32px;height:36px;flex:none}
+.topic-check span {width:17px;height:17px;display:grid;place-items:center;border:1px solid var(--strong-line);border-radius:5px}
+.topic-check[aria-pressed=true] span {background:var(--success-soft);border-color:var(--success)}
+.topic-check:hover span {border-color:var(--accent)}
+.topic-index .all-finished {padding:10px;font-size:.84rem;color:var(--success)}
+@media(max-width:880px){
+  .study-overview {grid-template-columns:minmax(0,1fr);gap:14px;padding:18px 0}
+  .progress-page .progress-row {row-gap:5px}
+  .progress-row .topic-controls {grid-column:1/-1;grid-row:3}
+  .chapter-directory .topic-controls {margin-left:0}
+}
+@media(max-width:540px){
+  .topic-index:not([hidden]) {padding:0;border:0}
+  .topic-index li,.topic-index li a {gap:6px}
+  .topic-index li {padding-inline:0}
+  .topic-index li a small {white-space:normal;font-size:.7rem}
+  .topic-index li a span:first-child {min-width:4ch}
+  .topic-index li a svg:last-child {display:none}
+  .study-volumes a {padding:7px 0}
+}
+@media(prefers-reduced-motion:no-preference){
+ [data-motion=on] .topic-index:not([hidden]) {animation:core-reveal .22s ease-out}
+ [data-motion=on] .index-trigger svg {transition:transform .2s ease}
+ [data-motion=on] .topic-check svg {animation:core-reveal .22s ease-out}
+}
+.cover-info .meter {display:block;height:4px;margin-top:10px;width:min(100%,22rem)}
+.roadmap-tracker {display:inline-block;font-size:.8rem;color:var(--accent-strong);margin:5px 0}
+.roadmap-tracker:hover {text-decoration:underline}
+.milestone + .roadmap-tracker {margin-left:10px}
+
+
+/* Keep topic checklists, filters and practice links together. */
+.course-lessons a.course-count {font-size:.74rem;gap:7px;padding:5px 8px;color:var(--muted)}
+.course-lessons a.course-count:hover {color:var(--accent-strong)}
+.course-count svg,.course-topic svg {flex:none}
+.topic-controls .index-progress {display:inline-flex;align-items:center;gap:3px;font-size:.81rem;margin-left:20px;min-height:34px;color:var(--muted)}
+.index-progress:hover,.tracker-results button,.progress-info .chapter-activity a:hover {color:var(--accent-strong);text-decoration:underline;text-underline-offset:3px}
+.tracker-tools,.tracker-results,.chapter-activity {display:flex;align-items:center;flex-wrap:wrap}
+.tracker-tools {margin:20px 0 8px;gap:10px}
+.tracker-tools input,.tracker-tools [role=group] {border:1px solid var(--line);border-radius:10px;min-height:44px}
+.tracker-tools input {padding:10px 12px;min-width:0;flex:1 1 14rem;background:var(--bg);font-size:1rem}
+.tracker-tools input::placeholder {color:var(--muted)}
+.tracker-tools [role=group] {display:flex;flex-wrap:wrap;gap:3px;padding:3px;background:var(--rail)}
+.tracker-tools button {display:flex;align-items:center;justify-content:center;gap:8px;font-weight:520;font-size:.82rem;min-height:36px;padding:6px 10px;border-radius:7px;color:var(--muted)}
+.tracker-tools button span {font:500 .75rem var(--mono)}
+.tracker-tools button:hover {color:var(--ink)}
+.tracker-tools [aria-pressed=true] {color:var(--accent-strong);background:var(--accent-soft)}
+.tracker-results {justify-content:space-between;color:var(--muted);font-size:.8rem;min-height:32px}
+.tracker-results button {padding:6px 0}
+.progress-info .chapter-activity {font-size:.8rem;line-height:1.6;color:var(--muted);gap:3px 14px;margin-top:4px}
+.chapter-activity [data-state=completed] {color:var(--success)}
+.chapter-activity [data-state=reading] {color:var(--accent-strong)}
+.app-shell .progress-info .chapter-activity a {color:var(--accent-strong);font:inherit;letter-spacing:normal;padding-block:2px}
+@media(max-width:700px) {
+  .tracker-tools [role=group] {display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .tracker-tools button {justify-content:space-between;min-height:40px}
+  .progress-info .chapter-activity {gap:2px 10px}
+  .topic-controls :is(.index-trigger,.index-progress) {min-height:42px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  [data-motion=on] .tracker-tools button {transition:color .17s,background-color .17s}
+  [data-motion=on] .course-count:hover svg {transform:translateX(2px)}
+}
+.tracker-tools button[aria-pressed=true] {box-shadow:inset 0 0 0 1px var(--accent-strong)}

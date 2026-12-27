@@ -25,14 +25,17 @@ The compiler checks that `Engine` declares `String start()`. At runtime Java dis
 The constructor uses `java.util.Objects.requireNonNull(engine, "engine")`. For a real engine it returns that same reference. For `null` it throws immediately, before a caller can receive a broken car. Without the guard, storing `null` would succeed and the first dereference during `start()` would fail later. The field is `final`, so its reference cannot be replaced after initialization. A recording engine can still increment an internal counter.
 
 
+<ReasoningCheck>
+
 **What if we reassign the local?** Insert `engine = new ElectricEngine();` just after constructing a petrol car. What will the existing car print?
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 `Petrol engine started`. The assignment changes the local to reference E2. C1 still holds E1. To get an electric car, construct a second car with the new local value. [Trace the copy again](/library/java/spring-framework-and-boot/introduction-to-spring-and-maven#section-14-3).
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>
 
 ### What changed?
 

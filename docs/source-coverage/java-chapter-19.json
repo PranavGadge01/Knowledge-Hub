@@ -1,0 +1,223 @@
+{
+  "chapter": 19,
+  "project": "course-api",
+  "topics": [
+    {
+      "number": "19.1",
+      "name": "What survives a restart?",
+      "source": [
+        {
+          "file": "11.pdf",
+          "pages": [
+            1,
+            1
+          ]
+        },
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            2,
+            2
+          ]
+        }
+      ],
+      "concept": "Where is course 1 when the server starts again?",
+      "visual": "route",
+      "branches": [
+        "Java list",
+        "Disk database",
+        "H2 demo"
+      ],
+      "evidence": "A primary key makes row identity unique and non-null.",
+      "code": "sql"
+    },
+    {
+      "number": "19.2",
+      "name": "Connections, pooling and cleanup",
+      "source": [
+        {
+          "file": "11.pdf",
+          "pages": [
+            2,
+            4
+          ]
+        }
+      ],
+      "concept": "When can the next request borrow a connection?",
+      "visual": "route",
+      "branches": [
+        "Normal query",
+        "Unclosed handle",
+        "Missing driver"
+      ],
+      "evidence": "A pool reuses physical connections once borrowers release them.",
+      "code": "properties"
+    },
+    {
+      "number": "19.3",
+      "name": "Rebuild the course request",
+      "source": [
+        {
+          "file": "11.pdf",
+          "pages": [
+            4,
+            6
+          ]
+        }
+      ],
+      "concept": "What happens to the original Postman request?",
+      "visual": "timeline",
+      "branches": [
+        "Original POST",
+        "Project POST",
+        "Repeat ID"
+      ],
+      "evidence": "An update count measures affected rows. This request already supplies its ID.",
+      "code": "java"
+    },
+    {
+      "number": "19.4",
+      "name": "Read one row or a collection",
+      "source": [
+        {
+          "file": "11.pdf",
+          "pages": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "11.pdf",
+          "pages": [
+            5,
+            5
+          ]
+        }
+      ],
+      "concept": "Which query contract matches the result?",
+      "visual": "route",
+      "branches": [
+        "One ID",
+        "Missing ID",
+        "Expect one by name"
+      ],
+      "evidence": "JdbcTemplate iterates the result set and invokes the mapper for each current row.",
+      "code": "java"
+    },
+    {
+      "number": "19.5",
+      "name": "Failure across two writes",
+      "source": [
+        {
+          "file": "11.pdf",
+          "pages": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "11.pdf",
+          "pages": [
+            5,
+            5
+          ]
+        }
+      ],
+      "concept": "Will the first write survive a second failure?",
+      "visual": "route",
+      "branches": [
+        "Two commits",
+        "One transaction"
+      ],
+      "evidence": "A service can put both writes in one unit of work.",
+      "code": "java"
+    },
+    {
+      "number": "19.6",
+      "name": "Choose an aggregate boundary",
+      "source": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            2,
+            2
+          ]
+        }
+      ],
+      "concept": "Does this child belong to the course?",
+      "visual": "route",
+      "branches": [
+        "Lesson",
+        "Shared instructor"
+      ],
+      "evidence": "Independent lifecycles favor an ID reference between roots.",
+      "code": "java"
+    }
+  ],
+  "pages": [
+    {
+      "file": "11.pdf",
+      "page": 1,
+      "detail": "Java process vs persistent data, relational and nonrelational stores, client, server, accounts and permissions.",
+      "topics": [
+        "19.1"
+      ]
+    },
+    {
+      "file": "11.pdf",
+      "page": 2,
+      "detail": "Manual JDBC connection, result, exception and cleanup compared with JdbcTemplate.",
+      "topics": [
+        "19.2",
+        "19.4",
+        "19.5"
+      ]
+    },
+    {
+      "file": "11.pdf",
+      "page": 3,
+      "detail": "Starter, MySQL driver and a missing datasource failure.",
+      "topics": [
+        "19.2"
+      ]
+    },
+    {
+      "file": "11.pdf",
+      "page": 4,
+      "detail": "Connection properties and the /courses controller screenshot. Credentials omitted.",
+      "topics": [
+        "19.2",
+        "19.3"
+      ]
+    },
+    {
+      "file": "11.pdf",
+      "page": 5,
+      "detail": "Schema, parameterized insert, row count and service delegation.",
+      "topics": [
+        "19.3",
+        "19.4",
+        "19.5"
+      ]
+    },
+    {
+      "file": "11.pdf",
+      "page": 6,
+      "detail": "Course fields and constructors, POST body and Course Added response.",
+      "topics": [
+        "19.3"
+      ]
+    },
+    {
+      "file": "cwd syllabus(1).pdf",
+      "page": 2,
+      "detail": "XML and AOP, data access, MVC and validation.",
+      "topics": [
+        "19.1",
+        "19.6"
+      ]
+    }
+  ],
+  "corrections": "Preserved the Spring course body, JDBC insert and the notebook's 200 response. The project is a reconstruction with a 201 Location response, explicit row-count checks and a protected API. Disposable H2 replaces local MySQL. Schema creation moves out of the DAO. Spring Data JDBC is a separate study example.",
+  "report": "Course API targets Java 17 with Spring Boot 3.5.12. Microsoft JDK 21.0.10 and Maven 3.9.16 ran `mvn -B -ntp clean verify`. Nine tests passed including seven MockMvc and persistence cases, one isolated service test and one random-port HTTP test. A separate run of the packaged JAR on loopback returned 401 for anonymous GET, 403 for missing CSRF, 201 then 409 on the repeated insert, 200 for paging and the edit, 204 for delete and 404 on the final read. Desktop and phone tests traversed both reading and assessment modes and every worked branch."
+}

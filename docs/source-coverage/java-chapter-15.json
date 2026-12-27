@@ -1,0 +1,208 @@
+{
+  "chapter": 15,
+  "project": "product-desk",
+  "topics": [
+    {
+      "number": "15.1",
+      "name": "Moving construction to the caller",
+      "source": [
+        {
+          "file": "7.pdf",
+          "pages": [
+            1,
+            1
+          ]
+        },
+        {
+          "file": "9.pdf",
+          "pages": [
+            1,
+            1
+          ]
+        }
+      ],
+      "concept": "Who owns the engine choice?",
+      "visual": "route",
+      "branches": [
+        "Inside Car",
+        "Constructor"
+      ],
+      "evidence": "Injection happens at the constructor boundary when the caller supplies an existing engine.",
+      "code": "java"
+    },
+    {
+      "number": "15.2",
+      "name": "Bean definitions and the container",
+      "source": [
+        {
+          "file": "7.pdf",
+          "pages": [
+            1,
+            1
+          ]
+        },
+        {
+          "file": "9.pdf",
+          "pages": [
+            1,
+            1
+          ]
+        }
+      ],
+      "concept": "At which point does the engine exist?",
+      "visual": "route",
+      "branches": [
+        "Normal singleton",
+        "Lazy car"
+      ],
+      "evidence": "Assigning the context to a BeanFactory variable narrows the visible API while preserving the factory and its objects.",
+      "code": "java"
+    },
+    {
+      "number": "15.3",
+      "name": "Wiring by XML and component scanning",
+      "source": [
+        {
+          "file": "7.pdf",
+          "pages": [
+            1,
+            1
+          ]
+        },
+        {
+          "file": "9.pdf",
+          "pages": [
+            1,
+            1
+          ]
+        }
+      ],
+      "concept": "How does Spring discover the constructor argument?",
+      "visual": "route",
+      "branches": [
+        "XML",
+        "Scan",
+        "Missing package"
+      ],
+      "evidence": "A constructor-arg ref resolves a named definition before the receiving constructor runs.",
+      "code": "xml"
+    },
+    {
+      "number": "15.4",
+      "name": "Java configuration and third-party objects",
+      "source": [
+        {
+          "file": "7.pdf",
+          "pages": [
+            1,
+            1
+          ]
+        },
+        {
+          "file": "9.pdf",
+          "pages": [
+            1,
+            1
+          ]
+        }
+      ],
+      "concept": "Which engine reaches the factory method?",
+      "visual": "route",
+      "branches": [
+        "Method parameter",
+        "Direct call in lite mode"
+      ],
+      "evidence": "Method parameters delegate candidate selection to the container even with configuration method proxying disabled.",
+      "code": "java"
+    },
+    {
+      "number": "15.5",
+      "name": "Constructor, setter and field injection",
+      "source": [
+        {
+          "file": "9.pdf",
+          "pages": [
+            1,
+            3
+          ]
+        }
+      ],
+      "concept": "Can a Java caller forget the engine?",
+      "visual": "compare",
+      "branches": [
+        "Constructor",
+        "Setter",
+        "Field"
+      ],
+      "evidence": "Spring performs field injection after construction. A plain new does not run the injection processor.",
+      "code": "java"
+    },
+    {
+      "number": "15.6",
+      "name": "Distinguishing missing, ambiguous and cyclic graphs",
+      "source": [
+        {
+          "file": "9.pdf",
+          "pages": [
+            1,
+            2
+          ]
+        }
+      ],
+      "concept": "What stopped the context?",
+      "visual": "route",
+      "branches": [
+        "Zero engines",
+        "Two engines",
+        "Constructor cycle"
+      ],
+      "evidence": "A constructor cycle leaves no object that can be built first, even with exactly one definition per type.",
+      "code": "java"
+    }
+  ],
+  "pages": [
+    {
+      "file": "7.pdf",
+      "page": 1,
+      "detail": "Tight coupling, IoC, XML, annotation and factory setup. Jar and Maven misconceptions are addressed in 14.",
+      "topics": [
+        "15.1",
+        "15.2",
+        "15.3",
+        "15.4"
+      ]
+    },
+    {
+      "file": "9.pdf",
+      "page": 1,
+      "detail": "Spring module diagrams, DI and the Car/Engine exercise. Library-created objects.",
+      "topics": [
+        "15.1",
+        "15.2",
+        "15.3",
+        "15.4",
+        "15.5",
+        "15.6"
+      ]
+    },
+    {
+      "file": "9.pdf",
+      "page": 2,
+      "detail": "ColdDrink sketch and competing Coke, Pepsi and Maaza choices. Qualifiers and injection preferences.",
+      "topics": [
+        "15.5",
+        "15.6"
+      ]
+    },
+    {
+      "file": "9.pdf",
+      "page": 3,
+      "detail": "Repeated advice slide and abbreviated lifecycle with missing fourth stage.",
+      "topics": [
+        "15.5"
+      ]
+    }
+  ],
+  "corrections": "Spring beans need not be conventional JavaBeans. Imports do not instantiate collaborators. XML is still supported. The provider, missing bean and cycle cases extend the photographed notes.",
+  "report": "Product Desk uses Boot 3.5.12 and targets Java 17. Maven 3.9.16 with Microsoft JDK 21.0.10 ran `mvn -B -ntp clean verify`. Four tests passed including all four wiring paths, qualifier and scope checks, profile resolution and successful and rejected product creation. The log showed Announcing product 1 and Rejected product on separate requests. Desktop and mobile browser tests traversed every simulation branch, revision and practice. Eight sampled axe scans across the volume reported no violations."
+}

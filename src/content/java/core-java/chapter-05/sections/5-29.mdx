@@ -93,16 +93,16 @@ Generic classes, methods and wildcards
 
 [Upcoming: Exception Handling and File Handling](/library/java/roadmap#chapter-6)
 
-
-### Understand the why and how
-
 Draw separate boxes for a String object, a StringBuilder object, an Integer wrapper and a variable referencing each. Predict the effects of mutation, reassignment, boxing and equality comparisons.
+
+<ReasoningCheck>
 
 Then explain how a generic `List<Integer>` provides compile-time type checks while using runtime object references. Revisit the concept where your prediction fails.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 String text cannot be mutated, while StringBuilder state can be changed through aliases. Integer wraps primitive numeric state and may be cached. Generics let javac check reference types at collection boundaries, with erasure guiding runtime representation.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

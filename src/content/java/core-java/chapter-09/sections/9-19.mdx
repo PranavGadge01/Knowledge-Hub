@@ -31,9 +31,16 @@ By default, applicable asynchronous CompletableFuture operations ordinarily use 
 
 `thenApply()` transforms a successful result, and each dependent stage receives the previous successful result.
 
+<ConceptLab id="future" />
+
+<details className="technical-details original-diagram">
+<summary>Original text diagram</summary>
+
 ```text
 10 → thenApply(value * 2) → 20 → thenApply(value + 5) → 25
 ```
+
+</details>
 
 This resembles Function composition from Chapter 8.
 
@@ -131,16 +138,16 @@ CompletableFuture's documented execution policies and completion contracts are i
 
 <Download id="reconstructed-concurrency" />
 
-
-### Understand the why and how
-
 CompletableFuture represents an eventual result and supports composing dependent stages. A later stage receives the preceding result when its triggering condition is met. Different variants control whether execution can occur asynchronously through an executor.
+
+<ReasoningCheck>
 
 Start a stage returning 2, then apply a function multiplying it by 3. The derived future completes with 6. Explain how thenApply differs from thenCompose when the callback itself returns another future.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 thenApply transforms a completed value and completes a derived future with that transformation's result. thenCompose accepts a transformation that produces another completion stage and combines its eventual outcome without leaving nested future values.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

@@ -1,7 +1,9 @@
+import { TraceCode } from './TraceCode'
+import { StreamRoute } from '../../content/ExecutionLane'
 import { useState, type ReactElement } from 'react'
 import { CustomerOrderAnalytics, StudentGrouping } from './CollectorAnalyticsLabs'
 import { StreamPipelineBuilder } from './StreamPipelineBuilder'
-import { Action, JavaSample, Metrics, NumberField, Select, SimulationShell, Slider, Slots, Stage, StepControls, TextField } from './controls'
+import { Action, JavaSample, Metrics, NumberField, Select, SimulationShell, Slider, Stage, StepControls, TextField } from './controls'
 import { addJavaLocalDays, isJavaLeapYear, parseJavaLocalDate, reduceJava, javaStreamFlatMap, traceEvenStream, evaluateOptionalFallback } from './models'
 
 function LambdaCalculator() {
@@ -44,10 +46,17 @@ function StreamExecution() {
     <Select label="Terminal operation" value={terminal} options={['findFirst', 'collect', 'forEach']} onChange={changeTerminal} />
     {terminal === 'forEach' && <Slider label="Terminal limit" value={limit} min={0} max={5} onChange={value => { setLimit(value); setStep(0) }} />}
     <div className="jn-grid">
-      <div className="jn-trace-code" aria-label="Java pipeline with current line">{lines.map((line, index) => <pre key={index} data-active={current.line === index} aria-current={current.line === index ? 'step' : undefined}><code><span aria-hidden="true">{index + 1}  </span>{line}</code></pre>)}</div>
-      <div><Stage title="Source elements"><Slots values={streamInput.map(String)} active={current.source === null ? [] : [String(current.source)]} /></Stage>
-        <Metrics rows={[[ 'Current operation', current.operation ], [ 'Terminal results', current.output.length ? current.output.join(', ') : 'none' ], [ 'Step', (step + 1) + ' / ' + events.length ]]} /></div>
+      <TraceCode label="Java pipeline with current line" lines={lines} current={current.line}/>
+      <div><Stage title="Source elements">
+        <div className="stream-history">{streamInput.map(n=>{
+          const visited=events.slice(0,step+1).some(e=>e.source===n)
+          const state=!visited?'unread':n%2?'rejected':current.output.includes(n*10)?'sent':current.line===1?'passed':'mapped'
+          return <div key={n} data-current={n===current.source} data-stage={state}><b>{n}</b><small>{state}</small></div>
+        })}</div>
+      </Stage>
+        <Metrics rows={[[ 'Current operation', current.operation ], [ 'Terminal results', current.output.length ? current.output.join(', ') : 'none' ]]} /></div>
     </div>
+    <StreamRoute source={current.source} output={current.output} stage={current.line} terminal={terminal} limit={limit} finished={step===events.length-1}/>
     <p role="status">{current.explanation}</p>
     <StepControls step={step} last={events.length - 1} onStep={setStep} runAll />
     <details><summary>Operations visited so far</summary><ol className="jn-list">{events.slice(0, step + 1).map((event, index) => <li key={index}>{event.operation}</li>)}</ol></details>
@@ -56,7 +65,13 @@ function StreamExecution() {
 }
 function MapFlatMap(){const groups=[['Java','SQL'],['React','TypeScript'],['Linux']];const [operation,setOperation]=useState('map');const result=operation==='map'?groups.map(g=>'List('+g.join(', ')+')'):javaStreamFlatMap(groups,g=>g);return <SimulationShell title="map versus flatMap" instruction="Compare mapping each group to a nested List with flattening each group's elements into one stream."><Select label="Operation" value={operation} options={['map','flatMap']} onChange={setOperation}/><JavaSample>{operation==='map'?'groups.stream().map(List::stream)':'groups.stream().flatMap(List::stream)'}</JavaSample><Metrics rows={[[ 'Input groups',JSON.stringify(groups)],['Result type',operation==='map'?'Stream<Stream<String>>':'Stream<String>'],['Result',JSON.stringify(result)],['Element count',result.length]]}/></SimulationShell>}
 function Reduction(){const [text,setText]=useState('2, 3, 5');const [identity,setIdentity]=useState(0);const values=text.split(',').map(s=>s.trim()).filter(Boolean).map(Number).filter(Number.isFinite);const sum=reduceJava(values,identity,(a,b)=>a+b);return <SimulationShell title="Reduction execution" instruction="Choose an identity value, then combine each value. Empty input returns the identity."><TextField label="Comma-separated values" value={text} onChange={setText}/><NumberField label="Identity" value={identity} min={-100} max={100} onChange={setIdentity}/><ol className="jn-list">{values.reduce((out,value)=>{const before=out.length?out[out.length-1].total:identity;out.push({step:`${before} + ${value}`,total:before+value});return out},[] as {step:string;total:number}[]).map((x,i)=><li key={i}>{x.step} = {x.total}</li>)}</ol><Metrics rows={[[ 'Final reduction',sum],['Empty input result',identity],['Associative operation','Integer addition']]} /><p className="sim-caption">Parallel reduction needs an associative combiner and a compatible identity.</p></SimulationShell>}
-function ParallelPerformance(){const [items,setItems]=useState(10000),[cost,setCost]=useState(10),[cores,setCores]=useState(4);const sequential=items*cost;const parallel=Math.ceil(items/cores)*cost+items*0.8+500;return <SimulationShell title="Parallel stream performance model" instruction="Estimate work divided across workers plus split/combine and scheduling overhead. This is illustrative, not a benchmark."><Slider label="Elements" value={items} min={100} max={20000} onChange={setItems}/><Slider label="Work units per element" value={cost} min={1} max={100} onChange={setCost}/><Slider label="Available cores" value={cores} min={1} max={8} onChange={setCores}/><Metrics rows={[[ 'Sequential model units',sequential.toLocaleString()],['Parallel model units',parallel.toLocaleString()],['Estimated ratio',(sequential/parallel).toFixed(2)+'×'],['Model note',items<1000?'Overhead may dominate small workloads':'Independent CPU work is easier to split']]}/><p className="sim-caption">Actual performance depends on source splitting, shared-pool load, allocation, contention and workload. Never assume parallel streams are always faster.</p></SimulationShell>}
+function ParallelPerformance(){const [items,setItems]=useState(10000),[cost,setCost]=useState(20),[cores,setCores]=useState(4);const sequential=items*cost;const parallel=sequential/cores+items*0.4+5000;return <SimulationShell title="Parallel stream performance model" instruction="Estimate work divided across workers plus split/combine and scheduling overhead. This is illustrative, not a benchmark."><Slider label="Elements" value={items} min={100} max={20000} onChange={setItems}/><Slider label="Microseconds per element" value={cost} min={1} max={100} onChange={setCost}/><Slider label="Available cores" value={cores} min={1} max={8} onChange={setCores}/><div className="cost-plot">
+  <div>Sequential · {(sequential/1000).toFixed(1)} ms<i style={{width:100*sequential/Math.max(sequential,parallel)+'%'}}/></div>
+  <div>Parallel · {(parallel/1000).toFixed(1)} ms<i style={{width:100*parallel/Math.max(sequential,parallel)+'%'}}>
+    <b style={{width:100*(1-sequential/cores/parallel)+'%'}}/>
+  </i></div>
+  <small>Blue shows useful work. Gold adds {(5+items*.0004).toFixed(2)} ms of overhead.</small>
+  </div><Metrics rows={[[ 'Sequential (ms)',(sequential/1000).toFixed(1)],['Parallel (ms)',(parallel/1000).toFixed(1)],['Estimated ratio',(sequential/parallel).toFixed(2)+'×'],['Model note',items<1000?'Overhead may dominate small workloads':'Independent CPU work is easier to split']]}/><p className="sim-caption">Actual performance depends on source splitting, shared-pool load, allocation, contention and workload. Never assume parallel streams are always faster.</p></SimulationShell>}
 function OptionalFallback() {
   const [present, setPresent] = useState(false)
   const [fallback, setFallback] = useState('computed fallback')

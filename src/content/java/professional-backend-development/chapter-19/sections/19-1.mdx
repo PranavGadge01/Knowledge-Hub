@@ -1,0 +1,57 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Where is course 1 when the server starts again?"} view="route" runs={[
+  {
+    "input": "Java list",
+    "path": [
+      "Start|[] ",
+      "Add|[Spring]",
+      "Restart|[]"
+    ],
+    "explanation": "An object lives only as long as its reachable memory."
+  },
+  {
+    "input": "Disk database",
+    "path": [
+      "Insert|Spring",
+      "Commit|1 row",
+      "Reconnect|Spring"
+    ],
+    "explanation": "Committed data remains in a durable store across application restarts."
+  },
+  {
+    "input": "H2 demo",
+    "path": [
+      "Create|in memory",
+      "Stop JVM|store closed",
+      "Restart|0 rows"
+    ],
+    "explanation": "The lab deliberately starts clean. Storage settings decide durability."
+  }
+]} />
+
+A client sends a command to a database server. `localhost` means the machine running the client, which can be a container. The server checks the account and its grants before it accepts the command. Give the application only the operations it uses.
+
+A relational database organizes courses and enrolments in tables. A primary key identifies one course. A foreign key can reject a registration for a missing course. A document database might keep a course and its syllabus together. Both kinds can persist data.
+
+```sql
+create table course (
+  id bigint primary key,
+  name varchar(80) not null,
+  duration integer not null
+);
+```
+
+Use this definition to understand the mapping. Hibernate creates the demo schema at startup. Running this statement a second time would collide with the existing table.
+
+<ReasoningCheck>
+
+Can the application connect successfully and still fail on INSERT?
+
+<ReasoningAnswer>
+
+Yes. Login checks the account. The database can grant SELECT while denying INSERT on the same table.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

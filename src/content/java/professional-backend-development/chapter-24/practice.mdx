@@ -1,0 +1,21 @@
+### Make invalid input diagnosable
+
+Extend the error response with safe field names.
+
+[Download the Maven project](/assets/java/course-api.zip). Unzip it and open the directory containing `pom.xml`. Run `mvn clean verify` before making changes.
+
+Handle `MethodArgumentNotValidException` separately in CourseErrors. Map field errors to their property names and set a `fields` extension on ProblemDetail. Check that duration zero reports duration and leaves the table empty.
+
+<ReasoningCheck>
+
+Should the response echo rejected values?
+
+<ReasoningAnswer>
+
+Avoid echoing inputs that can contain secrets or personal data. Use field names and stable error codes.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Official reference](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-validation.html).

@@ -1,42 +1,38 @@
-This is one of the most common sources of bugs in beginner Java applications.
+Programs often need to know whether two values represent the same information even when they came from different places. Java provides an operator with language-defined rules and a method whose equality rule comes from an API contract.
 
-#### 5.5.1 The == operator
+#### 5.5.1 What `==` compares
 
-When applied to two String references, `==` compares reference identity.
+For compatible primitive operands, `==` compares values under Java's equality rules. Numerical operands may be promoted to a common type, so `3 == 3L` is `true`. With two comparable reference operands, it tests whether the values identify the same object or are both `null`. It never inspects String characters or calls `equals` in the reference case.
 
-~~~java
-String a = new String("Admin");
+#### 5.5.2 How `equals()` chooses a rule
 
-String b = new String("Admin");
+`Object.equals(Object)` defaults to identity. A class can override that method to define logical equality, where two different instances count as equal according to a documented rule. `String.equals` returns true for another String with the same sequence of UTF-16 code units. The implementation that runs depends on the receiver's actual class. The variable's declared type determines which methods are available to call.
 
-System.out.println(a == b);
+~~~java filename=EqualityTrace.java lines=3-9 verify
+public class EqualityTrace {
+    public static void main(String[] args) {
+        Object a = "Admin";
+        Object b = new String("Admin");
+        Object alias = a;
+
+        System.out.println(3 == 3L);
+        System.out.println(a == b);
+        System.out.println(a == alias);
+        System.out.println(a.equals(b));
+        System.out.println(a.hashCode() == b.hashCode());
+    }
+}
 ~~~
-
-Output:
-
-~~~text
-false
-~~~
-
-The references identify separate objects.
-
-#### 5.5.2 The equals() method
-
-`String.equals()` checks whether another String has the same sequence of UTF-16
-
-code units.
-
-~~~java
-System.out.println(a.equals(b));
-~~~
-
-Output:
 
 ~~~text
 true
+false
+true
+true
+true
 ~~~
 
-For ordinary text-content comparisons, use equals(), not `==` .
+After initialization, `a` and `alias` identify the same String. `b` identifies a separate String with equal contents. The two identity comparisons therefore print `false` and `true`, respectively. Even though `a` is declared as `Object`, virtual dispatch picks `String.equals` and `String.hashCode`. The equal text produces equal hash codes, so the last two lines both print `true`.
 
 #### 5.5.3 Practical login example
 
@@ -182,16 +178,27 @@ For example, `"FB"` and `"Ea"` both produce 2236.
 
 This is important when we study HashMap in Chapter 7.
 
+### Design equality for a key
 
-### Understand the why and how
+For your own class, override `equals(Object)` and `hashCode()` together. For non-null references, `equals` must be reflexive, symmetric, transitive and consistent while the relevant state stays fixed. It must return false for `null`. Equal objects must have equal hash codes, while unequal objects may collide. Prefer stable equality fields for a key. Changing the fields after insertion can make a later lookup use a different hash or compare under a different rule. [Trace how a HashMap finds a key](/library/java/core-java/collections-framework#section-7-15).
 
-Two references can identify the same object, or different objects containing the same sequence of characters. The `==` expression compares reference identity. String.equals checks text equality, and compareTo orders strings lexicographically by their UTF-16 code units.
+<ReasoningCheck>
 
-Compare a literal with a String created from the same literal using new. Predict the boolean results of identity and content comparisons, then explain why a numeric comparison result from compareTo has a different purpose.
+Change `Object b = new String("Admin");` to `Object b = "Ad" + "min";`. How do the identity, value equality and hash-code results change? What happens if `a` is null when you call `a.equals(b)`?
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
-For a literal and a new String with the same text, identity comparison is false, equals is true and compareTo returns zero. Identity checks one object, equality checks text and compareTo reports relative ordering.
+Both literals and constant String expressions are interned, so the two variables identify the same String and `a == b` becomes true. Value equality and the hash comparison still return true. A null receiver causes `NullPointerException` before `equals` can run. Use `Objects.equals(a, b)` when either operand can be null.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+<details className="technical-details">
+<summary>When a boxed number changes the comparison</summary>
+
+Two `Integer` references are compared by identity with `==`, which can appear to work because boxing may reuse instances. Comparing an `Integer` to an `int` can instead unbox the reference and compare numeric values. A null `Integer` then fails during unboxing. For floating-point primitives, `NaN == NaN` is false and `0.0 == -0.0` is true. `Double.equals` defines a different equivalence relation for boxed values.
 
 </details>
+
+[JLS §15.21 equality](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.21) · [Java 17 Object contract](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html) · [Java 17 String API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html)

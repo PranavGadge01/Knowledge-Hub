@@ -269,16 +269,20 @@ This diagram represents logical object state, not the exact physical JVM object 
 
 </Callout>
 
+### What can a superclass constructor observe?
 
-### Understand the why and how
+At allocation, every instance field has its default value. The superclass constructor works on the subclass instance while it is still under construction. For a Java 17 constructor that calls `this(...)`, the delegated constructor eventually calls `super(...)`. Upon return from the superclass, this class's field initializers and instance blocks run once, in source order. Then the constructor body runs, followed by any remaining statements in constructors that delegated to it.
 
-Object initialization proceeds in a defined sequence. A constructor must arrange for the superclass construction chain to run. Instance field initializers and instance initializer blocks for each class execute in declaration order before that class's remaining constructor body.
+<ReasoningCheck>
 
-In a subclass Student extending Person, trace superclass initialization before Student's own field initialization and constructor body. A `this(...)` call delegates to another constructor in the same class and eventually reaches a superclass call. Explain why the same object's fields are initialized in that chain.
+In the example, suppose `Parent()` calls an overridable method `describe()` and `Child.describe()` reads the child field that will be set to `20`. What would the override read while the parent constructor is running?
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
-Constructor calls in the chain operate on one object. The superclass initialization actions establish inherited state first. The subclass then runs its instance initializers and remaining constructor body. A delegated `this(...)` constructor does not allocate a second receiver.
+It would read `0`. Ordinary virtual dispatch selects `Child.describe()` even during construction, but the child initializer has yet to run. This is why a base constructor should avoid calling overrideable behavior that depends on subclass state. The instance already has type `Child` throughout the chain.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[JLS §12.4 class initialization](https://docs.oracle.com/javase/specs/jls/se17/html/jls-12.html#jls-12.4) · [JLS §12.5 initialization and dispatch](https://docs.oracle.com/javase/specs/jls/se17/html/jls-12.html#jls-12.5)

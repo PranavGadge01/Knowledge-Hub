@@ -1,0 +1,66 @@
+### 21.1 Patient and insurance ownership
+
+The inverse side names the exact association property on the owner.
+
+**Check** What is the correct mappedBy value here?
+
+<details>
+<summary>Show answer</summary>
+
+insurance
+
+</details>
+
+### 21.2 Reassign an appointment
+
+Many appointments point to a single doctor through their foreign key.
+
+**Check** Where is the doctor key stored?
+
+<details>
+<summary>Show answer</summary>
+
+In the appointment row
+
+</details>
+
+### 21.3 Two keys, one join-table writer
+
+JPA synchronizes the join table from the owning collection.
+
+**Check** What determines writes to this join table?
+
+<details>
+<summary>Show answer</summary>
+
+Department.doctors
+
+</details>
+
+### 21.4 When the link has its own data
+
+A line records a price at the time of an individual purchase.
+
+**Check** What should hold the purchase price?
+
+<details>
+<summary>Show answer</summary>
+
+OrderLine
+
+</details>
+
+### 21.5 Predict N+1 and shape the fetch
+
+Each uninitialized collection can trigger a separate select.
+
+**Check** What is the unbatched cost of one root query plus N lazy loads?
+
+<details>
+<summary>Show answer</summary>
+
+1 + N
+
+</details>
+
+[Review the official reference](https://docs.hibernate.org/orm/6.6/userguide/html_single/Hibernate_User_Guide.html).

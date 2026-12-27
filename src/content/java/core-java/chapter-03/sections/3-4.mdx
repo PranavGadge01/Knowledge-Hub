@@ -1,6 +1,6 @@
 ### Why do we need constructors?
 
-In the previous example, creating a student required three separate statements.
+Without a constructor that requires an ID and a name, the caller can create an instance first and set its fields in separate statements.
 
 ~~~java
 Student s1 = new Student();
@@ -246,16 +246,50 @@ This is a valid method declaration, but it is not a constructor because it has t
 
 Creating a Student object does not automatically invoke this method.
 
+### Make successful construction establish a valid object
 
-### Understand the why and how
+The two constructors below give callers different ways to create a student. The one-argument overload supplies a default name. The two-argument overload owns validation and writes the required fields, so both paths establish the same rules. A class that declares even one constructor receives no compiler-provided default constructor. Declare an explicit zero-argument overload if the class actually supports a valid no-argument path.
 
-A constructor establishes the initial state of an instance. The new expression allocates and initializes the object and invokes the selected constructor; the constructor body supplies initialization behavior. It has no return type and is selected through overload resolution.
+~~~java filename=ConstructorTrace.java lines=8,12-14,18-19 verify
+public class ConstructorTrace {
+    static class Student {
+        final int id;
+        final String name;
 
-For `new Student("Neha")`, the argument initializes the constructor parameter and the body can assign it to the object's name field. Explain why the object is already being constructed when the assignment runs and why the new expression yields a reference.
+        Student(int id) {
+            this(id, "Unassigned");
+        }
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+        Student(int id, String name) {
+            if (id <= 0) throw new IllegalArgumentException("positive id required");
+            this.id = id;
+            this.name = name;
+        }
+    }
 
-The object is allocated before the constructor finishes. Its initialization includes superclass construction and instance initialization. The constructor parameter supplies values to the body, and the new expression produces a reference after successful initialization.
+    public static void main(String[] args) {
+        Student s = new Student(101);
+        System.out.println(s.id + " / " + s.name);
+    }
+}
+~~~
 
-</details>
+~~~text
+101 / Unassigned
+~~~
+
+For `new Student(101)`, overload resolution selects `Student(int)`. The new instance starts with `id = 0` and `name = null`. `this(101, "Unassigned")` delegates on the same receiver to `Student(int, String)`. The second constructor starts with an implicit `super()` call to `Object`, then validates and assigns fields on that same instance. When the delegated constructor and the first overload both return, the reference is stored in `s`. The field reads in `println` therefore see `101` and `"Unassigned"`. [Follow an example with superclass and subclass initializers](#section-3-6).
+
+<ReasoningCheck>
+
+Would `Student s = new Student(0)` leave a student with ID zero in `s`? Would changing it to `new Student()` reach the two-argument constructor?
+
+<ReasoningAnswer>
+
+The first expression throws before storing a reference in `s`. The second fails at compilation because neither overload accepts zero arguments. A constructor can establish an invariant on every successful path only if it validates all required input or delegates to a constructor that does.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[JLS §8.8 constructors](https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html#jls-8.8) · [JLS §12.5 instance initialization](https://docs.oracle.com/javase/specs/jls/se17/html/jls-12.html#jls-12.5)

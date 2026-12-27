@@ -70,7 +70,7 @@ If there is no matching handler, or the handler itself fails, the exception prop
 
 ### The execution path for a zero divisor
 
-<Flow steps={['Enter try', 'Evaluate 10 / 0', 'ArithmeticException', 'Skip remaining try statements', 'Run the matching catch', 'Continue after catch']} />
+<Flow steps={['Enter try', 'Evaluate 10 / 0', 'ArithmeticException', 'Skip remaining try statements', 'Run the matching catch', 'Continue after catch']} samples={["try entered","10 / 0","ArithmeticException","next statement skipped","catch (ArithmeticException e)","after try/catch"]} states={["Execution begins inside the protected block.","Integer division checks its divisor.","No quotient is produced. Control transfers to handler lookup.","Normal control flow inside the block ends at the failing expression.","The compatible handler receives the thrown object.","A normally completed handler lets execution resume here."]} experiment="division" />
 
 Before execution begins, the console is empty. Use the try-catch laboratory later in this section to step through that path and compare it with a nonzero divisor.
 
@@ -115,16 +115,16 @@ This connects exception handling directly with Chapter 4's stack frames, operand
 
 <JavaNextLab chapter={6} id="try-catch-execution" />
 
-
-### Understand the why and how
-
 A try block marks code whose abrupt completion may be handled. If an exception is thrown, the JVM searches for a compatible catch clause covering the failing execution point. When one matches, its parameter receives a reference to the exception object and the handler runs.
+
+<ReasoningCheck>
 
 If a try block parses a number and then prints it, malformed input skips the print and transfers to a matching NumberFormatException handler. Explain why execution does not resume at the failing parse.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 The parse expression fails before it produces a value, so the following print statement is skipped. The compatible catch receives the exception reference. When the handler completes normally, execution continues after the try-catch statement.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

@@ -1,3 +1,4 @@
+import type { Probe } from '../../../content/experiments/uml-scenarios'
 import { useId, useState } from 'react'
 import './late-simulations.css'
 
@@ -13,6 +14,7 @@ export type GraphEdge = {
   to: string
   style?: 'reference' | 'aggregation' | 'composition' | 'realization' | 'generalization' | 'association' | 'dependency' | 'invalid'
   inactive?: boolean
+  markDepth?: number
   label?: string
 }
 
@@ -21,7 +23,20 @@ const relation = {
   generalization: 'extends', association: 'is associated with', dependency: 'depends on', invalid: 'cannot link to',
 }
 
-export function ObjectGraph({ description, rows, edges, columnGap = 16, caption }: {
+const meaning = {
+  reference: 'The variable holds a reference to this target. Assigning the variable elsewhere leaves the target itself unchanged.',
+  aggregation: 'The group can lose this member without destroying the member. The hollow diamond marks the group.',
+  composition: 'The filled diamond marks the owner. In this model the part belongs to that one whole.',
+  realization: 'The class supplies the interface contract. A call through that interface can reach this implementation.',
+  generalization: 'The triangle points to the more general type. A subtype can be used through this supertype.',
+  association: 'One object knows about another. This link alone makes no promise about ownership.',
+  dependency: 'The source uses the target for some operation. It need not keep it in a field.',
+  invalid: 'This connection violates the type rules. It cannot be used as a valid inheritance or reference path.',
+}
+
+export function ObjectGraph({ description, rows, edges, columnGap = 16, caption,probes,markKey }: {
+  markKey?:string
+  probes?:Probe[]
   description: string
   rows: readonly (readonly (GraphNode | null)[])[]
   edges: readonly GraphEdge[]
@@ -32,6 +47,9 @@ export function ObjectGraph({ description, rows, edges, columnGap = 16, caption 
   const [selected, select] = useState('')
   const edgeKey = (e: GraphEdge) => [e.from,e.to,e.style,e.label].join('/')
   const active = edges.find(e=>edgeKey(e)===selected)
+  const [probe,tryProbe]=useState(-1)
+  const scenario=probes?.[probe]
+  const route=scenario?.[1]
   const width = 350
   const padding = 8
   const rowGap = 30
@@ -66,7 +84,7 @@ export function ObjectGraph({ description, rows, edges, columnGap = 16, caption 
           <path d="M1 6 8 1 15 6 8 11 Z" className="java-oop-marker filled" />
         </marker>
       </defs>
-      {edges.map(({ from, to, style = 'reference', inactive, label }) => {
+      {edges.map(({ from, to, style = 'reference', inactive, label, markDepth }) => {
         const start = position.get(from)
         const end = position.get(to)
         if (!start || !end) return null
@@ -81,15 +99,17 @@ export function ObjectGraph({ description, rows, edges, columnGap = 16, caption 
         const endMarker = style === 'reference' || style === 'dependency' ? 'arrow' : style === 'realization' || style === 'generalization' ? 'triangle' : undefined
         const middle = diamond ? y1 + (down ? 16 : -16) : (y1 + y2) / 2
         const path = sideways ? `M${x1} ${y1} H${x2}` : `M${x1} ${y1} V${middle} H${x2} V${y2}`
-        return <g key={`${from}-${to}-${style}`} opacity={active && (active.from!==from || active.to!==to) ? .2 : 1}>
-          <path d={path} className={`java-oop-line ${style} ${inactive ? 'inactive' : ''}`}
+        return <g key={`${from}-${to}-${style}`} opacity={route?route.includes(from)&&route.includes(to)?1:.18:active && (active.from!==from || active.to!==to) ? .2 : 1}>
+          <path d={path} data-follow={active?.from===from && active.to===to} className={`java-oop-line ${style} ${inactive ? 'inactive' : ''}`}
             markerStart={diamond ? `url(#${id}-${diamond})` : undefined}
             markerEnd={endMarker ? `url(#${id}-${endMarker})` : undefined} />
+          {markDepth!==undefined && <path key={markKey} className="graph-pulse gc-mark" d={path} pathLength={1} style={{animationDelay:markDepth*430+'ms'}}/>}
+          {!inactive && active?.from===from && active.to===to && <path className="graph-pulse" d={path} pathLength={1}/>}
           {label && <text className="java-oop-edge-label" x={sideways ? (x1 + x2) / 2 : x2 + 6}
             y={sideways ? y1 - 5 : down ? y2 - 3 : y2 + 11} textAnchor={sideways ? 'middle' : 'start'}>{label}</text>}
         </g>
       })}
-      {nodes.map(node => <g key={node.id} opacity={active && node.id!==active.from && node.id!==active.to ? .35 : 1} className={`java-oop-node ${node.kind || 'object'}`}>
+      {nodes.map(node => <g key={node.id} data-probe={route?.includes(node.id)} style={{animationDelay:route?Math.max(0,route.indexOf(node.id))*280+'ms':undefined}} data-arrival={active?.to===node.id} opacity={route?route.includes(node.id)?1:.38:active && node.id!==active.from && node.id!==active.to ? .35 : 1} className={`java-oop-node ${node.kind || 'object'}`}>
         <rect x={node.x} y={node.y} width={node.width} height={node.height} rx="7" />
         <text x={node.x + node.width / 2} y={node.y + (node.details?.length ? 23 : 24)} textAnchor="middle">
           <tspan className="java-oop-node-title">{node.title}</tspan>
@@ -97,19 +117,28 @@ export function ObjectGraph({ description, rows, edges, columnGap = 16, caption 
         </text>
       </g>)}
     </svg>
-    {edges.length>1 && <details className="graph-paths" onToggle={e=>{if(!e.currentTarget.open) select('')}}>
+    {edges.length>0 && <details className="graph-paths" onToggle={e=>{if(!e.currentTarget.open) select('')}}>
       <summary>Trace a connection</summary>
       {edges.map(edge=>{
         const key = edgeKey(edge)
         const start = position.get(edge.from)
         const end = position.get(edge.to)
         if (!start || !end) return null
-        return <button type="button" key={key} aria-pressed={selected===key} onClick={()=>select(key===selected?'':key)}>
+        return <button type="button" key={key} aria-pressed={selected===key} onClick={()=>{tryProbe(-1);select(key===selected?'':key)}}>
           <b>{start.title}</b> {relation[edge.style??'reference']} <b>{end.title}</b>
           {edge.inactive?' (inactive)':''}
         </button>
       })}
+    <div aria-live="polite">{active && <div className="inspect-result" key={selected}><strong>{position.get(active.from)?.title} {relation[active.style??'reference']} {position.get(active.to)?.title}</strong>
+      {active.label && <span>{active.label}</span>}
+      <span>{active.inactive?'This link is inactive. It cannot carry a live reference in the current state.':meaning[active.style??'reference']}</span></div>}</div>
     </details>}
+    {probes && <div className="uml-probes">
+      <div className="ex-options" role="group" aria-label="Test this relationship">
+        {probes.map(([name],i)=><button type="button" key={name} aria-pressed={probe===i} onClick={()=>{select('');tryProbe(probe===i?-1:i)}}>{name}</button>)}
+      </div>
+      <div aria-live="polite">{scenario&&<div key={probe} className="inspect-result">{scenario[2]}</div>}</div>
+    </div>}
     {caption && <figcaption>{caption}</figcaption>}
   </figure>
 }

@@ -80,16 +80,16 @@ Large offsets still make the database skip earlier results and concurrent insert
 
 JDBC is explicit and gives us direct control over SQL, parameters, results and transaction boundaries. It also means we write row mapping, repetitive CRUD statements and relationship queries ourselves. Later, Hibernate can reduce some object-to-row mapping work, but it still uses JDBC underneath and does not remove the need to understand SQL, indexes, transactions, connection limits or query behavior.
 
-
-### Understand the why and how
-
 Batching groups repeated commands to reduce per-command overhead. A connection pool manages a reusable set of connections so requests need not always establish physical connections. A DAO organizes database access behind application operations.
+
+<ReasoningCheck>
 
 In a student DAO, borrow a connection, bind values, execute SQL and return resources according to the pool contract. Explain why closing a pooled logical connection usually returns it to the pool and why the DAO should respect transaction ownership.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 The pool owns usable physical connection resources, and callers borrow logical access according to its rules. Closing the pooled connection handle typically returns it for reuse. The DAO must use the correct transaction scope and avoid prematurely ending a transaction it does not own.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

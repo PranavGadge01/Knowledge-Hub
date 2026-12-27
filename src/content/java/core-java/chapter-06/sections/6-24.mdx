@@ -90,23 +90,11 @@ Read a trusted serialized Java object ObjectInputStream with appropriate safegua
 
 Loading an entire file into memory is convenient, but it is not a universal solution.
 
-Interactive file memory estimator
+A 100 MiB file contains 12,800 chunks of 8 KiB each. One reusable 8 KiB buffer needs 12,800 times less payload space than the whole 100 MiB byte array. Compare buffers of 4, 8 and 64 KiB.
 
-File size 100 MiB
+<JavaNextLab chapter={6} id="file-memory-estimator" />
 
-100
-
-Streaming buffer size
-
-4 KiB 8 KiB 64 KiB
-
-Whole-file byte array payload 100 MiB Reusable streaming buffer payload 8 KiB
-
-Ideal full-buffer chunks 12,800
-
-Payload allocation ratio 12,800×
-
-Compares only the principal array payload. It excludes object overhead, decoded Strings, operating-system caches and other buffers. The small streaming bar has a minimum visible width. Actual read counts can be higher.
+Compares only the principal array payload. It excludes object overhead, decoded Strings, operating-system caches and other buffers. Actual read counts can be higher.
 
 This is the same underlying principle used when processing large document uploads without keeping the entire uploaded file in application memory.
 
@@ -235,20 +223,16 @@ FileChannel.force() can request synchronization of relevant file updates, but co
 
 We will use temporary-file publication in the practical project, without claiming guaranteed crash-safe atomic replacement.
 
-## Interactive experiment
-
-<JavaNextLab chapter={6} id="file-memory-estimator" />
-
-
-### Understand the why and how
-
 File operations cross an application boundary into external storage. Validate requested locations and choose a clear owner for each opened resource. A path supplied by a user can reference unexpected locations if the application treats it as trusted.
+
+<ReasoningCheck>
 
 For an upload, resolve the permitted destination under an intended directory and verify applicable containment and filesystem rules. Close streams on every outcome. Explain why filename validation, access control and resource cleanup solve separate problems.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 Filename and path checks restrict where the operation is intended to act. Access control determines which caller is permitted. Resource cleanup releases opened handles. Filesystem link and race behavior can require additional protection beyond a string-based pathname check.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

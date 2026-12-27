@@ -1,0 +1,48 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Who proves identity and who authorizes an API call?"} view="timeline" runs={[
+  {
+    "input": "Sign in",
+    "path": [
+      "Browser|redirect",
+      "Keycloak|authenticate",
+      "Client|code exchange",
+      "Identity|ID token"
+    ],
+    "explanation": "The client verifies the OpenID Connect identity response."
+  },
+  {
+    "input": "Call API",
+    "path": [
+      "Client|access token",
+      "Course API|validate",
+      "Rule|courses.read"
+    ],
+    "explanation": "API permissions come from the accepted access token."
+  }
+]} />
+
+OAuth 2.0 delegates access to resources. OpenID Connect adds an identity layer with the `openid` scope. Keycloak can act as the provider. A realm groups accounts, clients and policy. Register the application with exact redirect URIs and identify the course API as the intended resource.
+
+```ini
+client_id=course-portal
+response_type=code
+scope=openid profile courses.read
+redirect_uri=https://learn.example/login/oauth2/code/academy
+```
+
+These are selected authorization request fields. Use a maintained OIDC client for authorization code with PKCE, state, nonce and callback verification. Keep client secrets on a confidential server. Configure audience and map claims to authorities explicitly. The local Basic project needs no Keycloak instance.
+
+*Handbook extension based on the syllabus.*
+
+<ReasoningCheck>
+
+Why might a valid sign-in still lead to a forbidden course request?
+
+<ReasoningAnswer>
+
+The user may be authenticated without the required scope or mapped authority. Check the resource policy and issued permissions.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

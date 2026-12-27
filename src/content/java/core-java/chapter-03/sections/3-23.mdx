@@ -472,7 +472,7 @@ public class SchoolApp {
 
 ### From construction to report
 
-<Flow steps={["SchoolApp creates Student", "Person validates name", "Student validates roll number", "Result clones and validates marks", "Classroom stores the Student reference", "Result passes a copy of marks to the policy"]} />
+<Flow steps={["SchoolApp creates Student", "Person validates name", "Student validates roll number", "Result clones and validates marks", "Classroom stores the Student reference", "Result passes a copy of marks to the policy"]} samples={["new Student(…)","Person · name","Student · roll","marks → private copy","Classroom → Student","copy → grade(…)"]} states={["Construction starts before the caller can store the result.","A bad name can stop the chain in the base constructor.","A valid name alone cannot guarantee a valid roll number.","Later writes to the caller’s array cannot change the stored marks.","Adding an existing student stores a reference to the same object.","The policy receives its own array, protecting Result from accidental edits."]} experiment="classroom" />
 
 ### Where have we used every OOP concept?
 
@@ -597,16 +597,16 @@ This is a small-scale example of the architecture that we will implement using S
 
 The project uses hardcoded sample data to focus on OOP. It does not yet include interactive input, unique-roll-number enforcement, database persistence, multiple classrooms, authentication or a graphical interface. These are suitable extensions for subsequent chapters.
 
-
-### Understand the why and how
-
 Follow one operation through the OOP project, such as enrolling a student or producing a grade. Identify the object receiving the call, its fields, the collaborator reference it uses, and the type that declares each called operation.
+
+<ReasoningCheck>
 
 Draw how the objects relate before and after the operation. Then replace one implementation while preserving its contract and predict whether the calling code must change.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 Identify the receiver for each call and the state it owns. Follow a collaborator reference to the next receiving object. Replacing a collaborator behind the same interface can change its implementation without forcing changes to calls that rely on the contract.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

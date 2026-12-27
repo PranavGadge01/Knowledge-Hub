@@ -1,0 +1,236 @@
+{
+  "chapter": 23,
+  "project": "course-api",
+  "topics": [
+    {
+      "number": "23.1",
+      "name": "Inside DispatcherServlet",
+      "source": [
+        {
+          "file": "13.pdf",
+          "pages": [
+            1,
+            4
+          ]
+        },
+        {
+          "file": "13.pdf",
+          "pages": [
+            9,
+            9
+          ]
+        },
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            2,
+            2
+          ]
+        }
+      ],
+      "concept": "Which request reaches the handler?",
+      "visual": "timeline",
+      "branches": [
+        "GET /courses/1",
+        "PATCH /courses/1",
+        "GET /courses/abc"
+      ],
+      "evidence": "The mapping selects a handler. The adapter invokes it.",
+      "code": "java"
+    },
+    {
+      "number": "23.2",
+      "name": "Render a view or return data",
+      "source": [
+        {
+          "file": "13.pdf",
+          "pages": [
+            2,
+            5
+          ]
+        }
+      ],
+      "concept": "What will a browser receive for the string index?",
+      "visual": "timeline",
+      "branches": [
+        "Controller",
+        "RestController"
+      ],
+      "evidence": "The view resolver locates a template using the logical name.",
+      "code": "java"
+    },
+    {
+      "number": "23.3",
+      "name": "Read a path, query and body",
+      "source": [
+        {
+          "file": "13.pdf",
+          "pages": [
+            6,
+            7
+          ]
+        }
+      ],
+      "concept": "Which part of the request carries this value?",
+      "visual": "compare",
+      "branches": [
+        "Student path",
+        "Course list",
+        "Signup"
+      ],
+      "evidence": "Query parameters belong to the URL and can be bound with RequestParam.",
+      "code": "java"
+    },
+    {
+      "number": "23.4",
+      "name": "Bind JSON to a request DTO",
+      "source": [
+        {
+          "file": "13.pdf",
+          "pages": [
+            5,
+            8
+          ]
+        }
+      ],
+      "concept": "Will the signup handler receive a name?",
+      "visual": "route",
+      "branches": [
+        "Matching key",
+        "Different key",
+        "Malformed JSON"
+      ],
+      "evidence": "A message converter uses Jackson to deserialize the request before invocation.",
+      "code": "java"
+    },
+    {
+      "number": "23.5",
+      "name": "Design the HTTP response",
+      "source": [
+        {
+          "file": "11.pdf",
+          "pages": [
+            6,
+            6
+          ]
+        },
+        {
+          "file": "13.pdf",
+          "pages": [
+            8,
+            9
+          ]
+        }
+      ],
+      "concept": "Which response lets the client find the resource?",
+      "visual": "route",
+      "branches": [
+        "Create",
+        "Read missing",
+        "Delete"
+      ],
+      "evidence": "The Location header gives the new resource URL.",
+      "code": "java"
+    }
+  ],
+  "pages": [
+    {
+      "file": "11.pdf",
+      "page": 6,
+      "detail": "Course fields and constructors, POST body and Course Added response.",
+      "topics": [
+        "23.5"
+      ]
+    },
+    {
+      "file": "13.pdf",
+      "page": 1,
+      "detail": "Paging, sorting, auditing, soft deletion, callbacks and client/server sketch.",
+      "topics": [
+        "23.1"
+      ]
+    },
+    {
+      "file": "13.pdf",
+      "page": 2,
+      "detail": "Servlet dispatch, controller/model/view separation and responsibilities.",
+      "topics": [
+        "23.1",
+        "23.2"
+      ]
+    },
+    {
+      "file": "13.pdf",
+      "page": 3,
+      "detail": "Controller package and route mapping.",
+      "topics": [
+        "23.1",
+        "23.2"
+      ]
+    },
+    {
+      "file": "13.pdf",
+      "page": 4,
+      "detail": "Shared path, subroutes, Thymeleaf vs React.",
+      "topics": [
+        "23.1",
+        "23.2"
+      ]
+    },
+    {
+      "file": "13.pdf",
+      "page": 5,
+      "detail": "Template, rendered home page, controller returning a list.",
+      "topics": [
+        "23.2",
+        "23.4"
+      ]
+    },
+    {
+      "file": "13.pdf",
+      "page": 6,
+      "detail": "JSON conversion, student paths, query options and greetings.",
+      "topics": [
+        "23.3",
+        "23.4"
+      ]
+    },
+    {
+      "file": "13.pdf",
+      "page": 7,
+      "detail": "Request components and signup fields through DispatcherServlet.",
+      "topics": [
+        "23.3",
+        "23.4"
+      ]
+    },
+    {
+      "file": "13.pdf",
+      "page": 8,
+      "detail": "Jackson binding, naming mismatch and verb mapping.",
+      "topics": [
+        "23.4",
+        "23.5"
+      ]
+    },
+    {
+      "file": "13.pdf",
+      "page": 9,
+      "detail": "Shortcuts for request method and path.",
+      "topics": [
+        "23.1",
+        "23.5"
+      ]
+    },
+    {
+      "file": "cwd syllabus(1).pdf",
+      "page": 2,
+      "detail": "XML and AOP, data access, MVC and validation.",
+      "topics": [
+        "23.1"
+      ]
+    }
+  ],
+  "corrections": "Query values are part of the URL. A request body is visible at the endpoints. Modern Jackson supports records. A REST response needs no HTML view. The signup response excludes credentials.",
+  "report": "Course API targets Java 17 with Spring Boot 3.5.12. Microsoft JDK 21.0.10 and Maven 3.9.16 ran `mvn -B -ntp clean verify`. Nine tests passed including seven MockMvc and persistence cases, one isolated service test and one random-port HTTP test. A separate run of the packaged JAR on loopback returned 401 for anonymous GET, 403 for missing CSRF, 201 then 409 on the repeated insert, 200 for paging and the edit, 204 for delete and 404 on the final read. Desktop and phone tests traversed both reading and assessment modes and every worked branch."
+}

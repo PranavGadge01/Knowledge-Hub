@@ -167,16 +167,16 @@ On the Java 17 baseline, the default charset can depend on the platform and envi
 
 For strict validation of malformed byte sequences, a CharsetDecoder configured with CodingErrorAction.REPORT can be used. Some simpler reader constructors may replace malformed input instead of rejecting it.
 
-
-### Understand the why and how
-
 Bytes in a file need an encoding to be interpreted as text. A Reader produces characters, while an InputStream supplies bytes. An InputStreamReader performs decoding from bytes to characters with a charset.
+
+<ReasoningCheck>
 
 Reading UTF-8 bytes using an incompatible charset can produce different characters or decoding errors. Explain why a text file is still stored as bytes and why the encoding must be agreed when writing and reading it.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 The file stores a sequence of bytes. A charset defines how bytes represent characters and a decoder applies that mapping. If writing and reading choose incompatible encodings, the resulting text can differ from the intended content.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

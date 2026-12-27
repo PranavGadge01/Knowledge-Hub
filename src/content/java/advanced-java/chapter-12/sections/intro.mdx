@@ -4,7 +4,7 @@ The previous chapter let a browser submit data to Java and let Java call a datab
 
 These are ordinary application problems. Request dispatching moves work between resources. Sessions connect requests into a visit. Filters provide common checkpoints. JSP makes HTML readable. MVC gives each file a clear responsibility. We will introduce each idea through the same Student Management System, then join the pieces in a complete Java 17 project.
 
-<Flow steps={['Browser request', 'Filters apply shared checks', 'Controller reads and validates input', 'Service and store complete the operation', 'JSP renders request attributes', 'HTTP response returns to the browser']} />
+<Flow steps={['Browser request', 'Filters apply shared checks', 'Controller reads and validates input', 'Service and store complete the operation', 'JSP renders request attributes', 'HTTP response returns to the browser']} samples={["GET /students","filter → chain","controller → listStudents()","students = [Amit, Neha]","JSP → HTML","200 · HTML"]} states={["A single request starts at the browser.","This request passes validation. A filter can also stop the chain.","The controller selects an application operation.","The returned collection becomes a request attribute before forwarding.","The view iterates over that attribute and produces markup.","The browser receives the rendered page, without seeing the server-side JSP source."]} experiment="mvc-list" />
 
 Session state can connect separate requests in this path. A redirect asks the browser to start another request; a forward keeps the current request inside the application.
 

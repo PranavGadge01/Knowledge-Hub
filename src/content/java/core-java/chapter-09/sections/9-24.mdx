@@ -148,16 +148,16 @@ Virtual threads are daemon threads, so application lifecycle and task completion
 
 For our upcoming Spring chapters, Java 17 remains the main baseline. Virtual threads are an additional execution option when an application uses a compatible Java 21-or- later environment and supporting framework configuration.
 
-
-### Understand the why and how
-
 Virtual threads are Java-managed threads designed to support many concurrent tasks, especially those that frequently block. The runtime can schedule many virtual threads using a smaller number of carrier platform threads, subject to implementation and operation constraints.
+
+<ReasoningCheck>
 
 A virtual thread waiting on a supported blocking I/O operation can allow its carrier to run other work. It does not create extra CPU cores. Explain why virtual threads help scale waiting tasks and why shared-state safety remains important.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 The runtime can schedule many virtual threads onto fewer carrier threads because supported blocking tasks can suspend without tying up a carrier for their full wait. CPU-intensive work is still limited by processing resources, and shared mutable data needs correct coordination.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

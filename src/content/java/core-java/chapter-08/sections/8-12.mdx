@@ -29,12 +29,19 @@ IntStream.rangeClosed(1, 5);
 
 Difference:
 
+<ConceptLab id="range" />
+
+<details className="technical-details original-diagram">
+<summary>Original text diagram</summary>
+
 ```java
 
  range(1, 5)       → 1, 2, 3, 4
  rangeClosed(1, 5) → 1, 2, 3, 4, 5
 
 ```
+
+</details>
 
 #### 8.12.2 Converting between object and primitive streams
 
@@ -124,16 +131,16 @@ The result wraps according to Java int arithmetic.
 
 Use an appropriate wider type or checked arithmetic when overflow must be detected.
 
-
-### Understand the why and how
-
 Primitive streams such as IntStream move primitive values through numeric operations and can reduce the need for wrapper objects. Their APIs provide specialized numeric methods.
+
+<ReasoningCheck>
 
 Mapping student records to int marks with mapToInt lets sum combine ints directly. A stream of Integer objects instead has reference values and may require unboxing. Explain why the result can be the same and how the representation differs.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 IntStream represents numeric elements through primitive-specialized operations. It can sum without requiring an Integer reference for every stream value. `Stream<Integer>` has reference elements that may need unboxing when participating in arithmetic.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

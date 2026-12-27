@@ -82,7 +82,7 @@ Java intrinsic monitors are reentrant.
 
 This means that a thread already owning a monitor can acquire it again.
 
-<Flow steps={['outer() acquires the object monitor', 'outer() calls inner()', 'The owning thread reacquires the same monitor without blocking itself', 'inner() returns; outer() continues', 'Other threads can acquire the monitor after the applicable acquisitions are released']} />
+<Flow steps={['outer() acquires the object monitor', 'outer() calls inner()', 'The owning thread reacquires the same monitor without blocking itself', 'inner() returns; outer() continues', 'Other threads can acquire the monitor after the applicable acquisitions are released']} samples={["outer · holds = 1","outer → inner","inner · holds = 2","outer · holds = 1","outer returns · holds = 0"]} states={["One thread enters synchronized code on this object.","The same thread calls another synchronized method on this instance.","Reentrancy lets the owner enter again.","Returning from inner releases one hold. Other threads must still wait.","A competing thread can now acquire this monitor."]} experiment="reentrant" />
 
 #### 9.7.6 Bytecode and internal implementation
 
@@ -96,16 +96,16 @@ The precise implementation of fast locking, contention handling and monitor infl
 
 Do not treat older explanations of biased locking as a universal description of modern JVMs. Biased locking was disabled by default beginning in JDK 15.
 
-
-### Understand the why and how
-
 Every Java object has an associated intrinsic monitor that synchronized code can acquire. Only one thread can hold the relevant lock at a time, except reentrant acquisition by the owning thread. Lock release and later acquisition of the same monitor also establish visibility rules.
+
+<ReasoningCheck>
 
 Put a shared count increment under synchronization on one common lock. Explain why synchronizing on two separate objects would allow both threads into their own critical sections concurrently.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 A monitor protects code only among threads coordinating on that same monitor. Locking different objects creates independent exclusion boundaries. Use one consistent lock for the shared invariant so conflicting increments cannot overlap in the protected region.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

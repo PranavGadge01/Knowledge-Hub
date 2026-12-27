@@ -1,0 +1,46 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"What does the persistence context know after a bulk edit?"} view="timeline" runs={[
+  {
+    "input": "Keep context",
+    "path": [
+      "Managed|duration 30",
+      "Bulk SQL|duration 45",
+      "Read object|still 30"
+    ],
+    "explanation": "Bulk operations bypass individual managed objects.",
+    "failed": true
+  },
+  {
+    "input": "Flush and clear",
+    "path": [
+      "Flush|pending changes",
+      "Update|1 row",
+      "Clear|detached",
+      "Reload|45"
+    ],
+    "explanation": "A fresh query sees the new value."
+  }
+]} />
+
+A declared update query needs `@Modifying` and a write transaction. Calling it inside a transactional service also lets the service check how many rows matched. Bulk JPQL operates directly on rows and can bypass callbacks and normal version checks.
+
+```java
+@Modifying(flushAutomatically = true, clearAutomatically = true)
+@Query("update Course c set c.duration = :hours where c.id = :id")
+int resize(@Param("id") long id, @Param("hours") int hours);
+```
+
+Flushing first protects pending managed edits before the context is cleared. Clearing detaches every managed object there. Check for zero affected rows and avoid holding references that callers assume are still tracked.
+
+<ReasoningCheck>
+
+Why can a bulk update skip an audit timestamp?
+
+<ReasoningAnswer>
+
+Entity listeners run on entity lifecycle events. A bulk statement bypasses that path. Include the timestamp explicitly or use a database mechanism.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

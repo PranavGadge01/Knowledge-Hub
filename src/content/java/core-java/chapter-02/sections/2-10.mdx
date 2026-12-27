@@ -27,7 +27,7 @@ An array is an object containing a fixed number of indexed components of the sam
 Every Java array has a length established when the array is created.
 
 <figure className="diagram">
-  <Flow steps={["Index 0 · 85", "Index 1 · 90", "Index 2 · 75", "Index 3 · 80", "Index 4 · 95"]} />
+  <Flow steps={["Index 0 · 85", "Index 1 · 90", "Index 2 · 75", "Index 3 · 80", "Index 4 · 95"]} samples={["marks[0] = 85","marks[1] = 90","marks[2] = 75","marks[3] = 80","marks[4] = 95"]} states={["The first element has offset zero.","Moving one position finds the second mark.","The middle slot is the third element.","Incrementing the index changes which cell you read.","Length is five. Reading index five would throw ArrayIndexOutOfBoundsException."]} experiment="marks" />
   <figcaption>The five slots in marks are indexed from 0 to 4. The length is 5.</figcaption>
 </figure>
 
@@ -118,7 +118,7 @@ int[] numbers = new int[4];
 ```
 
 <figure className="diagram">
-  <Flow steps={["main() frame · numbers stores reference A", "Heap · reference A points to one int[] object of length 4", "Contents · [0, 0, 0, 0]"]} />
+  <Flow steps={["main() frame · numbers stores reference A", "Heap · reference A points to one int[] object of length 4", "Contents · [0, 0, 0, 0]"]} samples={["numbers → A","A · int[4]","0 · 0 · 0 · 0"]} states={["The local holds a reference, so copying the local will copy that reference.","Length is recorded on the array. Each index names a separate int slot.","Java supplies zero for each new int element before any explicit writes."]} experiment="allocate" />
   <figcaption>Logical reference and array object. Physical object headers and memory layout depend on the JVM.</figcaption>
 </figure>
 
@@ -458,8 +458,8 @@ Both variables refer to the same array object.
 
 <figure className="diagram">
   <div className="diagram-grid">
-    <div><strong>Reference assignment</strong><Flow steps={["a and b", "Same array object", "[99, 20, 30]"]} /></div>
-    <div><strong>Independent primitive arrays</strong><Flow steps={["a → [10, 20, 30]", "b → [99, 20, 30]", "Two array objects"]} /></div>
+    <div><strong>Reference assignment</strong><Flow steps={["a and b", "Same array object", "[99, 20, 30]"]} samples={["b = a","a → A ← b","a[0] == 99"]} states={["The assignment copies the reference to array A.","Both expressions select the very same first slot.","A write through b changes what a reads."]} experiment="alias" /></div>
+    <div><strong>Independent primitive arrays</strong><Flow steps={["a → [10, 20, 30]", "b → [99, 20, 30]", "Two array objects"]} samples={["a → A","b → B","a != b"]} states={["The original first slot remains 10.","A copy gives b independent storage. Only B receives the write.","The arrays have distinct identities even if all their values later match."]} experiment="clone" /></div>
   </div>
   <figcaption>Assignment copies a reference. Copying the array creates a separate object.</figcaption>
 </figure>
@@ -514,16 +514,16 @@ Arrays have a fixed length. ArrayList provides a resizable list abstraction with
 
 We will explore its internal working in [Chapter 7](/library/java/roadmap#chapter-7).
 
-
-### Understand the why and how
-
 An array is an object containing indexed elements of a fixed length. `int[] a = new int[3];` allocates storage for three int elements initialized to zero and returns a reference. Reading `a[1]` accesses the second element; the JVM checks the index before access.
+
+<ReasoningCheck>
 
 `int[] b = a; b[1] = 9;` mutates that same array. Predict the value printed by `System.out.println(a[1]);` and explain why the length remains three.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 The printed element is 9. Assigning b from a creates another reference to the same array object. Updating its second element changes its stored state, whereas the array's length was fixed at allocation.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

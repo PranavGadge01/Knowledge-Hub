@@ -11,11 +11,18 @@ transaction.rollback();
 
 `setName` changes a Java field. `flush` synchronizes pending changes with the database by executing SQL in the current transaction. Rollback can still undo those database changes. The Java object can continue saying “Updated,” because a transaction rollback does not reverse arbitrary changes in the JVM. Discard or reload the affected unit of work.
 
+<ConceptLab id="transaction" />
+
+<details className="technical-details original-diagram">
+<summary>Original text diagram</summary>
+
 ```text
 Java edit → dirty detection → UPDATE inside transaction → COMMIT
                                        │
                                        └→ ROLLBACK: database work undone
 ```
+
+</details>
 
 The diagram separates synchronization from durability. “SQL executed” and “transaction committed” are separate observations. Other transactions’ visibility depends on isolation; do not demonstrate it as an unconditional immediate change for every reader.
 
@@ -40,16 +47,16 @@ A duplicate key or foreign-key violation may appear at flush/commit rather than 
 
 Reference: [Hibernate flushing](https://docs.hibernate.org/orm/7.4/userguide/html_single/Hibernate_User_Guide.html#flushing).
 
-
-### Understand the why and how
-
 Dirty checking detects relevant changes to managed entity state. Hibernate can use snapshots or enhanced tracking mechanisms to identify changes. Flush synchronizes pending persistence changes with the database transaction, while commit completes that transaction under its contract.
+
+<ReasoningCheck>
 
 Retrieve a managed student, modify the name, then flush. The provider can issue an update even without an explicit SQL call from the application. Explain why a successful flush is not the same as a completed database commit.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 Flush can execute the SQL update inside the still-open database transaction. Commit completes the transaction according to the database's guarantees. A rollback after a successful flush can undo the pending database change even if the Java object still holds its edited name.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

@@ -68,7 +68,7 @@ Original linked references, with tracking parameters removed. [Java Language Spe
 
 ## 3. Complete handbook syllabus
 
-<Flow steps={['Core Java', 'Advanced Java', 'Spring Framework and Boot', 'Professional Backend Development', 'Microservices and Distributed Systems', 'Deployment, DevOps and Major Project']} />
+<Flow steps={['Core Java', 'Advanced Java', 'Spring Framework and Boot', 'Professional Backend Development', 'Microservices and Distributed Systems', 'Deployment, DevOps and Major Project']} samples={["Student.java","JDBC and servlets","Spring Boot","Validation and tests","Enrollment service","Release"]} states={["Model a student with fields and methods, then work with collections of students.","Store a student row and expose the result through an HTTP request.","Wire the controller, service and repository through their constructors.","Reject an invalid student ID and test the response.","Decide what the enrollment service must do when the student service is unavailable.","Package the application, deploy it and verify that the running service responds."]} experiment="roadmap" />
 
 The [interactive roadmap](/library/java/roadmap) expands each of the six volumes and 36 chapters. It tracks whether learning materials are available separately from personal chapter completion. A volume project applies each group of concepts.
 
@@ -78,9 +78,9 @@ The [interactive roadmap](/library/java/roadmap) expands each of the six volumes
 
 At compile time, the Java compiler produces a bytecode class file from the source. At runtime the class loader obtains classes from the application and class libraries. In a typical JVM implementation, the interpreter and JIT contribute to execution, and the runtime uses the operating system and hardware.
 
-<Flow steps={['Java source (.java)', 'Java compiler', 'Java bytecode (.class)']} />
+<Flow steps={['Java source (.java)', 'Java compiler', 'Java bytecode (.class)']} samples={["Hello.java","javac Hello.java","Hello.class"]} states={["Write a class with a main method. Source text needs compilation before the JVM executes it.","The compiler checks the source and translates accepted code into class files.","A compatible JVM can load the bytecode for Hello."]} experiment="compiler" />
 
-<Flow steps={['Application class and class libraries', 'Class loader', 'Interpreter and/or JIT compiler', 'Runtime system', 'Operating system', 'Hardware']} />
+<Flow steps={['Application class and class libraries', 'Class loader', 'Interpreter and/or JIT compiler', 'Runtime system', 'Operating system', 'Hardware']} samples={["Hello.class","Load Hello","main()","println","Write to output","CPU and memory"]} states={["The application refers to classes such as System from the standard library.","The JVM locates the class definition and prepares it for execution.","The JVM can interpret bytecode and compile frequently executed methods into machine code.","Runtime services support Java code as it creates objects and calls library methods.","The operating system manages the process and routes its output.","The processor executes machine instructions using data held in memory."]} experiment="execution" />
 
 <Callout kind="clarification" title="Source-file label">
 The preview illustration calls its `.java` input a “java class file.” The `.java` extension identifies source. In this example, the compiler’s bytecode output uses `.class`.
@@ -143,7 +143,7 @@ The Hospital Management example illustrates association cardinalities. The futur
 
 The Spring Security plan traces the simplified REST request path. Access continues to the MVC controller when allowed. A denial can return HTTP 401 or 403, depending on authentication and security configuration.
 
-<Flow steps={['HTTP request', 'Security filter chain', 'Authentication and authorization']} />
+<Flow steps={['HTTP request', 'Security filter chain', 'Authentication and authorization']} samples={["GET /students","Filter chain","Role check"]} states={["A browser requests the list of students.","The matching chain processes the request before the controller can run.","A signed-in reader without the required permission can still be denied access."]} experiment="security" />
 
 | Decision | Following path |
 | --- | --- |
@@ -216,11 +216,11 @@ Replacing the petrol engine with an electric engine would require editing the cl
 
 **Tight coupling.** `Car` controls dependency creation.
 
-<Flow steps={['Car', 'new PetrolEngine()', 'PetrolEngine']} />
+<Flow steps={['Car', 'new PetrolEngine()', 'PetrolEngine']} samples={["Car()","new PetrolEngine()","PetrolEngine"]} states={["Look inside the constructor to see who chooses the engine.","Car constructs one concrete implementation itself.","Changing the implementation requires changing the construction code inside Car."]} experiment="hardwired" />
 
 **Dependency injection.** The container supplies an implementation, such as a `PetrolEngine` or an `ElectricEngine`, and `Car` receives it through its `Engine` constructor parameter.
 
-<Flow steps={['Spring IoC container', 'Selected Engine implementation', 'Car(Engine)']} />
+<Flow steps={['Spring IoC container', 'Selected Engine implementation', 'Car(Engine)']} samples={["ApplicationContext","Engine → ElectricEngine","new Car(engine)"]} states={["Spring reads the configured bean definitions and resolves dependencies.","An unambiguous matching bean can satisfy the Engine parameter.","The container calls the constructor with the chosen dependency. Car only needs the contract."]} experiment="container" />
 
 #### 15.2.3 Technical definition
 
@@ -401,7 +401,7 @@ The planning examples show an illustrated textbook spread for analogies and exer
 
 Each database programming layer addresses recurring work at an earlier level. These tools can be chosen independently where appropriate and can coexist in one system.
 
-<Flow steps={['JDBC', 'Spring JDBC', 'JPA and Hibernate', 'Spring Data JPA']} />
+<Flow steps={['JDBC', 'Spring JDBC', 'JPA and Hibernate', 'Spring Data JPA']} samples={["PreparedStatement","JdbcTemplate","Student entity","findById(101)"]} states={["The caller binds parameters, executes SQL and reads each result row.","A helper manages recurring JDBC tasks while the developer still supplies SQL and row mapping.","A provider such as Hibernate maps Java entities to database rows using JPA contracts.","A repository can supply a standard lookup backed by JPA. These are abstraction choices, not four calls you must make in sequence."]} experiment="data-layer" />
 
 | Layer | What it manages | What the application commonly still supplies |
 | --- | --- | --- |

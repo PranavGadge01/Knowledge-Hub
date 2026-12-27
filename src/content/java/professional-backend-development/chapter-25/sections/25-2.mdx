@@ -1,0 +1,58 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Which dependencies should the test start?"} view="route" runs={[
+  {
+    "input": "Binding bug",
+    "path": [
+      "Scope|WebMvcTest",
+      "Real|MVC and JSON",
+      "Double|service"
+    ],
+    "explanation": "Test a request contract with focused MVC configuration."
+  },
+  {
+    "input": "Mapping bug",
+    "path": [
+      "Scope|DataJpaTest",
+      "Real|repository and SQL",
+      "Verify|flush and reload"
+    ],
+    "explanation": "Test the physical mapping without the full web layer."
+  },
+  {
+    "input": "Transaction bug",
+    "path": [
+      "Scope|SpringBootTest",
+      "Real|service, JPA, JDBC",
+      "Verify|row after rollback"
+    ],
+    "explanation": "Test interaction through the configured application."
+  }
+]} />
+
+`@WebMvcTest(CourseController.class)` loads MVC infrastructure. Supply collaborators such as a `@MockitoBean CourseService` and import relevant security configuration for access tests. `@DataJpaTest` normally runs each test in a transaction and rolls it back.
+
+```java
+@SpringBootTest(properties = "EDITOR_PASSWORD=local-test-only")
+@AutoConfigureMockMvc
+class CourseApiTest {
+    @Autowired MockMvc mvc;
+    // See the download for the full fixture.
+}
+```
+
+MockMvc can drive MVC without starting a listening server. Use `webEnvironment = RANDOM_PORT` with an HTTP client to exercise actual network serialization and server configuration. Client and server may then run in separate transactions.
+
+*Handbook extension.*
+
+<ReasoningCheck>
+
+Why flush and clear before reading a saved entity in a persistence test?
+
+<ReasoningAnswer>
+
+Flush forces pending SQL. Clearing prevents the same managed object from satisfying the read without querying the table.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

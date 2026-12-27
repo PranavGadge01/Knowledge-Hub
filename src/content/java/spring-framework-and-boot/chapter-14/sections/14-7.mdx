@@ -37,11 +37,14 @@ Assume a fresh Garage checkout, successful tests and the configured tools. Use t
 When `package` is run without `clean`, a failed build can leave yesterday’s JAR in place. Look at the first failed goal and current test summary before trusting the file.
 
 
+<ReasoningCheck>
+
 **Can BUILD SUCCESS mean no tests ran?**
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 Yes. A project may have no matching tests and allow that outcome. In Garage look for `Running com.knowledgehub.garage.CarTest` and `Tests run: 2, Failures: 0, Errors: 0, Skipped: 0`. A successful run with zero discovered tests proves neither delegation nor null rejection. [Inspect the tests](/library/java/spring-framework-and-boot/introduction-to-spring-and-maven#section-14-8).
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

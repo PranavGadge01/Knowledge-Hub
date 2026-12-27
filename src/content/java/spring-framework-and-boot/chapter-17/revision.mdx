@@ -1,0 +1,79 @@
+### 17.1 Initializr and project structure
+
+Production resources are copied to the runtime classpath. Test output and editor metadata are separate.
+
+**Check** Which source directory contains packaged settings?
+
+<details>
+<summary>Show answer</summary>
+
+src/main/resources
+
+</details>
+
+### 17.2 Starters, parent and auto-configuration
+
+A starter changes the available classes. Boot evaluates conditions at runtime to decide which defaults apply.
+
+**Check** What actually evaluates conditions for default beans?
+
+<details>
+<summary>Show answer</summary>
+
+Boot auto-configuration
+
+</details>
+
+### 17.3 The return type of SpringApplication.run
+
+ConfigurableApplicationContext extends ApplicationContext and exposes lifecycle control. Narrowing the reference preserves identity.
+
+**Check** Which variable exposes close directly?
+
+<details>
+<summary>Show answer</summary>
+
+ConfigurableApplicationContext owner
+
+</details>
+
+### 17.4 Finding Temp and the outside package
+
+Default component scanning descends from the application package. An explicit additional root reaches its sibling.
+
+**Check** Which change makes a sibling component discoverable?
+
+<details>
+<summary>Show answer</summary>
+
+Add its package to the scan roots
+
+</details>
+
+### 17.5 Properties, YAML and profiles
+
+The command-line override outranks these packaged profile and base values.
+
+**Check** With lab active and --shop.label=Night, what label is read?
+
+<details>
+<summary>Show answer</summary>
+
+Night
+
+</details>
+
+### 17.6 Packaging and the first HTTP response
+
+The Boot Maven plugin repackages the application with a launcher and runtime libraries.
+
+**Check** What lets java -jar load the nested runtime libraries?
+
+<details>
+<summary>Show answer</summary>
+
+The repackaged archive and Boot launcher
+
+</details>
+
+[Review the official reference](https://docs.spring.io/spring-boot/reference/using/index.html).

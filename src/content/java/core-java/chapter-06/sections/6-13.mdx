@@ -67,47 +67,9 @@ The original processing exception remains the primary exception.
 
 The two closing exceptions are attached to it in the order in which they occur.
 
-Interactive resource failure simulator
+When processing and both close calls fail, the primary exception is `Processing failed`. The suppressed exceptions appear in order, `Close failed: B` then `Close failed: A`. Opening A and B succeeded.
 
-Try-with-resources laboratory
-
-Processing throws an exception
-
-Resource B throws during close()
-
-Resource A throws during close() Open A
-
-✓
-
-Success Open B
-
-✓
-
-Success Process
-
-×
-
-Failure Close B
-
-×
-
-Failure Close A
-
-×
-
-Failure
-
-Closing order: B → A
-
-Both closing attempts occur in this model.
-
-Primary exception
-
-Processing failed
-
-Suppressed exceptions Close failed: B
-
-Close failed: A
+<JavaNextLab chapter={6} id="resource-failures" />
 
 Assumes both resources initialized successfully and suppression is enabled on the primary exception.
 
@@ -166,20 +128,16 @@ This is conceptual explanatory code, not a complete standalone program.
 
 Actual compiler translation also accounts for initialization, resource scope and language exception rules. The internal use of Throwable here is necessary to explain cleanup semantics; it is not a recommendation to broadly catch Throwable in ordinary business code.
 
-## Interactive experiment
-
-<JavaNextLab chapter={6} id="resource-failures" />
-
-
-### Understand the why and how
-
 If both a try body and resource close fail, preserving both exception objects provides more diagnostic information. Try-with-resources generally propagates the body exception and records the close exception as suppressed.
+
+<ReasoningCheck>
 
 Imagine a read throws IOException and the close also throws IOException. Inspect the primary and suppressed failures rather than losing the original read error. Explain which failure caused the operation to stop first.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 The read exception is primary because the body already failed. Try-with-resources records the close exception as suppressed so it remains inspectable without replacing the first failure. If the body succeeded and only close failed, the close failure can be primary.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

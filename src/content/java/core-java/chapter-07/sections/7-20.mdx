@@ -84,16 +84,16 @@ Do not replace ordinary HashMap with IdentityHashMap unless object identity is e
 
 PART VI — ADVANCED COLLECTIONS
 
-
-### Understand the why and how
-
 Specialized maps are useful when their key representation or lifecycle matches the problem. EnumMap uses enum keys, IdentityHashMap compares reference identity, and WeakHashMap has weak-key behavior. Each has distinct contracts.
+
+<ReasoningCheck>
 
 Two separate equal String instances can be distinct keys in IdentityHashMap. Explain why choosing that map changes the meaning of equality instead of only changing speed.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 IdentityHashMap compares references by identity, so two separate String instances can correspond to different entries even when their texts are equal. That intentionally differs from general Map equality expectations and suits special identity-based use.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

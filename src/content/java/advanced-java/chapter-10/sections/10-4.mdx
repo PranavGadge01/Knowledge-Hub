@@ -92,16 +92,16 @@ mvn exec:java -Dexec.mainClass=edu.knowledgehub.jdbc.FirstJdbcQuery -Dexec.args=
 
 With unchanged seed rows, the expected output is 1 · Asha Rao · asha@example.edu. An unknown ID produces a clear no-match line. This expected MySQL output is separate from the compilation and isolated SQL-test evidence. Read FirstJdbcQuery before the final Main class; then notice how the final application moves connection configuration, SQL mapping and input rules into small classes with named responsibilities.
 
-
-### Understand the why and how
-
 A Connection represents the application's interaction with a database session according to the driver. A PreparedStatement represents a parameterizable SQL command. Parameter binding passes values separately from the SQL structure under the API's contract.
+
+<ReasoningCheck>
 
 Prepare a query with a placeholder for a student's ID, then bind an integer and execute. The database evaluates the query using that value. Explain why user-provided input belongs in bound value parameters and why identifiers need separate handling.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 The SQL command defines structure, while setInt or another binding operation supplies a value for a placeholder. Treating supplied input as a value prevents it from becoming arbitrary SQL structure in that position. SQL identifiers require selection or validation through other safe mechanisms.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

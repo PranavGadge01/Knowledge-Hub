@@ -1,0 +1,59 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"What can proceed change?"} view="timeline" runs={[
+  {
+    "input": "One call",
+    "path": [
+      "Clock|100 ns",
+      "proceed|save once",
+      "Clock|145 ns",
+      "Elapsed|45 ns"
+    ],
+    "explanation": "The caller receives the original result."
+  },
+  {
+    "input": "Failure",
+    "path": [
+      "Clock|100 ns",
+      "proceed|throws",
+      "finally|log elapsed",
+      "Caller|same exception"
+    ],
+    "explanation": "The timer still ends on the exceptional path."
+  },
+  {
+    "input": "Two calls",
+    "path": [
+      "proceed 1|save id 1",
+      "proceed 2|save id 2",
+      "Caller|id 2"
+    ],
+    "explanation": "The first write was not undone.",
+    "failed": true
+  }
+]} />
+
+The fifth advice type, `@Around`, wraps the chain. Put `@Aspect` and `@Component` on ProductCreateAspect and include `spring-boot-starter-aop`. With Boot’s AOP configuration enabled, call the injected service from ProductController.
+
+```java
+@Around("creation()")
+public Object measure(ProceedingJoinPoint call) throws Throwable {
+    long start = System.nanoTime();
+    try { return call.proceed(); }
+    finally { log.info("Elapsed ns: {}", System.nanoTime() - start); }
+}
+```
+
+[Download Product Desk](/assets/java/product-desk.zip). Run `mvn clean verify`, then `java -jar target/product-desk-1.0.0.jar`. Send `curl -X POST "http://127.0.0.1:8081/product?name=Pen"` and repeat with the name empty. Expect 201 then 400. GET `/product` should list one item. DELETE `/product/1` returns 204 once and 404 on a repeat. Inspect the log assertions in `ProductTest`. The timer uses differences between monotonic readings. Never use a fixed elapsed value in the test.
+
+<ReasoningCheck>
+
+Why should the timing advice return the value from proceed unchanged?
+
+<ReasoningAnswer>
+
+The proxy stands in for the service. Discarding its result can break the caller even when the service successfully saved a product.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

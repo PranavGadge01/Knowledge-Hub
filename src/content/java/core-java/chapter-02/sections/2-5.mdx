@@ -5,8 +5,8 @@ An application might store marks as integers and still need a fractional average
 A widening conversion moves a numeric value to another primitive type along an allowed path. It often happens without an explicit cast.
 
 <figure className="diagram">
-  <Flow steps={['byte', 'short', 'int', 'long', 'float', 'double']} />
-  <Flow steps={['char', 'int', 'long', 'float', 'double']} />
+  <Flow steps={['byte', 'short', 'int', 'long', 'float', 'double']} samples={["byte b = -5","short s = b","int i = s","long n = i","float f = n","double d = f"]} states={["Start with an eight-bit signed value.","Sign extension preserves the negative value.","The 32-bit value still equals −5.","Every int fits exactly in a long.","−5 is exact here. Some larger integers lose precision on this step.","Widening preserves the float value, including any earlier rounding."]} experiment="widen" />
+  <Flow steps={['char', 'int', 'long', 'float', 'double']} samples={["char c = 'A'","int i = 65","long n = 65L","float f = 65.0f","double d = 65.0"]} states={["A char stores an unsigned UTF-16 code unit.","Widening reveals the numeric code unit for A.","The value is preserved in 64 signed bits.","This small integer is exactly representable.","The numeric value remains 65. No text parsing occurs."]} experiment="char-code" />
   <figcaption>Common widening paths. A source type can also widen directly to any later type in its path.</figcaption>
 </figure>
 
@@ -22,7 +22,7 @@ System.out.println(decimal);
 ~~~
 
 <Callout kind="clarification" title="Widening can round a value">
-  For example, converting a large long to float can lose significant bits. The conversions int to float, long to float and long to double can lose precision even though Java allows them without an explicit cast. [Java 17 Language Specification `5.1.2](https://docs.oracle.com/javase/specs/jls/se17/html/jls-5.html#jls-5.1.2)
+  For example, converting a large long to float can lose significant bits. The conversions int to float, long to float and long to double can lose precision even though Java allows them without an explicit cast. [Java 17 Language Specification §5.1.2](https://docs.oracle.com/javase/specs/jls/se17/html/jls-5.html#jls-5.1.2)
 </Callout>
 
 ### 2.5.2 Narrowing primitive conversion
@@ -49,7 +49,7 @@ long result = Math.round(9.99);
 System.out.println(result);    // 10
 ~~~
 
-`Math.round` rounds to the nearest integer, with ties toward positive infinity. For a `double` argument its result type is `long`. When casting floating-point values to `int`, Java also defines `NaN` to become zero and out-of-range values to saturate to the appropriate `int` limit. A later narrowing from `int` to `byte` applies the bit-truncation rule. [Java 17 Language Specification `5.1.3](https://docs.oracle.com/javase/specs/jls/se17/html/jls-5.html#jls-5.1.3) · [Java 17 Math.round](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Math.html#round(double))
+`Math.round` rounds to the nearest integer, with ties toward positive infinity. For a `double` argument its result type is `long`. When casting floating-point values to `int`, Java also defines `NaN` to become zero and out-of-range values to saturate to the appropriate `int` limit. A later narrowing from `int` to `byte` applies the bit-truncation rule. [Java 17 Language Specification §5.1.3](https://docs.oracle.com/javase/specs/jls/se17/html/jls-5.html#jls-5.1.3) · [Java 17 Math.round](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Math.html#round(double))
 
 #### What happens when narrowing exceeds the integer range?
 
@@ -64,7 +64,7 @@ System.out.println(result);
 ~~~
 
 <figure className="diagram">
-  <Flow steps={['int 130 · 00000000 00000000 00000000 10000010', 'Retain 10000010', 'Signed byte · −128 + 2 = −126']} />
+  <Flow steps={['int 130 · 00000000 00000000 00000000 10000010', 'Retain 10000010', 'Signed byte · −128 + 2 = −126']} samples={["130 = 128 + 2","10000010","−128 + 2 = −126"]} states={["The original int is positive because its 32-bit sign bit is clear.","Casting to byte discards all but the low eight bits.","The retained high bit now has negative weight."]} experiment="narrow" />
   <figcaption>The cast discards the upper 24 bits and interprets the low eight bits as a signed byte.</figcaption>
 </figure>
 
@@ -84,8 +84,8 @@ Why reject the assignment when 30 fits in a byte? Binary numeric promotion conve
 
 <figure className="diagram">
   <div className="diagram-grid">
-    <Flow steps={['byte a = 10', 'int value 10']} />
-    <Flow steps={['byte b = 20', 'int value 20']} />
+    <Flow steps={['byte a = 10', 'int value 10']} samples={["a = 10","(int) a = 10"]} states={["The variable is still a byte.","Arithmetic promotes this operand to int without changing a."]} experiment="promote" />
+    <Flow steps={['byte b = 20', 'int value 20']} samples={["b = 20","10 + 20 → int 30"]} states={["The second byte keeps its declared type.","Both operands now participate in int addition."]} experiment="sum-types" />
   </div>
   <div className="diagram-card"><code>int result = 30</code></div>
   <figcaption>Both operands become int values before the addition.</figcaption>
@@ -142,16 +142,16 @@ Invalid numeric input, for example `Integer.parseInt("abc")`, throws `NumberForm
 
 In Spring MVC, a query parameter arrives as text. The framework's conversion mechanisms can bind the supplied text to a typed Java parameter.
 
-
-### Understand the why and how
-
 A conversion changes how a value is represented or the type through which a reference is viewed. A widening primitive conversion often permits a larger value range automatically, while narrowing can lose bits or precision. `int n = (int) 4.9;` produces 4 because conversion to int truncates toward zero.
+
+<ReasoningCheck>
 
 In reference casting, the referenced object stays the same. The runtime can check whether that object is compatible with the requested type. Explain why a cast cannot transform a String object into an Integer.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 A reference cast asks to treat the same object through a compatible type. A String has no runtime Integer identity, so a compatible narrowing cast cannot transform it into one. Parsing text with `Integer.parseInt` performs the numerical interpretation.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

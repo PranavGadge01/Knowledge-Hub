@@ -30,7 +30,7 @@ The ordinary write to data occurs before the volatile write to ready.
 
 When the main thread observes ready as true, the ordering relationship also establishes visibility of the earlier data write, assuming no competing modifications.
 
-<Flow steps={['Producer writes ordinary data = 42', 'Producer writes volatile ready = true', 'Consumer observes ready == true', 'Consumer reads data == 42, assuming no competing modification']} />
+<Flow steps={['Producer writes ordinary data = 42', 'Producer writes volatile ready = true', 'Consumer observes ready == true', 'Consumer reads data == 42, assuming no competing modification']} samples={["data = 42 · ready = false","ready = true","read ready → true","read data → 42"]} states={["The ordinary write comes first in producer order.","The volatile write publishes the earlier write.","A subsequent volatile read of that flag establishes the cross-thread ordering.","Program order and the volatile edge carry visibility to this read."]} experiment="publish" />
 
 The volatile write/read connects the two execution paths.
 
@@ -142,16 +142,16 @@ Do not replace a lock protecting multiple related variables with separate atomic
 
 <JavaNextLab chapter={9} id="compare-and-set" />
 
-
-### Understand the why and how
-
 Volatile gives specified visibility and ordering for reads and writes of a field. It does not combine a multi-step calculation into one atomic action. AtomicInteger exposes operations that can perform a coordinated update.
 
-Two threads incrementing a volatile int may still lose an update. Using incrementAndGet on one AtomicInteger makes the increment a single atomic operation under its contract. Explain why the two mechanisms address different needs.
+<ReasoningCheck>
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+Start with a volatile `count` of 0. Let A and B both read `count` before either writes. Each executes `count++` once. Predict the final value in that schedule, then compare the `ready` publication example above.
 
-Volatile provides visibility and ordering for the field's reads and writes. The increment expression combines several actions, so a lost update remains possible. AtomicInteger.incrementAndGet provides an atomic increment relative to other operations under its contract.
+<ReasoningAnswer>
 
-</details>
+Both read 0 and compute 1, then each writes 1. Visibility of individual accesses leaves the read, add and write as separate operations. In the publication example, the producer writes `data` before writing volatile `ready`. A consumer read that observes `true` acquires the effects of the publishing write. That happens-before relationship makes the ordinary data write visible. Use `AtomicInteger.incrementAndGet()` when the update itself must be atomic. [Java 17 happens-before rules](https://docs.oracle.com/javase/specs/jls/se17/html/jls-17.html#jls-17.4.5)
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

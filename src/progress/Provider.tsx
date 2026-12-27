@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useState, useRef, useCallback, type ReactNode } from 'react'
 import { progressContext, type ProgressContext } from './context'
-import { decodeProgress, empty, readProgress, withoutChapter, writeProgress } from './model'
+import { decodeProgress, empty, readProgress, withoutChapter, writeProgress, type Progress } from './model'
 
 export function ProgressProvider({ children }: { children: ReactNode }) {
   const [initial] = useState(() => {
@@ -10,13 +10,26 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   })
   const [data, setData] = useState(initial.progress)
   const [issue, setIssue] = useState(initial.issue)
-  useEffect(() => {
-    if (data === initial.progress) return
+  const current=useRef(initial.progress)
+  const protectedCopy=useRef(!!initial.issue)
+  const commit=useCallback((update:(v:Progress)=>Progress,replace=false)=>{
+    if(protectedCopy.current&&!replace){
+      setIssue('Existing progress could not be read. Changes are paused. Recover a backup or reset progress in this browser.')
+      return false
+    }
+    const next=update(current.current)
     try {
-      if (writeProgress(window.localStorage, data)) return
-    } catch { /* Access can fail before obtaining the storage object. */ }
-    setIssue('Browser storage is unavailable. Export your progress before you leave this page.')
-  }, [data, initial])
+      if(writeProgress(window.localStorage,next)){
+        current.current=next
+        protectedCopy.current=false
+        setData(next)
+        setIssue('')
+        return true
+      }
+    } catch { /* Blocked storage can throw on access. */ }
+    setIssue('This change was not saved. Allow site storage or free space, then try again.')
+    return false
+  },[])
   useEffect(() => {
     const media = matchMedia('(prefers-color-scheme: dark)')
     const apply = () => {
@@ -28,18 +41,18 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   }, [data.theme])
   const context = useMemo<ProgressContext>(() => ({
     data, issue,
-    toggle: (field, id) => setData(previous => ({
+    toggle: (field, id) => commit(previous => ({
       ...previous,
       [field]: previous[field].includes(id) ? previous[field].filter(entry => entry !== id) : [...previous[field], id],
     })),
-    setTheme: theme => setData(previous => ({ ...previous, theme })),
-    saveVisit: visit => setData(previous => ({
+    setTheme: theme => commit(previous => ({ ...previous, theme })),
+    saveVisit: visit => commit(previous => ({
       ...previous, visits: [visit, ...previous.visits.filter(entry => entry.chapterId !== visit.chapterId)].slice(0, 1000),
     })),
-    saveAttempt: attempt => setData(previous => ({ ...previous, attempts: [attempt, ...previous.attempts].slice(0, 5000) })),
-    resetChapter: id => setData(previous => withoutChapter(previous, id)),
-    resetAll: () => setData(previous => ({ ...empty(), theme: previous.theme })),
-    importBackup: input => { setData(decodeProgress(input)); setIssue('') },
-  }), [data, issue])
+    saveAttempt: attempt => commit(previous => ({ ...previous, attempts: [attempt, ...previous.attempts].slice(0, 5000) })),
+    resetChapter: id => commit(previous => withoutChapter(previous, id)),
+    resetAll: () => commit(previous => ({ ...empty(), theme: previous.theme }),true),
+    importBackup: input => commit(()=>decodeProgress(input),true),
+  }), [data, issue, commit])
   return <progressContext.Provider value={context}>{children}</progressContext.Provider>
 }

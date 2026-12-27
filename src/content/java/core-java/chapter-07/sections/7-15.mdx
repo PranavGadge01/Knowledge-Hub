@@ -35,6 +35,11 @@ class Node<K, V> {
 
 The actual class supports additional operations and tree-based nodes.
 
+<ConceptLab id="bins" />
+
+<details className="technical-details original-diagram">
+<summary>Original text diagram</summary>
+
 ```text
 HashMap
 └── table[]
@@ -42,6 +47,8 @@ HashMap
     ├── bucket[1] → [key → value] → [key → value] → null
     └── bucket[2] → tree bin when its conditions are met
 ```
+
+</details>
 
 Conceptual subset of buckets; real table capacity is a power of two.
 
@@ -71,7 +78,7 @@ HashMap uses a key's hash code to help choose a bucket.
 
 Important distinction: an object's `hashCode()` is not the bucket index. HashMap first mixes the hash (combines some higher bits with lower bits), then uses it to choose a bucket.
 
-<Flow steps={['key.hashCode()', 'HashMap spread hash', 'bucket index']} />
+<Flow steps={['key.hashCode()', 'HashMap spread hash', 'bucket index']} samples={["\"FB\" → 2236","2236 XOR 0 = 2236","2236 & 15 = 12"]} states={["\"Ea\" produces the same String hash, despite different characters.","In this HashMap model the upper 16 bits are zero, so spreading leaves this hash unchanged.","At capacity 16 both keys use bucket 12. Equality distinguishes them."]} experiment="bucket" />
 
 A hash code is also not a unique object ID or a memory address.
 
@@ -145,9 +152,16 @@ map.put(37, "C");
 
 With a table capacity of 16, all three keys select bucket 5:
 
+<ConceptLab id="lookup" />
+
+<details className="technical-details original-diagram">
+<summary>Original text diagram</summary>
+
 ```text
 bucket[5] → [5 : A] → [21 : B] → [37 : C] → null
 ```
+
+</details>
 
 Different keys coexist within the same bucket.
 
@@ -234,11 +248,18 @@ Consider keys 5, 21, 37 and 53.
 
 The crowded bucket splits into two chains:
 
+<ConceptLab id="resize" />
+
+<details className="technical-details original-diagram">
+<summary>Original text diagram</summary>
+
 ```text
 capacity 16, bucket[5] → 5 → 21 → 37 → 53
 capacity 32, bucket[5] → 5 → 37
               bucket[21] → 21 → 53
 ```
+
+</details>
 
 OpenJDK 17 can perform this split using the already stored hash and the old-capacity bit:
 
@@ -280,6 +301,11 @@ The untreeification constant of 6 is used when an applicable resize split turns 
 
 These are implementation details, not permanent requirements of the Map interface. [jdk17/src/java.base/share/classes/java/util/HashMap.java at master · openjdk/jdk17; jdk17u/src/java.base/share/classes/java/util/HashMap.java at master · openjdk/jdk17u; src/java.base/share/classes/java/util/HashMap.java - toolchain/jdk/jdk17]
 
+<ConceptLab id="tree" />
+
+<details className="technical-details original-diagram">
+<summary>Original text diagram</summary>
+
 ```text
 Before: a long linked chain of entries
         [entry] → [entry] → [entry] → ...
@@ -287,6 +313,8 @@ Before: a long linked chain of entries
 After:  a tree bin, if the capacity and collision conditions allow it
         (the exact tree shape depends on the keys and their hashes)
 ```
+
+</details>
 
 This diagram illustrates a possible tree structure rather than predicting the exact resulting tree for a particular sequence of Java keys.
 
@@ -329,16 +357,16 @@ Here, `O(1)` means roughly constant work, while `O(n)` grows with the number of 
 
 <JavaNextLab chapter={7} id="hash-resize" />
 
-
-### Understand the why and how
-
 HashMap computes a hash-based bucket position and uses key equality to locate the matching entry among candidates. Collisions occur when different keys map to the same bucket. The implementation can resize and may use tree bins under specific conditions.
 
-Insert two keys with equal hash codes but unequal content. Both mappings can coexist. Explain the role of hashCode in candidate selection and equals in determining the matching key.
+<ReasoningCheck>
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+Put `("FB", 1)` and `("Ea", 2)` into the same `HashMap<String, Integer>`. The two keys have the same String hash code. What should `get(new String("FB"))` return, and why doesn't the second insertion overwrite the first?
 
-Different keys may have the same hash and map to one bucket. HashMap checks equality to identify which mapping matches the sought key, so unequal keys can coexist. Equal keys must have compatible hash codes.
+<ReasoningAnswer>
 
-</details>
+The hash makes the lookup consider candidates in the same bucket in the usual OpenJDK implementation. `"FB".equals("Ea")` is false, so the keys are distinct and each keeps a mapping. The new String has content equal to `"FB"` and a matching hash, so the lookup returns `1`. The Map contract determines the logical result. Bucket selection and bin layout are implementation details.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

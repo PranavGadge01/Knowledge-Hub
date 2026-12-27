@@ -121,16 +121,16 @@ These refinements retain the central explanation and examples from pages 9–12 
 
 ### PART III — GENERICS IN JAVA
 
-
-### Understand the why and how
-
 A reference can be null, which means it identifies no object. Unboxing requires the wrapper's primitive value, so unboxing a null reference fails.
+
+<ReasoningCheck>
 
 Suppose `Integer count = null; int next = count + 1;`. Numeric addition needs the int value and triggering unboxing causes NullPointerException. Explain where the null check belongs and why treating a missing value as zero changes application meaning.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 The assignment of null to count succeeds. The addition requires unboxing, at which point Java attempts to obtain the int from the absent object and throws NullPointerException. Handle missing values according to business meaning before that operation.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

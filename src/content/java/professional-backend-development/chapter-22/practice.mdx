@@ -1,0 +1,21 @@
+### Prove the page boundary
+
+Expand the tied-name test to three courses and two pages.
+
+[Download the Maven project](/assets/java/course-api.zip). Unzip it and open the directory containing `pom.xml`. Run `mvn clean verify` before making changes.
+
+Add ID 3 before IDs 2 and 1 in `stablePage`. Query size 2. Assert IDs 1 and 2 on page zero, ID 3 on page one and a total of three on both.
+
+<ReasoningCheck>
+
+What would sorting by name alone guarantee?
+
+<ReasoningAnswer>
+
+Equal names can be returned in any order. The ID tie-breaker gives each row a distinct position.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Official reference](https://docs.spring.io/spring-data/jpa/reference/jpa/query-methods.html).

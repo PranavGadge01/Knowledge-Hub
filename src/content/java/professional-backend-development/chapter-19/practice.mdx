@@ -1,0 +1,21 @@
+### Trace the first insert
+
+Prove a duplicate request leaves the original course intact.
+
+[Download the Maven project](/assets/java/course-api.zip). Unzip it and open the directory containing `pom.xml`. Run `mvn clean verify` before making changes.
+
+In `CourseApiTest.commands` change the repeated body to duration 60. Immediately after the conflict, GET the resource and assert its original duration is 30.
+
+<ReasoningCheck>
+
+What if the duplicate changes the duration?
+
+<ReasoningAnswer>
+
+Check for an upsert or a save that updates an existing entity. The contract requires insert-only behavior.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Official reference](https://docs.spring.io/spring-framework/reference/data-access/jdbc.html).

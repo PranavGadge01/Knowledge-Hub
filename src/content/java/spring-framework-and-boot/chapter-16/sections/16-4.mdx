@@ -1,0 +1,48 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"When can the till use its setter?"} view="timeline" runs={[
+  {
+    "input": "Constructor",
+    "path": [
+      "Instantiate|constructor",
+      "Populate|setTax",
+      "Initialize|@PostConstruct",
+      "Ready|price()"
+    ],
+    "explanation": "The setter has run before initialization."
+  },
+  {
+    "input": "Read too early",
+    "path": [
+      "Instantiate|constructor",
+      "Read setter field|null",
+      "Outcome|not ready"
+    ],
+    "explanation": "Use a constructor dependency when construction itself requires the value.",
+    "failed": true
+  }
+]} />
+
+The original list jumps from callbacks to termination. Insert the usable lifetime between them. In a normal creation path Spring selects a constructor, resolves its arguments, instantiates the object, then populates annotated fields and methods.
+
+```java
+@PostConstruct
+void ready() { validateSettings(); }
+
+@PreDestroy
+void stop() { closePrinter(); }
+```
+
+Use `jakarta.annotation` with Spring 6. With distinct callbacks the usual order is `@PostConstruct`, `InitializingBean.afterPropertiesSet()`, then the custom `initMethod`. Configure that name with `@Bean(initMethod="open", destroyMethod="close")` when adapting an external class. Keep initialization short and avoid assuming a transactional proxy is already active.
+
+<ReasoningCheck>
+
+A startup method runs before a setter and throws. Would moving it to the usual initialization callback help?
+
+<ReasoningAnswer>
+
+Yes, if it only needs populated dependencies. It still should not rely on interception of calls made through the unfinished target.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

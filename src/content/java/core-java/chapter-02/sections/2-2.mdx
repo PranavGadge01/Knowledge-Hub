@@ -16,6 +16,7 @@ boolean present = true;
     <div className="diagram-card"><strong>marks</strong><code>87.5</code><span>double</span></div>
     <div className="diagram-card"><strong>present</strong><code>true</code><span>boolean</span></div>
   </div>
+  <FigureGuide id="values" />
   <figcaption>Each variable has a name, a type and a current value. The primitive variables hold their values directly. The String variable holds a reference to a String object representing the text Amit.</figcaption>
 </figure>
 
@@ -44,6 +45,7 @@ The type determines what values fit and what operations are supported. Java is *
     <div className="diagram-card"><strong>Static field</strong><span>Shared field of a loaded class</span></div>
     <div className="diagram-card"><strong>Method parameter</strong><span>Gets the argument value at invocation</span></div>
   </div>
+  <FigureGuide id="ownership" />
   <figcaption>Local variables and parameters hold values in an execution scope. Fields belong to an object or a class.</figcaption>
 </figure>
 
@@ -175,6 +177,7 @@ SPIT
       <span>Student object 2 · <code>rollNumber = 102</code> · <code>{'name = "Neha"'}</code></span>
     </div>
   </div>
+  <FigureGuide id="shared" />
   <figcaption>The two references in the main() frame point to separate objects. A single college field is associated with the loaded Student class.</figcaption>
 </figure>
 
@@ -230,16 +233,16 @@ public class ScopeDemo {
 
 Scope and shadowing matter when constructor parameters and instance fields share names, as they often do in classes using dependency injection in Spring. The [Handbook Guide](/library/java/handbook-guide) includes a dependency injection example.
 
-
-### Understand the why and how
-
 Variables let us give values names. Scope controls where the name can be used, while lifetime concerns the period during which its storage or referenced object exists. A local variable is available in its declaring scope and must be definitely assigned before it is read.
+
+<ReasoningCheck>
 
 Suppose `int marks = 50;` is declared inside a method, and a nested block declares `int bonus = 5;`. Code in the block can access marks and bonus; outside that block only marks remains accessible. If a local holds an object reference, the runtime may keep the object alive through another reachable reference. Explain why leaving a block and garbage collecting an object are separate events.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 Leaving a block removes access to its local name. If another reachable reference still identifies the object, the object remains reachable. Scope is about where source code can use a name, while reachability controls possible memory reclamation.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

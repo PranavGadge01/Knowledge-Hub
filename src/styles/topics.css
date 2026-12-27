@@ -1,0 +1,79 @@
+/* Use the same topic boundaries for the outline, reader and pager. */
+.topic-reader .chapter-heading {margin:3px 0 14px}
+.topic-reader .chapter-heading h1 {font-size:clamp(19px,1.7vw,23px);line-height:1.3;letter-spacing:-.025em;font-weight:540}
+.topic-reader .reading-section {margin:0;padding:0;border:none;outline:none}
+.topic-reader .reading-section-header {margin:24px 0 18px;align-items:start}
+.topic-reader .reading-section-header h2 {font-size:clamp(26px,2.2vw,33px);line-height:1.22;letter-spacing:-.035em}
+.topic-reader .reading-section .section-number {
+  padding:0;display:block;color:var(--accent);background:none;
+  font:540 .77rem/1.5 var(--mono);margin-bottom:8px;
+}
+.topic-reader .overview {display:flex;flex-wrap:wrap;align-items:start;justify-content:space-between;gap:4px 20px;margin:0 0 16px}
+.topic-reader .expand-technical-details {position:static;margin-left:auto}
+.topic-reader .overview:not(:has(.objectives)):not(:has(~ .article details:is(.technical-details,.long-code))) {display:none}
+.topic-reader .chapter-intro {margin:0 0 22px}
+.topic-reader .chapter-intro > summary {
+  display:flex;align-items:center;gap:6px;list-style:none;width:fit-content;
+  color:var(--muted);font-size:.86rem;font-weight:500;
+}
+.topic-reader .chapter-intro > summary:hover {color:var(--accent)}
+.topic-reader .chapter-intro:not([open]) > summary svg {transform:rotate(-90deg)}
+.topic-reader .chapter-intro > .article {margin:12px 0 28px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.topic-reader .topic-line,.topic-reader .topic-turn {display:grid;align-items:center;grid-template-columns:1fr auto 1fr;gap:10px}
+.topic-line {margin-top:13px;font-weight:500;font-size:.86rem}
+.topic-line > a,.topic-line > [aria-disabled] {padding:7px 2px}
+.topic-line > [aria-disabled] {color:var(--muted);opacity:.6}
+.topic-prev,.topic-next {min-width:0}
+.topic-prev {justify-self:start}
+.topic-next {justify-self:end;text-align:right}
+.topic-line a:hover {color:var(--accent)}
+.topic-position {color:var(--muted);font-variant-numeric:tabular-nums;font-size:.82rem;font-weight:430}
+.topic-position b {font-weight:620;color:var(--ink)}
+:is(.topic-prev,.topic-next) span,.topic-line > [aria-disabled] {display:flex;align-items:center;gap:7px}
+.topic-next span {justify-content:flex-end}
+.topic-reader .topic-turn {grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;margin-top:26px;gap:16px}
+.topic-turn a {
+  display:grid;align-content:start;gap:8px;padding:16px 18px;
+  border:1px solid var(--line);border-radius:10px;justify-self:stretch;overflow-wrap:anywhere;
+}
+.topic-turn span {color:var(--muted);font-size:.81rem;font-weight:500}
+.topic-turn strong {font-size:.94rem;line-height:1.45;font-weight:550;letter-spacing:-.012em}
+.topic-turn .topic-next {grid-column:2;background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 25%,transparent)}
+.topic-turn .topic-next span {color:var(--accent)}
+.topic-turn a:hover {border-color:var(--accent);color:var(--accent)}
+.topic-reader .chapter-footer {margin-top:32px;padding-top:20px}
+.topic-reader .chapter-footer nav a {border:none;padding:0;background:none}
+.topic-reader .chapter-footer nav strong {font-size:.86rem;color:var(--support)}
+.topic-reader .chapter-outline .current {background:linear-gradient(to right,var(--accent-soft),transparent)}
+.topic-reader :is(.chapter-outline,.outline-mobile) a {align-items:start}
+.topic-reader :is(.chapter-outline,.outline-mobile) a span {padding-top:.24em}
+.app-shell[data-motion=on] .topic-reader .reading-section-header > div:first-child {animation:section-arrival .32s ease-out backwards}
+@media(max-width:740px) {
+  .topic-reader .reading-section-header {margin-top:17px}
+  .topic-reader .reading-section .section-number {margin-bottom:12px}
+  .topic-reader .topic-turn {gap:9px}
+  .topic-turn a {padding:12px}
+  .topic-turn strong {font-size:.85rem}
+  .topic-line {margin-top:8px}
+}
+@media(max-width:520px) {
+  .topic-reader .topic-turn {grid-template-columns:1fr}
+  .topic-turn .topic-next {grid-column:1}
+  .topic-line,.topic-position {font-size:.8rem}
+  .topic-reader .chapter-heading h1 {font-size:18px}
+  .topic-reader .reading-section-header h2 {font-size:25px}
+  .topic-reader .overview {gap:6px}
+  .topic-reader .expand-technical-details:only-child {margin:0}
+}
+
+.topic-reader .chapter-footer.within-chapter > button {
+  border:0;padding:0;min-height:32px;height:auto;color:var(--muted);background:none;font-weight:500;font-size:.84rem;
+}
+.topic-reader .chapter-footer.within-chapter > button:hover {color:var(--ink)}
+.topic-reader .chapter-footer.within-chapter > button[aria-pressed=true] {color:var(--success)}
+.topic-reader .chapter-footer.within-chapter > p {margin-top:4px}
+@media(min-width:360px) and (max-width:740px) {
+  .topic-reader .outline-mobile summary.icon-button {width:auto;gap:5px}
+  .topic-reader .outline-mobile summary span {position:static;clip-path:none}
+}
+

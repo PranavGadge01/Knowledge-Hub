@@ -1,0 +1,22 @@
+/* Keep a stable reading position when an operation changes. */
+.wiring-frame,.lookup-frame,.mediation-frame,.ref-frame {display:grid;gap:6px;font-size:.84rem;line-height:1.45}
+.wiring-rows {display:grid;gap:4px}
+.wiring-rows span,.lookup-frame>div,.mediation-frame>div {display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:7px;border-radius:6px;background:var(--rail)}
+.wiring-rows svg {width:16px;height:16px}
+.wiring-rows [data-ready=false],.lookup-frame [data-step=next] {color:var(--muted);background:none}
+.wiring-rows [data-ready=true] svg,.lookup-frame [data-step=past] svg {color:var(--success)}
+.wiring-rows strong,.lookup-frame b,.mediation-frame small {margin-left:auto;font-size:.79rem}
+.lookup-frame [data-step=here],.mediation-frame [data-active=true] {background:var(--accent-soft);color:var(--accent-strong)}
+.lookup-frame small {display:grid;place-items:center;width:20px;height:20px;font:500 .74rem var(--mono)}
+.mediation-frame [data-winner=true] small {color:var(--success);font-weight:650}
+.ref-frame {text-align:center;gap:0;justify-items:center;color:var(--muted)}
+.ref-frame>div {display:grid;grid-template-columns:1fr 1fr;gap:4px;width:100%}
+.ref-frame :is(span,b) {font-size:clamp(.72rem,3.6cqi,.85rem);border:1px solid var(--line);padding:8px 3px;border-radius:6px;background:var(--rail)}
+.ref-frame b {width:min(78%,220px)}
+.ref-frame path {stroke:var(--strong-line)}
+.ref-frame path[data-traced=true] {stroke:var(--accent)}
+@keyframes wire-trace {from {stroke-dashoffset:360}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:no-preference){
+ [data-motion=on] .ref-frame path[data-traced=true] {stroke-dasharray:360;animation:wire-trace .42s ease-out}
+ [data-motion=on] :is(.wiring-rows [data-ready=true] svg,.lookup-frame [data-step=here] b,.mediation-frame small) {animation:core-reveal .32s ease-out backwards}
+}

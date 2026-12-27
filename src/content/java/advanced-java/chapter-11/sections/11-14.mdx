@@ -2,7 +2,7 @@
 
 At first, “Tomcat receives HTTP and runs our servlet” was enough. We can now follow the request through a few named parts. The **Connector** accepts the network connection and reads the HTTP request. A **Service** groups that Connector with an **Engine**. The Engine chooses a **Host** (a site configuration, often for a domain); the Host chooses a **Context** (one deployed web application); the Context finds the **Wrapper** (Tomcat's entry for the servlet mapped to this path).
 
-<Flow steps={['Connector :8080', 'Engine', 'Host localhost', 'Context /student-app', 'Wrapper StudentServlet', 'service() → doGet()']} />
+<Flow steps={['Connector :8080', 'Engine', 'Host localhost', 'Context /student-app', 'Wrapper StudentServlet', 'service() → doGet()']} samples={["GET /student-app/students","service → engine","Host: localhost","/student-app","/students → StudentServlet","doGet → response"]} states={["The HTTP connector accepts the request on the configured port.","The engine is responsible for routing among its hosts.","The server name selects a virtual host.","The context path identifies the deployed application.","The remaining path matches the servlet mapping.","HTTP method dispatch chooses the GET handler for this request."]} experiment="tomcat" />
 
 This is a conceptual route, not a complete class diagram or a promise that every stage allocates a new object. The source’s architecture drawing is reconstructed here as semantic labels. Its important question is: which layer chooses the application, and which chooses the servlet?
 
@@ -20,16 +20,16 @@ An HTTP/2 connection can carry several streams (separate request/response exchan
 
 **Practical connection:** a busy printing shop has limited service counters and printers. Adding more people to the queue does not create more printer capacity. Similarly, increasing Tomcat workers without considering the JDBC pool and database can increase waiting instead of throughput.
 
-
-### Understand the why and how
-
 A container is the infrastructure that accepts connections, manages application mappings and invokes handlers using its execution model. Tomcat resolves the relevant web context and servlet mapping, then runs handling code through an available request execution path. Filters may participate before the servlet.
+
+<ReasoningCheck>
 
 Trace a GET through the connector, mapping, filter chain, servlet and response output. Explain which component understands the network protocol and which component applies the business logic.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 The connector handles protocol-level communication, container mappings find the application and servlet, filters can intercept handling, and servlet code invokes the relevant application service. The container sends the response that this chain produces.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

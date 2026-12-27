@@ -140,27 +140,16 @@ final ordinary instance field Can be included
 
 Transient does not encrypt data or guarantee that it can never appear in a serialized stream. Custom serialization methods or other reachable fields can still expose information.
 
-Interactive serialization field explorer
+For a Student with a transient token and ordinary marks, compare the saved fields with the restored values.
 
-Student object — default serialization
+| Field | Serialized? | Restored value |
+| --- | --- | --- |
+| name | Yes | Amit |
+| marks | Yes | 85 |
+| token | No | null |
+| static college | No | Current class value |
 
-Declare demo token transient
-
-Declare marks transient Field Serialized? Restored value
-
-name Yes Amit
-
-marks Yes 85
-
-token No null
-
-```java
-
- static college
-
-```
-
-No Current class value
+<JavaNextLab chapter={6} id="serialization-fields" />
 
 Assumes an ordinary Serializable class using default serialization without custom hooks. Static state belongs to the class rather than the saved object.
 
@@ -277,20 +266,16 @@ When native Java serialization is unavoidable, use trusted inputs, restrictive O
 
 Java's official documentation emphasizes the risks of untrusted deserialization and provides filtering APIs as a defensive mechanism. [ObjectInputStream (Java SE 17 &amp; JDK 17); ObjectInputFilter (Java SE 17 &amp; JDK 17); Serialization Filtering]
 
-## Interactive experiment
-
-<JavaNextLab chapter={6} id="serialization-fields" />
-
-
-### Understand the why and how
-
 Serialization represents selected object state in a transferable format. Java's object serialization mechanism can traverse reachable serializable state and preserve relationships among serialized objects. Deserialization reconstructs object graphs under its protocol and has security risks for untrusted data.
+
+<ReasoningCheck>
 
 If two fields refer to one serialized object, the stream can preserve that alias relationship. Explain why a transient field is omitted from default serialization and why arbitrary external input should not be accepted as serialized Java objects.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 Default serialization traverses serializable object state and can encode repeated references so aliases survive reconstruction. Transient fields are excluded from default field serialization. Untrusted serialized input can trigger unsafe object construction or behavior and needs a trustworthy, constrained design.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

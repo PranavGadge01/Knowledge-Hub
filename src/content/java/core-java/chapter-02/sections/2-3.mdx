@@ -20,6 +20,7 @@ A data type determines what value a variable can hold, which values are represen
       </ul>
     </div>
   </div>
+  <FigureGuide id="kinds" />
   <figcaption>Examples of primitive groups and reference types. Java also uses reference type variables in generic declarations.</figcaption>
 </figure>
 
@@ -47,6 +48,7 @@ Java provides eight primitive types. The listed widths describe the numeric repr
     <div className="diagram-card"><strong>int · 32 bits</strong><meter min={0} max={64} value={32} aria-label="int uses 32 bits" /><span>General-purpose integers</span></div>
     <div className="diagram-card"><strong>long · 64 bits</strong><meter min={0} max={64} value={64} aria-label="long uses 64 bits" /><span>Large signed integers</span></div>
   </div>
+  <FigureGuide id="width" />
   <figcaption>Widths are shown relative to the 64 bits of a long.</figcaption>
 </figure>
 
@@ -88,8 +90,8 @@ public class OverflowDemo {
 ~~~
 
 <figure className="diagram">
-  <Flow steps={['Minimum int · −2³¹', '0', 'Maximum int · 2³¹ − 1']} />
-  <Flow steps={['Maximum int · 2,147,483,647', 'Add 1', 'Wrap to −2,147,483,648']} />
+  <Flow steps={['Minimum int · −2³¹', '0', 'Maximum int · 2³¹ − 1']} samples={["1000…0000","0000…0000","0111…1111"]} states={["In 32-bit two’s complement, only the negative-weight bit is set.","The all-zero pattern accounts for one value.","The remaining 31 positive weights sum to one less than 2³¹."]} experiment="int-range" />
+  <Flow steps={['Maximum int · 2,147,483,647', 'Add 1', 'Wrap to −2,147,483,648']} samples={["0x7fffffff","0x7fffffff + 1","0x80000000"]} states={["All 31 lower bits are set.","The carry runs through the lower bits into the high bit.","The same 32 bits now represent the smallest int. Ordinary addition does not throw."]} experiment="overflow" />
   <figcaption>The top line is the signed int range. The lower line follows the increment from the maximum back to the minimum.</figcaption>
 </figure>
 
@@ -121,7 +123,7 @@ float y = 10.5f;   // Valid
 | Default decimal literal type | No | Yes |
 
 <Callout kind="clarification" title="IEEE 754 ranges and special values">
-  In Java 17, float is IEEE 754 binary32 and double is binary64. The largest finite magnitudes are about 3.4028235 × 10<sup>38</sup> and 1.7976931348623157 × 10<sup>308</sup>. The smallest positive nonzero values, including subnormal values, are about 1.4 × 10<sup>−45</sup> and 4.9 × 10<sup>−324</sup>. Both formats also include signed zeros, infinities and NaN. [Java 17 Language Specification `4.2.3](https://docs.oracle.com/javase/specs/jls/se17/html/jls-4.html#jls-4.2.3)
+  In Java 17, float is IEEE 754 binary32 and double is binary64. The largest finite magnitudes are about 3.4028235 × 10<sup>38</sup> and 1.7976931348623157 × 10<sup>308</sup>. The smallest positive nonzero values, including subnormal values, are about 1.4 × 10<sup>−45</sup> and 4.9 × 10<sup>−324</sup>. Both formats also include signed zeros, infinities and NaN. [Java 17 Language Specification §4.2.3](https://docs.oracle.com/javase/specs/jls/se17/html/jls-4.html#jls-4.2.3)
 </Callout>
 
 #### Why can 0.1 + 0.2 look unexpected?
@@ -140,6 +142,7 @@ public class DecimalDemo {
     <div className="diagram-card"><strong>Mathematical sum</strong><code>0.3</code></div>
     <div className="diagram-card"><strong>Printed double result</strong><code>0.30000000000000004</code></div>
   </div>
+  <FigureGuide id="rounding" />
   <figcaption>Small representation and rounding errors can become visible in arithmetic.</figcaption>
 </figure>
 
@@ -232,6 +235,7 @@ int[] marks = {80, 90, 85};
     <div className="diagram-card"><strong>Local variables</strong><code>int age = 21</code><span><code>Student student</code> holds reference A →</span></div>
     <div className="diagram-card"><strong>Heap</strong><span>Student object reached by reference A</span><code>name = null</code><code>rollNumber = 0</code></div>
   </div>
+  <FigureGuide id="locals" />
   <figcaption>The primitive local holds 21 directly. The reference local holds a reference value that identifies a Student object.</figcaption>
 </figure>
 
@@ -281,7 +285,7 @@ false
 null
 ~~~
 
-The cast displays the numeric value of the default `char` rather than printing the NUL code unit. [Java 17 Language Specification `4.12.5](https://docs.oracle.com/javase/specs/jls/se17/html/jls-4.html#jls-4.12.5)
+The cast displays the numeric value of the default `char` rather than printing the NUL code unit. [Java 17 Language Specification §4.12.5](https://docs.oracle.com/javase/specs/jls/se17/html/jls-4.html#jls-4.12.5)
 
 <Download id="default-demo" />
 
@@ -308,16 +312,16 @@ int c = b;     // Unboxing
 
 `ArrayList<Integer> numbers;` uses a reference type as a type argument. `ArrayList<int>` is a compile-time error. Java can reuse cached wrapper objects during autoboxing. [Chapter 5](/library/java/roadmap#chapter-5) will cover caching, equality and failures when unboxing `null`.
 
-
-### Understand the why and how
-
 The data type tells javac what values and operations are allowed. A primitive variable holds a primitive value, while a reference variable holds a reference that can identify an object or be null. In `int a = 7; int b = a;`, changing b does not alter a. In `int[] x = new int[2]; int[] y = x;`, both references identify one array. Changing y[0] also changes the element read through x.
+
+<ReasoningCheck>
 
 The JVM provides logical frame and heap areas, but optimization and object layout are implementation details. Explain which assignments copy values and where the mutable state lives.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 Both assignments copy a value. With int, the value is the number itself, so changing b does not change a. With an array reference, the copied value identifies the same array, so both names observe the same element mutation.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

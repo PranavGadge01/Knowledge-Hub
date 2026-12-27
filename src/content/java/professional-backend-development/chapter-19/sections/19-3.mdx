@@ -1,0 +1,57 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"What happens to the original Postman request?"} view="timeline" runs={[
+  {
+    "input": "Original POST",
+    "path": [
+      "Controller|1 · Spring · 30",
+      "Service|create course",
+      "DAO|1 inserted",
+      "Response|200 Course Added"
+    ],
+    "explanation": "The screenshot returns a message for a successful insert."
+  },
+  {
+    "input": "Project POST",
+    "path": [
+      "Bind|CourseData",
+      "Validate|30 hours",
+      "Insert|1 row",
+      "Response|201 /courses/1"
+    ],
+    "explanation": "The resource has a stable link and a JSON representation."
+  },
+  {
+    "input": "Repeat ID",
+    "path": [
+      "Request|id = 1",
+      "Constraint|duplicate key",
+      "Response|409 Conflict"
+    ],
+    "explanation": "The original row survives. A second insert cannot replace it.",
+    "failed": true
+  }
+]} />
+
+The notebook calls `POST /courses` on port 8081 with `{"id":1,"name":"Spring","duration":30}`. It uses a mutable Course with a no-argument constructor, getters and setters. The project binds the same fields to a record, checks them, then calls `CourseService.create`.
+
+```java
+int createCourse(CourseData course) {
+    return jdbc.update("insert into course(id, name, duration) values (?, ?, ?)",
+        course.id(), course.name().strip(), course.duration());
+}
+```
+
+In the screenshot the DAO also creates its table in `@PostConstruct`. The project moves schema creation to startup configuration. The service checks the affected row count before reading the result. Follow the README for the editor login and CSRF header.
+
+<ReasoningCheck>
+
+Why bind a name like `O'Reilly` separately?
+
+<ReasoningAnswer>
+
+A bound value is data. The driver transports the quote inside the name without changing the SQL syntax.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

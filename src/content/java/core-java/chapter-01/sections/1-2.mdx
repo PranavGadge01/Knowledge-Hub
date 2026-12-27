@@ -2,6 +2,7 @@ At Sun Microsystems, a team led by James Gosling originally developed a language
 
 <figure>
   <img src="/assets/java/james-gosling.webp" width="160" height="160" loading="lazy" alt="Portrait of James Gosling, who led the team that developed Java." />
+  <FigureGuide id="james-gosling" />
   <figcaption>James Gosling, who led Java’s development at Sun Microsystems.</figcaption>
 </figure>
 
@@ -19,6 +20,7 @@ Java SE provides the general-purpose platform. Jakarta EE specifies enterprise A
 
 <figure>
   <img src="/assets/java/edition-java-se.webp" width="260" height="195" loading="lazy" alt="Illustration of a developer writing a core application at a desktop computer." />
+  <FigureGuide id="edition-java-se" />
   <figcaption>Java SE supports core applications.</figcaption>
 </figure>
 
@@ -44,6 +46,7 @@ Hello Java
 
 <figure>
   <img src="/assets/java/edition-jakarta-ee.webp" width="540" height="387" loading="lazy" alt="Example enterprise deployment with a public load balancer, private auto-scaling application servers, PostgreSQL, DocumentDB and EFS." />
+  <FigureGuide id="edition-jakarta-ee" />
   <figcaption>The source uses an AWS deployment to illustrate enterprise applications. Jakarta EE provides application specifications, independent of this particular hosting layout.</figcaption>
 </figure>
 
@@ -64,6 +67,7 @@ Enterprise Edition was previously known as J2EE, then Java EE. The specification
 
 <figure>
   <img src="/assets/java/edition-java-me.webp" width="260" height="260" loading="lazy" alt="Illustration of a connected microcontroller and a small display." />
+  <FigureGuide id="edition-java-me" />
   <figcaption>Java ME targets constrained devices.</figcaption>
 </figure>
 
@@ -75,16 +79,16 @@ Spring Framework is an application framework built on Java. It provides infrastr
 
 <Diagram id="spring-ecosystem" />
 
-
-### Understand the why and how
-
 Think of Java SE as the language's basic library and execution platform. Enterprise specifications standardize facilities such as handling an HTTP request or coordinating a transaction so application developers can use services offered by a container. A specification describes a contract, and an implementation supplies usable code for that contract.
+
+<ReasoningCheck>
 
 For example, a servlet written against the Jakarta Servlet API needs a compatible servlet container to create it and call its methods. The servlet code itself still executes in a JVM. A release number, an edition and a framework name describe different dependencies, so identify all three before choosing an example.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 Java 17 identifies a platform release. Java SE supplies the basic runtime and APIs. Jakarta EE describes additional enterprise contracts, and a container supplies implementations. A servlet application needs all the compatible pieces to run.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

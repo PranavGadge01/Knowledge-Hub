@@ -1,0 +1,60 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Will the signup handler receive a name?"} view="route" runs={[
+  {
+    "input": "Matching key",
+    "path": [
+      "JSON|name = ABC",
+      "Jackson|name → ABC",
+      "Validation|passes"
+    ],
+    "explanation": "Binding completes before the method runs."
+  },
+  {
+    "input": "Different key",
+    "path": [
+      "JSON|username = ABC",
+      "Lenient mapper|name = null",
+      "NotBlank|400"
+    ],
+    "explanation": "A strict mapper can reject the unknown property even earlier.",
+    "failed": true
+  },
+  {
+    "input": "Malformed JSON",
+    "path": [
+      "Read body|missing brace",
+      "Parser|fails",
+      "Handler|skipped"
+    ],
+    "explanation": "Syntax errors precede field validation.",
+    "failed": true
+  }
+]} />
+
+The original form supplies id, name, email and password. A signup request should usually let the server assign the ID. Bind only accepted fields with `@RequestBody`. Jackson can populate a bean through setters or construct a record directly. A default constructor is one option.
+
+```java
+record Signup(@NotBlank String name, @NotBlank @Email String email,
+              @NotBlank String password) {}
+record Profile(long id, String name) {}
+
+@PostMapping("/signup")
+Profile signup(@Valid @RequestBody Signup data) {
+    return accounts.register(data);
+}
+```
+
+Use a separate response DTO so password data cannot be serialized by accident. Avoid logging the input record since its generated string representation includes all fields. Declare aliases intentionally if an older client still sends `username`.
+
+<ReasoningCheck>
+
+Does a record require a no-argument constructor and setters?
+
+<ReasoningAnswer>
+
+Modern Jackson can bind a record through its canonical constructor. Check property names, types and the configured mapper.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

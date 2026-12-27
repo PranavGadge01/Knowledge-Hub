@@ -1,0 +1,54 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Where does a birth-date filter get its name?"} view="route" runs={[
+  {
+    "input": "Derived",
+    "path": [
+      "Method|findByBirthDate",
+      "Property|birthDate",
+      "SQL column|birth_date"
+    ],
+    "explanation": "Spring Data parses the property expression."
+  },
+  {
+    "input": "JPQL",
+    "path": [
+      "Root|Patient p",
+      "Predicate|p.birthDate",
+      "Bind|:day"
+    ],
+    "explanation": "The provider resolves the mapped column."
+  },
+  {
+    "input": "Native",
+    "path": [
+      "Table|patient",
+      "Predicate|birth_date",
+      "Bind|:day"
+    ],
+    "explanation": "Use the database spelling and compatible SQL dialect."
+  }
+]} />
+
+For equality, `findByBirthDate(LocalDate day)` is clear. For a join or projection write JPQL over entity attributes. A native query can use database-specific features. Bind the date as a typed parameter rather than constructing a query from user text.
+
+```java
+interface PatientName { String getName(); }
+
+@Query("select p.name as name from Patient p where p.birthDate = :day")
+List<PatientName> bornOn(@Param("day") LocalDate day);
+```
+
+The alias supplies the projection property. Selecting just names avoids loading a whole entity graph. The equivalent SQL starts with `select name from patient where birth_date = :day` when using Spring Data JPA with Hibernate.
+
+<ReasoningCheck>
+
+Can a bound parameter replace the table name?
+
+<ReasoningAnswer>
+
+No. Bind values. Keep identifiers under application control and map supported sort choices explicitly.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

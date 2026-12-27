@@ -34,7 +34,7 @@ Notified threads cannot immediately execute the protected section if the notifyi
 
 They must compete to reacquire it after it becomes available.
 
-<Flow steps={['Consumer owns the monitor and checks the condition', 'Condition is false, so wait() releases this monitor and enters the wait set', 'Producer acquires the monitor, updates shared state and calls notifyAll()', 'Producer later releases the monitor', 'Consumer competes to reacquire the monitor', 'Consumer rechecks the condition before processing data']} />
+<Flow steps={['Consumer owns the monitor and checks the condition', 'Condition is false, so wait() releases this monitor and enters the wait set', 'Producer acquires the monitor, updates shared state and calls notifyAll()', 'Producer later releases the monitor', 'Consumer competes to reacquire the monitor', 'Consumer rechecks the condition before processing data']} samples={["consumer owns lock","owner = none · waiting = 1","owner = producer · size = 1","owner = none","owner = consumer","size = 1 → 0"]} states={["The queue is empty. The consumer checks while holding the monitor.","wait releases this monitor so the producer can enter.","Notification makes the consumer eligible to compete. The producer still owns the lock.","Only leaving the synchronized region releases the final hold here.","The consumer must reacquire before wait returns normally.","Check again because another consumer could have taken the item. Remove it only if available."]} experiment="monitor" />
 
 Notification signals that shared state may have changed. It does not itself release the notifying thread's monitor.
 
@@ -106,16 +106,16 @@ try {
 
 Conditions allow separate waiting groups, for example notEmpty and notFull, to be associated with one lock.
 
-
-### Understand the why and how
-
 wait, notify and notifyAll coordinate condition waiting using an object's monitor. A thread calling wait while owning the monitor releases that monitor and suspends until it can continue according to the protocol. It must reacquire the monitor before returning.
+
+<ReasoningCheck>
 
 A consumer waits inside a while loop while a queue is empty. A producer adds an item with the same lock and signals waiting threads. Explain why the consumer rechecks the condition after wakeup.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 Notification indicates that a relevant condition may have changed, and a waiting thread must reacquire the monitor before proceeding. Another consumer could take the available item first, or a wakeup can occur spuriously. A while check tests the actual condition again.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

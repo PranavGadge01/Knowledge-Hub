@@ -1,0 +1,57 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Which executions match the named pointcut?"} view="route" runs={[
+  {
+    "input": "createProduct",
+    "path": [
+      "Type|ProductService",
+      "Method|createProduct",
+      "Arguments|any count"
+    ],
+    "explanation": "Both the type and method name match."
+  },
+  {
+    "input": "remove",
+    "path": [
+      "Type|ProductService",
+      "Method|remove",
+      "Match|no"
+    ],
+    "explanation": "The method name must match exactly.",
+    "failed": true
+  },
+  {
+    "input": "Other service",
+    "path": [
+      "Type|StockService",
+      "Method|createProduct",
+      "Match|no"
+    ],
+    "explanation": "A matching method name alone is insufficient.",
+    "failed": true
+  }
+]} />
+
+Read the expression from left to right. `execution` selects executions. The leading star accepts any return type. The fully qualified class restricts the declaring type. `createProduct` names the method. `(..)` accepts zero or more arguments. `()` accepts none and `(*)` exactly one.
+
+```java
+@Pointcut("execution(* dev.javerium.products.ProductService.createProduct(..))")
+public void creation() {}
+
+@Before("creation()")
+public void start() { log.info("Creating product"); }
+```
+
+The notes use `com.SpringBootCWD.services.ProductService`. Adapt the package to the project. To match all methods on the type use `ProductService.*(..)` inside the execution pattern. To match types in a package tree use `within(com.first.services..*)`. The slide’s method-shaped argument to `within` mixes a type expression with a method signature. Use `execution` for that signature.
+
+<ReasoningCheck>
+
+A second overload takes two arguments. Does the existing creation expression include it?
+
+<ReasoningAnswer>
+
+Yes. The declaring type and method name are unchanged, and two dots allow any argument count.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

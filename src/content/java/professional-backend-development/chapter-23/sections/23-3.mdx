@@ -1,0 +1,52 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Which part of the request carries this value?"} view="compare" runs={[
+  {
+    "input": "Student path",
+    "path": [
+      "URL|/students/95/subjects/25",
+      "Path variables|95 and 25"
+    ],
+    "explanation": "The path identifies a particular student and subject."
+  },
+  {
+    "input": "Course list",
+    "path": [
+      "URL|/courses?size=10&term=java",
+      "Query|size 10 · term java"
+    ],
+    "explanation": "The parameters narrow or page the collection."
+  },
+  {
+    "input": "Signup",
+    "path": [
+      "Content-Type|application/json",
+      "Body|signup fields"
+    ],
+    "explanation": "A converter reads the representation."
+  }
+]} />
+
+A path variable identifies a resource. A query can express `?userId=235` or `?size=10&sort=name`. Query values are part of the URL and may appear in history and logs. Headers carry metadata such as the representation type. A body is also visible to the endpoints. Protect sensitive traffic with HTTPS.
+
+```java
+@GetMapping("/greet/{name}")
+String greet(@PathVariable String name,
+             @RequestParam(defaultValue = "happy new year") String wish) {
+    return "Wishing " + wish + " for " + name;
+}
+```
+
+In a REST controller `GET /greet/vivek` yields the greeting shown in the notebook. Encode spaces and special characters in query values. Omit secrets from URLs and logs.
+
+<ReasoningCheck>
+
+Does moving a password into JSON encrypt it?
+
+<ReasoningAnswer>
+
+No. Use TLS, avoid recording sensitive bodies and store only an appropriate password hash.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

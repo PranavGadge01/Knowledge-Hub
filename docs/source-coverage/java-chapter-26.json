@@ -1,0 +1,155 @@
+{
+  "chapter": 26,
+  "project": "course-api",
+  "topics": [
+    {
+      "number": "26.1",
+      "name": "SecurityFilterChain and role checks",
+      "source": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            3,
+            3
+          ]
+        }
+      ],
+      "concept": "Can this request reach the course controller?",
+      "visual": "timeline",
+      "branches": [
+        "Guest GET",
+        "Reader GET",
+        "Reader POST",
+        "Editor POST"
+      ],
+      "evidence": "The identity is known but lacks the required write authority.",
+      "code": "java",
+      "exercise": "PermissionExercise"
+    },
+    {
+      "number": "26.2",
+      "name": "Providers and password verification",
+      "source": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            3,
+            3
+          ]
+        }
+      ],
+      "concept": "What does the password provider compare?",
+      "visual": "timeline",
+      "branches": [
+        "Valid editor",
+        "Wrong password"
+      ],
+      "evidence": "A provider can obtain encoded credentials and authorities from UserDetailsService.",
+      "code": "java"
+    },
+    {
+      "number": "26.3",
+      "name": "Form login, Basic and sessions",
+      "source": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            3,
+            3
+          ]
+        }
+      ],
+      "concept": "What does the client send after login?",
+      "visual": "route",
+      "branches": [
+        "Form login",
+        "Basic",
+        "Bearer"
+      ],
+      "evidence": "Form login commonly uses a server session and an interactive login page.",
+      "code": "java"
+    },
+    {
+      "number": "26.4",
+      "name": "CSRF and CORS check different things",
+      "source": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            3,
+            3
+          ]
+        }
+      ],
+      "concept": "Why can an authenticated editor still get 403?",
+      "visual": "timeline",
+      "branches": [
+        "Missing token",
+        "New session",
+        "Same session"
+      ],
+      "evidence": "The token repository ties the expected token to the client's session.",
+      "code": "java"
+    },
+    {
+      "number": "26.5",
+      "name": "Access tokens and renewal",
+      "source": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            3,
+            3
+          ]
+        }
+      ],
+      "concept": "Which token belongs at the course API?",
+      "visual": "timeline",
+      "branches": [
+        "Access token",
+        "Expired access",
+        "Refresh token"
+      ],
+      "evidence": "Refresh credentials obtain access tokens through the authorization server's token endpoint.",
+      "code": "properties"
+    },
+    {
+      "number": "26.6",
+      "name": "OAuth, OpenID Connect and Keycloak",
+      "source": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            3,
+            3
+          ]
+        }
+      ],
+      "concept": "Who proves identity and who authorizes an API call?",
+      "visual": "timeline",
+      "branches": [
+        "Sign in",
+        "Call API"
+      ],
+      "evidence": "An ID token conveys identity to its client. API authorization uses an access token.",
+      "code": "ini"
+    }
+  ],
+  "pages": [
+    {
+      "file": "cwd syllabus(1).pdf",
+      "page": 3,
+      "detail": "Exception handling, security, projects and the beginning of microservices.",
+      "topics": [
+        "26.1",
+        "26.2",
+        "26.3",
+        "26.4",
+        "26.5",
+        "26.6"
+      ]
+    }
+  ],
+  "corrections": "Page 3 of the syllabus establishes this extension. The runnable API uses Basic authentication, role rules and CSRF on loopback. A real HTTP test covers servlet error dispatch, as a MockMvc-only check could hide a 401 replacing the intended 403. Token renewal, OAuth, OIDC and Keycloak are study examples.",
+  "report": "Course API targets Java 17 with Spring Boot 3.5.12. Microsoft JDK 21.0.10 and Maven 3.9.16 ran `mvn -B -ntp clean verify`. Nine tests passed including seven MockMvc and persistence cases, one isolated service test and one random-port HTTP test. A separate run of the packaged JAR on loopback returned 401 for anonymous GET, 403 for missing CSRF, 201 then 409 on the repeated insert, 200 for paging and the edit, 204 for delete and 404 on the final read. Desktop and phone tests traversed both reading and assessment modes and every worked branch."
+}

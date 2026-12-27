@@ -1,0 +1,56 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"What reaches the order constructor?"} view="route" runs={[
+  {
+    "input": "By type",
+    "path": [
+      "ColdDrink|Coke + Pepsi",
+      "Winner|none",
+      "Result|ambiguous"
+    ],
+    "explanation": "Assume no primary and no matching parameter name.",
+    "failed": true
+  },
+  {
+    "input": "Primary Pepsi",
+    "path": [
+      "ColdDrink|Coke + Pepsi",
+      "Default|Pepsi",
+      "Result|Pepsi"
+    ],
+    "explanation": "One primary resolves an otherwise unqualified single value."
+  },
+  {
+    "input": "Qualifier coke",
+    "path": [
+      "Eligible|Coke only",
+      "Default|irrelevant",
+      "Result|Coke"
+    ],
+    "explanation": "Qualifying the injection point narrows the set before choosing a primary."
+  }
+]} />
+
+Recreate the original `@Autowired ColdDrink cd` with two compatible implementations. With no way to pick one, Spring refuses the single-valued request. In the runnable test `twoDrinks`, lookup by type fails while a qualified factory method succeeds.
+
+```java
+@Bean ColdDrink coke() { return () -> "Coke"; }
+@Bean @Primary ColdDrink pepsi() { return () -> "Pepsi"; }
+@Bean Order order(@Qualifier("coke") ColdDrink choice) {
+    return new Order(choice);
+}
+```
+
+This variant adds a primary to the project. A qualifier describes eligible candidates and can match a bean name. Two beans sharing the same qualifier may still conflict. Inject `List<ColdDrink>` to request all matching drinks. A primary does not remove other elements. Avoid depending on a lucky parameter-name match.
+
+<ReasoningCheck>
+
+If both candidates carry the same qualifier and neither is primary, what did the qualifier achieve?
+
+<ReasoningAnswer>
+
+It kept both candidates eligible. With no further discriminator, a single-valued request remains ambiguous.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

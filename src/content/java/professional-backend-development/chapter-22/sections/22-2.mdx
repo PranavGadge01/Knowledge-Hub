@@ -1,0 +1,59 @@
+import { PageExercise } from '../../../../../components/spring/PersistenceExercises'
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Which Spring course appears on page 1?"} view="timeline" runs={[
+  {
+    "input": "size 1, page 0",
+    "path": [
+      "Matches|Spring 2, Spring 1",
+      "Sort|name, id",
+      "Offset|0",
+      "Item|ID 1"
+    ],
+    "explanation": "The ID breaks the tie."
+  },
+  {
+    "input": "size 1, page 1",
+    "path": [
+      "Sorted|1, 2",
+      "Offset|1",
+      "Item|ID 2"
+    ],
+    "explanation": "The project test checks exactly this page."
+  },
+  {
+    "input": "size 51",
+    "path": [
+      "Request|51",
+      "Limit|50",
+      "Response|400"
+    ],
+    "explanation": "The controller rejects an oversized page.",
+    "failed": true
+  }
+]} />
+
+A Criteria predicate expresses one condition. A Spring Data `Specification` wraps that predicate so conditions can be combined with `and` or `or`. Add `JpaSpecificationExecutor<Course>` to a repository for the following extension.
+
+```java
+Specification<Course> longCourse = (root, query, cb) ->
+    cb.ge(root.get("duration"), 30);
+var order = Sort.by("name", "id");
+Page<Course> result = courses.findAll(longCourse, PageRequest.of(1, 10, order));
+```
+
+Page numbers start at zero. A Page can require a count query to compute the total. A Slice indicates whether more results exist. Stable tie breaking helps with equal names, but concurrent inserts can still shift offsets. For deep, changing lists consider a cursor using the last name and ID.
+
+<PageExercise />
+
+<ReasoningCheck>
+
+Why can an item appear twice even with a stable sort?
+
+<ReasoningAnswer>
+
+An insertion before the next offset shifts later items between requests. A cursor can continue after a known key.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

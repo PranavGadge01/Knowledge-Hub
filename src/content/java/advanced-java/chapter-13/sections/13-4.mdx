@@ -42,16 +42,16 @@ If Student and Teacher share a Person base, one table with a discriminator (`SIN
 
 Annotation names describe storage choices. They do not remove the need to plan keys, constraints, lengths, nullability, collation or migration of existing data.
 
-
-### Understand the why and how
-
 An entity identifier represents its persistent identity and maps to a database key. Field types map to database column representations through provider mappings and conversion rules. Generated keys have strategies that determine when and how identifiers become available.
+
+<ReasoningCheck>
 
 A new Student can initially have no assigned database ID. During persistence the selected generation strategy obtains or assigns it. Explain why persistent identity and Java reference identity are different concepts.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 A generated persistent ID depends on mapping and identifier-generation strategy, while Java reference identity identifies an allocated object. Separate objects in different persistence contexts can represent the same database identity without being the same JVM object.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

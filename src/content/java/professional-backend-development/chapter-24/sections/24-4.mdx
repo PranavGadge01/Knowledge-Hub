@@ -1,0 +1,56 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"At which stage should an upload stop?"} view="route" runs={[
+  {
+    "input": "Too large",
+    "path": [
+      "Body|6 MB",
+      "Configured limit|5 MB",
+      "Reject|413"
+    ],
+    "explanation": "Enforce limits while accepting the request.",
+    "failed": true
+  },
+  {
+    "input": "Wrong content",
+    "path": [
+      "Client name|outline.pdf",
+      "Inspection|invalid document",
+      "Storage|skipped"
+    ],
+    "explanation": "Names and declared media types are hints.",
+    "failed": true
+  },
+  {
+    "input": "Accepted",
+    "path": [
+      "Validate|type and size",
+      "Store|generated key",
+      "Return|201 and location"
+    ],
+    "explanation": "Serve the file through an authorized lookup."
+  }
+]} />
+
+Multipart requests carry named parts with their own headers. Ask for `@RequestPart("outline") MultipartFile file` alongside structured metadata. An upload needs authorization, a size cap, content validation and isolated storage. Generate the storage key and treat the supplied filename as display text only.
+
+```properties
+spring.servlet.multipart.max-file-size=5MB
+spring.servlet.multipart.max-request-size=6MB
+```
+
+Allow for envelope overhead. Handle failures at the proxy, multipart resolver and application boundaries so clients receive consistent limits. Stream data to a bounded store. Keep untrusted documents outside the static site and make scanning part of the acceptance policy.
+
+*Handbook extension.*
+
+<ReasoningCheck>
+
+What happens if writing the metadata fails after storing the file?
+
+<ReasoningAnswer>
+
+Use a staged object and a cleanup policy. A relational rollback alone leaves the separate object behind.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

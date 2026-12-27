@@ -15,7 +15,7 @@ A stream is not another ArrayList or HashMap. It provides a way to operate on da
 
 #### 8.7.2 Stream pipeline structure
 
-<Flow steps={['Source: collection, array, generator or I/O source', 'Intermediate: filter(), then map()', 'Terminal: collect(), reduce() or count()']} />
+<Flow steps={['Source: collection, array, generator or I/O source', 'Intermediate: filter(), then map()', 'Terminal: collect(), reduce() or count()']} samples={["[1,2,3]","even → × 10","toList() → [20]"]} states={["The source supplies elements when traversal begins.","The stages describe the filter and transformation. No list has been built yet.","Traversal rejects 1 and 3 and maps 2 to 20."]} experiment="even-stream" />
 
 A pipeline consists of a source, zero or more intermediate operations and a terminal operation that evaluates the pipeline.
 
@@ -51,7 +51,7 @@ Stream.iterate(1, n -> n + 1)
         .forEach(System.out::println);
 ~~~
 
-<Flow steps={['Start with 1', 'Apply n -> n + 1 repeatedly: 1, 2, 3, 4, 5, ...', 'limit(5) keeps the first five values', 'forEach prints 1, 2, 3, 4, 5']} />
+<Flow steps={['Start with 1', 'Apply n -> n + 1 repeatedly: 1, 2, 3, 4, 5, ...', 'limit(5) keeps the first five values', 'forEach prints 1, 2, 3, 4, 5']} samples={["seed = 1","1 → 2 → 3 → …","remaining = 5","1 2 3 4 5"]} states={["The generator needs a starting element.","Each requested successor uses the preceding number.","The limit bounds demand on this otherwise infinite sequence.","A sequential forEach consumes the five elements and finishes."]} experiment="infinite" />
 
 **Output:**
 
@@ -78,16 +78,16 @@ Stream.iterate(1, n -> n + 1)
 
 Intermediate operations produce another stream stage. Terminal operations consume the pipeline to obtain a result or perform an action.
 
-
-### Understand the why and how
-
 A Stream represents a sequence-processing abstraction. In a typical collection-backed stream, the source supplies element values, intermediate stages describe transformations, and a terminal operation requests a result or side effect.
+
+<ReasoningCheck>
 
 With a list of marks, filter specifies which values pass and count requests how many. The stream traversal evaluates the predicate on elements as needed. Explain why creating a stream pipeline generally does not create a second collection of all transformed elements.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 Filter records the selection behavior. The terminal count requests a result. Traversal and optimizations are handled by the pipeline according to its contract. In general, lazy stream stages need not materialize each intermediate sequence as a collection.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

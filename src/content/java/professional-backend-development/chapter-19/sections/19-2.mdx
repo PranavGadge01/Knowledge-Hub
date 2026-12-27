@@ -1,0 +1,58 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"When can the next request borrow a connection?"} view="route" runs={[
+  {
+    "input": "Normal query",
+    "path": [
+      "Borrow|1 of 1 busy",
+      "Read|3 rows",
+      "Close|1 idle"
+    ],
+    "explanation": "The pool can reuse the physical connection."
+  },
+  {
+    "input": "Unclosed handle",
+    "path": [
+      "Borrow|1 of 1 busy",
+      "Exception|handle retained",
+      "Next borrower|times out"
+    ],
+    "explanation": "Even failed reads need cleanup.",
+    "failed": true
+  },
+  {
+    "input": "Missing driver",
+    "path": [
+      "Boot|MySQL URL",
+      "Classpath|no driver",
+      "Start|failed"
+    ],
+    "explanation": "Fix the connector dependency before debugging the query.",
+    "failed": true
+  }
+]} />
+
+Raw JDBC involves a connection, a prepared statement and sometimes a result set. A try-with-resources block closes them in reverse order, including on a `SQLException`. `JdbcTemplate` manages those steps and lets Spring coordinate a transaction-bound connection.
+
+Boot's JDBC starter normally supplies HikariCP. The `DataSource` hands out handles. For MySQL add `com.mysql:mysql-connector-j` at runtime and supply the following properties through the environment.
+
+```properties
+spring.datasource.url=jdbc:mysql://localhost:3306/springdb
+spring.datasource.username=${DB_USER}
+spring.datasource.password=${DB_PASSWORD}
+spring.datasource.hikari.maximum-pool-size=8
+```
+
+The driver can usually be inferred from the URL. A missing URL with no embedded driver can prevent startup. A refused connection points to the host, port or service. An access denial calls for an account and grants check.
+
+<ReasoningCheck>
+
+Does the template immediately return a connection after every statement?
+
+<ReasoningAnswer>
+
+Inside a Spring transaction it can reuse the same connection until the transaction ends. Long transactions can exhaust a small pool.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

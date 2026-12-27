@@ -1,0 +1,61 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Which name belongs in a seed script?"} view="route" runs={[
+  {
+    "input": "JPQL",
+    "path": [
+      "Class|Patient",
+      "Attribute|birthDate",
+      "JPQL|p.birthDate"
+    ],
+    "explanation": "The query addresses the Java model."
+  },
+  {
+    "input": "SQL",
+    "path": [
+      "Table|patient",
+      "Column|birth_date",
+      "SQL|birth_date"
+    ],
+    "explanation": "The script addresses the physical schema."
+  },
+  {
+    "input": "Old schema",
+    "path": [
+      "Script|birth_date",
+      "Existing|birthDate",
+      "Database|unknown column"
+    ],
+    "explanation": "Inspect the existing table and naming strategy before changing the mapping.",
+    "failed": true
+  }
+]} />
+
+`@Entity` makes an object persistent. `@Table` can map a User class to `jpa_user`. `@Id` identifies the entity, while `@GeneratedValue` asks the provider to arrange key generation. Keep a protected or public no-argument constructor for portable JPA entities.
+
+```java
+@Entity
+@Table(name = "patient")
+class Patient {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    @Column(name = "birth_date", nullable = false)
+    private LocalDate birthDate;
+    private String name;
+    protected Patient() {}
+}
+```
+
+Boot's common physical naming strategy maps `bloodGroup` to `blood_group`. Even an explicit logical name can pass through a physical naming strategy. Inspect generated SQL and the actual catalog. A column's nullability alone cannot give a user a useful form error.
+
+<ReasoningCheck>
+
+Why use a nullable Long for an identity column in Java?
+
+<ReasoningAnswer>
+
+Before the insert, null expresses that no generated ID exists. After insertion the database supplies the key.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

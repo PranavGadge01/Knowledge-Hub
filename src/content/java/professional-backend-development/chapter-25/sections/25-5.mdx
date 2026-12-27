@@ -1,0 +1,51 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Where does the next inspection belong?"} view="route" runs={[
+  {
+    "input": "401",
+    "path": [
+      "Request|no account",
+      "Inspect|Basic auth",
+      "Retry|GET /csrf"
+    ],
+    "explanation": "Confirm authentication before changing the payload."
+  },
+  {
+    "input": "403",
+    "path": [
+      "Request|editor POST",
+      "Inspect|cookie and token",
+      "Retry|same session"
+    ],
+    "explanation": "Check authorization and CSRF separately."
+  },
+  {
+    "input": "409",
+    "path": [
+      "Request|reused ID",
+      "Inspect|GET /courses/1",
+      "Compare|original values"
+    ],
+    "explanation": "Confirm whether a previous request already succeeded."
+  }
+]} />
+
+Start with the smallest failing request. Record method, path, content type, safe input, status and response. In Postman use the project README to authenticate, fetch a token, retain its session cookie and replay the sample POST. Keep credentials and tokens out of exported collections.
+
+```json
+{"id":1,"name":"Spring","duration":30}
+```
+
+Place a breakpoint at the first layer that could produce the symptom. If the controller is never reached, inspect the filter chain and binding logs. If the returned ID exists but the row differs, compare transaction boundaries and SQL. Convert the reproduction into an automated regression test.
+
+<ReasoningCheck>
+
+Why avoid retrying every POST after a timeout?
+
+<ReasoningAnswer>
+
+The first write may already have committed. Check the resource or use a designed idempotency mechanism before repeating it.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

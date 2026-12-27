@@ -1,0 +1,173 @@
+{
+  "chapter": 18,
+  "project": "product-desk",
+  "topics": [
+    {
+      "number": "18.1",
+      "name": "Business logic and cross-cutting concerns",
+      "source": [
+        {
+          "file": "10.pdf",
+          "pages": [
+            8,
+            9
+          ]
+        }
+      ],
+      "concept": "Where should an announcement live?",
+      "visual": "timeline",
+      "branches": [
+        "Inline",
+        "Aspect"
+      ],
+      "evidence": "Validation changes which products can exist. A timing policy can observe many operations independently.",
+      "code": "java"
+    },
+    {
+      "number": "18.2",
+      "name": "Join points, proxies and self-invocation",
+      "source": [
+        {
+          "file": "10.pdf",
+          "pages": [
+            9,
+            10
+          ]
+        }
+      ],
+      "concept": "Does this call cross a proxy?",
+      "visual": "route",
+      "branches": [
+        "Injected service",
+        "Manual instance",
+        "Internal call"
+      ],
+      "evidence": "An internal call does not enter the managed proxy a second time.",
+      "code": "java"
+    },
+    {
+      "number": "18.3",
+      "name": "Reading execution and within expressions",
+      "source": [
+        {
+          "file": "10.pdf",
+          "pages": [
+            9,
+            11
+          ]
+        }
+      ],
+      "concept": "Which executions match the named pointcut?",
+      "visual": "route",
+      "branches": [
+        "createProduct",
+        "remove",
+        "Other service"
+      ],
+      "evidence": "Two dots in the argument list allow any number of parameters, including zero.",
+      "code": "java"
+    },
+    {
+      "number": "18.4",
+      "name": "Before, after and the two exits",
+      "source": [
+        {
+          "file": "10.pdf",
+          "pages": [
+            10,
+            11
+          ]
+        }
+      ],
+      "concept": "Which callback announces a failed product?",
+      "visual": "timeline",
+      "branches": [
+        "Normal return",
+        "Rejected name",
+        "Original @After"
+      ],
+      "evidence": "After advice has finally semantics. Reserve an announcement about a returned product for a normal return.",
+      "code": "java"
+    },
+    {
+      "number": "18.5",
+      "name": "Around advice and Product Desk",
+      "source": [
+        {
+          "file": "10.pdf",
+          "pages": [
+            10,
+            11
+          ]
+        },
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            2,
+            2
+          ]
+        }
+      ],
+      "concept": "What can proceed change?",
+      "visual": "timeline",
+      "branches": [
+        "One call",
+        "Failure",
+        "Two calls"
+      ],
+      "evidence": "A finally block measures both exits. Returning from finally could hide the original failure.",
+      "code": "java"
+    }
+  ],
+  "pages": [
+    {
+      "file": "10.pdf",
+      "page": 8,
+      "detail": "Dispatcher, MVC structure and Product example split across pages 8 and 9.",
+      "topics": [
+        "18.1"
+      ]
+    },
+    {
+      "file": "10.pdf",
+      "page": 9,
+      "detail": "Cross-cutting work, join point and advice, service screenshot and beginning of expression breakdown.",
+      "topics": [
+        "18.1",
+        "18.2",
+        "18.3"
+      ]
+    },
+    {
+      "file": "10.pdf",
+      "page": 10,
+      "detail": "Pointcut parts, product announcement code, call order and five advice types.",
+      "topics": [
+        "18.2",
+        "18.3",
+        "18.4",
+        "18.5"
+      ]
+    },
+    {
+      "file": "10.pdf",
+      "page": 11,
+      "detail": "End of pointcut slide, alternate within expression and incomplete screenshot.",
+      "topics": [
+        "18.3",
+        "18.4",
+        "18.5"
+      ]
+    },
+    {
+      "file": "cwd syllabus(1).pdf",
+      "page": 2,
+      "detail": "XML and AOP, data access, MVC and validation.",
+      "topics": [
+        "18.5"
+      ]
+    }
+  ],
+  "corrections": "After advice runs even on failure. The project uses after-returning for success. The invalid within pattern is corrected. Inline logging and success events are distinguished. Durations in the lab are illustrative.",
+  "report": "Product Desk uses Boot 3.5.12 and targets Java 17. Maven 3.9.16 with Microsoft JDK 21.0.10 ran `mvn -B -ntp clean verify`. Four tests passed including all four wiring paths, qualifier and scope checks, profile resolution and successful and rejected product creation. The log showed Announcing product 1 and Rejected product on separate requests. Desktop and mobile browser tests traversed every simulation branch, revision and practice. Eight sampled axe scans across the volume reported no violations."
+}

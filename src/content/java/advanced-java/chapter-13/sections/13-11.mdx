@@ -36,11 +36,18 @@ A student may have one private profile. A one-to-one relationship can use a uniq
 
 Students can attend many courses and courses can contain many students. A relational join table stores pairs. A direct `@ManyToMany` with `@JoinTable` is suitable when the link is only membership. If enrollment carries a date, grade, status or seat reservation, it deserves an **Enrollment entity** with two `@ManyToOne` links and a uniqueness constraint on `(student_id, course_id)`. That is the design used in the project’s persistence extension.
 
+<ConceptLab id="enrollment" />
+
+<details className="technical-details original-diagram">
+<summary>Original text diagram</summary>
+
 ```text
 Student 101 ← Enrollment 501 → Course 7
                   │
              enrolledOn, grade
 ```
+
+</details>
 
 The arrows show references whose keys are stored in the enrollment row. They are not extra copies of the complete Student and Course data.
 
@@ -56,16 +63,16 @@ Try the inverse-only edit first, then the owning edit, then both. Compare the Ja
 
 Unidirectional relationships expose one navigation direction. Bidirectional ones expose both and require synchronization. Add the reverse collection only when application behavior needs it; every association adds loading, equality and serialization considerations.
 
-
-### Understand the why and how
-
 An association maps references between entities to relational relationships. Usually a foreign key or join table represents the connection. The owning side determines which relationship changes the mapping uses for database updates. Cascades and orphan-removal rules are additional lifecycle choices.
+
+<ReasoningCheck>
 
 Attach a student to a department and ensure the owning side holds the intended association. Explain how a Java reference change corresponds to a foreign-key update and why both sides of a bidirectional object relationship need consistent state.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 The relationship's owning side determines the database association for the mapping. When one side's Java reference changes, the eventual SQL can alter its foreign key or join table. Keep both sides consistent in memory and choose cascade and removal rules deliberately.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

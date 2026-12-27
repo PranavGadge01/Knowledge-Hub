@@ -1,0 +1,60 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Which request reaches the handler?"} view="timeline" runs={[
+  {
+    "input": "GET /courses/1",
+    "path": [
+      "DispatcherServlet|GET",
+      "HandlerMapping|get(id)",
+      "HandlerAdapter|id = 1",
+      "Controller|service.get(1)"
+    ],
+    "explanation": "The adapter resolves arguments before invoking the selected method."
+  },
+  {
+    "input": "PATCH /courses/1",
+    "path": [
+      "Path|known",
+      "Verb|no PATCH",
+      "Response|405"
+    ],
+    "explanation": "After security checks, MVC can distinguish a known path from an unsupported verb.",
+    "failed": true
+  },
+  {
+    "input": "GET /courses/abc",
+    "path": [
+      "Path|matches",
+      "Convert to long|fails",
+      "Response|400"
+    ],
+    "explanation": "The service never sees an invalid number.",
+    "failed": true
+  }
+]} />
+
+The servlet container dispatches HTTP requests. Spring MVC uses `DispatcherServlet` as a front controller behind the filters. A handler mapping selects a method using the path, verb and other conditions. A handler adapter knows how to invoke it and process its return value.
+
+```java
+@RestController
+@RequestMapping("/courses")
+class Reads {
+    @GetMapping("/{id}")
+    CourseData one(@PathVariable long id) { return service.get(id); }
+    // service supplied by constructor
+}
+```
+
+Put controllers under the application’s component-scan root. Class-level mappings share a prefix. `@PostMapping` is shorthand for a request mapping with the POST method. A plain `@Controller` can choose a view. A REST controller writes response bodies.
+
+<ReasoningCheck>
+
+Why can a missing login hide a routing problem?
+
+<ReasoningAnswer>
+
+Security filters can reject the request before MVC attempts route matching. Verify authentication before interpreting a routing result.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

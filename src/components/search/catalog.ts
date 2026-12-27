@@ -1,8 +1,8 @@
 import { chapters, subjects, subjectPath, sectionHref } from '../../content/library'
 import type { Assessment, Chapter, Subject } from '../../content/types'
-import { createSearchIndex, extractSearchText, type SearchDocument } from './model'
+import { createSearchIndex, type SearchDocument } from './model'
 
-const articles = import.meta.glob<string>('../../content/**/*.mdx', { query: '?raw', import: 'default', eager: true })
+const articles = import.meta.glob<string>('../../content/**/*.mdx', { query: '?passages', import: 'default', eager: true })
 const assessments = import.meta.glob<Assessment>('../../content/**/assessment.ts', { eager: true })
 
 const loadArticle = (path: string) => articles[`../../content/${path}`] ?? ''
@@ -12,7 +12,7 @@ export function buildSearchDocuments(subjectList: Subject[], chapterList: Chapte
   for (const subject of subjectList) {
     const path = subjectPath(subject.id)
     documents.push({ id: subject.id, title: subject.name, subject: subject.name, href: path, text: subject.description })
-    documents.push({ id: `${subject.id}-guide`, title: 'Handbook guide', subject: subject.name, href: `${path}/handbook-guide`, text: extractSearchText(readArticle(subject.guide)) })
+    documents.push({ id: `${subject.id}-guide`, title: 'Handbook guide', subject: subject.name, href: `${path}/handbook-guide`, text: readArticle(subject.guide) })
     const available = chapterList.filter(chapter => chapter.subjectId === subject.id)
     const numbers = new Set(available.map(chapter => chapter.number))
     for (const volume of subject.volumes) {
@@ -29,21 +29,21 @@ export function buildSearchDocuments(subjectList: Subject[], chapterList: Chapte
     for (const chapter of available) {
       documents.push({
         id: chapter.id, title: chapter.title, subject: subject.name, href: chapter.path,
-        text: [chapter.description, extractSearchText(readArticle(chapter.intro)), ...chapter.objectives, chapter.tags.join(' ')].join('\n\n'),
+        text: [chapter.description, readArticle(chapter.intro), ...chapter.objectives, chapter.tags.join(' ')].join('\n\n'),
       })
       for (const section of chapter.sections) {
         documents.push({
           id: section.id, title: section.title, subject: subject.name, chapter: chapter.title, section: `Section ${section.number}`,
-          href: sectionHref(chapter, section.anchor), text: extractSearchText(readArticle(section.file)),
+          href: sectionHref(chapter, section.anchor), text: readArticle(section.file),
         })
       }
       if (chapter.revision) {
         documents.push({ id: `${chapter.id}:revision`, title: 'Quick revision', subject: subject.name, chapter: chapter.title,
-          section: 'Quick revision', href: `${chapter.path}?mode=revision`, text: extractSearchText(readArticle(chapter.revision)) })
+          section: 'Quick revision', href: `${chapter.path}?mode=revision`, text: readArticle(chapter.revision) })
       }
       if (chapter.practice) {
         documents.push({ id: `${chapter.id}:practice`, title: 'Practice with simulations', subject: subject.name, chapter: chapter.title,
-          section: 'Practice', href: `${chapter.path}?mode=practice#experiments`, text: extractSearchText(readArticle(chapter.practice)) })
+          section: 'Practice', href: `${chapter.path}?mode=practice#experiments`, text: readArticle(chapter.practice) })
       }
       const authored = readAssessment(chapter)
       if (!authored) continue

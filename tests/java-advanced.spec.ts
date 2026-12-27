@@ -17,10 +17,12 @@ test('Advanced Java routes, modes, anchors and reloads load directly', async ({ 
     const url = root + chapter.slug
     await page.goto(url + '#section-' + chapter.number + '-1')
     await expect(page.getByRole('heading', { level: 1, name: chapter.title, exact: true })).toBeVisible()
-    await expect(page.locator('.reading-section')).toHaveCount(chapter.sections)
+    await expect(page.locator('.reading-section')).toHaveCount(1)
+    await expect(page.locator('.chapter-outline ul a')).toHaveCount(chapter.sections)
     await expect(page.locator('#section-' + chapter.number + '-1')).toBeVisible()
     await page.reload()
-    await expect(page.locator('.reading-section')).toHaveCount(chapter.sections)
+    await expect(page.locator('.reading-section')).toHaveCount(1)
+    await expect(page.locator('.chapter-outline ul a')).toHaveCount(chapter.sections)
     await page.goto(url + '?mode=revision')
     await expect(page.getByRole('heading', { level: 2, name: 'Quick revision', exact: true })).toBeVisible()
     await page.goto(url + '?mode=practice')
@@ -46,7 +48,7 @@ test('all four complete project links return ZIP files', async ({ page, request 
 })
 
 test('JDBC tracks the query and cursor while the pool releases the oldest waiting request', async ({ page }) => {
-  await page.goto(root + chapters[0].slug + '#section-10-7')
+  await page.goto(root + chapters[0].slug + '#section-10-1')
   const pipeline = page.locator('#section-10-1').getByRole('region', { name: 'JDBC execution pipeline' })
   await pipeline.getByLabel('Student ID').selectOption('4')
   const next = pipeline.getByRole('button', { name: 'Next step', exact: true })
@@ -63,6 +65,7 @@ test('JDBC tracks the query and cursor while the pool releases the oldest waitin
   for (let step = 0; step < 6; step += 1) await next.click()
   await expect(pipeline.getByText('StudentSummary[id=2, name=Ravi]', { exact: true })).toHaveCount(2)
 
+  await page.locator('.chapter-outline a[href$="#section-10-7"]').click()
   const pool = page.getByRole('region', { name: 'Database connection-pool simulator' })
   for (let count = 0; count < 3; count += 1) await pool.getByRole('button', { name: 'Incoming request', exact: true }).click()
   await expect(pool).toContainText('Request 3 · waiting')
@@ -88,6 +91,7 @@ test('Servlet request, lifecycle, commit and race labs handle changed input and 
   await request.getByRole('button', { name: 'Reset', exact: true }).click()
   await expect(request.getByRole('combobox', { name: 'Method', exact: true })).toHaveValue('GET')
 
+  await page.locator('.chapter-outline a[href$="#section-11-10"]').click()
   const lifecycle = page.getByRole('region', { name: 'Servlet lifecycle simulator' })
   await lifecycle.getByRole('button', { name: 'Send GET request', exact: true }).click()
   await expect(lifecycle).toContainText('requests served: 1')
@@ -96,6 +100,7 @@ test('Servlet request, lifecycle, commit and race labs handle changed input and 
   await lifecycle.getByRole('button', { name: 'Reset', exact: true }).click()
   await expect(lifecycle).toContainText('State: unloaded')
 
+  await page.locator('.chapter-outline a[href$="#section-11-13"]').click()
   const buffer = page.getByRole('region', { name: 'Response buffering experiment' })
   await buffer.getByRole('button', { name: 'Write', exact: true }).click()
   await buffer.getByRole('button', { name: 'Flush', exact: true }).click()
@@ -104,6 +109,7 @@ test('Servlet request, lifecycle, commit and race labs handle changed input and 
   await buffer.getByRole('button', { name: 'New request', exact: true }).click()
   await expect(buffer.locator('.lab-log')).toContainText('Committed: false')
 
+  await page.locator('.chapter-outline a[href$="#section-11-15"]').click()
   const race = page.getByRole('region', { name: 'Concurrent servlet shared-field race' })
   for (let step = 0; step < 3; step += 1) await race.getByRole('button', { name: 'Run next interleaving', exact: true }).click()
   await expect(race.locator('.lab-log')).toContainText('data leak')
@@ -111,6 +117,7 @@ test('Servlet request, lifecycle, commit and race labs handle changed input and 
   for (let step = 0; step < 3; step += 1) await race.getByRole('button', { name: 'Run next interleaving', exact: true }).click()
   await expect(race.locator('.lab-log')).toContainText('A responds: Welcome Asha.')
 
+  await page.locator('.chapter-outline a[href$="#section-11-16"]').click()
   const walkthrough = page.locator('#section-11-16').getByRole('region', { name: 'Forward versus redirect walkthrough' })
   const advance = walkthrough.getByRole('button', { name: 'Next step', exact: true })
   for (let step = 0; step < 3; step += 1) await advance.click()
@@ -123,6 +130,7 @@ test('Servlet request, lifecycle, commit and race labs handle changed input and 
   await walkthrough.getByRole('button', { name: 'Reset', exact: true }).click()
   await expect(walkthrough.getByText('/first', { exact: true })).toHaveCount(2)
 
+  await page.locator('.chapter-outline a[href$="#section-11-18"]').click()
   const integrated = page.locator('#section-11-18').getByRole('region', { name: 'Integrated web application explorer' })
   await integrated.getByLabel('Student ID', { exact: true }).fill('-1')
   for (let step = 0; step < 4; step += 1) await integrated.getByRole('button', { name: 'Advance request', exact: true }).click()
@@ -140,6 +148,7 @@ test('JSP dispatch and access labs model response and authorization boundaries',
   await dispatch.getByRole('combobox', { name: 'Operation', exact: true }).selectOption('include')
   await dispatch.getByRole('button', { name: 'Dispatch request', exact: true }).click()
   await expect(dispatch.locator('.lab-log')).toContainText('header/status changes ignored')
+  await page.locator('.chapter-outline a[href$="#section-12-9"]').click()
   const access = page.getByRole('region', { name: 'Authentication versus authorization' })
   await access.getByRole('combobox', { name: 'Resource', exact: true }).selectOption('/app/students')
   await expect(access.locator('.lab-status')).toContainText('403')
@@ -182,10 +191,12 @@ test('new quiz and progress persist while Chapter 9 state and anchors stay stabl
   await expect(quiz).toContainText('Latest saved score 15/15')
   await page.goto(servlet + '#section-11-1')
   await expect(newSection.getByRole('button', { name: /remove.*bookmark/i })).toBeVisible()
-  await expect(newSection.getByRole('button', { name: /undo|incomplete|completed/i })).toBeVisible()
+  await expect(newSection.getByRole('button', { name: 'Mark section incomplete', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await expect(newSection.getByRole('button', { name: 'Topic completed', exact: true })).toHaveAttribute('aria-pressed', 'true')
   await page.goto(earlier + '#section-9-1')
   await expect(oldSection.getByRole('button', { name: /remove.*bookmark/i })).toBeVisible()
-  await expect(oldSection.getByRole('button', { name: /undo|incomplete|completed/i })).toBeVisible()
+  await expect(oldSection.getByRole('button', { name: 'Mark section incomplete', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await expect(oldSection.getByRole('button', { name: 'Topic completed', exact: true })).toHaveAttribute('aria-pressed', 'true')
 })
 
 test('Advanced Java routes stay within mobile/tablet/desktop viewports in both themes', async ({ page }) => {
@@ -196,7 +207,9 @@ test('Advanced Java routes stay within mobile/tablet/desktop viewports in both t
         await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
         await page.setViewportSize({ width, height: width < 768 ? 812 : 960 })
         await page.goto(root + chapter.slug + '#section-' + chapter.number + '-1')
-        await expect(page.locator('.reading-section')).toHaveCount(chapter.sections)
+        await expect(page.locator('.reading-section')).toHaveCount(1)
+        await expect(page.locator('.chapter-outline ul a')).toHaveCount(chapter.sections)
+        if(await page.locator('html').getAttribute('data-theme')!==theme)await page.getByRole('button',{name:'Switch to '+theme+' theme'}).click()
         await expect(page.locator('html')).toHaveAttribute('data-theme', theme)
         await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
         await page.screenshot({ path: 'tmp/playwright/screenshots/advanced-' + chapter.number + '-' + width + '-' + theme + '.png', animations: 'disabled' })

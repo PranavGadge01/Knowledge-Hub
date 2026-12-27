@@ -125,21 +125,17 @@ Amit: 95 Neha: 85 Rahul: 85
 
 Marks are sorted descending. Students with equal marks are sorted by name, followed by ID if needed.
 
-Interactive collection sorting laboratory
+When sorting by descending marks, compare the names when two students tie.
 
-Sort by
+| Position | ID | Name | Marks |
+| --- | --- | --- | --- |
+| 1 | 102 | Amit | 95 |
+| 2 | 105 | Arjun | 92 |
+| 3 | 103 | Neha | 85 |
+| 4 | 101 | Rahul | 85 |
+| 5 | 104 | Priya | 78 |
 
-Marks Direction Ascending Descending Position ID Name Marks
-
-1 102 Amit 95
-
-2 105 Arjun 92
-
-3 103 Neha 85
-
-4 101 Rahul 85
-
-5 104 Priya 78
+<JavaNextLab chapter={7} id="collection-sorting" />
 
 ```java
 
@@ -235,20 +231,16 @@ The List.sort() contract requires stability. The exact internal algorithm is an 
 
 Sorting primitive arrays can involve different algorithms.
 
-## Interactive experiment
-
-<JavaNextLab chapter={7} id="collection-sorting" />
-
-
-### Understand the why and how
-
 Comparable defines a class's natural ordering, and Comparator is an external ordering rule that can be supplied to a sorting operation or ordered collection. Both report relative ordering through a comparison result.
+
+<ReasoningCheck>
 
 Sort Student objects by roll number, then use another comparator to sort by marks. The objects can stay the same while their encounter order changes. Explain why returning a negative or positive value communicates ordering rather than a distance.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 The comparator by roll number and the comparator by marks describe different order relationships over the same students. Only the sign of the comparison result matters for relative ordering, and a zero result expresses equivalence under that rule.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

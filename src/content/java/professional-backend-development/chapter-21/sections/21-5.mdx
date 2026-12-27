@@ -1,0 +1,55 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"How many selects load doctors for three departments?"} view="route" runs={[
+  {
+    "input": "Lazy loop",
+    "path": [
+      "Root query|1",
+      "Collections|3 uncached",
+      "Total|4 selects"
+    ],
+    "explanation": "With no batching, each initialized collection costs a query."
+  },
+  {
+    "input": "Left fetch join",
+    "path": [
+      "Root and doctors|1 query",
+      "Rows|parent repeated",
+      "Extra selects|0"
+    ],
+    "explanation": "A single select can return more rows because each pair occupies a row."
+  },
+  {
+    "input": "EntityGraph",
+    "path": [
+      "Root|departments",
+      "Attributes|doctors",
+      "SQL count|inspect plan"
+    ],
+    "explanation": "A graph describes what must be loaded. Check how the provider fulfills it."
+  }
+]} />
+
+Lazy loading defers work until navigation when the provider can do so. Eager loading requires the association to be available and can still cause separate queries. To-one associations default to eager and collections default to lazy. Loading a lazy collection after its context closes can fail.
+
+```java
+@Query("select distinct d from Department d left join fetch d.doctors")
+List<Department> withDoctors();
+
+@EntityGraph(attributePaths = "doctors")
+List<Department> findByName(String name);
+```
+
+A left join retains departments with no doctors. Map a DTO while the data is available. For a paged collection fetch, consider paging root IDs first and fetching associations for those IDs in a second query. Restore the page order explicitly.
+
+<ReasoningCheck>
+
+Why can a single fetch join still be expensive?
+
+<ReasoningAnswer>
+
+A parent with many children repeats parent columns across many rows. Measure row count and transferred data as well as SQL count.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

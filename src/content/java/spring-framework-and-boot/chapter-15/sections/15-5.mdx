@@ -1,0 +1,53 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Can a Java caller forget the engine?"} view="compare" runs={[
+  {
+    "input": "Constructor",
+    "path": [
+      "new Car(engine)|required argument",
+      "After return|field assigned"
+    ],
+    "explanation": "A final reference and a null check can enforce the invariant."
+  },
+  {
+    "input": "Setter",
+    "path": [
+      "new Car()|no engine yet",
+      "setEngine|ready later"
+    ],
+    "explanation": "A caller can observe a partially configured object."
+  },
+  {
+    "input": "Field",
+    "path": [
+      "new Car()|null field",
+      "Plain caller|still null"
+    ],
+    "explanation": "Container post-processing only runs on managed objects."
+  }
+]} />
+
+**Why prefer the constructor for mandatory dependencies?** A caller sees the contract immediately. A single constructor on a managed class normally needs no `@Autowired`. Multiple constructors need an unambiguous selection rule. A constructor argument can still be null in manual code, so check it if correctness depends on it.
+
+```java
+Car(Engine engine) {
+    this.engine = Objects.requireNonNull(engine);
+}
+// Optional instrumentation can retain a safe default.
+@Autowired(required = false)
+void setRecorder(Recorder recorder) { this.recorder = recorder; }
+```
+
+Setter injection works for optional collaborators if a safe fallback exists. An ordinary annotated setter is required unless configured otherwise. An annotated field such as `@Autowired private Engine engine` is populated after construction. That rules out reading it in the constructor and makes isolated tests harder. Repeatedly adding constructor arguments can also expose a class with too many responsibilities.
+
+<ReasoningCheck>
+
+Why is a no-argument constructor followed by a mandatory setter awkward for an isolated test?
+
+<ReasoningAnswer>
+
+The test can accidentally call drive before wiring the setter. A required constructor parameter makes the incomplete setup visible at compile time.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

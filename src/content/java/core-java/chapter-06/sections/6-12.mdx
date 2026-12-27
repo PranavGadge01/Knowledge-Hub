@@ -180,16 +180,16 @@ The variable must satisfy the applicable final or effectively final rule.
 
 Try-with-resources is normally the preferred approach for files, sockets, JDBC connections and other AutoCloseable resources owned by the current operation.
 
-
-### Understand the why and how
-
 A resource can own external state such as a file handle. Try-with-resources uses the AutoCloseable contract to invoke close when execution leaves the statement. Resources initialized successfully are closed in reverse order.
+
+<ReasoningCheck>
 
 Open a reader in the resource declaration, then read a line. Even if reading throws, the closing action is attempted. Explain why memory collection cannot guarantee timely release and why ownership determines who should close a stream.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 The resource-owning try statement arranges closure on both normal and abrupt completion. An external handle must be closed when the operation finishes, independently of object reachability. Borrowed resources need an explicit ownership agreement before closing.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

@@ -1,0 +1,21 @@
+### Prove the service test can fail
+
+Check that the test detects a real behavioral regression.
+
+[Download the Maven project](/assets/java/course-api.zip). Unzip it and open the directory containing `pom.xml`. Run `mvn clean verify` before making changes.
+
+In a disposable copy, remove the row-count guard while retaining the DAO call. Run `mvn -Dtest=CourseServiceTest test` and inspect the failure. Restore the guard and run the full suite.
+
+<ReasoningCheck>
+
+Why run the broken version?
+
+<ReasoningAnswer>
+
+It demonstrates that the assertion is sensitive to the exact regression the test claims to prevent.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Official reference](https://docs.spring.io/spring-boot/3.5/reference/testing/spring-boot-applications.html).

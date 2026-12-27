@@ -1,0 +1,54 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Which implementation receives this call?"} view="route" runs={[
+  {
+    "input": "Inherited save",
+    "path": [
+      "Proxy|save",
+      "Base|SimpleJpaRepository",
+      "Provider|persist or merge"
+    ],
+    "explanation": "Shared CRUD behavior comes from the repository base."
+  },
+  {
+    "input": "Derived method",
+    "path": [
+      "Proxy|findByName",
+      "Parser|name",
+      "Provider|query by name"
+    ],
+    "explanation": "Query lookup uses entity properties."
+  },
+  {
+    "input": "Misspelling",
+    "path": [
+      "Method|findByNmae",
+      "Property|missing",
+      "Bootstrap|query error"
+    ],
+    "explanation": "Check the Java name and the startup exception.",
+    "failed": true
+  }
+]} />
+
+**If JPA internally uses SimpleJpaRepository, why don’t we extend it directly?** Spring Data JPA supplies this base class. It creates a proxy for your interface, combines base methods with query methods and custom fragments, and applies configured advice.
+
+```java
+interface PatientRepository extends JpaRepository<Patient, Long> {
+    List<Patient> findByName(String name);
+}
+```
+
+`Repository` marks the domain and ID types. In current Spring Data, CRUD and sorting are separate contracts. `JpaRepository` brings list-based CRUD, paging and sorting together and adds JPA operations such as `flush`. Subclassing the base yourself couples the code to construction details and alone provides no derived method implementation.
+
+<ReasoningCheck>
+
+How can you add one specialized search without replacing the whole repository?
+
+<ReasoningAnswer>
+
+Define a repository fragment interface with an implementation and extend that interface alongside JpaRepository.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

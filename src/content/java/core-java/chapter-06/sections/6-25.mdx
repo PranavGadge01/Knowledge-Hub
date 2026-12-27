@@ -431,16 +431,16 @@ The command-line error handling is intentionally simple; a production CLI should
 
 <JavaNextLab chapter={6} id="student-file-app" />
 
-
-### Understand the why and how
-
 Trace the StudentFileApp from input to the in-memory student object and the persistent file. Identify the parse step, the bytes or characters written, the resource that owns the open handle, and the method that communicates a failure.
+
+<ReasoningCheck>
 
 Predict what happens when the input is invalid and when the target file cannot be opened. Explain why the program must report these outcomes differently.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 Malformed student input fails validation or parsing before a successful save. Failure to open or write the target arises at the I/O layer. The application should communicate which operation failed and close any resources it acquired.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

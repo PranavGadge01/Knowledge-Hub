@@ -137,7 +137,7 @@ ByteBuffer maintains important state:
 | `clear()` | Sets position to zero and limit to capacity for reuse. It does not erase the stored bytes. |
 | `compact()` | Moves unread elements to the beginning and prepares the buffer for additional writing. |
 
-<Flow steps={['Allocate buffer', 'Read bytes into buffer', 'flip for reading', 'Write or consume bytes', 'clear for reuse']} />
+<Flow steps={['Allocate buffer', 'Read bytes into buffer', 'flip for reading', 'Write or consume bytes', 'clear for reuse']} samples={["position 0 · limit 8","position 3 · limit 8","position 0 · limit 3","position 3 · limit 3","position 0 · limit 8"]} states={["An eight-byte buffer starts in write mode.","A read supplies three bytes. The next write would start at index three.","flip marks the written prefix as the readable range.","Consuming all three bytes leaves zero remaining. A partial write would require another call.","clear restores capacity for reuse without erasing the underlying bytes."]} experiment="bytebuffer" />
 
 If only part of the readable buffer is consumed, `compact()` can preserve its unread bytes while preparing for more input.
 
@@ -179,37 +179,9 @@ public class ChannelCopyDemo {
 
 The inner while loop handles the possibility of a partial channel write.
 
-Interactive ByteBuffer state explorer
+After `allocate(8)`, the position is 0, the limit is 8 and all eight slots are writable. Watch the limit when you flip the buffer for reading.
 
-ByteBuffer — capacity 8
-
-—
-
-0 —
-
-1 —
-
-2 —
-
-3 —
-
-4 —
-
-5 —
-
-6 —
-
-7 position
-
-limit
-
-Position 0 Limit 8 Remaining 8
-
-allocate(8)
-
-Ready to receive bytes.
-
-Reset Next operation
+<JavaNextLab chapter={6} id="byte-buffer" />
 
 Does NIO always mean non-blocking I/O?
 
@@ -219,20 +191,16 @@ FileChannel operations are generally blocking.
 
 NIO includes multiple abstractions, some of which support non-blocking operation, especially selectable network channels. The use of a buffer or channel does not automatically make every I/O operation asynchronous.
 
-## Interactive experiment
-
-<JavaNextLab chapter={6} id="byte-buffer" />
-
-
-### Understand the why and how
-
 A data stream provides typed binary operations, while random-access and NIO facilities can support seeking or working with explicit buffers. Choose the abstraction based on how the data is organized and accessed.
+
+<ReasoningCheck>
 
 Writing an integer followed by a double creates a format the reader must follow in the same order and representation. Explain why consuming the bytes with different type methods changes interpretation.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 A binary int and double have different representations and byte widths under the DataOutput/DataInput protocol. The reader must consume the corresponding format in order. Reading using a different type changes the byte interpretation and shifts later reads.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

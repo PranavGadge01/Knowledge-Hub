@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { SimulationShell } from '../java-fundamentals/SimulationShell'
 import { ObjectGraph } from '../java-oop/late/Graph'
-import { Action, Choices, Input, JavaSample, Metrics, ReferencePair, ResetButton, Select, Slider, Slots } from './Controls'
+import { Action, Choices, Input, JavaSample, Metrics, ReferencePair, ResetButton, Select, Slider } from './Controls'
 import { builderCapacity, concatCost, parseJavaInt, reverseBuilder, unicodeInfo } from './text-model'
 
 const initialString = 'Java'
@@ -78,7 +78,17 @@ function Builder() {
   const preview = Array.from({length:Math.min(capacity,48)},(_,i) => value[i] ? String(value.charCodeAt(i).toString(16)).toUpperCase() : '')
   return <SimulationShell title="StringBuilder laboratory" instruction="Edit a modeled builder and observe length, capacity and UTF-16 storage.">
     <Metrics rows={[[ 'Contents',JSON.stringify(value) ],['Length',value.length],['Modeled capacity',capacity]]} />
-    <Slots values={preview} empty="Unused" />
+    <div className="builder-storage">
+      <div className="builder-gauge" role="meter" aria-label="UTF-16 units in use" aria-valuemin={0} aria-valuemax={capacity} aria-valuenow={value.length}>
+        <div style={{width:100*value.length/capacity+'%'}}/>
+      </div>
+      <div className="builder-summary"><span>{value.length} used</span><span>{capacity-value.length} free</span></div>
+      <ol className="builder-units" aria-label="UTF-16 storage in hexadecimal" start={0}>
+        {preview.map((hex,i)=><li key={i} data-used={!!hex} title={'Index '+i}>
+          <small>{i}</small><b key={hex} aria-label={hex||'Unused'}>{hex||'·'}</b>
+        </li>)}
+      </ol>
+    </div>
     <p className="sim-caption">The first 48 slots are shown in hexadecimal. Reverse preserves valid surrogate pairs. Delete removes exactly one UTF-16 unit.</p>
     <Input label="Text to append" value={addition} onChange={setAddition} />
     <div className="sim-controls">

@@ -1,0 +1,57 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Which values reach CourseService?"} view="route" runs={[
+  {
+    "input": "30 hours",
+    "path": [
+      "JSON|number",
+      "Range|1 to 720",
+      "Service|create"
+    ],
+    "explanation": "A valid request still needs a unique ID."
+  },
+  {
+    "input": "Zero hours",
+    "path": [
+      "JSON|0",
+      "Min|fails",
+      "Service|skipped"
+    ],
+    "explanation": "Binding can succeed even when a value is invalid.",
+    "failed": true
+  },
+  {
+    "input": "Broken JSON",
+    "path": [
+      "Parser|incomplete object",
+      "Binding|fails",
+      "Validation|never reached"
+    ],
+    "explanation": "Fix the syntax before testing field constraints.",
+    "failed": true
+  }
+]} />
+
+`@Valid` asks MVC to validate the bound object. Combine `@NotNull` with `@Positive` for a boxed ID since many constraints accept null. `@NotBlank` rejects whitespace-only names. `@Size` bounds their length.
+
+```java
+record CourseData(@NotNull @Positive Long id,
+                  @NotBlank @Size(max = 80) String name,
+                  @Min(1) @Max(720) int duration) {}
+```
+
+For a course code such as CS-101, use `@NotBlank @Pattern(regexp = "[A-Z]{2}-[0-9]{3}")`. For a rule comparing start and end dates, declare a type-level constraint backed by a `ConstraintValidator`. Handle missing fields separately. A database uniqueness constraint is still needed for concurrent requests.
+
+*Handbook extension based on the syllabus.*
+
+<ReasoningCheck>
+
+If duration is absent, can you distinguish it from zero on a primitive int?
+
+<ReasoningAnswer>
+
+With typical default binding both can produce zero. Use a boxed Integer and NotNull to distinguish absence.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

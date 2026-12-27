@@ -1,0 +1,66 @@
+### 18.1 Business logic and cross-cutting concerns
+
+Validation changes which products can exist. A timing policy can observe many operations independently.
+
+**Check** What belongs inside the product rule?
+
+<details>
+<summary>Show answer</summary>
+
+Validate a product name
+
+</details>
+
+### 18.2 Join points, proxies and self-invocation
+
+An internal call does not enter the managed proxy a second time.
+
+**Check** Why does this.createProduct skip its usual advice?
+
+<details>
+<summary>Show answer</summary>
+
+The call stays inside the target
+
+</details>
+
+### 18.3 Reading execution and within expressions
+
+Two dots in the argument list allow any number of parameters, including zero.
+
+**Check** Which expression matches any argument count?
+
+<details>
+<summary>Show answer</summary>
+
+(..)
+
+</details>
+
+### 18.4 Before, after and the two exits
+
+After advice has finally semantics. Reserve an announcement about a returned product for a normal return.
+
+**Check** What runs on both ordinary return and exceptional exit?
+
+<details>
+<summary>Show answer</summary>
+
+@After
+
+</details>
+
+### 18.5 Around advice and Product Desk
+
+A finally block measures both exits. Returning from finally could hide the original failure.
+
+**Check** What keeps elapsed-time logging correct after an exception?
+
+<details>
+<summary>Show answer</summary>
+
+Use finally and let the exception propagate
+
+</details>
+
+[Review the official reference](https://docs.spring.io/spring-framework/reference/core/aop.html).

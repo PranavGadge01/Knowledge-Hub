@@ -1,0 +1,66 @@
+### 25.1 JUnit and a failing service contract
+
+A negative verification catches a call that must never follow failure.
+
+**Check** Which line verifies a forbidden read?
+
+<details>
+<summary>Show answer</summary>
+
+verify with never
+
+</details>
+
+### 25.2 Select the right test slice
+
+A persistence slice exercises repository bootstrap and entity mappings.
+
+**Check** Which focused test exercises a repository mapping?
+
+<details>
+<summary>Show answer</summary>
+
+DataJpaTest
+
+</details>
+
+### 25.3 Prove the request reached validation
+
+Earlier failures can mask the behavior you meant to test.
+
+**Check** Why give an invalid request a valid token?
+
+<details>
+<summary>Show answer</summary>
+
+To reach validation
+
+</details>
+
+### 25.4 Test the production database dialect
+
+SQL and isolation behavior can vary across engines.
+
+**Check** Which check most benefits from the target engine?
+
+<details>
+<summary>Show answer</summary>
+
+Native locking semantics
+
+</details>
+
+### 25.5 Postman and reproducible debugging
+
+A conflicting ID plus a matching resource can indicate the earlier write committed.
+
+**Check** Which observation suggests an earlier successful create?
+
+<details>
+<summary>Show answer</summary>
+
+409 followed by a matching GET
+
+</details>
+
+[Review the official reference](https://docs.spring.io/spring-boot/3.5/reference/testing/spring-boot-applications.html).

@@ -35,9 +35,9 @@ The dots in the package name correspond to directories inside the archive. The m
 
 <figure className="diagram">
 <h4>1 · Compile classpath</h4>
-<Flow steps={['LibraryProbe.java', 'javac searches target/dependency/*', 'Type checked', 'LibraryProbe.class']} />
+<Flow steps={['LibraryProbe.java', 'javac searches target/dependency/*', 'Type checked', 'LibraryProbe.class']} samples={["import ApplicationContext","classpath → dependency JARs","symbol resolved","LibraryProbe.class"]} states={["The source names an external Spring type.","The compiler needs the directory wildcard to locate the class definition.","The compiler can check the type reference without starting Spring.","The output refers to the external class. Compilation does not bundle its JAR."]} experiment="compile-path" />
 <h4>2 · Runtime classpath</h4>
-<Flow steps={['java starts a JVM', 'Load LibraryProbe from manual/', 'Resolve ApplicationContext from a JAR', 'Print its simple name']} />
+<Flow steps={['java starts a JVM', 'Load LibraryProbe from manual/', 'Resolve ApplicationContext from a JAR', 'Print its simple name']} samples={["java → main","manual/LibraryProbe.class","spring-context JAR → type","ApplicationContext"]} states={["The runtime needs its own classpath, even after a successful compile.","The classpath root locates the probe.","A missing runtime dependency can fail here even though javac succeeded.","getSimpleName returns the short type name. No application context needs to be created."]} experiment="run-path" />
 <figcaption>Each command gets its own search path. Remove the external JAR from the second and the first can still succeed.</figcaption>
 </figure>
 
@@ -90,3 +90,15 @@ A call such as `Class.forName("org.springframework.context.ApplicationContext")`
 | Car C1 → engine E1 | `main` chooses, constructs and passes a reference | Constructor, field, dispatch and printed result |
 
 Hand-maintaining a folder of JARs means discovering which other libraries each release needs and removing incompatible old copies. How can the next developer reproduce the set without receiving your entire folder?
+
+<ReasoningCheck>
+
+Both `Car` and `LibraryProbe` compiled with Maven. Why might the plain `java` launch run `Car` successfully but fail when it reaches a Spring reference in `LibraryProbe`?
+
+<ReasoningAnswer>
+
+The compiler had a build classpath supplied by Maven. A separate `java` process uses its own runtime classpath. The car's plain Java code needs no Spring classes, while the probe eventually needs a class the JVM cannot resolve unless the relevant JAR is available at runtime.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

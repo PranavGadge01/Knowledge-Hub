@@ -3,31 +3,31 @@ import { BuildLab } from './BuildLab'
 
 ### University question 1 · Draw both dependency graphs
 
+<ReasoningCheck>
+
 Use three nodes on each side and label each arrow. Indicate which side changes when the user passes `electric` and which changes if Spring is removed.
 
-
-
-
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 Draw Garage project → spring-context → spring-core. Label the arrows “declares” and “requires transitively”. Draw main → Car C1 → ElectricEngine E1. Label the first “creates with E1” and the second “holds a reference to”. Show main creating E1 before C1. Switching the argument changes E1’s type. Removing Spring breaks probe compilation. Giving Engine its own instance box or drawing Maven creating E1 confuses the two graphs. [Review 14.4](/library/java/spring-framework-and-boot/introduction-to-spring-and-maven#section-14-4).
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>
 
 ### University question 2 · Trace a build
 
+<ReasoningCheck>
+
 Explain why `clean package` can report a failed test without producing a JAR. Show each lifecycle boundary and name the goals responsible for the files or reports.
 
-
-
-
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 Start in the clean lifecycle with `clean:clean`. In the default lifecycle, label resource processing, `compiler:compile`, test resource processing, `compiler:testCompile` and `surefire:test`. The report records the failure. With passing tests, `jar:jar` packages the main classes. Do not draw clean as the first default phase or add install after package. [Review 14.7](/library/java/spring-framework-and-boot/introduction-to-spring-and-maven#section-14-7).
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>
 
 ### Workshop 1 · Add a hybrid engine
 

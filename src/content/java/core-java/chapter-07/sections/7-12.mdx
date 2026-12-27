@@ -148,16 +148,16 @@ The same data structure supports both processing policies.
 
 <JavaNextLab chapter={7} id="circular-queue" />
 
-
-### Understand the why and how
-
 A deque supports insertion and removal at both ends. ArrayDeque uses a resizable array-based implementation organized to make end operations efficient. The logical ends can wrap around storage.
+
+<ReasoningCheck>
 
 Add A and B at the back, then remove from the front to obtain A. Using the same end for adding and removing provides stack-style behavior. Explain why a deque can support both patterns.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 Adding A then B at one end and removing at the other produces A first, giving FIFO behavior. Adding and removing at the same end produces B first, giving LIFO behavior. A deque supports both sets of operations.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

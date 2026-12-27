@@ -1,0 +1,51 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Why did the invalid request return 403 instead of 400?"} view="timeline" runs={[
+  {
+    "input": "Token omitted",
+    "path": [
+      "POST|editor",
+      "Security|403",
+      "Validator|never ran"
+    ],
+    "explanation": "The test stopped before reaching the behavior it claimed to verify.",
+    "failed": true
+  },
+  {
+    "input": "Token present",
+    "path": [
+      "POST|editor and CSRF",
+      "Binding|duration = 0",
+      "Validation|400",
+      "Rows|0"
+    ],
+    "explanation": "All preconditions for the field check were met."
+  }
+]} />
+
+A negative test must isolate one failure. Authenticate an editor and include a CSRF token. Send syntactically valid JSON with exactly one invalid value. Assert the status and the absence of a write.
+
+```java
+mvc.perform(post("/courses").with(csrf())
+        .contentType("application/json")
+        .content(SPRING.replace("30", "0")))
+    .andExpect(status().isBadRequest())
+    .andExpect(jsonPath("$.status").value(400));
+assertEquals(0, repo.count());
+```
+
+The fixture uses `@WithMockUser(roles = "EDITOR")` and starts with an empty table. A separate test omits CSRF deliberately. Another authenticates with HTTP Basic to check that the real password provider is wired.
+
+*Handbook extension.*
+
+<ReasoningCheck>
+
+Does WithMockUser prove the configured login works?
+
+<ReasoningAnswer>
+
+No. It supplies a preauthenticated identity. Add a separate request using the actual configured authentication mechanism.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

@@ -1,3 +1,4 @@
+import { StepPlayback } from '../../content/StepPlayback'
 import { useMemo, useState, type ReactNode } from 'react'
 import { ArrowLeft, ArrowRight, Play, Plus, RotateCcw, Terminal, X } from 'lucide-react'
 import { stepIndex } from '../models'
@@ -24,6 +25,7 @@ function TraceControls({ stage, last, onSelect, onReset, nextLabel = 'Next step'
   return <div className="sim-controls">
     <button className="button" type="button" disabled={stage === 0} onClick={() => onSelect(stepIndex(stage, -1, last))}><ArrowLeft size={15} /> Previous</button>
     <button className="button primary" type="button" disabled={stage >= last} onClick={() => onSelect(stepIndex(stage, 1, last))}>{nextLabel} <ArrowRight size={15} /></button>
+    <StepPlayback step={stage} last={last} onStep={onSelect}/>
     {runAll && <button className="button" type="button" disabled={stage >= last} onClick={() => onSelect(last)}><Play size={15} /> Run all</button>}
     <Reset onClick={onReset ?? (() => onSelect(0))} />
   </div>
@@ -155,7 +157,7 @@ function BubbleSort() {
         const negative = value < 0
         const height = `${100 * Math.abs(value) / scale}%`
         return <li key={index} className={active ? 'active' : sorted ? 'sorted' : ''}>
-          <div className="java-sort-bar" aria-hidden="true">
+          <div className="java-sort-bar" data-swap={current.operation==='swap' && active ? index===current.active[0]?'left':'right':undefined} aria-hidden="true">
             <div>{!negative && <span style={{ height }} />}</div><div>{negative && <span style={{ height }} />}</div>
           </div>
           <small>Index {index}</small><code>{value}</code>

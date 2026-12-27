@@ -1,6 +1,6 @@
 ## A Java program that the container calls
 
-<Flow steps={['Browser sends HTTP request', 'Container maps request to servlet', 'Container invokes servlet method', 'Servlet writes response data', 'Container sends HTTP response']} />
+<Flow steps={['Browser sends HTTP request', 'Container maps request to servlet', 'Container invokes servlet method', 'Servlet writes response data', 'Container sends HTTP response']} samples={["GET /hello","/hello → HelloServlet","service → doGet","writer → \"Hello\"","200 OK · Hello"]} states={["The browser sends a method and target.","The container matches the web application and servlet mapping.","A GET request reaches the handler.","The servlet writes the body into the response.","The browser receives HTTP bytes. It never runs the servlet class."]} experiment="hello-request" />
 
 The servlet implements request-specific behavior. The running container provides networking, request routing and servlet lifecycle support.
 
@@ -33,16 +33,16 @@ Tomcat can provide TLS connectors, sessions, configured authentication realms, t
 
 **Interview corner:** why no main()? The container already owns execution and calls the servlet through lifecycle and request callbacks. This callback architecture is an early example of inversion of control.
 
-
-### Understand the why and how
-
 A servlet is a Java component whose lifecycle and request handling are managed by a servlet container. The Servlet API supplies contracts, and a container implementation such as Tomcat provides the machinery that receives HTTP requests and invokes servlet code.
+
+<ReasoningCheck>
 
 A servlet class defines methods, and the container creates instances according to its lifecycle rules. Explain why running the container is what enables a browser to communicate with the servlet and why the servlet can focus on application behavior.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 Tomcat implements the container behavior that receives HTTP requests and manages servlet lifecycle and invocation. The servlet implements application-specific handling against the Servlet API. Its class does not start listening for web requests just because it was defined.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

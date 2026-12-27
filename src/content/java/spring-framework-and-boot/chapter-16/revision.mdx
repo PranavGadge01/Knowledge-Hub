@@ -1,0 +1,66 @@
+### 16.1 Registration and stereotypes
+
+A configuration method supplies an instance to Spring without requiring changes to the library.
+
+**Check** Which choice registers an unannotated external Clock?
+
+<details>
+<summary>Show answer</summary>
+
+A @Bean method returning Clock
+
+</details>
+
+### 16.2 ColdDrink and candidate selection
+
+The qualifier restricts eligible beans before a primary can break a tie.
+
+**Check** A primary Pepsi competes with an explicitly qualified Coke. What is injected?
+
+<details>
+<summary>Show answer</summary>
+
+Coke
+
+</details>
+
+### 16.3 Scope and object identity
+
+The singleton resolves its argument during construction. A provider moves that resolution to a later operation.
+
+**Check** How many prototype instances does a singleton keep after direct constructor injection?
+
+<details>
+<summary>Show answer</summary>
+
+One per constructed singleton
+
+</details>
+
+### 16.4 From creation to a usable bean
+
+Dependency population precedes the usual initialization callbacks.
+
+**Check** When can an initialized bean first rely on setter population?
+
+<details>
+<summary>Show answer</summary>
+
+In @PostConstruct
+
+</details>
+
+### 16.5 Processors and destruction
+
+Post-processing the instance after initialization is one opportunity to expose a proxy.
+
+**Check** Which extension can replace the reference after initialization?
+
+<details>
+<summary>Show answer</summary>
+
+BeanPostProcessor
+
+</details>
+
+[Review the official reference](https://docs.spring.io/spring-framework/reference/core/beans/factory-scopes.html).

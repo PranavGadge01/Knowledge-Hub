@@ -152,16 +152,16 @@ If an obsolete class loader remains reachable, classes and metadata associated w
 
 This is one way a Java application can develop a Metaspace leak.
 
-
-### Understand the why and how
-
 A class definition must become available before Java can use its fields and methods normally. Loading obtains the definition, linking verifies and prepares it and resolves symbolic references as needed, and initialization executes the class initialization actions.
 
-If a class defines a static field initialized by a method, that method runs during appropriate class initialization. Subsequent instances use the class already initialized. Explain which phase establishes the initial field value.
+<ReasoningCheck>
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+In the `Config` example, print `Config.LIMIT` and then `Config.timeout` twice. Which read first runs initialization, and why would replacing `LIMIT = 100` with `LIMIT = Integer.parseInt("100")` change the answer?
 
-Preparation establishes relevant static storage and its initial default or specified constant values. Class initialization performs executable initialization actions, such as evaluating a method call that assigns a static field. Later object creation can use the already initialized class.
+<ReasoningAnswer>
 
-</details>
+A compile-time constant can be embedded into the caller, so the original `LIMIT` read does not trigger initialization by itself. The first `timeout` read needs the initialized class and causes the executable static initializer to run. The second uses the initialized class. Preparation sets static fields to default values. Assigning constant values and executing static initializers belong to initialization. A method call is not a constant expression, so reading the changed `LIMIT` would itself trigger initialization. [JLS §12.4](https://docs.oracle.com/javase/specs/jls/se17/html/jls-12.html#jls-12.4) · [JVMS §5.4.2 and §5.5](https://docs.oracle.com/javase/specs/jvms/se17/html/jvms-5.html#jvms-5.4.2)
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

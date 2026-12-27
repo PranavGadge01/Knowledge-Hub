@@ -36,7 +36,7 @@ Runnable task = () -> System.out.println("Task running");
 
 #### 8.2.2 Read the syntax
 
-<Flow steps={['(a, b): input parameters', '→: separates inputs from behavior', 'a + b: expression returned by the body']} />
+<Flow steps={['(a, b): input parameters', '→: separates inputs from behavior', 'a + b: expression returned by the body']} samples={["a = 10 · b = 5","(a,b) → …","10 + 5 → 15"]} states={["The target method supplies parameter types.","Creating the lambda does not evaluate its body.","The body produces a result when the method is called."]} experiment="lambda" />
 
 In Java source, the arrow is written <code>-&gt;</code>.
 
@@ -89,7 +89,7 @@ The lab uses the built-in <code>IntBinaryOperator</code>, whose <code>applyAsInt
 
 The target type tells the compiler which method contract the lambda must match:
 
-<Flow steps={['Calculator: target interface', 'calculate(int a, int b): required method', '(a, b) → a + b: compatible behavior', 'operation.calculate(10, 5): invokes that behavior']} />
+<Flow steps={['Calculator: target interface', 'calculate(int a, int b): required method', '(a, b) → a + b: compatible behavior', 'operation.calculate(10, 5): invokes that behavior']} samples={["Calculator operation","int × int → int","operation = (a,b) → a + b","calculate(10,5) → 15"]} states={["The assignment provides a target type.","The abstract method requires two int inputs and an int result.","The expression meets that contract.","Calling the interface method supplies the two actual arguments."]} experiment="sam" />
 
 ~~~java
 Calculator operation = (a, b) -> a + b;
@@ -109,7 +109,7 @@ Because <code>calculate</code> accepts two <code>int</code> values and returns a
 
 Lambdas are not required to be translated into traditional anonymous inner classes. A common javac/JVM strategy uses <code>invokedynamic</code> and runtime linkage through <code>LambdaMetafactory</code>:
 
-<Flow steps={['Source: lambda and target interface', 'javac: implementation method and invokedynamic site', 'Class file: bootstrap and implementation references', 'Runtime: link call site using LambdaMetafactory', 'Functional-interface instance: call calculate()']} />
+<Flow steps={['Source: lambda and target interface', 'javac: implementation method and invokedynamic site', 'Class file: bootstrap and implementation references', 'Runtime: link call site using LambdaMetafactory', 'Functional-interface instance: call calculate()']} samples={["Calculator c = (a,b) → a+b","implementation + call site",".class → bootstrap metadata","invokedynamic → linked target","c.calculate(3,4) → 7"]} states={["The compiler checks the lambda against the interface.","A typical javac translation separates the body from the machinery that obtains the function object.","The class file records how to link that call site.","At linkage the bootstrap creates a target for obtaining a compatible instance.","Now the function body adds the arguments."]} experiment="linkage" />
 
 This is a typical implementation strategy, not a requirement that every Java compiler produce the same translation.
 
@@ -175,16 +175,16 @@ Capturing a variable does not make the operation pure or thread-safe.
 | Typical compilation | Uses <code>invokedynamic</code> linkage | Generates a separate class file |
 | Captured local variables | Must be final or effectively final | Same capture restriction |
 
-
-### Understand the why and how
-
 A lambda is a compact expression that supplies an implementation of the single abstract operation expected by a functional interface. The compiler uses the target interface's parameter and return types to interpret the lambda.
+
+<ReasoningCheck>
 
 `Predicate<Integer> pass = n -> n >= 40;` creates a usable reference to an implementation of that interface. Calling pass.test(45) runs its behavior. Explain when the lambda body is executed and why assigning the lambda alone does not evaluate its test on a number.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 The assignment creates or obtains a reference representing the predicate behavior. The comparison runs when test is invoked with a value, so test(45) returns true. Defining the lambda alone provides no element to test.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

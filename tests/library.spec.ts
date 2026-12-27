@@ -1,3 +1,4 @@
+import { chapters as publishedChapters } from '../src/content/library'
 import { test, expect, type Page } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { site } from '../src/app/config'
@@ -25,27 +26,29 @@ test('Javerium keeps the original browser history and theme across the rebrand',
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
   await expect(page.locator('#history')).toContainText('8 / 10')
   await expect(page).toHaveTitle(/Javerium$/)
-  await page.locator('.topbar').getByRole('link', {name: 'Javerium', exact: true}).click()
+  await page.locator('.sidebar').getByRole('link', {name: 'Javerium', exact: true}).click()
   await expect(page.getByRole('heading', {level: 1, name: 'Javerium', exact: true})).toBeVisible()
   await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute('content', 'Javerium')
-  await expect(page.locator('.topbar .brand img')).toHaveJSProperty('complete', true)
-  await expect(page.locator('.topbar .brand img')).not.toHaveJSProperty('naturalWidth', 0)
+  await expect(page.locator('#bear')).toHaveJSProperty('complete', true)
+  await expect(page.locator('#bear')).not.toHaveJSProperty('naturalWidth', 0)
 })
 
 test('navigates from home to the library, roadmap, chapter and direct section', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('main').getByRole('link', { name: 'Browse library' }).click()
+  await expect(page.getByRole('heading',{name:'Explore volumes'})).toBeInViewport()
+  await page.getByRole('link',{name:'Full library'}).click()
   await expect(page.getByRole('heading', { name: 'The library', exact: true })).toBeVisible()
   await page.getByRole('main').getByRole('link', { name: 'Explore Java' }).click()
   await expect(page).toHaveURL(new RegExp(subject + '$'))
   await page.getByRole('main').getByRole('link', { name: /roadmap/i }).first().click()
   await expect(page.getByRole('heading', { name: 'Handbook roadmap' })).toBeVisible()
-  await expect(page.getByText('14 / 36 chapters', { exact: true })).toBeVisible()
-  await expect(page.getByText('38.89%', { exact: true })).toBeVisible()
-  await expect(page.getByText('0 / 14 available', { exact: true })).toBeVisible()
+  await expect(page.getByText(publishedChapters.length+' / 36 chapters', { exact: true })).toBeVisible()
+  await expect(page.getByText((100*publishedChapters.length/36).toFixed(2)+'%', { exact: true })).toBeVisible()
+  await expect(page.getByText('0 / '+publishedChapters.length+' available', { exact: true })).toBeVisible()
   await expect(page.locator('.roadmap-volume')).toHaveCount(6)
   await expect(page.locator('.roadmap-volume ol > li')).toHaveCount(36)
-  await page.locator('#chapter-1').getByRole('link').click()
+  await page.locator('#chapter-1').getByRole('heading').getByRole('link').click()
   await expect(page.getByRole('heading', { level: 1, name: chapterTitle })).toBeVisible()
   await page.goBack()
   await expect(page.getByRole('heading', { name: 'Handbook roadmap' })).toBeVisible()
@@ -74,6 +77,8 @@ test('uses keyboard search for an exact technical identifier and opens a section
 
 test('persists theme, section progress and bookmarks across refresh', async ({ page }) => {
   const section = await openSection(page, 1)
+  await expect(page.locator('html')).toHaveAttribute('data-theme','dark')
+  await page.getByRole('button',{name:'Switch to light theme'}).click()
   await page.getByRole('button', { name: 'Switch to dark theme' }).click()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
   await page.locator('.chapter-header').getByRole('button', { name: 'Bookmark chapter', exact: true }).click()
@@ -81,7 +86,8 @@ test('persists theme, section progress and bookmarks across refresh', async ({ p
   await section.getByRole('button', { name: /mark.*complete/i }).click()
   await page.reload()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
-  await expect(section.getByRole('button', { name: /undo|incomplete|completed/i })).toBeVisible()
+  await expect(section.getByRole('button', { name: 'Mark section incomplete', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await expect(section.getByRole('button', { name: 'Topic completed', exact: true })).toHaveAttribute('aria-pressed', 'true')
   await page.getByRole('navigation', { name: 'Quick links' }).getByRole('link', { name: 'Bookmarks' }).click()
   await expect(page.getByRole('main').getByRole('link', { name: chapterTitle, exact: true })).toHaveAttribute('href', chapter)
   const bookmark = page.getByRole('main').getByRole('link', { name: 'Introduction to Java', exact: true })
@@ -104,14 +110,15 @@ test('exports, resets and imports progress through the browser controls', async 
   expect(downloaded).not.toBeNull()
   const backup = await readFile(downloaded!)
 
-  page.once('dialog', dialog => dialog.accept())
   await page.getByRole('button', { name: 'Reset all progress' }).click()
+  await page.getByRole('button',{name:'Confirm reset'}).click()
   await expect(page.locator('#chapters').getByText(/0 \/ 14 sections complete/)).toBeVisible()
 
   const chooserReady = page.waitForEvent('filechooser')
   await page.getByRole('button', { name: 'Import progress' }).click()
   const chooser = await chooserReady
   await chooser.setFiles({ name: 'progress.json', mimeType: 'application/json', buffer: backup })
+  await page.getByRole('button',{name:'Replace progress'}).click()
   await expect(page.getByRole('status')).toContainText('Progress imported.')
   await expect(progress).toBeVisible()
 })
@@ -132,11 +139,11 @@ test('continues at the same reading offset after a refresh and across repeated r
   await page.goto('/')
   await page.reload()
   for (let repetition = 0; repetition < 2; repetition += 1) {
-    await expect(page.getByRole('heading', { name: 'Continue reading' })).toBeVisible()
-    await page.locator('.home-reading').getByRole('link', { name: new RegExp(chapterTitle) }).click()
+    await expect(page.locator('.resume-summary')).toContainText(chapterTitle)
+    await page.getByRole('link',{name:'Resume chapter'}).click()
     await expect(page).toHaveURL(/\?resume=1$/)
     await expect.poll(async () => Math.abs(await section.evaluate(element => element.getBoundingClientRect().top) - expectedTop)).toBeLessThan(8)
-    await page.locator('.topbar').getByRole('link', { name: site.name, exact: true }).click()
+    await page.locator('.sidebar').getByRole('link', { name: site.name, exact: true }).click()
   }
 })
 
@@ -185,7 +192,9 @@ test('explains the selected code line and downloads its complete Java source', a
   const line = section.getByRole('button', { name: 'Line 3: Print a line' })
   await line.click()
   await expect(line).toHaveAttribute('aria-pressed', 'true')
-  await expect(section.locator('.code-walkthrough')).toContainText('System.out is a PrintStream')
+  const explanation = section.locator('.code-walkthrough .sim-stage')
+  await expect(explanation).toContainText('System.out supplies a reference')
+  await expect(explanation).toContainText('writes Hello Java and a line separator')
 
   const source = section.locator('figure.code-block').filter({ hasText: 'System.out.println(args[0]);', hasNotText: 'args.length' })
   await expect(source.locator('figcaption')).toContainText('Home.java')
@@ -328,19 +337,22 @@ for (const width of [375, 768, 1024, 1440, 1920]) {
     for (const theme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
       await page.goto('/')
+      if(await page.locator('html').getAttribute('data-theme')!==theme)await page.getByRole('button',{name:'Switch to '+theme+' theme'}).click()
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme)
-      await expect(page.getByRole('heading', { level: 1, name: site.name, exact: true })).toBeVisible()
+      await expect(page.getByRole('heading', { level: 1, name: 'Javerium' })).toBeVisible()
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
       await page.screenshot({ path: 'tmp/playwright/screenshots/home-' + width + '-' + theme + '.png', animations: 'disabled' })
 
       await page.goto(chapter)
       await expect(page.getByRole('heading', { level: 1, name: chapterTitle })).toBeVisible()
-      await expect(page.locator('#section-1-14').getByRole('heading', { level: 2 })).toBeVisible()
+      await expect(page.locator('.reading-section')).toHaveCount(1)
+      await expect(page.locator('.chapter-outline a[href$="#section-1-14"]')).toHaveCount(1)
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
       await page.evaluate(() => document.fonts.ready)
       await page.screenshot({ path: 'tmp/playwright/screenshots/chapter-' + width + '-' + theme + '.png', animations: 'disabled' })
       if (width === 375 || width === 1440) {
         await page.locator('#section-1-1 .diagram').first().screenshot({ path: 'tmp/playwright/screenshots/portability-' + width + '-' + theme + '.png', animations: 'disabled' })
+        await openSection(page, 6)
         const argumentsSimulator = page.locator('#section-1-6 .sim').filter({ has: page.getByRole('heading', { name: 'Command-line arguments', exact: true }) })
         await argumentsSimulator.screenshot({ path: 'tmp/playwright/screenshots/arguments-' + width + '-' + theme + '.png', animations: 'disabled' })
       }

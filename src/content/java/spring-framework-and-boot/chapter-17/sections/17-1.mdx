@@ -1,0 +1,51 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Where does each generated file belong?"} view="compare" runs={[
+  {
+    "input": "Java",
+    "path": [
+      "src/main/java|application class",
+      "Build|target/classes"
+    ],
+    "explanation": "Compiled packages go to the classpath root."
+  },
+  {
+    "input": "Configuration",
+    "path": [
+      "src/main/resources|application.properties",
+      "Build|target/classes"
+    ],
+    "explanation": "Resource processing copies the file."
+  },
+  {
+    "input": "Tests",
+    "path": [
+      "src/test/java|ProductTest",
+      "Build|target/test-classes"
+    ],
+    "explanation": "Test classes stay outside the packaged application."
+  }
+]} />
+
+Open [Spring Initializr](https://start.spring.io/), choose Maven, Java and Jar packaging. Choose a supported Boot version compatible with your JDK, set the group to `dev.javerium`, artifact to `product-desk` and add Spring Web. The downloadable variant pins Boot 3.5.12 and adds the AOP and test starters. Boot 3 uses Spring Framework 6 and needs at least Java 17. The note that Boot 3 uses Spring 3 confuses two version lines.
+
+```text
+pom.xml
+src/main/java/dev/javerium/products/ProductApplication.java
+src/main/resources/application.properties
+src/test/java/dev/javerium/products/ProductTest.java
+```
+
+Unzip, then open the folder containing the POM in IntelliJ or import it as an existing Maven project in Spring Tools for Eclipse (STS). Match the project SDK, Maven runner and terminal JDK. Let dependencies resolve. Run the main class, or use `mvn spring-boot:run`. Generated wrappers support `./mvnw` and `mvnw.cmd`. The course archive uses installed Maven.
+
+<ReasoningCheck>
+
+A service compiles in the IDE and fails in Maven with a release error. What should you compare?
+
+<ReasoningAnswer>
+
+Compare the JDK in the Maven version output with the project SDK and configured release. The IDE and terminal can use different installations.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

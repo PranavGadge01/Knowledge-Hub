@@ -1,0 +1,21 @@
+### Verify the permission matrix
+
+Test a reader, an editor and a missing identity against the same resource.
+
+[Download the Maven project](/assets/java/course-api.zip). Unzip it and open the directory containing `pom.xml`. Run `mvn clean verify` before making changes.
+
+Extend `CourseApiTest` with reader PUT and DELETE requests carrying valid CSRF tokens. Assert 403 and verify the stored course remains unchanged. Compare an editor PUT with and without a token.
+
+<ReasoningCheck>
+
+What extra assertion isolates authentication failures?
+
+<ReasoningAnswer>
+
+Request a protected GET without credentials and assert 401. This avoids a CSRF failure masking the missing login.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Official reference](https://docs.spring.io/spring-security/reference/servlet/index.html).

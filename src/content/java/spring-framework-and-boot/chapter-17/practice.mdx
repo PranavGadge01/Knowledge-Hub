@@ -1,0 +1,21 @@
+### Run two profiles side by side
+
+Run the same JAR on ports 8081 and 8082 with different labels.
+
+[Download the Maven project](/assets/java/product-desk.zip). Unzip it and open the directory containing `pom.xml`. Run `mvn clean verify` before making changes.
+
+Start the first process with defaults. Start the second with `--server.port=8082 --spring.profiles.active=lab`. Request `/home` from both. Stop both processes.
+
+<ReasoningCheck>
+
+Does running another process require repackaging?
+
+<ReasoningAnswer>
+
+No. Each launch builds a new context and resolves its own settings. Expect Desk on 8081 and Practice on 8082.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Official reference](https://docs.spring.io/spring-boot/reference/using/index.html).

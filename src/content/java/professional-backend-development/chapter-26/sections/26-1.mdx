@@ -1,0 +1,72 @@
+import { PermissionExercise } from '../../../../../components/spring/PersistenceExercises'
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Can this request reach the course controller?"} view="timeline" runs={[
+  {
+    "input": "Guest GET",
+    "path": [
+      "Credentials|absent",
+      "Rule|reader or editor",
+      "Response|401"
+    ],
+    "explanation": "The Basic entry point requests authentication."
+  },
+  {
+    "input": "Reader GET",
+    "path": [
+      "Authentication|reader",
+      "Rule|read allowed",
+      "Controller|200"
+    ],
+    "explanation": "Read access is explicitly granted."
+  },
+  {
+    "input": "Reader POST",
+    "path": [
+      "CSRF|valid",
+      "Identity|reader",
+      "Rule|editor required",
+      "Response|403"
+    ],
+    "explanation": "A valid identity can still lack permission.",
+    "failed": true
+  },
+  {
+    "input": "Editor POST",
+    "path": [
+      "CSRF|valid",
+      "Identity|editor",
+      "Rule|allowed",
+      "Controller|validate input"
+    ],
+    "explanation": "The remaining outcome depends on the request and the database."
+  }
+]} />
+
+Authentication establishes who is calling. Authorization decides what that identity may do. Spring Security selects the first matching filter chain. Within the authorization rules, order specific matchers before broader ones. End with a default denial for unknown routes.
+
+```java
+http.authorizeHttpRequests(rules -> rules
+    .requestMatchers(HttpMethod.GET, "/courses", "/courses/**", "/csrf")
+        .hasAnyRole("READER", "EDITOR")
+    .requestMatchers("/courses", "/courses/**").hasRole("EDITOR")
+    .anyRequest().denyAll());
+```
+
+`hasRole("EDITOR")` checks for `ROLE_EDITOR` by default. A role may still be too broad for private resources. Check ownership or tenant membership in the service before exposing an individual record.
+
+*Handbook extension based on the syllabus.*
+
+<PermissionExercise />
+
+<ReasoningCheck>
+
+What if the broad editor-only rule comes before the read rule?
+
+<ReasoningAnswer>
+
+The broader matcher can capture GET requests first and reject readers before the intended exception is reached.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

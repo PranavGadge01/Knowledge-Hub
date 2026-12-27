@@ -1,0 +1,58 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Who sees a cross-origin browser request first?"} view="timeline" runs={[
+  {
+    "input": "Allowed origin",
+    "path": [
+      "OPTIONS|preflight",
+      "CORS|allow origin",
+      "Actual request|security",
+      "MVC|handler"
+    ],
+    "explanation": "Successful preflight allows the browser to continue."
+  },
+  {
+    "input": "Unknown origin",
+    "path": [
+      "OPTIONS|preflight",
+      "CORS|no permission",
+      "Browser|blocks actual request"
+    ],
+    "explanation": "For this preflighted request the controller never runs.",
+    "failed": true
+  },
+  {
+    "input": "Same origin",
+    "path": [
+      "Filter|request ID",
+      "Interceptor|matched handler",
+      "Controller|service call"
+    ],
+    "explanation": "A handler interceptor can inspect MVC metadata."
+  }
+]} />
+
+A servlet filter wraps the downstream chain and can run before MVC chooses a handler. An interceptor operates around a mapped handler. Prefer filters for request-wide correlation and Spring Security for access checks. An interceptor can measure named controller operations.
+
+```java
+registry.addMapping("/courses/**")
+        .allowedOrigins("https://learn.example")
+        .allowedMethods("GET", "POST")
+        .allowedHeaders("Content-Type", "X-CSRF-TOKEN");
+```
+
+This is an illustrative `WebMvcConfigurer.addCorsMappings` fragment. Enable CORS integration in security when applicable and process preflight before authentication. Configure exact origins for credentialed browser use. CORS constrains browser access to responses. Server permissions still apply to every request.
+
+*Handbook extension.*
+
+<ReasoningCheck>
+
+Does a successful Postman request prove a cross-origin frontend can read the same response?
+
+<ReasoningAnswer>
+
+No. A browser enforces CORS. Verify the origin, requested method and headers in an actual preflight.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

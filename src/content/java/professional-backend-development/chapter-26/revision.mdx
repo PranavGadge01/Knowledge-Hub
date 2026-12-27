@@ -1,0 +1,79 @@
+### 26.1 SecurityFilterChain and role checks
+
+The identity is known but lacks the required write authority.
+
+**Check** Which status does a reader get for a POST with a valid token?
+
+<details>
+<summary>Show answer</summary>
+
+403
+
+</details>
+
+### 26.2 Providers and password verification
+
+A provider can obtain encoded credentials and authorities from UserDetailsService.
+
+**Check** Which service loads account details by username?
+
+<details>
+<summary>Show answer</summary>
+
+UserDetailsService
+
+</details>
+
+### 26.3 Form login, Basic and sessions
+
+Form login commonly uses a server session and an interactive login page.
+
+**Check** Which mechanism commonly redirects a browser to sign in?
+
+<details>
+<summary>Show answer</summary>
+
+Form login
+
+</details>
+
+### 26.4 CSRF and CORS check different things
+
+The token repository ties the expected token to the client's session.
+
+**Check** What should accompany the token in the project?
+
+<details>
+<summary>Show answer</summary>
+
+The matching session cookie
+
+</details>
+
+### 26.5 Access tokens and renewal
+
+Refresh credentials obtain access tokens through the authorization server's token endpoint.
+
+**Check** Which server receives a refresh token for renewal?
+
+<details>
+<summary>Show answer</summary>
+
+Authorization server
+
+</details>
+
+### 26.6 OAuth, OpenID Connect and Keycloak
+
+An ID token conveys identity to its client. API authorization uses an access token.
+
+**Check** Which token describes the sign-in result for an OIDC client?
+
+<details>
+<summary>Show answer</summary>
+
+ID token
+
+</details>
+
+[Review the official reference](https://docs.spring.io/spring-security/reference/servlet/index.html).

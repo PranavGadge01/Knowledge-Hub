@@ -14,7 +14,8 @@ test('all four new chapters load directly with stable section anchors and regist
   for (const [index, chapter] of routes.entries()) {
     await page.goto(chapter.url + `#section-${index + 6}-1`)
     await expect(page.getByRole('heading', { level: 1, name: chapter.title })).toBeVisible()
-    await expect(page.locator('.reading-section')).toHaveCount(chapter.sections)
+    await expect(page.locator('.reading-section')).toHaveCount(1)
+    await expect(page.locator('.chapter-outline ul a')).toHaveCount(chapter.sections)
     await expect(page.locator('.reading-section').first()).toBeVisible()
     await page.reload()
     await expect(page.getByRole('heading', { level: 1, name: chapter.title })).toBeVisible()
@@ -37,11 +38,13 @@ test('Chapter 6 file and exception labs accept input and preserve final partial 
   await expect(copy.getByText('bytesRead', { exact: true }).locator('..')).toContainText('-1')
   await expect(copy.locator('.console pre')).toContainText('HELLO WORLD')
 
+  await page.locator('.chapter-outline a[href$="#section-6-18"]').click()
   const editor = page.getByRole('region', { name: 'Virtual file editor' })
   await editor.getByRole('textbox', { name: 'Text to write' }).fill('edited note\nsecond line')
   await editor.getByRole('button', { name: 'Overwrite' }).click()
   await expect(editor.locator('.jn-console')).toContainText('edited note\nsecond line')
 
+  await page.locator('.chapter-outline a[href$="#section-6-25"]').click()
   const studentFile = page.getByRole('region', { name: 'StudentFileApp · isolated project dashboard' })
   await studentFile.getByRole('button', { name: 'Run StudentFileApp' }).click()
   await expect(studentFile.getByText('Average', { exact: true }).locator('..')).toContainText('83.67')
@@ -68,6 +71,7 @@ test('Chapter 7 collection labs expose valid heap operations and reset state', a
   await heap.getByRole('button', { name: 'Reset' }).click()
   await expect(heap.getByText('Head / smallest priority', { exact: true }).locator('..')).toContainText('7')
 
+  await page.locator('.chapter-outline a[href$="#section-7-15"]').click()
   const map = page.getByRole('region', { name: 'HashMap bucket calculator' })
   await map.getByRole('textbox', { name: 'String key' }).fill('Java')
   await expect(map.getByText('Bucket index', { exact: true }).locator('..')).toContainText('1')
@@ -82,6 +86,7 @@ test('Chapter 8 date, grouping and analytics models match the lesson data and ha
   await date.fill('2024-02-28')
   await expect(dates.getByText('Plus days', { exact: true }).locator('..')).toContainText('2024-02-29')
 
+  await page.locator('.chapter-outline a[href$="#section-8-25"]').click()
   const analytics = page.getByRole('region', { name: 'OrderAnalytics · Java project dashboard' })
   const download = page.locator('#section-8-25').getByRole('link', { name: 'Download OrderAnalytics.java', exact: true })
   await expect(download).toHaveAttribute('download', 'OrderAnalytics.java')
@@ -106,6 +111,7 @@ test('Chapter 8 date, grouping and analytics models match the lesson data and ha
   await analytics.getByRole('button', { name: 'Reset sample data' }).click()
   await expect(revenue).toContainText('INR 400.00')
 
+  await page.locator('.chapter-outline a[href$="#section-8-11"]').click()
   const grouping = page.locator('#section-8-11').getByRole('region', { name: 'Grouping and partitioning' })
   await expect(grouping.getByLabel('IT names')).toHaveText('[Amit, Rahul, Arjun]')
   await grouping.getByLabel('Classification method').selectOption('partitioningBy()')
@@ -137,6 +143,7 @@ test('stream steps and Optional controls match their Java expressions', async ({
   await stream.getByRole('button', { name: 'Reset', exact: true }).click()
   await expect(stream.getByText('Terminal results', { exact: true }).locator('..')).toContainText('none')
 
+  await page.locator('.chapter-outline a[href$="#section-8-15"]').click()
   const optional = page.getByRole('region', { name: 'Optional fallback evaluation' })
   await optional.getByRole('checkbox').check()
   await optional.getByRole('button', { name: 'Evaluate orElseGet()' }).click()
@@ -175,12 +182,14 @@ test('Chapter 9 deadlock, CAS, bounded admission and duplicate jobs stay within 
   await deadlock.getByLabel('Lock strategy').selectOption('Consistent L1 then L2')
   await expect(deadlock.getByText('Dependency cycle', { exact: true }).locator('..')).toContainText('None')
 
+  await page.locator('.chapter-outline a[href$="#section-9-10"]').click()
   const cas = page.getByRole('region', { name: 'Compare-and-set' })
   await cas.getByLabel('Expected').fill('4')
   await cas.getByRole('button', { name: 'compareAndSet' }).click()
   await expect(cas.getByText('Value after CAS', { exact: true }).locator('..')).toContainText('5')
   await expect(cas.getByText('CAS success?', { exact: true }).locator('..')).toContainText('No')
 
+  await page.locator('.chapter-outline a[href$="#section-9-17"]').click()
   const pool = page.getByRole('region', { name: 'ThreadPoolExecutor admission' })
   for (let i = 0; i < 6; i += 1) await pool.getByRole('button', { name: 'Submit task' }).click()
   await expect(pool.getByText('Running', { exact: true }).locator('..')).toContainText('3')
@@ -188,6 +197,7 @@ test('Chapter 9 deadlock, CAS, bounded admission and duplicate jobs stay within 
   await expect(pool.getByText('Rejected', { exact: true }).locator('..')).toContainText('1')
   await pool.getByRole('button', { name: 'Reset' }).click()
 
+  await page.locator('.chapter-outline a[href$="#section-9-25"]').click()
   const print = page.getByRole('region', { name: 'ConcurrentPrintManager · deterministic dashboard' })
   await print.getByRole('button', { name: 'Submit job' }).click()
   await print.getByLabel('Job ID').fill('P-1')
@@ -210,11 +220,13 @@ test('new chapter reading progress and bookmarks survive reload without changing
   await section.getByRole('button', { name: /mark.*complete/i }).click()
   await page.reload()
   await expect(section.getByRole('button', { name: /remove.*bookmark/i })).toBeVisible()
-  await expect(section.getByRole('button', { name: /undo|incomplete|completed/i })).toBeVisible()
+  await expect(section.getByRole('button', { name: 'Mark section incomplete', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await expect(section.getByRole('button', { name: 'Topic completed', exact: true })).toHaveAttribute('aria-pressed', 'true')
 
   await page.goto(earlierChapter + '#section-1-1')
   await expect(earlierSection.getByRole('button', { name: /remove.*bookmark/i })).toBeVisible()
-  await expect(earlierSection.getByRole('button', { name: /undo|incomplete|completed/i })).toBeVisible()
+  await expect(earlierSection.getByRole('button', { name: 'Mark section incomplete', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await expect(earlierSection.getByRole('button', { name: 'Topic completed', exact: true })).toHaveAttribute('aria-pressed', 'true')
 })
 
 for (const [index, chapter] of routes.entries()) {

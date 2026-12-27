@@ -124,16 +124,16 @@ Examples:
 
 These two names are not interchangeable.
 
-
-### Understand the why and how
-
 The collection interfaces describe supported operations and contracts, and concrete classes implement them with particular data structures. Map is a related framework interface for key-value associations and does not extend Collection.
+
+<ReasoningCheck>
 
 A List reference can point to an ArrayList instance which performs its add operation. A Set reference exposes uniqueness semantics. Explain how the declared type restricts available operations while the concrete instance determines implementation behavior.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 A List variable exposes the List operation contract. The referenced ArrayList instance supplies its implementation. A Set presents a different contract based on uniqueness. The chosen class can change storage and performance while respecting the interface.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

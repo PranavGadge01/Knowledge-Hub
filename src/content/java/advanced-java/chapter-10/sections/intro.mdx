@@ -4,7 +4,7 @@ In Core Java, our student list could live in an ArrayList. That is useful while 
 
 A relational database gives the application a shared, durable place for structured records. Java still represents a learner as an object. The database represents that same learner as a row. SQL describes the work we want the database to do, and JDBC is the standard Java API through which our program sends that SQL and receives results.
 
-<Flow steps={['Student object in Java', 'JDBC API call', 'Database driver', 'MySQL database', 'Rows returned to Java']} />
+<Flow steps={['Student object in Java', 'JDBC API call', 'Database driver', 'MySQL database', 'Rows returned to Java']} samples={["student.id = 7","setInt(1, 7)","driver → server","WHERE id = 7","next() → map columns"]} states={["A field supplies a lookup value.","Bind the ID separately from the SQL template.","The driver handles the database protocol.","The database chooses the matching records.","Java code reads each row and constructs the corresponding objects."]} experiment="parameter" />
 
 This flow is the learning path for the chapter. First we learn what a table is and why its rules matter. Next we send one SQL statement through JDBC, read its result, and map the row into a Student object. Then we add transactions, safe resource handling, pooling, and a small DAO/service design.
 

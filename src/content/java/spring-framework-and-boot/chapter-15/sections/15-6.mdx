@@ -1,0 +1,58 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"What stopped the context?"} view="route" runs={[
+  {
+    "input": "Zero engines",
+    "path": [
+      "Car|needs Engine",
+      "Matches|0",
+      "Cause|missing"
+    ],
+    "explanation": "Check registration, package and active profile.",
+    "failed": true
+  },
+  {
+    "input": "Two engines",
+    "path": [
+      "Car|needs Engine",
+      "Matches|2",
+      "Cause|ambiguous"
+    ],
+    "explanation": "Supply a qualifier or a deliberate default.",
+    "failed": true
+  },
+  {
+    "input": "Constructor cycle",
+    "path": [
+      "Car|needs Engine",
+      "Engine|needs Car",
+      "Cause|in creation"
+    ],
+    "explanation": "Neither required object can finish first.",
+    "failed": true
+  }
+]} />
+
+Start at the innermost useful cause of an `UnsatisfiedDependencyException`. Zero eligible candidates can produce `NoSuchBeanDefinitionException`. Multiple matching beans without a winner produce `NoUniqueBeanDefinitionException`. An unresolved constructor cycle can end with `BeanCurrentlyInCreationException`.
+
+```java
+// Broken graph
+Car(Engine engine) { /* ... */ }
+Engine(Car car) { /* ... */ }
+// Repair: both can depend on an independent specification.
+Engine(EngineSpec spec) { /* ... */ }
+```
+
+Draw each required constructor parameter as an arrow. Move the shared data into EngineSpec or introduce a coordinator that calls both objects. A provider can delay access when the collaboration genuinely happens later. Resolving the provider inside the same constructor reintroduces the cycle. Spring Boot disables circular references by default. Swapping to a setter is not a reliable remedy.
+
+<ReasoningCheck>
+
+A provider has replaced one edge of the cycle. What if the constructor immediately calls getObject?
+
+<ReasoningAnswer>
+
+Resolution is still eager along the original path. Move the lookup to a later operation or redesign the collaboration.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

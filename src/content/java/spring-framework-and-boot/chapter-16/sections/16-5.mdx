@@ -1,0 +1,46 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Who cleans up the instance?"} view="timeline" runs={[
+  {
+    "input": "Managed singleton",
+    "path": [
+      "Initialize|raw target",
+      "After init|proxy possible",
+      "Use|through reference",
+      "Context closes|destroy callbacks"
+    ],
+    "explanation": "Spring tracks the managed singleton through shutdown."
+  },
+  {
+    "input": "Prototype",
+    "path": [
+      "Initialize|new target",
+      "Caller|keeps object",
+      "Context closes|no automatic cleanup"
+    ],
+    "explanation": "Release this target at the end of the caller’s operation."
+  }
+]} />
+
+A `BeanFactoryPostProcessor` can adjust definitions before normal bean creation. A `BeanPostProcessor` operates on instances. The before-initialization chain includes annotation processing. After initialization a processor can return a wrapper, which explains why the injected reference can differ from the original instance.
+
+```java
+public Object postProcessAfterInitialization(Object bean, String name) {
+    if (name.equals("counter")) System.out.println("counter initialized");
+    return bean;
+}
+```
+
+For a managed singleton with distinct destruction hooks, expect `@PreDestroy`, `DisposableBean.destroy()` and the configured destroy method. A normal context close triggers them. Abrupt process termination does not guarantee cleanup. Spring does not automatically destroy prototypes after handing them out. In the project compare the ticket identities and close the test context.
+
+<ReasoningCheck>
+
+Why can the injected reference have a different runtime class from the original object?
+
+<ReasoningAnswer>
+
+An after-initialization processor can supply a proxy that delegates to the target. Inspect the exposed interface and managed reference.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

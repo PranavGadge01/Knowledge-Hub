@@ -2,7 +2,7 @@ Our Student Management application already knows how to accept a form, validate 
 
 Hibernate helps with this translation. We describe how a class relates to a table; Hibernate uses that description to read and write objects through JDBC. It does not turn the database into a Java collection, remove transactions or make SQL performance somebody else’s problem.
 
-<Flow steps={['Student entity', 'Hibernate mapping and unit of work', 'JDBC and database driver', 'Database table row']} />
+<Flow steps={['Student entity', 'Hibernate mapping and unit of work', 'JDBC and database driver', 'Database table row']} samples={["Student · id = 7","id ↔ student_id","SQL + bound values","student_id = 7"]} states={["The object holds values in Java fields.","Mapping associates each field with a column for this unit of work.","The driver transports the statements when synchronization requires them.","The table stores column values. A later session may load them into a different Java object."]} experiment="field-map" />
 
 The mapping relates object fields to row columns. A transaction still determines which database changes become committed.
 

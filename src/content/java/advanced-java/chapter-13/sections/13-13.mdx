@@ -32,16 +32,16 @@ Track at least query count, selected columns/rows, elapsed time, context memory,
 
 **Exercise:** propose a student dashboard fetch plan, then explain which facts must be measured before deciding to add a cache. Keep the student count, enrollment count and course summary separate from complete entity graphs when a projection suffices.
 
-
-### Understand the why and how
-
 Persistence performance depends on how many SQL operations and rows are produced, how much data is retained in contexts and caches, and how efficiently work is grouped. A first-level cache is session-associated. Optional second-level caching can share certain mapped state across contexts under configured strategies.
+
+<ReasoningCheck>
 
 When saving hundreds of objects, batching can reduce repeated communication overhead. Flushing and clearing at suitable boundaries can limit retained managed objects. Explain what each action changes and why batching does not automatically commit the transaction.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 Batching can group database commands, reducing communication overhead. Flush synchronizes queued changes with SQL and clear detaches managed instances, which can reduce context retention. Neither action alone commits the transaction.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

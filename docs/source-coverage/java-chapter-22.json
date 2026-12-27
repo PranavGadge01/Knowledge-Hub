@@ -1,0 +1,190 @@
+{
+  "chapter": 22,
+  "project": "course-api",
+  "topics": [
+    {
+      "number": "22.1",
+      "name": "Derived queries, JPQL and native SQL",
+      "source": [
+        {
+          "file": "12.pdf",
+          "pages": [
+            10,
+            13
+          ]
+        }
+      ],
+      "concept": "Where does a birth-date filter get its name?",
+      "visual": "route",
+      "branches": [
+        "Derived",
+        "JPQL",
+        "Native"
+      ],
+      "evidence": "An interface projection resolves the selected alias to its property.",
+      "code": "java"
+    },
+    {
+      "number": "22.2",
+      "name": "Compose filters and page ties",
+      "source": [
+        {
+          "file": "13.pdf",
+          "pages": [
+            1,
+            1
+          ]
+        }
+      ],
+      "concept": "Which Spring course appears on page 1?",
+      "visual": "timeline",
+      "branches": [
+        "size 1, page 0",
+        "size 1, page 1",
+        "size 51"
+      ],
+      "evidence": "The zero-based page index multiplied by page size gives the offset.",
+      "code": "java",
+      "exercise": "PageExercise"
+    },
+    {
+      "number": "22.3",
+      "name": "Bulk updates and stale objects",
+      "source": [
+        {
+          "file": "12.pdf",
+          "pages": [
+            13,
+            13
+          ]
+        }
+      ],
+      "concept": "What does the persistence context know after a bulk edit?",
+      "visual": "timeline",
+      "branches": [
+        "Keep context",
+        "Flush and clear"
+      ],
+      "evidence": "A context clear affects all its managed entities.",
+      "code": "java"
+    },
+    {
+      "number": "22.4",
+      "name": "Transaction boundaries and isolation",
+      "source": [
+        {
+          "file": "12.pdf",
+          "pages": [
+            7,
+            7
+          ]
+        },
+        {
+          "file": "12.pdf",
+          "pages": [
+            13,
+            13
+          ]
+        }
+      ],
+      "concept": "Which changes survive an outer rollback?",
+      "visual": "route",
+      "branches": [
+        "REQUIRED",
+        "REQUIRES_NEW"
+      ],
+      "evidence": "REQUIRED participates in the current transaction when one is present.",
+      "code": "java"
+    },
+    {
+      "number": "22.5",
+      "name": "Two requests, one remaining seat",
+      "source": [],
+      "concept": "Can both students reserve the last place?",
+      "visual": "timeline",
+      "branches": [
+        "Unprotected",
+        "Optimistic",
+        "Pessimistic"
+      ],
+      "evidence": "A conflict invalidates the decision made from the earlier snapshot.",
+      "code": "java"
+    },
+    {
+      "number": "22.6",
+      "name": "Auditing and soft deletion",
+      "source": [
+        {
+          "file": "13.pdf",
+          "pages": [
+            1,
+            1
+          ]
+        }
+      ],
+      "concept": "Can an archived row still appear in search?",
+      "visual": "route",
+      "branches": [
+        "List only",
+        "Consistent policy"
+      ],
+      "evidence": "A deletion flag changes visibility only when a read path respects it.",
+      "code": "java"
+    }
+  ],
+  "pages": [
+    {
+      "file": "12.pdf",
+      "page": 7,
+      "detail": "Repeated lookup inside a single persistence context.",
+      "topics": [
+        "22.4"
+      ]
+    },
+    {
+      "file": "12.pdf",
+      "page": 10,
+      "detail": "Schema changes, data.sql and derived queries.",
+      "topics": [
+        "22.1"
+      ]
+    },
+    {
+      "file": "12.pdf",
+      "page": 11,
+      "detail": "birthDate and birth_date mismatch.",
+      "topics": [
+        "22.1"
+      ]
+    },
+    {
+      "file": "12.pdf",
+      "page": 12,
+      "detail": "Explicit names, date literals and JPQL.",
+      "topics": [
+        "22.1"
+      ]
+    },
+    {
+      "file": "12.pdf",
+      "page": 13,
+      "detail": "JPQL, native SQL and modifying queries.",
+      "topics": [
+        "22.1",
+        "22.3",
+        "22.4"
+      ]
+    },
+    {
+      "file": "13.pdf",
+      "page": 1,
+      "detail": "Paging, sorting, auditing, soft deletion, callbacks and client/server sketch.",
+      "topics": [
+        "22.2",
+        "22.6"
+      ]
+    }
+  ],
+  "corrections": "Page and size use zero-based indexing and positive page sizes respectively. The selected soft-delete convention marks deleted rows true. Specifications, isolation, propagation, concurrency and locking examples supplement the query notes.",
+  "report": "Course API targets Java 17 with Spring Boot 3.5.12. Microsoft JDK 21.0.10 and Maven 3.9.16 ran `mvn -B -ntp clean verify`. Nine tests passed including seven MockMvc and persistence cases, one isolated service test and one random-port HTTP test. A separate run of the packaged JAR on loopback returned 401 for anonymous GET, 403 for missing CSRF, 201 then 409 on the repeated insert, 200 for paging and the edit, 204 for delete and 404 on the final read. Desktop and phone tests traversed both reading and assessment modes and every worked branch."
+}

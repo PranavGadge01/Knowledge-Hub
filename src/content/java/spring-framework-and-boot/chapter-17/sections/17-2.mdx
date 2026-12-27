@@ -1,0 +1,45 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Does the classpath guarantee a server?"} view="route" runs={[
+  {
+    "input": "Web starter",
+    "path": [
+      "Classpath|MVC + Tomcat",
+      "Application|servlet web",
+      "Server|embedded"
+    ],
+    "explanation": "Under the normal defaults Boot starts the web runtime."
+  },
+  {
+    "input": "Non-web mode",
+    "path": [
+      "Classpath|MVC + Tomcat",
+      "Application|type none",
+      "Server|absent"
+    ],
+    "explanation": "Setting the application type can disable web startup."
+  }
+]} />
+
+Spring supplies the container. Boot supplies conventions that reduce manual setup, especially when many libraries must agree on versions. A parent POM can supply dependency management and plugin defaults. A starter requests a coherent dependency set. For Boot 3, starter-web normally brings Spring MVC, Jackson support and embedded Tomcat.
+
+```xml
+<dependency>
+  <groupId>org.springframework.boot</groupId>
+  <artifactId>spring-boot-starter-web</artifactId>
+</dependency>
+```
+
+`@SpringBootApplication` combines `@SpringBootConfiguration` (a form of configuration), `@EnableAutoConfiguration` and `@ComponentScan`. Conditional configurations inspect classes, settings and existing beans. An appropriate user bean often makes a default back off. Start with `--debug` to inspect condition matches. Starter Data JPA and production features such as Actuator require their own dependencies. A web starter does not add everything.
+
+<ReasoningCheck>
+
+Does adding a custom bean disable all automatic configuration?
+
+<ReasoningAnswer>
+
+Only conditions affected by that definition change. Examine the condition report for the specific default that backed off.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

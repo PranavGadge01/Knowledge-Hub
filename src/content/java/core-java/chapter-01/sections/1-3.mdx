@@ -30,6 +30,7 @@ class Student {
 
 <figure>
   <img src="/assets/java/oop-dashboard.webp" width="480" height="248" loading="lazy" alt="Driver uses a steering wheel and dashboard while the mechanical parts beneath remain out of sight in a normal car." />
+  <FigureGuide id="oop-dashboard" />
   <figcaption>Abstraction in the source illustration compares a driver’s controls with the mechanisms they operate.</figcaption>
 </figure>
 
@@ -175,18 +176,18 @@ Java provides classes and APIs for common tasks. The number of classes depends o
 | `HttpClient` | HTTP communication. |
 | JDBC API | Database connectivity. |
 
-
-### Understand the why and how
-
 A feature has value when it solves a real problem. Type checking catches incompatible operations before they execute. Automatic memory management recovers unreachable objects. Exceptions carry failure information to a caller. Each feature operates at a different stage of the program.
+
+<ReasoningCheck>
 
 Consider a variable declared as int. javac can reject assigning a String to it. A legal array access with an invalid index is different because the runtime must check the index when the expression executes.
 
 Explain which mechanism catches each failure and why portability still depends on a compatible runtime.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 An incompatible assignment can be rejected by javac when it checks types. Access to an array at a runtime-dependent invalid index is detected during execution and throws an exception. The JVM also needs to support the class-file version and APIs used.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

@@ -1,0 +1,49 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Where should an announcement live?"} view="timeline" runs={[
+  {
+    "input": "Inline",
+    "path": [
+      "Controller|createProduct",
+      "Service|save + print",
+      "Caller|product"
+    ],
+    "explanation": "The service now owns both the rule and the message."
+  },
+  {
+    "input": "Aspect",
+    "path": [
+      "Controller|request",
+      "Proxy|start observation",
+      "Service|save",
+      "Proxy|log success"
+    ],
+    "explanation": "The service can concentrate on product rules."
+  }
+]} />
+
+The original service prints `Created The Product` and returns the same words. A second method prints `Announcing The Product`. Copying prints into every service tangles logging with validation and storage. An **aspect** groups a concern shared by several operations.
+
+```java
+@Service
+class ProductService {
+    public Product createProduct(String name) {
+        if (name.isBlank()) throw new IllegalArgumentException();
+        return store.save(name.strip());
+    }
+}
+```
+
+Keep domain decisions explicit. Rejecting a blank product is a business rule. Observing how long every creation takes is cross-cutting. A guaranteed customer notification is a delivery requirement that may need a committed event and retry policy. A log line in an aspect cannot provide that guarantee.
+
+<ReasoningCheck>
+
+Would an announcement log alone prove that a database write committed?
+
+<ReasoningAnswer>
+
+No. A successful method can still be inside an outer transaction. Delivery that depends on commit needs a mechanism coordinated with that boundary.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

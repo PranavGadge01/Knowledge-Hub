@@ -1,0 +1,58 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Which package roots are searched?"} view="route" runs={[
+  {
+    "input": "Default root",
+    "path": [
+      "com.SpringBootCWD|Temp found",
+      "outside|not visited",
+      "getBean|missing"
+    ],
+    "explanation": "Sibling packages are outside the default search.",
+    "failed": true
+  },
+  {
+    "input": "Explicit roots",
+    "path": [
+      "com.SpringBootCWD|Temp found",
+      "outside|outsideClass found",
+      "Console|Hello twice"
+    ],
+    "explanation": "Cover both roots, including the original one."
+  },
+  {
+    "input": "Separate config",
+    "path": [
+      "Scan root|config discovered",
+      "@ComponentScan|outside included",
+      "Console|Hello twice"
+    ],
+    "explanation": "The extra configuration must itself be reachable."
+  }
+]} />
+
+The screenshot calls `container.getBean(Temp.class)` then `obj.Hello()`. `Temp` sits beside `SpringBootCwdApplication`. The second class, `outside.outsideClass`, is a sibling of the whole root. Its `greet()` cannot run if lookup fails. A missing constructor dependency can instead fail earlier during refresh.
+
+```java
+@SpringBootApplication(scanBasePackages = {"com.SpringBootCWD", "outside"})
+class SpringBootCwdApplication { /* main as before */ }
+
+// Alternative inside a package already scanned:
+@Configuration
+@ComponentScan(basePackages = "outside")
+class OutsideConfig {}
+```
+
+Try one repair at a time. The first screenshot places an explicit `@ComponentScan` on the application class. Here the Boot attribute keeps the same roots. The second uses a separate config class. Moving the outsider under the root is often simpler. Check stereotypes as well as packages. Entity and repository discovery can have separate roots.
+
+<ReasoningCheck>
+
+The additional configuration class is itself in the outside package. Can it extend the original scan unaided?
+
+<ReasoningAnswer>
+
+No. Discover it from the main package or import it explicitly before its own scan can take effect.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

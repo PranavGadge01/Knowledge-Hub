@@ -8,9 +8,9 @@ export type ProgressContext = {
   setTheme: (theme: Theme) => void
   saveVisit: (visit: Visit) => void
   saveAttempt: (attempt: Attempt) => void
-  resetChapter: (id: string) => void
-  resetAll: () => void
-  importBackup: (text: string) => void
+  resetChapter: (id: string) => boolean
+  resetAll: () => boolean
+  importBackup: (text: string) => boolean
 }
 export const progressContext = createContext<ProgressContext | null>(null)
 export function useProgress() {

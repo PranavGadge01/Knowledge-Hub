@@ -715,15 +715,16 @@ Try-with-resources calls close on owned streams when control leaves the statemen
 
 </details>
 
-### Understand the why and how
-
 For each output prediction, mark the first statement that throws, the first compatible catch and whether cleanup completes normally. Then write any returned value or propagated exception.
+
+<ReasoningCheck>
 
 Explain the exact path before checking the solution, including whether a later cleanup failure changes the result. This practice reveals whether you understand the execution order.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 Identify the first abrupt completion, choose the first compatible catch, and apply the finally or resource-closing sequence. A return or throw from cleanup can alter the final outcome, while successful cleanup allows the prior completion to continue.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

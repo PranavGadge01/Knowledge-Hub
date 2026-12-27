@@ -1,0 +1,56 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Which token belongs at the course API?"} view="timeline" runs={[
+  {
+    "input": "Access token",
+    "path": [
+      "Resource server|verify issuer and signature",
+      "Claims|time and audience",
+      "Scope|courses.read",
+      "Response|allowed"
+    ],
+    "explanation": "Only a valid token for this API with the required authority grants access."
+  },
+  {
+    "input": "Expired access",
+    "path": [
+      "Time|past expiry",
+      "Resource server|401",
+      "Client|request renewal"
+    ],
+    "explanation": "The client must obtain a fresh access token.",
+    "failed": true
+  },
+  {
+    "input": "Refresh token",
+    "path": [
+      "Client|renewal request",
+      "Authorization server|validate grant",
+      "Result|new access token"
+    ],
+    "explanation": "Keep the renewal credential away from ordinary API calls."
+  }
+]} />
+
+A JWT is a token format. A signed JWT can still expose its claims to the holder, so omit secrets. Configure the resource server starter with a trusted issuer, the intended audience and an explicit scope policy. The following is an illustrative Boot configuration.
+
+```properties
+spring.security.oauth2.resourceserver.jwt.issuer-uri=https://id.example/realms/academy
+spring.security.oauth2.resourceserver.jwt.audiences=course-api
+```
+
+Configure `oauth2ResourceServer` with JWT support and require an authority such as `SCOPE_courses.read`. Use short-lived access tokens. Protect renewal credentials and use provider-supported rotation or sender constraints. The example domain is a placeholder.
+
+*Handbook extension based on the syllabus.*
+
+<ReasoningCheck>
+
+Why verify audience as well as issuer?
+
+<ReasoningAnswer>
+
+One trusted issuer can serve multiple applications. A token issued for another API should not grant access here.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

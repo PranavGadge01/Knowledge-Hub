@@ -111,16 +111,16 @@ The balance check and subtraction together form one logical operation. Because t
 
 <JavaNextLab chapter={9} id="race-condition" />
 
-
-### Understand the why and how
-
 A race condition occurs when an outcome depends on the relative timing of concurrent actions. A critical section accesses shared state whose invariant requires coordinated execution.
+
+<ReasoningCheck>
 
 `count++` conceptually reads, computes, then writes. Two threads can both read 0 and both write 1, losing an increment. Explain which three actions must be coordinated to produce two increments reliably.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 Both threads read zero before either writes, compute one separately, then store one. The completed updates leave count equal to 1, although both increments were requested. Coordinate the entire read-modify-write action to ensure a result of 2.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

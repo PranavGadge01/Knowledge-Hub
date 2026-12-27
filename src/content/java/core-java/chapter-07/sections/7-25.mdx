@@ -206,16 +206,16 @@ A production worker system needs more robust lifecycle management, including coo
 
 These collections provide different concurrency and traversal contracts; thread-safe does not mean that every sequence of operations is automatically atomic. [java.util.concurrent (Java SE 17 &amp; JDK 17)]
 
-
-### Understand the why and how
-
 Thread-safe collections coordinate their own documented operations. Compound workflows involving multiple separate calls may still require atomic APIs or external coordination.
+
+<ReasoningCheck>
 
 Two threads can read a shared count and each write the incremented value, losing one update even when each individual access is synchronized. Explain why an atomic update operation protects a broader invariant.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 An individually synchronized read and write does not make their combination atomic. Both threads can read the same old value and overwrite each other's updates. Use a suitable atomic operation or a shared lock that covers the full invariant.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

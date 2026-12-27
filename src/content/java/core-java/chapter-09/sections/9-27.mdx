@@ -907,15 +907,16 @@ t.join();
 
 </details>
 
-### Understand the why and how
-
 For each concurrency prediction, identify actions that must happen in a given order and actions that may interleave. Give one valid execution trace and consider whether another trace changes the result.
+
+<ReasoningCheck>
 
 Explain when joining a thread, acquiring a lock or reading a volatile signal establishes a required ordering. Avoid assuming that a scheduling delay enforces correctness.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 Program order constrains actions within one thread, while Java synchronization relationships constrain specified actions across threads. Joining a worker or using suitable monitor or volatile coordination can establish happens-before. A sleep delay does not establish the same guarantee.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

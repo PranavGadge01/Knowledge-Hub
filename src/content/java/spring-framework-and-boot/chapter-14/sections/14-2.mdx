@@ -1,3 +1,5 @@
+import { FixedCall } from '../GarageExercises'
+
 ### Make the car start
 
 Give the engine one operation. Its return value lets a caller print the message, show it in a screen or assert it in a test. The car has no reason to decide where output goes.
@@ -63,6 +65,8 @@ public final class Garage {
 
 </CodeTabs>
 
+<FixedCall />
+
 This is snapshot A. Keep these files together, separate from the later versions. Follow the call from the last tab.
 
 1. `new Car()` begins construction. After the superclass constructor runs, the field initializer evaluates `new PetrolEngine()`. A reference to the new instance goes into the field.
@@ -93,3 +97,15 @@ private final RecordingEngine engine = new RecordingEngine();
 One fixed choice can be reasonable for an internal detail with no independent variation. Here a real caller needs to switch engines and a test needs to observe delegation. Shipping different versions of `Car` for each need makes the cost concrete.
 
 **Predict before opening B.** If I change only the field type to `Engine`, can the caller now choose an electric engine? Keep your eye on the expression to the right of `=`.
+
+<ReasoningCheck>
+
+In snapshot B, can the caller make `new Car()` use electricity just by changing the field declaration from `PetrolEngine` to `Engine`? What code still controls the result?
+
+<ReasoningAnswer>
+
+The initializer still evaluates `new PetrolEngine()`. The interface changes what the compiler lets the car call through that field. It gives the caller no way to supply an instance. In C, the constructor parameter gives the caller that choice.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

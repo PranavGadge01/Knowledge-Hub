@@ -147,15 +147,16 @@ The chapter assessment contains 74 interview questions. Tap a question to reveal
 73. Should virtual threads normally be pooled?
 74. What is virtual-thread pinning?
 
-### Understand the why and how
-
 Explain a race on a shared counter by listing its read, computation and write operations in both threads. Then explain the lock or atomic operation that preserves the desired result.
+
+<ReasoningCheck>
 
 Compare waiting, blocking and termination using the runtime's thread states. If you cannot identify the shared state or the ordering guarantee, review those topics before moving forward.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 A lost update is possible when both threads read the same old counter value before either writes. A synchronized critical section on one common lock or appropriate atomic counter update protects that combined action. Thread states explain how scheduling and waiting arise.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

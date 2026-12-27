@@ -47,7 +47,7 @@ A simplified parallel reduction of the ordered values [1, 2, 3, 4, 5, 6, 7, 8] c
 | [7, 8] | 15 |
 | Combined | 3 + 7 + 11 + 15 = 36 |
 
-<Flow steps={["Split source into partitions", "Evaluate partial sums", "Combine partial results", "Return total 36"]} />
+<Flow steps={["Split source into partitions", "Evaluate partial sums", "Combine partial results", "Return total 36"]} samples={["[1,2] [3,4] [5,6] [7,8]","3 · 7 · 11 · 15","10 · 26","10 + 26 = 36"]} states={["One possible split creates four independent chunks.","Each chunk reduces locally, starting from zero.","Pairwise addition can combine these partial results in a tree.","The same associative operation combines both partial and final totals."]} experiment="reduction" />
 
 Conceptual task partitioning and combination. Actual task counts, thread counts and splitting boundaries are implementation-dependent.
 
@@ -126,42 +126,24 @@ The collector manages applicable partial accumulation and combination without re
 
 Parallel streams can be slower because of splitting, scheduling, synchronization, merging, cache effects and competition for CPU resources.
 
-Interactive parallel-performance model
+With 10,000 elements, 20 µs per element and four workers, sequential work takes 200 ms. The model estimates 59 ms in parallel, a speedup of 3.39×. Compare two, four and eight workers.
 
-Number of elements 10,000
-
-10000
-
-Work per element 20 µs
-
-20
-
-Ideal workers 2 4 8
-
-Sequential model 200.0 ms
-
-Parallel model 59.0 ms
-
-Modeled speedup 3.39×
+<JavaNextLab chapter={8} id="parallel-performance" />
 
 Hypothetical model: parallel time = sequential work divided by workers + 5 ms setup + 0.0004 ms per element. These are illustrative assumptions, not measured Java performance.
 
 For actual performance comparisons, benchmark representative workloads using a suitable methodology, such as JMH, accounting for JVM warm-up and optimization.
 
-## Interactive experiment
-
-<JavaNextLab chapter={8} id="parallel-performance" />
-
-
-### Understand the why and how
-
 Parallel streams can split a traversable source into parts, process independent portions using multiple tasks, and combine partial results. The framework needs operations whose results remain correct under the allowed partitioning and ordering.
+
+<ReasoningCheck>
 
 Summing independent numbers is suited to combination. Adding every value to one ordinary shared ArrayList can race. Explain how a parallel collector can accumulate partial results and why scheduling overhead can outweigh benefits on small workloads.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 The parallel framework can split data, accumulate results independently and combine them. This avoids concurrent mutation of a single ordinary list. Task creation, splitting and coordination add cost, so a smaller dataset can be faster sequentially.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react'
-import { Check, Copy, Download as DownloadIcon, FileCode2, Folder, Maximize2, Terminal, WrapText, X } from 'lucide-react'
+import { useEffect, useRef, useState, type ComponentProps, type CSSProperties, type ReactNode } from 'react'
+import { Check, Copy, Download as DownloadIcon, FileCode2, Folder, Maximize2, Minus, Plus, Terminal, WrapText, X } from 'lucide-react'
 import { createPortal } from 'react-dom'
 import { CodeBlock as FumaCodeBlock, Pre } from 'fumadocs-ui/components/codeblock'
-import { File, Files, Folder as SourceFolder } from 'fumadocs-ui/components/files'
+import { Files, Folder as SourceFolder } from 'fumadocs-ui/components/files'
 
-const sources = import.meta.glob<string>('../../content/**/examples/**/*.java', { query: '?url', import: 'default', eager: true })
+const sources = import.meta.glob<string>('../../content/**/examples/**/*.java', { query: '?url&no-inline', import: 'default', eager: true })
 
 function CopyButton({ source }: { source: string }) {
   const [state, setState] = useState<'idle' | 'copied' | 'error'>('idle')
@@ -17,7 +17,7 @@ function CopyButton({ source }: { source: string }) {
     try { await navigator.clipboard.writeText(source); setState('copied') }
     catch { setState('error') }
   }} aria-label={state === 'copied' ? 'Copied code' : 'Copy code'} title={state === 'copied' ? 'Copied!' : 'Copy code'}>
-    {state === 'copied' ? <Check size={15} /> : <Copy size={15} />}{state === 'error' && <span className="sr-only" role="status">Copy failed. Select and copy the code manually.</span>}
+    {state === 'copied' ? <Check size={15} /> : <Copy size={15} />}<span className="sr-only" aria-live="polite">{state==='error'?'Copy failed. Select and copy the code manually.':state==='copied'?'Code copied.':''}</span>
   </button>
 }
 
@@ -25,6 +25,7 @@ type PreProps = ComponentProps<'pre'> & { 'data-source'?: string; 'data-language
 
 function CodeViewer({ title, children, close }: { title: string; children: ReactNode; close: () => void }) {
   const ref = useRef<HTMLDialogElement>(null)
+  const [size,setSize] = useState(100)
   useEffect(() => {
     const dialog = ref.current!
     dialog.showModal()
@@ -32,7 +33,13 @@ function CodeViewer({ title, children, close }: { title: string; children: React
   }, [])
   return createPortal(<dialog className="code-viewer" aria-label={title} ref={ref} onClose={close}
     onClick={event => { if (event.target === event.currentTarget) ref.current?.close() }}>
-    {children}
+    <div className="code-zoom-body" style={{'--code-size':size/100+'rem'} as CSSProperties}>{children}</div>
+    <div className="code-scale">
+      <span>Text size</span>
+      <button className="icon-button" type="button" aria-label="Decrease code size" disabled={size===80} onClick={()=>setSize(size-10)}><Minus size={15}/></button>
+      <button type="button" title="Reset text size" aria-label="Reset code size" onClick={()=>setSize(100)}>{size}%</button>
+      <button className="icon-button" type="button" aria-label="Increase code size" disabled={size===180} onClick={()=>setSize(size+10)}><Plus size={15}/></button>
+    </div>
   </dialog>, document.body)
 }
 
@@ -81,16 +88,55 @@ export function Download({ id, folder }: { id: string; folder?: string }) {
 
 type Node = { name: string; detail: string; directory: boolean; children: Map<string, Node> }
 
-function childrenList(nodes: Map<string, Node>): ReactNode {
+const fileRoles:Record<string,string>={
+  'Def1.java':'Declares package-private a, protected b, public c and private d in p1.',
+  'Def3.java':'This unrelated caller in p2 can read only the public field c through Def1.',
+  'Def4.java':'This subclass in p2 can read inherited b and public c through a Def4 reference.',
+  'bin':'Run bin/java to launch a class or bin/javac to compile source.',
+  'conf':'The JDK reads runtime settings such as security properties from this directory.',
+  'include':'Native code that calls Java can include jni.h from here.',
+  'jmods':'jlink can assemble a custom runtime from these platform modules.',
+  'legal':'Check license notices for each module before redistributing it.',
+  'lib':'The runtime loads implementation libraries from this directory.',
+  'Home.java':'Compile with javac Home.java. One compilation unit can declare several classes.',
+  'Home.class':'Run java Home from the directory containing this file.',
+  'Student.class':'The compiler emits separate bytecode for Student.',
+  'Teacher.class':'Teacher gets its own class file even when declared inside Home.java.',
+  'Main.class':'The JVM loads this class when the application starts.',
+  'Main.java':'The entry point connects the model to the application.',
+  'mysql-connector-j.jar':'Include the driver JAR on the runtime classpath to discover the MySQL driver.',
+  'pom.xml':'Maven reads dependencies, plugins and build settings here.',
+  'Application.java':'Construct the objects and pass an engine into the car here.',
+  'Car.java':'The constructor accepts an Engine dependency.',
+  'Engine.java':'The interface declares the operations Car can call.',
+  'PetrolEngine.java':'This concrete implementation supplies the behavior of Engine.',
+  'Student.java':'A domain type representing one student.',
+  'Teacher.java':'A domain type representing one teacher.',
+  'StudentService.java':'Coordinate the rules for student operations.',
+  'AttendanceService.java':'Keep attendance rules separate from general student operations.',
+  'StudentRepository.java':'Isolate student storage and retrieval.',
+  'StudentController.java':'Accept incoming requests and call the service.',
+  'DatabaseConfig.java':'Configure database access for the application.'
+}
+type SelectedFile={path:string;hint:string}
+function childrenList(nodes: Map<string, Node>,selected:string,select:(f:SelectedFile)=>void,parent=''):ReactNode {
   return [...nodes.values()].map(node => {
-    const name = node.name + (node.directory ? '/' : '') + (node.detail ? ' · '+node.detail : '')
-    return node.directory
-      ? <SourceFolder key={node.name} className="file-folder" defaultOpen name={name}>{childrenList(node.children)}</SourceFolder>
-      : <File key={node.name} className="file-leaf" icon={<FileCode2 size={15}/>} name={name}/>
+    const path=parent+node.name+(node.directory?'/':'')
+    const name=node.name+(node.directory?'/':'')+(node.detail?' · '+node.detail:'')
+    if(node.children.size) return <SourceFolder key={path} className="file-folder" defaultOpen name={name}>
+      {childrenList(node.children,selected,select,path)}
+    </SourceFolder>
+    const hint=path.startsWith('out/')?'Class name '+path.slice(4,-6).replaceAll('/','.')+' · use out as the classpath root.'
+      :fileRoles[node.name]||node.detail||'Select the enclosing package to see its contents.'
+    return <div className="file-leaf" key={path}>
+      {node.directory?<Folder size={15}/>:<FileCode2 size={15}/>}
+      <button aria-pressed={selected===path} onClick={()=>select({path,hint})}>{name}</button>
+    </div>
   })
 }
 
 export function FileTree({ entries }: { entries: string[] }) {
+  const [selected,select]=useState<SelectedFile>()
   const root = new Map<string, Node>()
   const parents: Map<string, Node>[] = [root]
   for (const entry of entries) {
@@ -108,14 +154,16 @@ export function FileTree({ entries }: { entries: string[] }) {
     }
     parents[indent + 1] = children
   }
-  return <figure className="file-tree"><figcaption><Folder size={16} /> Project files</figcaption><Files className="project-tree">{childrenList(root)}</Files></figure>
+  return <figure className="file-tree"><figcaption><Folder size={16} /> Project files</figcaption><Files className="project-tree">{childrenList(root,selected?.path??'',select)}</Files>
+    <div className="project-insight" role="status">{selected?<><strong key={selected.path}>{selected.path}</strong>{selected.hint}</>:'Select a file or a listed directory to inspect its path and purpose.'}</div>
+  </figure>
 }
 
 const homeCode = ['public class Home {', '    public static void main(String[] args) {', '        System.out.println("Hello Java");', '    }', '}']
 const homeDetails = [
   { label: 'Class declaration', text: 'public makes the class accessible subject to package and module rules. class declares a class named Home.' },
   { label: 'Application entry point', text: 'The Java 17 launcher recognizes public static void main(String[] args). static means no Home instance is needed. String[] args receives command-line arguments.' },
-  { label: 'Print a line', text: 'System.out is a PrintStream. Calling println writes Hello Java followed by a line separator.' },
+  { label: 'Print a line', text: 'The field System.out supplies a reference to the current standard output stream. Java calls println(String) on that PrintStream object, which writes Hello Java and a line separator to its configured destination.' },
 ]
 export function Walkthrough({ id }: { id: string }) {
   const [active, setActive] = useState(0)

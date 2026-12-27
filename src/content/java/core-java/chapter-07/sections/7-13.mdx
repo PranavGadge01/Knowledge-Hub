@@ -106,23 +106,9 @@ This process is called sift-up.
 
 When removing the root, the last element is moved to the root and sifted downward as necessary.
 
-Interactive PriorityQueue heap simulator
+Select **Load lesson example** for the seven-element heap `[10, 20, 15, 40, 30, 50, 25]`. Its head is 10. Offer 5, then poll the minimum and compare the tree with the array.
 
-Head / minimum 10 Size 7
-
-10
-
-20 15
-
-40 30 50 25
-
-Backing heap: [10, 20, 15, 40, 30, 50, 25] Value to insert
-
-5
-
-Offer Poll minimum Reset
-
-Min-heap initialized.
+<JavaNextLab chapter={7} id="priority-heap" />
 
 Implements the basic binary min-heap algorithm. The exact internal ordering of equally prioritized elements is not guaranteed by Java.
 
@@ -215,20 +201,16 @@ These costs reflect PriorityQueue's documented heap-based implementation. [Prior
 
 PART V — MAP INTERFACE
 
-## Interactive experiment
-
-<JavaNextLab chapter={7} id="priority-heap" />
-
-
-### Understand the why and how
-
 A priority queue maintains enough heap ordering for its next element to be found efficiently. In a min-heap, each parent compares no greater than its children. Insertion may sift a value upward, and removing the root may move another value into its position and sift downward.
+
+<ReasoningCheck>
 
 Offer priorities 5, 2 and 4. The head is 2. Explain why the internal array need not be fully sorted for the smallest element to be available.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 The minimum head is 2. Parent-child heap ordering ensures no descendant can compare smaller than the minimum root. Other array positions need not be in full sorted order, so traversal is not necessarily priority-sorted.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

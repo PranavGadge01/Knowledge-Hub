@@ -352,16 +352,16 @@ Start Chapter 7
 
 02/12/2026, 22:11:57 · gpt-6-2-thinking
 
-
-### Understand the why and how
-
 When implementing an assignment, define the success contract and a failure contract first. Identify input validation, expected exception types, resource ownership and cleanup.
+
+<ReasoningCheck>
 
 Run one valid input, one malformed input and one missing or inaccessible file case. Explain which operation detects each condition and which caller is responsible for handling it.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 A valid input reaches the intended result. Invalid text is rejected at parse or validation. An absent or inaccessible file fails at the filesystem operation. The selected layer handles, reports or propagates each failure and closes owned resources.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

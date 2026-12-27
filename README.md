@@ -1,6 +1,6 @@
 # Javerium
 
-Javerium is a database-free technical handbook. The first collection is Java Master Notes, with a six-volume, 36-chapter roadmap, a Handbook Guide, and fourteen available chapters across Core Java, Advanced Java and Spring. Chapters 15–36 are upcoming.
+Javerium is a database-free technical handbook. Java Master Notes includes a Handbook Guide and a six-volume, 36-chapter roadmap. The first four volumes contain 26 available chapters and 353 topics. Chapters 27–36 are upcoming.
 
 Chapter 1 offers detailed notes, quick revision, and practice. Its hands-on lessons cover command-line arguments, compilation, object reachability, stack frames, the operand stack, and Java version compatibility. The Handbook Guide includes the dependency injection sample. Chapter 1 includes the original 16 interview questions, 10 multiple-choice questions, and nine practical assignments. The guide and chapter explain where behavior, answers, or code were reconstructed.
 
@@ -29,6 +29,12 @@ Chapter 12 teaches request dispatching, redirects, cookies, sessions, scopes, fi
 Chapter 13 moves that application from JDBC to Hibernate. It explains entity mapping, persistence-context state, queries, relationships, fetching, performance and locking, with a runnable Hibernate project and local database setup.
 
 Chapter 14 opens Volume 03 with Spring and Maven. Nine sections trace object construction, dependency resolution, build phases and launch failures. The [Garage project](public/assets/java/spring-framework-and-boot/chapter-14/garage.zip) includes the Maven wrapper and two JUnit tests. See the [source and verification report](docs/source-coverage/java-chapter-14.md) for the Windows checks and the [page manifest](docs/source-coverage/java-chapter-14.json) for the source mapping.
+
+Chapters 15–18 complete Volume 03. They cover dependency injection, bean configuration, Spring Boot and aspect-oriented programming. The [Product Desk project](public/assets/java/product-desk.zip) includes runnable examples and tests for wiring, profiles and advice.
+
+Chapters 19–26 cover professional backend development. Follow a course from a parameterized JDBC insert through JPA, MVC, validation, tests and Spring Security. Edit a hospital join table, page through tied course names and experiment with permissions. The [Course API project](public/assets/java/course-api.zip) uses a disposable H2 database and runs locally.
+
+The [Spring and backend coverage report](docs/implementation/spring-volumes.md) links the original source page inventories, chapter audits, project instructions, test results and remaining limits. Run `python -X utf8 scripts/check-spring-volumes.py` to verify the source mappings, worked cases and downloads.
 
 ## Start the application
 
@@ -62,11 +68,23 @@ Open [the local development site](http://127.0.0.1:5173). Adjust the URL if Vite
 | Chapter 12 notes | `/library/java/advanced-java/advanced-servlets-and-jsp` |
 | Chapter 13 notes | `/library/java/advanced-java/hibernate-orm` |
 | Chapter 14 notes | `/library/java/spring-framework-and-boot/introduction-to-spring-and-maven` |
+| Chapter 15 notes | `/library/java/spring-framework-and-boot/inversion-of-control-and-dependency-injection` |
+| Volume 04 opening chapter | `/library/java/professional-backend-development/spring-jdbc-and-spring-data-jdbc` |
+| Chapter 26 notes | `/library/java/professional-backend-development/spring-security` |
 | Revision and practice | Append `?mode=revision` or `?mode=practice` to the chapter route |
 | Search | `/search` or Ctrl+K / Cmd+K |
 | Bookmarks and learning progress | `/bookmarks` and `/progress` |
 
 Progress, bookmarks, reading position, quiz attempts and preferences are stored in the current browser. Use the Learning Progress page to export and import a JSON backup when switching browsers or devices.
+
+## Reading and practice controls
+
+- **Detailed notes** opens one topic at a time. Use **Previous** and **Next** above the title or the named topic links at the end of the lesson. **Quick revision** and **Practice** cover the whole chapter.
+- Type a title or number in **Find a topic** to jump within the chapter. On phones, open **Topics** beside the learning mode tabs. Existing section links such as `#section-1-3` take you directly to that topic.
+- Choose **Trace** to step through a diagram or **Play** to follow it automatically. Selecting any step returns to manual control. In Section 3.3, select each part of the Java expression to inspect it.
+- Choose **Write a prediction** before opening an explanation. Drafts stay in memory until you leave the topic, switch modes or refresh. They are excluded from backups.
+- Expand a code sample to adjust its text size. In a quiz, use the numbered buttons to revisit skipped questions and review missed answers after submission.
+- The homepage loads the Three.js island separately. Reduced motion uses a still image on initial load, as do browsers without WebGL 2. The animation pauses when the scene leaves the viewport or the browser tab is hidden.
 
 ## Run checks
 
@@ -80,6 +98,8 @@ npm test
 npm run test:e2e
 npm run build
 ```
+
+Check the runnable examples marked for verification with `npm run test:java-examples`. It requires a JDK on PATH and compiles them for Java 17. See the [Explanation Master authoring standard](docs/ADDING_NEW_NOTES.md#explanation-master-standard-for-java-lessons).
 
 ## Serve a production build
 

@@ -1,6 +1,6 @@
 Functional data processing and modern Java domain models
 
-<Flow steps={['Records and enums define the order data model', 'Stream and Predicate filter orders', 'Primitive stream reduction calculates revenue', 'Collectors and Optional produce analytics']} />
+<Flow steps={['Records and enums define the order data model', 'Stream and Predicate filter orders', 'Primitive stream reduction calculates revenue', 'Collectors and Optional produce analytics']} samples={["order · PAID · 200","PAID passes · PENDING drops","200 + 100 → 300","max → Optional[200]"]} states={["One record holds the order amount and its status.","Only matching orders proceed to this revenue calculation.","A numeric reduction accumulates these two example payments.","An empty filtered stream would yield an empty maximum instead."]} experiment="orders" />
 
 In Chapter 7, we built a print-job management system using multiple collections. Now we will build an analytics engine that processes customer orders, calculates revenue and generates business statistics using modern Java.
 
@@ -283,16 +283,16 @@ These experiments demonstrate how filtering, reduction, grouping and Optional co
 
 <JavaNextLab chapter={8} id="order-analytics" />
 
-
-### Understand the why and how
-
 Trace one order from its original object through the analytics pipeline. Identify the predicate deciding inclusion, the mapping function calculating its value and the collector accumulating the result.
+
+<ReasoningCheck>
 
 Compare an empty order list with a list containing one matching and one excluded order. Explain which operations run and why the final grouping or total changes.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 Each selected order contributes according to its mapped values and collector. An empty source yields the collector or reduction's defined empty result. Excluded orders do not contribute to later stages after the filtering condition rejects them.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

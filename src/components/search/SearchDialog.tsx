@@ -18,7 +18,8 @@ export default function SearchDialog({ close }: { close: () => void }) {
     }
   }, [])
 
-  return <dialog ref={dialog} className="search-dialog surface" aria-labelledby="search-dialog-title"
+  return <dialog ref={dialog} className="search-dialog surface" aria-labelledby="search-dialog-title" aria-describedby="search-hint"
+    onKeyDown={event=>{if(event.key==='Escape'){event.preventDefault();event.stopPropagation();close()}}}
     onCancel={event => { event.preventDefault(); close() }}
     onClick={event => { if (event.target === event.currentTarget) close() }}>
     <div className="search-dialog-content">
@@ -26,6 +27,7 @@ export default function SearchDialog({ close }: { close: () => void }) {
         <h2 id="search-dialog-title">Search the library</h2>
         <button type="button" className="icon-button" aria-label="Close search" onClick={close}><X size={19} /></button>
       </header>
+      <span id="search-hint" className="sr-only">Type two or more characters to search. Use arrows to move and Enter to open.</span>
       <SearchBox query={query} change={setQuery} close={close} modal />
     </div>
   </dialog>

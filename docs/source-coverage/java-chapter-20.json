@@ -1,0 +1,302 @@
+{
+  "chapter": 20,
+  "project": "course-api",
+  "topics": [
+    {
+      "number": "20.1",
+      "name": "From rows to Java objects",
+      "source": [
+        {
+          "file": "12.pdf",
+          "pages": [
+            1,
+            2
+          ]
+        }
+      ],
+      "concept": "Who writes the select statement?",
+      "visual": "route",
+      "branches": [
+        "JDBC",
+        "Spring JDBC",
+        "Spring Data JPA"
+      ],
+      "evidence": "Hibernate implements the persistence contract and translates mappings into database operations.",
+      "code": "java"
+    },
+    {
+      "number": "20.2",
+      "name": "Map identity and column names",
+      "source": [
+        {
+          "file": "12.pdf",
+          "pages": [
+            2,
+            4
+          ]
+        },
+        {
+          "file": "12.pdf",
+          "pages": [
+            11,
+            12
+          ]
+        }
+      ],
+      "concept": "Which name belongs in a seed script?",
+      "visual": "route",
+      "branches": [
+        "JPQL",
+        "SQL",
+        "Old schema"
+      ],
+      "evidence": "JPQL follows persistent attributes. SQL follows physical columns.",
+      "code": "java"
+    },
+    {
+      "number": "20.3",
+      "name": "Seed data without losing rows",
+      "source": [
+        {
+          "file": "12.pdf",
+          "pages": [
+            9,
+            12
+          ]
+        }
+      ],
+      "concept": "What happens when patient becomes Patient?",
+      "visual": "route",
+      "branches": [
+        "Same physical name",
+        "Different names",
+        "Planned migration"
+      ],
+      "evidence": "Explicit migrations capture data movement that a mapping change cannot express.",
+      "code": "properties"
+    },
+    {
+      "number": "20.4",
+      "name": "Why an interface can execute SQL",
+      "source": [
+        {
+          "file": "12.pdf",
+          "pages": [
+            4,
+            6
+          ]
+        },
+        {
+          "file": "12.pdf",
+          "pages": [
+            10,
+            10
+          ]
+        }
+      ],
+      "concept": "Which implementation receives this call?",
+      "visual": "route",
+      "branches": [
+        "Inherited save",
+        "Derived method",
+        "Misspelling"
+      ],
+      "evidence": "The repository proxy can dispatch different methods to different implementations.",
+      "code": "java"
+    },
+    {
+      "number": "20.5",
+      "name": "Does p1 == p2 hold?",
+      "source": [
+        {
+          "file": "12.pdf",
+          "pages": [
+            6,
+            9
+          ]
+        },
+        {
+          "file": "12.pdf",
+          "pages": [
+            26,
+            28
+          ]
+        }
+      ],
+      "concept": "Count objects when ID 7 is read twice.",
+      "visual": "timeline",
+      "branches": [
+        "One context",
+        "Clear between"
+      ],
+      "evidence": "One persistence context maintains a single managed instance for an entity key.",
+      "code": "java"
+    },
+    {
+      "number": "20.6",
+      "name": "Persist, detach, merge and remove",
+      "source": [
+        {
+          "file": "12.pdf",
+          "pages": [
+            8,
+            9
+          ]
+        },
+        {
+          "file": "12.pdf",
+          "pages": [
+            26,
+            28
+          ]
+        }
+      ],
+      "concept": "Which object will dirty checking observe?",
+      "visual": "timeline",
+      "branches": [
+        "Managed edit",
+        "Detached edit",
+        "Merge",
+        "Remove"
+      ],
+      "evidence": "Merge copies state to the managed result. A detached argument stays detached.",
+      "code": "java"
+    }
+  ],
+  "pages": [
+    {
+      "file": "12.pdf",
+      "page": 1,
+      "detail": "Boilerplate, tables and object mapping.",
+      "topics": [
+        "20.1"
+      ]
+    },
+    {
+      "file": "12.pdf",
+      "page": 2,
+      "detail": "JPA recipe and Hibernate chef analogy, table mapping and jpa_user.",
+      "topics": [
+        "20.1",
+        "20.2"
+      ]
+    },
+    {
+      "file": "12.pdf",
+      "page": 3,
+      "detail": "Column constraints, DDL and SQL configuration.",
+      "topics": [
+        "20.2"
+      ]
+    },
+    {
+      "file": "12.pdf",
+      "page": 4,
+      "detail": "Patient setup, repository and test screenshot.",
+      "topics": [
+        "20.2",
+        "20.4"
+      ]
+    },
+    {
+      "file": "12.pdf",
+      "page": 5,
+      "detail": "Repository hierarchy, proxy and SimpleJpaRepository question.",
+      "topics": [
+        "20.4"
+      ]
+    },
+    {
+      "file": "12.pdf",
+      "page": 6,
+      "detail": "Shared implementation and p1 == p2 question.",
+      "topics": [
+        "20.4",
+        "20.5"
+      ]
+    },
+    {
+      "file": "12.pdf",
+      "page": 7,
+      "detail": "Repeated lookup inside a single persistence context.",
+      "topics": [
+        "20.5"
+      ]
+    },
+    {
+      "file": "12.pdf",
+      "page": 8,
+      "detail": "Service, EntityManager and lifecycle diagram.",
+      "topics": [
+        "20.5",
+        "20.6"
+      ]
+    },
+    {
+      "file": "12.pdf",
+      "page": 9,
+      "detail": "Dirty checking, mapping patient vs Patient.",
+      "topics": [
+        "20.3",
+        "20.5",
+        "20.6"
+      ]
+    },
+    {
+      "file": "12.pdf",
+      "page": 10,
+      "detail": "Schema changes, data.sql and derived queries.",
+      "topics": [
+        "20.3",
+        "20.4"
+      ]
+    },
+    {
+      "file": "12.pdf",
+      "page": 11,
+      "detail": "birthDate and birth_date mismatch.",
+      "topics": [
+        "20.2",
+        "20.3"
+      ]
+    },
+    {
+      "file": "12.pdf",
+      "page": 12,
+      "detail": "Explicit names, date literals and JPQL.",
+      "topics": [
+        "20.2",
+        "20.3"
+      ]
+    },
+    {
+      "file": "12.pdf",
+      "page": 26,
+      "detail": "Persistence context, transient and managed states.",
+      "topics": [
+        "20.5",
+        "20.6"
+      ]
+    },
+    {
+      "file": "12.pdf",
+      "page": 27,
+      "detail": "Dirty checking, detach, merge and remove.",
+      "topics": [
+        "20.5",
+        "20.6"
+      ]
+    },
+    {
+      "file": "12.pdf",
+      "page": 28,
+      "detail": "Lifecycle recap and reassigning an appointment.",
+      "topics": [
+        "20.5",
+        "20.6"
+      ]
+    }
+  ],
+  "corrections": "JPA is the Jakarta Persistence specification. Spring Data selects repository behavior. Physical naming strategies and database case sensitivity affect renames. A persistence context defines identity reuse. A detached argument remains detached after merge. The managed result carries subsequent edits.",
+  "report": "Course API targets Java 17 with Spring Boot 3.5.12. Microsoft JDK 21.0.10 and Maven 3.9.16 ran `mvn -B -ntp clean verify`. Nine tests passed including seven MockMvc and persistence cases, one isolated service test and one random-port HTTP test. A separate run of the packaged JAR on loopback returned 401 for anonymous GET, 403 for missing CSRF, 201 then 409 on the repeated insert, 200 for paging and the edit, 204 for delete and 404 on the final read. Desktop and phone tests traversed both reading and assessment modes and every worked branch."
+}

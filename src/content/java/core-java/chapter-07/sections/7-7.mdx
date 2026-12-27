@@ -117,16 +117,16 @@ Stack's inheritance from Vector exposes unrelated indexed operations, while Dequ
 
 PART III — SET INTERFACE
 
-
-### Understand the why and how
-
 Vector is a growable array-based legacy collection with synchronized methods. Stack extends Vector and provides stack-style operations such as push and pop. A stack follows last-in-first-out behavior.
+
+<ReasoningCheck>
 
 Push A, then B, and pop once. B leaves first. Explain why individual synchronized operations do not necessarily protect a sequence such as checking whether a shared stack is empty before popping.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 B is the most recently pushed item, so pop removes B and leaves A. If several threads use a shared stack, another thread can change it between the empty check and pop. Individual method synchronization does not protect the combined decision.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

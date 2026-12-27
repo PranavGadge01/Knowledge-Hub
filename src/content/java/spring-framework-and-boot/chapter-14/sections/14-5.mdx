@@ -29,10 +29,10 @@ A project POM is one input. It can inherit settings from a parent. All Maven pro
 
 <figure className="diagram">
 <h4>First resolution of a fixed release · simplified</h4>
-<Flow steps={['Effective POM', 'org.springframework:spring-context:7.0.12', 'Check local repository', 'On a miss, consult configured remotes such as Central']} />
-<Flow steps={['Read published POM and dependency metadata', 'Resolve required JARs', 'Cache artifacts locally', 'Build task selects classpath']} />
+<Flow steps={['Effective POM', 'org.springframework:spring-context:7.0.12', 'Check local repository', 'On a miss, consult configured remotes such as Central']} samples={["project + inherited settings","spring-context · 7.0.12","local hit?","remote → local"]} states={["Maven builds the effective model, including active profiles and managed versions.","The selected coordinates identify the requested release.","Usable cached files may satisfy the request immediately.","For missing artifacts Maven consults repositories according to configuration and policy."]} experiment="cold-cache" />
+<Flow steps={['Read published POM and dependency metadata', 'Resolve required JARs', 'Cache artifacts locally', 'Build task selects classpath']} samples={["dependency POM → graph","graph → selected artifacts","JARs → local repository","compile / test / runtime"]} states={["The descriptor reveals dependencies and their scopes.","Version mediation and exclusions influence which JARs are required.","A usable cached release can be shared across builds.","The current task determines which resolved dependencies belong on its classpath."]} experiment="dependency" />
 <h4>Cached run</h4>
-<Flow steps={['Same release requested', 'Usable local POMs and JARs', 'Reuse for this task']} />
+<Flow steps={['Same release requested', 'Usable local POMs and JARs', 'Reuse for this task']} samples={["same coordinates","cache hit","local JAR → task"]} states={["This example requests the same fixed release again.","Both its descriptor and the required files are usable locally.","No fresh download of that release is needed for this step."]} experiment="cached" />
 <figcaption>Follow one coordinate into the repository below. Dependencies and plugins can require further lookups.</figcaption>
 </figure>
 
@@ -70,3 +70,15 @@ chmod +x mvnw
 </CodeTabs>
 
 The wrapper scripts read `.mvn/wrapper/maven-wrapper.properties` and fetch the selected Maven distribution if it is missing. Teammates get the same Maven version. They still need a JDK and network access for uncached downloads. Check the Java version and Java home in the Maven output too. If you use installed Maven, check `mvn -v` and substitute `mvn` for the wrapper. The next command will show why a single Spring declaration brought along several JARs.
+
+<ReasoningCheck>
+
+On a clean checkout, the wrapper can launch Maven but the Spring import still fails. Which evidence separates Maven distribution setup from resolving the project's libraries?
+
+<ReasoningAnswer>
+
+The wrapper's version output proves which Maven and JDK can start. The effective POM and dependency tree tell you whether Spring was requested and selected. Build output can show whether Maven resolved it from the local cache, failed to fetch it or excluded it from the relevant classpath.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

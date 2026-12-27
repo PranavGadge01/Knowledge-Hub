@@ -92,33 +92,9 @@ public class LinkedListDemo {
 
 [10, 20, 25, 30] 10 30 [20, 25]
 
-Interactive LinkedList traversal
+To find index 4 in `[10, 20, 30, 40, 50, 60]`, start at the tail (60) and follow one previous link to 50. Try other indices to see when the nearer end changes.
 
-Target index for get(index)
-
-Index 4 — value 50
-
-10
-
-0 20
-
-1 30
-
-2 40
-
-3 50
-
-4 60
-
-5
-
-Traversal starts from the nearer end.
-
-Links followed 0 / 1
-
-Starting from the tail, follow the previous link.
-
-Reset Follow link
+<JavaNextLab chapter={7} id="linked-list-traversal" />
 
 #### 7.6.4 ArrayList vs LinkedList
 
@@ -211,20 +187,16 @@ for (Integer number : linkedList) {
 
 An iterator follows the links sequentially, giving O(n) total traversal.
 
-## Interactive experiment
-
-<JavaNextLab chapter={7} id="linked-list-traversal" />
-
-
-### Understand the why and how
-
 LinkedList connects nodes that hold element references plus links to neighboring nodes. To get an index, traversal follows links from an appropriate end, while known neighboring nodes can be relinked during insertion or removal.
+
+<ReasoningCheck>
 
 Adding after a known node changes a few links. Finding that node by a numeric position may still be expensive. Explain why constant-time insertion claims require a suitable starting reference.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 Relinking known neighboring nodes can be constant-time work. Choosing a node by its numeric index can involve traversing many links first. That search cost is included when evaluating the full operation.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

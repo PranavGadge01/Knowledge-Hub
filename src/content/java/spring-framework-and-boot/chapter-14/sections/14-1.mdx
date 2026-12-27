@@ -23,12 +23,12 @@ Now compare two ways to build that graph. Follow the creation order first, then 
 
 <figure className="diagram">
   <h4>Manual assembly · the listener creates or obtains each object</h4>
-  <Flow steps={['AppListener reads settings', 'Creates pool and factory', 'Creates store S1 and obtains clock', 'Supplies S1 to both services']} />
+  <Flow steps={['AppListener reads settings', 'Creates pool and factory', 'Creates store S1 and obtains clock', 'Supplies S1 to both services']} samples={["settings → AppListener","pool P1 · factory F1","S1 → F1","student.store == report.store"]} states={["The listener reads connection and application configuration.","Explicit startup code owns construction and cleanup.","A single store is constructed using the factory. The clock is obtained separately.","The listener chooses sharing by passing the same S1 twice."]} experiment="manual-wiring" />
   <h4>Managed assembly · a possible Spring configuration</h4>
-  <Flow steps={['Application supplies definitions, settings and sharing rules', 'Container obtains pool and factory', 'Creates one shared S1 and obtains clock', 'Injects S1 into both services']} />
+  <Flow steps={['Application supplies definitions, settings and sharing rules', 'Container obtains pool and factory', 'Creates one shared S1 and obtains clock', 'Injects S1 into both services']} samples={["definitions → container","P1 → F1","S1 → F1","student.store == report.store"]} states={["The configuration names dependencies and how instances should be shared.","The container resolves prerequisites before constructing their consumers.","The configured scope allows the same store to be reused.","Constructor injection preserves the same object graph as manual wiring."]} experiment="spring-wiring" />
   <h4>References held in either design</h4>
-  <Flow steps={['StudentService', 'store → S1', 'factory → F1']} />
-  <Flow steps={['ReportService', 'store → same S1', 'factory → same F1']} />
+  <Flow steps={['StudentService', 'store → S1', 'factory → F1']} samples={["studentService","studentService.store = S1","S1.factory = F1"]} states={["The service needs a store to perform its operation.","The service uses a supplied collaborator.","The store can obtain a session without giving the service database configuration."]} experiment="student-store" />
+  <Flow steps={['ReportService', 'store → same S1', 'factory → same F1']} samples={["reportService","reportService.store = S1","S1.factory = F1"]} states={["The second service has its own responsibility.","The references are aliases. Creating a second service did not create another store.","Following either service’s store reaches the same factory."]} experiment="report-store" />
   <figcaption>S1 is one HibernateStore. Both paths reach the same factory. ReportService also holds the clock. These labels identify objects within this example.</figcaption>
 </figure>
 
@@ -58,3 +58,15 @@ XML definitions, annotated classes found by scanning and Java configuration meth
 | Spring Boot | Application entry point, libraries and settings | Bootstrap Spring and apply defaults | Configured context | Its parent POM starts the program |
 
 Maven itself runs on a JVM. Launching your program with `java` starts another process with its own inputs. Before we delegate construction, let’s find the exact line that makes a choice expensive to change.
+
+<ReasoningCheck>
+
+If `new StudentService(store)` works in a program that never starts a Spring context, who wired the objects? Would adding `@Service` alone move that responsibility?
+
+<ReasoningAnswer>
+
+The application code creates the service and passes the selected store reference. Spring can perform that wiring when a running context registers and creates the bean. The annotation supplies metadata for that mechanism.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

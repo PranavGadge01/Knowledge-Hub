@@ -1,0 +1,50 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Where is appointment 42 after a transfer?"} view="timeline" runs={[
+  {
+    "input": "Change the FK only",
+    "path": [
+      "Doctor A|[42]",
+      "Appointment|doctor B",
+      "Doctor B|[]"
+    ],
+    "explanation": "The row can be right while both collections are stale.",
+    "failed": true
+  },
+  {
+    "input": "Move all references",
+    "path": [
+      "Doctor A|remove 42",
+      "Appointment|doctor B",
+      "Doctor B|add 42",
+      "Flush|doctor_id = B"
+    ],
+    "explanation": "All three views agree before a reload."
+  }
+]} />
+
+Each appointment has one doctor and a doctor can have many appointments. Put `@ManyToOne` and `@JoinColumn(name = "doctor_id")` on `Appointment.doctor`. Map `Doctor.appointments` with `@OneToMany(mappedBy = "doctor")`. The appointment owns the foreign key.
+
+```java
+void moveTo(Doctor next) {
+    Objects.requireNonNull(next);
+    if (doctor == next) return;
+    if (doctor != null) doctor.getAppointments().remove(this);
+    doctor = next;
+    next.getAppointments().add(this);
+}
+```
+
+Keep the move in one transaction with managed objects. A transferable appointment needs an independent lifecycle. Orphan deletion on the old collection can conflict with reassignment. Check both collections immediately, then flush, clear and reload to check the stored key.
+
+<ReasoningCheck>
+
+Why check the collections before clearing the context?
+
+<ReasoningAnswer>
+
+A reload reconstructs them from the database and can conceal a broken in-memory helper.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

@@ -1,0 +1,46 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Which engine reaches the factory method?"} view="route" runs={[
+  {
+    "input": "Method parameter",
+    "path": [
+      "Spring|resolve Engine",
+      "car(engine)|managed E1",
+      "Field|E1"
+    ],
+    "explanation": "The method receives the registered instance."
+  },
+  {
+    "input": "Direct call in lite mode",
+    "path": [
+      "Managed|E1",
+      "engine()|new E2",
+      "Field|E2"
+    ],
+    "explanation": "With proxyBeanMethods disabled this direct Java call bypasses the container."
+  }
+]} />
+
+An external library need not contain Spring annotations. Register a factory method in configuration you own. The return value becomes the bean. Parameter resolution uses the same matching rules as constructor injection.
+
+```java
+@Configuration(proxyBeanMethods = false)
+class Factory {
+    @Bean Engine engine() { return new Engine(); }
+    @Bean Car car(Engine engine) { return new Car(engine); }
+}
+```
+
+Create `new AnnotationConfigApplicationContext(Factory.class)`. Change `car` to call `engine()` directly. With the flag shown, that is an ordinary Java method call and may create an extra object. Full proxied configuration intercepts eligible calls between bean methods. Method parameters keep dependencies visible in either mode. Boot uses these same mechanisms alongside conditional configuration.
+
+<ReasoningCheck>
+
+An engine factory increments a counter. Why could the counter reach two before the first trip?
+
+<ReasoningAnswer>
+
+With configuration method proxying disabled, calling the factory from another bean method executes its body again in addition to creating the managed engine.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

@@ -29,3 +29,17 @@ Chapter notes offer **Expand all technical details** where long code or optional
 ## Verification limits
 
 The site pass checked every section’s render and inspected representative layouts. Behavioral tests exercised selected controls and boundary cases. The existing PDF inventories and source audits carry the original source comparisons, including material that was missing from export. This pass did not independently rerender every PDF page, exercise every possible lab input or run the Advanced Java projects against a live MySQL or external Tomcat instance. Vite still reports a large search chunk of approximately 1.51 MB before compression.
+
+## Explanation Master review
+
+This pass uses the published MDX as the teaching source. The article renderer supplies one reasoning check across all 287 Java sections. The visible lesson explains the core mechanism, and the reader opens the answer independently of advanced details. Existing lessons use that shared delivery. The five representative topics also received a deeper content revision, with related corrections for method selection, class initialization, collections, streams and volatile publication.
+
+| Lesson | Previous teaching task | Revised teaching task |
+| --- | --- | --- |
+| Standard output | Identify the class, field and method after reading two similar examples. | Follow one call through field read, overload, receiver, encoding and destination. Predict where a saved reference writes after `System.setOut`. |
+| Object creation | Read an allocation list and compare two aliases in the simulator. | Follow one runnable example through allocation, aliasing, a shared field write and reassignment. Predict the effect of clearing one reference. |
+| Constructors | Identify constructor forms and read a separate chaining example. | Follow one instance through two overloads, superclass initialization and field assignments. Predict what gets assigned when validation throws. |
+| Equality | Compare two String objects and read isolated results for equality and hashing. | Predict primitive, identity and logical equality in one program. Change the String expression and connect equality to hash-based lookup. |
+| Stack and heap | Step through an integer calculation and identify the callee's frame. | Keep the bytecode example, then return an object reference across the frame boundary. Predict which remaining paths determine reachability. |
+
+The [authoring rubric](../ADDING_NEW_NOTES.md#explanation-master-standard-for-java-lessons) requires specific content evidence. Automated tests catch missing or duplicate practice and verify the five marked examples' exact stdout. Run `npm run test:java-examples` with a JDK on PATH. The examples target Java 17 and were executed using the installed JDK 24.0.2.

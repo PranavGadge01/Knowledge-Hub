@@ -1,0 +1,54 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"What does GET /home return?"} view="route" runs={[
+  {
+    "input": "Default",
+    "path": [
+      "Base|Desk",
+      "Profile|inactive",
+      "Response|Desk"
+    ],
+    "explanation": "The default label is supplied in application.properties."
+  },
+  {
+    "input": "Lab",
+    "path": [
+      "Base|Desk",
+      "Profile lab|Practice",
+      "Response|Practice"
+    ],
+    "explanation": "Profile-specific configuration overrides the base value."
+  },
+  {
+    "input": "Override",
+    "path": [
+      "Lab|Practice",
+      "Command line|Night",
+      "Response|Night"
+    ],
+    "explanation": "Command-line values win among these sources."
+  }
+]} />
+
+The same key can be written as `shop.label=Desk` in properties or nested under `shop` in YAML. Use `application.yml` or `application.yaml` for YAML. A filename ending in `.xml` or the misspelled extension in the notes will not act as a default YAML file.
+
+```yaml
+shop:
+  label: Desk
+server:
+  port: 8081
+```
+
+In the project compare `application.properties` and `application-lab.properties`. Start with `--spring.profiles.active=lab --shop.label=Night`. The controller uses `@Value` to read the resolved string. For related settings prefer typed `@ConfigurationProperties` binding. An environment variable such as `SHOP_LABEL` can override packaged values. Keep credentials out of packaged files. When both formats share a location, properties take precedence.
+
+<ReasoningCheck>
+
+After packaging, how can a teammate try a different shop label without changing the archive?
+
+<ReasoningAnswer>
+
+Pass a command-line property or use external configuration and verify the value returned by the home endpoint.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

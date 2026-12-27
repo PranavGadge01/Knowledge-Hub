@@ -2,11 +2,11 @@
 
 The quiz, interview questions and output challenges below are supplementary learning material. Start with an explanation in your own words; use the model to check a prediction afterward.
 
-<Flow steps={['new', 'persist', 'edit', 'flush', 'rollback']} />
+<Flow steps={['new', 'persist', 'edit', 'flush', 'rollback']} samples={["Student A · transient","A · managed","A.name = \"Neha\"","SQL sent · uncommitted","transaction rolled back"]} states={["A new Java instance has no persistence context yet.","persist registers the instance. SQL timing can depend on ID generation.","The in-memory state has changed inside the transaction.","Flush synchronizes pending changes without committing them.","The database discards transactional writes. Discard this session because the Java fields need not revert."]} experiment="rollback" />
 
 Explain which Java values remain and which committed rows remain.
 
-<Flow steps={['find', 'detach', 'edit detached object', 'merge returns a managed copy']} />
+<Flow steps={['find', 'detach', 'edit detached object', 'merge returns a managed copy']} samples={["find(7) → managed A","A · detached","A.name = \"Neha\"","merge(A) → managed B"]} states={["The persistence context tracks A for this ID.","Changes to A are no longer tracked.","Only the detached object has been edited.","B receives the state for ID 7. Continue working with the returned instance. A remains detached."]} experiment="merge" />
 
 Identify both Java references after merge.
 

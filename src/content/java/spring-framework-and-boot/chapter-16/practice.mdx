@@ -1,0 +1,21 @@
+### Change the counter default
+
+Add a primary drink and compare qualified, unqualified and collection injection.
+
+[Download the Maven project](/assets/java/product-desk.zip). Unzip it and open the directory containing `pom.xml`. Run `mvn clean verify` before making changes.
+
+In `WiringTest.Counter` mark `pepsi()` primary. Replace the failing lookup assertion with an assertion about the label. Keep the order unchanged. Count `ctx.getBeansOfType(ColdDrink.class)`.
+
+<ReasoningCheck>
+
+Which three results belong together?
+
+<ReasoningAnswer>
+
+Unqualified lookup gives Pepsi. The order still receives Coke. The map contains both named beans. Remove the primary to reproduce the ambiguity.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Official reference](https://docs.spring.io/spring-framework/reference/core/beans/factory-scopes.html).

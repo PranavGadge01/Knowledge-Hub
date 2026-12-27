@@ -1,0 +1,109 @@
+{
+  "chapter": 25,
+  "project": "course-api",
+  "topics": [
+    {
+      "number": "25.1",
+      "name": "JUnit and a failing service contract",
+      "source": [
+        {
+          "file": "12.pdf",
+          "pages": [
+            4,
+            4
+          ]
+        }
+      ],
+      "concept": "What should happen if the DAO reports zero writes?",
+      "visual": "route",
+      "branches": [
+        "One row",
+        "Zero rows"
+      ],
+      "evidence": "A negative verification catches a call that must never follow failure.",
+      "code": "java"
+    },
+    {
+      "number": "25.2",
+      "name": "Select the right test slice",
+      "source": [],
+      "concept": "Which dependencies should the test start?",
+      "visual": "route",
+      "branches": [
+        "Binding bug",
+        "Mapping bug",
+        "Transaction bug"
+      ],
+      "evidence": "A persistence slice exercises repository bootstrap and entity mappings.",
+      "code": "java"
+    },
+    {
+      "number": "25.3",
+      "name": "Prove the request reached validation",
+      "source": [],
+      "concept": "Why did the invalid request return 403 instead of 400?",
+      "visual": "timeline",
+      "branches": [
+        "Token omitted",
+        "Token present"
+      ],
+      "evidence": "Earlier failures can mask the behavior you meant to test.",
+      "code": "java"
+    },
+    {
+      "number": "25.4",
+      "name": "Test the production database dialect",
+      "source": [],
+      "concept": "What can pass on H2 and fail on MySQL?",
+      "visual": "route",
+      "branches": [
+        "H2",
+        "MySQL container"
+      ],
+      "evidence": "SQL and isolation behavior can vary across engines.",
+      "code": "java"
+    },
+    {
+      "number": "25.5",
+      "name": "Postman and reproducible debugging",
+      "source": [
+        {
+          "file": "11.pdf",
+          "pages": [
+            6,
+            6
+          ]
+        }
+      ],
+      "concept": "Where does the next inspection belong?",
+      "visual": "route",
+      "branches": [
+        "401",
+        "403",
+        "409"
+      ],
+      "evidence": "A conflicting ID plus a matching resource can indicate the earlier write committed.",
+      "code": "json"
+    }
+  ],
+  "pages": [
+    {
+      "file": "11.pdf",
+      "page": 6,
+      "detail": "Course fields and constructors, POST body and Course Added response.",
+      "topics": [
+        "25.5"
+      ]
+    },
+    {
+      "file": "12.pdf",
+      "page": 4,
+      "detail": "Patient setup, repository and test screenshot.",
+      "topics": [
+        "25.1"
+      ]
+    }
+  ],
+  "corrections": "The notes show isolated testing and a Postman check. The chapter adds test design, MockMvc, JUnit, Mockito, slices and Testcontainers. The automated tests use H2 and do not require Docker.",
+  "report": "Course API targets Java 17 with Spring Boot 3.5.12. Microsoft JDK 21.0.10 and Maven 3.9.16 ran `mvn -B -ntp clean verify`. Nine tests passed including seven MockMvc and persistence cases, one isolated service test and one random-port HTTP test. A separate run of the packaged JAR on loopback returned 401 for anonymous GET, 403 for missing CSRF, 201 then 409 on the repeated insert, 200 for paging and the edit, 204 for delete and 404 on the final read. Desktop and phone tests traversed both reading and assessment modes and every worked branch."
+}

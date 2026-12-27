@@ -97,7 +97,7 @@ export const figureLessons: Record<string, Lesson> = {
     'Must the compiler always emit this exact sequence?','No. This illustrates one compiler strategy. The required result is the concatenated String.'],
   190: ['StringBuilder storage','slots',['Used|J|a|v|a','Capacity|4 used|12 available'],
     'What happens after appending one more ASCII letter?','The length becomes 5. With capacity 16, this append fits without growing the buffer.'],
-  195: ['One code point, two UTF-16 units','slots',['Code point|😀 · U+1F600','UTF-16|D83D · high|DE00 · low'],
+  195: ['One code point, one or two UTF-16 units','slots',['Code point|😀 · U+1F600','UTF-16|D83D · high|DE00 · low'],
     'What does "😀".length() return?','It returns 2 because length counts UTF-16 code units. The surrogate pair represents one Unicode code point.'],
   206: ['A primitive and its wrapper','compare',['int a = 10|The variable holds the value','Integer b = 10|The variable refers to an Integer representing 10'],
     'Which variable may hold null?','Only b. Assigning null to a primitive int is invalid.'],

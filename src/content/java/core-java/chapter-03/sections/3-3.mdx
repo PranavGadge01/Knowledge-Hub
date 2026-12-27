@@ -1,77 +1,63 @@
-Consider this statement:
-
-~~~java
-Student s = new Student();
-~~~
-
-There are several operations hidden inside this one line.
+A class declares the fields and behavior each instance can have. An **object** is an instance with its own identity and field state. A **reference variable** stores a value that identifies an object, or `null`. Separate references let independent parts of a program share one object and see changes to its state.
 
 <OopFigure id="creation-statement" />
 
-### Internal object creation process
+### What `new` does before assignment
 
-When the JVM executes the object creation expression, the class must be available and initialized as required. Memory is allocated for the instance, its fields receive default values, and the constructor initialization process runs.
+For `Student a = new Student();`, the compiler checks which accessible constructor matches the arguments. At execution, Java initializes the class if required, allocates one instance and sets all its instance fields to default values, including inherited fields. For example, an `int` starts at `0` and a reference field starts at `null`. The selected constructor executes the [constructor chain](#section-3-6), including the applicable instance initializers. Only after it completes normally does `new Student()` produce the reference value assigned to `a`. If the constructor throws, the assignment does not happen.
 
-When the constructor completes successfully, the expression produces a reference that can be assigned to `s`.
+Just declaring `Student a;` creates no instance. A local declared that way must be assigned before it can be read. `Student a = null;` assigns a value without creating a Student. Fields of reference type receive `null` by default. Java does not assign that default to an uninitialized local.
 
-1. Load, link and initialize the class if required.
+### Follow one Student through two variables
 
-2. Allocate memory for the new object.
+Compile this complete example as `ReferenceTrace.java`. Student has a single mutable field so every state change is visible.
 
-3. Assign default values to instance fields, including superclass fields.
+~~~java filename=ReferenceTrace.java lines=7-13 verify
+public class ReferenceTrace {
+    static class Student {
+        String name = "Amit";
+    }
 
-4. Execute the constructor chain and applicable instance initializers.
+    public static void main(String[] args) {
+        Student a = new Student();
+        Student b = a;
+        b.name = "Neha";
+        System.out.println(a.name);
+        b = new Student();
+        b.name = "Ada";
+        System.out.println(a.name + " / " + b.name);
+    }
+}
+~~~
 
-5. Complete the constructor and assign the resulting reference.
-
-The JVM may optimize physical allocations, but this is the logical behavior required by Java.
-
-### Memory representation
+~~~text
+Neha
+Neha / Ada
+~~~
 
 <OopFigure id="stack-heap" />
 
-Review the [JVM stack, heap and memory areas](/library/java/core-java/introduction-to-java#section-1-8) for the context of this diagram.
-
-A reference is not necessarily a directly exposed raw memory address. Java manages references internally.
-
-### Declaration does not mean object creation
-
-~~~java
-Student s;
-~~~
-
-This declares a local reference variable but does not create a Student object.
-
-~~~java
-Student s = null;
-~~~
-
-This initializes the reference to null, still without creating a Student object.
-
-~~~java
-Student s = new Student();
-~~~
-
-This creates a Student instance and assigns its reference.
+<Flow steps={['Construct A','Copy the reference','Change a field','Construct B']} samples={["a → A","a → A ← b","A.name = \"Neha\"","a → A · b → B"]} states={[
+  'a identifies Student A. A.name is Amit after the field initializer runs.',
+  'a and b both identify A. The assignment creates an alias, a second way to reach the same object.',
+  'Writing b.name changes A.name to Neha. Reading a.name reads that same field, so the first line prints Neha.',
+  'The second new expression creates B and reassigns only b. The last two field reads print their separate values: Neha / Ada.'
+]} experiment="student-ref" />
 
 <JavaOop id="object-identity" />
 
-<Callout kind="important">
+The diagram separates variables from the object they identify. An arrow represents a reference value. Java does not expose it as a raw memory address. The same rule applies when [the caller passes an engine to a car constructor](/library/java/spring-framework-and-boot/introduction-to-spring-and-maven#section-14-3). The constructor receives a copy of the caller's reference value.
 
-Important: `Student b = a;` does not copy the Student object. It copies the reference value.
+<ReasoningCheck>
 
-</Callout>
+After `b.name = "Neha"`, replace `b = new Student()` and the following lines with `b = null`. Predict `a.name`, `a == b` and the outcome of reading `b.name`.
 
+<ReasoningAnswer>
 
-### Understand the why and how
+`a.name` still reads `"Neha"` from A. The comparison yields `false` because only `b` is null. Reading `b.name` throws `NullPointerException` because the field access has no receiver. Clearing one variable does not clear another copy or make A collectible while A is still reachable.
 
-In `Student a = new Student(); Student b = a;`, the second assignment copies a reference value. Both names can reach the same Student. If `b.name = "Neha";`, reading the name through a observes the same changed object, assuming the field is accessible.
+</ReasoningAnswer>
 
-Then assigning `b = new Student();` changes which object b refers to. It leaves a referring to the first Student. Draw two variable boxes and two object boxes and explain the arrows after each statement.
+</ReasoningCheck>
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
-
-After the first two assignments, a and b both point to Student A. Mutating it through b changes Student A. The second new expression creates Student B and reassigns b, leaving a's route to Student A intact.
-
-</details>
+[Reference values in JLS §4.3.1](https://docs.oracle.com/javase/specs/jls/se17/html/jls-4.html#jls-4.3.1) · [Creation and evaluation in JLS §15.9.4](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.9.4)

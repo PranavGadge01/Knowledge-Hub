@@ -1,0 +1,67 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Which object will dirty checking observe?"} view="timeline" runs={[
+  {
+    "input": "Managed edit",
+    "path": [
+      "find|A managed",
+      "Change name|A dirty",
+      "Flush|UPDATE"
+    ],
+    "explanation": "Commit stores a change even without another save call."
+  },
+  {
+    "input": "Detached edit",
+    "path": [
+      "detach|A outside",
+      "Change name|A only",
+      "Flush|no update"
+    ],
+    "explanation": "A detached object has no automatic change tracking.",
+    "failed": true
+  },
+  {
+    "input": "Merge",
+    "path": [
+      "Source|A detached",
+      "merge(A)|B managed",
+      "Edit B|tracked",
+      "Flush|UPDATE"
+    ],
+    "explanation": "Use the returned instance for subsequent edits."
+  },
+  {
+    "input": "Remove",
+    "path": [
+      "find|A managed",
+      "remove|scheduled",
+      "Flush|DELETE"
+    ],
+    "explanation": "The delete participates in the transaction."
+  }
+]} />
+
+A newly constructed patient starts transient. In an active transaction `persist` makes it managed. An identity key may require an early insert. Other SQL can wait for flush. Hibernate compares tracked state with the current values and writes changed fields according to its update strategy.
+
+```java
+@Transactional
+public void revise(Patient detached) {
+    Patient managed = em.merge(detached);
+    managed.setName("Mira"); // assume the model has a setter
+    em.flush();
+}
+```
+
+`detach` releases one object, `clear` releases all, and closing the context ends its tracking. `merge` copies state into a managed instance and returns it. Use `remove` on a managed instance. Flush synchronizes with the database, while rollback can still undo those statements.
+
+<ReasoningCheck>
+
+Can an UPDATE appear in the log yet leave the row unchanged?
+
+<ReasoningAnswer>
+
+Yes. Flush can send the statement before commit. A later rollback can undo it.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

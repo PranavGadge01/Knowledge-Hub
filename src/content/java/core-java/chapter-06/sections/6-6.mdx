@@ -138,16 +138,16 @@ Outer try Inner handler Outer handler
 
 Nested handling is useful when distinct operations need different recovery boundaries. Avoid unnecessary nesting when separate methods would make the code clearer.
 
-
-### Understand the why and how
-
 Different failure types often call for different responses. Multiple catch clauses let the program distinguish them. Because subtypes match handlers for their supertypes, Java requires reachable ordering.
+
+<ReasoningCheck>
 
 If IOException is caught first, a subsequent FileNotFoundException handler in that same sequence would be unreachable. Multi-catch groups distinct allowed types when the same response applies. Explain how the runtime chooses the first matching handler.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 Java considers handlers in their written order and selects the first compatible one. A superclass handler first would also match a subtype, making that later dedicated catch unreachable. A valid multi-catch groups alternatives that can share one implementation.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

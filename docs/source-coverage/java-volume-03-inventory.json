@@ -1,0 +1,250 @@
+{
+  "pages": {
+    "7": [
+      "Tight coupling, IoC, XML, annotation and factory setup. Jar and Maven misconceptions are addressed in 14."
+    ],
+    "8": [
+      "Initializr, IntelliJ, Java baseline, main screenshot, context, properties, YAML and base packages."
+    ],
+    "9": [
+      "Spring module diagrams, DI and the Car/Engine exercise. Library-created objects.",
+      "ColdDrink sketch and competing Coke, Pepsi and Maaza choices. Qualifiers and injection preferences.",
+      "Repeated advice slide and abbreviated lifecycle with missing fourth stage."
+    ],
+    "10": [
+      "Manual configuration and dependency sketches, starter-web slide, parent POM and project tree continuing on page 2.",
+      "Main screenshot, configurable result and reference question continues on page 3.",
+      "Context comparison, composite annotation and Temp example continuing on page 4.",
+      "Temp and outsideClass lookup, sibling package failure.",
+      "Direct scan of both package roots and two Hello lines.",
+      "Separate configuration and scan plus stereotype tree.",
+      "PageController and HTTP request diagram continuing on page 8.",
+      "Dispatcher, MVC structure and Product example split across pages 8 and 9.",
+      "Cross-cutting work, join point and advice, service screenshot and beginning of expression breakdown.",
+      "Pointcut parts, product announcement code, call order and five advice types.",
+      "End of pointcut slide, alternate within expression and incomplete screenshot."
+    ],
+    "cwd syllabus(1)": [
+      "Prerequisites, Boot setup and core beans.",
+      "XML and AOP, data access, MVC and validation.",
+      "Exception handling, security, projects and the beginning of microservices.",
+      "Later cloud operations and distributed system topics belong to later volumes.",
+      "CI/CD and project plan belong to later volumes."
+    ]
+  },
+  "notes": "Viewed contact sheets and extracted page blocks and original images. Notebook dates, page counters, IDE chrome and repeated presentation text are omitted. Use chapter manifests to find specific lessons.",
+  "sources": {
+    "7.pdf": {
+      "sha256": "527b04e5590acb127a79d233a74052723389066b4ec1bab9d1dfa21513d5cec7",
+      "physicalPages": 1,
+      "pages": [
+        {
+          "page": 1,
+          "characters": 1427,
+          "images": [],
+          "links": []
+        }
+      ]
+    },
+    "8.pdf": {
+      "sha256": "38d7fd1c5eedad31666ec544cf05aa7f9cbeaf7de6a95b120ebabc42050246ae",
+      "physicalPages": 1,
+      "pages": [
+        {
+          "page": 1,
+          "characters": 772,
+          "images": [
+            11
+          ],
+          "links": []
+        }
+      ]
+    },
+    "9.pdf": {
+      "sha256": "be08fc5b6df48e37438368220276b83f9d787ce1252ab839e82e59eace81ba14",
+      "physicalPages": 3,
+      "pages": [
+        {
+          "page": 1,
+          "characters": 1167,
+          "images": [
+            9,
+            11
+          ],
+          "links": []
+        },
+        {
+          "page": 2,
+          "characters": 434,
+          "images": [
+            18,
+            19
+          ],
+          "links": []
+        },
+        {
+          "page": 3,
+          "characters": 178,
+          "images": [
+            19
+          ],
+          "links": []
+        }
+      ]
+    },
+    "10.pdf": {
+      "sha256": "03da7e6d9241b4768c4dbb5a95e63fcb7332d31e5871e52a7907d6f46f428851",
+      "physicalPages": 11,
+      "pages": [
+        {
+          "page": 1,
+          "characters": 559,
+          "images": [
+            9,
+            10,
+            11,
+            12
+          ],
+          "links": []
+        },
+        {
+          "page": 2,
+          "characters": 1224,
+          "images": [
+            12
+          ],
+          "links": []
+        },
+        {
+          "page": 3,
+          "characters": 1925,
+          "images": [],
+          "links": []
+        },
+        {
+          "page": 4,
+          "characters": 163,
+          "images": [
+            51
+          ],
+          "links": []
+        },
+        {
+          "page": 5,
+          "characters": 38,
+          "images": [
+            54
+          ],
+          "links": []
+        },
+        {
+          "page": 6,
+          "characters": 412,
+          "images": [
+            57,
+            58
+          ],
+          "links": []
+        },
+        {
+          "page": 7,
+          "characters": 78,
+          "images": [
+            61,
+            62
+          ],
+          "links": []
+        },
+        {
+          "page": 8,
+          "characters": 496,
+          "images": [
+            65,
+            66,
+            67
+          ],
+          "links": []
+        },
+        {
+          "page": 9,
+          "characters": 490,
+          "images": [
+            71,
+            72,
+            73,
+            74,
+            75
+          ],
+          "links": []
+        },
+        {
+          "page": 10,
+          "characters": 830,
+          "images": [
+            78,
+            79,
+            80,
+            81,
+            82
+          ],
+          "links": []
+        },
+        {
+          "page": 11,
+          "characters": 28,
+          "images": [
+            85,
+            86
+          ],
+          "links": []
+        }
+      ]
+    },
+    "cwd syllabus(1).pdf": {
+      "sha256": "a787a729113193ae473fafcc8b705eed4fb9589f5400cfa0ec1c8d1d9fcba1a2",
+      "physicalPages": 5,
+      "pages": [
+        {
+          "page": 1,
+          "characters": 0,
+          "images": [
+            4
+          ],
+          "links": []
+        },
+        {
+          "page": 2,
+          "characters": 0,
+          "images": [
+            8
+          ],
+          "links": []
+        },
+        {
+          "page": 3,
+          "characters": 0,
+          "images": [
+            12
+          ],
+          "links": []
+        },
+        {
+          "page": 4,
+          "characters": 0,
+          "images": [
+            16
+          ],
+          "links": []
+        },
+        {
+          "page": 5,
+          "characters": 0,
+          "images": [
+            20
+          ],
+          "links": []
+        }
+      ]
+    }
+  }
+}

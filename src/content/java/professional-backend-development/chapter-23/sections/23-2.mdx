@@ -1,0 +1,50 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"What will a browser receive for the string index?"} view="timeline" runs={[
+  {
+    "input": "Controller",
+    "path": [
+      "Return|index",
+      "ViewResolver|templates/index.html",
+      "Template|render model",
+      "Browser|HTML"
+    ],
+    "explanation": "A template engine writes the page."
+  },
+  {
+    "input": "RestController",
+    "path": [
+      "Return|index",
+      "Converter|String",
+      "Browser|index"
+    ],
+    "explanation": "The value itself is the response body."
+  }
+]} />
+
+In MVC the model supplies values, the controller prepares them, and the view renders them. With the Thymeleaf starter, place `index.html` in `src/main/resources/templates`. A template can read the following model attribute with `th:text="${title}"`.
+
+```java
+@Controller
+class HomeController {
+    @GetMapping("/")
+    String home(Model model) {
+        model.addAttribute("title", "This Is The Home Page");
+        return "index";
+    }
+}
+```
+
+A server-rendered page works well for a small form-driven application. A separate React client can fetch JSON from a REST controller and build its own UI. A list returned from a response-body handler can become a JSON array via Jackson. A REST API can be examined in the browser without a template.
+
+<ReasoningCheck>
+
+Why might a controller return a template error even though its method ran?
+
+<ReasoningAnswer>
+
+The mapping and invocation succeeded. Check the view name, template engine and resource location next.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

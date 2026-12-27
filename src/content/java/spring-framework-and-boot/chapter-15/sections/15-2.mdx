@@ -1,0 +1,49 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"At which point does the engine exist?"} view="route" runs={[
+  {
+    "input": "Normal singleton",
+    "path": [
+      "Register|recipe",
+      "Refresh|engine + car",
+      "Lookup|same car"
+    ],
+    "explanation": "Ordinary non-lazy singletons are created during context refresh."
+  },
+  {
+    "input": "Lazy car",
+    "path": [
+      "Register|recipe",
+      "Refresh|no car yet",
+      "Lookup|build car"
+    ],
+    "explanation": "A lazy car can wait until lookup unless an eager bean needs it."
+  }
+]} />
+
+A bean definition records how to build an object, its dependencies and its scope. A bean is the managed instance. A Spring bean can be a class with a required constructor. It need not follow the JavaBeans convention of a public no-argument constructor and property setters.
+
+`BeanFactory` supplies the basic registry-facing lookup contract. An `ApplicationContext` adds environment and resource access, events, messages and automatic detection of important processors.
+
+```java
+try (var context = new AnnotationConfigApplicationContext("garage")) {
+    BeanFactory beans = context;
+    Car first = beans.getBean(Car.class);
+    Car second = context.getBean(Car.class);
+    System.out.println(first == second); // true
+}
+```
+
+In this scan there is one Car definition with default singleton scope. Both references point into one factory. A second context can produce another car. A plain factory can be configured to pre-instantiate singletons too. The difference is the default startup workflow and infrastructure, not an absolute rule about laziness.
+
+<ReasoningCheck>
+
+Two XML definitions create the same Java class under different IDs. Does singleton scope force the two results to be identical?
+
+<ReasoningAnswer>
+
+Each definition has its own singleton slot. Two independently constructed definitions can yield distinct instances of one class.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

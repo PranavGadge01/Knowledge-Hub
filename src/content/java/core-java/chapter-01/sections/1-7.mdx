@@ -1,6 +1,6 @@
 This pipeline is the core mental model for the chapter. It combines the compilation diagrams cited as pages 3–4 of the original introductory notes and follows one program from source code to output.
 
-<Flow steps={['Source code · Home.java', 'Java compiler · javac Home.java', 'Bytecode · Home.class', 'Class loader · finds class definitions', 'Linking and initialization · verify, prepare, resolve, initialize', 'Execution engine · interpreter or JIT', 'Program output · Hello Java']} />
+<Flow steps={['Source code · Home.java', 'Java compiler · javac Home.java', 'Bytecode · Home.class', 'Class loader · finds class definitions', 'Linking and initialization · verify, prepare, resolve, initialize', 'Execution engine · interpreter or JIT', 'Program output · Hello Java']} samples={["Home.java","javac Home.java","Home.class","Home → class definition","static state ready","main → println","Hello Java ↵"]} states={["The source declares main and a print statement. Nothing has run yet.","The compiler checks types. A compilation error stops this build.","The instructions still need a compatible JVM.","The loader locates the binary by its class name.","The JVM checks the class and runs its initialization before main. Some references may resolve later.","Execution reaches the method call on the output stream.","The stream writes the characters and a line separator."]} experiment="compile" />
 
 The **JVM execution environment** encompasses class loading, linking and initialization, and execution. The compiler runs before that environment launches this application.
 
@@ -94,18 +94,18 @@ Java commonly uses source compilation together with interpretation and runtime c
 | JIT compiler | Compiles selected bytecode into native machine code. |
 | CPU | Executes machine instructions. |
 
-
-### Understand the why and how
-
 A source file contains text for humans and the compiler. A class file contains binary structures for Java's virtual machine, including metadata and method instructions. While compiling a call, javac checks types and records the referenced class and method. It does not normally execute that method.
+
+<ReasoningCheck>
 
 Run javac Home.java, then javap -c Home. The disassembly is a readable view of the bytecode. When java Home starts, the runtime resolves the needed class and method references, creates a frame for main and executes its instructions.
 
 Distinguish compile-time rejection, class loading failure, and an exception during execution.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 A malformed source statement fails at compile time. Missing `Home.class` can cause the launcher or class-loading process to fail. A null reference dereferenced in running code produces an exception during execution.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

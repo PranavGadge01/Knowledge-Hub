@@ -81,16 +81,16 @@ Practical applications
 
 Ordinary queues are used in request processing, producer-consumer systems, breadth-first graph traversal and background task management.
 
-
-### Understand the why and how
-
 A Queue describes processing elements according to a queue policy. Common queues typically prioritize insertion order, while a PriorityQueue uses priority. Offering adds an element, polling removes the head, and peeking examines it.
+
+<ReasoningCheck>
 
 Enqueue two print jobs and poll the first in a FIFO queue. Trace the element that leaves and the new head. Explain how poll's empty-queue result differs from remove's failure behavior.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 In an ordinary FIFO queue, the first submitted job is removed first and the second becomes the head. Poll usually reports the absent head with null on an empty queue, whereas remove reports failure by throwing an exception.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

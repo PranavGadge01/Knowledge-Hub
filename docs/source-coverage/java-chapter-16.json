@@ -1,0 +1,191 @@
+{
+  "chapter": 16,
+  "project": "product-desk",
+  "topics": [
+    {
+      "number": "16.1",
+      "name": "Registration and stereotypes",
+      "source": [
+        {
+          "file": "7.pdf",
+          "pages": [
+            1,
+            1
+          ]
+        },
+        {
+          "file": "9.pdf",
+          "pages": [
+            1,
+            1
+          ]
+        },
+        {
+          "file": "10.pdf",
+          "pages": [
+            6,
+            7
+          ]
+        }
+      ],
+      "concept": "What does a scan add?",
+      "visual": "route",
+      "branches": [
+        "Service",
+        "Library",
+        "Plain class"
+      ],
+      "evidence": "A configuration method supplies an instance to Spring without requiring changes to the library.",
+      "code": "java"
+    },
+    {
+      "number": "16.2",
+      "name": "ColdDrink and candidate selection",
+      "source": [
+        {
+          "file": "9.pdf",
+          "pages": [
+            2,
+            3
+          ]
+        }
+      ],
+      "concept": "What reaches the order constructor?",
+      "visual": "route",
+      "branches": [
+        "By type",
+        "Primary Pepsi",
+        "Qualifier coke"
+      ],
+      "evidence": "The qualifier restricts eligible beans before a primary can break a tie.",
+      "code": "java"
+    },
+    {
+      "number": "16.3",
+      "name": "Scope and object identity",
+      "source": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            1,
+            1
+          ]
+        }
+      ],
+      "concept": "Two lookups, one object?",
+      "visual": "compare",
+      "branches": [
+        "Singleton",
+        "Prototype",
+        "Request",
+        "Session"
+      ],
+      "evidence": "The singleton resolves its argument during construction. A provider moves that resolution to a later operation.",
+      "code": "java"
+    },
+    {
+      "number": "16.4",
+      "name": "From creation to a usable bean",
+      "source": [
+        {
+          "file": "9.pdf",
+          "pages": [
+            3,
+            3
+          ]
+        }
+      ],
+      "concept": "When can the till use its setter?",
+      "visual": "timeline",
+      "branches": [
+        "Constructor",
+        "Read too early"
+      ],
+      "evidence": "Dependency population precedes the usual initialization callbacks.",
+      "code": "java"
+    },
+    {
+      "number": "16.5",
+      "name": "Processors and destruction",
+      "source": [
+        {
+          "file": "9.pdf",
+          "pages": [
+            3,
+            3
+          ]
+        }
+      ],
+      "concept": "Who cleans up the instance?",
+      "visual": "timeline",
+      "branches": [
+        "Managed singleton",
+        "Prototype"
+      ],
+      "evidence": "Post-processing the instance after initialization is one opportunity to expose a proxy.",
+      "code": "java"
+    }
+  ],
+  "pages": [
+    {
+      "file": "7.pdf",
+      "page": 1,
+      "detail": "Tight coupling, IoC, XML, annotation and factory setup. Jar and Maven misconceptions are addressed in 14.",
+      "topics": [
+        "16.1"
+      ]
+    },
+    {
+      "file": "9.pdf",
+      "page": 1,
+      "detail": "Spring module diagrams, DI and the Car/Engine exercise. Library-created objects.",
+      "topics": [
+        "16.1"
+      ]
+    },
+    {
+      "file": "9.pdf",
+      "page": 2,
+      "detail": "ColdDrink sketch and competing Coke, Pepsi and Maaza choices. Qualifiers and injection preferences.",
+      "topics": [
+        "16.2"
+      ]
+    },
+    {
+      "file": "9.pdf",
+      "page": 3,
+      "detail": "Repeated advice slide and abbreviated lifecycle with missing fourth stage.",
+      "topics": [
+        "16.2",
+        "16.4",
+        "16.5"
+      ]
+    },
+    {
+      "file": "10.pdf",
+      "page": 6,
+      "detail": "Separate configuration and scan plus stereotype tree.",
+      "topics": [
+        "16.1"
+      ]
+    },
+    {
+      "file": "10.pdf",
+      "page": 7,
+      "detail": "PageController and HTTP request diagram continuing on page 8.",
+      "topics": [
+        "16.1"
+      ]
+    },
+    {
+      "file": "cwd syllabus(1).pdf",
+      "page": 1,
+      "detail": "Prerequisites, Boot setup and core beans.",
+      "topics": [
+        "16.3"
+      ]
+    }
+  ],
+  "corrections": "The qualifier narrows eligible beans, not just field injection. The managed use phase fills the missing fourth stage. Scope, post-processing and lifecycle ordering are expanded from the outline.",
+  "report": "Product Desk uses Boot 3.5.12 and targets Java 17. Maven 3.9.16 with Microsoft JDK 21.0.10 ran `mvn -B -ntp clean verify`. Four tests passed including all four wiring paths, qualifier and scope checks, profile resolution and successful and rejected product creation. The log showed Announcing product 1 and Rejected product on separate requests. Desktop and mobile browser tests traversed every simulation branch, revision and practice. Eight sampled axe scans across the volume reported no violations."
+}

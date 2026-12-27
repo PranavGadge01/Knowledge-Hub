@@ -1,3 +1,6 @@
+import { Inspect } from './Inspect'
+import { conceptCases, oopStates } from './concept-examples'
+import { CreationStatement } from './CreationStatement'
 import { ImageZoom } from 'fumadocs-ui/components/image-zoom'
 import { Flow } from './VisualFlow'
 import { Pillars } from './Pillars'
@@ -29,16 +32,6 @@ const cards: Record<string, { cards: Card[]; caption: string }> = {
       { title: 'Object instances', lines: ['Student A and Student B come from the same class. A holds Amit and roll number 101. B holds Neha and roll number 102.'], asset: { name: 'houses', alt: 'Houses constructed from the same blueprint' } },
     ],
     caption: 'A class provides the definition. Each successfully created instance has its own identity and instance state.',
-  },
-  'creation-statement': {
-    cards: [
-      { title: 'Student', lines: ['Reference type'] },
-      { title: 's', lines: ['Reference variable'] },
-      { title: '=', lines: ['Assignment'] },
-      { title: 'new', lines: ['Object creation'] },
-      { title: 'Student()', lines: ['Constructor invocation'] },
-    ],
-    caption: 'Student s = new Student(); declares a variable, creates an object and assigns the resulting reference.',
   },
   final: {
     cards: [
@@ -128,39 +121,40 @@ const flows: Record<string, { steps: string[]; caption: string }> = {
 }
 
 export function OopFigure({ id }: { id: string }) {
+  if (id === 'creation-statement') return <CreationStatement/>
   if (id === 'pillars') return <Pillars />
   if (isOopUml(id)) return <OopUml id={id} />
   const comparison = cards[id]
   if (comparison) return <figure className="diagram oop-figure" data-topic={id}>
-    <div className="diagram-grid">
-      {comparison.cards.map((card,i) => <div className="diagram-card" key={card.title}>
+    <Inspect id={id} items={conceptCases[id]} label="Test the idea">{active=><div className="diagram-grid">
+      {comparison.cards.map((card,i) => <div className="diagram-card" data-spot={active===i} key={card.title}>
         {!card.asset && <span aria-hidden="true" className="card-label">{id==='solid'?'SOLID'[i]:String(i+1).padStart(2,'0')}</span>}
         {card.asset && <ImageZoom src={'/assets/java/oop/' + card.asset.name + '.webp'} alt={card.asset.alt} width={320} height={180} decoding="async" loading="lazy" />}
         <strong>{card.title}</strong>
         {card.lines.map(line => <p key={line}>{line}</p>)}
       </div>)}
-    </div>
+    </div>}</Inspect>
     <figcaption>{comparison.caption}</figcaption>
   </figure>
   const flow = flows[id]
-  if (flow) return <figure className="diagram"><Flow steps={flow.steps} /><figcaption>{flow.caption}</figcaption></figure>
+  if (flow) return <figure className="diagram"><Flow experiment={id} steps={flow.steps} states={oopStates[id]} /><figcaption>{flow.caption}</figcaption></figure>
   switch (id) {
     case 'access': return <figure className="diagram">
-      <div className="nested oop-access">
-        <div className="tier"><strong>public</strong>
-          <div className="tier"><strong>protected</strong>
-            <div className="tier"><strong>package-private</strong>
-              <div className="tier"><strong>private</strong><span>Narrowest ordinary access level</span></div>
+      <Inspect id="access" items={conceptCases.access} label="Calling from">{active=><div className="nested oop-access">
+        <div className="tier" data-spot={active===0}><strong>public</strong>
+          <div className="tier" data-spot={active===1}><strong>protected</strong>
+            <div className="tier" data-spot={active===2}><strong>package-private</strong>
+              <div className="tier" data-spot={active===3}><strong>private</strong><span>Narrowest ordinary access level</span></div>
             </div>
           </div>
         </div>
-      </div>
+      </div>}</Inspect>
       <figcaption>Conceptual visibility levels for class members. Qualifying types, nested declarations and modules can affect access.</figcaption>
     </figure>
     case 'stack-heap': return <ObjectGraph
-      description="The main stack frame holds the reference s, which points to a Student instance in the logical heap."
-      rows={[[{ id: 's', title: 'main() frame', details: ['Student s · reference A'], kind: 'reference' }, { id: 'student', title: 'Heap · Student', details: ['rollNumber = 0', 'name = null'] }]]}
-      edges={[{ from: 's', to: 'student' }]} caption="Logical layout immediately after default initialization, before any explicit instance assignments." />
+      description="After the assignment, main holds a reference to Student A, whose name is Amit."
+      rows={[[{ id: 'a', title: 'main() frame', details: ['Student a · reference to A'], kind: 'reference' }, { id: 'student', title: 'Student A · logical heap', details: ['name = "Amit"'] }]]}
+      edges={[{ from: 'a', to: 'student' }]} caption="After the first assignment, a holds the reference and name holds the value set by the field initializer." />
     case 'child-state': return <ObjectGraph
       description="Child reference c points to one Child object containing superclass and subclass fields."
       rows={[[{ id: 'c', title: 'Child c', kind: 'reference' }, { id: 'child', title: 'One Child object', details: ['Parent: number = 10', 'Child: value = 20'] }]]}
@@ -170,19 +164,20 @@ export function OopFigure({ id }: { id: string }) {
       rows={[[{ id: 'c', title: 'Child c', kind: 'reference' }, { id: 'child', title: 'One Child object', details: ['x / this.x: Child.x = 20', 'super.x: Parent.x = 10'] }]]}
       edges={[{ from: 'c', to: 'child' }]} caption="Field access selects a declaration. Both fields are part of the same object." />
     case 'overloads': return <figure className="diagram">
-      <Flow steps={['add(10, 20)', 'add(int, int)', '30']} />
-      <Flow steps={['add(10, 20, 30)', 'add(int, int, int)', '60']} />
-      <Flow steps={['add(2.5, 3.5)', 'add(double, double)', '6.0']} />
+      <Flow experiment="two-ints" states={['Two int arguments are supplied.', 'The two-int overload is an exact match.', 'Integer addition returns 30.']} steps={['add(10, 20)', 'add(int, int)', '30']} />
+      <Flow experiment="three-ints" states={['Three arguments eliminate both two-parameter overloads.', 'All three arguments match int parameters.', 'The third operand increases the total from 30 to 60.']} steps={['add(10, 20, 30)', 'add(int, int, int)', '60']} />
+      <Flow experiment="doubles" states={['These literals have type double.', 'The double overload avoids a narrowing conversion.', 'The result has type double even though the sum is integral.']} steps={['add(2.5, 3.5)', 'add(double, double)', '6.0']} />
       <figcaption>The compiler selects the most specific applicable overload in the first successful resolution phase.</figcaption>
     </figure>
     case 'driving': return <figure className="diagram oop-figure">
       <ImageZoom src="/assets/java/oop/driving-controls.webp" width={320} height={180} loading="lazy" decoding="async" alt="Diagram of dashboard, steering wheel, pedals and other driver controls" />
+      <Inspect id="driving" items={conceptCases.driving}/>
       <figcaption>A driver uses the steering wheel, accelerator and brake without manually controlling fuel injection, engine timing or combustion.</figcaption>
     </figure>
     case 'coupling': return <figure className="diagram">
       <div className="diagram-grid">
-        <div><strong>Tight coupling</strong><Flow steps={['NotificationService', 'new EmailSender()']} /></div>
-        <div><strong>Loose coupling</strong><Flow steps={['NotificationService', 'MessageSender', 'Injected email or SMS implementation']} /></div>
+        <div><strong>Tight coupling</strong><Flow experiment="fixed-sender" states={['The service chooses its own concrete sender.', 'Switching to SMS requires changing the construction code here.']} steps={['NotificationService', 'new EmailSender()']} /></div>
+        <div><strong>Loose coupling</strong><Flow experiment="sender-interface" states={['The service asks for a sender in its constructor.', 'Only the contract is needed to call send.', 'The caller can swap the implementation while the service remains unchanged.']} steps={['NotificationService', 'MessageSender', 'Injected email or SMS implementation']} /></div>
       </div>
       <figcaption>Depending on the MessageSender contract lets configuration supply another implementation.</figcaption>
     </figure>

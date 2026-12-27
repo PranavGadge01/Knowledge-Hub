@@ -119,16 +119,16 @@ Java does not generally duplicate an entire method's implementation separately f
 
 Therefore, creating 100 Student objects does not normally create 100 independent copies of the `study()` method's code.
 
-
-### Understand the why and how
-
 The class Student describes the fields and methods for student instances. Evaluating `Student first = new Student();` requests an instance, initializes it and stores the resulting reference in first. A second new expression creates a distinct instance.
+
+<ReasoningCheck>
 
 When calling `first.study()`, the receiver is the first object, so an instance method can read or change its fields. Explain why declaring `Student second;` alone creates neither a Student object nor an initialized local reference.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 `Student second;` reserves a local variable name and its type. Until it is definitely assigned, Java does not permit reading it. `new Student()` creates a Student object and yields a reference that can be assigned to second.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

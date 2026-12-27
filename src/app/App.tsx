@@ -1,3 +1,4 @@
+import { QuietBear } from '../components/layout/Illustrations'
 import { Component, Suspense, lazy, type ReactNode } from 'react'
 import { Link, Route, Routes, useLocation } from 'react-router-dom'
 import { Layout } from '../components/layout/Layout'
@@ -17,7 +18,7 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean
   static getDerivedStateFromError() { return { failed: true } }
   render() {
     return this.state.failed ? <section className="page surface empty">
-      <h1>This page could not be loaded</h1><p>Reload the page to retry.</p>
+      <h1>This page could not be loaded</h1><p>Check your connection, then reload this page to retry.</p>
       <button className="button" onClick={() => location.reload()}>Reload page</button>
     </section> : this.props.children
   }
@@ -25,14 +26,14 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean
 
 export function NotFound() {
   return <div className="page"><div className="empty surface">
-    <h1>Page unavailable</h1><p>Browse the library for available notes and upcoming chapters.</p>
-    <Link className="button primary" to="/library">Open library</Link>
+    <QuietBear/><h1>This page isn’t in the handbook</h1><p>Browse the library for available notes and upcoming chapters.</p>
+    <Link className="button primary" to="/library">Open library</Link><Link className="button" to="/library/java/roadmap">Roadmap</Link>
   </div></div>
 }
 
 function RouteContent() {
   const { pathname } = useLocation()
-  return <ErrorBoundary key={pathname}><Suspense fallback={<div className="page loading" role="status">Loading notes…</div>}>
+  return <ErrorBoundary key={pathname}><Suspense fallback={<div className="page loading" role="status"><span className="sr-only">Loading notes…</span></div>}>
     <Routes>
       <Route index element={<LibraryHome />} />
       <Route path="library" element={<LibraryHome catalog />} />

@@ -1,0 +1,144 @@
+{
+  "chapter": 24,
+  "project": "course-api",
+  "topics": [
+    {
+      "number": "24.1",
+      "name": "Validate before writing",
+      "source": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "13.pdf",
+          "pages": [
+            7,
+            8
+          ]
+        }
+      ],
+      "concept": "Which values reach CourseService?",
+      "visual": "route",
+      "branches": [
+        "30 hours",
+        "Zero hours",
+        "Broken JSON"
+      ],
+      "evidence": "NotBlank requires at least one character other than whitespace.",
+      "code": "java"
+    },
+    {
+      "number": "24.2",
+      "name": "Translate failures into ProblemDetail",
+      "source": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            3,
+            3
+          ]
+        }
+      ],
+      "concept": "Where should a client look for the cause?",
+      "visual": "route",
+      "branches": [
+        "Missing",
+        "Conflict",
+        "Invalid"
+      ],
+      "evidence": "The request conflicts with an existing resource under the insert-only contract.",
+      "code": "java"
+    },
+    {
+      "number": "24.3",
+      "name": "Filters, interceptors and CORS",
+      "source": [],
+      "concept": "Who sees a cross-origin browser request first?",
+      "visual": "timeline",
+      "branches": [
+        "Allowed origin",
+        "Unknown origin",
+        "Same origin"
+      ],
+      "evidence": "Filters run around the servlet and may finish a request before MVC.",
+      "code": "java"
+    },
+    {
+      "number": "24.4",
+      "name": "Plan a safe multipart endpoint",
+      "source": [],
+      "concept": "At which stage should an upload stop?",
+      "visual": "route",
+      "branches": [
+        "Too large",
+        "Wrong content",
+        "Accepted"
+      ],
+      "evidence": "Server-generated keys separate storage locations from client-controlled filenames.",
+      "code": "properties"
+    },
+    {
+      "number": "24.5",
+      "name": "Document the service contract",
+      "source": [
+        {
+          "file": "cwd syllabus(1).pdf",
+          "pages": [
+            2,
+            3
+          ]
+        }
+      ],
+      "concept": "Which layer owns each decision?",
+      "visual": "timeline",
+      "branches": [
+        "HTTP",
+        "Duplicate"
+      ],
+      "evidence": "The service coordinates the persistence changes for one business outcome.",
+      "code": "yaml"
+    }
+  ],
+  "pages": [
+    {
+      "file": "13.pdf",
+      "page": 7,
+      "detail": "Request components and signup fields through DispatcherServlet.",
+      "topics": [
+        "24.1"
+      ]
+    },
+    {
+      "file": "13.pdf",
+      "page": 8,
+      "detail": "Jackson binding, naming mismatch and verb mapping.",
+      "topics": [
+        "24.1"
+      ]
+    },
+    {
+      "file": "cwd syllabus(1).pdf",
+      "page": 2,
+      "detail": "XML and AOP, data access, MVC and validation.",
+      "topics": [
+        "24.1",
+        "24.5"
+      ]
+    },
+    {
+      "file": "cwd syllabus(1).pdf",
+      "page": 3,
+      "detail": "Exception handling, security, projects and the beginning of microservices.",
+      "topics": [
+        "24.2",
+        "24.5"
+      ]
+    }
+  ],
+  "corrections": "Validation and exception handling extend the syllabus. Filters, interception, multipart storage, CORS and OpenAPI are design examples. The Course API implements validation and ProblemDetail responses.",
+  "report": "Course API targets Java 17 with Spring Boot 3.5.12. Microsoft JDK 21.0.10 and Maven 3.9.16 ran `mvn -B -ntp clean verify`. Nine tests passed including seven MockMvc and persistence cases, one isolated service test and one random-port HTTP test. A separate run of the packaged JAR on loopback returned 401 for anonymous GET, 403 for missing CSRF, 201 then 409 on the repeated insert, 200 for paging and the edit, 204 for delete and 404 on the final read. Desktop and phone tests traversed both reading and assessment modes and every worked branch."
+}

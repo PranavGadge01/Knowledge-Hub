@@ -239,16 +239,16 @@ However, it commonly records I/O failures internally rather than throwing IOExce
 
 <JavaNextLab chapter={6} id="output-buffer" />
 
-
-### Understand the why and how
-
 Buffering stores units of data temporarily to reduce repeated calls to the underlying input or output resource. A reader may refill its buffer when needed, and a buffered writer may accumulate written content until a flush or close.
+
+<ReasoningCheck>
 
 If you write a short line and immediately inspect the destination, some data can remain buffered. Calling flush sends pending data through the wrapped writer. Explain why flushing a Java writer does not by itself establish a durable disk commit.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 Flush passes pending Java-buffered data to the underlying stream as documented. That is distinct from forcing operating-system caches or storage hardware to commit the data durably. Closing also releases the appropriate resource.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

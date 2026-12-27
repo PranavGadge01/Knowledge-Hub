@@ -1,0 +1,50 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Which assignment can change patient.insurance_id?"} view="route" runs={[
+  {
+    "input": "Set patient.insurance",
+    "path": [
+      "Owner|patient 7",
+      "Reference|policy 4",
+      "Column|4"
+    ],
+    "explanation": "Flush reads the owning reference."
+  },
+  {
+    "input": "Set insurance.patient",
+    "path": [
+      "Inverse|policy 4",
+      "Owner|still null",
+      "Column|null"
+    ],
+    "explanation": "Changing one inverse field leaves the stored relationship unchanged.",
+    "failed": true
+  }
+]} />
+
+If each patient can hold at most one policy and each policy belongs to at most one patient, use a unique foreign key. A nullable foreign key permits a patient with no policy. Add `optional=false` and a non-null column if the relationship is mandatory.
+
+```java
+// Patient
+@OneToOne
+@JoinColumn(name = "insurance_id", unique = true)
+private Insurance insurance;
+
+// Insurance
+@OneToOne(mappedBy = "insurance")
+private Patient patient;
+```
+
+A unidirectional mapping lets the application navigate from Patient to Insurance alone. The inverse field adds navigation in the other direction. `mappedBy` names the owning Java attribute. Two independent mappings can produce an extra foreign key or join table.
+
+<ReasoningCheck>
+
+Can you change the database column without renaming the Java attribute?
+
+<ReasoningAnswer>
+
+Yes. Change the join-column mapping along with the database migration. The inverse still refers to `insurance`.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

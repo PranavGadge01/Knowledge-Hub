@@ -55,8 +55,8 @@ Suppose you begin using a `spring-core` class directly in your own code. Declare
 
 In this hypothetical diamond, Library A and Library B are direct dependencies. Neither version is managed.
 
-<Flow steps={['Garage', 'Library A (first)', 'Parser 1.0']} />
-<Flow steps={['Garage', 'Library B (second)', 'Parser 2.0']} />
+<Flow steps={['Garage', 'Library A (first)', 'Parser 1.0']} samples={["root · depth 0","A · depth 1","Parser 1.0 · depth 2"]} states={["Compare both dependency paths from the same project.","A appears first in this example’s declaration order.","Both paths are equally near, so this first declaration wins without a managed override."]} experiment="left-path" />
+<Flow steps={['Garage', 'Library B (second)', 'Parser 2.0']} samples={["root · depth 0","B · depth 1","Parser 2.0 · depth 2"]} states={["The project also depends on B.","B appears second, at the same depth as A.","A newer version does not automatically win. This path loses the equal-depth tie."]} experiment="right-path" />
 
 Ordinary Maven mediation favors the nearest definition. At equal depth, the first declaration wins here, so Parser 1.0 is selected. Declaring Parser 2.0 directly makes it nearer. Managing its version in this project can also control the transitive choice. Maven does not simply select the newest number. Inspect the resulting tree and test the callers against that API.
 
@@ -110,3 +110,15 @@ Main compilation fails first at the import in `LibraryProbe.java`. Maven may alr
 Move the only Spring declaration under `dependencyManagement` and leave no path to it in `dependencies`. Maven has a version rule with no request to apply it to. The tree loses the branch and the import fails. Adding a dependency on the managed group and artifact restores it even if the version is inherited.
 
 Spring modules cooperate through one another’s APIs. Aligning versions reduces the risk of a module calling a method that its neighbor lacks. A Boot parent or imported bill of materials (BOM) can supply those coordinated versions. The next question is which tasks actually *use* the build configuration.
+
+<ReasoningCheck>
+
+Suppose you remove Spring from `dependencies` but leave its version in `dependencyManagement`. Can the probe still compile if no other dependency brings Spring in?
+
+<ReasoningAnswer>
+
+No. Version management supplies defaults for matching requests. With no direct or transitive request, Maven supplies no Spring classes on the compile classpath. The compiler reports the missing import before any code executes.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

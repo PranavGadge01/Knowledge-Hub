@@ -1,0 +1,60 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Where should a client look for the cause?"} view="route" runs={[
+  {
+    "input": "Missing",
+    "path": [
+      "Service|MissingCourse",
+      "Advice|404",
+      "Detail|No such course"
+    ],
+    "explanation": "The user can check the resource ID."
+  },
+  {
+    "input": "Conflict",
+    "path": [
+      "Database|duplicate ID",
+      "Advice|409",
+      "Detail|Course ID already exists"
+    ],
+    "explanation": "Choose a new ID or inspect the existing resource."
+  },
+  {
+    "input": "Invalid",
+    "path": [
+      "Validation|constraint failed",
+      "Advice|400",
+      "Detail|Check input"
+    ],
+    "explanation": "The client can correct this request."
+  }
+]} />
+
+A controller-local `@ExceptionHandler` applies to that controller. Shared `@ControllerAdvice` can supply handlers to many controllers. `@RestControllerAdvice` also gives handlers response-body behavior. Return a stable status and useful detail. Keep SQL, stack traces, credentials and raw exception messages out of responses.
+
+```java
+@RestControllerAdvice
+class Errors {
+    @ExceptionHandler(MissingCourse.class)
+    ProblemDetail missing() {
+        return ProblemDetail.forStatusAndDetail(
+            HttpStatus.NOT_FOUND, "No such course");
+    }
+}
+```
+
+Spring can serialize `ProblemDetail` as `application/problem+json`. For detailed validation add a list of safe field names and codes. Use an opaque correlation ID to connect a user report to internal logs. Security-filter failures require their own handlers.
+
+*Handbook extension based on the syllabus.*
+
+<ReasoningCheck>
+
+Why avoid a single catch-all handler returning 400?
+
+<ReasoningAnswer>
+
+An unexpected server defect would be presented as a client mistake and could hide a real outage.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

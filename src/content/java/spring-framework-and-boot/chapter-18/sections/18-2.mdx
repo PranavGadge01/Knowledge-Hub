@@ -1,0 +1,53 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Does this call cross a proxy?"} view="route" runs={[
+  {
+    "input": "Injected service",
+    "path": [
+      "Controller|bean reference",
+      "Proxy|match",
+      "Service|advised"
+    ],
+    "explanation": "An external call traverses the managed proxy."
+  },
+  {
+    "input": "Manual instance",
+    "path": [
+      "Caller|new ProductService",
+      "Target|direct",
+      "Advice|skipped"
+    ],
+    "explanation": "No container has wrapped the object."
+  },
+  {
+    "input": "Internal call",
+    "path": [
+      "bulkCreate|already in target",
+      "this.createProduct|direct",
+      "Advice|skipped"
+    ],
+    "explanation": "The second call never crosses the proxy."
+  }
+]} />
+
+A join point is a possible interception site. Spring AOP supports method execution on Spring beans. The proxy delegates to a target and runs the matching interceptors. An advice specifies the extra work and when to run it. A pointcut selects the executions.
+
+```java
+public void bulkCreate() {
+    this.createProduct("Pencil"); // internal call
+}
+```
+
+Spring can proxy an interface using a JDK dynamic proxy or subclass the implementation using a class proxy. Final classes cannot be subclassed. Final or private methods cannot be overridden for interception by class proxies. Put the intercepted operation on a separate collaborator and inject it. Spring’s proxy model differs from AspectJ bytecode weaving.
+
+<ReasoningCheck>
+
+Can making an internal method public by itself restore proxy interception?
+
+<ReasoningAnswer>
+
+Visibility can make a method eligible, but this still calls the target directly. Cross a managed collaborator boundary.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

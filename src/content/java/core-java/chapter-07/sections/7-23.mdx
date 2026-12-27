@@ -178,37 +178,9 @@ System.out.println(
 
 The insertion point is index 2. −(insertion point) −1 The returned result is therefore:
 
-Interactive binary search visualizer
+Start with 70. The middle value is 50 at index 4, so the next comparison searches the right half.
 
-Search target 70
-
-70
-
-10
-
-0 20
-
-1 30
-
-2 40
-
-3 50
-
-4 mid
-
-60
-
-5 70
-
-6 80
-
-7 90
-
-8
-
-Compare 70 with middle value 50. The next step searches the right half.
-
-Reset Next comparison
+<JavaNextLab chapter={7} id="binary-search" />
 
 Models binary search on a sorted random-access list with distinct elements.
 
@@ -252,20 +224,16 @@ Alternatively, when an independent list is all you need:
 
 ```
 
-## Interactive experiment
-
-<JavaNextLab chapter={7} id="binary-search" />
-
-
-### Understand the why and how
-
 Collections utility methods operate on collection objects through their public contracts. Some mutate a supplied list, some search it, and others return wrappers or views.
+
+<ReasoningCheck>
 
 Reversing a mutable list changes its sequence. A second variable referencing that list observes the reversed order as well. Explain why knowing whether a method modifies its input matters when other code shares the reference.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 Collections.reverse mutates a suitable list in place, so aliases observe the reversed sequence. An unmodifiable wrapper has a different contract and can reject the operation. Check whether utility methods mutate, produce a value or return a view.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

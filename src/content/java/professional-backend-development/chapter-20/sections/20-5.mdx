@@ -1,0 +1,48 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Count objects when ID 7 is read twice."} view="timeline" runs={[
+  {
+    "input": "One context",
+    "path": [
+      "First find|object A",
+      "Second find|object A",
+      "Reference|true"
+    ],
+    "explanation": "A managed identity has one instance within this context."
+  },
+  {
+    "input": "Clear between",
+    "path": [
+      "First find|object A",
+      "clear|A detached",
+      "Second find|object B",
+      "Reference|false"
+    ],
+    "explanation": "The original Java object still exists outside the context."
+  }
+]} />
+
+A persistence context tracks managed entities by type and identifier. An ordinary second `find` for a managed key can reuse the first object. A query by name may still issue SQL even if some returned objects are already managed.
+
+```java
+@Transactional
+public boolean same(long id) {
+    var p1 = patients.findById(id).orElseThrow();
+    var p2 = patients.findById(id).orElseThrow();
+    return p1 == p2;
+}
+```
+
+Without an outer transaction the two repository calls may open separate contexts. An existing request-scoped context can change that outcome. The project turns off Open EntityManager in View. In `identityAndRollback`, both reads share a transaction and the test uses `assertSame`.
+
+<ReasoningCheck>
+
+Could two different Java references identify the same patient?
+
+<ReasoningAnswer>
+
+Yes. Compare persistent identifiers for existing rows. Reference equality measures object identity inside the JVM.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

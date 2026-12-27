@@ -6,11 +6,11 @@ JDBC is the standard Java database API. It defines types such as Connection, Sta
 
 **Request path**
 
-<Flow steps={['Application invokes JDBC method', 'MySQL Connector/J driver', 'MySQL server executes SQL']} />
+<Flow steps={['Application invokes JDBC method', 'MySQL Connector/J driver', 'MySQL server executes SQL']} samples={["executeQuery()","statement → driver request","SELECT … WHERE id = 7"]} states={["The application supplies the SQL operation through a JDBC interface.","Connector/J translates the operation into communication understood by MySQL.","The database evaluates the predicate against its stored rows."]} experiment="driver-call" />
 
 **Response path**
 
-<Flow steps={['MySQL server returns data or status', 'Driver exposes JDBC result', 'Application reads rows, counts or exceptions']} />
+<Flow steps={['MySQL server returns data or status', 'Driver exposes JDBC result', 'Application reads rows, counts or exceptions']} samples={["id 7 · Amit","ResultSet · before first","next() → true · getString → Amit"]} states={["The server sends matching data or reports failure.","The driver exposes a cursor. Getters need a current row.","The caller reads the current row. An update would normally return a count instead."]} experiment="result-cursor" />
 
 The server processes SQL and returns database-protocol information. The driver adapts that information into JDBC objects and values the Java application can use. The original page 1 drawing communicates this application/API/driver/database boundary, with examples of Oracle, SQL and MariaDB drivers. Its colors distinguish a few classes from interfaces, but it does not describe every class's implementation. The semantic flow above keeps that important boundary and avoids implying that every database uses the same wire protocol.
 
@@ -66,16 +66,16 @@ The database user should have only the permissions needed by the application. Fo
 
 Official references: [Java 17 java.sql API](https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/package-summary.html), [DriverManager](https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/DriverManager.html), and [MySQL Connector/J Developer Guide](https://dev.mysql.com/doc/connector-j/en/).
 
-
-### Understand the why and how
-
 JDBC defines Java interfaces that applications use for database connections, commands and results. A JDBC driver implements the required behavior for a database and handles communication. The database server executes the requested SQL.
+
+<ReasoningCheck>
 
 When DriverManager obtains a connection for a JDBC URL, a compatible driver supplies a connection object. Calling its methods ultimately sends requests through the driver's communication path. Explain the responsibilities of application, driver and database.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 The application calls JDBC interfaces. The selected driver supplies their implementation and manages communication with a database. The database processes commands and its responses come back through the driver as JDBC results or exceptions.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

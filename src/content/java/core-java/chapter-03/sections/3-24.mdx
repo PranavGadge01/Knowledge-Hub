@@ -58,22 +58,22 @@ The chapter adds SOLID, immutable classes, Object and defensive copying beyond t
 
 The original source recorded handbook availability at **3 of 36 chapters (8.33%)**. The current [handbook roadmap](/library/java/roadmap) shows the updated availability alongside your own learning progress.
 
-<Flow steps={["Thread stacks and frames", "Heap and reachability", "Logical method area and HotSpot class metadata", "Nested classes and initialization"]} />
+<Flow steps={["Thread stacks and frames", "Heap and reachability", "Logical method area and HotSpot class metadata", "Nested classes and initialization"]} samples={["main → create","local → Student","Student.class","Outer.Nested"]} states={["A call pushes a new frame for the current thread.","A returned reference can keep the instance reachable after create exits.","Instances share a class definition. HotSpot uses native memory for class metadata.","Initializing the nested class need not initialize its enclosing class."]} experiment="class-scope" />
 
 [Chapter 4, Memory Management and Class Structure](/library/java/core-java/memory-management-and-class-structure), continues with JVM memory areas, stack frames, heap, Metaspace, garbage collection, memory leaks, reachability, strong and weak references, packages, imports, nested and inner classes, anonymous classes, and initialization internals.
 
 Continue with [strings, wrappers and generics](/library/java/core-java/strings-wrappers-and-generics), followed by [exceptions and file handling](/library/java/roadmap#chapter-6), [collections](/library/java/roadmap#chapter-7), [modern Java](/library/java/roadmap#chapter-8), and [multithreading](/library/java/roadmap#chapter-9). Object contracts and constructor injection also support the later [Spring](/library/java/roadmap#spring-framework-and-boot) and [Hibernate](/library/java/roadmap#chapter-13) topics.
 
-
-### Understand the why and how
-
 Check OOP by explaining one object construction and one method call without looking at definitions. Trace constructors, the resulting reference, field changes, inherited behavior and dispatch. Then create an alias and predict the visibility of a mutation.
+
+<ReasoningCheck>
 
 In an interview, use a concrete example to distinguish overloading, overriding, encapsulation and composition. If you can explain which object holds the data and which code runs, the terms have a meaningful connection.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 Overloading selects a signature based on compile-time argument types. Overriding selects the applicable instance implementation at runtime. Encapsulation controls valid changes to a receiver's state, and composition organizes collaborators through references.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

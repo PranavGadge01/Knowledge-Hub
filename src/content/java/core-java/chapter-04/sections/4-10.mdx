@@ -91,16 +91,16 @@ A write barrier is JVM-generated bookkeeping associated with reference writes. I
 
 The exact mechanism depends on the collector.
 
-
-### Understand the why and how
-
 Generational collection exploits the observation that many objects die soon after allocation. A collector can frequently examine a young area and examine longer-lived regions using other strategies. Remembered references help track important relationships crossing regions.
+
+<ReasoningCheck>
 
 Imagine hundreds of temporary request objects and one retained application cache. Most temporary objects become unreachable quickly, while the cache survives. Explain why focusing collection work on the typical short-lived objects may reduce work.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 Examining the young-generation population can reclaim many short-lived objects without repeatedly processing the entire long-lived set. Collection strategies also track cross-region references so reachable young objects are retained correctly.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

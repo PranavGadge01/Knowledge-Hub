@@ -1,0 +1,79 @@
+### 20.1 From rows to Java objects
+
+Hibernate implements the persistence contract and translates mappings into database operations.
+
+**Check** Which layer implements Jakarta Persistence in this example?
+
+<details>
+<summary>Show answer</summary>
+
+Hibernate
+
+</details>
+
+### 20.2 Map identity and column names
+
+JPQL follows persistent attributes. SQL follows physical columns.
+
+**Check** Which expression addresses the Java attribute in JPQL?
+
+<details>
+<summary>Show answer</summary>
+
+p.birthDate
+
+</details>
+
+### 20.3 Seed data without losing rows
+
+Explicit migrations capture data movement that a mapping change cannot express.
+
+**Check** What safely communicates a rename with existing data?
+
+<details>
+<summary>Show answer</summary>
+
+A reviewed migration
+
+</details>
+
+### 20.4 Why an interface can execute SQL
+
+The repository proxy can dispatch different methods to different implementations.
+
+**Check** Who implements a derived finder?
+
+<details>
+<summary>Show answer</summary>
+
+Spring Data query infrastructure
+
+</details>
+
+### 20.5 Does p1 == p2 hold?
+
+One persistence context maintains a single managed instance for an entity key.
+
+**Check** Which boundary determines identity reuse?
+
+<details>
+<summary>Show answer</summary>
+
+The persistence context
+
+</details>
+
+### 20.6 Persist, detach, merge and remove
+
+Merge copies state to the managed result. A detached argument stays detached.
+
+**Check** Which reference should you edit after merge?
+
+<details>
+<summary>Show answer</summary>
+
+The return value
+
+</details>
+
+[Review the official reference](https://docs.spring.io/spring-data/jpa/reference/jpa/entity-persistence.html).

@@ -1,0 +1,55 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Which response lets the client find the resource?"} view="route" runs={[
+  {
+    "input": "Create",
+    "path": [
+      "POST|/courses",
+      "Result|201",
+      "Location|/courses/1"
+    ],
+    "explanation": "The response identifies the new resource."
+  },
+  {
+    "input": "Read missing",
+    "path": [
+      "GET|/courses/77",
+      "Service|missing",
+      "Response|404"
+    ],
+    "explanation": "The requested individual resource is absent."
+  },
+  {
+    "input": "Delete",
+    "path": [
+      "DELETE|/courses/1",
+      "Commit|removed",
+      "Response|204"
+    ],
+    "explanation": "No response body accompanies this status."
+  }
+]} />
+
+A REST endpoint exposes a resource through an HTTP contract. GET reads, POST can create a subordinate resource, PUT can replace the state at a known URL and DELETE removes it. `ResponseEntity` controls status, headers and body.
+
+```java
+@PostMapping
+ResponseEntity<CourseData> add(@Valid @RequestBody CourseData input) {
+    var saved = service.create(input);
+    return ResponseEntity.created(URI.create("/courses/" + saved.id())).body(saved);
+}
+```
+
+The original screenshot returns `200 Course Added`. The project chooses `201` and a Location header. A successful list query with no matches returns an empty list with 200. A duplicate key during creation gives 409.
+
+<ReasoningCheck>
+
+Can DELETE be idempotent if the second request returns 404?
+
+<ReasoningAnswer>
+
+Yes. The intended resource state remains absent. Idempotence concerns the effect of repeats.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

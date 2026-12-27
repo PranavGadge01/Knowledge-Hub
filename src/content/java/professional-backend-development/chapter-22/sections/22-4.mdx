@@ -1,0 +1,46 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Which changes survive an outer rollback?"} view="route" runs={[
+  {
+    "input": "REQUIRED",
+    "path": [
+      "Outer|insert course",
+      "Inner|join transaction",
+      "Outer fails|both undone"
+    ],
+    "explanation": "The inner call shares the outcome."
+  },
+  {
+    "input": "REQUIRES_NEW",
+    "path": [
+      "Outer|suspended",
+      "Independent audit|committed",
+      "Outer fails|audit remains"
+    ],
+    "explanation": "The separate audit transaction must be able to commit independently."
+  }
+]} />
+
+Atomicity groups the writes. Consistency depends on constraints and application invariants. Isolation limits what concurrent work can observe. Durability preserves committed changes on durable storage. These four properties are often abbreviated ACID.
+
+```java
+// On a separate Spring-managed collaborator
+@Transactional(propagation = Propagation.REQUIRES_NEW)
+public void recordAttempt(String message) {
+    audit.save(new Attempt(message));
+}
+```
+
+A call through a transactional proxy can start a new transaction. A direct call to a sibling method on the same instance bypasses ordinary proxy interception. An independent transaction can require another pooled connection. READ_COMMITTED prevents dirty reads but permits successive reads to differ. Test higher isolation levels with the target database.
+
+<ReasoningCheck>
+
+Can the independent audit reference an uncommitted new course through a foreign key?
+
+<ReasoningAnswer>
+
+That can block or fail. Record an independent attempt ID or publish after a successful commit.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

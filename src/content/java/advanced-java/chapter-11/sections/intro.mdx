@@ -4,7 +4,7 @@ Chapter 10 gave our Java program durable storage. A student can be inserted, sel
 
 We will build the missing bridge in small steps: a URL identifies a destination, HTTP carries a request, Tomcat receives it, a servlet translates the request into application work, and an HTTP response returns the result. The existing JDBC DAO continues to handle database operations.
 
-<Flow steps={['Browser', 'HTTP request', 'Tomcat', 'Servlet', 'Service and JDBC DAO', 'Database', 'HTTP response']} />
+<Flow steps={['Browser', 'HTTP request', 'Tomcat', 'Servlet', 'Service and JDBC DAO', 'Database', 'HTTP response']} samples={["/students/7","GET /students/7","Tomcat → mapped handler","id = 7","findById(7)","row → object","200 · rendered student"]} states={["A browser action starts one lookup.","The method and path cross the network.","The container creates request and response objects.","The servlet converts path data to an application argument.","The service delegates persistence to the DAO.","JDBC returns data that the DAO maps into Java values.","The handler writes the response for the original request."]} experiment="request-trip" />
 
 The source material is the quick Servlet notes in **3(2).pdf, pages 1–9**, and the introductory part of **4(2).pdf, pages 1–13**. The form begun on page 13 closes at the start of page 14; that boundary has been checked. The source’s handwritten forward/include diagrams and console screenshots become accessible execution traces in section 11.16. This chapter adds networking prerequisites, complete code, thread-safety corrections and an integrated web project. These additions and all browser laboratories are teaching reconstructions, not executable views extracted from the PDFs.
 

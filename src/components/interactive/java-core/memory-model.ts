@@ -15,13 +15,18 @@ export const reachEdges = [['root', 'A'], ['root', 'C'], ['A', 'B'], ['B', 'C']]
 export const heapObjects = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'] as const
 
 export function reachable(edges: readonly (readonly [string, string])[], reclaimed: readonly string[] = []) {
-  const visited = new Set(['root'])
+  return new Set(markPaths(edges,reclaimed).keys())
+}
+
+// Mark once per reachable object and retain the shortest discovery path for the diagram.
+export function markPaths(edges: readonly (readonly [string,string])[], reclaimed: readonly string[]) {
+  const visited = new Map<string,string[]>([['root',['root']]])
   const pending = ['root']
   while (pending.length) {
-    const source = pending.pop()
+    const source = pending.shift()!
     for (const [from, to] of edges) {
       if (source !== from || visited.has(to) || reclaimed.includes(to)) continue
-      visited.add(to)
+      visited.set(to,[...visited.get(source)!,to])
       pending.push(to)
     }
   }

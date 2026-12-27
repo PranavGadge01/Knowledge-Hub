@@ -1,0 +1,57 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Which query contract matches the result?"} view="route" runs={[
+  {
+    "input": "One ID",
+    "path": [
+      "SQL|id = 1",
+      "RowMapper|Spring · 30",
+      "Optional|present"
+    ],
+    "explanation": "A key restricts the result to at most one row."
+  },
+  {
+    "input": "Missing ID",
+    "path": [
+      "SQL|id = 7",
+      "Rows|0",
+      "Optional|empty"
+    ],
+    "explanation": "The service decides whether a missing item becomes 404."
+  },
+  {
+    "input": "Expect one by name",
+    "path": [
+      "SQL|name = Spring",
+      "Rows|2",
+      "queryForObject|wrong size"
+    ],
+    "explanation": "Names need not be unique.",
+    "failed": true
+  }
+]} />
+
+A `RowMapper` reads the current row. The template advances the cursor and collects results. `queryForObject` expects exactly one row, including when the SQL value in that row may be null. Use `query` for zero or more matches.
+
+```java
+var named = new NamedParameterJdbcTemplate(jdbc);
+var rows = named.query(
+    "select id, name, duration from course where duration >= :hours order by id",
+    Map.of("hours", 30),
+    (rs, i) -> new CourseData(rs.getLong("id"), rs.getString("name"),
+                              rs.getInt("duration")));
+```
+
+For a rename use `update course set name = ? where id = ?`. For deletion use `delete from course where id = ?`. Check each count. Named parameters help when values recur. Choose sort columns from a fixed list because bind markers stand for values.
+
+<ReasoningCheck>
+
+Why is finding the first row safe for the project ID lookup?
+
+<ReasoningAnswer>
+
+The database primary key guarantees at most one row. A first-row shortcut on a name search could hide matches.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

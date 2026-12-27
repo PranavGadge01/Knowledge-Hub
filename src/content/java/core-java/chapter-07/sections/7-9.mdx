@@ -52,16 +52,16 @@ List<String> uniqueNames = new ArrayList<>(
 );
 ```
 
-
-### Understand the why and how
-
 LinkedHashSet adds a predictable encounter order to hash-based membership. Its internal linked order lets traversal follow insertion order while the lookup still uses the hash structure.
+
+<ReasoningCheck>
 
 Add B, A and B again. The existing B is retained in its original position. Explain how membership and iteration order provide different guarantees.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 Adding B, A, then B again leaves B followed by A. Membership rejects a duplicate equal B, while the linked order retains the original insertion position for traversal.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

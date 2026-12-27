@@ -1,0 +1,48 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"What does the password provider compare?"} view="timeline" runs={[
+  {
+    "input": "Valid editor",
+    "path": [
+      "Username|editor",
+      "Lookup|stored hash",
+      "Encoder|matches",
+      "Identity|ROLE_EDITOR"
+    ],
+    "explanation": "A successful check creates an authenticated identity."
+  },
+  {
+    "input": "Wrong password",
+    "path": [
+      "Username|editor",
+      "Encoder|no match",
+      "Result|401"
+    ],
+    "explanation": "Return a generic login failure.",
+    "failed": true
+  }
+]} />
+
+A Basic authentication filter extracts credentials and passes an authentication request to the authentication manager. A supporting provider such as `DaoAuthenticationProvider` loads user details through `UserDetailsService` and compares the submitted password with its stored encoding.
+
+```java
+PasswordEncoder encoder = PasswordEncoderFactories.createDelegatingPasswordEncoder();
+String stored = encoder.encode(newPassword); // registration
+boolean verified = encoder.matches(submitted, stored); // login
+```
+
+A delegating encoder uses a prefix such as `{bcrypt}` to select the verifier. Use a maintained adaptive encoder with a measured cost. Store the encoded value and authorities in a database for durable accounts. The demo builds a local editor from an environment value at startup. Keep raw passwords out of logs and source files.
+
+*Handbook extension based on the syllabus.*
+
+<ReasoningCheck>
+
+Why can two stored encodings of the same password differ?
+
+<ReasoningAnswer>
+
+Adaptive encoders such as bcrypt generate a random salt. Use the encoder's matches operation to verify a submission.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

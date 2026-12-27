@@ -1,0 +1,19 @@
+.walk-nodes,.hash-table,.future-graph,.cpu-history > div { display:grid; gap:6px; grid-template-columns:repeat(4,minmax(0,1fr)); text-align:center; }
+.walk-nodes,.hash-slots,.future-graph,.cpu-history { margin-block:16px; font:530 .83rem/1.45 var(--sans); }
+.walk-nodes > div,.hash-table > div,.future-graph b,.cpu-history span { display:grid; background:var(--rail); border:1px solid var(--line); border-radius:8px; padding:10px 3px; overflow-wrap:anywhere; place-content:center; }
+.walk-nodes [data-visit=true] span,.hash-table [data-hit=true],.future-graph .join-result,.cpu-history [data-busy=true] { color:var(--accent-strong); background:var(--accent-soft); border-color:var(--accent); }
+.walk-nodes [aria-current],.cpu-history [aria-current] { box-shadow:inset 0 0 0 2px var(--accent); }
+.walk-nodes small,.hash-table small,.future-graph small,.cpu-history small { font-size:.74rem; color:var(--muted); }
+.hash-table { margin-block:10px; font-family:var(--mono); }
+.hash-slots .concept-actions button[aria-pressed=true] { color:var(--accent-strong); background:var(--accent-soft); }
+.cpu-history > div { grid-template-columns:1.5fr repeat(8,minmax(0,1fr)); margin-bottom:5px; align-items:center; gap:3px; }
+.future-graph { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:0; }
+.future-graph > div { display:grid; align-content:center; gap:4px; }
+.future-graph svg,.future-graph > div:last-child { grid-column:1/-1; }
+.future-graph svg { width:100%; height:32px; fill:none; stroke:var(--accent); stroke-width:2; }
+.future-graph[data-error=true] .order-result,.future-graph[data-error=true][data-recovered=false] .join-result { color:var(--danger); border-color:var(--danger); }
+.future-graph[data-error=true] path:first-child { stroke:var(--danger); stroke-dasharray:4 3; }
+@media (prefers-reduced-motion:no-preference) {
+  .walk-nodes [data-visit=true] span,.cpu-history [aria-current],.hash-table b,.future-graph b { animation:ex-write .36s ease-out backwards; }
+  .hash-table > div { transition:background-color .35s,border-color .35s; }
+}

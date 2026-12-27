@@ -1,0 +1,79 @@
+### 19.1 What survives a restart?
+
+A primary key makes row identity unique and non-null.
+
+**Check** Which property prevents two courses using ID 1?
+
+<details>
+<summary>Show answer</summary>
+
+A primary key
+
+</details>
+
+### 19.2 Connections, pooling and cleanup
+
+A pool reuses physical connections once borrowers release them.
+
+**Check** What does a pooled connection close normally do?
+
+<details>
+<summary>Show answer</summary>
+
+Returns the handle to the pool
+
+</details>
+
+### 19.3 Rebuild the course request
+
+An update count measures affected rows. This request already supplies its ID.
+
+**Check** What is the integer returned by this insert?
+
+<details>
+<summary>Show answer</summary>
+
+Number of affected rows
+
+</details>
+
+### 19.4 Read one row or a collection
+
+JdbcTemplate iterates the result set and invokes the mapper for each current row.
+
+**Check** What advances the cursor when using a RowMapper?
+
+<details>
+<summary>Show answer</summary>
+
+JdbcTemplate
+
+</details>
+
+### 19.5 Failure across two writes
+
+A service can put both writes in one unit of work.
+
+**Check** Where should a transaction covering two DAOs begin?
+
+<details>
+<summary>Show answer</summary>
+
+At the service operation
+
+</details>
+
+### 19.6 Choose an aggregate boundary
+
+Independent lifecycles favor an ID reference between roots.
+
+**Check** Which is usually a separate aggregate root?
+
+<details>
+<summary>Show answer</summary>
+
+A shared instructor
+
+</details>
+
+[Review the official reference](https://docs.spring.io/spring-framework/reference/data-access/jdbc.html).

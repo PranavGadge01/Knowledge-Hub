@@ -253,16 +253,16 @@ The same test always observes the fixed demonstration date.
 
 <JavaNextLab chapter={8} id="date-handling" />
 
-
-### Understand the why and how
-
 The Date and Time API distinguishes local calendar values, points on the timeline and time-zone information. A LocalDate describes a date without a time zone, while an Instant describes a point on the time axis.
+
+<ReasoningCheck>
 
 A birthday can use LocalDate. A logged request event can use Instant, then a time zone converts it for display. Explain why a local date-time alone may be ambiguous during certain clock transitions.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 An Instant identifies a timeline point. A local date and time gives calendar fields without enough zone-offset information to identify one instant in every circumstance. Applying a zone can resolve or expose ambiguities when clocks shift.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

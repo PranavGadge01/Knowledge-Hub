@@ -1,0 +1,46 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"What does the reference let you call?"} view="route" runs={[
+  {
+    "input": "ApplicationContext",
+    "path": [
+      "run|configurable context",
+      "Reference|getBean allowed",
+      "close()|not in interface"
+    ],
+    "explanation": "A narrower contract hides lifecycle operations."
+  },
+  {
+    "input": "Configurable context",
+    "path": [
+      "run|same kind of result",
+      "Reference|getBean allowed",
+      "close()|available"
+    ],
+    "explanation": "Use the lifecycle contract when you own shutdown."
+  }
+]} />
+
+**Your question** — If `SpringApplication.run()` returns `ConfigurableApplicationContext`, why store the result in `ApplicationContext`? This is the same assignment principle as `Animal a = new Dog()`, `List` versus `ArrayList`, or `Map` versus `HashMap`. The variable limits which operations compile. It does not convert or copy the object.
+
+```java
+ConfigurableApplicationContext owner =
+    SpringApplication.run(ProductApplication.class, args);
+ApplicationContext reader = owner;
+ProductService service = reader.getBean(ProductService.class);
+// owner.close() is available when the application is done.
+```
+
+Boot prepares the environment, chooses a context appropriate for the application type, registers sources, refreshes the container and runs startup runners. An ordinary servlet application typically gets an `AnnotationConfigServletWebServerApplicationContext`. The diagram’s `AnnotationConfigApplicationContext` is a possible non-web context. The interface hierarchy is distinct from a parent/child context relationship. Closing the owner immediately would stop a running server.
+
+<ReasoningCheck>
+
+If a narrower reference cannot close the context, is the server protected against shutdown?
+
+<ReasoningAnswer>
+
+No. The owner still holds a configurable reference to the same context. The restriction applies to the operations visible through the narrower type.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

@@ -1,3 +1,4 @@
+import { probes } from './experiments/uml-scenarios'
 import type { ComponentProps } from 'react'
 import { ObjectGraph, type GraphEdge, type GraphNode } from '../interactive/java-oop/late/Graph'
 import './oop-uml.css'
@@ -134,14 +135,14 @@ export function isOopUml(id: string) {
 export function OopUml({ id }: { id: string }) {
   if (id === 'inheritance-types') return <div className="oop-uml-group">
     {inheritanceTypes.map(({ title, ...figure }) => <div className="oop-uml-example" key={title}>
-      <strong>{title}</strong><ObjectGraph {...figure} />
+      <strong>{title}</strong><ObjectGraph {...figure} probes={probes[title]} />
     </div>)}
   </div>
   if (id === 'uml-relationships') return <div className="oop-uml-relationships">
     {relationships.map(({ title, ...figure }) => <div className="oop-uml-example" key={title}>
-      <strong>{title}</strong><ObjectGraph {...figure} columnGap={60} />
+      <strong>{title}</strong><ObjectGraph {...figure} probes={probes[title]} columnGap={60} />
     </div>)}
   </div>
   if (!Object.hasOwn(figures, id)) throw new Error(`Unknown Java OOP UML diagram: ${id}`)
-  return <ObjectGraph {...figures[id]} />
+  return <ObjectGraph probes={probes[id]} {...figures[id]} />
 }

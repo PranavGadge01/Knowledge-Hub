@@ -1,0 +1,21 @@
+### Follow the Location header
+
+Read the resource using the exact URL returned by creation.
+
+[Download the Maven project](/assets/java/course-api.zip). Unzip it and open the directory containing `pom.xml`. Run `mvn clean verify` before making changes.
+
+In `CourseApiTest.commands` capture the create result with `andReturn()`. Read the Location header and use it for a GET. Assert both the course ID and name.
+
+<ReasoningCheck>
+
+Why follow the returned link instead of rebuilding it?
+
+<ReasoningAnswer>
+
+A mismatched link would otherwise pass a test that only checks the stored row.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
+
+[Official reference](https://docs.spring.io/spring-framework/reference/web/webmvc.html).

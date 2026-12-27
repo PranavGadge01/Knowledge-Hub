@@ -133,39 +133,11 @@ Typical single-element append progression: new capacity = old capacity + ⌊ 2 o
 
 The precise growth factor is not a public API guarantee. [jdk17/src/java.base/share/classes/java/util/ArrayList.java at master · openjdk/jdk17; ArrayList (Java SE 17 &amp; JDK 17)]
 
-Interactive ArrayList growth laboratory
+Suppose an explicitly sized `ArrayList` holds `[10, 20, 30, 40]` at capacity 4. No references have been copied yet. Predict the copy count when 50 is appended. Compare removing the first element, clearing and trimming the list.
 
-Size
+<JavaNextLab chapter={7} id="arraylist-growth" />
 
-4 Capacity
-
-4 Copied references
-
-0
-
-Backing array
-
-10
-
-0 20
-
-1 30
-
-2 40
-
-3
-
-Integer to add
-
-50
-
-Append Remove first
-
-Clear Trim to size
-
-Initialized with explicit capacity 4.
-
-Reset laboratory Models the ordinary OpenJDK 17 growth rule for a small explicitly sized list. Copied references count capacity-changing copies only, not positional shifts.
+Models the ordinary OpenJDK 17 growth rule for a small explicitly sized list. Copied references count capacity-changing copies only, not positional shifts.
 
 #### 7.5.5 What happens to the old array?
 
@@ -239,23 +211,9 @@ Shifts subsequent references left.
 
 OpenJDK also clears the now-unused final reference slot, helping prevent unnecessary retention of removed objects.
 
-Interactive insertion and removal explorer
+Insert 99 at index 1 of `[10, 20, 30, 40]`. The last three references shift right. Removing the inserted element shifts them back.
 
-Index 1
-
-1
-
-10
-
-0 20
-
-1 30
-
-2 40
-
-3
-
-Insert 99 Remove Reset Select an index and operation.
+<JavaNextLab chapter={7} id="list-shifts" />
 
 #### 7.5.8 The remove() overloading trap
 
@@ -375,22 +333,16 @@ trimToSize() can reduce unused backing capacity.
 
 Do not call trimToSize() repeatedly during growth, as doing so may create unnecessary copying.
 
-## Interactive experiment
-
-<JavaNextLab chapter={7} id="arraylist-growth" />
-
-<JavaNextLab chapter={7} id="list-shifts" />
-
-
-### Understand the why and how
-
 ArrayList maintains an array of element references and a logical size. When there is insufficient capacity, it can allocate a larger backing array and copy the stored references. This preserves the elements themselves.
+
+<ReasoningCheck>
 
 Adding at the end can often fill an unused slot. Inserting near the beginning usually shifts later references. Explain why indexed access is quick and why a single resize can cost more than a typical append.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 Indexing an array directly locates a component by its position. An append can use remaining capacity, while growth can allocate a larger array and copy references. Inserting at the front usually moves existing references to make room.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

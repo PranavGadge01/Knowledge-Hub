@@ -2,6 +2,11 @@
 
 A complete web request can cross many classes. MVC gives each class one primary responsibility:
 
+<ConceptLab id="mvc" />
+
+<details className="technical-details original-diagram">
+<summary>Original text diagram</summary>
+
 ```text
 Browser
   │ HTTP request
@@ -23,6 +28,8 @@ Database
   └── model/view model → controller → JSP/EL/JSTL → HTTP response
 ```
 
+</details>
+
 MVC is an organization choice, not a promise that every project has exactly three classes. A service may call several DAOs in one transaction. A controller may return JSON instead of a JSP. The boundary that matters is that the view does not own persistence and the browser cannot choose a table name or role.
 
 In the Student Management stage, `AuthController` handles registration/login/logout, `StudentController` handles dashboard and allowlisted resources, `StudentService` validates and coordinates, `Store` is the persistence port, and `JdbcStore` is one implementation. The Hibernate stage can replace the Store implementation without rewriting the controller contract.
@@ -41,6 +48,11 @@ The downloadable project uses an `AccessFilter` for the broad authenticated boun
 
 The project includes registration, login/logout, student and admin dashboards, student/course/department CRUD, search, pagination, validation, filters, error pages, session handling, PRG and secure output encoding. The schema migration keeps the Chapter 10 concepts: departments, courses with capacity and seats taken, students with an email and department, enrollments and user accounts. The application code demonstrates the web boundary; enrollment-seat transaction rules remain a natural extension for the next iteration.
 
+<FileTree entries={["student-mvc/","  pom.xml · Jakarta dependencies and Java 17","  schema.sql · Set up a fresh database","  migration-v12.sql · Upgrade the Chapter 10 schema","  src/main/java/","    config/AppListener.java · Create the application service","    controller/ · Route requests with AuthController, StudentController and Web","    dao/ · Change SQL in JdbcStore behind the Store port","    filter/ · Check encoding and access before dispatch","    model/ · Inspect the User and Row view models","    service/ · Validate input and hash passwords","  src/main/webapp/WEB-INF/ · Configure web.xml and protect JSP views"]} />
+
+<details className="technical-details original-diagram">
+<summary>Original text diagram</summary>
+
 ```text
 student-mvc/
 ├── pom.xml                         Jakarta dependencies and Java 17 build
@@ -54,6 +66,8 @@ student-mvc/
 │   └── service/                    password hashing and validation
 └── src/main/webapp/WEB-INF/         web.xml and protected JSP views
 ```
+
+</details>
 
 <Callout kind="note" title="Build and run">
 
@@ -69,16 +83,16 @@ The project runs separately from Javerium. Set `STUDENT_DB_URL`, `STUDENT_DB_USE
 
 The ZIP contains every Java source, JSP view, configuration, schema, migration, Maven build and verification test. Start with the included README. This is a supplement built from the chapter’s concepts rather than an original PDF code listing.
 
-
-### Understand the why and how
-
 MVC separates request handling, application model and presentation. The controller obtains and validates input, invokes service behavior, prepares model attributes and chooses a view or response. A JSP can render the prepared model.
+
+<ReasoningCheck>
 
 For a valid create-student request, the service saves the student and the controller redirects or forwards according to the intended flow. Explain which object holds request data and why persistence logic belongs outside the JSP template.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 The controller receives form data, asks the service to perform creation and selects a view or redirect using the outcome. The service and persistence layers manage business rules and storage. The JSP's role is to render the supplied presentation model.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

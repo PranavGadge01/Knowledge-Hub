@@ -1,0 +1,56 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"What happens when patient becomes Patient?"} view="route" runs={[
+  {
+    "input": "Same physical name",
+    "path": [
+      "Logical|Patient",
+      "Strategy|patient",
+      "Result|same table"
+    ],
+    "explanation": "Case folding can erase the difference."
+  },
+  {
+    "input": "Different names",
+    "path": [
+      "Old|patient",
+      "New|Patient",
+      "Auto update|second table possible"
+    ],
+    "explanation": "A mapping change does not describe a data migration.",
+    "failed": true
+  },
+  {
+    "input": "Planned migration",
+    "path": [
+      "Inspect|existing rows",
+      "Migrate|reviewed rename",
+      "Validate|counts match"
+    ],
+    "explanation": "Test against a copy and check the constraints and data."
+  }
+]} />
+
+The notebook's table rename and unknown-column failures have a common cause. Database history survives edits to a Java class. `ddl-auto=update` cannot infer a safe rename. Use reviewed migrations on persistent stores, then `validate` to catch mismatches or `none` when schema checking happens elsewhere.
+
+```properties
+# Disposable local database only
+spring.jpa.hibernate.ddl-auto=create-drop
+spring.jpa.show-sql=true
+spring.jpa.defer-datasource-initialization=true
+spring.sql.init.mode=always
+```
+
+With Hibernate creating a fresh table first, put `INSERT INTO patient (birth_date) VALUES ('2002-01-01')` in `src/main/resources/data.sql`. This assumes other columns permit the omission. The defer setting orders scripts after JPA initialization. Repeated seeds on a persistent database can duplicate data. Keep destructive recreation confined to empty exercises.
+
+<ReasoningCheck>
+
+Would removing the table fix the lab error?
+
+<ReasoningAnswer>
+
+Recreation can fix a disposable schema but destroys its rows. Inspect the real column name and migrate persistent data instead.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Learn Java with illustrated lessons, runnable examples and hands-on practice." />
-    <link rel="icon" href="/favicon.svg?v=javerium" type="image/svg+xml" />
+    <link rel="icon" href="/arctic/mark.svg" type="image/svg+xml" />
     <title>Javerium</title>
     <script>
       try {
         const preference = JSON.parse(localStorage.getItem('knowledge-hub.progress') || '{}').theme;
-        document.documentElement.dataset.theme = preference === 'dark' || preference !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = preference === 'dark' || !preference || preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       } catch {}
     </script>
   </head>

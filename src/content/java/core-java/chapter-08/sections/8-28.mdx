@@ -208,16 +208,16 @@ The snapshot showed Core Java at 8/9 (88.89%), with one chapter remaining, and t
 
 Threads, Runnable, thread lifecycle, synchronization, race conditions, deadlocks, the Java Memory Model, volatile, locks, atomic variables, executors, thread pools, Future, CompletableFuture, Fork/Join and concurrent programming complete the Core Java volume. The chapter explains overlapping work, shared-memory problems, and backend thread and asynchronous-operation management.
 
-
-### Understand the why and how
-
 Start each task with a small input and expected result. Build the pipeline one operation at a time and verify the output when the terminal operation runs.
+
+<ReasoningCheck>
 
 Then try empty input, duplicates and a failing or missing value if the problem permits them. Explain the contract of each callback and choose an explicit loop when it makes the required reasoning clearer.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 A useful test explains each expected output from the predicate, mapping and terminal result on a tiny input. Empty, duplicate and missing-value cases reveal whether the pipeline's contracts match the required business behavior.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

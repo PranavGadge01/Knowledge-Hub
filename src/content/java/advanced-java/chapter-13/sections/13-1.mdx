@@ -36,26 +36,33 @@ JDBC offers direct control over SQL and row processing. A reporting query with c
 
 The original source’s architecture is preserved:
 
+<ConceptLab id="mapping" />
+
+<details className="technical-details original-diagram">
+<summary>Original text diagram</summary>
+
 ```text
 Servlet / Service → Hibernate → JDBC API + database driver → MySQL
                          ↑
                object/table mapping metadata
 ```
 
+</details>
+
 The arrows describe responsibilities, not a separate network hop for every box. Hibernate and the JDBC driver normally execute inside the Java process; the driver communicates with the database server.
 
 **Check yourself:** if Hibernate generates a slow SELECT, should we stop learning SQL? No. Inspect the generated statement, its parameters, indexes, result size and database execution plan. ORM makes SQL easier to produce, including accidentally expensive SQL.
 
-
-### Understand the why and how
-
 Object-relational mapping addresses the gap between Java object state, references and relational rows. JDBC provides low-level operations for reading and writing tables, but application code commonly repeats parameter binding and result mapping. ORM can manage much of that work through mapping metadata and a persistence context.
+
+<ReasoningCheck>
 
 A student query returns row values. With JDBC the mapper constructs or fills Student directly. With Hibernate the ORM uses the entity mapping and session to manage the corresponding objects. Explain where the database data becomes Java state.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 The database returns rows through JDBC. The manual JDBC approach maps columns into application objects explicitly. Hibernate uses entity mapping metadata and its persistence context to perform and manage that mapping. Both approaches still communicate with the relational database.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

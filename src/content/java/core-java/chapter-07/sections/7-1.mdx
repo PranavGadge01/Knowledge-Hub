@@ -132,16 +132,16 @@ The ArrayList stores an Integer reference, not an ordinary primitive int slot.
 
 This connects directly to Chapter 5's autoboxing and type-erasure concepts.
 
-
-### Understand the why and how
-
 Arrays solve fixed-length indexed storage. Collections add reusable behavior for resizing, enforcing uniqueness, organizing entries or processing a queue. A collection element is normally held through a reference.
+
+<ReasoningCheck>
 
 For an expanding attendance list, an ArrayList lets the caller add another student without manually allocating a larger array and copying earlier references. Explain which growth details the library manages.
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 The caller requests a new list element. ArrayList can track logical size, allocate a larger backing array when necessary and copy existing element references. This removes manual array-growth work from ordinary collection clients.
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>

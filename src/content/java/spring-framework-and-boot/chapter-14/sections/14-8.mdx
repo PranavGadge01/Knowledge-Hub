@@ -179,14 +179,17 @@ Caused by: java.lang.ClassNotFoundException: org.springframework.context.Applica
 We reached line 7 of `LibraryProbe.main`. That rules out a misspelled main class. `Garage` runs because the engine path never needs Spring. The probe asks the JVM to resolve a type outside `target/classes`.
 
 
+<ReasoningCheck>
+
 **Predict the smallest repair.** Which input to the last command should change?
 
-<details className="answer-reveal tutor-answer">
-<summary>Check your reasoning</summary>
+<ReasoningAnswer>
 
 Keep the bytecode and the POM. Make the resolved library files visible to this Java process by adding a second classpath entry. The local Maven repository is not automatically searched by `java`. [Review the two searches](/library/java/spring-framework-and-boot/introduction-to-spring-and-maven#section-14-4).
 
-</details>
+</ReasoningAnswer>
+
+</ReasoningCheck>
 
 ### 5 · Supply the runtime libraries
 

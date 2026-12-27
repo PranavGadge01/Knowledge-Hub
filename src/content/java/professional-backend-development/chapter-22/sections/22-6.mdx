@@ -1,0 +1,48 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"Can an archived row still appear in search?"} view="route" runs={[
+  {
+    "input": "List only",
+    "path": [
+      "Archive|deleted = true",
+      "List|hidden",
+      "Lookup by ID|still visible"
+    ],
+    "explanation": "Every read path needs an explicit policy.",
+    "failed": true
+  },
+  {
+    "input": "Consistent policy",
+    "path": [
+      "Archive|deleted = true",
+      "All public reads|deleted = false",
+      "Admin report|includes history"
+    ],
+    "explanation": "Separate ordinary reads from authorized historical access."
+  }
+]} />
+
+Enable Spring Data auditing with `@EnableJpaAuditing` and register `AuditingEntityListener`. `@CreatedDate` records initial persistence and `@LastModifiedDate` tracks updates. Use `@PrePersist` or `@PreUpdate` for small local invariants. Avoid external calls in callbacks.
+
+```java
+@CreatedDate private Instant createdAt;
+@LastModifiedDate private Instant updatedAt;
+private boolean deleted;
+
+@PrePersist
+void normalize() { name = name.strip(); }
+```
+
+A soft delete sets a marker. Apply the visibility rule to lookups, joins, counts, exports and native queries. A unique key may still be occupied by an archived row. The Course API deliberately uses hard deletion for its CRUD exercise.
+
+<ReasoningCheck>
+
+Is a last-modified timestamp a full edit history?
+
+<ReasoningAnswer>
+
+No. To answer who changed which value, retain events or previous revisions under an appropriate retention policy.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>

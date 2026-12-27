@@ -1,0 +1,50 @@
+import { SpringLab } from '../../../../../components/spring/SpringLab'
+
+<SpringLab question={"What can pass on H2 and fail on MySQL?"} view="route" runs={[
+  {
+    "input": "H2",
+    "path": [
+      "Start|embedded",
+      "CRUD|passes",
+      "Evidence|H2 only"
+    ],
+    "explanation": "A fast test proves behavior for its own engine."
+  },
+  {
+    "input": "MySQL container",
+    "path": [
+      "Start|isolated MySQL",
+      "Apply|real migrations",
+      "Verify|names and locks"
+    ],
+    "explanation": "Reproduce engine-specific rules in a disposable instance."
+  }
+]} />
+
+Identifier case, reserved words, native functions, key generation and locking can differ by engine. Testcontainers can create a temporary database compatible with the target version. Use a container runtime, Spring Boot's Testcontainers integration, JUnit support, the MySQL module and Connector/J.
+
+```java
+@Testcontainers
+@SpringBootTest
+class MySqlIT {
+    @Container @ServiceConnection
+    static MySQLContainer<?> db = new MySQLContainer<>("mysql:8.4");
+    // Add database-specific assertions and a test profile.
+}
+```
+
+This optional outline assumes the Testcontainers 1.x API managed by Boot 3.5. Disable the demo's destructive DDL settings when exercising migrations. Supply the test password and use an isolated profile. The archive's verified suite requires no Docker engine.
+
+*Handbook extension.*
+
+<ReasoningCheck>
+
+Would adding a container alone prove a migration is valid?
+
+<ReasoningAnswer>
+
+Only if the test actually runs that migration against the relevant starting schema and checks the resulting data.
+
+</ReasoningAnswer>
+
+</ReasoningCheck>
