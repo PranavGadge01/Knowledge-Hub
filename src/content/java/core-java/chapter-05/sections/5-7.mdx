@@ -1,3 +1,12 @@
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
+import { GradeExperiment } from '../../../../../components/interactive/java-core/GradeExperiment'
+
+A report says `Total 4025` for a student who scored 40 and 25. The program joined the digits before it ever had a chance to add them.
+
+**Interview definition.** The `+` operator associates left to right. If either operand of a particular addition is a String, Java performs string conversion and concatenation. For incremental assembly, a <Term title="mutable builder" href="#section-5-8" lesson="5.8 · Growing a report">A reusable object that accumulates text. Each call to append can extend the same object.</Term> can retain the partial result.
+
+<GradeExperiment topic={7} />
+
 #### 5.7.1 The + operator
 
 ~~~java
@@ -36,6 +45,22 @@ Java30
 
 Operators are grouped left-associatively here, unless parentheses change the expression structure.
 
+<Doubts>
+
+<Doubt title="Does Java evaluate all the numbers first?">
+
+Only grouping or operator precedence can arrange that. `40 + 25 + " marks"` starts with addition. `"Total " + 40 + 25` starts with text and stays text.
+
+</Doubt>
+
+<Doubt title="Can I still use plus for one output line?">
+
+Yes. Group arithmetic explicitly. A fixed expression gives a compiler room to combine the work. A loop that carries a growing String into the next iteration is a different cost.
+
+</Doubt>
+
+</Doubts>
+
 #### 5.7.2 How does the compiler implement concatenation?
 
 A common historical explanation states that Java converts String concatenation into StringBuilder operations.
@@ -46,7 +71,7 @@ Older `javac` implementations commonly generated StringBuilder-based bytecode.
 
 Starting with Java 9, `javac` can implement runtime concatenation using
 
-`invokedynamic` and `StringConcatFactory` .
+`invokedynamic` and `StringConcatFactory`.
 
 Consider:
 
@@ -67,10 +92,10 @@ Compile and inspect:
 ~~~bash
 javac --release 17 ConcatDemo.java
 
-javap -c ConcatDemo
+javap -cp . -c ConcatDemo
 ~~~
 
-The corresponding method in my Java 17-compatible bytecode test contained:
+With modern `javac` targeting Java 17, look for a call site like this in `join`.
 
 ~~~text
 0: aload_0
@@ -114,7 +139,25 @@ A mutable builder avoids repeatedly recreating the entire accumulated String.
 
 Repeated accumulation using immutable concatenation can have quadratic copying costs, while a geometrically growing builder generally supports amortized linear accumulation.
 
-Concatenation produces a string representing combined text. The compiler and runtime can optimize a concatenation expression, but repeatedly building a growing immutable result in a loop can require copying cumulative content.
+For four one-letter rows, rebuilding prefixes writes 1, 2, 3 and 4 letters across the results. At n rows that model totals `n(n+1)/2`. A builder can reuse free capacity, then make one final String.
+
+<Remember>
+
+Group the sum first. Use `+` for a short expression and consider a builder for repeated growth.
+
+</Remember>
+
+<Interview title="Does every plus become a StringBuilder?">
+
+**What does invokedynamic do here?** It lets the runtime link a concatenation strategy at the call site.
+
+**Does that make a growing loop free?** Each iteration still asks for the previous text plus another part.
+
+**Best interview answer**
+
+I separate language semantics from the compiler strategy. Java decides addition or concatenation for each pair of operands. A compiler can fold constants, emit builder calls or use invokedynamic. I keep simple labels readable with plus. In a loop building a large report I usually append to a local builder and convert once, because repeatedly rebuilding every prefix can copy a quadratic amount of text.
+
+</Interview>
 
 <ReasoningCheck>
 

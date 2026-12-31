@@ -1,99 +1,63 @@
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
+import { GradeExperiment } from '../../../../../components/interactive/java-core/GradeExperiment'
+
+The final report is missing a score that looks like 85. Work backward from the printed list. Was the text cleaned, was the mark accepted and did it reach the destination?
+
+**Interview definition.** A typed import combines String operations, parsing, boxing and generic constraints. An <Term title="input boundary" href="#section-5-28" lesson="5.28 · The complete report">The place where untrusted text first becomes a checked domain value. ScoreApp uses parsing and a record constructor.</Term> checks incoming values before the rest of the program relies on them.
+
+<GradeExperiment topic={29} />
+
+<Doubts>
+
+<Doubt title="Why does the failed branch print no list?">
+
+Parsing throws before `append` is called. An uncaught exception ends this main method. ScoreApp instead catches per-row errors so the next student still gets a turn.
+
+</Doubt>
+
+<Doubt title="Can this method also append to a list of Double?">
+
+An Integer cannot be stored in a List of Double. The destination has to consume the actual type, or a separate conversion must produce a Double first.
+
+</Doubt>
+
+</Doubts>
+
 <Revision />
 
-### Chapter 5 coverage and quality review
-
-### Original notes integration
-
-The wrapper-class material on pages 9–12 of your PDF has been retained and substantially expanded. Your original primitive-memory confusion, eight-wrapper table, collection examples, parsing examples and autoboxing/unboxing snippets are incorporated into Sections 5.12–5.17.
-
-| Topic | Treatment |
-| --- | --- |
-| Primitive vs object understanding | Preserved and refined |
-| Wrapper-class memory diagram | Corrected and expanded |
-| All eight wrapper classes | Covered |
-| Original parsing example | Expanded |
-| Original autoboxing example | Preserved with bytecode inspection |
-| Primitive generic type restriction | Explained |
-| String internals | Added |
-| Immutability and String pool | Added |
-| StringBuilder and StringBuffer | Added |
-| Unicode and encoding | Added |
-| Regex and formatting | Added |
-| Integer caching | Expanded |
-| Null unboxing | Added |
-| Generic classes and interfaces | Detailed new material |
-| Bounded types and wildcards | Added |
-| PECS and wildcard capture | Added |
-| Type erasure and bridge methods | Added |
-| Generic restrictions and heap pollution | Added |
-| Integrated practical project | Compiled and executed |
-
-### Verification reported by the PDF author
-
-The PDF attributes the following checks to a selected OpenJDK 21 run targeting Java 17.
-
-| Check | Reported result |
-| --- | --- |
-| Compile-time versus runtime String identity | Passed |
-| UTF-16, code-point and UTF-8 lengths | Passed |
-| Integer cache boundaries | Passed |
-| StringBuilder growth from 16 to 34 | Passed |
-| Trailing empty split fields | Passed |
-| Boxing and unboxing bytecode | Verified |
-| Modern concatenation bytecode | Verified |
-| Generic runtime class identity | Passed |
-| PECS copy | Passed |
-| Compiler-generated bridge method | Verified |
-| ScoreApp | Passed |
-
-The author distinguishes these checks from the remaining standalone snippets. This handbook reports its independent compiler, runtime and browser checks separately. Browser labs use educational models.
-
-### Official reference material
-
-| Reference | Purpose |
-| --- | --- |
-
-[docs.oracle.com](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html)
-
-String behavior and methods
-
-[docs.oracle.com](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/StringBuilder.html)
-
-Mutable text construction
-
-[docs.oracle.com](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/StringBuffer.html)
-
-Synchronized mutable text
-
-[openjdk.org](https://openjdk.org/jeps/254)
-
-| Modern String storage |  |
-| --- | --- |
-| Reference | Purpose |
-
-[openjdk.org](https://openjdk.org/jeps/280)
-
-Modern concatenation bytecode
-
-[docs.oracle.com](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html)
-
-Parsing, caching and numeric utilities
-
-[docs.oracle.com](https://docs.oracle.com/javase/specs/jls/se17/html/jls-5.html)
-
-Boxing, unboxing and conversions
-
-[docs.oracle.com](https://docs.oracle.com/javase/specs/jls/se17/html/jls-4.html)
-
-Generics and type erasure
-
-[docs.oracle.com](https://docs.oracle.com/javase/tutorial/java/generics/)
-
-Generic classes, methods and wildcards
-
-[Upcoming: Exception Handling and File Handling](/library/java/roadmap#chapter-6)
-
 Draw separate boxes for a String object, a StringBuilder object, an Integer wrapper and a variable referencing each. Predict the effects of mutation, reassignment, boxing and equality comparisons.
+
+### Check a rule at its source
+
+- [String API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html) for string behavior and methods
+- [StringBuilder API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/StringBuilder.html) for mutable text construction
+- [StringBuffer API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/StringBuffer.html) for synchronized mutable text
+- [JEP 254](https://openjdk.org/jeps/254) for compact storage
+- [JEP 280](https://openjdk.org/jeps/280) for modern concatenation bytecode
+- [Integer API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html) for parsing, caching and numeric utilities
+- [JLS 5](https://docs.oracle.com/javase/specs/jls/se17/html/jls-5.html) for boxing, unboxing and conversions
+- [JLS 4](https://docs.oracle.com/javase/specs/jls/se17/html/jls-4.html) for generics and type erasure
+- [Oracle generics tutorial](https://docs.oracle.com/javase/tutorial/java/generics/) for generic classes, methods and wildcards
+
+[Next chapter · Exception handling and file handling](/library/java/core-java/exception-handling-and-file-handling)
+
+<Remember>
+
+Trace the text, the actual object and the static type separately. Identify the first operation that can reject a row before explaining the final output.
+
+</Remember>
+
+<Interview title="How would you review an import that passes a small demo but fails in production?">
+
+**What input breaks the happy path?** Try padded text, an empty field, zero, a large boxed value and an entirely invalid batch.
+
+**Which tools help?** Inspect compiler warnings, test the parser in isolation and compare accepted records with the final report.
+
+**Best interview answer**
+
+I separate parsing from reporting. I preserve the raw line for diagnostics, validate its fields and store only checked records. I compare text by value and handle missing wrappers before arithmetic. I look for unchecked writes if a typed read fails. Finally I check the accepted count and make the empty case explicit. That tells me where the first incorrect decision was made.
+
+</Interview>
 
 <ReasoningCheck>
 

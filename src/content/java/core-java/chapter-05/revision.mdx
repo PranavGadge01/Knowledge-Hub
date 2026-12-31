@@ -1,8 +1,37 @@
-### Complete Chapter 5 mental model
+### Trace one row from memory
+
+`" Amit,85"` → two fields → `"Amit"` and `"85"` → Integer 85 → validated record → `List<Integer>` → average. A rejected row never reaches the denominator.
 
 <SourceFigure src="/assets/java/memory-and-types/page-294-figure-1.webp" description={"Strings; Creation · Immutability · String pool; Equality · Methods · Concatenation; StringBuilder · StringBuffer · Unicode; Wrapper classes; Eight primitive wrapper types; Parsing · Boxing · Unboxing; Caching · Identity · Null handling; Generics; Classes · Interfaces · Methods; Bounds · Invariance · Wildcards · PECS; Type erasure · Bridge methods · Restrictions"} width={951} height={961} />
 
-### Quick revision cheat sheet
+| Decision | Use | Watch for |
+| --- | --- | --- |
+| Compare a stored name | `equals` for content | `==` can pass for pooled literals |
+| Count a badge | `length` for UTF-16, `codePointCount` for code points | One visible symbol can have several code points |
+| Build rows | Local builder, then `toString()` | An alias sees later edits |
+| Accept missing marks | `Integer` with an absence policy | Mixed branches of `?:` may unbox null |
+| Load a score | `parseInt` for int, `Integer.valueOf` for Integer | Check range after parsing |
+| Move data | Read from `extends T` and write to `super T` | A writable list of Number promises more than a list of Integer |
+| Debug a typed read | Find the first unchecked write | A bridge or a later cast can expose it |
+
+### Predict these before looking
+
+<details className="technical-details">
+<summary>How many fields in "Lee,"? What about a mark of zero?</summary>
+
+`split(",", -1)` preserves two fields. The empty last field fails integer parsing. The text `"0"` succeeds and contributes a student to the denominator.
+
+</details>
+
+<details className="technical-details">
+<summary>Which fails first, a raw list containing text or a typed list receiving text?</summary>
+
+Adding a String to `List<Integer>` fails compilation. With a raw alias the write can succeed with a warning. A later Integer cast can fail at runtime.
+
+</details>
+
+<details className="technical-details">
+<summary>Full reference · text, wrappers and generic types</summary>
 
 | Concept | Remember this |
 | --- | --- |
@@ -41,4 +70,6 @@
 | Type erasure | Maps generic types to erased forms |
 | Bridge method | Compiler-generated method preserving applicable polymorphic behavior |
 | Heap pollution | Broken generic type contract due to unsafe operations |
+
+</details>
 

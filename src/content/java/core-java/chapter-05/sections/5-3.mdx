@@ -1,8 +1,11 @@
-### What does immutable mean?
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
+import { GradeExperiment } from '../../../../../components/interactive/java-core/GradeExperiment'
 
-An immutable object's observable value cannot be changed after construction.
+Two parts of the register start with the same name. One adds an honours suffix. Immutability means the other still sees the original spelling.
 
-String is immutable. Consider:
+**Interview definition.** An immutable object keeps its observable value after construction. A String operation can return a different value while any <Term title="alias" href="#section-5-8" lesson="5.8 · A shared builder">A second reference to the same object. After b = a, both can see edits to a mutable builder.</Term> still sees the original.
+
+<GradeExperiment topic={3} />
 
 ~~~java
 String language = "Java";
@@ -37,6 +40,22 @@ Java Programming
 ~~~
 
 The reference variable now points to the resulting String.
+
+<Doubts>
+
+<Doubt title="Why did concat appear to do nothing?">
+
+The method returned a result and the statement discarded it. Capture it with `language = language.concat(" Programming")`. Only this variable now refers to the combined text.
+
+</Doubt>
+
+<Doubt title="Must every call allocate?">
+
+`s.concat("")` returns `s`. Immutability guarantees unchanged content, independent of whether a method reuses the receiver.
+
+</Doubt>
+
+</Doubts>
 
 #### 5.3.1 Internal memory working
 
@@ -119,7 +138,23 @@ builder.append(" Rocks"); // Valid
 
 The reference is final, but the object is mutable.
 
-Immutability means the state representing a String's text cannot change after construction. Sharing becomes safer because one reference cannot silently alter text observed by another.
+<Remember>
+
+A variable can point elsewhere. Its old String keeps the same text. A final reference stays put even when its target can change.
+
+</Remember>
+
+<Interview title="Can I make my own class immutable by making it final?">
+
+**What about final fields?** A final array field still points to a writable array.
+
+**How do I protect it?** Copy mutable inputs and avoid returning writable aliases.
+
+**Best interview answer**
+
+Final stops subclassing when applied to a class and reassignment when applied to a variable. Immutability concerns the state clients can observe. For example, a final builder still accepts append. If my student record owns mutable data I copy it on input and avoid exposing it on output. String gives that guarantee for text, so a saved key stays stable when another method formats a label.
+
+</Interview>
 
 <ReasoningCheck>
 

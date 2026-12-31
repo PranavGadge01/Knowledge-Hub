@@ -1,6 +1,13 @@
-#### 5.19.1 Complete generic class program
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
+import { GradeExperiment } from '../../../../../components/interactive/java-core/GradeExperiment'
 
-GenericBoxDemo.java
+One store should accept names and another should accept marks. Give the storage code a blank for the item type, then fill it once for each use.
+
+**Interview definition.** A generic class or interface declares type parameters. A <Term title="parameterized type" href="#section-5-18" lesson="5.18 · Generic type checking">A type with arguments supplied, such as `Box<Integer>`. A call to get on this box promises an Integer.</Term> supplies reference types for those parameters and connects the types accepted and returned by its members.
+
+<GradeExperiment topic={19} />
+
+#### 5.19.1 Complete generic class program
 
 <Download id="generic-box-demo" />
 
@@ -58,6 +65,22 @@ The same Box implementation supports multiple types without losing the compile-t
 
 <JavaCoreLab id="generic-box" />
 
+<Doubts>
+
+<Doubt title="Does every use of T in a class mean the same thing?">
+
+Within the class type parameter's scope, the field, constructor parameter and getter can share one T. A method can declare a new parameter that shadows that name. Use a distinct name to avoid confusion.
+
+</Doubt>
+
+<Doubt title="Can a Box of Integer start empty?">
+
+Yes, if its design permits that. The type argument controls the value type. A constructor or a check such as `Objects.requireNonNull` must enforce presence.
+
+</Doubt>
+
+</Doubts>
+
 #### 5.19.2 Multiple type parameters
 
 <Flow steps={["Pair<K, V> declares two independent type parameters", "Pair<Integer, String> binds K to Integer and V to String", "key() and value() preserve the two distinct types"]} samples={["K · V","K = Integer · V = String","key() → 101 · value() → \"Amit\""]} states={["The class defines two type slots. They need not hold the same type.","A pair can now represent an ID and a name.","The compiler checks each accessor against its own return type."]} experiment="pair" />
@@ -112,7 +135,7 @@ The two type parameters are independent.
 | N | Number |
 | R | Result |
 
-These are conventions. Java does not require generic type parameters to use single- letter names.
+These are conventions. Java does not require generic type parameters to use single-letter names.
 
 #### 5.19.3 Generic interfaces
 
@@ -181,7 +204,23 @@ Integer result = repository.find();
 
 This establishes a reusable repository contract similar in principle to the generic repository interfaces we will use in Spring Data JPA.
 
-A type parameter is a placeholder in a class or interface declaration. A use such as `Box<String>` provides a concrete type argument. The generic implementation can use its type parameter for field and method declarations.
+<Remember>
+
+Declare the relationship once. `Box<Integer>` connects what goes in to what comes out. `Pair<K, V>` gives two roles independent types.
+
+</Remember>
+
+<Interview title="Would a class with an Object field be equally reusable?">
+
+**What does the interface add?** Multiple implementations can obey the same typed calls.
+
+**Are there separate runtime classes?** Ordinary type arguments share the erased implementation.
+
+**Best interview answer**
+
+An Object field can store many values but loses the relationship between a write and a read. With Box of Integer I can reject a String at the caller and return an Integer without a handwritten cast. For a repository I put the contract on an interface, so an in-memory store and a database store can expose the same operations while their storage strategies differ.
+
+</Interview>
 
 <ReasoningCheck>
 

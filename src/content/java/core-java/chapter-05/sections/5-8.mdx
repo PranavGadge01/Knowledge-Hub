@@ -1,6 +1,11 @@
-### What is StringBuilder?
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
+import { GradeExperiment } from '../../../../../components/interactive/java-core/GradeExperiment'
 
-StringBuilder is a mutable sequence of characters.
+You save the first row of a report. After appending the next student, the saved row changes too. An assignment can give two names to one working buffer. A snapshot preserves the earlier text.
+
+**Interview definition.** `StringBuilder` is a mutable, unsynchronized sequence of UTF-16 units. It tracks a logical length and a capacity. `toString()` returns an <Term title="immutable String" href="#section-5-3" lesson="5.3 · Rebinding and sharing">Text whose contents cannot later change through a builder alias. Saving report.toString() fixes the current spelling.</Term>.
+
+<GradeExperiment topic={8} />
 
 Unlike String, it allows its contents to be changed without replacing the builder object for each modification.
 
@@ -55,13 +60,15 @@ Capacity: 16
 
 <SourceFigure src="/assets/java/memory-and-types/page-190-figure-1.webp" description={"Length = 4; J; a; v; a; Capacity = 16 code units"} width={951} height={272} />
 
+#### 5.8.2 What happens at the capacity boundary?
+
 If the current capacity becomes insufficient, the internal storage can expand.
 
 A common growth rule, ignoring implementation limits, is approximately:
 
-newCapacity = max(minimumRequired, 2 × oldCapacity + 2)
+`newCapacity = max(minimumRequired, 2 × oldCapacity + 2)`
 
-For example, appending 17 ASCII characters to a fresh builder with capacity 16 produced a capacity of 34 in my test.
+With a capacity of 16, a seventeenth ASCII character typically raises capacity to 34 in OpenJDK. Requesting 60 at once needs at least 60. This is storage measured in character units, separate from the byte count.
 
 <JavaCoreLab id="builder" />
 
@@ -69,9 +76,25 @@ Notice that clearing the builder does not necessarily reduce its capacity.
 
 The underlying storage can remain available for reuse.
 
+<Doubts>
+
+<Doubt title="Why is charAt(0) invalid at capacity 16?">
+
+Capacity reserves room. Only indexes below the current length have characters. Call `append` to add the first one.
+
+</Doubt>
+
+<Doubt title="Will setLength(0) erase a saved report?">
+
+A second reference to this builder now sees length zero. A previously returned String keeps its content. Clearing the length makes no promise about wiping memory.
+
+</Doubt>
+
+</Doubts>
+
 #### 5.8.3 Important StringBuilder methods
 
-Assume each example begins with a builder containing `"Java"` .
+Assume each example begins with a builder containing `"Java"`.
 
 | Operation | Resulting contents |
 | --- | --- |
@@ -84,13 +107,11 @@ Assume each example begins with a builder containing `"Java"` .
 | `setCharAt(0, 'L')` | Lava |
 | `setLength(0)` | Empty text |
 
-Other useful methods include `ensureCapacity()` , `trimToSize()` , `length()` ,
+Other useful methods include `ensureCapacity()`, `trimToSize()`, `length()`,
 
-`capacity()` , `substring()` and `toString()` .
+`capacity()`, `substring()` and `toString()`.
 
 ### Complete runnable example
-
-BuilderDemo.java
 
 <Download id="builder-demo" />
 
@@ -168,7 +189,23 @@ Or, when comparing against a String:
 System.out.println("Java".contentEquals(a));
 ~~~
 
-StringBuilder is a mutable text buffer with methods that add, remove or replace text in that builder. It keeps a current length and enough internal capacity for stored text, growing as required.
+<Remember>
+
+Length counts used units. Capacity estimates room. Assignment shares a builder and `toString()` captures a value.
+
+</Remember>
+
+<Interview title="How would you build separate report rows without leaking edits between them?">
+
+**Can I reuse the buffer?** Snapshot each finished row and then clear its length.
+
+**Should I put the builder itself into a set of unique names?** Its equality is based on identity. Save Strings for content keys.
+
+**Best interview answer**
+
+I give one method ownership of a local StringBuilder. I can estimate its capacity to reduce resizing, but the length still starts at zero. I append the fields, save a String with toString and reuse the builder if that helps. Saving the builder reference instead would make earlier rows observe later edits. For ordinary names I keep the immutable results as keys.
+
+</Interview>
 
 <ReasoningCheck>
 

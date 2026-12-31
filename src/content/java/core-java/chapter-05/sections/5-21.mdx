@@ -1,6 +1,11 @@
-Until now, our type parameter T could represent any applicable reference type.
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
+import { GradeExperiment } from '../../../../../components/interactive/java-core/GradeExperiment'
 
-What if we need a generic class that accepts only numeric types?
+You want one calculator for Integer and Double marks. A completely unknown type could also be a name, so Java needs a reason to allow `doubleValue()`.
+
+**Interview definition.** An upper bound such as `<T extends Number>` restricts legal arguments and makes the bound's accessible members available inside a <Term title="generic method" href="#section-5-20" lesson="5.20 · Method inference">A method that declares a type, then uses that type in its parameters or result. A bound constrains the choice.</Term>. Further interface bounds can add capabilities.
+
+<GradeExperiment topic={21} />
 
 #### 5.21.1 The problem with an unbounded type
 
@@ -24,7 +29,7 @@ T could represent String, Boolean, Student or another unrelated type.
 
 The bound helps the compiler know which operations are available. The object still retains its concrete runtime type, so an instance-method call uses the appropriate implementation.
 
-We can restrict T using `extends` .
+We can restrict T using `extends`.
 
 ~~~java
 class Calculator<T extends Number> {
@@ -55,6 +60,22 @@ Calculator<String> c =
 <SourceFigure src="/assets/java/memory-and-types/page-245-figure-1.webp" description={"new Calculator<>(); // Compilation error; T extends Number; Integer; Double; Long; String ×; Boolean ×; Character ×"} width={951} height={554} />
 
 The `extends` keyword is used for upper bounds even if the bound is an interface.
+
+<Doubts>
+
+<Doubt title="Why not accept Number directly?">
+
+For a single conversion `double points(Number n)` works well. Name a type parameter when a later argument or the result must preserve that same type.
+
+</Doubt>
+
+<Doubt title="Can a bound prevent null?">
+
+It constrains types. A null Number reference still throws on `doubleValue()`. Reject missing values or define a policy for them before conversion.
+
+</Doubt>
+
+</Doubts>
 
 ### Complete bounded generic class program
 
@@ -162,9 +183,25 @@ The method works for types capable of comparing themselves with appropriate valu
 
 The bound `Comparable<? super T>` is more flexible than `Comparable<T>` because it can also accept types whose natural comparison contract was defined for a suitable supertype.
 
-We will understand `? super T` in Section 5.23.
+The maximum method returns T. `Comparable<? super T>` lets it use an ordering defined for T or a supertype. [Trace the lower bound](#section-5-23).
 
-A bound constrains the types that a type parameter may represent. With `T extends Number`, code can rely on Number operations even though the actual type argument may be Integer or Double.
+<Remember>
+
+A bound buys an operation. Choose the narrowest capability the method actually needs. Declare T when the method needs to preserve a relationship.
+
+</Remember>
+
+<Interview title="How would you return the larger of two objects without losing the precise type?">
+
+**Why require Comparable?** The method needs an ordering operation.
+
+**Why super T?** A subclass may inherit comparison against its parent and still compare two subclass values.
+
+**Best interview answer**
+
+I declare a method type parameter T and return T so callers keep the useful result type. To compare the inputs I require T to implement Comparable of T or a supertype of T. That lets a subtype use an inherited comparison. A Number bound alone would let me convert the operands but would give me no natural ordering contract and could lose precision.
+
+</Interview>
 
 <ReasoningCheck>
 

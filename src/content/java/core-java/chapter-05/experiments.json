@@ -1,0 +1,1586 @@
+[
+  {
+    "question": "What lands on the class register?",
+    "code": "public class Grades {\n    public static void main(String[] args) {\n        int roll = 12;\n        ~\n        System.out.println(label);\n    }\n}",
+    "edit": 4,
+    "decoy": "Compilation error",
+    "variants": [
+      {
+        "label": "Join text",
+        "line": "String label = \"0\" + roll;",
+        "out": "012",
+        "why": "A String operand makes + concatenate. The leading zero is part of the identifier.",
+        "steps": [
+          {
+            "at": 3,
+            "key": "roll · int",
+            "value": "12",
+            "reason": "A number has no display width."
+          },
+          {
+            "at": 4,
+            "key": "label · String",
+            "value": "0 + 12 → \"012\"",
+            "reason": "Convert the integer to text before joining."
+          },
+          {
+            "at": 5,
+            "key": "Printed",
+            "value": "012",
+            "reason": "Three characters survive because the result is text."
+          }
+        ]
+      },
+      {
+        "label": "Add numbers",
+        "line": "int label = 0 + roll;",
+        "out": "12",
+        "why": "Both operands are numbers. Adding zero leaves the integer unchanged.",
+        "steps": [
+          {
+            "at": 3,
+            "key": "roll · int",
+            "value": "12",
+            "reason": "The register starts with a numeric value."
+          },
+          {
+            "at": 4,
+            "key": "label · int",
+            "value": "0 + 12 → 12",
+            "reason": "There is no String operand here."
+          },
+          {
+            "at": 5,
+            "key": "Printed",
+            "value": "12",
+            "reason": "Printing now converts the sum to two digits."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Does editing the input array change a saved name?",
+    "code": "public class Grades {\n    public static void main(String[] args) {\n        char[] input = {'A','m','i','t'};\n        ~\n        input[0] = 'S';\n        System.out.println(name);\n    }\n}",
+    "edit": 4,
+    "decoy": "null",
+    "variants": [
+      {
+        "label": "Snapshot",
+        "line": "String name = new String(input);",
+        "out": "Amit",
+        "why": "The String preserves the characters supplied during construction.",
+        "steps": [
+          {
+            "at": 4,
+            "key": "Before edit",
+            "value": "input → [A,m,i,t] · name → \"Amit\"",
+            "reason": "The constructor takes the current content."
+          },
+          {
+            "at": 5,
+            "key": "Array",
+            "value": "[S,m,i,t]",
+            "reason": "Only the writable array changes."
+          },
+          {
+            "at": 6,
+            "key": "String",
+            "value": "\"Amit\"",
+            "reason": "The saved value stays independent."
+          }
+        ]
+      },
+      {
+        "label": "Share array",
+        "line": "char[] name = input;",
+        "out": "Smit",
+        "why": "Both variables refer to the same array. println(char[]) prints its elements.",
+        "steps": [
+          {
+            "at": 4,
+            "key": "Before edit",
+            "value": "input → A ← name",
+            "reason": "A identifies the array, not a character."
+          },
+          {
+            "at": 5,
+            "key": "Array A",
+            "value": "[S,m,i,t]",
+            "reason": "The edit reaches the same object through either variable."
+          },
+          {
+            "at": 6,
+            "key": "Printed",
+            "value": "Smit",
+            "reason": "Overload resolution selected the char array overload."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Which name is on the new badge and the old one?",
+    "code": "public class Grades {\n    public static void main(String[] args) {\n        String name = \"Amit\";\n        String old = name;\n        ~\n        System.out.println(name + \"/\" + old);\n    }\n}",
+    "edit": 5,
+    "decoy": "AMIT/AMIT",
+    "variants": [
+      {
+        "label": "Ignore return",
+        "line": "name.toUpperCase(java.util.Locale.ROOT);",
+        "out": "Amit/Amit",
+        "why": "The uppercase result has no destination. The two references still agree.",
+        "steps": [
+          {
+            "at": 4,
+            "key": "Aliases",
+            "value": "name → A ← old",
+            "reason": "Both variables currently hold the same reference."
+          },
+          {
+            "at": 5,
+            "key": "Returned",
+            "value": "\"AMIT\" · unused",
+            "reason": "The method cannot overwrite the characters in A."
+          },
+          {
+            "at": 6,
+            "key": "Names",
+            "value": "Amit / Amit",
+            "reason": "Both reads reach A."
+          }
+        ]
+      },
+      {
+        "label": "Reassign",
+        "line": "name = name.toUpperCase(java.util.Locale.ROOT);",
+        "out": "AMIT/Amit",
+        "why": "Only name receives the transformed result.",
+        "steps": [
+          {
+            "at": 4,
+            "key": "Aliases",
+            "value": "name → A ← old",
+            "reason": "Copying the reference leaves two routes to one value."
+          },
+          {
+            "at": 5,
+            "key": "After assignment",
+            "value": "name → B · old → A",
+            "reason": "The field of interest here is the local variable name. Its target changes."
+          },
+          {
+            "at": 6,
+            "key": "Names",
+            "value": "AMIT / Amit",
+            "reason": "The old badge still has its original text."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Does the saved code share the literal’s identity?",
+    "code": "public class Grades {\n    public static void main(String[] args) {\n        String code = \"CS\";\n        String typed = new String(\"CS\");\n        ~\n        System.out.println(saved == code);\n    }\n}",
+    "edit": 5,
+    "decoy": "Compilation error",
+    "variants": [
+      {
+        "label": "Keep typed",
+        "line": "String saved = typed;",
+        "out": "false",
+        "why": "The new expression produces a distinct String with equal contents.",
+        "steps": [
+          {
+            "at": 3,
+            "key": "Literal",
+            "value": "code → A \"CS\"",
+            "reason": "A is the canonical object for this literal."
+          },
+          {
+            "at": 4,
+            "key": "Construction",
+            "value": "typed → B \"CS\"",
+            "reason": "B is distinct even if its backing data can be shared."
+          },
+          {
+            "at": 5,
+            "key": "Assignment",
+            "value": "saved → B ≠ A",
+            "reason": "Reference comparison asks which object, not which letters."
+          }
+        ]
+      },
+      {
+        "label": "Use intern",
+        "line": "String saved = typed.intern();",
+        "out": "true",
+        "why": "intern returns the canonical reference. It does not redirect typed.",
+        "steps": [
+          {
+            "at": 3,
+            "key": "Literal",
+            "value": "code → A \"CS\"",
+            "reason": "Execution has already established the canonical value."
+          },
+          {
+            "at": 4,
+            "key": "Construction",
+            "value": "typed → B \"CS\"",
+            "reason": "The extra object remains distinct."
+          },
+          {
+            "at": 5,
+            "key": "Lookup",
+            "value": "saved → A ← code",
+            "reason": "Keep the returned reference to share identity."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "question": "What does the admissions check compare?",
+    "code": "import java.util.Objects;\npublic class Grades {\n    public static void main(String[] args) {\n        String stored = \"A17\";\n        String submitted = new String(\"A17\");\n        ~\n        System.out.println(match);\n    }\n}",
+    "edit": 6,
+    "decoy": "NullPointerException",
+    "variants": [
+      {
+        "label": "Identity",
+        "line": "boolean match = stored == submitted;",
+        "out": "false",
+        "why": "The operands are references to distinct objects.",
+        "steps": [
+          {
+            "at": 5,
+            "key": "Objects",
+            "value": "A \"A17\" · B \"A17\"",
+            "reason": "Construction created an object separate from the literal."
+          },
+          {
+            "at": 6,
+            "key": "Identity",
+            "value": "A ≠ B",
+            "reason": "The operator never calls equals."
+          }
+        ]
+      },
+      {
+        "label": "Contents",
+        "line": "boolean match = Objects.equals(stored, submitted);",
+        "out": "true",
+        "why": "Objects.equals handles null and delegates here to String.equals.",
+        "steps": [
+          {
+            "at": 5,
+            "key": "Objects",
+            "value": "A \"A17\" · B \"A17\"",
+            "reason": "The references differ."
+          },
+          {
+            "at": 6,
+            "key": "Contents",
+            "value": "A · 1 · 7 = A · 1 · 7",
+            "reason": "String equality tests the exact UTF-16 sequence."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "question": "How many fields survive a missing final mark?",
+    "code": "public class Grades {\n    public static void main(String[] args) {\n        String row = \"Neha,\";\n        ~\n        System.out.println(fields.length);\n    }\n}",
+    "edit": 4,
+    "decoy": "0",
+    "variants": [
+      {
+        "label": "Drop trailing",
+        "line": "String[] fields = row.split(\",\");",
+        "out": "1",
+        "why": "The default zero limit discards trailing empty results.",
+        "steps": [
+          {
+            "at": 3,
+            "key": "Raw row",
+            "value": "Neha · comma · end",
+            "reason": "There is a separator with nothing after it."
+          },
+          {
+            "at": 4,
+            "key": "Array",
+            "value": "[\"Neha\"]",
+            "reason": "The parser can no longer distinguish this from a row with no comma."
+          }
+        ]
+      },
+      {
+        "label": "Keep trailing",
+        "line": "String[] fields = row.split(\",\", -1);",
+        "out": "2",
+        "why": "A negative limit keeps the final empty field.",
+        "steps": [
+          {
+            "at": 3,
+            "key": "Raw row",
+            "value": "Neha · comma · end",
+            "reason": "The missing mark is an empty field."
+          },
+          {
+            "at": 4,
+            "key": "Array",
+            "value": "[\"Neha\", \"\"]",
+            "reason": "The column count is correct. The number still needs validation."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "question": "What does the grade summary print?",
+    "code": "public class Grades {\n    public static void main(String[] args) {\n        int theory = 40, lab = 25;\n        ~\n        System.out.println(report);\n    }\n}",
+    "edit": 4,
+    "decoy": "65Total ",
+    "variants": [
+      {
+        "label": "Join first",
+        "line": "String report = \"Total \" + theory + lab;",
+        "out": "Total 4025",
+        "why": "The first addition produces text. The second appends another number as text.",
+        "steps": [
+          {
+            "at": 4,
+            "key": "First operation",
+            "value": "\"Total \" + 40 → \"Total 40\"",
+            "reason": "Evaluate these operators from the left."
+          },
+          {
+            "at": 4,
+            "key": "Next operation",
+            "value": "\"Total 40\" + 25",
+            "reason": "The existing String determines the meaning of the next +."
+          }
+        ]
+      },
+      {
+        "label": "Sum first",
+        "line": "String report = \"Total \" + (theory + lab);",
+        "out": "Total 65",
+        "why": "Parentheses keep the numeric addition together.",
+        "steps": [
+          {
+            "at": 4,
+            "key": "Parentheses",
+            "value": "40 + 25 → 65",
+            "reason": "Both operands are int."
+          },
+          {
+            "at": 4,
+            "key": "Join",
+            "value": "\"Total \" + 65",
+            "reason": "Only the sum needs to be converted to text."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "question": "What does the saved report contain after the next append?",
+    "code": "public class Grades {\n    public static void main(String[] args) {\n        StringBuilder report = new StringBuilder(\"A\");\n        ~\n        report.append(\"B\");\n        System.out.println(saved);\n    }\n}",
+    "edit": 4,
+    "decoy": "B",
+    "variants": [
+      {
+        "label": "Save builder",
+        "line": "StringBuilder saved = report;",
+        "out": "AB",
+        "why": "Both references reach the same mutable buffer.",
+        "steps": [
+          {
+            "at": 4,
+            "key": "References",
+            "value": "report → buffer ← saved",
+            "reason": "Assignment copies the reference."
+          },
+          {
+            "at": 5,
+            "key": "Buffer",
+            "value": "\"A\" → \"AB\"",
+            "reason": "The append affects what both names observe."
+          },
+          {
+            "at": 6,
+            "key": "Printed",
+            "value": "AB",
+            "reason": "The current builder content is converted for display."
+          }
+        ]
+      },
+      {
+        "label": "Save text",
+        "line": "String saved = report.toString();",
+        "out": "A",
+        "why": "toString gives a stable snapshot of the text up to that point.",
+        "steps": [
+          {
+            "at": 4,
+            "key": "References",
+            "value": "saved → \"A\" · report → buffer",
+            "reason": "A String cannot follow later edits."
+          },
+          {
+            "at": 5,
+            "key": "Buffer",
+            "value": "\"A\" → \"AB\"",
+            "reason": "Only the builder changes."
+          },
+          {
+            "at": 6,
+            "key": "Printed",
+            "value": "A",
+            "reason": "The saved snapshot still contains one letter."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Between two appends, do we own the log’s monitor?",
+    "code": "public class Grades {\n    public static void main(String[] args) {\n        StringBuffer log = new StringBuffer();\n        ~\n            log.append(\"A\");\n            System.out.println(Thread.holdsLock(log));\n            log.append(\"B\");\n        }\n    }\n}",
+    "edit": 4,
+    "decoy": "AB",
+    "variants": [
+      {
+        "label": "Separate calls",
+        "line": "{",
+        "out": "false",
+        "why": "A plain block does not acquire a monitor. The first call has already returned.",
+        "steps": [
+          {
+            "at": 4,
+            "key": "Block",
+            "value": "No outer lock",
+            "reason": "Braces alone create a scope."
+          },
+          {
+            "at": 5,
+            "key": "Append A",
+            "value": "acquire → append → release",
+            "reason": "StringBuffer protects its individual method."
+          },
+          {
+            "at": 6,
+            "key": "Between calls",
+            "value": "log monitor released",
+            "reason": "Another thread could append before B. No race is needed to test lock ownership."
+          }
+        ]
+      },
+      {
+        "label": "One lock",
+        "line": "synchronized (log) {",
+        "out": "true",
+        "why": "The outer synchronized block keeps the same monitor through both calls.",
+        "steps": [
+          {
+            "at": 4,
+            "key": "Block",
+            "value": "Current thread owns log",
+            "reason": "All callers using this monitor must wait to acquire it."
+          },
+          {
+            "at": 5,
+            "key": "Append A",
+            "value": "reenter → return",
+            "reason": "Java monitors are reentrant. Returning releases the nested acquisition."
+          },
+          {
+            "at": 6,
+            "key": "Between calls",
+            "value": "log monitor held",
+            "reason": "The outer acquisition is still active until the block exits."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "question": "How many positions are in this student badge?",
+    "code": "public class Grades {\n    public static void main(String[] args) {\n        String badge = \"A😀\";\n        ~\n        System.out.println(n);\n    }\n}",
+    "edit": 4,
+    "decoy": "5",
+    "variants": [
+      {
+        "label": "Code units",
+        "line": "int n = badge.length();",
+        "out": "3",
+        "why": "A takes one UTF-16 unit. The emoji takes a pair.",
+        "steps": [
+          {
+            "at": 3,
+            "key": "UTF-16",
+            "value": "0041 · D83D · DE00",
+            "reason": "Only the emoji needs two units."
+          },
+          {
+            "at": 4,
+            "key": "Index slots",
+            "value": "0 · 1 · 2",
+            "reason": "length counts positions usable by charAt."
+          }
+        ]
+      },
+      {
+        "label": "Code points",
+        "line": "int n = badge.codePointCount(0, badge.length());",
+        "out": "2",
+        "why": "The two surrogate units form one supplementary code point.",
+        "steps": [
+          {
+            "at": 3,
+            "key": "UTF-16",
+            "value": "0041 · D83D · DE00",
+            "reason": "The last two units form a valid pair."
+          },
+          {
+            "at": 4,
+            "key": "Decoded",
+            "value": "U+0041 · U+1F600",
+            "reason": "Count the pair once. A more complex visible symbol may span several points."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Does this line count as a complete student ID?",
+    "code": "import java.util.regex.Matcher;\nimport java.util.regex.Pattern;\npublic class Grades {\n    public static void main(String[] args) {\n        Matcher m = Pattern.compile(\"[A-Z]\\\\d{2}\")\n            .matcher(\"ID: A17\");\n        ~\n        System.out.println(ok);\n    }\n}",
+    "edit": 7,
+    "decoy": "PatternSyntaxException",
+    "variants": [
+      {
+        "label": "Whole input",
+        "line": "boolean ok = m.matches();",
+        "out": "false",
+        "why": "The prefix lies outside the three-character ID grammar.",
+        "steps": [
+          {
+            "at": 5,
+            "key": "Pattern",
+            "value": "capital letter + two digits",
+            "reason": "Two backslashes in Java source deliver one to the regex engine."
+          },
+          {
+            "at": 7,
+            "key": "Region",
+            "value": "[ID: A17]",
+            "reason": "matches requires the entire default region to fit."
+          }
+        ]
+      },
+      {
+        "label": "Search",
+        "line": "boolean ok = m.find();",
+        "out": "true",
+        "why": "find can skip the prefix and locate the first matching subsequence.",
+        "steps": [
+          {
+            "at": 5,
+            "key": "Pattern",
+            "value": "capital letter + two digits",
+            "reason": "The same pattern can serve a search."
+          },
+          {
+            "at": 7,
+            "key": "Region",
+            "value": "ID: [A17]",
+            "reason": "The match starts at index 4 and ends before index 7."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "question": "A new record has no grade yet. What does its field contain?",
+    "code": "public class Grades {\n    ~\n    public static void main(String[] args) {\n        Grades record = new Grades();\n        System.out.println(record.mark);\n    }\n}",
+    "edit": 2,
+    "decoy": "Compilation error",
+    "variants": [
+      {
+        "label": "Primitive field",
+        "line": "int mark;",
+        "out": "0",
+        "why": "Instance fields receive default values. Zero could also be a real score.",
+        "steps": [
+          {
+            "at": 2,
+            "key": "Declaration",
+            "value": "mark · int",
+            "reason": "The field has no explicit initializer."
+          },
+          {
+            "at": 4,
+            "key": "Heap record",
+            "value": "mark = 0",
+            "reason": "Zero is the default for an int field. A local would require definite assignment."
+          }
+        ]
+      },
+      {
+        "label": "Wrapper field",
+        "line": "Integer mark;",
+        "out": "null",
+        "why": "The record contains an empty reference slot until a grade is assigned.",
+        "steps": [
+          {
+            "at": 2,
+            "key": "Declaration",
+            "value": "mark · Integer",
+            "reason": "The field holds a reference value."
+          },
+          {
+            "at": 4,
+            "key": "Heap record",
+            "value": "mark → null",
+            "reason": "There is no Integer instance to unbox here. Printing the reference is safe."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Will a numeric summary accept the value as a Number?",
+    "code": "public class Grades {\n    public static void main(String[] args) {\n        ~\n        System.out.println(item instanceof Number);\n    }\n}",
+    "edit": 3,
+    "decoy": "Compilation error",
+    "variants": [
+      {
+        "label": "Score",
+        "line": "Object item = Integer.valueOf(65);",
+        "out": "true",
+        "why": "Integer is a Number subclass.",
+        "steps": [
+          {
+            "at": 3,
+            "key": "Boxed type",
+            "value": "item → Integer(65)",
+            "reason": "Object is the variable’s declared type."
+          },
+          {
+            "at": 4,
+            "key": "Supertype",
+            "value": "Integer → Number → Object",
+            "reason": "The runtime class satisfies the type test."
+          }
+        ]
+      },
+      {
+        "label": "Grade letter",
+        "line": "Object item = Character.valueOf('A');",
+        "out": "false",
+        "why": "Character wraps char but does not extend Number.",
+        "steps": [
+          {
+            "at": 3,
+            "key": "Boxed type",
+            "value": "item → Character(A)",
+            "reason": "A char can participate in numeric promotion. The class hierarchy is a separate question."
+          },
+          {
+            "at": 4,
+            "key": "Supertype",
+            "value": "Character → Object",
+            "reason": "There is no Number on that path."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Which score does the parser produce?",
+    "code": "public class Grades {\n    public static void main(String[] args) {\n        String token = \"45\";\n        ~\n        System.out.println(score);\n    }\n}",
+    "edit": 4,
+    "decoy": "NumberFormatException",
+    "variants": [
+      {
+        "label": "Decimal",
+        "line": "int score = Integer.parseInt(token);",
+        "out": "45",
+        "why": "The single-argument method uses decimal.",
+        "steps": [
+          {
+            "at": 3,
+            "key": "Digits",
+            "value": "4 · 5",
+            "reason": "Both are valid decimal digits."
+          },
+          {
+            "at": 4,
+            "key": "Place values",
+            "value": "4 × 10 + 5",
+            "reason": "The first position counts tens."
+          }
+        ]
+      },
+      {
+        "label": "Hexadecimal",
+        "line": "int score = Integer.parseInt(token, 16);",
+        "out": "69",
+        "why": "With radix 16, the left digit counts groups of sixteen.",
+        "steps": [
+          {
+            "at": 3,
+            "key": "Digits",
+            "value": "4 · 5",
+            "reason": "The text itself has not changed."
+          },
+          {
+            "at": 4,
+            "key": "Place values",
+            "value": "4 × 16 + 5",
+            "reason": "Printing an int uses decimal here, giving 69."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Which entry does remove select?",
+    "code": "import java.util.List;\nimport java.util.ArrayList;\npublic class Grades {\n    public static void main(String[] args) {\n        List<Integer> marks = new ArrayList<>(List.of(1, 85, 1));\n        ~\n        System.out.println(marks);\n    }\n}",
+    "edit": 6,
+    "decoy": "[85]",
+    "variants": [
+      {
+        "label": "Index",
+        "line": "marks.remove(1);",
+        "out": "[1, 1]",
+        "why": "The int overload takes a zero-based index.",
+        "steps": [
+          {
+            "at": 5,
+            "key": "List",
+            "value": "0 → 1 · 1 → 85 · 2 → 1",
+            "reason": "Two entries have the value one."
+          },
+          {
+            "at": 6,
+            "key": "Overload",
+            "value": "remove(int) → slot 1",
+            "reason": "An exact primitive match removes the middle entry."
+          }
+        ]
+      },
+      {
+        "label": "Value",
+        "line": "marks.remove(Integer.valueOf(1));",
+        "out": "[85, 1]",
+        "why": "The reference overload removes the first equal value.",
+        "steps": [
+          {
+            "at": 5,
+            "key": "List",
+            "value": "0 → 1 · 1 → 85 · 2 → 1",
+            "reason": "The two ones are distinct positions."
+          },
+          {
+            "at": 6,
+            "key": "Overload",
+            "value": "remove(Object) → slot 0",
+            "reason": "Widening the reference to Object is available before considering unboxing."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "question": "What does == compare in this exact expression?",
+    "code": "public class Grades {\n    public static void main(String[] args) {\n        Integer a = 127;\n        ~\n        System.out.println(a == b);\n    }\n}",
+    "edit": 4,
+    "decoy": "Not guaranteed",
+    "variants": [
+      {
+        "label": "Box constant",
+        "line": "Integer b = 126 + 1;",
+        "out": "true",
+        "why": "This is a constant expression within the guaranteed boxing range.",
+        "steps": [
+          {
+            "at": 3,
+            "key": "First boxing",
+            "value": "a → Integer(127)",
+            "reason": "127 is the inclusive upper end of the required int range."
+          },
+          {
+            "at": 4,
+            "key": "Second boxing",
+            "value": "b → same Integer",
+            "reason": "126 + 1 is a compile-time constant."
+          },
+          {
+            "at": 5,
+            "key": "Comparison",
+            "value": "same reference",
+            "reason": "With two Integer operands == tests identity."
+          }
+        ]
+      },
+      {
+        "label": "Box different value",
+        "line": "Integer b = 128;",
+        "out": "false",
+        "why": "These numbers differ. Even a larger cache cannot make one Integer represent two values.",
+        "steps": [
+          {
+            "at": 3,
+            "key": "First boxing",
+            "value": "a → Integer(127)",
+            "reason": "The reference denotes the value 127."
+          },
+          {
+            "at": 4,
+            "key": "Second boxing",
+            "value": "b → Integer(128)",
+            "reason": "Whether 128 is cached cannot affect this comparison."
+          },
+          {
+            "at": 5,
+            "key": "Comparison",
+            "value": "different references",
+            "reason": "Below, try two equal 128s instead. Their identity can vary by configuration."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Does assigning the conditional to Integer protect a missing mark?",
+    "code": "public class Grades {\n    public static void main(String[] args) {\n        Integer exam = null;\n        boolean submitted = true;\n        ~\n        System.out.println(display);\n    }\n}",
+    "edit": 5,
+    "decoy": "0",
+    "variants": [
+      {
+        "label": "Primitive fallback",
+        "line": "Integer display = submitted ? exam : 0;",
+        "out": "NullPointerException",
+        "why": "The numeric conditional has type int. It tries to unbox the selected null before assignment.",
+        "steps": [
+          {
+            "at": 3,
+            "key": "Input",
+            "value": "exam → null",
+            "reason": "The wrapper has no value."
+          },
+          {
+            "at": 5,
+            "key": "Conditional",
+            "value": "Integer and int → int",
+            "reason": "The expression type is determined before the assignment to display."
+          },
+          {
+            "at": 5,
+            "key": "Selected branch",
+            "value": "null.intValue()",
+            "reason": "The conversion fails before println can run."
+          }
+        ]
+      },
+      {
+        "label": "Boxed fallback",
+        "line": "Integer display = submitted ? exam : Integer.valueOf(0);",
+        "out": "null",
+        "why": "Both operands are Integer. The selected reference can stay null.",
+        "steps": [
+          {
+            "at": 3,
+            "key": "Input",
+            "value": "exam → null",
+            "reason": "This is an absent score."
+          },
+          {
+            "at": 5,
+            "key": "Conditional",
+            "value": "Integer and Integer → Integer",
+            "reason": "The fallback changes the type even when it is not evaluated."
+          },
+          {
+            "at": 6,
+            "key": "Output",
+            "value": "display → null",
+            "reason": "Printing the reference does not request arithmetic."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "question": "When will a text score be refused?",
+    "code": "import java.util.ArrayList;\nimport java.util.List;\npublic class Grades {\n    public static void main(String[] args) {\n        ~\n        scores.add(\"85\");\n        Integer first = (Integer) scores.get(0);\n        System.out.println(first);\n    }\n}",
+    "edit": 5,
+    "decoy": "85",
+    "variants": [
+      {
+        "label": "Untyped list",
+        "line": "List scores = new ArrayList();",
+        "out": "ClassCastException",
+        "why": "The raw write compiles with an unchecked warning. The cast fails at runtime.",
+        "steps": [
+          {
+            "at": 5,
+            "key": "Contract",
+            "value": "raw List",
+            "reason": "The compiler cannot enforce an Integer element type for this reference."
+          },
+          {
+            "at": 6,
+            "key": "Stored",
+            "value": "slot 0 → String \"85\"",
+            "reason": "The collection accepts the String."
+          },
+          {
+            "at": 7,
+            "key": "Runtime check",
+            "value": "String → Integer ✕",
+            "reason": "A cast tests an object. It cannot parse text."
+          }
+        ]
+      },
+      {
+        "label": "Typed list",
+        "line": "List<Integer> scores = new ArrayList<>();",
+        "out": "Compilation error",
+        "why": "The typed add rejects the String. No statement runs.",
+        "steps": [
+          {
+            "at": 5,
+            "key": "Compiler",
+            "value": "element type = Integer",
+            "reason": "List<Integer> establishes the input contract."
+          },
+          {
+            "at": 6,
+            "key": "Rejected",
+            "value": "String cannot become Integer",
+            "reason": "Use Integer.valueOf to parse at the input boundary."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "question": "What can a typed store accept?",
+    "code": "public class Grades {\n    interface Store<T> { void save(T x); }\n    static class Box<T> implements Store<T> {\n        T item;\n        public void save(T x) { item = x; }\n    }\n    public static void main(String[] args) {\n        Box<Integer> box = new Box<>();\n        Store<Integer> store = box;\n        ~\n        System.out.println(box.item);\n    }\n}",
+    "edit": 10,
+    "decoy": "null",
+    "variants": [
+      {
+        "label": "Number",
+        "line": "store.save(85);",
+        "out": "85",
+        "why": "Interface and implementation use the same T. The int is boxed for the method.",
+        "steps": [
+          {
+            "at": 8,
+            "key": "Box",
+            "value": "item → null",
+            "reason": "Construction creates an empty Box."
+          },
+          {
+            "at": 9,
+            "key": "Interface view",
+            "value": "store → same Box",
+            "reason": "Assigning it to the interface creates no second container."
+          },
+          {
+            "at": 10,
+            "key": "Save",
+            "value": "item → Integer(85)",
+            "reason": "The call dispatches to Box.save and updates its field."
+          }
+        ]
+      },
+      {
+        "label": "Text",
+        "line": "store.save(\"85\");",
+        "out": "Compilation error",
+        "why": "The parameter is Integer through the interface too.",
+        "steps": [
+          {
+            "at": 9,
+            "key": "Compiler",
+            "value": "Store<Integer>",
+            "reason": "The declared interface determines the call signature."
+          },
+          {
+            "at": 10,
+            "key": "Rejected",
+            "value": "save(String) ✕",
+            "reason": "Java does not automatically parse a String to supply an Integer."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Which return type can the caller rely on?",
+    "code": "public class Grades {\n    static <T> T first(T x) { return x; }\n    public static void main(String[] args) {\n        ~\n        System.out.println(score);\n    }\n}",
+    "edit": 4,
+    "decoy": "null",
+    "variants": [
+      {
+        "label": "Infer type",
+        "line": "Integer score = first(85);",
+        "out": "85",
+        "why": "The int boxes to Integer and the target accepts the inferred result.",
+        "steps": [
+          {
+            "at": 2,
+            "key": "Contract",
+            "value": "T in → T out",
+            "reason": "The method owns its type variable."
+          },
+          {
+            "at": 4,
+            "key": "Inference",
+            "value": "T = Integer",
+            "reason": "The argument and assignment can both use Integer."
+          },
+          {
+            "at": 5,
+            "key": "Result",
+            "value": "score → Integer(85)",
+            "reason": "The caller needs no explicit cast."
+          }
+        ]
+      },
+      {
+        "label": "Force Number",
+        "line": "Integer score = Grades.<Number>first(85);",
+        "out": "Compilation error",
+        "why": "Explicitly selecting Number makes the declared return type too broad.",
+        "steps": [
+          {
+            "at": 2,
+            "key": "Contract",
+            "value": "T in → T out",
+            "reason": "The same T also determines the result."
+          },
+          {
+            "at": 4,
+            "key": "Compiler",
+            "value": "Number → Integer ✕",
+            "reason": "The runtime object could be an Integer but the declared result type is Number."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Can this implementation call doubleValue on every T?",
+    "code": "public class Grades {\n    ~\n        return value.doubleValue();\n    }\n    public static void main(String[] args) {\n        System.out.println(points(85));\n    }\n}",
+    "edit": 2,
+    "decoy": "ClassCastException",
+    "variants": [
+      {
+        "label": "No bound",
+        "line": "static <T> double points(T value) {",
+        "out": "Compilation error",
+        "why": "The compiler checks a generic method for every permitted type, even if its only caller supplies an Integer.",
+        "steps": [
+          {
+            "at": 2,
+            "key": "Available members",
+            "value": "T → Object",
+            "reason": "An unbounded T supplies Object operations."
+          },
+          {
+            "at": 3,
+            "key": "Rejected",
+            "value": "doubleValue() missing",
+            "reason": "A String would also satisfy the absent bound."
+          }
+        ]
+      },
+      {
+        "label": "Numeric bound",
+        "line": "static <T extends Number> double points(T value) {",
+        "out": "85.0",
+        "why": "The bound makes Number operations available through T.",
+        "steps": [
+          {
+            "at": 2,
+            "key": "Available members",
+            "value": "T → Number",
+            "reason": "The compiler can verify the method body."
+          },
+          {
+            "at": 6,
+            "key": "Argument",
+            "value": "85 → Integer",
+            "reason": "Boxing supplies a reference type satisfying the bound."
+          },
+          {
+            "at": 3,
+            "key": "Conversion",
+            "value": "Integer(85) → double",
+            "reason": "Calling doubleValue produces 85.0."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "question": "At which boundary does the unsafe widening fail?",
+    "code": "import java.util.List;\nimport java.util.ArrayList;\npublic class Grades {\n    public static void main(String[] args) {\n        ~\n        System.out.println(\"ready\");\n    }\n}",
+    "edit": 5,
+    "decoy": "ArrayStoreException",
+    "variants": [
+      {
+        "label": "Array",
+        "line": "Number[] marks = new Integer[1];",
+        "out": "ready",
+        "why": "The array assignment is legal. This program never writes a Double.",
+        "steps": [
+          {
+            "at": 5,
+            "key": "Declared view",
+            "value": "Number[]",
+            "reason": "Arrays permit widening the component type in this direction."
+          },
+          {
+            "at": 5,
+            "key": "Runtime array",
+            "value": "Integer[] · one null slot",
+            "reason": "A later Double store would fail the runtime check."
+          },
+          {
+            "at": 6,
+            "key": "Output",
+            "value": "ready",
+            "reason": "No element was written."
+          }
+        ]
+      },
+      {
+        "label": "Generic list",
+        "line": "List<Number> marks = new ArrayList<Integer>();",
+        "out": "Compilation error",
+        "why": "A writable List<Number> would grant permission to insert a Double into the Integer collection.",
+        "steps": [
+          {
+            "at": 5,
+            "key": "Requested view",
+            "value": "List<Number>",
+            "reason": "This type must support Number arguments at compile time."
+          },
+          {
+            "at": 5,
+            "key": "Rejected",
+            "value": "List<Integer> ↛ List<Number>",
+            "reason": "The assignment itself fails before any insertion."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Can a teaching assistant append an integer through this view?",
+    "code": "import java.util.List;\nimport java.util.ArrayList;\npublic class Grades {\n    public static void main(String[] args) {\n        List<Integer> scores = new ArrayList<>();\n        ~\n        view.add(85);\n        System.out.println(scores);\n    }\n}",
+    "edit": 6,
+    "decoy": "UnsupportedOperationException",
+    "variants": [
+      {
+        "label": "Upper bound",
+        "line": "List<? extends Number> view = scores;",
+        "out": "Compilation error",
+        "why": "The captured subtype might be Double. Its upper bound supports reads as Number.",
+        "steps": [
+          {
+            "at": 6,
+            "key": "Static view",
+            "value": "unknown subtype of Number",
+            "reason": "The compiler checks uses through view by its declared type."
+          },
+          {
+            "at": 7,
+            "key": "Rejected",
+            "value": "Integer → unknown subtype ✕",
+            "reason": "The compiler cannot assume that the hidden element type is Integer."
+          }
+        ]
+      },
+      {
+        "label": "Lower bound",
+        "line": "List<? super Integer> view = scores;",
+        "out": "[85]",
+        "why": "An Integer is legal for every permitted destination type.",
+        "steps": [
+          {
+            "at": 6,
+            "key": "Static view",
+            "value": "some supertype of Integer",
+            "reason": "The original mutable list is still the target."
+          },
+          {
+            "at": 7,
+            "key": "Storage",
+            "value": "scores ← Integer(85)",
+            "reason": "Writing through view updates the shared list."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Can the compiler find a type that connects both lists?",
+    "code": "import java.util.List;\nimport java.util.ArrayList;\npublic class Grades {\n    static <T> void send(List<? extends T> src,\n            List<? super T> dst) {\n        dst.add(src.get(0));\n    }\n    public static void main(String[] args) {\n        List<Integer> marks = List.of(85);\n        ~\n        send(marks, archive);\n        System.out.println(archive);\n    }\n}",
+    "edit": 10,
+    "decoy": "[]",
+    "variants": [
+      {
+        "label": "Number sink",
+        "line": "List<Number> archive = new ArrayList<>();",
+        "out": "[85]",
+        "why": "Integer is a valid choice for T because a Number destination accepts Integer values.",
+        "steps": [
+          {
+            "at": 9,
+            "key": "Source",
+            "value": "Integer ≤ T",
+            "reason": "T must be able to hold input elements."
+          },
+          {
+            "at": 10,
+            "key": "Destination",
+            "value": "T ≤ Number",
+            "reason": "The output must accept a T."
+          },
+          {
+            "at": 6,
+            "key": "Transfer",
+            "value": "Integer → Number",
+            "reason": "The same boxed value is inserted into another list."
+          }
+        ]
+      },
+      {
+        "label": "Double sink",
+        "line": "List<Double> archive = new ArrayList<>();",
+        "out": "Compilation error",
+        "why": "There is no T between Integer and Double. Use a conversion operation to change the values.",
+        "steps": [
+          {
+            "at": 9,
+            "key": "Source",
+            "value": "Integer ≤ T",
+            "reason": "The method copies values unchanged."
+          },
+          {
+            "at": 10,
+            "key": "Destination",
+            "value": "T ≤ Double",
+            "reason": "A Double list cannot accept an arbitrary Number."
+          },
+          {
+            "at": 11,
+            "key": "Inference",
+            "value": "Integer ↛ Double",
+            "reason": "The two requirements are inconsistent."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "question": "What happens when a raw interface calls the generated bridge?",
+    "code": "public class Grades {\n    interface Sink<T> { void accept(T x); }\n    static class Names implements Sink<String> {\n        public void accept(String x) {\n            System.out.println(x.length());\n        }\n    }\n    public static void main(String[] args) {\n        Sink raw = new Names();\n        ~\n    }\n}",
+    "edit": 10,
+    "decoy": "Compilation error",
+    "variants": [
+      {
+        "label": "String argument",
+        "line": "raw.accept(\"Amit\");",
+        "out": "4",
+        "why": "The raw call is unchecked. The bridge can cast a String and dispatch to the typed method.",
+        "steps": [
+          {
+            "at": 9,
+            "key": "Reference",
+            "value": "raw → Names",
+            "reason": "The variable hides the String contract."
+          },
+          {
+            "at": 10,
+            "key": "Bridge",
+            "value": "accept(Object) → cast String",
+            "reason": "Erasure gives the interface method an Object parameter. The cast succeeds."
+          },
+          {
+            "at": 5,
+            "key": "Typed method",
+            "value": "\"Amit\".length()",
+            "reason": "The implementation receives the expected String."
+          }
+        ]
+      },
+      {
+        "label": "Integer argument",
+        "line": "raw.accept(85);",
+        "out": "ClassCastException",
+        "why": "The generated bridge checks the argument before entering accept(String).",
+        "steps": [
+          {
+            "at": 9,
+            "key": "Reference",
+            "value": "raw → Names",
+            "reason": "The implementation still requires a String."
+          },
+          {
+            "at": 10,
+            "key": "Unchecked call",
+            "value": "int → Integer → Object",
+            "reason": "Compilation issues a warning, but a class file is produced."
+          },
+          {
+            "at": 10,
+            "key": "Bridge",
+            "value": "Integer → String ✕",
+            "reason": "The bridge cast fails before the method can print anything."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Can a bad write succeed before a read fails?",
+    "code": "import java.util.ArrayList;\nimport java.util.List;\npublic class Grades {\n    public static void main(String[] args) {\n        List<Integer> scores = new ArrayList<>();\n        List raw = scores;\n        raw.add(\"85\");\n        ~\n        System.out.println(value);\n    }\n}",
+    "edit": 8,
+    "decoy": "Compilation error",
+    "variants": [
+      {
+        "label": "Read Object",
+        "line": "Object value = scores.get(0);",
+        "out": "85",
+        "why": "A String fits Object. The visible digits can hide a broken type contract.",
+        "steps": [
+          {
+            "at": 6,
+            "key": "Aliases",
+            "value": "scores → list ← raw",
+            "reason": "There is only one list."
+          },
+          {
+            "at": 7,
+            "key": "Pollution",
+            "value": "slot 0 → String \"85\"",
+            "reason": "The unchecked write violates the typed view."
+          },
+          {
+            "at": 8,
+            "key": "Read as Object",
+            "value": "String fits Object",
+            "reason": "No Integer operation is required, so this read can pass."
+          }
+        ]
+      },
+      {
+        "label": "Read Integer",
+        "line": "Integer value = scores.get(0);",
+        "out": "ClassCastException",
+        "why": "Retrieving through a typed reference requires an Integer here. The compiler inserts a runtime cast.",
+        "steps": [
+          {
+            "at": 6,
+            "key": "Aliases",
+            "value": "scores → list ← raw",
+            "reason": "Only one view enforces the intended element type."
+          },
+          {
+            "at": 7,
+            "key": "Pollution",
+            "value": "slot 0 → String \"85\"",
+            "reason": "The write succeeds with an unchecked warning."
+          },
+          {
+            "at": 8,
+            "key": "Read as Integer",
+            "value": "String → Integer ✕",
+            "reason": "Look upstream for the unchecked insertion."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Will the repository accept this identifier?",
+    "code": "public class Grades {\n    record Student(String name) {}\n    interface Lookup<E, ID> { E find(ID id); }\n    public static void main(String[] args) {\n        Lookup<Student, Long> repo = id -> new Student(\"Amit\");\n        ~\n        System.out.println(s.name());\n    }\n}",
+    "edit": 6,
+    "decoy": "null",
+    "variants": [
+      {
+        "label": "Long ID",
+        "line": "Student s = repo.find(7L);",
+        "out": "Amit",
+        "why": "The L suffix supplies a long. Boxing gives the required Long. This stand-in performs no database I/O.",
+        "steps": [
+          {
+            "at": 5,
+            "key": "Bound types",
+            "value": "E = Student · ID = Long",
+            "reason": "The interface ties each role to a separate type."
+          },
+          {
+            "at": 6,
+            "key": "Argument",
+            "value": "7L → Long",
+            "reason": "The lookup accepts the boxed identifier."
+          },
+          {
+            "at": 7,
+            "key": "Result",
+            "value": "Student → Amit",
+            "reason": "The lambda creates the record for this demonstration."
+          }
+        ]
+      },
+      {
+        "label": "Int ID",
+        "line": "Student s = repo.find(7);",
+        "out": "Compilation error",
+        "why": "An int cannot widen to long and then box to Long in this invocation.",
+        "steps": [
+          {
+            "at": 5,
+            "key": "Contract",
+            "value": "find(Long) → Student",
+            "reason": "The type arguments are already fixed."
+          },
+          {
+            "at": 6,
+            "key": "Argument",
+            "value": "int → Integer ≠ Long",
+            "reason": "The compiler rejects the call before any repository code could run."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Can a malformed score enter the running total?",
+    "code": "import java.util.List;\nimport java.util.ArrayList;\npublic class Grades {\n    public static void main(String[] args) {\n        List<Integer> scores = new ArrayList<>(List.of(90));\n        ~\n        try {\n            String[] fields = row.split(\",\", -1);\n            scores.add(Integer.valueOf(fields[1].strip()));\n        } catch (NumberFormatException bad) {\n            // Exclude the row.\n        }\n        System.out.println(scores);\n    }\n}",
+    "edit": 6,
+    "decoy": "NumberFormatException",
+    "variants": [
+      {
+        "label": "Valid mark",
+        "line": "String row = \" Amit,85\";",
+        "out": "[90, 85]",
+        "why": "The second column parses before the add call begins.",
+        "steps": [
+          {
+            "at": 8,
+            "key": "Columns",
+            "value": "[\" Amit\", \"85\"]",
+            "reason": "A negative split limit keeps empty columns too."
+          },
+          {
+            "at": 9,
+            "key": "Argument",
+            "value": "\"85\" → Integer(85)",
+            "reason": "The parser accepts the decimal token."
+          },
+          {
+            "at": 13,
+            "key": "Accepted",
+            "value": "[90, 85]",
+            "reason": "The average of this pair would be 87.5."
+          }
+        ]
+      },
+      {
+        "label": "Mistyped mark",
+        "line": "String row = \" Amit,8x\";",
+        "out": "[90]",
+        "why": "The exception is caught. Evaluation of the add argument fails before the list changes.",
+        "steps": [
+          {
+            "at": 8,
+            "key": "Columns",
+            "value": "[\" Amit\", \"8x\"]",
+            "reason": "Having two columns is necessary but insufficient."
+          },
+          {
+            "at": 9,
+            "key": "Argument",
+            "value": "\"8x\" → NumberFormatException",
+            "reason": "The second character is invalid in decimal."
+          },
+          {
+            "at": 13,
+            "key": "Accepted",
+            "value": "[90]",
+            "reason": "Only the earlier mark contributes to an average."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Which submission will the report include?",
+    "code": "import java.util.List;\nimport java.util.ArrayList;\npublic class Grades {\n    static <T> void append(List<? super T> out, T item) {\n        out.add(item);\n    }\n    public static void main(String[] args) {\n        String raw = \" 85 \";\n        List<Number> report = new ArrayList<>();\n        ~\n        append(report, score);\n        System.out.println(report);\n    }\n}",
+    "edit": 10,
+    "decoy": "Compilation error",
+    "variants": [
+      {
+        "label": "Raw token",
+        "line": "Integer score = Integer.valueOf(raw);",
+        "out": "NumberFormatException",
+        "why": "The generic transfer is legal but parsing stops execution before it runs.",
+        "steps": [
+          {
+            "at": 8,
+            "key": "Token",
+            "value": "\" 85 \"",
+            "reason": "The spaces are real characters."
+          },
+          {
+            "at": 10,
+            "key": "Conversion",
+            "value": "leading space → rejected",
+            "reason": "Integer.valueOf(String) does not automatically strip input."
+          },
+          {
+            "at": 10,
+            "key": "Report",
+            "value": "[] · never printed",
+            "reason": "The uncaught exception prevents append and println."
+          }
+        ]
+      },
+      {
+        "label": "Strip first",
+        "line": "Integer score = Integer.valueOf(raw.strip());",
+        "out": "[85]",
+        "why": "Cleaning returns a new value. The resulting Integer is a legal value for a Number destination.",
+        "steps": [
+          {
+            "at": 10,
+            "key": "Conversion",
+            "value": "\" 85 \" → \"85\" → Integer(85)",
+            "reason": "The original raw String is unchanged."
+          },
+          {
+            "at": 5,
+            "key": "Transfer",
+            "value": "Integer → List<Number>",
+            "reason": "The destination is a consumer of the inferred type."
+          },
+          {
+            "at": 12,
+            "key": "Printed",
+            "value": "[85]",
+            "reason": "The list stores a reference to the boxed score."
+          }
+        ]
+      }
+    ]
+  }
+]

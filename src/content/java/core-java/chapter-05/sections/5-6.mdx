@@ -1,6 +1,11 @@
-The String API contains many operations for inspecting, extracting, searching, transforming and comparing text.
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
+import { GradeExperiment } from '../../../../../components/interactive/java-core/GradeExperiment'
 
-Instead of memorizing methods alphabetically, organize them by their purpose.
+A teacher exports `Amit,`. Is that a missing field or a field with an empty value? Splitting with the wrong limit can erase the difference before validation starts.
+
+**Interview definition.** String methods inspect or derive text without modifying the receiver. Indexes use UTF-16 units, ranges conventionally exclude their end, and `split` interprets its delimiter as a <Term title="regular expression" href="#section-5-11" lesson="5.11 · Validation patterns">A pattern for matching text. A period normally matches a character, so use Pattern.quote for a literal separator supplied by a user.</Term>.
+
+<GradeExperiment topic={6} />
 
 #### 5.6.1 Inspection methods
 
@@ -47,9 +52,25 @@ Programming
 
 The two-argument substring method uses an inclusive start and exclusive end index.
 
-Result length = endIndex −beginIndex
+The result has `endIndex - beginIndex` units.
 
 <JavaCoreLab id="substring" />
+
+<Doubts>
+
+<Doubt title="Why is substring(i, i) legal?">
+
+It selects zero units. With `0 ≤ i ≤ length` the result is empty. In contrast, `charAt(length)` tries to read past the last unit.
+
+</Doubt>
+
+<Doubt title="What if the comma is missing?">
+
+Check `indexOf(',')` for `-1` before slicing. Adding one to a failed lookup silently gives zero, which can make the whole row look like a score.
+
+</Doubt>
+
+</Doubts>
 
 ### Important substring memory detail
 
@@ -103,7 +124,7 @@ They return results rather than modifying the receiver. Some methods may return 
 
 U+0020.
 
-`strip()` , introduced in Java 11, uses Java's Unicode-aware whitespace classification.
+`strip()`, introduced in Java 11, uses Java's Unicode-aware whitespace classification.
 
 ~~~java
 String s = "\u2003Java\u2003";
@@ -196,7 +217,7 @@ Escape it:
 String[] parts = ip.split("\\.");
 ~~~
 
-Now the result contains `"192"` , `"168"` , `"1"` and `"1"` .
+Now the result contains `"192"`, `"168"`, `"1"` and `"1"`.
 
 ### Preserving trailing empty values
 
@@ -215,6 +236,22 @@ The default split behavior discards trailing empty strings.
 This is a common data-import bug when a trailing field is deliberately empty.
 
 For proper CSV files containing quoted commas, escaped quotes or multiline values, use a suitable CSV parser rather than splitting blindly on commas.
+
+<Doubts>
+
+<Doubt title="Does a negative limit handle all CSV?">
+
+It retains trailing empty fields. A quoted name like `"Lee, Sam"` still contains a comma. Use a CSV parser if quoting or escaping is allowed.
+
+</Doubt>
+
+<Doubt title="Can I strip every blank-looking character?">
+
+`strip` uses `Character.isWhitespace`. A non-breaking space such as U+00A0 is excluded. Choose a cleanup policy that fits the input.
+
+</Doubt>
+
+</Doubts>
 
 #### 5.6.7 Joining strings
 
@@ -251,8 +288,6 @@ Amit, Neha, Rahul
 ~~~
 
 ### Complete String methods program
-
-StringMethodsDemo.java
 
 <Download id="string-methods-demo" />
 
@@ -306,7 +341,23 @@ JAVA PROGRAMMING
 Core Java Programming
 ~~~
 
-String methods report or return transformations of its existing content. `text.substring(1, 3)` returns the sequence from index 1 up to but excluding index 3. The original text remains available.
+<Remember>
+
+Validate indexes before slicing. Keep trailing fields with `split(",", -1)`. Keep the result of any transformation you need.
+
+</Remember>
+
+<Interview title="What checks would you run before parsing a marks column?">
+
+**Why test column count before blankness?** Missing and blank fields need different diagnostics.
+
+**Can I remove all spaces?** That could damage a valid name.
+
+**Best interview answer**
+
+For a simple unquoted format I split with a negative limit to keep the last empty field. I check for exactly two columns, strip surrounding whitespace according to the format and test each required value. Then I parse the score and validate its range. I keep the original line for diagnosing failures. If names can contain quoted commas, I use a real CSV reader.
+
+</Interview>
 
 <ReasoningCheck>
 

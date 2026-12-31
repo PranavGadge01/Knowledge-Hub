@@ -1,10 +1,13 @@
-Your notes begin this topic with an important question:
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
+import { GradeExperiment } from '../../../../../components/interactive/java-core/GradeExperiment'
 
-Why does Java need wrapper classes when it already has primitive data types?
+An unmarked exam and an exam graded zero should look different. An `int` field begins at zero. An `Integer` field can hold a reference or represent absence with `null`.
 
-To understand this, we must distinguish a primitive value from a reference to an object.
+**Interview definition.** A wrapper is an immutable class whose instances represent a primitive value. <Term title="Boxing" href="#section-5-15" lesson="5.15 · Boxing and unboxing">A conversion such as assigning 85 to Integer. It may reuse an object.</Term> converts a primitive to a reference, and unboxing recovers the primitive.
 
-#### 5.12.1 Your original example
+<GradeExperiment topic={12} />
+
+#### 5.12.1 A value and a reference
 
 ~~~java
 int a = 10;
@@ -15,9 +18,23 @@ These statements represent the same numerical value, but use different types.
 
 <SourceFigure src="/assets/java/memory-and-types/page-206-figure-1.webp" description={"Local method frame; Heap; int a; 10; Integer object; Integer b; value = 10; Reference; May be cached; Logical memory model for local variables. Actual physical storage may be optimized."} width={951} height={581} />
 
-Your original understanding is correct that the primitive variable holds a value directly, while the Integer variable holds a reference.
+The primitive variable holds 10. The wrapper variable holds an Integer reference. A field lives with its owner, and a local belongs to the method invocation in the JVM model. Boxing can reuse an existing object.
 
-The correction is that `Integer b = 10` does not necessarily allocate a new Integer object. It can reuse an existing cached instance.
+<Doubts>
+
+<Doubt title="Will an unassigned local also print zero or null?">
+
+Only fields and array elements get these defaults here. A local variable must be definitely assigned before use. Moving the declaration into `main` changes what the compiler allows.
+
+</Doubt>
+
+<Doubt title="Can I treat a missing mark as zero for an average?">
+
+Only if grading policy calls for that. Excluding an unmarked student and counting a zero give different denominators. Make the choice before unboxing.
+
+</Doubt>
+
+</Doubts>
 
 #### 5.12.2 Is Java a purely object-oriented language?
 
@@ -35,15 +52,9 @@ double salary = 15000.50;
 
 These are primitive values, not objects. Wrapper classes provide corresponding object representations where a reference type is required.
 
-### Technical definition
-
-A wrapper class is a class whose instances represent values of a corresponding primitive type.
-
-Boxing converts a primitive value to a reference to a wrapper object. Unboxing extracts the corresponding primitive value.
+**From text to a score.** An input cell contains `"85"`, arithmetic needs the number 85, and a missing mark must be distinguishable from zero. An `int` suffices for arithmetic. An `Integer` reference can represent absence with `null` or refer to a numeric value. Decide what absence means before arithmetic unboxes it.
 
 #### 5.12.3 Why wrapper classes exist
-
-Your PDF identifies three main reasons: collections, generics and frameworks.
 
 ### Reason 1 — Collections
 
@@ -95,12 +106,9 @@ This is useful for optional DTO fields, nullable database columns and PATCH requ
 
 ### Reason 4 — Utility methods
 
-Your notes contain:
-
 ~~~java
-Integer.parseInt("123");
-
-Integer.MAX_VALUE;
+int score = Integer.parseInt("123");
+int largest = Integer.MAX_VALUE;
 ~~~
 
 The wrapper classes provide useful parsing, conversion, comparison and representation operations in addition to their object functionality.
@@ -123,7 +131,23 @@ Performance depends on the workload, object caching, escape analysis and other J
 
 Do not use wrappers everywhere merely because Java is object-oriented. Choose primitives when they express the required data correctly.
 
-Primitives represent values such as int and boolean directly. Wrapper classes give these values an object representation that works in reference-based APIs such as List. Integer wraps an int value and exposes object methods.
+<Remember>
+
+Use `int` for a known score, `Integer` when a reference is needed, and a documented policy for a missing value.
+
+</Remember>
+
+<Interview title="Why not use wrappers for every score?">
+
+**Does a wrapper always allocate?** Cached instances can be reused.
+
+**Why do collections use them?** In Java 17 generic type arguments must be reference types.
+
+**Best interview answer**
+
+A primitive expresses a required numeric value directly and works well for arithmetic. A wrapper lets a generic collection hold that value and can represent a missing field if the contract permits null. I would accept an Integer at a nullable input boundary, check for absence, then use an int for the validated score. That also prevents accidental unboxing failures inside the calculation.
+
+</Interview>
 
 <ReasoningCheck>
 

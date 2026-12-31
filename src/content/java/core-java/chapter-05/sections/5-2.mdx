@@ -1,3 +1,12 @@
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
+import { GradeExperiment } from '../../../../../components/interactive/java-core/GradeExperiment'
+
+The admissions form reuses one array for every name. If you save the first name and overwrite the array, should the register change? Constructing a String from the array takes a snapshot.
+
+**Interview definition.** A String constructor establishes an independent text value. Its public indexing model uses <Term title="UTF-16 code units" href="#section-5-10" lesson="5.10 · Counting text">Each unit occupies 16 bits in the UTF-16 model. A has one unit and 😀 has two. Internal storage can differ.</Term> even when the JVM stores a shorter representation.
+
+<GradeExperiment topic={2} />
+
 #### 5.2.1 Different ways to create strings
 
 ### Using a string literal
@@ -24,6 +33,22 @@ char[] letters = {'J', 'a', 'v', 'a'};
 String c = new String(letters);
 ~~~
 
+<Doubts>
+
+<Doubt title="Does new String(existing) copy a backing array?">
+
+The new String has distinct identity. OpenJDK can share the immutable storage of an existing String. A mutable input array needs protection because its owner can still write to it.
+
+</Doubt>
+
+<Doubt title="What if the input came from a file?">
+
+An array of bytes only makes sense with the right encoding. Decode with the charset used by the writer. A String cannot infer it from the file name.
+
+</Doubt>
+
+</Doubts>
+
 ### Using encoded bytes
 
 ~~~java
@@ -47,11 +72,9 @@ String e = String.valueOf(123);
 String f = String.valueOf(true);
 ~~~
 
-`e` contains `"123"` and `f` contains `"true"` .
+`e` contains `"123"` and `f` contains `"true"`.
 
 ### Complete runnable program
-
-StringCreationDemo.java
 
 <Download id="string-creation-demo" />
 
@@ -105,15 +128,15 @@ A String object contains information that represents its textual value. The inte
 
 ### Java 8 — traditional representation
 
-Java 8's String implementation used a `char[]` backing array.
+OpenJDK 8's String implementation used a `char[]` backing array.
 
 A Java char represents a 16-bit UTF-16 code unit.
 
-For the text `"Java"` , the character payload would occupy eight bytes, excluding headers and other object fields.
+For the text `"Java"`, the character payload would occupy eight bytes, excluding headers and other object fields.
 
 ### Java 9 onwards — Compact Strings
 
-Modern OpenJDK String implementations use a `byte[]` backing array along with encoding-related information, commonly represented by a field named `coder` .
+Modern OpenJDK String implementations use a `byte[]` backing array along with encoding-related information, commonly represented by a field named `coder`.
 
 When all characters can be represented using Latin-1, one byte per code unit is sufficient. Otherwise, the implementation uses a UTF-16 representation.
 
@@ -138,29 +161,31 @@ This is not the complete actual implementation.
 
 ### Why Compact Strings?
 
-Many applications store large amounts of text consisting primarily of ASCII or other Latin-1 characters:
-
-API property names.
-
-Email addresses.
-
-URLs.
-
-JSON messages.
-
-Database identifiers.
-
-English text.
+Many API names, email addresses, URLs, JSON keys and database identifiers fit in Latin-1. In OpenJDK with Compact Strings enabled, `"Amit"` needs four payload bytes. Adding `'中'` switches that whole value to the two-byte form, so five units need ten payload bytes.
 
 Using fewer bytes for these characters can reduce memory usage and garbage collection pressure.
 
 If a String contains characters outside Latin-1, its backing representation uses UTF-16 when compact strings are enabled.
 
-Important: Compact Strings do not change the public String API. Methods such as
+Important: Compact Strings do not change the public String API. Methods such as `length()` and `charAt()` still operate according to Java's UTF-16 model.
 
-`length()` and `charAt()` still operate according to Java's UTF-16 model.
+<Remember>
 
-String objects present a sequence of UTF-16 code units through their API. A particular JVM library may store the sequence compactly. In modern HotSpot's String implementation, text that fits Latin-1 can use a compact byte representation, while the public API still acts as UTF-16.
+Use a literal for fixed text, copy mutable character input, and decode bytes with a known charset. Measure text through the API and memory with a profiler.
+
+</Remember>
+
+<Interview title="How can a String use bytes if charAt returns a char?">
+
+**Is the backing array UTF-8?** OpenJDK's compact form uses Latin-1 or UTF-16.
+
+**Will an upgrade change my offsets?** The backing layout can change independently of the API contract.
+
+**Best interview answer**
+
+The String API gives me UTF-16 indexing. OpenJDK 8 commonly stored characters in an array of char. From JDK 9, OpenJDK can store Latin-1 text using a byte per unit and use a coder to select the representation. That saves payload space for many names. I still specify a charset when reading a file because that boundary is independent of the JVM's layout.
+
+</Interview>
 
 <ReasoningCheck>
 

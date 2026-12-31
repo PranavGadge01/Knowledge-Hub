@@ -1,3 +1,12 @@
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
+import { GradeExperiment } from '../../../../../components/interactive/java-core/GradeExperiment'
+
+A missing exam should stay blank on the report. Even with `Integer display` on the left, putting a primitive zero in one branch can make the other branch unbox a missing score.
+
+**Interview definition.** A numeric conditional with `Integer` and `int` operands has type `int`. When the chosen operand is a null wrapper, <Term title="unboxing" href="#section-5-15" lesson="5.15 · Conversion rules">Extracting the primitive from a wrapper, much like invoking intValue(). A null reference has no value to extract.</Term> throws `NullPointerException` before assignment.
+
+<GradeExperiment topic={17} />
+
 #### 5.17.1 NullPointerException during unboxing
 
 Consider:
@@ -78,6 +87,22 @@ Both alternatives now have Integer type.
 
 <JavaCoreLab id="nullable" />
 
+<Doubts>
+
+<Doubt title="Does Java run both branches?">
+
+Both operand types influence the conditional type, but only the selected expression is evaluated. Choosing the zero branch does not touch a missing exam.
+
+</Doubt>
+
+<Doubt title="Does replacing zero with Integer.valueOf(0) solve the whole problem?">
+
+It keeps a nullable reference in this assignment. A later `display + 1` still unboxes. Decide where a missing score should be rejected, skipped or displayed as a dash.
+
+</Doubt>
+
+</Doubts>
+
 #### 5.17.4 Performance trap: unnecessary boxing in loops
 
 ~~~java
@@ -104,24 +129,36 @@ for (long i = 0; i < 1_000_000; i++) {
 
 The JIT may optimize some boxing allocations, but using a primitive avoids unnecessary reference semantics.
 
-### Corrections to your original wrapper notes
+### Check these assumptions before debugging
 
-| Original understanding | Refined understanding |
+| Assumption | What Java guarantees |
 | --- | --- |
 | `Integer a = 10` creates an object every time | Boxing may reuse a cached object |
 | `Student s` creates an object | It declares a reference variable only |
 | All references are stored in the stack | Storage depends on declaration context and optimization |
-| Static primitive values live only in Metaspace | Static values are class-associated; see Chapter 4's HotSpot correction |
-| JVM automatically performs boxing by itself | Java defines boxing conversions; javac generates corresponding bytecode |
+| Static primitive values live only in Metaspace | Static values are class-associated. See Chapter 4's HotSpot correction |
+| JVM automatically performs boxing by itself | Java defines boxing conversions. javac generates corresponding bytecode |
 | Frameworks only work with objects | Frameworks can support both primitives and reference types |
 | Wrapper values are always slower | Cost depends on caching, allocations, optimization and workload |
 | Generics require objects | Java 17 generic type arguments are reference types |
 
-These refinements retain the central explanation and examples from pages 9–12 of your notes while making the underlying Java rules precise.
+<Remember>
 
-### PART III — GENERICS IN JAVA
+Check for an implicit primitive conversion in arithmetic, conditions, method calls and `?:`. A nullable destination cannot rescue an earlier unboxing.
 
-A reference can be null, which means it identifies no object. Unboxing requires the wrapper's primitive value, so unboxing a null reference fails.
+</Remember>
+
+<Interview title="Why did assigning a conditional to Integer throw?">
+
+**What about a nullable flag?** `Boolean.TRUE.equals(flag)` tests for true safely if null should count as false.
+
+**Can I default every null?** Only if the business meaning permits it.
+
+**Best interview answer**
+
+I work out the type of the conditional before looking at the assignment. An int branch paired with Integer makes a numeric conditional of type int. If the selected wrapper is null, unboxing throws before the assignment could box the result again. To preserve absence I keep both results as references or handle the missing case explicitly. Then I decide how arithmetic should treat it.
+
+</Interview>
 
 <ReasoningCheck>
 

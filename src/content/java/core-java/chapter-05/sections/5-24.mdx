@@ -1,6 +1,11 @@
-PECS is a useful rule for remembering which wildcard to use when designing generic APIs.
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
+import { GradeExperiment } from '../../../../../components/interactive/java-core/GradeExperiment'
 
-PECS — Producer Extends, Consumer Super.
+The source has Integer marks. The archive accepts any Number. A copy operation needs only one route for each value, from the source to a destination that can hold it.
+
+**Interview definition.** PECS means producer extends and consumer super. For a transfer of T, the producer can supply a subtype and the consumer can accept a supertype. A helper can name a <Term title="wildcard" href="#section-5-23" lesson="5.23 · Wildcard views">An unknown type argument. A generic helper gives that particular unknown type a temporary name so two operations can agree.</Term> through capture.
+
+<GradeExperiment topic={24} />
 
 <SourceFigure src="/assets/java/memory-and-types/page-259-figure-1.webp" description={"Producer — extends; List<? extends T>; Read T; Consumer — super; Write T; List<? super T>; Use an exact T when you need both operations with T."} width={951} height={549} />
 
@@ -81,13 +86,29 @@ Output:
 
 Our method appends source values to the destination. It is not identical to
 
-`Collections.copy()` , which replaces elements in an already sufficiently sized
+`Collections.copy()`, which replaces elements in an already sufficiently sized
 
 destination.
 
 <JavaCoreLab id="pecs" />
 
 Try copying from Integer to Number, from Double to Object, and from Number to Integer.
+
+<Doubts>
+
+<Doubt title="Who is the producer when the method is called copy?">
+
+Read the method body. The list you read from produces each T. The list you write to consumes each T. The caller's reason for holding the list does not change the direction.
+
+</Doubt>
+
+<Doubt title="Why reject an archive of Double?">
+
+A Double is a Number, but it cannot hold an Integer object. Converting a score with `doubleValue()` is a separate transformation with its own contract.
+
+</Doubt>
+
+</Doubts>
 
 #### 5.24.4 Type parameter vs wildcard
 
@@ -170,9 +191,25 @@ This allows values from the same typed list to be moved safely within it.
 
 The operation still requires a mutable list with at least two elements.
 
-Oracle's generics guidance describes producer/consumer wildcard use and capture helper methods. \[Guidelines for Wildcard Use (The Java™ Tutorials \> Learning the Java Language \> Generics (Updated)); Wildcard Capture and Helper Methods (The Java™ Tutorials \> Learning the Java Language \> Generics (Updated))\]
+See [Oracle's wildcard guidelines](https://docs.oracle.com/javase/tutorial/java/generics/wildcardGuidelines.html) and [capture helpers](https://docs.oracle.com/javase/tutorial/java/generics/capture.html).
 
-PECS helps choose a wildcard from the role a collection plays. A producer supplies values to your code, so an upper-bounded wildcard preserves safe reading. A consumer receives values, so a lower-bounded wildcard preserves safe writing.
+<Remember>
+
+Follow the value through the method. Use `extends` at the read end and `super` at the write end. Use a named type when operations must agree.
+
+</Remember>
+
+<Interview title="Why does swapping two elements need a helper when a copy can use wildcards?">
+
+**Can the helper recover the runtime type?** It gives a compile-time name to the captured type.
+
+**Does it link two arbitrary wildcard lists?** Each may have a different unknown element type.
+
+**Best interview answer**
+
+In a copy I relate two lists with one method parameter T. The source produces values I can treat as T and the destination consumes them. A swap inside a single list has a different requirement. I need to put back values of that list's own element type. A generic helper captures the unknown type once so both reads and writes agree without an unchecked cast.
+
+</Interview>
 
 <ReasoningCheck>
 

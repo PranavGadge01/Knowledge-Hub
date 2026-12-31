@@ -1,30 +1,17 @@
-Wildcards provide flexibility while maintaining applicable compile-time type constraints.
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
+import { GradeExperiment } from '../../../../../components/interactive/java-core/GradeExperiment'
 
-A wildcard uses the `?` symbol to represent an unknown type argument.
+The results desk reads any numeric list. The data-entry desk must add an Integer. The same underlying list can give each desk a different set of permitted operations.
 
-There are three major categories.
+**Interview definition.** A wildcard stands for an unknown type argument. An upper bound supplies a safe read type and a lower bound permits certain writes. This flexibility preserves <Term title="invariance" href="#section-5-22" lesson="5.22 · Why writes matter">A `List<Integer>` cannot substitute for a writable `List<Number>`. A wildcard limits what a broader view can do.</Term>.
 
-Unbounded
+<GradeExperiment topic={23} />
 
-Upper bounded
-
-Lower bounded
-
-List\<?\>
-
-List\<? extends Number\>
-
-List\<? super Integer\>
-
-Unknown element type.
-
-Unknown subtype of Number,
-
-Unknown supertype of
-
-including Number.
-
-Integer, including Integer.
+| View | What is known |
+| --- | --- |
+| `List<?>` | Some element type |
+| `List<? extends Number>` | Number or one of its subtypes |
+| `List<? super Integer>` | Integer or one of its supertypes |
 
 #### 5.23.1 Unbounded wildcard — `<?>`
 
@@ -184,7 +171,23 @@ Not strictly.
 
 The wildcard prevents certain type-unsafe insertions, but operations such as removing elements or clearing a mutable list may still be allowed.
 
-The precise term is that the reference is suitable for producing values of the upper- bound type, not that the list is immutable.
+A producer view limits which values can be supplied. The list itself can still be mutable.
+
+<Doubts>
+
+<Doubt title="Why can't I add an Integer to extends Number?">
+
+The reference might refer to a list of Double. A read is safe as Number, yet the compiler has no evidence that an Integer is a suitable element.
+
+</Doubt>
+
+<Doubt title="Can I clear such a list?">
+
+The type permits `clear()` because it supplies no new element. An unmodifiable list can still reject the operation at runtime. The same distinction applies to writing null where permitted by the type.
+
+</Doubt>
+
+</Doubts>
 
 #### 5.23.3 Lower-bounded wildcard — `<? super T>`
 
@@ -282,18 +285,44 @@ The compiler cannot assume that every existing element is an Integer.
 
 <JavaCoreLab id="wildcards" />
 
+<Doubts>
+
+<Doubt title="Why can I only count on Object from super Integer?">
+
+Imagine a List of Object already containing a name. It accepts a score, but the earlier name does not become an Integer. The compiler must account for all entries.
+
+</Doubt>
+
+</Doubts>
+
 ### Complete wildcard comparison
 
-| Operation | `List\<? \>` | `List\<? extends Number\>` | `List\<? super Integer\>` | `List\<Number \>` |
+| Operation | `List<?>` | `List<? extends Number>` | `List<? super Integer>` | `List<Number>` |
 | --- | --- | --- | --- | --- |
 | Read as Object | Yes | Yes | Yes | Yes |
 | Read as Number | No | Yes | No | Yes |
 | Read as Integer | No | No | No | No |
 | Add Integer | No | No | Yes | Yes |
 | Add Double | No | No | No | Yes |
-| Add null, type- wise | Yes | Yes | Yes | Yes |
+| Add null, by type | Yes | Yes | Yes | Yes |
 
-A wildcard describes a family of possible type arguments. An upper bound offers a safe type for reading values. A lower bound offers a safe type for writing compatible values.
+<Remember>
+
+Read `extends Number` as Number. Write an Integer through `super Integer`. Neither view promises a modifiable list.
+
+</Remember>
+
+<Interview title="Is List of unknown the same as List of Object?">
+
+**Can either accept a list of String?** Only the wildcard view can refer to that same list.
+
+**Could I rearrange its entries?** Capture the unknown type in a helper and move existing values if the list supports it.
+
+**Best interview answer**
+
+A List of Object promises that writing any Object is type-safe. A List of unknown has a particular element type but I cannot name it at this point. It could be a list of student names, so adding a score would be unsafe. I read as Object, add a bound when I need a stronger guarantee, or capture the type for an internal rearrangement.
+
+</Interview>
 
 <ReasoningCheck>
 

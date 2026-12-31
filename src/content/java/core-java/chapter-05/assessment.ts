@@ -6,17 +6,17 @@ export const interview: InterviewQuestion[] = [
   {
     "id": "is-string-a-primitive-data-type",
     "question": "Is String a primitive data type?",
-    "answer": "String is a reference type declared by java.lang.String."
+    "answer": "String is a reference type declared by java.lang.String. A literal gives you a reference. A String variable can also hold null."
   },
   {
     "id": "why-is-string-immutable",
     "question": "Why is String immutable?",
-    "answer": "The class exposes no mutators and protects its representation. Immutability permits safe sharing and stable equality and hashing."
+    "answer": "The class exposes no mutators and protects its representation. Immutability permits safe sharing and stable equality and hashing. A method returning an uppercase name leaves any saved alias reading the original name."
   },
   {
     "id": "what-is-the-difference-between-string-immutability-and-a-final-reference",
     "question": "What is the difference between String immutability and a final reference?",
-    "answer": "The String value cannot change. A final reference also cannot be reassigned, irrespective of whether the object itself is mutable."
+    "answer": "The String value cannot change. A final reference also cannot be reassigned, irrespective of whether the object itself is mutable. A final StringBuilder still accepts append. An ordinary String variable can point to a new value."
   },
   {
     "id": "where-is-the-string-pool-located",
@@ -26,12 +26,12 @@ export const interview: InterviewQuestion[] = [
   {
     "id": "what-is-the-difference-between-and-equals-for-strings",
     "question": "What is the difference between == and equals() for Strings?",
-    "answer": "== compares reference identity. equals() checks whether both String values contain the same UTF-16 sequence."
+    "answer": "== compares reference identity. equals() checks whether both String values contain the same UTF-16 sequence. Two separately constructed names can pass equals even when their references differ."
   },
   {
     "id": "what-does-intern-do",
     "question": "What does intern() do?",
-    "answer": "It returns the canonical reference for an equal String, adding this String to the pool if no equal canonical String is present."
+    "answer": "It returns the canonical reference for an equal String, adding this String to the pool if no equal canonical String is present. Retain the return value. The call cannot reassign your local variable."
   },
   {
     "id": "how-many-objects-does-new-string-java-create",
@@ -41,7 +41,7 @@ export const interview: InterviewQuestion[] = [
   {
     "id": "why-does-ja-va-share-identity-with-the-literal-java",
     "question": "Why does \"Ja\" + \"va\" share identity with the literal \"Java\"?",
-    "answer": "The expression is a compile-time String constant. Its result is interned like a literal."
+    "answer": "The expression is a compile-time String constant. Its result is interned like a literal. Replace the first part with a value read from input and the concatenation runs at runtime."
   },
   {
     "id": "does-every-string-method-create-a-new-string-object",
@@ -56,12 +56,12 @@ export const interview: InterviewQuestion[] = [
   {
     "id": "what-is-the-default-capacity-of-stringbuilder",
     "question": "What is the default capacity of StringBuilder?",
-    "answer": "16 UTF-16 code units for the no-argument constructor."
+    "answer": "16 UTF-16 code units for the no-argument constructor. The initial length is zero, so charAt(0) still fails."
   },
   {
     "id": "what-happens-when-stringbuilder-exceeds-capacity",
     "question": "What happens when StringBuilder exceeds capacity?",
-    "answer": "It grows to accommodate the required length, typically using at least twice the previous capacity plus two if growth is needed, subject to implementation and size limits."
+    "answer": "It grows to accommodate the required length, typically using at least twice the previous capacity plus two if growth is needed, subject to implementation and size limits. With ordinary OpenJDK growth, going from 16 to 17 used units typically produces capacity 34."
   },
   {
     "id": "why-is-stringbuilder-preferred-for-repeated-concatenation",
@@ -71,7 +71,7 @@ export const interview: InterviewQuestion[] = [
   {
     "id": "what-is-the-difference-between-length-and-codepointcount",
     "question": "What is the difference between length() and codePointCount()?",
-    "answer": "length() counts UTF-16 units. codePointCount() counts Unicode code points across the selected UTF-16 index range."
+    "answer": "length() counts UTF-16 units. codePointCount() counts Unicode code points across the selected UTF-16 index range. For A followed by a supplementary emoji, the counts are three and two. A combining accent can still make a visible character span multiple points."
   },
   {
     "id": "can-a-single-emoji-require-two-java-char-values",
@@ -91,7 +91,7 @@ export const interview: InterviewQuestion[] = [
   {
     "id": "why-are-wrapper-classes-required",
     "question": "Why are wrapper classes required?",
-    "answer": "They let primitives participate in reference-only APIs such as generics and can represent absence with null. They also offer utility methods."
+    "answer": "They let primitives participate in reference-only APIs such as generics and can represent absence with null. They also offer utility methods. An unentered grade can stay null at the boundary. Decide what that means before doing arithmetic."
   },
   {
     "id": "why-is-java-commonly-described-as-not-purely-object-oriented",
@@ -101,22 +101,22 @@ export const interview: InterviewQuestion[] = [
   {
     "id": "which-wrapper-classes-do-not-extend-number",
     "question": "Which wrapper classes do not extend Number?",
-    "answer": "Character and Boolean."
+    "answer": "Character and Boolean. Numeric promotion can turn a primitive char into an int in an expression. Its wrapper still represents a UTF-16 unit."
   },
   {
     "id": "are-wrapper-objects-immutable",
     "question": "Are wrapper objects immutable?",
-    "answer": "Yes. Wrapper instances do not expose operations that mutate their represented primitive value."
+    "answer": "Yes. Wrapper instances do not expose operations that mutate their represented primitive value. Incrementing an Integer variable replaces its reference after arithmetic. An alias keeps the previous value."
   },
   {
     "id": "what-is-the-difference-between-parseint-and-valueof",
     "question": "What is the difference between parseInt() and valueOf()?",
-    "answer": "Integer.parseInt returns primitive int. Integer.valueOf returns an Integer reference, possibly a cached instance."
+    "answer": "Integer.parseInt returns primitive int. Integer.valueOf returns an Integer reference, possibly a cached instance. For a list, remove(parseInt(...)) selects an index and remove(Integer.valueOf(...)) can remove an equal value."
   },
   {
     "id": "what-is-autoboxing",
     "question": "What is autoboxing?",
-    "answer": "It is a conversion from a primitive value to its corresponding wrapper reference."
+    "answer": "It is a conversion from a primitive value to its corresponding wrapper reference. Adding 85 to a List of Integer requires boxing. The compiler can use Integer.valueOf and reuse an instance."
   },
   {
     "id": "what-is-unboxing",
@@ -126,17 +126,17 @@ export const interview: InterviewQuestion[] = [
   {
     "id": "what-is-the-guaranteed-integer-valueof-cache-range",
     "question": "What is the guaranteed Integer.valueOf() cache range?",
-    "answer": "-128 through 127 inclusive. An implementation can cache values beyond that range."
+    "answer": "-128 through 127 inclusive. An implementation can cache values beyond that range. For a portable check compare values, including when testing two copies of 128."
   },
   {
     "id": "what-happens-when-a-null-integer-is-assigned-to-int",
     "question": "What happens when a null Integer is assigned to int?",
-    "answer": "The unboxing conversion throws NullPointerException."
+    "answer": "The unboxing conversion throws NullPointerException. Look for implicit conversions in arithmetic, a Boolean condition or a numeric conditional expression."
   },
   {
     "id": "does-boolean-parseboolean-1-return-true",
     "question": "Does Boolean.parseBoolean(\"1\") return true?",
-    "answer": "No. It returns true only for a case-insensitive comparison with the text true."
+    "answer": "No. It returns true only for a case-insensitive comparison with the text true. A typo such as ture also yields false. Validate both accepted spellings if invalid input must be rejected."
   },
   {
     "id": "what-are-generics",
@@ -146,7 +146,7 @@ export const interview: InterviewQuestion[] = [
   {
     "id": "can-a-generic-type-argument-be-int",
     "question": "Can a generic type argument be int?",
-    "answer": "No in Java 17. Use Integer as a reference-type argument."
+    "answer": "No in Java 17. Use Integer as a reference-type argument. An int array is itself a reference type, so a list of int arrays is allowed."
   },
   {
     "id": "what-is-a-raw-type",
@@ -156,7 +156,7 @@ export const interview: InterviewQuestion[] = [
   {
     "id": "what-is-the-diamond-operator",
     "question": "What is the diamond operator?",
-    "answer": "<> allows the compiler to infer applicable type arguments when creating a generic instance."
+    "answer": "<> allows the compiler to infer applicable type arguments when creating a generic instance. For example, the assignment target List<String> constrains the element type of new ArrayList<>()."
   },
   {
     "id": "what-is-a-bounded-type-parameter",
@@ -171,7 +171,7 @@ export const interview: InterviewQuestion[] = [
   {
     "id": "what-are-the-three-wildcard-categories",
     "question": "What are the three wildcard categories?",
-    "answer": "Unbounded ?, upper-bounded ? extends T, and lower-bounded ? super T."
+    "answer": "Unbounded ?, upper-bounded ? extends T, and lower-bounded ? super T. For a marks list use the first to count entries, the second to read numbers and the third to add scores of type T."
   },
   {
     "id": "what-is-pecs",
@@ -186,7 +186,7 @@ export const interview: InterviewQuestion[] = [
   {
     "id": "what-can-you-safely-read-from-list-super-integer",
     "question": "What can you safely read from List<? super Integer>?",
-    "answer": "Object is the safe static read type without more information."
+    "answer": "Object is the safe static read type without more information. A List<Object> might already contain a student name before receiving an Integer."
   },
   {
     "id": "what-is-wildcard-capture",
@@ -201,7 +201,7 @@ export const interview: InterviewQuestion[] = [
   {
     "id": "what-is-a-bridge-method",
     "question": "What is a bridge method?",
-    "answer": "A synthetic method generated to preserve applicable overriding after erasure changes a specialization’s signature."
+    "answer": "A synthetic method generated to preserve applicable overriding after erasure changes a specialization’s signature. Look for ACC_BRIDGE in javap -v. An incompatible raw argument can fail the forwarding cast before the specialized method runs."
   },
   {
     "id": "can-a-generic-class-directly-instantiate-t",
@@ -216,12 +216,12 @@ export const interview: InterviewQuestion[] = [
   {
     "id": "what-is-heap-pollution",
     "question": "What is heap pollution?",
-    "answer": "It is a violated parameterized type contract, often caused by raw types, unchecked casts or unsafe generic varargs."
+    "answer": "It is a violated parameterized type contract, often caused by raw types, unchecked casts or unsafe generic varargs. The failure may surface later. Inspect unchecked writes as well as the line that threw."
   },
   {
     "id": "how-does-spring-data-use-generics",
     "question": "How does Spring Data use generics?",
-    "answer": "For example, JpaRepository<Student, Long> supplies the entity and identifier types so repository operations can be checked consistently."
+    "answer": "For example, JpaRepository<Student, Long> supplies the entity and identifier types so repository operations can be checked consistently. A Long identifier constrains calls to findById. It cannot prove that a database row exists."
   }
 ]
 

@@ -1,6 +1,11 @@
-### What is parsing?
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
+import { GradeExperiment } from '../../../../../components/interactive/java-core/GradeExperiment'
 
-Parsing interprets text as a value of a particular type.
+A student typed `45`. The same digits describe forty-five in decimal and sixty-nine in hexadecimal. Parsing applies a rule to turn those characters into a value.
+
+**Interview definition.** `Integer.parseInt` interprets signed digits in a specified radix and returns an `int`. Invalid input and values outside the int range throw `NumberFormatException`. `Integer.valueOf(String)` returns a <Term title="wrapper reference" href="#section-5-12" lesson="5.12 · Choosing a representation">A reference to an Integer representing the parsed number. A collection such as `List<Integer>` can hold it.</Term>.
+
+<GradeExperiment topic={14} />
 
 When reading form input, CSV data, environment variables or command-line arguments, values often arrive as Strings.
 
@@ -10,7 +15,7 @@ String input = "123";
 
 To perform numerical arithmetic, convert the text into an appropriate numeric type.
 
-#### 5.14.1 Your original Integer.parseInt() example
+#### 5.14.1 Reading a decimal integer
 
 ~~~java
 int number = Integer.parseInt("123");
@@ -136,6 +141,22 @@ The radix must be within the supported range from 2 to 36.
 
 <JavaCoreLab id="parse-int" />
 
+<Doubts>
+
+<Doubt title="Do leading zeroes make parseInt use octal?">
+
+`Integer.parseInt("045")` is decimal 45. The spelling of an octal integer literal in Java source follows another rule. Specify the radix for incoming text.
+
+</Doubt>
+
+<Doubt title="Why reject 85.0 or a space before 85?">
+
+An integer parser expects integer syntax. Only strip whitespace when the input contract allows it. Decide separately whether decimals are legal. Parsing successfully still leaves the 0 to 100 range check.
+
+</Doubt>
+
+</Doubts>
+
 Try:
 
 `1010` with radix 2.
@@ -148,9 +169,7 @@ Try:
 
 #### 5.14.4 Numeric limits and overflow
 
-Your notes mention Integer.MAX\_VALUE.
-
-Let's understand its significance.
+The largest int is `Integer.MAX_VALUE`. Compare the failure when parsing a larger decimal value with the result of adding one to an int already at the limit.
 
 ~~~java
 System.out.println(Integer.MIN_VALUE);
@@ -258,7 +277,7 @@ false
 
 Boolean.parseBoolean() returns true only when the input equals `"true"` ignoring case. Other inputs, including null, return false.
 
-Unlike numeric parsing, it does not report an invalid-format exception for `"yes"` .
+Unlike numeric parsing, it does not report an invalid-format exception for `"yes"`.
 
 If an application requires strict true/false validation, check both accepted literals explicitly.
 
@@ -289,7 +308,23 @@ For monetary calculations, consider BigDecimal constructed from suitable decimal
 
 Also note that `Double.MIN_VALUE` represents the smallest positive nonzero double, not the most negative double.
 
-Parsing reads a text representation according to rules and creates a typed value. A cast performs a type conversion on a value already represented in the program.
+<Remember>
+
+Select the format, parse, then enforce the domain. Good digits can overflow an int, and a valid int can still be an invalid mark.
+
+</Remember>
+
+<Interview title="How do you keep invalid scores out of a report?">
+
+**Why not return zero on failure?** Zero is a legitimate mark.
+
+**What if the field is a decimal?** Check that floating-point values are finite before applying range checks.
+
+**Best interview answer**
+
+I decide whether the field accepts surrounding spaces, signs and decimal digits. I parse with the intended radix and catch NumberFormatException at the input boundary. Then I enforce the grading range. I record a rejection separately from a genuine zero. For decimal scores I also account for special floating-point values, or use a decimal type if the policy requires exact decimal arithmetic.
+
+</Interview>
 
 <ReasoningCheck>
 

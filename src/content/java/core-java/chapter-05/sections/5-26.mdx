@@ -1,6 +1,11 @@
-Java's generic type system has several limitations that follow from its design and implementation.
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
+import { GradeExperiment } from '../../../../../components/interactive/java-core/GradeExperiment'
 
-Understanding these restrictions is more useful than memorizing isolated compilation errors.
+A list promises Integer values, yet a raw alias stores the text `"85"`. Printing the value looks fine. Assigning it to an Integer exposes the broken promise.
+
+**Interview definition.** Heap pollution occurs when a variable of a parameterized type refers to an object that violates that type contract. Several restrictions follow from <Term title="erasure" href="#section-5-25" lesson="5.25 · Erased calls and casts">Ordinary list objects do not carry their element argument as a runtime store check. A typed read can still contain a compiler-inserted cast.</Term> and the runtime checks arrays or casts can actually perform.
+
+<GradeExperiment topic={26} />
 
 #### 5.26.1 Cannot use primitive type arguments
 
@@ -18,7 +23,7 @@ Box<Integer> box;
 Box<Double> price;
 ~~~
 
-This directly connects to the wrapper-class example in your original notes.
+Use a wrapper for a numeric element. An array of primitives is itself a reference type, so `List<int[]>` is legal.
 
 Arrays of primitive values are themselves reference types, so this is valid:
 
@@ -93,9 +98,23 @@ Java
 
 We will study method references and functional interfaces more thoroughly in Chapter 8.
 
-#### 5.26.3 Cannot use a class type parameter directly in static
+<Doubts>
 
-fields
+<Doubt title="Why does a supplier solve new T()?">
+
+A bound says what a value can do. It gives no guarantee of an accessible no-argument constructor. A supplier lets the caller choose construction, including arguments or a factory.
+
+</Doubt>
+
+<Doubt title="Why can a static method declare its own T?">
+
+The class has one shared static field for all its uses. A method can bind a fresh type on each invocation. Those lifetimes are different.
+
+</Doubt>
+
+</Doubts>
+
+#### 5.26.3 Cannot use a class type parameter directly in static fields
 
 ~~~java
 class Box<T> {
@@ -329,9 +348,21 @@ The compiler reports problems related to raw types and unchecked operations. Run
 
 <SourceFigure src="/assets/java/memory-and-types/page-278-figure-1.webp" description={"A List<String> reference and a raw List alias the same list. A raw insertion of Integer 100 breaks the generic contract and a later String cast fails."} width={951} height={503} />
 
-ClassCastException
+<Doubts>
 
-When the compiler-inserted String cast executes
+<Doubt title="Was the list corrupted at the cast?">
+
+The earlier unchecked write put the wrong object into the list. A read into Object requires no Integer check. The typed read exposes the damage. Start your investigation at the first unchecked warning.
+
+</Doubt>
+
+<Doubt title="Why is an array of List of unknown allowed?">
+
+A runtime check can test the List part and the wildcard promises no specific element type. It cannot enforce a distinct List of String component for every write.
+
+</Doubt>
+
+</Doubts>
 
 #### 5.26.10 Generic varargs and @SafeVarargs
 
@@ -365,6 +396,8 @@ This is a programmer assertion about the method's behavior, not a mechanism that
 
 Avoid inserting incompatible values into such arrays, exposing them in unsafe ways or suppressing unchecked warnings without understanding them.
 
+In Java 17, `@SafeVarargs` is available on constructors and on static, final or private varargs methods. Audit writes and aliases before making that promise.
+
 ### Generic restrictions cheat sheet
 
 | Operation | Supported? |
@@ -383,9 +416,25 @@ Avoid inserting incompatible values into such arrays, exposing them in unsafe wa
 | Generic subclasses of Throwable | No |
 | Overloads with colliding erased signatures | No |
 
-These restrictions and the underlying type-erasure rules are described in the Java Language Specification and generics documentation. \[Chapter 4. Types, Values, and Variables; Restrictions on Generics (The Java™ Tutorials \> Learning the Java Language \> Generics (Updated))\]
+Review [JLS Chapter 4](https://docs.oracle.com/javase/specs/jls/se17/html/jls-4.html) and [Oracle's restrictions on generics](https://docs.oracle.com/javase/tutorial/java/generics/restrictions.html).
 
-Heap pollution occurs when a reference with a parameterized type reaches state that violates its claimed generic element type. Raw types, unchecked casts and some generic varargs uses can create that inconsistency.
+<Remember>
+
+Locate the first unchecked write. It may be far from the first failing read. Replace missing construction information with a factory.
+
+</Remember>
+
+<Interview title="How would you investigate a ClassCastException in code with no explicit cast?">
+
+**What should I compile with?** Try `javac -Xlint:unchecked -Xlint:rawtypes` and follow aliases.
+
+**Will an annotation repair bad elements?** A suppression only affects diagnostics.
+
+**Best interview answer**
+
+I start at the failing typed read and check the cast the compiler inserted. Then I follow the object back to writes, especially through raw references, unchecked conversions and generic varargs. A wrong value may have been stored long before the exception. I repair the boundary by validating and copying incoming elements and giving the rest of the code a checked type contract.
+
+</Interview>
 
 <ReasoningCheck>
 

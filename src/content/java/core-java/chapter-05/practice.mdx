@@ -1,6 +1,43 @@
+## Interview practice · The disappearing mark
+
+An import kept `85` and `0`. A teacher asked to remove the zero. Predict the output, identify the faulty assumption and design the repair.
+
+~~~java
+List<Integer> marks = new ArrayList<>(List.of(85, 0));
+marks.remove(Integer.parseInt("0"));
+System.out.println(marks);
+~~~
+
+<details className="technical-details">
+<summary>Beginner · Which mark is still in the list?</summary>
+
+`[0]` remains. The parser returns primitive int. The index overload deletes entry zero, which held 85. Try the same code with `"85"` and the index is outside this two-element list.
+
+</details>
+
+<details className="technical-details">
+<summary>Intermediate · Remove the first matching mark and detect a miss</summary>
+
+~~~java
+boolean found = marks.remove(Integer.valueOf("0"));
+~~~
+
+The wrapper selects removal by value. With the original input, `found` is true and `[85]` remains. A second removal returns false. Replacing the input with blank text would fail during parsing, before removal.
+
+</details>
+
+<details className="technical-details">
+<summary>Advanced · Two students have the same mark. What must change?</summary>
+
+**Model answer.** I would keep the student identifier with the validated mark and select the record by ID. Removing the first equal score can delete another student's result. I would check a duplicate mark, a missing ID, a genuine zero and removal of the last record. The report should state that no scores remain instead of dividing by zero.
+
+**Follow-up.** To export a snapshot without exposing internal state, keep immutable records and return `List.copyOf(records)`. The snapshot is shallow, so mutable elements would still need protection.
+
+</details>
+
 ## Interactive experiments
 
-The source export preserved assessment prompts but hid the expanded answers. The answer explanations were reconstructed for this edition.
+Change one input at a time. Explain which reference, value or type constraint changes before advancing the trace.
 
 <JavaCoreLab id="immutability" />
 

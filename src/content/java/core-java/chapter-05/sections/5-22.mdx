@@ -1,6 +1,11 @@
-This is where generics become more interesting.
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
+import { GradeExperiment } from '../../../../../components/interactive/java-core/GradeExperiment'
 
-In Chapter 3, we learned:
+Can a teacher treat a list of whole marks as a list of all numbers? If so, a second reference could slip in a fractional score. The first reader would still be expecting an Integer.
+
+**Interview definition.** Ordinary parameterized types are invariant in their arguments. Reference arrays allow covariant assignments and check stores against their runtime component type. A <Term title="wildcard" href="#section-5-23" lesson="5.23 · Read and write permissions">A question mark for an unknown type argument. `List<? extends Number>` accepts lists whose elements can be read as Number.</Term> can expose a safe, more flexible list view.
+
+<GradeExperiment topic={22} />
 
 ~~~java
 Integer number = 10;
@@ -18,13 +23,11 @@ List<Integer> integers = new ArrayList<>();
 List<Number> numbers = integers;
 ~~~
 
-Does this work?
-
-No.
+The second assignment fails at compile time.
 
 #### 5.22.1 Generic types are invariant
 
-Although Integer extends Number, `List<Integer>` is not a subtype of `List<Number>` .
+Although Integer extends Number, `List<Integer>` is not a subtype of `List<Number>`.
 
 <SourceFigure src="/assets/java/memory-and-types/page-249-figure-1.webp" description={"Integer is a subtype of Number. List<Integer> is not a subtype of List<Number>."} width={951} height={479} />
 
@@ -65,6 +68,22 @@ Java rejects the alias assignment.
 
 This is the central reason for understanding generic invariance.
 
+<Doubts>
+
+<Doubt title="Would the assignment be safe if I promise to read only?">
+
+Java checks what the declared variable would permit every caller to do. State the limited access in the parameter type, `List<? extends Number>`.
+
+</Doubt>
+
+<Doubt title="Can I copy integers into a new list of Number?">
+
+Yes. `new ArrayList<Number>(integers)` makes a different list. Adding a Double to that new container leaves the original list's membership unchanged.
+
+</Doubt>
+
+</Doubts>
+
 #### 5.22.3 Arrays behave differently
 
 Java arrays are covariant.
@@ -97,6 +116,8 @@ The actual array retains its runtime component type, Integer.
 | Component type checked at runtime | Extensive type-argument checking at compile time |
 | Can throw ArrayStoreException | Unsafe assignments are generally rejected earlier |
 | `Integer[]` is a subtype of `Number[]` | `List<Integer>` is not a subtype of `List<Number>` |
+
+The array in the experiment accepts the assignment and prints `ready`. Add `marks[0] = 85.5` and the store fails with `ArrayStoreException` because the array was created as `Integer[]`.
 
 #### 5.22.4 What generic inheritance is allowed?
 
@@ -137,7 +158,23 @@ class IntegerChild extends Parent<Integer> {
 
 The issue is not that generics prohibit inheritance. The issue is that a relationship between type arguments does not automatically produce the corresponding subtype relationship between parameterized types.
 
-Generic invariance keeps mutable containers safe. A `List<Integer>` supports adding Integer values. If it were freely assignable to `List<Number>`, code could add a Double using the broader contract, which would violate the original list's promise.
+<Remember>
+
+An Integer is a Number. A writable list of Integer cannot offer all the writes a list of Number promises. Arrays delay the incompatible store check.
+
+</Remember>
+
+<Interview title="Why does Java accept the array assignment and reject the list assignment?">
+
+**Which operation is dangerous?** Writing a different kind of Number through the broader alias.
+
+**Could I still accept either list for a total?** Read through an upper-bounded wildcard.
+
+**Best interview answer**
+
+Reference arrays are covariant and retain their component type at runtime. An Integer array viewed as a Number array can still reject a Double at the store. A List of Integer cannot be assigned to a List of Number because that view would allow the same unsafe write. For a total I accept a list extending Number so each read is safe and that write is unavailable.
+
+</Interview>
 
 <ReasoningCheck>
 

@@ -1,6 +1,11 @@
-StringBuffer is another mutable sequence of characters.
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
+import { GradeExperiment } from '../../../../../components/interactive/java-core/GradeExperiment'
 
-Its main distinguishing feature is that its applicable operations are synchronized to support safe concurrent use.
+Two threads each append a student name and a score. Even if each append succeeds safely, a score can land beside the wrong name. Decide which actions must stay together.
+
+**Interview definition.** `StringBuffer` is a mutable character sequence that synchronizes operations on a single buffer. A compound update can require one enclosing monitor lock, unlike a thread-confined <Term title="StringBuilder" href="#section-5-8" lesson="5.8 · Local text construction">A mutable buffer with no built-in synchronization. A separate builder owned by each request avoids shared edits.</Term>.
+
+<GradeExperiment topic={9} />
 
 ~~~java
 StringBuffer buffer =
@@ -22,12 +27,12 @@ Java Programming
 | Feature | String | StringBuilder | StringBuffer |
 | --- | --- | --- | --- |
 | Mutable content | No | Yes | Yes |
-| Synchroniza tion | Not needed for immutable contents | Not provided | Applicable operations synchronized |
+| Synchronization | Not needed for immutable contents | Not provided | Applicable operations synchronized |
 | Typical use | Ordinary text values | Local text construction | Shared mutable buffer |
 | Repeated append | May repeatedly copy accumulated text | Efficient mutable accumulation | Mutable accumulation with synchronization |
 | Content equals() | Yes | No | No |
 
-StringBuilder is usually the preferred choice for building text within a single thread or method. StringBuffer provides synchronization for its operations, but several operations together may still require additional coordination. \[StringBuilder (Java SE 17 & JDK 17); StringBuffer (Java SE 17 & JDK 17)\]
+StringBuilder is usually the preferred choice for building text within a single thread or method. StringBuffer provides synchronization for its operations, but several operations together may still require additional coordination. See [StringBuilder](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/StringBuilder.html) and [StringBuffer](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/StringBuffer.html).
 
 For example:
 
@@ -40,11 +45,59 @@ if (buffer.length() > 0) {
 
 Another thread might modify the buffer between the check and deletion.
 
-Thread safety of individual methods does not automatically make this entire check- then-act sequence atomic.
+Thread safety of individual methods does not automatically make this entire check-then-act sequence atomic.
+
+| Moment | Thread A | Thread B | Shared text |
+| --- | --- | --- | --- |
+| 1 | Append Amit | | Amit |
+| 2 | | Append Lee | AmitLee |
+| 3 | Append 85 | | AmitLee85 |
+
+The experiment checks lock ownership between calls on one thread. The table shows a possible interleaving with two threads. To protect the check and deletion, use one critical section.
+
+~~~java
+synchronized (buffer) {
+    if (buffer.length() > 0) {
+        buffer.deleteCharAt(0);
+    }
+}
+~~~
+
+<Doubts>
+
+<Doubt title="Why lock the buffer itself?">
+
+Threads need to coordinate on the same monitor. A lock on a separate object will not exclude callers using only the buffer's synchronized methods.
+
+</Doubt>
+
+<Doubt title="Does a second lock inside append deadlock me?">
+
+Java monitors are reentrant. The same thread can enter a synchronized method while holding that receiver's monitor. Other threads wait for release.
+
+</Doubt>
+
+</Doubts>
 
 We will study these synchronization issues in Chapter 9.
 
-StringBuffer offers synchronized operations to coordinate access to a shared buffer. The lock protects individual operations according to its contract. A series of calls may still need additional coordination to protect a business-level invariant.
+<Remember>
+
+Protect the whole operation that must stay together. For a report, building a row locally and appending it once can simplify the locking.
+
+</Remember>
+
+<Interview title="Would switching every builder to StringBuffer fix concurrent reporting?">
+
+**What can interleave?** Any calls between separately locked methods.
+
+**Does one append enforce arrival order?** It keeps one row together. Ordering by student number needs a separate rule.
+
+**Best interview answer**
+
+First I identify the unit of work. If a name and score belong together, locking each call individually allows another writer between them. I can build the row locally and append the completed String in one operation. For a check followed by a change I lock the same buffer across both calls. If only one thread owns the data a local builder is simpler.
+
+</Interview>
 
 <ReasoningCheck>
 

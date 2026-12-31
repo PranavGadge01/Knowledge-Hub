@@ -1,3 +1,12 @@
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
+import { GradeExperiment } from '../../../../../components/interactive/java-core/GradeExperiment'
+
+A pasted message contains a valid student ID somewhere in the middle. A search tool should find it. An ID field should reject the extra text.
+
+**Interview definition.** `Pattern` compiles a regular expression. A `Matcher` tracks a search in one input region. `matches()` tests the whole region, `find()` searches for a matching subsequence, and <Term title="formatting" href="#section-5-1" lesson="5.1 · Text and numeric values">Turning values into display text, such as padding 7 to 007. The result is a String.</Term> renders values into a report.
+
+<GradeExperiment topic={11} />
+
 #### 5.11.1 What is a regular expression?
 
 A regular expression, commonly called regex, describes a text pattern.
@@ -40,7 +49,7 @@ true
 | `+` | One or more repetitions |
 | `*` | Zero or more repetitions |
 | `?` | Zero or one occurrence, or another special meaning depending on position |
-| `\{3\}` | Exactly three repetitions |
+| `{3}` | Exactly three repetitions |
 | `^` | Beginning anchor |
 | `$` | Ending anchor |
 
@@ -100,6 +109,22 @@ Output:
 101
 ~~~
 
+<Doubts>
+
+<Doubt title="Why do I type two backslashes?">
+
+The Java source `"\\d"` becomes the two characters `\d` in the pattern. The regex engine interprets that as a digit class. For ASCII student numbers, `[0-9]` states the rule explicitly.
+
+</Doubt>
+
+<Doubt title="Can I share a compiled pattern across requests?">
+
+Share the immutable Pattern. Create a Matcher per input. A successful `find()` changes the position for the next search, and the matcher is mutable.
+
+</Doubt>
+
+</Doubts>
+
 #### 5.11.3 replace() vs replaceAll()
 
 ~~~java
@@ -135,6 +160,8 @@ Use `Pattern.quote()` when converting arbitrary literal text into a regex patter
 `Matcher.quoteReplacement()` when necessary for literal replacement text.
 
 <JavaCoreLab id="validation" />
+
+If the replacement comes from a name, a dollar sign can be interpreted as a group reference. Use `Matcher.quoteReplacement(name)` with a regex replacement, or `replace` for literal editing.
 
 #### 5.11.4 String formatting
 
@@ -206,11 +233,23 @@ Text blocks are useful for readable JSON examples, SQL statements, HTML snippets
 
 For production JSON generation, use a suitable serialization library such as Jackson rather than manually inserting unescaped user-controlled values into a JSON String.
 
-### PART II — WRAPPER CLASSES
+<Remember>
 
-Directly based on pages 9–12 of your original Java.BasicAdv.pdf notes.
+Use `matches` for the entire field and `find` for a search. A pattern decides shape. Validate meaning separately and format only after validation.
 
-Regular expressions describe a set of matching character sequences. Pattern compiles the expression and Matcher applies that compiled pattern to an input. A formatting method instead takes values and a format specification to produce a text representation.
+</Remember>
+
+<Interview title="How would you validate and print a three-digit mark?">
+
+**Does a digit pattern enforce the score range?** `999` has three digits too.
+
+**Will a text block escape a name for JSON?** It only expresses a String in source. Use a serializer for external values.
+
+**Best interview answer**
+
+I check the format contract first. For an exact three-digit ASCII field I match the whole input against a three-digit pattern, then parse and enforce the allowed score range. To extract scores from a log I would instead iterate with find. For output I specify the required locale and padding. I keep the formatted text separate from the numeric score used for arithmetic.
+
+</Interview>
 
 <ReasoningCheck>
 

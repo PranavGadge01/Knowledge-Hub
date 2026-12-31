@@ -1,24 +1,17 @@
-### Processing Engine
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
+import { GradeExperiment } from '../../../../../components/interactive/java-core/GradeExperiment'
 
-CHAPTER 5 MINI PROJECT ScoreApp
+One malformed row should not ruin the class report or quietly lower the average. In ScoreApp only a row that passes every check can reach the repository.
 
-Type-safe input processing and report generation
+**Interview definition.** ScoreApp parses input into validated records, stores them through a generic repository and projects marks with a typed <Term title="mapper" href="#section-5-24" lesson="5.24 · Producer and consumer roles">A function that derives a new value from each input. StudentScore::marks reads an Integer from each record.</Term> before aggregating and formatting the result.
 
-Input
+<GradeExperiment topic={28} />
 
-Validation
+### Follow a score through ScoreApp
 
-Text-based student records
+Trace `" Amit,85"` from a String to a `StudentScore` in a `Repository<StudentScore>` and finally to a line in the report. Then change `85` to `8x`. Which operation fails first, and can the rejected record change the average?
 
-Parsing and numeric ranges
-
-Storage
-
-Output
-
-Reusable generic repository
-
-StringBuilder report
+The short experiment starts with one accepted score, 90. The full program below reads five rows into an empty repository. Follow the point where the next row earns a place in each result.
 
 In Chapter 3, our Student Management project used an object-oriented model with hardcoded student records.
 
@@ -33,8 +26,6 @@ This chapter's project focuses on converting raw text into validated, strongly t
 To keep this experiment easy to compile, all types are contained in one file.
 
 We will introduce a Java record as a compact immutable data carrier. Records were standardized in Java 16 and will receive detailed coverage in Chapter 8.
-
-ScoreApp.java
 
 <Download id="score-app" />
 
@@ -210,14 +201,10 @@ public class ScoreApp {
 ~~~bash
 javac --release 17 -Xlint:all ScoreApp.java
 
-java ScoreApp
+java -cp . ScoreApp
 ~~~
 
-### Actual verified output
-
-The PDF author reports that they compiled and executed an equivalent implementation using OpenJDK 21 with Java 17-compatible compilation.
-
-Console — ScoreApp
+### Expected report
 
 ~~~text
 Rejected: Invalid,xyz
@@ -229,7 +216,7 @@ Rahul: 76
 Average: 83.67
 ~~~
 
-The compiled implementation produced no warnings with `-Xlint:all` .
+Compile with `-Xlint:all` to catch unchecked conversions.
 
 #### 5.28.2 Detailed code walkthrough
 
@@ -278,6 +265,22 @@ An invalid input such as `"xyz"` produces NumberFormatException, which is a subt
 The record's compact constructor ensures the name and marks are not null, the name is not blank and the marks are between 0 and 100.
 
 An invalid record is rejected before it is stored.
+
+<Doubts>
+
+<Doubt title="What fails first for a blank name with a nonnumeric mark?">
+
+Java evaluates the constructor arguments before calling the record constructor. Parsing the invalid mark throws first. The compact constructor never checks the name in that call.
+
+</Doubt>
+
+<Doubt title="Why does the catch handle both bad digits and 105?">
+
+`NumberFormatException` extends `IllegalArgumentException`. The record also throws IllegalArgumentException for an out-of-range score. The outer loop reports the rejected row in either case.
+
+</Doubt>
+
+</Doubts>
 
 ### Step 5 — Store objects in a generic repository
 
@@ -329,9 +332,29 @@ The average() method accepts a list of any appropriate Number subtype using an u
 
 The StringBuilder accumulates the report efficiently, while String.format() controls the displayed decimal precision.
 
+#### 5.28.3 Test the report boundary
+
 <JavaCoreLab id="score-app" />
 
 Try changing Neha's marks to 105, removing the name from a row, or inserting a name in Marathi. Observe which stage accepts or rejects each record.
+
+For the default accepted rows, `(85 + 90 + 76) / 3.0` rounds to 83.67 for display. Reject Neha's 105 and the remaining two scores average 80.50. A legitimate zero stays in the count.
+
+<Doubts>
+
+<Doubt title="What happens if every row fails?">
+
+The Java method `average` throws `IllegalArgumentException("No scores")`. For a friendly report, handle an empty repository before calling it. The browser exercise shows the empty state directly.
+
+</Doubt>
+
+<Doubt title="Is the simulator a complete Java parser?">
+
+It models ordinary decimal scores and skips blank lines. Use the downloaded Java program for exact behavior with Unicode digits, blank records and exceptions.
+
+</Doubt>
+
+</Doubts>
 
 #### 5.28.4 Concepts applied
 
@@ -353,11 +376,27 @@ Try changing Neha's marks to 105, removing the name from a row, or inserting a n
 
 ### Project limitations
 
-This is a single-threaded educational application using simple comma-separated lines, not a complete CSV parser. It has no database, interactive console input or duplicate- student enforcement. The Java version expects at least one valid record when generating a report; otherwise, average() throws an exception. The interactive simulation explicitly handles that case instead.
+This is a single-threaded educational application using simple comma-separated lines, not a complete CSV parser. It has no database, interactive console input or duplicate-student enforcement. The Java version expects at least one valid record when generating a report; otherwise, average() throws an exception. The interactive simulation explicitly handles that case instead.
 
 These are deliberate simplifications to focus on the concepts of Chapter 5.
 
-Follow one score from its input String through parsing into a numeric value and into a generic collection or transformation. Identify where a wrapper object may be used, where a primitive value is needed, and where a new String result is produced.
+<Remember>
+
+Split with empty fields intact. Parse, validate, then insert. Calculate using the accepted count and round only for display.
+
+</Remember>
+
+<Interview title="How would you prove that rejection leaves the report correct?">
+
+**What should a test assert besides the mean?** Check accepted names, scores, rejected rows and the count.
+
+**What if later writes occur?** `List.copyOf` takes a shallow, unmodifiable snapshot in this repository.
+
+**Best interview answer**
+
+I test both sides of each boundary. I include zero and 100, a blank field, bad digits and a score above 100. The accepted records should be identical to a run containing only the valid rows. I verify their count and mean before formatting. I also test an entirely rejected file because the current average method rejects empty input and the caller needs an explicit policy.
+
+</Interview>
 
 <ReasoningCheck>
 

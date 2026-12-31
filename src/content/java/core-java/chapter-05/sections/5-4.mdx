@@ -1,4 +1,11 @@
-### What problem does the String pool solve?
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
+import { GradeExperiment } from '../../../../../components/interactive/java-core/GradeExperiment'
+
+A name imported from a file can spell `Java` exactly like a literal yet fail an identity check. The pool gives equal text a shared representative when you ask for one.
+
+**Interview definition.** Interning maps equal Strings to one canonical reference. Java interns literals and String-valued <Term title="constant expressions" href="#section-5-7" lesson="5.7 · Concatenation">Expressions the language lets the compiler evaluate as constants, such as two joined literals. A method call is excluded.</Term>. Runtime input can request the same mapping with `intern()`.
+
+<GradeExperiment topic={4} />
 
 Imagine an application repeatedly using the same text:
 
@@ -66,19 +73,29 @@ Otherwise, establishing the literal's canonical object may also be involved.
 
 Do not memorize the unconditional answer "exactly two objects." Literal resolution timing and additional internal allocations complicate an exact allocation count.
 
+<Doubts>
+
+<Doubt title="Did new put the copy in the pool?">
+
+The constructor creates a distinct instance. In `new String("Java")` the literal already names an interned value. Calling `intern()` on the new instance returns the canonical reference.
+
+</Doubt>
+
+<Doubt title="Can I ignore the returned reference?">
+
+`name.intern()` leaves `name` pointing where it did. Use its return value if you need the canonical reference. Use `equals` to compare ordinary input.
+
+</Doubt>
+
+</Doubts>
+
 #### 5.4.3 Where is the String pool located?
 
 In modern HotSpot, the interned String objects are heap objects.
 
 The internal table used to manage interning is an implementation detail.
 
-The String pool should not be confused with:
-
-Metaspace.
-
-The runtime constant pool of a class.
-
-The class-file constant pool. These are distinct concepts, as explained in Chapter 4.
+The class file holds symbolic constants. At run time, each class has a constant pool where a literal can resolve to a String reference. Different classes can resolve to the same interned heap object. HotSpot's Metaspace stores class metadata. [Review class loading and memory](/library/java/core-java/memory-management-and-class-structure).
 
 #### 5.4.4 The intern() method
 
@@ -149,25 +166,31 @@ false
 true
 ~~~
 
-Why?
+`"Ja" + "va"` is a constant expression. The compiler can represent its result as the interned constant `"Java"`.
 
-`"Ja" + "va"` is a constant expression. The compiler can represent its result as the
+`part + "va"` is not a constant expression. The concatenation is evaluated at runtime and produces a distinct String result.
 
-interned constant `"Java"` .
-
-`part + "va"` is not a constant expression. The concatenation is evaluated at runtime
-
-and produces a distinct String result.
-
-`constant + "va"` is a constant expression because `constant` is a final String variable
-
-initialized with a constant expression.
-
-Not every final variable is a compile-time constant.
+`constant + "va"` is a constant expression because `constant` is a final String variable initialized with a constant expression. Not every final variable is a compile-time constant.
 
 <JavaCoreLab id="string-identity" />
 
-Interning provides a canonical representative for equal string content. String literals and constant string expressions use interned instances. Calling intern returns the representative for that text.
+<Remember>
+
+A literal shares canonical identity. A runtime concatenation has fresh identity. Compare text with `equals` and use `intern` only when canonical identity matters.
+
+</Remember>
+
+<Interview title="Does final always make two concatenations identical?">
+
+**What if the part comes from a scanner?** Even a final variable initialized by a method call is not a constant variable.
+
+**Can I count allocations from that?** Identity rules and actual allocations after optimization are different questions.
+
+**Best interview answer**
+
+I first check whether the expression is a compile-time constant. Two joined literals produce an interned result. A final String initialized from a literal can participate too. When the part is read from a scanner the concatenation happens at run time and produces a distinct result. Its content can still match a literal. I would compare the text with equals and avoid a fixed object count.
+
+</Interview>
 
 <ReasoningCheck>
 

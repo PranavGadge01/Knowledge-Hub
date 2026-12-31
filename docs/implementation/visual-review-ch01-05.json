@@ -3179,23 +3179,23 @@
             "String vs char vs char\\[\\]",
             "5.1.2 Is String a primitive type?"
           ],
-          "representationDecision": "Retain the char/char-array/String comparison and short code/output examples. The section is a concise type distinction; another string-pool diagram would belong to section 5.4.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "representationDecision": "Student names as values. Show text versus numeric addition by changing one Java statement.",
+          "changes": "Added an example, definition, linked prerequisite, prediction, contextual questions, recap and spoken answer about text versus numeric addition.",
           "existingVisuals": "Code/output examples and a comparison-result table; no custom visual component.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (158-160)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Separated the short worked comparison from extended examples. Source verification belongs in the chapter audit.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "Java 17 target. Join text → 012 and Add numbers → 12.",
+            "rendered": "Chromium 1440 and 360 px, dark and light themes. Reduced motion at mobile width.",
+            "behavior": "Opened inline help, expanded explanations, switched edits, stepped to both outcomes and checked the program download.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-05-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Code/output examples and a comparison-result table; no custom visual component."
+          "status": "updated-and-verified",
+          "transformation": "What lands on the class register? Join text → 012 and Add numbers → 12.",
+          "visualization": "Line and value trace in GradeExperiment with prediction and manual steps. Downloadable source included."
         },
         {
           "id": "java-core-05:5-2",
@@ -3220,23 +3220,23 @@
             "Java 9 onwards — Compact Strings",
             "Why Compact Strings?"
           ],
-          "representationDecision": "Retain compact-string representation source figure and creation examples. Keep Java 8 versus Java 9+ storage, charset decoding and logical-versus-physical storage caveats.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "representationDecision": "Copy a char array then edit it. Show array storage versus String data by changing one Java statement.",
+          "changes": "Added an example, definition, linked prerequisite, prediction, contextual questions, recap and spoken answer about array storage versus String data.",
           "existingVisuals": "Existing Download, SourceFigure components.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (160-164)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Separated the short worked comparison from extended examples. Source verification belongs in the chapter audit.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "Java 17 target. Snapshot → Amit and Share array → Smit.",
+            "rendered": "Chromium 1440 and 360 px, dark and light themes. Reduced motion at mobile width.",
+            "behavior": "Opened inline help, expanded explanations, switched edits, stepped to both outcomes and checked the program download.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-05-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing Download, SourceFigure components."
+          "status": "updated-and-verified",
+          "transformation": "Does editing the input array change a saved name? Snapshot → Amit and Share array → Smit.",
+          "visualization": "Array and String reference diagram in GradeExperiment with prediction and manual steps. Downloadable source included."
         },
         {
           "id": "java-core-05:5-3",
@@ -3255,23 +3255,23 @@
             "5.3.3 How does Java achieve String immutability?",
             "Is final the same as immutable?"
           ],
-          "representationDecision": "Retain before/after immutability figures and experiment. Keep a changed reference separate from a changed String value and from final-reference semantics.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "representationDecision": "Rebind one name and follow its alias. Show immutable value versus final reference by changing one Java statement.",
+          "changes": "Added an example, definition, linked prerequisite, prediction, contextual questions, recap and spoken answer about immutable value versus final reference.",
           "existingVisuals": "Existing SourceFigure, JavaCoreLab components plus immutability interactive lab.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (164-168)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Separated the short worked comparison from extended examples. Source verification belongs in the chapter audit.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "Java 17 target. Ignore return → Amit/Amit and Reassign → AMIT/Amit.",
+            "rendered": "Chromium 1440 and 360 px, dark and light themes. Reduced motion at mobile width.",
+            "behavior": "Opened inline help, expanded explanations, switched edits, stepped to both outcomes and checked the program download.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-05-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing SourceFigure, JavaCoreLab components plus immutability interactive lab."
+          "status": "updated-and-verified",
+          "transformation": "Which name is on the new badge and the old one? Ignore return → Amit/Amit and Reassign → AMIT/Amit.",
+          "visualization": "Reassignment and aliases in GradeExperiment with prediction and manual steps. Original JavaCoreLab retained."
         },
         {
           "id": "java-core-05:5-4",
@@ -3291,23 +3291,23 @@
             "5.4.4 The intern() method",
             "5.4.5 Compile-time vs runtime concatenation"
           ],
-          "representationDecision": "Retain String-pool identity figure and lab. Preserve literal reuse, explicit construction, intern and object-count assumptions without a universal allocation claim.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "representationDecision": "Canonicalize a runtime value. Show literals, resolution and intern by changing one Java statement.",
+          "changes": "Added an example, definition, linked prerequisite, prediction, contextual questions, recap and spoken answer about literals, resolution and intern.",
           "existingVisuals": "Existing SourceFigure, JavaCoreLab components plus string-identity interactive lab.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (168-172)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Separated the short worked comparison from extended examples. Source verification belongs in the chapter audit.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "Java 17 target. Keep typed → false and Use intern → true.",
+            "rendered": "Chromium 1440 and 360 px, dark and light themes. Reduced motion at mobile width.",
+            "behavior": "Opened inline help, expanded explanations, switched edits, stepped to both outcomes and checked the program download.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-05-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing SourceFigure, JavaCoreLab components plus string-identity interactive lab."
+          "status": "updated-and-verified",
+          "transformation": "Does the saved code share the literal’s identity? Keep typed → false and Use intern → true.",
+          "visualization": "Pool and new object targets in GradeExperiment with prediction and manual steps. Original JavaCoreLab retained."
         },
         {
           "id": "java-core-05:5-5",
@@ -3328,23 +3328,23 @@
             "5.5.6 compareTo()",
             "5.5.7 String hashCode()"
           ],
-          "representationDecision": "Retain code/output comparisons and compareTo result table. The identity-versus-content examples already make the two questions observable; null and locale/hash caveats remain prose.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "representationDecision": "Check two enrollment IDs. Show identity versus content by changing one Java statement.",
+          "changes": "Added an example, definition, linked prerequisite, prediction, contextual questions, recap and spoken answer about identity versus content.",
           "existingVisuals": "Code/output examples and a comparison-result table; no custom visual component.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (173-177)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Separated the short worked comparison from extended examples. Source verification belongs in the chapter audit.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "Java 17 target. Identity → false and Contents → true.",
+            "rendered": "Chromium 1440 and 360 px, dark and light themes. Reduced motion at mobile width.",
+            "behavior": "Opened inline help, expanded explanations, switched edits, stepped to both outcomes and checked the program download.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-05-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Code/output examples and a comparison-result table; no custom visual component."
+          "status": "updated-and-verified",
+          "transformation": "What does the admissions check compare? Identity → false and Contents → true.",
+          "visualization": "Line and value trace in GradeExperiment with prediction and manual steps. Downloadable source included."
         },
         {
           "id": "java-core-05:5-6",
@@ -3371,23 +3371,23 @@
             "5.6.7 Joining strings",
             "Complete String methods program"
           ],
-          "representationDecision": "Retain index/split source figures and substring lab with API comparison tables. Keep Unicode indexing, regex splitting and historical substring-storage details.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "representationDecision": "Preserve an empty marks column. Show trailing delimiter limit by changing one Java statement.",
+          "changes": "Added an example, definition, linked prerequisite, prediction, contextual questions, recap and spoken answer about trailing delimiter limit.",
           "existingVisuals": "Existing SourceFigure, JavaCoreLab, Download components plus substring interactive lab.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (177-185)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Separated the short worked comparison from extended examples. Source verification belongs in the chapter audit.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "Java 17 target. Drop trailing → 1 and Keep trailing → 2.",
+            "rendered": "Chromium 1440 and 360 px, dark and light themes. Reduced motion at mobile width.",
+            "behavior": "Opened inline help, expanded explanations, switched edits, stepped to both outcomes and checked the program download.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-05-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing SourceFigure, JavaCoreLab, Download components plus substring interactive lab."
+          "status": "updated-and-verified",
+          "transformation": "How many fields survive a missing final mark? Drop trailing → 1 and Keep trailing → 2.",
+          "visualization": "Line and value trace in GradeExperiment with prediction and manual steps. Original JavaCoreLab retained."
         },
         {
           "id": "java-core-05:5-7",
@@ -3405,23 +3405,23 @@
             "5.7.2 How does the compiler implement concatenation?",
             "5.7.3 The problem with repeated concatenation"
           ],
-          "representationDecision": "Retain concatenation strategy figure and experiment. The code demonstrates left-to-right numeric/text behavior and repeated-copy cost while version-specific compiler details stay explicit.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "representationDecision": "Trace a left-to-right total. Show concatenation order and loop cost by changing one Java statement.",
+          "changes": "Added an example, definition, linked prerequisite, prediction, contextual questions, recap and spoken answer about concatenation order and loop cost.",
           "existingVisuals": "Existing Download, SourceFigure, JavaCoreLab components plus concatenation interactive lab.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (185-188)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Separated the short worked comparison from extended examples. Source verification belongs in the chapter audit.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "Java 17 target. Join first → Total 4025 and Sum first → Total 65.",
+            "rendered": "Chromium 1440 and 360 px, dark and light themes. Reduced motion at mobile width.",
+            "behavior": "Opened inline help, expanded explanations, switched edits, stepped to both outcomes and checked the program download.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-05-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing Download, SourceFigure, JavaCoreLab components plus concatenation interactive lab."
+          "status": "updated-and-verified",
+          "transformation": "What does the grade summary print? Join first → Total 4025 and Sum first → Total 65.",
+          "visualization": "Line and value trace in GradeExperiment with prediction and manual steps. Original JavaCoreLab retained."
         },
         {
           "id": "java-core-05:5-8",
@@ -3440,23 +3440,23 @@
             "Complete runnable example",
             "5.8.4 StringBuilder equality trap"
           ],
-          "representationDecision": "Retain length/capacity figure, builder experiment and method table. Keep mutation, growth, toString and identity-equality behavior with executable examples.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "representationDecision": "Snapshot a shared report buffer. Show alias versus independent String by changing one Java statement.",
+          "changes": "Added an example, definition, linked prerequisite, prediction, contextual questions, recap and spoken answer about alias versus independent String.",
           "existingVisuals": "Existing SourceFigure, JavaCoreLab, Download components plus builder interactive lab.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (188-193)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Separated the short worked comparison from extended examples. Source verification belongs in the chapter audit.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "Java 17 target. Save builder → AB and Save text → A.",
+            "rendered": "Chromium 1440 and 360 px, dark and light themes. Reduced motion at mobile width.",
+            "behavior": "Opened inline help, expanded explanations, switched edits, stepped to both outcomes and checked the program download.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-05-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing SourceFigure, JavaCoreLab, Download components plus builder interactive lab."
+          "status": "updated-and-verified",
+          "transformation": "What does the saved report contain after the next append? Save builder → AB and Save text → A.",
+          "visualization": "Builder or snapshot references in GradeExperiment with prediction and manual steps. Original JavaCoreLab retained."
         },
         {
           "id": "java-core-05:5-9",
@@ -3471,23 +3471,23 @@
           "originalConcepts": [
             "String vs StringBuilder vs StringBuffer"
           ],
-          "representationDecision": "Retain String/StringBuilder/StringBuffer matrix and check-then-act code. This short section is clearest as a comparison with an explicit compound-operation caveat.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "representationDecision": "Serialize a compound action. Show method locks versus an atomic report by changing one Java statement.",
+          "changes": "Added an example, definition, linked prerequisite, prediction, contextual questions, recap and spoken answer about method locks versus an atomic report.",
           "existingVisuals": "Code/output examples and a comparison-result table; no custom visual component.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (193-194)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Separated the short worked comparison from extended examples. Source verification belongs in the chapter audit.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "Java 17 target. Separate calls → false and One lock → true.",
+            "rendered": "Chromium 1440 and 360 px, dark and light themes. Reduced motion at mobile width.",
+            "behavior": "Opened inline help, expanded explanations, switched edits, stepped to both outcomes and checked the program download.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-05-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Code/output examples and a comparison-result table; no custom visual component."
+          "status": "updated-and-verified",
+          "transformation": "Between two appends, do we own the log’s monitor? Separate calls → false and One lock → true.",
+          "visualization": "Line and value trace in GradeExperiment with prediction and manual steps. Downloadable source included."
         },
         {
           "id": "java-core-05:5-10",
@@ -3508,23 +3508,23 @@
             "5.10.5 Iterating over Unicode text correctly",
             "5.10.6 Unicode normalization"
           ],
-          "representationDecision": "Retain surrogate/code-point/UTF-8 figure and Unicode experiment. Preserve code units versus code points versus displayed characters and exact encoding examples.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "representationDecision": "Locate a supplementary character. Show units, points, bytes and graphemes by changing one Java statement.",
+          "changes": "Added an example, definition, linked prerequisite, prediction, contextual questions, recap and spoken answer about units, points, bytes and graphemes.",
           "existingVisuals": "Existing SourceFigure, JavaCoreLab, Download components plus unicode interactive lab.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (194-200)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Separated the short worked comparison from extended examples. Source verification belongs in the chapter audit.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "Java 17 target. Code units → 3 and Code points → 2.",
+            "rendered": "Chromium 1440 and 360 px, dark and light themes. Reduced motion at mobile width.",
+            "behavior": "Opened inline help, expanded explanations, switched edits, stepped to both outcomes and checked the program download.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-05-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing SourceFigure, JavaCoreLab, Download components plus unicode interactive lab."
+          "status": "updated-and-verified",
+          "transformation": "How many positions are in this student badge? Code units → 3 and Code points → 2.",
+          "visualization": "Code unit and code point cells in GradeExperiment with prediction and manual steps. Original JavaCoreLab retained."
         },
         {
           "id": "java-core-05:5-11",
@@ -3545,23 +3545,23 @@
             "5.11.5 Text blocks",
             "PART II — WRAPPER CLASSES"
           ],
-          "representationDecision": "Retain regex syntax/method tables and validation experiment. Small runnable examples distinguish full-match/search, literal/regex replacement and formatting.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "representationDecision": "Validate or search an ID. Show Matcher state and escapes by changing one Java statement.",
+          "changes": "Added an example, definition, linked prerequisite, prediction, contextual questions, recap and spoken answer about Matcher state and escapes.",
           "existingVisuals": "Existing Download, JavaCoreLab components plus validation interactive lab.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (200-205)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Separated the short worked comparison from extended examples. Source verification belongs in the chapter audit.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "Java 17 target. Whole input → false and Search → true.",
+            "rendered": "Chromium 1440 and 360 px, dark and light themes. Reduced motion at mobile width.",
+            "behavior": "Opened inline help, expanded explanations, switched edits, stepped to both outcomes and checked the program download.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-05-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing Download, JavaCoreLab components plus validation interactive lab."
+          "status": "updated-and-verified",
+          "transformation": "Does this line count as a complete student ID? Whole input → false and Search → true.",
+          "visualization": "Matcher region highlighting in GradeExperiment with prediction and manual steps. Original JavaCoreLab retained."
         },
         {
           "id": "java-core-05:5-12",
@@ -3584,23 +3584,23 @@
             "Reason 4 — Utility methods",
             "5.12.4 Primitive vs wrapper comparison"
           ],
-          "representationDecision": "Retain primitive/wrapper memory figure and comparison matrix. Preserve the original pure-OOP and int/Integer doubts without claiming every box allocates a new object.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "representationDecision": "Model an absent grade. Show field defaults versus locals by changing one Java statement.",
+          "changes": "Added an example, definition, linked prerequisite, prediction, contextual questions, recap and spoken answer about field defaults versus locals.",
           "existingVisuals": "Existing SourceFigure component.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (205-209)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Separated the short worked comparison from extended examples. Source verification belongs in the chapter audit.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "Java 17 target. Primitive field → 0 and Wrapper field → null.",
+            "rendered": "Chromium 1440 and 360 px, dark and light themes. Reduced motion at mobile width.",
+            "behavior": "Opened inline help, expanded explanations, switched edits, stepped to both outcomes and checked the program download.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-05-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing SourceFigure component."
+          "status": "updated-and-verified",
+          "transformation": "A new record has no grade yet. What does its field contain? Primitive field → 0 and Wrapper field → null.",
+          "visualization": "Line and value trace in GradeExperiment with prediction and manual steps. Downloadable source included."
         },
         {
           "id": "java-core-05:5-13",
@@ -3618,23 +3618,23 @@
             "5.13.3 Wrapper classes are immutable",
             "5.13.4 Useful wrapper APIs"
           ],
-          "representationDecision": "Retain wrapper hierarchy and eight-type/API tables. The complete program is the exact reference; no extra wrapper card grid is necessary.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "representationDecision": "Inspect wrapper kinds. Show Boolean and Character outside Number by changing one Java statement.",
+          "changes": "Added an example, definition, linked prerequisite, prediction, contextual questions, recap and spoken answer about Boolean and Character outside Number.",
           "existingVisuals": "Existing SourceFigure, Download components.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (209-213)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Separated the short worked comparison from extended examples. Source verification belongs in the chapter audit.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "Java 17 target. Score → true and Grade letter → false.",
+            "rendered": "Chromium 1440 and 360 px, dark and light themes. Reduced motion at mobile width.",
+            "behavior": "Opened inline help, expanded explanations, switched edits, stepped to both outcomes and checked the program download.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-05-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing SourceFigure, Download components."
+          "status": "updated-and-verified",
+          "transformation": "Will a numeric summary accept the value as a Number? Score → true and Grade letter → false.",
+          "visualization": "Line and value trace in GradeExperiment with prediction and manual steps. Downloadable source included."
         },
         {
           "id": "java-core-05:5-14",
@@ -3657,23 +3657,23 @@
             "5.14.6 Boolean parsing trap",
             "5.14.7 Floating-point special values"
           ],
-          "representationDecision": "Retain parsing flow/source figure and parse-int lab. Keep return-type differences, radix/range validation and parse-versus-cast behavior with code.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "representationDecision": "Read a formatted score. Show decimal and hexadecimal parsing by changing one Java statement.",
+          "changes": "Added an example, definition, linked prerequisite, prediction, contextual questions, recap and spoken answer about decimal and hexadecimal parsing.",
           "existingVisuals": "Existing SourceFigure, Download, JavaCoreLab components plus parse-int interactive lab.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (213-220)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Separated the short worked comparison from extended examples. Source verification belongs in the chapter audit.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "Java 17 target. Decimal → 45 and Hexadecimal → 69.",
+            "rendered": "Chromium 1440 and 360 px, dark and light themes. Reduced motion at mobile width.",
+            "behavior": "Opened inline help, expanded explanations, switched edits, stepped to both outcomes and checked the program download.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-05-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing SourceFigure, Download, JavaCoreLab components plus parse-int interactive lab."
+          "status": "updated-and-verified",
+          "transformation": "Which score does the parser produce? Decimal → 45 and Hexadecimal → 69.",
+          "visualization": "Line and value trace in GradeExperiment with prediction and manual steps. Original JavaCoreLab retained."
         },
         {
           "id": "java-core-05:5-15",
@@ -3694,23 +3694,23 @@
             "5.15.5 Boxing and arithmetic",
             "5.15.6 Widening and boxing rules"
           ],
-          "representationDecision": "Retain boxing/unboxing source figure and bytecode inspection. Exact valueOf/intValue calls explain compiler-generated behavior more clearly than another interactive control.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "representationDecision": "Remove a grade. Show overload selection before boxing by changing one Java statement.",
+          "changes": "Added an example, definition, linked prerequisite, prediction, contextual questions, recap and spoken answer about overload selection before boxing.",
           "existingVisuals": "Existing SourceFigure, Download components.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (220-224)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Separated the short worked comparison from extended examples. Source verification belongs in the chapter audit.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "Java 17 target. Index → [1, 1] and Value → [85, 1].",
+            "rendered": "Chromium 1440 and 360 px, dark and light themes. Reduced motion at mobile width.",
+            "behavior": "Opened inline help, expanded explanations, switched edits, stepped to both outcomes and checked the program download.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-05-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing SourceFigure, Download components."
+          "status": "updated-and-verified",
+          "transformation": "Which entry does remove select? Index → [1, 1] and Value → [85, 1].",
+          "visualization": "Index or value removal in GradeExperiment with prediction and manual steps. Downloadable source included."
         },
         {
           "id": "java-core-05:5-16",
@@ -3727,23 +3727,23 @@
             "5.16.3 Which other wrappers can reuse objects?",
             "5.16.4 Comparing wrappers and primitives"
           ],
-          "representationDecision": "Retain integer-cache figure, identity experiment and wrapper reuse table. Preserve guaranteed range versus implementation choices and value-versus-reference comparison.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "representationDecision": "Compare a cached pair. Show guaranteed boxing and numeric comparison by changing one Java statement.",
+          "changes": "Added an example, definition, linked prerequisite, prediction, contextual questions, recap and spoken answer about guaranteed boxing and numeric comparison.",
           "existingVisuals": "Existing SourceFigure, JavaCoreLab components plus integer-cache interactive lab.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (224-228)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Separated the short worked comparison from extended examples. Source verification belongs in the chapter audit.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "Java 17 target. Box constant → true and Box different value → false.",
+            "rendered": "Chromium 1440 and 360 px, dark and light themes. Reduced motion at mobile width.",
+            "behavior": "Opened inline help, expanded explanations, switched edits, stepped to both outcomes and checked the program download.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-05-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing SourceFigure, JavaCoreLab components plus integer-cache interactive lab."
+          "status": "updated-and-verified",
+          "transformation": "What does == compare in this exact expression? Box constant → true and Box different value → false.",
+          "visualization": "Cache reference targets in GradeExperiment with prediction and manual steps. Original JavaCoreLab retained."
         },
         {
           "id": "java-core-05:5-17",
@@ -3764,23 +3764,23 @@
             "Corrections to your original wrapper notes",
             "PART III — GENERICS IN JAVA"
           ],
-          "representationDecision": "Retain null-unboxing figure and nullable-value experiment. Keep Boolean, conditional-expression and repeated-boxing traps with safe alternatives.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "representationDecision": "Select a nullable result. Show conditional typing and unboxing by changing one Java statement.",
+          "changes": "Added an example, definition, linked prerequisite, prediction, contextual questions, recap and spoken answer about conditional typing and unboxing.",
           "existingVisuals": "Existing SourceFigure, JavaCoreLab components plus nullable interactive lab.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (228-232)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Separated the short worked comparison from extended examples. Source verification belongs in the chapter audit.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "Java 17 target. Primitive fallback → NullPointerException and Boxed fallback → null.",
+            "rendered": "Chromium 1440 and 360 px, dark and light themes. Reduced motion at mobile width.",
+            "behavior": "Opened inline help, expanded explanations, switched edits, stepped to both outcomes and checked the program download.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-05-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing SourceFigure, JavaCoreLab components plus nullable interactive lab."
+          "status": "updated-and-verified",
+          "transformation": "Does assigning the conditional to Integer protect a missing mark? Primitive fallback → NullPointerException and Boxed fallback → null.",
+          "visualization": "Line and value trace in GradeExperiment with prediction and manual steps. Original JavaCoreLab retained."
         },
         {
           "id": "java-core-05:5-18",
@@ -3798,23 +3798,23 @@
             "Technical definition",
             "5.18.3 Generic terminology"
           ],
-          "representationDecision": "Retain raw-versus-generic contract source figure and terminology table. The before/after code demonstrates moving a cast failure to compile-time rejection.",
-          "changes": "Replaced the fragmented figure transcript with a two-row comparison of Object-based Box and Box<String>, preserving accepted values, compile-time rejection, caller casts and runtime cast risk.",
+          "representationDecision": "Move a mixed record error. Show compiler rejection versus delayed cast by changing one Java statement.",
+          "changes": "Added an example, definition, linked prerequisite, prediction, contextual questions, recap and spoken answer about compiler rejection versus delayed cast.",
           "existingVisuals": "Existing SourceFigure component.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (232-235)."
           ],
-          "redundancyRemoved": "Consolidated the fragmented figure transcript into the comparison table.",
+          "redundancyRemoved": "Separated the short worked comparison from extended examples. Source verification belongs in the chapter audit.",
           "verification": {
-            "content": "Focused content review of the generic safety comparison; all Chapter 1–5 section MDX parses with remark-gfm. Render and behavior checks remain pending.",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "Java 17 target. Untyped list → ClassCastException and Typed list → Compilation error.",
+            "rendered": "Chromium 1440 and 360 px, dark and light themes. Reduced motion at mobile width.",
+            "behavior": "Opened inline help, expanded explanations, switched edits, stepped to both outcomes and checked the program download.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-05-tutor.md"
           },
-          "status": "reviewed-revised",
-          "transformation": "Replaced the fragmented figure transcript with a two-row comparison of Object-based Box and Box<String>, preserving accepted values, compile-time rejection, caller casts and runtime cast risk.",
-          "visualization": "SourceFigure plus a semantic table comparing Object-based Box with Box<String>."
+          "status": "updated-and-verified",
+          "transformation": "When will a text score be refused? Untyped list → ClassCastException and Typed list → Compilation error.",
+          "visualization": "Line and value trace in GradeExperiment with prediction and manual steps. Downloadable source included."
         },
         {
           "id": "java-core-05:5-19",
@@ -3832,23 +3832,23 @@
             "Common naming conventions",
             "5.19.3 Generic interfaces"
           ],
-          "representationDecision": "Retain generic-box experiment, type-parameter naming matrix and interface flow. Complete source remains the reference for class/interface and multiple-parameter syntax.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "representationDecision": "Bind two repository roles. Show generic class versus interface by changing one Java statement.",
+          "changes": "Added an example, definition, linked prerequisite, prediction, contextual questions, recap and spoken answer about generic class versus interface.",
           "existingVisuals": "Existing Download, JavaCoreLab, Flow components plus generic-box interactive lab.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (235-240)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Separated the short worked comparison from extended examples. Source verification belongs in the chapter audit.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "Java 17 target. Number → 85 and Text → Compilation error.",
+            "rendered": "Chromium 1440 and 360 px, dark and light themes. Reduced motion at mobile width.",
+            "behavior": "Opened inline help, expanded explanations, switched edits, stepped to both outcomes and checked the program download.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-05-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing Download, JavaCoreLab, Flow components plus generic-box interactive lab."
+          "status": "updated-and-verified",
+          "transformation": "What can a typed store accept? Number → 85 and Text → Compilation error.",
+          "visualization": "Store and Box aliases in GradeExperiment with prediction and manual steps. Original JavaCoreLab retained."
         },
         {
           "id": "java-core-05:5-20",
@@ -3868,23 +3868,23 @@
             "5.20.4 Generic class vs generic method",
             "5.20.5 Generic constructors"
           ],
-          "representationDecision": "Retain generic-method syntax flow and class-versus-method comparison. Keep declaration scope, inference, explicit witnesses and diamond examples in code.",
-          "changes": "Corrected the syntax flow to match the displayed print method: <T> declares a method type parameter, void is its return type, and T value declares its parameter. Preserved the identity method example that returns T later in the section.",
+          "representationDecision": "Return the exact element type. Show inference and target constraints by changing one Java statement.",
+          "changes": "Added an example, definition, linked prerequisite, prediction, contextual questions, recap and spoken answer about inference and target constraints.",
           "existingVisuals": "Existing Flow, Download components.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (240-244)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Separated the short worked comparison from extended examples. Source verification belongs in the chapter audit.",
           "verification": {
-            "content": "Focused content review of Flow against the immediately following print declaration; all Chapter 1–5 section MDX parses with remark-gfm. Render and behavior checks remain pending.",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "Java 17 target. Infer type → 85 and Force Number → Compilation error.",
+            "rendered": "Chromium 1440 and 360 px, dark and light themes. Reduced motion at mobile width.",
+            "behavior": "Opened inline help, expanded explanations, switched edits, stepped to both outcomes and checked the program download.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-05-tutor.md"
           },
-          "status": "reviewed-revised",
-          "transformation": "Corrected the syntax flow to match the displayed print method: <T> declares a method type parameter, void is its return type, and T value declares its parameter. Preserved the identity method example that returns T later in the section.",
-          "visualization": "Flow matching the void print method, Download and complete generic-method code/output examples."
+          "status": "updated-and-verified",
+          "transformation": "Which return type can the caller rely on? Infer type → 85 and Force Number → Compilation error.",
+          "visualization": "Line and value trace in GradeExperiment with prediction and manual steps. Downloadable source included."
         },
         {
           "id": "java-core-05:5-21",
@@ -3903,23 +3903,23 @@
             "5.21.3 Multiple bounds",
             "5.21.4 Generic maximum method"
           ],
-          "representationDecision": "Retain allowed/rejected bound figure and complete bounded/maximum examples. Multiple-bound ordering and available operations require precise source rules.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "representationDecision": "Require a numeric operation. Show capability from an upper bound by changing one Java statement.",
+          "changes": "Added an example, definition, linked prerequisite, prediction, contextual questions, recap and spoken answer about capability from an upper bound.",
           "existingVisuals": "Existing SourceFigure, Download components.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (244-248)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Separated the short worked comparison from extended examples. Source verification belongs in the chapter audit.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "Java 17 target. No bound → Compilation error and Numeric bound → 85.0.",
+            "rendered": "Chromium 1440 and 360 px, dark and light themes. Reduced motion at mobile width.",
+            "behavior": "Opened inline help, expanded explanations, switched edits, stepped to both outcomes and checked the program download.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-05-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing SourceFigure, Download components."
+          "status": "updated-and-verified",
+          "transformation": "Can this implementation call doubleValue on every T? No bound → Compilation error and Numeric bound → 85.0.",
+          "visualization": "Line and value trace in GradeExperiment with prediction and manual steps. Downloadable source included."
         },
         {
           "id": "java-core-05:5-22",
@@ -3937,23 +3937,23 @@
             "5.22.3 Arrays behave differently",
             "5.22.4 What generic inheritance is allowed?"
           ],
-          "representationDecision": "Retain subtype/invariance and hypothetical unsafe-alias figures. Preserve array covariance/runtime checks as a separate comparison from generic invariance.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "representationDecision": "Stop the wrong write. Show mutable invariance versus array runtime checks by changing one Java statement.",
+          "changes": "Added an example, definition, linked prerequisite, prediction, contextual questions, recap and spoken answer about mutable invariance versus array runtime checks.",
           "existingVisuals": "Existing SourceFigure component.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (248-251)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Separated the short worked comparison from extended examples. Source verification belongs in the chapter audit.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "Java 17 target. Array → ready and Generic list → Compilation error.",
+            "rendered": "Chromium 1440 and 360 px, dark and light themes. Reduced motion at mobile width.",
+            "behavior": "Opened inline help, expanded explanations, switched edits, stepped to both outcomes and checked the program download.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-05-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing SourceFigure component."
+          "status": "updated-and-verified",
+          "transformation": "At which boundary does the unsafe widening fail? Array → ready and Generic list → Compilation error.",
+          "visualization": "Line and value trace in GradeExperiment with prediction and manual steps. Downloadable source included."
         },
         {
           "id": "java-core-05:5-23",
@@ -3974,23 +3974,23 @@
             "Reading from a lower-bounded wildcard",
             "Complete wildcard comparison"
           ],
-          "representationDecision": "Retain wildcard read/write table and experiment. Keep unknown-type mutation limits and extends/super readable types distinct from a broad read-only claim.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "representationDecision": "Compare two views. Show extends versus super by changing one Java statement.",
+          "changes": "Added an example, definition, linked prerequisite, prediction, contextual questions, recap and spoken answer about extends versus super.",
           "existingVisuals": "Existing Download, JavaCoreLab components plus wildcards interactive lab.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (252-258)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Separated the short worked comparison from extended examples. Source verification belongs in the chapter audit.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "Java 17 target. Upper bound → Compilation error and Lower bound → [85].",
+            "rendered": "Chromium 1440 and 360 px, dark and light themes. Reduced motion at mobile width.",
+            "behavior": "Opened inline help, expanded explanations, switched edits, stepped to both outcomes and checked the program download.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-05-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing Download, JavaCoreLab components plus wildcards interactive lab."
+          "status": "updated-and-verified",
+          "transformation": "Can a teaching assistant append an integer through this view? Upper bound → Compilation error and Lower bound → [85].",
+          "visualization": "Line and value trace in GradeExperiment with prediction and manual steps. Original JavaCoreLab retained."
         },
         {
           "id": "java-core-05:5-24",
@@ -4009,23 +4009,23 @@
             "5.24.4 Type parameter vs wildcard",
             "5.24.5 Wildcard capture"
           ],
-          "representationDecision": "Retain PECS source figure, copy experiment and capture-helper code. Exact type relationships explain producer, consumer and shared type-parameter requirements.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "representationDecision": "Transfer a grade. Show producer and consumer constraints by changing one Java statement.",
+          "changes": "Added an example, definition, linked prerequisite, prediction, contextual questions, recap and spoken answer about producer and consumer constraints.",
           "existingVisuals": "Existing SourceFigure, Download, JavaCoreLab components plus pecs interactive lab.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (258-263)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Separated the short worked comparison from extended examples. Source verification belongs in the chapter audit.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "Java 17 target. Number sink → [85] and Double sink → Compilation error.",
+            "rendered": "Chromium 1440 and 360 px, dark and light themes. Reduced motion at mobile width.",
+            "behavior": "Opened inline help, expanded explanations, switched edits, stepped to both outcomes and checked the program download.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-05-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing SourceFigure, Download, JavaCoreLab components plus pecs interactive lab."
+          "status": "updated-and-verified",
+          "transformation": "Can the compiler find a type that connects both lists? Number sink → [85] and Double sink → Compilation error.",
+          "visualization": "Constrained transfer in GradeExperiment with prediction and manual steps. Original JavaCoreLab retained."
         },
         {
           "id": "java-core-05:5-25",
@@ -4045,23 +4045,23 @@
             "5.25.5 Bridge methods",
             "Actual bytecode inspection"
           ],
-          "representationDecision": "Retain erasure lab, shared-runtime-class and bridge-call figures. Keep inserted casts, signature metadata and compiler-generated bridge behavior separate.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "representationDecision": "Dispatch through erasure. Show generated bridge and checked cast by changing one Java statement.",
+          "changes": "Added an example, definition, linked prerequisite, prediction, contextual questions, recap and spoken answer about generated bridge and checked cast.",
           "existingVisuals": "Existing JavaCoreLab, Download, SourceFigure components plus erasure interactive lab.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (263-270)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Separated the short worked comparison from extended examples. Source verification belongs in the chapter audit.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "Java 17 target. String argument → 4 and Integer argument → ClassCastException.",
+            "rendered": "Chromium 1440 and 360 px, dark and light themes. Reduced motion at mobile width.",
+            "behavior": "Opened inline help, expanded explanations, switched edits, stepped to both outcomes and checked the program download.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-05-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing JavaCoreLab, Download, SourceFigure components plus erasure interactive lab."
+          "status": "updated-and-verified",
+          "transformation": "What happens when a raw interface calls the generated bridge? String argument → 4 and Integer argument → ClassCastException.",
+          "visualization": "Line and value trace in GradeExperiment with prediction and manual steps. Original JavaCoreLab retained."
         },
         {
           "id": "java-core-05:5-26",
@@ -4088,23 +4088,23 @@
             "5.26.10 Generic varargs and @SafeVarargs",
             "Generic restrictions cheat sheet"
           ],
-          "representationDecision": "Retain restriction cheat sheet and heap-pollution reference figure. The complete factory/pollution examples preserve why constraints exist, including the Java 16+ instanceof refinement.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "representationDecision": "Store through a raw alias. Show pollution before observed failure by changing one Java statement.",
+          "changes": "Added an example, definition, linked prerequisite, prediction, contextual questions, recap and spoken answer about pollution before observed failure.",
           "existingVisuals": "Existing Download, SourceFigure components.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (271-279)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Separated the short worked comparison from extended examples. Source verification belongs in the chapter audit.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "Java 17 target. Read Object → 85 and Read Integer → ClassCastException.",
+            "rendered": "Chromium 1440 and 360 px, dark and light themes. Reduced motion at mobile width.",
+            "behavior": "Opened inline help, expanded explanations, switched edits, stepped to both outcomes and checked the program download.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-05-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing Download, SourceFigure components."
+          "status": "updated-and-verified",
+          "transformation": "Can a bad write succeed before a read fails? Read Object → 85 and Read Integer → ClassCastException.",
+          "visualization": "Typed and raw references in GradeExperiment with prediction and manual steps. Downloadable source included."
         },
         {
           "id": "java-core-05:5-27",
@@ -4122,23 +4122,23 @@
             "5.27.3 Wrapper classes in database entities",
             "5.27.4 Framework connection summary"
           ],
-          "representationDecision": "Retain repository type-argument source figure and framework comparison. Keep these as conceptual framework connections rather than executable framework claims.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "representationDecision": "Check a typed identifier. Show framework contract versus runtime validation by changing one Java statement.",
+          "changes": "Added an example, definition, linked prerequisite, prediction, contextual questions, recap and spoken answer about framework contract versus runtime validation.",
           "existingVisuals": "Existing SourceFigure component.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (280-283)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Separated the short worked comparison from extended examples. Source verification belongs in the chapter audit.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "Java 17 target. Long ID → Amit and Int ID → Compilation error.",
+            "rendered": "Chromium 1440 and 360 px, dark and light themes. Reduced motion at mobile width.",
+            "behavior": "Opened inline help, expanded explanations, switched edits, stepped to both outcomes and checked the program download.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-05-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing SourceFigure component."
+          "status": "updated-and-verified",
+          "transformation": "Will the repository accept this identifier? Long ID → Amit and Int ID → Compilation error.",
+          "visualization": "Line and value trace in GradeExperiment with prediction and manual steps. Downloadable source included."
         },
         {
           "id": "java-core-05:5-28",
@@ -4167,23 +4167,23 @@
             "5.28.4 Concepts applied",
             "Project limitations"
           ],
-          "representationDecision": "Retain score-processing pipeline figure/lab and full project. It connects text processing, parsing, typed records, generic storage and report construction.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "representationDecision": "Follow accepted and rejected input. Show parse, range check and report by changing one Java statement.",
+          "changes": "Added an example, definition, linked prerequisite, prediction, contextual questions, recap and spoken answer about parse, range check and report.",
           "existingVisuals": "Existing SourceFigure, Download, JavaCoreLab components plus score-app interactive lab.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (283-293)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Separated the short worked comparison from extended examples. Source verification belongs in the chapter audit.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "Java 17 target. Valid mark → [90, 85] and Mistyped mark → [90].",
+            "rendered": "Chromium 1440 and 360 px, dark and light themes. Reduced motion at mobile width.",
+            "behavior": "Opened inline help, expanded explanations, switched edits, stepped to both outcomes and checked the program download.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-05-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing SourceFigure, Download, JavaCoreLab components plus score-app interactive lab."
+          "status": "updated-and-verified",
+          "transformation": "Can a malformed score enter the running total? Valid mark → [90, 85] and Mistyped mark → [90].",
+          "visualization": "Line and value trace in GradeExperiment with prediction and manual steps. Original JavaCoreLab retained."
         },
         {
           "id": "java-core-05:5-29",
@@ -4201,23 +4201,23 @@
             "Verification reported by the PDF author",
             "Official reference material"
           ],
-          "representationDecision": "Retain revision component, original-notes integration and reference/verification matrices. Assessments remain on their existing stable mode surfaces.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "representationDecision": "Audit the final transcript. Show combine normalization, boxed scores and capture by changing one Java statement.",
+          "changes": "Added an example, definition, linked prerequisite, prediction, contextual questions, recap and spoken answer about combine normalization, boxed scores and capture.",
           "existingVisuals": "Existing Revision component.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (293-316)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Separated the short worked comparison from extended examples. Source verification belongs in the chapter audit.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "Java 17 target. Raw token → NumberFormatException and Strip first → [85].",
+            "rendered": "Chromium 1440 and 360 px, dark and light themes. Reduced motion at mobile width.",
+            "behavior": "Opened inline help, expanded explanations, switched edits, stepped to both outcomes and checked the program download.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-05-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing Revision component."
+          "status": "updated-and-verified",
+          "transformation": "Which submission will the report include? Raw token → NumberFormatException and Strip first → [85].",
+          "visualization": "Line and value trace in GradeExperiment with prediction and manual steps. Downloadable source included."
         }
       ]
     }

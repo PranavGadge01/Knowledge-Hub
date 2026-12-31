@@ -1,4 +1,11 @@
-This topic is frequently overlooked in beginner Java courses, but it becomes important when developing applications that support multiple languages, emojis, international names and API data.
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
+import { GradeExperiment } from '../../../../../components/interactive/java-core/GradeExperiment'
+
+The badge `A😀` shows two symbols. A limit of two based on `length()` rejects it. First decide whether the limit concerns storage, Unicode values or what a reader sees.
+
+**Interview definition.** Unicode assigns code points. Java String indexes count UTF-16 code units, a supplementary code point uses a surrogate pair, and a visible grapheme can span multiple code points. A <Term title="charset" href="#section-5-2" lesson="5.2 · Decoding bytes">An encoding such as UTF-8 that translates between text and bytes. A file writer and reader must agree on it.</Term> adds a separate byte count.
+
+<GradeExperiment topic={10} />
 
 #### 5.10.1 What is Unicode?
 
@@ -48,7 +55,7 @@ Output:
 
 The String contains:
 
-One UTF-16 code unit for `A` .
+One UTF-16 code unit for `A`.
 
 Two UTF-16 code units for the emoji.
 
@@ -56,11 +63,27 @@ Two Unicode code points in total.
 
 A human may also perceive multiple code points as one displayed character.
 
-For instance, `e` followed by a combining acute accent can appear as `é` , even though it consists of two code points.
+For instance, `e` followed by a combining acute accent can appear as `é`, even though it consists of two code points.
 
 Such user-perceived units are called grapheme clusters.
 
 <JavaCoreLab id="unicode" />
+
+<Doubts>
+
+<Doubt title="Where can I cut the badge safely?">
+
+For two code points in `A😀B`, `s.offsetByCodePoints(0, 2)` gives index 3. Cutting at index 2 splits the pair. Use that index as the exclusive end.
+
+</Doubt>
+
+<Doubt title="Does counting code points count every visible character?">
+
+An e followed by a combining accent has two code points but forms one grapheme. For a user-facing limit, define the segmentation rules. Java 17 regex supports extended grapheme clusters with `\X`.
+
+</Doubt>
+
+</Doubts>
 
 #### 5.10.4 UTF-8 vs UTF-16
 
@@ -74,8 +97,6 @@ Such user-perceived units are called grapheme clusters.
 Java's internal Compact Strings representation should not be confused with the UTF-8 encoding used for network transmission.
 
 ### Complete Unicode program
-
-UnicodeDemo.java
 
 <Download id="unicode-demo" />
 
@@ -122,7 +143,7 @@ Compile source containing Unicode characters using an explicit source encoding:
 
 ~~~bash
 javac --release 17 -encoding UTF-8 UnicodeDemo.java
-java UnicodeDemo
+java -cp . UnicodeDemo
 ~~~
 
 Expected output:
@@ -221,7 +242,25 @@ true
 
 Normalization policies should be chosen according to the application's requirements, especially for identifiers, authentication and multilingual user data.
 
-A Unicode code point identifies a character or other code-point value. UTF-16 represents code points with one or two 16-bit code units, while UTF-8 encodes them with varying numbers of bytes. Java String indexes its UTF-16 units.
+Normalization can make canonically equivalent spellings comparable. It does not make two visually similar letters from different scripts the same letter.
+
+<Remember>
+
+`A😀` uses three UTF-16 units, two code points and five UTF-8 bytes. An accent can further separate code-point counts from visible characters.
+
+</Remember>
+
+<Interview title="Which length would you use for a student name?">
+
+**What about database storage?** Check the database's own length rule and encoding.
+
+**Does normalization fix a cut surrogate?** It cannot recover a missing half. Choose boundaries first.
+
+**Best interview answer**
+
+I ask what the limit protects. For Java indexing I use UTF-16 offsets. For a limit in code points I count them and use offsetByCodePoints to slice safely. A display limit may need grapheme boundaries so combining marks stay with their base. For a network byte limit I encode with the specified charset. Those choices give different answers even for the same short name.
+
+</Interview>
 
 <ReasoningCheck>
 

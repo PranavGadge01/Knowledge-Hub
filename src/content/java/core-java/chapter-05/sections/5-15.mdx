@@ -1,14 +1,17 @@
-Your original PDF contains this exact example:
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
+import { GradeExperiment } from '../../../../../components/interactive/java-core/GradeExperiment'
+
+A teacher tries to remove the mark 1. The second entry disappears even though its score was 85. The call selected an index overload before boxing came into play.
+
+**Interview definition.** Boxing converts a primitive to a corresponding wrapper reference. Unboxing retrieves the primitive. Java resolves <Term title="overloads" href="#section-5-18" lesson="5.18 · Typed collections">Methods sharing a name but accepting different parameter lists. List.remove accepts either an int index or an Object value.</Term> at compile time using conversion rules in phases.
+
+<GradeExperiment topic={15} />
 
 ~~~java
 Integer x = 10;
 
 int y = x;
 ~~~
-
-The notes initially attribute this automatic conversion to the JVM and later correctly mention the compiler.
-
-Let's understand the complete process.
 
 #### 5.15.1 Boxing
 
@@ -60,15 +63,13 @@ Integer x = Integer.valueOf(10);
 int y = x.intValue();
 ~~~
 
-Autoboxing
-
 <SourceFigure src="/assets/java/memory-and-types/page-221-figure-1.webp" description={"Autoboxing uses Integer.valueOf to convert int 10 to Integer. Unboxing uses intValue to retrieve int 10."} width={951} height={368} />
 
-intValue()
+The second assignment needs a primitive. If `x` were null, calling `intValue()` would fail here.
 
 #### 5.15.3 Actual bytecode verification
 
-The PDF author reports that they compiled equivalent boxing and unboxing methods using `javac --release 17` .
+Place these methods in a class named `Conversions`. Run `javac --release 17 Conversions.java` followed by `javap -cp . -c Conversions`.
 
 ~~~java
 static Integer box(int i) {
@@ -144,6 +145,22 @@ int first = marks.get(0).intValue();
 
 The collection holds references to Integer objects, not primitive int slots.
 
+<Doubts>
+
+<Doubt title="Why does remove(1) select an index on a list of Integer?">
+
+The `int` parameter fits immediately. Passing an Integer to `remove(Object)` uses a reference conversion before the alternative that needs unboxing. It removes the first equal occurrence.
+
+</Doubt>
+
+<Doubt title="Can I box a score straight into Long?">
+
+`Long n = 1` cannot widen an int and then box that result in this assignment. `Long n = 1L` starts with the right primitive type.
+
+</Doubt>
+
+</Doubts>
+
 #### 5.15.5 Boxing and arithmetic
 
 ~~~java
@@ -180,9 +197,25 @@ Java does not permit every imaginable combination of numeric conversion and boxi
 | `Byte x = 10;` | Yes | Special constant narrowing and boxing rule |
 | `long y = Integer.valueOf(10);` | Yes | Unboxing followed by widening |
 
-These behaviors follow the Java conversion rules rather than a general assumption that any numeric types can be automatically converted into one another. \[Chapter 5. Conversions and Contexts\]
+These behaviors follow the Java conversion rules rather than a general assumption that any numeric types can be automatically converted into one another. See [JLS conversions and contexts](https://docs.oracle.com/javase/specs/jls/se17/html/jls-5.html).
 
-Autoboxing is compiler-supported conversion of a primitive to its wrapper type. Unboxing extracts the corresponding primitive value from a wrapper reference. Library factory methods can reuse wrapper instances where permitted.
+<Remember>
+
+Check the declared argument type and selected method first. Read `int → Integer` as boxing and `Integer → int` as a possible null failure.
+
+</Remember>
+
+<Interview title="Where does autoboxing happen in a collection call?">
+
+**Does it create a fresh object every time?** A factory can reuse an instance.
+
+**What happens on the way out?** A read may include a cast, followed by unboxing if a primitive is required.
+
+**Best interview answer**
+
+When I add an int to a List of Integer, the compiler applies a boxing conversion. With javac I typically see Integer.valueOf in the bytecode. Assigning a read to int can call intValue on the wrapper, which fails on null. I also check overloaded methods carefully. Passing an int to remove selects the index operation, while an Integer argument selects removal by value.
+
+</Interview>
 
 <ReasoningCheck>
 

@@ -1,6 +1,13 @@
-This is one of the most important Java interview topics in this chapter.
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
+import { GradeExperiment } from '../../../../../components/interactive/java-core/GradeExperiment'
 
-Consider:
+Two markers independently box the same score. Their references sometimes compare equal. A cache can reuse an existing object, but the value comparison should work for every score.
+
+**Interview definition.** For certain constant expressions, Java guarantees shared identity after <Term title="boxing" href="#section-5-15" lesson="5.15 · Compiler conversions">Converting a primitive to a wrapper reference. The expression 126 + 1 is a constant int expression.</Term>. Separately, `Integer.valueOf(int)` caches at least −128 through 127. Reuse outside that range is implementation-dependent.
+
+<GradeExperiment topic={16} />
+
+The second edit compares **different values**, 127 and 128. It must print false regardless of cache size. To test sharing outside the range, hold the value constant in both variables as below.
 
 ~~~java
 Integer a = 100;
@@ -32,6 +39,8 @@ The language specification also guarantees identity sharing for qualifying boxin
 
 <SourceFigure src="/assets/java/memory-and-types/page-225-figure-1.webp" description={"Heap — illustrative Integer cache; -128; -127; …; 100; …; 126; 127; a; b; Both references reuse the cached value 100."} width={951} height={548} />
 
+#### 5.16.2 Compare the values
+
 The value-based equality operation remains correct regardless of whether the objects are cached.
 
 ~~~java
@@ -45,6 +54,22 @@ true
 ~~~
 
 <JavaCoreLab id="integer-cache" />
+
+<Doubts>
+
+<Doubt title="Will two boxed 128s always give false?">
+
+Their identity can depend on the implementation or configuration. Compare two `Integer.valueOf(128)` results by value. The answer must be true.
+
+</Doubt>
+
+<Doubt title="Why does reading 127 from input need a separate explanation?">
+
+A parser call is not a constant expression. The language rule and the Integer factory's cache contract have different scopes. An explicit `Integer.valueOf(parsed)` still has the factory guarantee.
+
+</Doubt>
+
+</Doubts>
 
 #### 5.16.3 Which other wrappers can reuse objects?
 
@@ -114,7 +139,23 @@ Integer.equals() requires the other object to be an Integer with the same value.
 
 Numerical similarity does not automatically imply cross-type object equality.
 
-Wrapper caching allows some repeated boxed values to reuse an existing immutable object. Java guarantees identity sharing for certain boxed constant values, including integers from -128 to 127 under its specified conditions. Implementations may cache more values.
+<Remember>
+
+Never base an Integer value check on cache size. Use `equals` for matching wrapper types or `Objects.equals` for a nullable pair.
+
+</Remember>
+
+<Interview title="A comparison passes for 100 and fails for 1000. What do you investigate?">
+
+**Would increasing the cache fix it?** The code would still depend on identity.
+
+**What if one side is int?** Numeric equality unboxes the Integer, which can throw if it is null.
+
+**Best interview answer**
+
+I inspect the declared types. With two Integer references, the `==` operator asks whether both point to the same instance. Small constants can mask that bug because boxing shares certain objects. Outside the guaranteed range I cannot predict identity portably. I compare values explicitly and account for missing marks. With a primitive operand I also check whether the other side might be unboxed from null.
+
+</Interview>
 
 <ReasoningCheck>
 

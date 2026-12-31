@@ -1,0 +1,78 @@
+.article .grade-lab {
+  background:var(--surface); border:1px solid var(--line); border-radius:12px;
+  margin:1.45rem 0 1.7rem; color:var(--body); font-size:.94rem; line-height:1.55;
+  --inset:clamp(.85rem,2.3vw,1.2rem); container-type:inline-size;
+}
+.grade-lab :is(strong,button) {color:var(--ink); font-weight:600}
+.grade-head,.grade-switch,.grade-answers,.grade-controls,.grade-road {
+  display:flex; gap:.45rem; flex-wrap:wrap; align-items:center;
+}
+.grade-head {justify-content:space-between; padding:.9rem var(--inset) .5rem; font-size:.86rem}
+.grade-head a {display:flex; gap:.4rem; align-items:center; color:var(--accent-strong); min-height:34px}
+.grade-head a:hover {text-decoration:underline}
+.grade-switch {padding:0 var(--inset) .95rem}
+.grade-lab button {
+  cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:.34rem; min-height:40px;
+  padding:.45rem .78rem; border-radius:7px; font-size:.85rem; max-width:100%; overflow-wrap:anywhere;
+  color:var(--ink); border:1px solid var(--line); background:var(--bg); font-weight:550;
+}
+.grade-lab button:disabled {opacity:.48; cursor:default}
+.grade-lab button:is(:enabled:hover,[aria-pressed=true]) {color:var(--accent-strong); border-color:currentColor; background:var(--soft)}
+.grade-lab :focus-visible {outline:2px solid var(--accent-strong); outline-offset:3px}
+.grade-source {
+  background:var(--bg); border-block:1px solid var(--line);
+  padding:.8rem 0; font:480 .82rem/1.75 'Geist Mono Variable',monospace;
+}
+.grade-source > div {display:grid; grid-template-columns:2.6rem 1fr; padding-right:.55rem}
+.grade-source span:first-child {color:var(--muted); text-align:right; padding-right:.85rem; user-select:none}
+.grade-source span+span {--space:1ch; min-width:0; overflow-wrap:anywhere; white-space:pre-wrap}
+.grade-source [data-edit=true] {background:var(--soft); color:var(--accent-strong); box-shadow:inset 3px 0 var(--accent)}
+.grade-source [aria-current=step] {background:color-mix(in srgb,var(--accent) 17%,var(--bg)); color:var(--ink)}
+.grade-source [aria-current=step] span:first-child {color:var(--accent-strong); font-weight:750}
+.grade-predict,.grade-walk {padding:var(--inset)}
+.grade-answers {margin-top:.72rem}
+.grade-answers button {font:550 .84rem/1.45 'Geist Mono Variable',monospace}
+.grade-result {margin-top:.9rem}
+.grade-result strong,.grade-now strong {display:block; color:var(--accent-strong); margin-bottom:.28rem}
+.grade-walk {padding-top:.15rem}
+.grade-road {gap:.4rem .95rem}
+.grade-road button {min-height:34px; padding:0; border:0; font-size:.8rem; color:var(--muted); background:none}
+.grade-road span {display:grid; place-items:center; border-radius:50%; width:1.36rem; height:1.36rem; border:1px solid var(--line)}
+.grade-road button[aria-current=step] {color:var(--ink)}
+.grade-road button[aria-current=step] span {background:var(--ink); color:var(--bg); border-color:transparent}
+.grade-now {margin:.5rem 0 .95rem; background:var(--soft); padding:.85rem; border-radius:8px; overflow-wrap:anywhere}
+.grade-now div {font:490 .79rem/1.6 'Geist Mono Variable',monospace; margin-bottom:.5rem}
+.grade-now strong {font-size:1.05rem}
+@container (max-width:480px) {
+  .grade-source {font-size:.78rem}
+  .grade-source span+span {--space:.35ch}
+  .grade-source > div {grid-template-columns:1.9rem 1fr}
+  .grade-refs {font-size:14px}
+  .grade-source span:first-child {padding-right:.52rem}
+  .grade-lab button {padding-inline:.55rem}
+  .grade-road {gap:.1rem .55rem}
+  .grade-road button {padding:0}
+}
+@media (prefers-reduced-motion:no-preference) {
+  [data-motion=on] .grade-now strong {animation:grade-update .32s ease-out}
+  @keyframes grade-update {from {opacity:.3; transform:translateY(-4px)}}
+}
+.grade-refs {display:block; width:min(100%,23rem); margin:.35rem auto; font:550 13px 'Geist Mono Variable',monospace}
+.grade-refs text {fill:var(--ink)}
+.grade-refs path {fill:none; stroke:var(--accent-strong); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.grade-refs rect {fill:var(--surface); stroke:var(--line)}
+.grade-now .grade-slots {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px;
+  width:min(100%,21rem); margin:.8rem auto; text-align:center;
+}
+.grade-slots :is(span,b) {background:var(--surface); padding:.45rem 0; border:1px solid var(--line); border-radius:6px}
+.grade-slots small {display:block; color:var(--muted); font-size:.74rem}
+.grade-slots b,.grade-slots [data-removed=true] {border-color:var(--accent-strong); color:var(--accent-strong)}
+.grade-slots [data-removed=true] {background:var(--soft)}
+.grade-now .grade-match {font-size:1.16rem; text-align:center; margin:1rem 0; white-space:pre}
+.grade-match [data-match=true] {color:var(--accent-strong); border-bottom:2px solid; background:var(--surface)}
+@media (prefers-reduced-motion:no-preference) {
+  [data-motion=on] .grade-refs path {transition:d .35s ease}
+  [data-motion=on] .grade-refs rect + text, [data-motion=on] .grade-slots b {animation:grade-update .3s ease-out}
+  [data-motion=on] .grade-slots span {transition:color .25s, border-color .25s}
+}

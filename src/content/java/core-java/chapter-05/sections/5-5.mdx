@@ -1,4 +1,11 @@
-Programs often need to know whether two values represent the same information even when they came from different places. Java provides an operator with language-defined rules and a method whose equality rule comes from an API contract.
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
+import { GradeExperiment } from '../../../../../components/interactive/java-core/GradeExperiment'
+
+Two enrollment forms may contain the same ID in separate objects. The question at login is whether the characters agree. The question when debugging sharing is whether both fields point to one object.
+
+**Interview definition.** For references, `==` tests identity. `String.equals` compares the exact sequence of units, `compareTo` defines lexicographic order, and a <Term title="hash code" href="#section-5-3" lesson="5.3 · Why stable text matters">An integer summary used for lookup. Equal keys need equal hashes, but a hash alone cannot identify a key.</Term> helps a collection narrow its search.
+
+<GradeExperiment topic={5} />
 
 #### 5.5.1 What `==` compares
 
@@ -45,7 +52,7 @@ if (role == "ADMIN") {
 }
 ~~~
 
-Depending on how `role` was created, this could fail even when its text is `"ADMIN"` .
+Depending on how `role` was created, this could fail even when its text is `"ADMIN"`.
 
 Correct content comparison:
 
@@ -60,9 +67,25 @@ Writing the known non-null literal first also prevents a NullPointerException if
 
 This example illustrates text comparison, not a complete authorization system. Real authentication and authorization require trusted server-side security logic.
 
+<Doubts>
+
+<Doubt title="Why did the bug disappear with hard-coded input?">
+
+Two occurrences of one literal can share an interned object. A form submission gives no such identity guarantee. Try the same test with `new String("admin")`.
+
+</Doubt>
+
+<Doubt title="Should two missing IDs admit a user?">
+
+`Objects.equals(null, null)` returns true. Require a present, valid identifier before comparing credentials. A null-safe comparison alone cannot enforce that policy.
+
+</Doubt>
+
+</Doubts>
+
 #### 5.5.4 Null-safe equality
 
-Java provides `Objects.equals()` .
+Java provides `Objects.equals()`.
 
 ~~~java
 import java.util.Objects;
@@ -106,7 +129,7 @@ Case-insensitive comparison is useful for certain commands and identifiers. It i
 
 #### 5.5.6 compareTo()
 
-String implements `Comparable<String>` .
+String implements `Comparable<String>`.
 
 ~~~java
 System.out.println("Apple".compareTo("Banana"));
@@ -178,9 +201,29 @@ For example, `"FB"` and `"Ea"` both produce 2236.
 
 This is important when we study HashMap in Chapter 7.
 
+Try `"FB"` and `"Ea"`. The first hash is `70 × 31 + 66` and the second is `69 × 31 + 97`. Both are 2236. The first characters already prove the Strings unequal.
+
 ### Design equality for a key
 
 For your own class, override `equals(Object)` and `hashCode()` together. For non-null references, `equals` must be reflexive, symmetric, transitive and consistent while the relevant state stays fixed. It must return false for `null`. Equal objects must have equal hash codes, while unequal objects may collide. Prefer stable equality fields for a key. Changing the fields after insertion can make a later lookup use a different hash or compare under a different rule. [Trace how a HashMap finds a key](/library/java/core-java/collections-framework#section-7-15).
+
+<Remember>
+
+Identity asks which object. Equality asks which value. Ordering uses the sign of a comparison. A matching hash still needs an equality test.
+
+</Remember>
+
+<Interview title="How would you diagnose a register that treats two IDs as different?">
+
+**Can I just lowercase both?** Only when the ID policy defines case folding.
+
+**What if the hashes match?** Verify equality because different strings can collide.
+
+**Best interview answer**
+
+I check the identifier policy first. For exact non-null IDs I use String.equals. Reference equality can pass in a test with pooled literals and fail with freshly read input. I check for missing values explicitly, then apply only the normalization the system specifies. For a custom key I implement equals and hashCode together so equal IDs can be found in a hash-based collection.
+
+</Interview>
 
 <ReasoningCheck>
 
@@ -201,4 +244,4 @@ Two `Integer` references are compared by identity with `==`, which can appear to
 
 </details>
 
-[JLS §15.21 equality](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.21) · [Java 17 Object contract](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html) · [Java 17 String API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html)
+[JLS `15.21 equality](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.21) · [Java 17 Object contract](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html) · [Java 17 String API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html)

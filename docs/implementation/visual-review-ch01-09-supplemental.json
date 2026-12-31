@@ -386,20 +386,20 @@
           "Strings, wrappers and generics overview and links to earlier chapters"
         ],
         "representationDecision": "Keep the orientation close to the start of the chapter and retain its source context.",
-        "transformation": "Reviewed the existing treatment alongside the section-level changes.",
-        "visualization": "SourceFigure, Integer, comparison and reference tables, source figure",
+        "transformation": "Trace one input from a wrapper to a label. Keep the source figure and link to prerequisite chapters.",
+        "visualization": "Existing chapter figure and annotated code.",
         "preservedTechnicalDetails": [
           "Strings, wrappers and generics overview and links to earlier chapters"
         ],
-        "redundancyRemoved": "No edits to this supplemental article in this pass.",
+        "redundancyRemoved": "Moved provenance to the chapter audit.",
         "verification": {
-          "content": "Checked the current article and its relationship to the notes, learning modes and source coverage record.",
-          "behavior": "See the site regression results for exercised controls.",
+          "content": "Trace one input from a wrapper to a label. Keep the source figure and link to prerequisite chapters.",
+          "behavior": "See the checks and scope in the teaching audit.",
           "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
           "siteRender": "passed",
-          "siteRecord": "docs/implementation/visual-learning-verification.md"
+          "siteRecord": "docs/implementation/chapter-05-tutor.md"
         },
-        "status": "reviewed-existing-treatment"
+        "status": "updated-and-verified"
       }
     },
     {
@@ -411,20 +411,20 @@
           "Visual recall of string identity, Unicode, wrapper behavior and generic type rules"
         ],
         "representationDecision": "Keep recall cues and references in the quick revision route.",
-        "transformation": "Reviewed the existing treatment alongside the section-level changes.",
-        "visualization": "SourceFigure, comparison and reference tables, source figure",
+        "transformation": "Connect row validation to a decision table and two prediction prompts. Keep the full reference expandable.",
+        "visualization": "Source figure, comparison table and expandable reference.",
         "preservedTechnicalDetails": [
           "Visual recall of string identity, Unicode, wrapper behavior and generic type rules"
         ],
-        "redundancyRemoved": "No edits to this supplemental article in this pass.",
+        "redundancyRemoved": "Moved provenance to the chapter audit.",
         "verification": {
-          "content": "Checked the current article and its relationship to the notes, learning modes and source coverage record.",
-          "behavior": "See the site regression results for exercised controls.",
-          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "content": "Connect row validation to a decision table and two prediction prompts. Keep the full reference expandable.",
+          "behavior": "See the checks and scope in the teaching audit.",
+          "rendered": "Chromium 1440 and 360 px in both themes.",
           "siteRender": "passed",
-          "siteRecord": "docs/implementation/visual-learning-verification.md"
+          "siteRecord": "docs/implementation/chapter-05-tutor.md"
         },
-        "status": "reviewed-existing-treatment"
+        "status": "updated-and-verified"
       }
     },
     {
@@ -436,20 +436,20 @@
           "Fifteen interactive experiments with reconstruction provenance"
         ],
         "representationDecision": "Keep prediction prompts and simulations within reach of the corresponding lessons.",
-        "transformation": "Reviewed the existing treatment alongside the section-level changes.",
-        "visualization": "JavaCoreLab",
+        "transformation": "Work through the wrong removal overload, repair it and design for duplicate scores. Retain all 15 labs.",
+        "visualization": "Expandable diagnosis and 15 interactive labs.",
         "preservedTechnicalDetails": [
           "Fifteen interactive experiments with reconstruction provenance"
         ],
-        "redundancyRemoved": "No edits to this supplemental article in this pass.",
+        "redundancyRemoved": "Moved provenance to the chapter audit.",
         "verification": {
-          "content": "Checked the current article and its relationship to the notes, learning modes and source coverage record.",
-          "behavior": "See the site regression results for exercised controls.",
-          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "content": "Work through the wrong removal overload, repair it and design for duplicate scores. Retain all 15 labs.",
+          "behavior": "See the checks and scope in the teaching audit.",
+          "rendered": "Chromium 1440 and 360 px in both themes.",
           "siteRender": "passed",
-          "siteRecord": "docs/implementation/visual-learning-verification.md"
+          "siteRecord": "docs/implementation/chapter-05-tutor.md"
         },
-        "status": "reviewed-existing-treatment"
+        "status": "updated-and-verified"
       }
     },
     {
@@ -461,20 +461,20 @@
           "String, wrapper and generics prediction exercises and answer reveals"
         ],
         "representationDecision": "Keep the prediction prompts visible and let learners choose when to reveal answers.",
-        "transformation": "Reviewed the existing treatment alongside the section-level changes.",
-        "visualization": "PredictOutput, Integer, Number, String, T",
+        "transformation": "Predict compile, runtime or output before revealing each of the 20 answers.",
+        "visualization": "20 original PredictOutput problems.",
         "preservedTechnicalDetails": [
           "String, wrapper and generics prediction exercises and answer reveals"
         ],
-        "redundancyRemoved": "No edits to this supplemental article in this pass.",
+        "redundancyRemoved": "Moved provenance to the chapter audit.",
         "verification": {
-          "content": "Checked the current article and its relationship to the notes, learning modes and source coverage record.",
-          "behavior": "See the site regression results for exercised controls.",
+          "content": "Predict compile, runtime or output before revealing each of the 20 answers.",
+          "behavior": "See the checks and scope in the teaching audit.",
           "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
           "siteRender": "passed",
-          "siteRecord": "docs/implementation/visual-learning-verification.md"
+          "siteRecord": "docs/implementation/chapter-05-tutor.md"
         },
-        "status": "reviewed-existing-treatment"
+        "status": "updated-and-verified"
       }
     },
     {

@@ -1,3 +1,12 @@
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
+import { GradeExperiment } from '../../../../../components/interactive/java-core/GradeExperiment'
+
+A helper returns the first value it receives. For a name you want a String back. For a score you want an Integer. Let each call choose its own type.
+
+**Interview definition.** A generic method declares type parameters before its return type. Type inference solves constraints from arguments and, when applicable, the target type. A <Term title="generic class" href="#section-5-19" lesson="5.19 · Class and method scope">A class whose parameter applies across its instance members. A `Box<String>` uses String across its calls.</Term> can instead tie operations to one receiver.
+
+<GradeExperiment topic={20} />
+
 A method can declare its own type parameters independently of the enclosing class.
 
 #### 5.20.1 Generic method syntax
@@ -85,6 +94,22 @@ String text =
 ~~~
 
 This is called an explicit type witness.
+
+<Doubts>
+
+<Doubt title="Why does explicitly choosing Number fail for an Integer target?">
+
+The declared result becomes Number. A Number might be a Double. The compiler cannot narrow that return type to Integer just because this call passed 85.
+
+</Doubt>
+
+<Doubt title="Can a static method refer to the class parameter?">
+
+Static members have no particular receiver supplying the class's T. A static method can declare its own parameter, for example `static <U> U first(U value)`.
+
+</Doubt>
+
+</Doubts>
 
 #### 5.20.3 Diamond operator
 
@@ -181,7 +206,23 @@ new Printer(100);
 
 The class Printer is not generic, but its constructor is.
 
-A generic method declares its own type parameters. The compiler may infer them from arguments and the expected return type.
+<Remember>
+
+Find the declaration of the type parameter, then trace each place it is used. A method parameter can be chosen afresh for every call.
+
+</Remember>
+
+<Interview title="How does Java infer a type without reading the method body at the call site?">
+
+**Can inference box a primitive?** Yes, 85 can constrain a reference type through Integer.
+
+**Can the target force an impossible type?** Conflicting constraints cause a compilation error.
+
+**Best interview answer**
+
+The method signature relates the input to the output. The compiler uses the argument types and, in an appropriate context, the assignment target to find a type that satisfies the constraints. For a first method taking and returning T, passing a score can yield Integer. Supplying Number explicitly widens the declared result. I cannot assign that result directly to Integer.
+
+</Interview>
 
 <ReasoningCheck>
 

@@ -1,8 +1,11 @@
-### What is a String?
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
+import { GradeExperiment } from '../../../../../components/interactive/java-core/GradeExperiment'
 
-A String represents a sequence of text.
+A student gives you roll number `012`. Should the register drop the zero? A String keeps the exact text. Choose a number when the value needs arithmetic, and text when spelling matters.
 
-In Java, `String` is a class belonging to the `java.lang` package.
+**Interview definition.** `java.lang.String` is a final class representing an immutable sequence of UTF-16 code units. A variable of this type holds a <Term title="reference" href="#section-5-3" lesson="5.3 · Sharing an immutable name">A value that points to an object or is null. Two variables can refer to the same name in memory.</Term>.
+
+<GradeExperiment topic={1} />
 
 ~~~java
 String name = "Amit";
@@ -11,7 +14,7 @@ String college = "SPIT";
 String message = "Welcome to Java";
 ~~~
 
-Unlike an `int` , `double` or `char` , String is a reference type.
+Unlike an `int`, `double` or `char`, String is a reference type.
 
 Java gives it special language support through string literals and the `+` concatenation operator.
 
@@ -24,8 +27,6 @@ char[] name = {'A', 'm', 'i', 't'};
 ~~~
 
 This works, but repeatedly managing character arrays becomes inconvenient.
-
-String provides a complete abstraction for textual data.
 
 ~~~java
 String name = "Amit";
@@ -45,6 +46,22 @@ AMIT
 true
 ~~~
 
+<Doubts>
+
+<Doubt title="Why does a literal work without new?">
+
+Java recognizes double quotes as String syntax. The literal `"Amit"` refers to a String object even when the code never calls a constructor.
+
+</Doubt>
+
+<Doubt title="Can I keep a whole name in char?">
+
+A `char` holds one UTF-16 unit. Even a single displayed emoji may need two. Use `'A'` for one unit and `"A"` for a String.
+
+</Doubt>
+
+</Doubts>
+
 ### String vs char vs char\[\]
 
 | Feature | char | char\[\] | String |
@@ -58,8 +75,6 @@ true
 A `char` does not necessarily represent an entire human-readable character. We will explore that important distinction in the Unicode section.
 
 #### 5.1.2 Is String a primitive type?
-
-No.
 
 The following eight types are Java's primitive types:
 
@@ -83,7 +98,23 @@ int number = null; // Compilation error
 
 An int variable cannot hold null.
 
-Text is useful when the program needs more than a single character. Java represents text with String objects. A string reference can be passed to methods that inspect or transform its sequence of characters.
+<Remember>
+
+`"012"` keeps three digits. `12` expresses a quantity. A String reference can also be `null`, which is different from the empty text `""`.
+
+</Remember>
+
+<Interview title="Why use String if Java already has character arrays?">
+
+**Does passing a name copy the letters?** Java copies the reference value.
+
+**Could another method change my name?** It can compute another String. It cannot overwrite the original text.
+
+**Best interview answer**
+
+I use a String when the spelling is part of the value, like a roll number with a leading zero. Java gives it literals, concatenation and text operations. The variable holds a reference, so I can share the name without copying its characters. A character array is useful when I actually need to edit individual units. Its contents can change through another reference.
+
+</Interview>
 
 <ReasoningCheck>
 

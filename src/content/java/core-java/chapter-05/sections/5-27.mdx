@@ -1,6 +1,13 @@
-We have now covered enough Core Java to understand the signatures of several important framework APIs.
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
+import { GradeExperiment } from '../../../../../components/interactive/java-core/GradeExperiment'
 
-These are previews of later chapters, not instructions to install or configure Spring yet.
+The URL ends in `/students/7`. Before a repository can fetch a student, someone has to turn the characters into the exact identifier type the repository accepts.
+
+**Interview definition.** A generic repository contract binds the entity and identifier roles to types. A response can separately bind its payload type. <Term title="Parsing" href="#section-5-14" lesson="5.14 · Parsing input">Converting request text such as 7 into a value such as a Long. A type parameter cannot validate an incoming string.</Term> and validation still belong at the input boundary.
+
+<GradeExperiment topic={27} />
+
+The example uses a small Java lookup interface so it can run without Spring. The following framework declarations illustrate the same type relationships.
 
 #### 5.27.1 Spring Data repositories
 
@@ -19,6 +26,22 @@ The generic parameters identify:
 Using the type information, the repository API can provide appropriately typed operations for saving Student entities and retrieving them by identifiers.
 
 Without generics, these operations would require more casting and provide weaker compile-time guarantees.
+
+<Doubts>
+
+<Doubt title="Why does 7 fail where 7L works?">
+
+An int can box to Integer. Supplying a Long parameter cannot combine widening from int to long and then boxing in that call. `7L` starts as long.
+
+</Doubt>
+
+<Doubt title="What if the ID is well formed but there is no student?">
+
+Parsing and lookup are separate outcomes. Spring Data's `findById` returns an `Optional<Student>` here. An empty result can signal no row. The smaller lookup example only demonstrates the parameter type.
+
+</Doubt>
+
+</Doubts>
 
 #### 5.27.2 Generic REST API responses
 
@@ -112,7 +135,23 @@ However, not every entity field should be a wrapper. Choose primitive or referen
 | Generic signature metadata | Framework reflection and serialization |
 | Type erasure | Understanding runtime generic limitations |
 
-Frameworks use generic contracts to describe how objects and identifiers flow through application APIs. A repository interface parameterized by Student and Long can expose operations that accept a Long identifier and return Student values.
+<Remember>
+
+Read the entity type, then the identifier type, then the return contract. Distinguish malformed input from a valid lookup with no match.
+
+</Remember>
+
+<Interview title="Does a typed repository guarantee that a request is valid?">
+
+**What about negative IDs?** Apply the application's allowed range before the lookup.
+
+**What about a new entity with no generated ID?** A nullable Long can represent that temporary state when the mapping permits it.
+
+**Best interview answer**
+
+The generic declaration gives me compile-time checks for domain operations. For a Student repository with Long identifiers, I parse the request text, check the ID policy and call the typed lookup. A missing row is a different result from invalid syntax. I handle that separately and construct a response with the appropriate payload. Generic types also leave authorization and validation to the application.
+
+</Interview>
 
 <ReasoningCheck>
 
