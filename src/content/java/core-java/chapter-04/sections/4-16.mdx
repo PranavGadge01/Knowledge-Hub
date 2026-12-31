@@ -1,14 +1,12 @@
-Your original PDF introduces Packages in Java on page 12 but moves directly into access specifiers without fully explaining packages.
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
 
-We will complete that missing section.
+Admissions and billing each have a Student class. How can an application keep both names and hide the billing helpers?
+
+**Interview definition.** A package is a namespace for top-level types and a boundary for package access. A <Term title="fully qualified name" href="#section-4-17" lesson="4.17 · Imports and classpath">A type name with its enclosing package, such as com.example.school.model.Student. It can disambiguate two types with the same simple name.</Term> lets the compiler tell the two students apart.
 
 #### 4.16.1 What is a package?
 
-A package is a namespace used to organize related Java types and avoid naming conflicts.
-
-Imagine a large application containing hundreds of classes.
-
-Without organization:
+With a single directory, responsibilities soon get mixed together.
 
 ~~~text
 Student.java
@@ -30,15 +28,7 @@ This resembles the package organization commonly used in Spring Boot projects.
 
 #### 4.16.2 Why are packages useful?
 
-Packages help with:
-
-Namespace management and avoiding naming conflicts.
-
-Organizing related classes and interfaces.
-
-Package-level access control. Maintaining large applications.
-
-Structuring reusable libraries.
+Use packages to group an API with its collaborators, restrict access to helpers, and publish reusable types without forcing every project to adopt unique short names.
 
 For example, two packages can contain classes with the same simple name.
 
@@ -94,8 +84,6 @@ Create the following directory structure:
 
 <FileTree entries={['SchoolProject/', '  src/', '    com/', '      example/', '        school/', '          model/', '            Student.java', '          app/', '            Main.java']} />
 
-Student.java
-
 ~~~java
 package com.example.school.model;
 
@@ -114,8 +102,6 @@ public class Student {
     }
 }
 ~~~
-
-Main.java
 
 <Download id="school-packages" />
 
@@ -159,6 +145,8 @@ Verified output:
 Amit
 ~~~
 
+The first file declares the model. The second imports it, constructs a Student with `"Amit"` and reads the name back. `out` is the root. The binary name supplies everything below that root.
+
 ### Common mistake
 
 ~~~bash
@@ -171,15 +159,27 @@ Use its fully qualified name.
 
 #### 4.16.5 Do source folders have to match package names?
 
-Your original notes say that the package must match the folder structure.
-
-This is a useful convention and generally necessary for predictable source discovery in standard build tools.
-
-However, the package name is defined by its package declaration, not simply by the source file's physical directory.
+Matching folders let build tools find sources. The declaration supplies the package name.
 
 When explicitly supplied a source file, `javac` can compile it even if the source directory does not match its package structure. Using `-d` creates the appropriate output directory hierarchy.
 
 In professional projects, always follow the conventional package-directory mapping.
+
+<Doubts>
+
+<Doubt title="If I move Student.java to another folder, have I renamed the class?">
+
+No. Change the package declaration and client imports. Rebuild into a clean output directory so stale class files cannot hide a mistake.
+
+</Doubt>
+
+<Doubt title="Can the app read a package-private field of the model?">
+
+The app and model packages are distinct even with a common school prefix. Provide an appropriate public method, as Student does with getName().
+
+</Doubt>
+
+</Doubts>
 
 #### 4.16.6 Default or unnamed package
 
@@ -217,7 +217,21 @@ com.example.school.repository
 
 For a personal practice project, `com.example` is a conventional placeholder.
 
-A package gives classes a namespace and influences access. The binary names `school.Student` and `office.Student` identify distinct classes. Code in one package can refer to an accessible class in the other with its qualified name.
+<Remember>
+
+Declare the package in the source. Compile into a root. Launch using the root and the full binary name. Package access stops at the exact package.
+
+</Remember>
+
+<Interview title="Why does java Main fail from inside the package folder?">
+
+**Would a new import help?** The JVM launcher needs a binary name and search root. Imports affect source compilation.
+
+**Best interview answer**
+
+I’d check the package statement and the generated directory tree. If Main is in com.example.school.app, its class file belongs below the com directory and the launcher needs that full name. I’d put the directory containing com on the classpath and launch the qualified class. Running from the deepest folder with the simple name loses the package part of the identity.
+
+</Interview>
 
 <ReasoningCheck>
 

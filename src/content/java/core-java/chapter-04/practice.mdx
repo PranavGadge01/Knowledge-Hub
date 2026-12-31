@@ -1,6 +1,46 @@
+## Interview clinic · the student report
+
+Use the Report case in 4.25. Give your diagnosis out loud before opening each answer.
+
+~~~java
+static Student latest;
+static void publish(Student copy) {
+    latest = copy;
+    copy.marks += 5;
+    copy = new Student();
+}
+~~~
+
+<details className="technical-details">
+<summary>Beginner · If marks starts at 70, what does latest.marks print?</summary>
+
+**75.** The first assignment creates another path to the original object. The field update goes through that path. Reassigning the parameter leaves `latest` alone. Moving the construction to the first line would update a different student, leaving the caller’s marks at 70.
+
+</details>
+
+<details className="technical-details">
+<summary>Intermediate · Classify three failures before fixing them</summary>
+
+- Read `Student s; System.out.println(s);` in a method. Compilation fails because the local is unassigned.
+- Call `publish(null)`. The call compiles but dereferencing `copy` throws NullPointerException. Validate before changing shared state.
+- Publish two different students and read the first through `latest`. This is a logic error. A single slot cannot preserve both results.
+
+**Follow-up.** Write a version that returns a grade without modifying the student. For a non-null input, `static int adjusted(Student s) { return s.marks + 5; }` keeps no shared state.
+
+</details>
+
+<details className="technical-details">
+<summary>Advanced · Design a bounded report history and prove the fix</summary>
+
+For one worker, store immutable report snapshots in an ArrayDeque. Append each result, then remove the oldest while above the limit. At 12 equal uploads with a limit of eight, the retained IDs must be 5 through 12. Add tests for empty history, one entry, exactly eight and an oversized upload.
+
+**Follow-up.** A shared service needs per-user isolation and coordination across the whole append-and-evict operation. Bound bytes as well as entry count. Compare retained payload and paths under repeated workloads. A single heap reading cannot prove the policy works.
+
+</details>
+
 ## Interactive experiments
 
-The source export preserved assessment prompts but hid the expanded answers. The answer explanations were reconstructed for this edition.
+**Trace a call.** Change a local value, follow the operand stack and identify the surviving reference.
 
 <JavaCoreLab id="jvm-stack" />
 
@@ -10,6 +50,8 @@ The source export preserved assessment prompts but hid the expanded answers. The
 
 <JavaCoreLab id="class-loading" />
 
+**Make an object unreachable.** Remove all live paths, then compare recovery strategies and survivor ages.
+
 <JavaCoreLab id="gc-reachability" />
 
 <JavaCoreLab id="gc-algorithms" />
@@ -18,11 +60,15 @@ The source export preserved assessment prompts but hid the expanded answers. The
 
 <JavaCoreLab id="collector" />
 
+**Find the owner.** Try weak and strong paths, change the size of a cache and budget the remaining process memory.
+
 <JavaCoreLab id="references" />
 
 <JavaCoreLab id="cache" />
 
 <JavaCoreLab id="budget" />
+
+**Check your explanation.** Identify the enclosing object, predict the second construction and repeat the MemoryLab comparison.
 
 <JavaCoreLab id="enclosing" />
 

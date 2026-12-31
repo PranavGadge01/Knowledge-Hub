@@ -1,12 +1,61 @@
-### Complete mental model of Java memory
+import { Remember } from '../../../../components/content/Tutor'
 
-Java Memory Management
+### Read one assignment in three passes
+
+~~~java
+Student a = new Student(70);
+Student b = a;
+b.bonus();
+~~~
+
+| Pass | What to say aloud |
+| --- | --- |
+| Names | `a` and `b` hold copies of one reference. Only one constructor ran. |
+| Call | `this` selects the shared Student. A five-point bonus makes `a.marks` equal 75. |
+| Lifetime | The bonus frame disappears on return. The object survives while a live path remains. |
+
+<Remember>
+
+The stack tracks calls. The heap holds objects and arrays. The Method Area describes per-class information. On HotSpot, Metaspace holds much of that metadata and the Code Cache holds generated code.
+
+</Remember>
 
 <SourceFigure src="/assets/java/memory-and-types/page-134-figure-1.webp" description={"Java memory management mental model: thread execution, object storage, class information, object lifecycle, GC, performance, diagnostics and class organization."} width={951} height={958} />
 
-Packages · Nested classes · Initialization
+### Check the distinctions that change an answer
 
-### Quick revision cheat sheet
+| Topics | Distinction |
+| --- | --- |
+| 4.1–4.4 | A thread’s PC tracks an instruction. Native execution can use native stacks. A TLAB remains part of the heap. |
+| 4.5–4.7 | A per-class runtime constant pool holds constants and symbolic references. Interning selects a canonical String. Loading can occur without initialization. |
+| 4.8–4.11 | Trace roots, including old-to-young edges. Sweep leaves gaps. Compact moves survivors. Copy needs destination space. Parallel work and concurrent work can overlap. |
+| 4.12–4.15 | Soft references allow discretionary clearing. Weak references clear on discovered weak reachability. Phantom get returns null. Check paths and post-GC trends before increasing `-Xmx`. |
+| 4.16–4.18 | A package groups types. Imports resolve names. Classpaths locate files. Modules control exports. Across packages, check the receiver for protected access. |
+| 4.19–4.22 | `new Outer.Nested()` needs no owner. `outer.new Inner()` binds one. Local classes can capture stable values. An anonymous class has its own `this`. |
+| 4.23 | In the Java 17 example, initialize parent then child once. Each fresh object runs the parent construction steps before the child’s fields, blocks and body. |
+| 4.24–4.25 | Eight retained 256 KiB arrays mean 2 MiB of payload. A histogram groups shallow bytes. A root path explains retention. |
+
+### Interview traps
+
+| Tempting shortcut | Correct understanding |
+| --- | --- |
+| JVM prevents memory leaks | GC reclaims eligible objects, but applications can unintentionally retain memory |
+| Programmer does nothing manually | Developers manage references, resource lifecycles and retention policies |
+| Garbage means an object has no reference | Garbage is determined using reachability and lifecycle rules, not merely incoming reference count |
+| GC always runs in the background | Collection can include stop-the-world, parallel and concurrent phases |
+| Static variables are stored only in Metaspace | Static fields are class-associated. modern HotSpot uses heap-resident class mirrors for static field values |
+| All local values physically reside on the stack | Logical frame model applies. physical representation may be optimized |
+| Integer boxing always creates an object | Existing wrapper objects may be reused |
+| Declaring `Student s` creates an object | It only declares a reference variable |
+| The class does not consume memory | Loaded classes require runtime metadata and associated structures |
+| GC deletes an object immediately after null assignment | Removing a reference may make an object eligible for later reclamation |
+| Package name must always match the source folder | This is the normal tooling convention. package declarations determine package membership |
+| Inner classes cannot contain static methods | Java 16 relaxed this restriction. the `temp.fun1()` example is valid in Java 17 |
+
+
+
+<details className="technical-details">
+<summary>Quick revision cheat sheet · 35 terms</summary>
 
 | Concept | Remember this |
 | --- | --- |
@@ -32,7 +81,7 @@ Packages · Nested classes · Initialization
 | G1 | Region-based, mostly concurrent collector |
 | ZGC | Low-pause collector |
 | WeakReference | Does not keep its referent strongly reachable |
-| PhantomReference | Reachability notification; get() returns null |
+| PhantomReference | Reachability notification. get() returns null |
 | Memory leak | Unwanted retention of memory or resources |
 | StackOverflowError | Stack-space exhaustion |
 | OutOfMemoryError | Allocation or resource-capacity failure |
@@ -46,22 +95,5 @@ Packages · Nested classes · Initialization
 | Anonymous class | Unnamed class defined through object creation |
 | Effectively final | Variable satisfying final-like assignment restrictions without explicit final |
 
-### Corrections to your original notes
-
-These are the most important technical refinements made in Chapter 4.
-
-| Original statement or understanding | Correct understanding |
-| --- | --- |
-| JVM prevents memory leaks | GC reclaims eligible objects, but applications can unintentionally retain memory |
-| Programmer does nothing manually | Developers manage references, resource lifecycles and retention policies |
-| Garbage means an object has no reference | Garbage is determined using reachability and lifecycle rules, not merely incoming reference count |
-| GC always runs in the background | Collection can include stop-the-world, parallel and concurrent phases |
-| Static variables are stored only in Metaspace | Static fields are class-associated; modern HotSpot uses heap- resident class mirrors for static field values |
-| All local values physically reside on the stack | Logical frame model applies; physical representation may be optimized |
-| Integer boxing always creates an object | Existing wrapper objects may be reused |
-| Declaring `Student s` creates an object | It only declares a reference variable |
-| The class does not consume memory | Loaded classes require runtime metadata and associated structures |
-| GC deletes an object immediately after null assignment | Removing a reference may make an object eligible for later reclamation |
-| Package name must always match the source folder | This is the normal tooling convention; package declarations determine package membership |
-| Inner classes cannot contain static methods | Java 16 relaxed this restriction; the original `temp.fun1()` example is valid in Java 17 |
+</details>
 

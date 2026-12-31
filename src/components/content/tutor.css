@@ -1,0 +1,33 @@
+.article .tutor-term > button {
+  display:inline; color:var(--accent-strong); font:inherit; font-weight:580;
+  text-decoration:underline dotted; text-underline-offset:4px; cursor:pointer; text-align:left;
+}
+.article .term-reading:not([hidden]) {
+  display:block; margin:.6rem 0; padding:.8rem 1rem; background:var(--soft);
+  border-radius:8px; font-size:.93rem; line-height:1.65;
+}
+.article .term-reading a {display:block; margin-top:.35rem; width:fit-content}
+.term-reading a svg {display:inline}
+.term-reading button {float:right; padding:.5rem; margin:-.26rem -.42rem 0 .5rem; cursor:pointer}
+.article .tutor-doubts {margin:1.45rem 0 1.7rem; border-bottom:1px solid var(--line)}
+.article .tutor-doubts > strong, .article .tutor-recall > strong, .article details.tutor-interview summary span {
+  display:flex; align-items:center; gap:.45rem; font-size:.88rem; font-weight:630; color:var(--accent-strong); margin-bottom:.32rem;
+}
+.article .tutor-doubts details.technical-details, .article details.tutor-interview {
+  margin:0; padding:0; border:0; border-radius:0; background:none; border-top:1px solid var(--line); box-shadow:none;
+}
+.article .tutor-doubts details.technical-details summary, .article details.tutor-interview > summary {
+  list-style:none; position:relative; padding:.72rem 1.9rem .72rem 0; line-height:1.5; font-size:.98rem; font-weight:580;
+}
+.article :is(.tutor-doubts,.tutor-interview) summary::-webkit-details-marker {display:none}
+.article :is(.tutor-doubts,.tutor-interview) summary::after {
+  content:'+'; position:absolute; right:.4rem; top:50%; transform:translateY(-50%); color:var(--accent-strong); font-size:1.2rem;
+}
+.article .tutor-doubts details[open] > summary::after,.article details.tutor-interview[open] > summary::after {content:'−'}
+.article :is(.tutor-doubts,.tutor-interview) p {font-size:.96rem; margin:0 0 .9rem; line-height:1.7}
+.article details.tutor-interview {margin-block:1.6rem; border-bottom:1px solid var(--line)}
+.article .tutor-recall {border-left:3px solid var(--accent); padding:.2rem 0 .2rem 1rem; margin:1.7rem 0; line-height:1.55}
+.article .tutor-recall p {margin:0}
+.article :is(.tutor-term,.tutor-doubts,.tutor-interview,.student-trace) :focus-visible {
+  outline:2px solid var(--accent-strong); outline-offset:2px; border-radius:3px;
+}

@@ -1,4 +1,8 @@
-Chapter 3 covered access modifiers in detail. Here we will connect them with packages and Java's compilation structure.
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
+
+A report subclass needs to read an inherited score. Should that give it permission to inspect every base object in another package?
+
+**Interview definition.** Access control determines which declarations code can use. For a protected instance member across packages, Java checks the subclass context **and** the compile-time type of the <Term title="receiver" href="#section-4-20" lesson="4.20 · Receivers and this">The object selected for an instance operation. In peer.b the expression peer supplies the receiver.</Term>.
 
 #### 4.18.1 Top-level vs nested types
 
@@ -28,9 +32,9 @@ public class School {
 
 This helps hide implementation-specific types.
 
-#### 4.18.2 Revisit your original Def1, Def3 and Def4 examples
+#### 4.18.2 Try the access rules with Def1, Def3 and Def4
 
-Your PDF uses the following field declarations:
+Save the base class in `p1/Def1.java`.
 
 ~~~java
 package p1;
@@ -56,7 +60,48 @@ The key question is which of these fields can be accessed from other packages.
 | Unrelated class in p2 | No | No | Yes | No |
 | Subclass in p2, through its own type | No | Yes | Yes | No |
 
-The original folder and class references are preserved from pages 13–15, with the additional protected-reference restriction explained in Chapter 3.
+In `p2/Def3.java`, Def3 is a subclass. Def4 is an unrelated client.
+
+~~~java filename=Def3.java
+package p2;
+import p1.Def1;
+public class Def3 extends Def1 {
+    int read(Def3 peer) { return peer.b; }
+    public static void main(String[] args) {
+        Def3 peer = new Def3();
+        System.out.println(peer.read(peer));
+        System.out.println(new Def4().read(peer));
+    }
+}
+class Def4 {
+    int read(Def1 other) { return other.c; }
+}
+~~~
+
+~~~bash
+javac --release 17 -d out p1/Def1.java p2/Def3.java
+java -cp out p2.Def3
+~~~
+
+Expect `20` then `30`. Def3 can read the inherited protected field through a Def3. The unrelated Def4 uses the public field.
+
+<Doubts>
+
+<Doubt title="What if the parameter of Def3.read is declared Def1?">
+
+`peer.b` now fails compilation. In this cross-package subclass body the qualifier must have type Def3 or a subtype. The caller passing a Def3 at runtime cannot repair it.
+
+</Doubt>
+
+<Doubt title="Could Def4 access b if it moved into p1?">
+
+Yes. Protected access also includes same-package access. A subclass relationship is unnecessary there.
+
+</Doubt>
+
+</Doubts>
+
+[JLS §6.6.2.1 · Access to protected members](https://docs.oracle.com/javase/specs/jls/se17/html/jls-6.html#jls-6.6.2.1)
 
 #### 4.18.3 Subpackages are separate packages
 
@@ -72,7 +117,7 @@ And:
 package com.school.service;
 ~~~
 
-Although their names share a common prefix, they are separate packages for access- control purposes.
+Although their names share a common prefix, they are separate packages for access-control purposes.
 
 A class in `com.school.service` cannot access a package-private field in `com.school` merely because it is in a subpackage.
 
@@ -114,13 +159,25 @@ Helper.class
 Calculator.class
 ~~~
 
-The public top-level class name must match the source filename under the normal
-
-`javac` file-based compilation rules.
+With ordinary file-based `javac`, the public top-level type determines the filename.
 
 A helper class can also be launched directly if it is loadable and provides a valid entry point; it does not need to be public merely to possess a `main()` method.
 
-Access control restricts which code can refer to declarations. A private member belongs to its declaring class's access boundary, while public, protected and package access have distinct rules.
+<Remember>
+
+Check where the code lives, where the member is declared and the receiver’s declared type. A subpackage is a different package.
+
+</Remember>
+
+<Interview title="Can a private nested helper read private state of its enclosing class?">
+
+**What about an unrelated class in the same source file?** Sharing a file grants no private access. **Can the helper be private at top level?** Top-level classes have public or package access.
+
+**Best interview answer**
+
+Code inside the same enclosing top-level type can access its private members, including from a nested helper. If the helper is static, it still needs an object to read a private instance field. Moving the helper into an unrelated top-level class changes the access boundary even if the source filename stays the same. I’d keep it nested when that private relationship is intentional.
+
+</Interview>
 
 <ReasoningCheck>
 

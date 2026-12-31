@@ -1,8 +1,8 @@
-### What is heap memory?
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
 
-The heap is the JVM runtime area used for class instances and arrays.
+A teacher creates a student and a marks array, then returns them to a report builder. Both need lifetimes independent of the creating call.
 
-Unlike JVM stacks, the heap is shared among threads.
+**Interview definition.** The heap is the shared JVM runtime area from which class instances and arrays are logically allocated. An object can survive while any live path still reaches it.
 
 ~~~java
 Student student = new Student();
@@ -40,11 +40,23 @@ public class HeapDemo {
 
 The figure shows local references, primitive instance fields, reference instance fields and array elements separately. String internals are omitted.
 
-Notice that a reference can itself be stored inside a heap object.
+HeapDemo prints nothing. To check the diagram, insert `System.out.println(student.rollNumber + marks[0]);` after the array declaration. The reference in `student` leads to 101 and the first array element holds 85, so the sum is 186. The local `number` stays in the frame model.
 
-The rule is not "all references are on the stack."
+<Doubts>
 
-A reference's storage depends on where and how the reference variable is declared.
+<Doubt title="Where is the name reference itself?">
+
+Inside the Student object. The String is a separate object. A local, an instance field and an array element can each hold a reference.
+
+</Doubt>
+
+<Doubt title="Does sharing a heap expose every student to every thread?">
+
+A thread needs a way to reach that student. Giving another thread a reference also raises visibility and synchronization questions.
+
+</Doubt>
+
+</Doubts>
 
 #### 4.4.2 Stack vs heap
 
@@ -82,7 +94,7 @@ A typical HotSpot object may contain more than just its declared fields.
 
 <SourceFigure src="/assets/java/memory-and-types/page-20-figure-1.webp" description={"Illustrative HotSpot object layout: mark word, class information pointer, instance fields and alignment padding."} width={951} height={503} />
 
-Object alignment
+Padding can round the size up to the required object alignment.
 
 The object header supports runtime operations such as class identification, locking and identity-hash-related information.
 
@@ -117,17 +129,9 @@ This is an example, not a Java specification guarantee. Use Java Object Layout (
 
 #### 4.4.4 TLAB — Thread-Local Allocation Buffer
 
-Although the heap is shared, many JVM allocations do not require every thread to compete for the same allocation pointer.
-
-HotSpot can reserve a small heap allocation area for an individual thread.
-
-This is called a Thread-Local Allocation Buffer.
+A <Term title="TLAB" href="#section-4-2" lesson="4.2 · Per-thread and shared state">A thread-local allocation buffer is a slice of heap reserved for a thread’s fast allocations. For a small array, moving a private pointer can avoid a shared allocation lock.</Term> reduces coordination for frequent small allocations. Objects created there can subsequently be shared.
 
 <SourceFigure src="/assets/java/memory-and-types/page-21-figure-1.webp" description={"Shared Java heap; Thread 1 TLAB; Thread 2 TLAB; Obj; Obj; Obj; Free; Obj; Obj; Free; Free; Fast allocations within reserved heap space"} width={951} height={485} />
-
-A TLAB is still part of the heap, not part of the JVM stack.
-
-Objects allocated within it are ordinary heap objects and may later be accessed by other threads if safely published.
 
 #### 4.4.5 Escape analysis and scalar replacement
 
@@ -169,9 +173,23 @@ return 10 + 20;
 
 This is why it is misleading to claim that every `new` expression necessarily causes a permanent, observable physical heap allocation.
 
-Do not confuse allocation elimination with a guaranteed JVM feature that places every non-escaping object on the stack. Optimization is implementation- and execution- dependent.
+Do not confuse allocation elimination with a guaranteed JVM feature that places every non-escaping object on the stack. Optimization is dependent on the runtime and the execution profile.
 
-The heap provides logical storage for objects and arrays. Allocation creates an instance and initializes its fields under Java's rules. Variables can refer to that instance from different places, including other objects and active frames.
+<Remember>
+
+Locate the variable first, then its target. Objects include their fields. Arrays include their elements. Layout and allocation shortcuts depend on the runtime.
+
+</Remember>
+
+<Interview title="Will creating a Point inside a loop always allocate on the stack?">
+
+**What if you put each point in a long-lived list?** The objects now escape the method. Their contents and identity can be observed later.
+
+**Best interview answer**
+
+The JVM model treats each new Point as an object on the heap. If only its coordinates contribute to a sum, an optimizing compiler may keep those values directly and eliminate the allocation. That is scalar replacement. If I publish the point to a list, its identity may matter. I’d measure actual allocation under the target workload before claiming a particular optimization.
+
+</Interview>
 
 <ReasoningCheck>
 

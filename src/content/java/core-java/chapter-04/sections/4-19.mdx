@@ -1,36 +1,22 @@
-Your original notes on page 7 identify four commonly taught categories of nested classes but do not explain them individually.
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
 
-Let us complete that topic.
+A report needs a formatter that never reads a specific student. Giving the formatter its own top-level file makes sense if other features reuse it. If only the report understands it, nesting can communicate that ownership.
 
-### What is a nested class?
-
-A nested class is a class declared within the scope of another class or interface.
-
-Nested classes
+**Interview definition.** A nested class is declared inside another class or interface. A static nested member class has no implicit <Term title="enclosing instance" href="#section-4-20" lesson="4.20 · Member inner classes">The particular outer object associated with an inner instance. Two screens can each have a listener bound to a different screen.</Term>.
 
 <SourceFigure src="/assets/java/memory-and-types/page-95-figure-1.webp" description={"Nested classes include static nested and member inner classes, local classes and anonymous classes."} width={951} height={510} />
 
-classes; implicitly static nested types have additional rules.
+This diagram covers ordinary classes. A nested interface and a member record, for example, are implicitly static.
 
 ### Why use nested classes?
 
-Suppose a class requires a small helper type that is meaningful only within its implementation.
-
-Declaring that helper inside the relevant outer class can: Improve encapsulation.
-
-Keep closely related behavior together.
-
-Avoid unnecessary top-level types.
-
-Support callback implementations.
-
-Provide access to applicable enclosing state.
+Nesting keeps helpers close to their owner, limits exposed names and can express callbacks or access to an enclosing object. Choose it for a real relationship.
 
 A nested class is still a class. It does not automatically become an instance of the enclosing class.
 
 #### 4.19.1 Static nested classes
 
-A static nested class is a member class declared using `static` .
+A static nested class is a member class declared using `static`.
 
 ~~~java
 class Outer {
@@ -54,8 +40,6 @@ nested.show();
 ~~~
 
 ### Complete program
-
-StaticNestedDemo.java
 
 <Download id="static-nested-demo" />
 
@@ -104,25 +88,27 @@ Expected output:
 50
 ~~~
 
-A static nested class has no implicit enclosing Outer instance.
-
-It can directly access applicable static members of Outer, including private members.
-
-To access Outer instance state, it needs an explicit Outer reference.
+`new Outer.Nested()` constructs just the helper. `display()` reads the shared 100. The explicit `outer` argument supplies the object needed to read its private 50. Passing an object to a call need not keep it beyond that call.
 
 ### Memory representation
 
 <SourceFigure src="/assets/java/memory-and-types/page-98-figure-1.webp" description={"Outer class — static shared = 100; Local reference; Nested object; nested; No implicit Outer; instance reference; No Outer object is required for this creation."} width={951} height={453} />
 
-### Important doubt: Are all methods of a static nested class
+<Doubts>
 
-### static?
+<Doubt title="Are all methods of a static nested class static?">
 
-No.
+No. `nested.display()` runs on a Nested instance. Calling `Outer.Nested.display()` as written would fail compilation.
 
-The modifier `static` on the class declaration describes its relationship to the enclosing class.
+</Doubt>
 
-It does not require every field or method inside the nested class to be static.
+<Doubt title="Can I construct two independent helpers?">
+
+Yes. Static describes the relationship to Outer. Each Nested object can have its own fields and identity.
+
+</Doubt>
+
+</Doubts>
 
 ~~~java
 class Outer {
@@ -141,7 +127,21 @@ class Outer {
 
 Every Nested object can have its own instance state.
 
-Nested classes organize types inside another class's declaration. A static nested class has no implicit enclosing instance. An inner class instance associated with an enclosing instance can access that instance's members under Java's rules.
+<Remember>
+
+Nesting groups names. Static removes the need for an outer instance. Each helper can still own state and receive ordinary instance calls.
+
+</Remember>
+
+<Interview title="Would you make an import validator a static nested class?">
+
+**What if several services use it?** A top-level type may express reuse more clearly. **What if it edits its owner?** Consider an explicit parameter or a member inner class.
+
+**Best interview answer**
+
+If the validator belongs only to the importer and needs no particular importer instance, a private static nested class is a good fit. It can keep its own validation state and accept inputs explicitly. That makes its dependencies clear and avoids an implicit path back to the importer. If several services need the same rules I’d promote it to a separate type.
+
+</Interview>
 
 <ReasoningCheck>
 

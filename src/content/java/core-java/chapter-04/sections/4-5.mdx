@@ -1,62 +1,117 @@
-This section addresses one of the biggest sources of confusion in your original notes.
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
+import { ClassState } from '../../../../../components/interactive/java-core/ClassState'
+
+Before the first student enrols, the JVM already needs to know what a Student looks like. After 100 enrolments it needs 100 sets of marks. Which information can all those students share?
+
+**Interview definition.** The Method Area is the JVM’s shared logical home for per-class structures. <Term title="HotSpot" href="#section-4-2" lesson="4.2 · Runtime areas">The JVM implementation used by many OpenJDK builds. Its memory layout is one way to satisfy the JVM specification.</Term> uses native Metaspace for much of the class metadata and a Code Cache for generated machine instructions.
 
 #### 4.5.1 Method Area
 
-The Method Area is a logical runtime memory area defined by the JVM specification.
+The JVM specification describes the information a conforming runtime must provide. That includes a runtime constant pool for each class or interface, field and method descriptions, and code for methods, constructors and initializers. It leaves the physical layout to the implementation. Another JVM can make different storage choices. [JVMS §2.5.4–5](https://docs.oracle.com/javase/specs/jvms/se17/html/jvms-2.html#jvms-2.5.4)
 
-It holds per-class structures such as:
+#### Read a declaration two ways
 
-Runtime constant pools.
+~~~java
+static int count = 100;
+~~~
 
-Field and method information.
-
-Method and constructor code.
-
-Other class-related runtime information.
-
-The JVM specification does not mandate its exact physical location or memory- management implementation.
+**Metadata** describes the field. Its name is `count`, its type is `int` and its modifier is `static`. The **value** is initially zero during preparation and becomes 100 when the initializer executes. Incrementing the value leaves all three facts intact.
 
 #### 4.5.2 Metaspace
 
-Metaspace is a HotSpot-specific implementation mechanism used to store class metadata in native memory.
+A loaded class occupies memory even at zero instances. Here is how to follow one update on modern HotSpot.
 
-Before Java 8, HotSpot used a memory area called Permanent Generation, or PermGen, for substantial class-related information.
+| Question | Where to look | After one increment |
+| --- | --- | --- |
+| What is `count`? | Class metadata in native Metaspace | Still a static int |
+| What is its current value? | Static storage on the heap-resident `Student.class` object, called the mirror | 101 |
+| Whose marks changed? | The receiving Student object on the heap | Only the receiver’s field |
+| What is running? | A frame on the calling thread’s JVM stack | Local slot 0 initially holds `this` for an instance call |
+
+[HotSpot class mirrors](https://github.com/openjdk/jdk17u/blob/master/src/hotspot/share/oops/instanceMirrorKlass.hpp) · [Metaspace allocation](https://github.com/openjdk/jdk17u/blob/master/src/hotspot/share/memory/metaspace.hpp)
+
+<Doubts>
+
+<Doubt title="If there is a Method Area, why allocate Metaspace too?">
+
+These describe different levels. The specification requires class information. HotSpot needs real storage for that information. Drawing two independent copies of the same metadata would count it twice.
+
+</Doubt>
+
+<Doubt title="Is there one class mirror per Student?">
+
+There is one mirror for this loaded class identity. Each Student has its own instance fields. Two defining class loaders can create distinct identities for the same binary name, each with its own static state.
+
+</Doubt>
+
+</Doubts>
+
+Through Java 7, HotSpot used the Permanent Generation (PermGen) for much class information. In Java 8, native Metaspace replaced PermGen. The specification still describes a Method Area.
 
 <SourceFigure src="/assets/java/memory-and-types/page-23-figure-1.webp" description={"HotSpot through Java 7 used PermGen. Java 8 and later use native-memory-based Metaspace for class metadata."} width={951} height={180} />
 
-Java 8 onward
-
-Java 7 and earlier
-
-Metaspace
-
-PermGen
-
-Native-memory-based class metadata
-
-Older HotSpot class metadata storage.
-
-storage.
-
-Metaspace can grow subject to available memory and JVM configuration.
-
-An application loading excessive numbers of classes, or retaining obsolete class loaders, may eventually encounter:
+Native memory is finite. New classes need space and obsolete loaders can hold entire groups of classes alive. Reaching an imposed limit or failing to obtain enough metadata storage can produce this error.
 
 ~~~text
 java.lang.OutOfMemoryError: Metaspace
 ~~~
 
-### What information is stored in Metaspace?
+#### One method, two receivers
 
-In modern HotSpot, it contains substantial runtime information about loaded classes, including method metadata, class structure and internal runtime representations. It does not mean that every piece of information associated with a class must be physically stored there.
+Predict which number changes if you replace `second.bonus()` with `first.bonus()`.
 
-For example, the `java.lang.Class` object representing a loaded class is itself a heap object.
+~~~java filename=ClassState.java verify
+public class ClassState {
+    static class Student {
+        static int count = 100;
+        int marks = 70;
+        void bonus() {
+            this.marks += 5;
+            count++;
+        }
+    }
+    public static void main(String[] args) {
+        Student first = new Student();
+        Student second = new Student();
+        second.bonus();
+        System.out.println(first.marks + " " + second.marks);
+        System.out.println(Student.count);
+    }
+}
+~~~
+
+~~~text
+70 75
+101
+~~~
+
+Here `count` starts at a previously recorded total and counts awards. The class initializer runs once. Each construction sets its own `marks` to 70. The call copies the reference in `second` into the receiver slot. `this.marks` selects that object’s field, while `count++` updates shared state. Switching the call prints `75 70` and then `101`.
+
+Try the same method with 100 students. Each square represents a distinct instance. Changing roster size begins a fresh run. Watch which values change and which description stays the same.
+
+<ClassState />
+
+<Doubts>
+
+<Doubt title="Do 100 objects need 100 copies of bonus?">
+
+No. They each have marks. Method information belongs to the class. Each active call has its own logical frame. A compiler can produce different optimized versions of the method independently of the instance count.
+
+</Doubt>
+
+<Doubt title="Could bonus be static?">
+
+A static method has no implicit `this`. It could take a Student parameter and modify `student.marks` explicitly. Writing `this.marks` inside it would fail compilation.
+
+</Doubt>
+
+</Doubts>
 
 #### 4.5.3 Runtime constant pool
 
 Every loaded class or interface has a runtime constant pool derived from its class-file constant pool.
 
-Consider:
+Think of a class file as referring to some members by name and type. At runtime the JVM connects these symbolic entries to the right classes, fields and methods.
 
 ~~~java
 class Demo {
@@ -77,55 +132,46 @@ java/io/PrintStream.println
 "Hello Java"
 ~~~
 
-During class linking and execution, the JVM uses and resolves these references as required.
-
-The runtime constant pool is not the same thing as the String intern pool.
+The field reference names `System.out` and its type. The call names a `println` overload that accepts a String. Resolution can happen lazily. The text literal also has a pool entry, but the object that the literal denotes has a separate identity.
 
 #### 4.5.4 String pool
 
-Consider:
+Ask two different questions. Which symbols does this class use? Look in its runtime constant pool. Which String is canonical for a particular text? Ask `intern()`. Predict all three reference comparisons before checking the result.
 
-~~~java
-String a = "Java";
-
-String b = "Java";
-
-String c = new String("Java");
-System.out.println(a == b);
-
-System.out.println(a == c);
-
-System.out.println(a == c.intern());
+~~~java filename=PoolTrace.java verify
+public class PoolTrace {
+    public static void main(String[] args) {
+        String a = "Java";
+        String b = "Java";
+        String c = new String("Java");
+        System.out.println(a == b);
+        System.out.println(a == c);
+        System.out.println(a == c.intern());
+    }
+}
 ~~~
-
-Output:
 
 ~~~text
 true
 false
+true
 ~~~
 
-<SourceFigure src="/assets/java/memory-and-types/page-25-figure-1.webp" description={"true; Heap; a; Interned String; \"Java\"; b; Separate String object; c; \"Java\""} width={951} height={579} />
+<SourceFigure src="/assets/java/memory-and-types/page-25-figure-1.webp" description={"Heap; a; Interned String; \"Java\"; b; Separate String object; c; \"Java\""} width={951} height={579} />
 
-String literals refer to interned String objects. In modern HotSpot, these String objects reside on the heap.
+1. Both literals denote the same interned heap object.
+2. `new` creates a distinct wrapper with equal text. `a.equals(c)` would be true.
+3. `c.intern()` returns the canonical reference already held by `a`. It leaves `c` pointing at the distinct object.
 
-An explicit `new String("Java")` produces a distinct String instance, even though its text content is identical.
-
-The diagram illustrates object identity, not the internal character storage of each String.
-
-String pooling, StringBuilder, wrapper caches and immutability will be explored in more detail in Chapter 5.
+The diagram tracks object identity. The two Strings may share internal storage. Chapter 5 develops pooling, immutability, wrapper caches and StringBuilder.
 
 #### 4.5.5 Code Cache
 
-When the JVM identifies frequently executed methods or code paths, its JIT compiler may compile bytecode into native machine code.
-
-HotSpot stores generated executable code in its Code Cache.
+An interpreter can execute bytecode directly. HotSpot’s just-in-time (JIT) compiler can use execution profiles to turn busy methods or loops into machine instructions. Keeping those instructions in its Code Cache saves repeated interpretation at the cost of compilation time and native memory.
 
 <SourceFigure src="/assets/java/memory-and-types/page-26-figure-1.webp" description={"A class method’s bytecode can be compiled by the JIT to machine code stored in the Code Cache."} width={951} height={197} />
 
-If you create 1,000 Student objects, the JVM does not normally create 1,000 independent copies of every Student method.
-
-Method implementations are associated with their defining class. The currently executing method receives its own invocation state through its frame.
+Creating 1,000 instances increases instance state. Calling one method a million times on a **single** instance could instead make that method a compilation candidate. Neither count guarantees a compilation.
 
 #### 4.5.6 Method Area vs Metaspace
 
@@ -136,9 +182,23 @@ Method implementations are associated with their defining class. The currently e
 | Describes required per-class structures | Stores substantial class metadata |
 | Physical layout not prescribed | Specific to JVM implementation |
 
-Interview answer: Metaspace is not a universal synonym for the Method Area. It is one implementation-specific mechanism used by HotSpot to store class metadata.
+<Remember>
 
-Separate the JVM specification's logical method area from a concrete runtime implementation. HotSpot uses Metaspace for much class metadata and a Code Cache for generated native code. Heap objects remain Java objects regardless of where a particular implementation keeps its class metadata.
+Method Area describes what the JVM needs. Metaspace holds much of HotSpot’s class metadata. The mirror holds static values. The Code Cache holds generated instructions.
+
+</Remember>
+
+<Interview title="Why does a plugin server exhaust Metaspace with plenty of free heap?">
+
+**What did Metaspace replace?** PermGen, starting in HotSpot 8. **Can class metadata be reclaimed?** For ordinary named classes, the defining loader must become reclaimable before unloading is possible. A permanent registry of plugin callbacks can prevent that.
+
+**What would you check?** Compare loaded and unloaded class counts over successive reloads. Trace a surviving old loader back to an owner. Distinguish continuous class generation in one live loader from obsolete loaders retained by callbacks.
+
+**Best interview answer**
+
+I’d separate Java objects from the information describing their classes. The JVM calls that logical area the Method Area. HotSpot keeps much of the metadata in native Metaspace, so extra heap alone may do nothing. I’d check whether each reload generates more classes or leaves a loader alive. If a listener holds the old plugin, unregistering it can allow its loader and classes to be reclaimed on a later collection.
+
+</Interview>
 
 <ReasoningCheck>
 

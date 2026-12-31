@@ -1,60 +1,61 @@
-What happens when two students share a class-level `college` field? Java creates separate instance state for each student, while one static field belongs to the loaded class.
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
 
-The original notes placed static variables exclusively in Metaspace. That is an overly specific memory model. Java defines which class owns a static field, and the JVM implementation determines its physical representation.
+A college renames itself. Should the registrar update every student? A field on the class can express one shared value while each record keeps a different roll number.
+
+**Interview definition.** A static field has one incarnation per declaring class identity. An instance field has one per object. The same binary name defined by another <Term title="class loader" href="#section-4-7" lesson="4.7 · Class loading">A runtime component that finds or defines classes. Two plugins may each define a separate school.Student.</Term> can therefore have a different counter.
 
 #### 4.6.1 Where are static variables actually stored?
 
-Java defines static fields as belonging to a class rather than an individual instance.
+Java specifies ownership. Modern HotSpot associates static values with the heap-resident `java.lang.Class` mirror and keeps substantial class metadata in native Metaspace.
 
-The physical storage of those fields is not prescribed by the Java language.
-
-In modern HotSpot, static field values are associated with the class's heap-resident
-
-`java.lang.Class` mirror, while substantial internal class metadata resides in
-
-Metaspace.
-
-Consider:
-
-~~~java
+~~~java filename=Roster.java verify
 class Student {
-
     static int count = 0;
-
     static String college = "SPIT";
-
     int rollNumber;
-
     String name;
+}
+public class Roster {
+    public static void main(String[] args) {
+        Student s1 = new Student();
+        Student s2 = new Student();
+        s1.rollNumber = 101;
+        s2.rollNumber = 102;
+        Student.count = 2;
+        System.out.println(s1.rollNumber + " " + s2.rollNumber);
+        System.out.println(Student.college + " " + Student.count);
+    }
 }
 ~~~
 
-Suppose we execute:
-
-~~~java
-Student s1 = new Student();
-
-Student s2 = new Student();
-
-s1.rollNumber = 101;
-s2.rollNumber = 102;
-
-Student.count = 2;
+~~~text
+101 102
+SPIT 2
 ~~~
 
 <SourceFigure src="/assets/java/memory-and-types/page-28-figure-1.webp" description={"Metaspace; Student runtime class metadata; Java heap; Student.class mirror; static count = 2; static college → \"SPIT\"; Student object A; Student object B; rollNumber = 101; rollNumber = 102; name = null; name = null; Instance fields; Instance fields; Simplified modern HotSpot model. Metadata, static field storage and ordinary instance state"} width={951} height={843} />
 
-are distinct.
+The two `name` fields still contain their default `null`. The one `college` slot points to the String. Assigning another college replaces that reference. In this version the explicit assignment sets the count. Creating a third Student alone would leave it at two.
 
-There is one Student `count` field for this loaded class definition, regardless of how many Student instances are created.
+<Doubts>
 
-If separate class loaders define distinct classes with the same binary name, those classes can have separate static state.
+<Doubt title="Why access the field as Student.count?">
+
+It makes ownership visible. Even a subclass that inherits the field shares that same slot unless it declares another field with that name.
+
+</Doubt>
+
+<Doubt title="Could two threads safely increment this counter?">
+
+`count++` involves reading, adding and writing. Concurrent calls can lose updates. Use consistent synchronization or an atomic counter when updates race.
+
+</Doubt>
+
+</Doubts>
 
 #### 4.6.2 Primitive and reference storage
 
-Your PDF correctly recognizes that primitive variable storage depends on where the variable is declared.
-
-The following table expands and corrects that understanding.
+Look at the declaration site before deciding where a value belongs.
 
 | Declaration | Value stored | Logical storage |
 | --- | --- | --- |
@@ -70,8 +71,6 @@ The following table expands and corrects that understanding.
 The physical representation of some of these values may be optimized during execution.
 
 #### 4.6.3 Wrapper object memory
-
-Your notes contain this example:
 
 ~~~java
 int a = 10;
@@ -109,17 +108,11 @@ Integer a = Integer.valueOf(10);
 
 The Integer object can be reused from a cache.
 
-### Important correction
-
-Your PDF's memory comparison table indicates that:
+### Declaration, allocation or reuse?
 
 ~~~java
 Student s;
 ~~~
-
-creates an object.
-
-It does not.
 
 That statement only declares a reference variable. Similarly, a String literal or a boxed Integer value may refer to an existing object rather than creating a fresh one.
 
@@ -127,7 +120,21 @@ We will return to these issues in Chapter 5.
 
 <JavaCoreLab id="memory-placement" />
 
-A static field is shared by the class, while each instance has separate instance fields. In HotSpot, the physical storage details of static values depend on runtime representation, so distinguish semantic ownership from diagram placement.
+<Remember>
+
+A primitive is a value. A reference is also a value. Its declaration site decides which frame, object or class owns the slot.
+
+</Remember>
+
+<Interview title="Why do two Integer variables sometimes compare equal with ==?">
+
+**What about 1000?** A cache may extend beyond the guaranteed range. **Which comparison expresses the business rule?** Use `equals` for numeric wrapper equality or `Objects.equals` if null is possible.
+
+**Best interview answer**
+
+Boxing converts a primitive to a wrapper reference. For certain constant expressions, including int values from minus 128 through 127, Java guarantees shared boxing identity. Two boxed tens can therefore compare equal by reference. Outside that guarantee the runtime may still reuse an object. I’d compare values explicitly and avoid making a program depend on how large a particular cache happens to be.
+
+</Interview>
 
 <ReasoningCheck>
 

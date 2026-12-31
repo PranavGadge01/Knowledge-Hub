@@ -1,12 +1,8 @@
-### Can Java have memory leaks?
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
 
-Yes.
+A request takes milliseconds. The service keeps its transcript forever. The collector can work correctly while the application steadily loses available space.
 
-A memory leak occurs when memory or resources remain retained even though the application no longer needs them.
-
-In Java, the garbage collector can correctly identify an object as reachable even when its retention is an application bug.
-
-This is sometimes called unintended object retention.
+**Interview definition.** A Java heap leak is unintended retention of objects beyond their useful lifetime through live references. Compare the <Term title="live set" href="#section-4-15" lesson="4.15 · Diagnose retention">Objects that remain reachable. Compare occupancy after similar collections under a stable workload to estimate trends.</Term> with the amount the business actually needs.
 
 #### 4.13.1 Unbounded static collections
 
@@ -70,7 +66,43 @@ The oldest entry is removed when the cache reaches its configured entry limit.
 
 This is a simple, single-threaded FIFO example. A real cache may require concurrency control, a memory-weight limit, expiration and better eviction policies.
 
+Put this driver next to the downloaded BoundedCache and add this method inside BoundedCache to observe the policy directly.
+
+~~~java
+int size() { return cache.size(); }
+~~~
+
+~~~java filename=CacheTest.java
+public class CacheTest {
+    public static void main(String[] args) {
+        BoundedCache cache = new BoundedCache();
+        for (int i = 0; i < 12; i++) {
+            cache.add(new byte[1024]);
+        }
+        System.out.println(cache.size());
+    }
+}
+~~~
+
+The result is `10`. Additions eleven and twelve evict the two oldest entries. Test larger payloads below.
+
 <JavaCoreLab id="cache" />
+
+<Doubts>
+
+<Doubt title="Does final make the cache safe?">
+
+It prevents reassigning the field. The collection still accepts new entries. Ten entries also need a byte budget if individual uploads can be huge.
+
+</Doubt>
+
+<Doubt title="Why can used heap keep growing after eviction?">
+
+The old arrays can wait for collection, and another owner might still have a path. Check after comparable collections before inferring a leak.
+
+</Doubt>
+
+</Doubts>
 
 #### 4.13.2 Memory leaks caused by listeners
 
@@ -171,71 +203,31 @@ Normal allocation and collection pattern
 
 <SourceFigure src="/assets/java/memory-and-types/page-67-figure-1.webp" description={"In a stable workload, heap occupancy rises between collections and falls back to a similar low level after collections."} width={951} height={515} />
 
-100 MB
-
-75 MB
-
-50 MB
-
-25 MB
-
-0 MB
-
-0
-
-1
-
-2
-
-3
-
-4
-
-5
-
-6
-
-7
-
-8
-
-9
-
-Heap used
-
 Heap usage increases during allocation and falls when garbage is reclaimed.
 
 Possible increasing live set or memory leak
 
 <SourceFigure src="/assets/java/memory-and-types/page-68-figure-1.webp" description={"The low points after collections trend upward in this example, suggesting a growing retained live set."} width={951} height={522} />
 
-0
-
-1
-
-2
-
-3
-
-4
-
-5
-
-6
-
-7
-
-8
-
-9
-
-Heap used
-
 Illustrative data: the post-collection baseline continues rising.
 
 A rising post-GC live set under a stable workload is a useful warning sign, but not proof of a leak. Legitimate cache warming, additional application data or changes in workload may also increase memory usage.
 
-A leak in Java can happen when an object is still reachable but the application no longer needs it. Automatic garbage collection cannot infer that business-level fact.
+<Remember>
+
+Identify the owner, the path and the intended end of use. Bound caches, detach callbacks and clear request state from reusable workers.
+
+</Remember>
+
+<Interview title="Why did one user’s details appear in another request?">
+
+**Where would you look first?** Inspect the request context on the reused worker. **What if processing throws?** Cleanup must run on that path too.
+
+**Best interview answer**
+
+A pool can give the next request the same worker thread. A ThreadLocal value can survive the previous handler’s return, retaining both the user data and everything reachable through it. I’d install the context at the request boundary and remove it in a finally block. I’d test two consecutive requests on one worker, including a failed first request, and check that no state crosses the boundary.
+
+</Interview>
 
 <ReasoningCheck>
 

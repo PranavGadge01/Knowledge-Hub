@@ -1,17 +1,15 @@
-### What is garbage?
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
 
-Your original notes define garbage as an object that has no reference pointing to it.
+Can two students keep each other alive forever by linking to each other? Start outside the pair and ask whether a running program can still reach either one.
 
-A more accurate definition is an object that is no longer reachable through relevant live reference paths, taking Java's reference-strength and lifecycle rules into account.
-
-An object can have references pointing to it and still be garbage.
+**Interview definition.** A tracing collector follows references from <Term title="GC roots" href="#section-4-1" lesson="4.1 · Follow a live path">Starting points supplied by the runtime. A live local in a running thread can lead to a student, as can a static field of a live class.</Term>. An isolated cycle of ordinary objects can become eligible for collection even with incoming references from within the cycle.
 
 #### 4.8.1 Object reachability
 
 Consider:
 
 ~~~java
-Student a = new Student();
+Student a = new Student(70);
 
 Student b = a;
 
@@ -20,7 +18,7 @@ a = null;
 
 Has the Student object become eligible for ordinary reclamation?
 
-No. The variable `b` still holds a reference to it.
+Assume `b` will be read again. It still reaches the student.
 
 ~~~java
 b = null;
@@ -78,13 +76,15 @@ A tracing garbage collector can reclaim this isolated cycle if no other live pat
 
 This is commonly called an island of isolation.
 
+IsolationDemo prints nothing. Draw the two arrows after the assignments. Now try the graph below. Turn off the direct root to C, check the path through A and B, then break the edge from A.
+
 <JavaCoreLab id="gc-reachability" />
 
 #### 4.8.4 Ways objects become unreachable
 
 | Situation | Example |
 | --- | --- |
-| Reference reassignment | `s = new Student();` |
+| Reference reassignment | `s = new Student(70);` |
 | Explicit null assignment | `s = null;` |
 | Method completion | Local references cease to be live |
 | Removal from collection | `list.remove(index);` |
@@ -95,13 +95,11 @@ In every case, other live references may prevent reclamation.
 
 #### 4.8.5 Can we force garbage collection?
 
-Java provides:
+Both forms below request collection.
 
 ~~~java
 System.gc();
 ~~~
-
-And:
 
 ~~~java
 Runtime.getRuntime().gc();
@@ -111,7 +109,37 @@ These request garbage collection. They do not guarantee immediate reclamation of
 
 A JVM may also be configured to ignore explicit GC requests. Avoid using `System.gc()` as a normal memory-management strategy in production applications.
 
-A GC root is a starting point from which a collector can discover reachable objects, for example references associated with executing threads or loaded classes. The collector follows reference edges to discover live objects.
+<Doubts>
+
+<Doubt title="Can an object survive with no local variable pointing at it?">
+
+Yes. A static roster can reach a list, which reaches each student. Follow the entire chain.
+
+</Doubt>
+
+<Doubt title="Do I need to assign null at the end of every method?">
+
+Usually the frame disappears or the runtime establishes the last use. Removing a stale entry in a long-lived collection is more useful than clearing a short-lived local.
+
+</Doubt>
+
+</Doubts>
+
+<Remember>
+
+Trace from roots, including indirect paths. Internal cycles alone do not keep objects alive. Eligible now and reclaimed now are different claims.
+
+</Remember>
+
+<Interview title="Why did clearing one edge leave C alive?">
+
+**How do you prove it?** Name another path from a root. **What if the only remaining path is weak?** Reference processing rules now matter. See 4.12.
+
+**Best interview answer**
+
+I’d start from every root in the graph. If C still has a direct root or can be reached through A and B, the collector must preserve it. Removing the last outside path can leave a cycle whose members reference one another. A tracing collector can reclaim that group later, even if none of its internal fields is null.
+
+</Interview>
 
 <ReasoningCheck>
 

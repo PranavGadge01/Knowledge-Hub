@@ -1,6 +1,10 @@
-#### 4.17.1 What does import actually do?
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
 
-An import declaration allows an applicable type or static member to be referred to using a shorter name within a compilation unit.
+An editor accepts `Student`, yet the application fails to start on another machine. Recognizing a name in source and finding a compiled class are separate jobs.
+
+**Interview definition.** Imports allow accessible types or static members to be named simply in a compilation unit. A classpath supplies search roots and archives for tools and class loaders. A named module also controls dependencies and exported packages.
+
+#### 4.17.1 What does import actually do?
 
 Without import:
 
@@ -49,7 +53,7 @@ Allows applicable accessible types directly within `java.util` to be resolved by
 
 It does not recursively import subpackages.
 
-For example, this does not import `java.util.concurrent.ConcurrentHashMap` .
+For example, this does not import `java.util.concurrent.ConcurrentHashMap`.
 
 You must use:
 
@@ -90,9 +94,7 @@ Static imports can improve readability for familiar mathematical constants and t
 
 Avoid excessive static imports when they make the source of an operation unclear.
 
-#### 4.17.3 What if two packages contain a class with the same
-
-### name?
+#### 4.17.3 What if two packages contain a class with the same name?
 
 For example, Java contains both:
 
@@ -112,7 +114,24 @@ java.sql.Date sqlDate =
     java.sql.Date.valueOf("2026-12-02");
 ~~~
 
-Java does not provide Python-style import aliases using `as` .
+Java does not provide Python-style import aliases using `as`.
+
+~~~java filename=Dates.java verify
+import java.util.*;
+import java.sql.*;
+public class Dates {
+    public static void main(String[] args) {
+        java.sql.Date exam = java.sql.Date.valueOf("2026-12-02");
+        System.out.println(exam);
+    }
+}
+~~~
+
+~~~text
+2026-12-02
+~~~
+
+Change only the declared type to `Date`. Both on-demand imports supply that simple name, so compilation fails before the initializer can run. A single-type import can select the intended Date.
 
 #### 4.17.4 Do wildcard imports consume more memory?
 
@@ -148,6 +167,22 @@ Linux/macOS:
 java -cp "out:lib/*" com.example.school.app.Main
 ~~~
 
+<Doubts>
+
+<Doubt title="What does the class loader append to out?">
+
+For `com.example.school.app.Main`, the expected path is `com/example/school/app/Main.class`. Pointing the classpath at the deepest folder would repeat the path.
+
+</Doubt>
+
+<Doubt title="Why did the IDE run it successfully?">
+
+A build tool or IDE may supply a dependency that the deployed launch command omits. Compare the actual runtime classpaths and module paths.
+
+</Doubt>
+
+</Doubts>
+
 #### 4.17.6 JAR files
 
 JAR stands for Java Archive.
@@ -170,9 +205,7 @@ Run our application using the JAR on the classpath:
 java -cp school.jar com.example.school.app.Main
 ~~~
 
-An executable JAR with suitable manifest information can also be launched using `java`
-
-`-jar` .
+An executable JAR with suitable manifest information can also be launched using `java -jar school.jar`.
 
 Maven and Gradle automate many of these tasks for larger applications.
 
@@ -191,7 +224,7 @@ module com.example.school {
 }
 ~~~
 
-A module descriptor is normally placed in a file called `module-info.java` .
+A module descriptor is normally placed in a file called `module-info.java`.
 
 `requires` declares a module dependency.
 
@@ -208,9 +241,23 @@ Public visibility alone does not necessarily make a type accessible across named
 | Uses `package` declaration | Uses `module-info.java` |
 | Supports package-private access | Controls exports and reflective openness |
 
-For our initial Spring Boot learning journey, ordinary classpath-based projects will be sufficient. Modules are introduced here for completeness. \[Chapter 7. Packages and Modules\]
+For named modules, a consumer generally needs readability and the provider must export the package for normal public API use. <Term title="Access control" href="#section-4-18" lesson="4.18 · Access rules">Source-level permissions on types and members. A public class can still contain private data.</Term> still applies within that exported API. [JLS §7](https://docs.oracle.com/javase/specs/jls/se17/html/jls-7.html)
 
-An import helps the compiler resolve a simple source-level name. It neither copies a class nor creates an instance. The classpath tells tools where to find classes and resources, while modules organize named dependencies and accessibility rules.
+<Remember>
+
+An import shortens a name. A classpath locates files. A JAR groups them. A module declares dependencies and visibility.
+
+</Remember>
+
+<Interview title="A class compiled yesterday. Today it fails with NoClassDefFoundError. What changed?">
+
+**What if the file exists?** Check the first cause. An earlier initialization failure can leave the class erroneous. **What about ClassNotFoundException?** An explicit lookup such as `Class.forName` can throw it.
+
+**Best interview answer**
+
+I’d look at the earliest failure and the exact binary name. If the VM cannot resolve a required class at runtime, I’d compare the deployed JAR contents and launch paths with the compilation environment. If the message says it could not initialize the class, I’d find the earlier initializer exception. Adding another import cannot fix either runtime problem.
+
+</Interview>
 
 <ReasoningCheck>
 

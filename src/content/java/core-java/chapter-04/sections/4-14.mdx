@@ -1,3 +1,9 @@
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
+
+A runaway recursive method and a growing archive can both stop a service. Read the failure message before changing memory settings.
+
+**Interview definition.** StackOverflowError means an execution needs more stack than allowed. OutOfMemoryError signals an unsatisfied allocation or resource request. Its detail message narrows down the exhausted resource.
+
 #### 4.14.1 StackOverflowError
 
 A StackOverflowError commonly occurs when a thread requires more stack space than is available.
@@ -62,7 +68,7 @@ Run this intentionally failing exercise only in an isolated local JVM with a sma
 
 ~~~bash
 javac HeapExhaustionDemo.java
-java -Xmx32m HeapExhaustionDemo
+java -Xmx32m -cp . HeapExhaustionDemo
 ~~~
 
 The retained list prevents its arrays from becoming unreachable.
@@ -75,7 +81,7 @@ An eventual heap allocation failure is expected. Do not run this example as part
 | --- | --- |
 | Java heap space | Heap allocation cannot be satisfied |
 | Metaspace | Class metadata storage exhausted |
-| Compressed class space | Class metadata pointer space exhausted |
+| Compressed class space | Space for class structures used with compressed class pointers exhausted |
 | GC overhead limit exceeded | JVM spends excessive effort collecting with little recovery under applicable policies |
 | Unable to create native thread | Thread count, OS resources or native memory exhausted |
 | Direct buffer memory | NIO direct-memory allocation limit or related exhaustion |
@@ -106,6 +112,22 @@ java -Xms128m -Xmx512m -XX:+UseG1GC -Xlog:gc* MyApp
 
 These are HotSpot options. Exact availability can depend on the JVM and platform.
 
+<Doubts>
+
+<Doubt title="Could a larger heap make native thread creation harder?">
+
+Yes. Under a fixed process or container budget, a larger committed heap can leave less room for native stacks and other allocations. Check OS thread limits too.
+
+</Doubt>
+
+<Doubt title="Will increasing the stack fix the recursive program?">
+
+It may allow more calls. Without a stopping condition the recursion still continues. For legitimate deep input, consider an explicit work list.
+
+</Doubt>
+
+</Doubts>
+
 #### 4.14.5 Why -Xmx is not the entire application's RAM usage
 
 Suppose we configure:
@@ -118,11 +140,29 @@ This limits the Java heap, not the whole Java process.
 
 The JVM may also need memory for Metaspace, thread stacks, native libraries, GC bookkeeping, JIT code and direct buffers.
 
+### Count the space left over
+
+With a 2,048 MiB limit, 1,024 MiB heap budget, 100 platform threads at 1 MiB each and 300 MiB for other costs, the model leaves 624 MiB. Try doubling the thread count. These are planned capacities. <Term title="Resident memory" href="#section-4-15" lesson="4.15 · Process measurements">The process pages currently present in physical memory. A reservation can exist before pages are touched.</Term> can differ substantially.
+
 <JavaCoreLab id="budget" />
 
 This distinction is particularly important when deploying Java applications on VPS instances, Docker containers and memory-constrained cloud environments.
 
-A memory failure can occur in different runtime areas. Excessive recursion can exhaust a thread's stack. Continuous heap retention can prevent an object allocation from succeeding. Class metadata and native resources have their own limits.
+<Remember>
+
+Read the error suffix. Check call depth, retained objects, class metadata, direct buffers or native threads. A heap limit covers only one part of the process.
+
+</Remember>
+
+<Interview title="The heap is half empty. How can a service still run out of memory?">
+
+**What if the process vanished without a Java exception?** Check the operating system or container termination record. A kill can precede any JVM diagnostic.
+
+**Best interview answer**
+
+I’d first separate a Java error from an external process termination. If Java reports Metaspace, I’d inspect loaded classes and class loaders. For native thread creation I’d check thread counts, OS limits and native headroom. An external kill calls for process and container metrics. Increasing the heap without that evidence could leave even less room for the resource that needs it.
+
+</Interview>
 
 <ReasoningCheck>
 

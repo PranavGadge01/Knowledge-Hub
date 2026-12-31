@@ -1,12 +1,8 @@
-Until now, we have mostly used ordinary Java references.
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
 
-~~~java
-Student student = new Student();
-~~~
+A student profile is essential while it is open. A thumbnail can be recreated. A cleanup service might only need a notification. Holding everything with ordinary references gives all three the strongest lifetime.
 
-Java also provides special reference objects through the `java.lang.ref` package.
-
-These allow an application to interact with garbage collection and object reachability in more controlled ways.
+**Interview definition.** Reachability depends on the strongest remaining path to a <Term title="referent" href="#section-4-8" lesson="4.8 · Trace live paths">The target object tracked by a reference wrapper. In a weak reference to a student, the Student is the referent. The wrapper is also an object.</Term>. The Java reference API lets a program track objects with different retention and notification rules.
 
 <SourceFigure src="/assets/java/memory-and-types/page-54-figure-1.webp" description={"Strong reference; Ordinary reference that keeps an object strongly reachable.; SoftReference; May be cleared in response to memory demand.; WeakReference; Can be cleared when the object becomes weakly reachable.; PhantomReference; Supports reachability notifications and post-mortem cleanup mechanisms."} width={951} height={487} />
 
@@ -17,7 +13,7 @@ Conceptual ordering of reference strength, not numerical probabilities of collec
 Ordinary Java references are strong references.
 
 ~~~java
-Student student = new Student();
+Student student = new Student(70);
 ~~~
 
 An object that remains strongly reachable is not eligible for ordinary garbage collection merely because the application is under memory pressure.
@@ -28,13 +24,13 @@ Student another = student;
 student = null;
 ~~~
 
-The object remains strongly reachable through `another` , assuming that reference remains live.
+The object remains strongly reachable through `another`, assuming that reference remains live.
 
 Strong references are used in almost every ordinary Java application.
 
 #### 4.12.2 SoftReference
 
-A soft reference permits the JVM to clear its referent according to its reference- processing policy, commonly in response to memory demand.
+A soft reference permits the JVM to clear its referent according to its reference-processing policy, commonly in response to memory demand.
 
 <Download id="soft-demo" />
 
@@ -61,11 +57,11 @@ public class SoftDemo {
 }
 ~~~
 
-If the referent has been cleared, `get()` returns null.
+Expect `Data available` while the soft reference can supply its array, or `Recreate data` once cleared. Save the result of `get()` before using it.
 
 ### Use case: Memory-sensitive caches
 
-Soft references have historically been used for caches containing expensive-to- recreate data.
+Soft references have historically been used for caches containing expensive-to-recreate data.
 
 However, soft-reference retention is not a predictable cache expiration policy.
 
@@ -75,7 +71,7 @@ For production caches, an explicit maximum size, weight limit and expiration pol
 
 A weak reference does not keep its referent strongly or softly reachable.
 
-Once an object becomes weakly reachable, the garbage collector can clear its associated weak references as part of reference processing.
+When the collector determines weak reachability it clears the relevant weak references together. Registered references may be enqueued then or later.
 
 <Download id="weak-demo" />
 
@@ -116,6 +112,42 @@ After: false
 ~~~
 
 The second line is not guaranteed. The timing of garbage collection and reference processing is nondeterministic.
+
+<Doubts>
+
+<Doubt title="If I sleep longer, will After always be false?">
+
+No. Sleep controls this thread’s delay. It cannot force the collector to discover a particular object. Even the first observation needs the target to stay strongly reachable up to the read.
+
+</Doubt>
+
+<Doubt title="How do I test the empty case reliably?">
+
+Call `clear()` on the wrapper in a test. That deterministically removes its referent without relying on a collection. Manual clearing alone does not enqueue it.
+
+</Doubt>
+
+</Doubts>
+
+~~~java filename=ReferenceRead.java verify
+import java.lang.ref.WeakReference;
+public class ReferenceRead {
+    public static void main(String[] args) {
+        WeakReference<String> ref = new WeakReference<>("Amit");
+        String held = ref.get();
+        ref.clear();
+        System.out.println(held);
+        System.out.println(ref.get());
+    }
+}
+~~~
+
+~~~text
+Amit
+null
+~~~
+
+The saved local still holds the String. Clearing the wrapper changes what a subsequent lookup can return.
 
 ### Correct way to use a weak reference
 
@@ -191,15 +223,7 @@ WeakHashMap is not a universal replacement for a properly bounded cache.
 
 A phantom reference is used when an application needs notification related to an object's phantom reachability.
 
-Unlike a soft or weak reference:
-
-~~~text
-phantom.get()
-~~~
-
-always returns null.
-
-A phantom reference is commonly associated with a `ReferenceQueue` .
+`phantom.get()` always returns `null`. Retain the reference wrapper itself until notification. Keep cleanup information separately, with no strong path back to the referent. Enqueuing reports a reachability event and says nothing precise about when the bytes are reused.
 
 <SourceFigure src="/assets/java/memory-and-types/page-59-figure-1.webp" description={"Object; Initially strongly reachable; Phantom reachability; Collector determines applicable lifecycle state; ReferenceQueue; PhantomReference is enqueued; Cleanup logic; Process associated external resource information"} width={951} height={544} />
 
@@ -255,7 +279,7 @@ null
 Phantom reference received
 ~~~
 
-The program may instead print `No notification observed` .
+The program may instead print `No notification observed`.
 
 The one-second timeout prevents the experiment from waiting indefinitely.
 
@@ -265,18 +289,32 @@ Java's `Cleaner` API builds upon related reference-processing mechanisms, but ex
 
 #### 4.12.6 Reference comparison
 
-| Refere nce | Keeps object strongly reachable? | Can retrieve referent? | Typical purpose |
+| Reference | Keeps object strongly reachable? | Can retrieve referent? | Typical purpose |
 | --- | --- | --- | --- |
 | Strong | Yes, while reference is live | Yes | Normal object usage |
 | Soft | No | Until cleared | Memory-sensitive references |
 | Weak | No | Until cleared | Associations that should not independently retain objects |
-| Phanto m | No | Never through `get()` | Reachability notification |
+| Phantom | No | Never through `get()` | Reachability notification |
 
-The Java API distinguishes these reference categories and provides `ReferenceQueue` for notification of relevant reachability transitions. \[java.lang.ref (Java SE 17 & JDK 17)\]
+[Java 17 reference API and reachability definitions](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/ref/package-summary.html)
 
 <JavaCoreLab id="references" />
 
-Reference strengths allow different interactions with garbage collection. A weak reference can become cleared when its referent is weakly reachable. Soft and phantom references have different specified clearing and notification uses. Ordinary references remain strong by default.
+<Remember>
+
+Strong keeps a target alive. Soft allows policy-based clearing. Weak lets the target go when stronger paths disappear. Phantom provides notification without retrieval.
+
+</Remember>
+
+<Interview title="Why can a WeakHashMap still keep every student alive?">
+
+**What if the value stores the key?** Trace map → value → key. **Would a phantom reference close a file on time?** Its notification has no deadline. Use explicit close.
+
+**Best interview answer**
+
+I’d inspect the values first. A WeakHashMap holds keys weakly but values strongly. If a value stores its Student key, that gives the map an ordinary path back to the student and defeats the weak association. I’d remove that back-reference or store just the data I need. For predictable cache size I’d use explicit eviction and measure the retained entries.
+
+</Interview>
 
 <ReasoningCheck>
 

@@ -2223,22 +2223,22 @@
             "Important correction from your original notes"
           ],
           "representationDecision": "Retain the allocation/reuse lifecycle source figure and manual-versus-automatic comparison. The explicit correction prevents conflating automatic reclamation with resource cleanup.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "changes": "Copy versus construct, then clear local and static paths in separate steps.",
           "existingVisuals": "Existing SourceFigure component.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (6-8)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Removed duplicate figure labels and source commentary.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "Student ran with both edits and printed 75 1 and 70 2.",
+            "rendered": "Chromium at 1440 and 360 px in each theme, reduced motion at mobile width.",
+            "behavior": "See the topic checks, examples and browser coverage in the Chapter 4 teaching audit.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-04-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing SourceFigure component."
+          "status": "updated-and-verified",
+          "transformation": "Copy versus construct, then clear local and static paths in separate steps.",
+          "visualization": "StudentTrace with line focus and a conditional collection, plus manual release diagram."
         },
         {
           "id": "java-core-04:4-2",
@@ -2256,22 +2256,22 @@
             "4.2.2 Native method stack"
           ],
           "representationDecision": "Retain the JVM runtime-area figures and shared-versus-thread-local table. PC and native-stack details need short prose because implementations differ.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "changes": "Follow a grade update from the launcher to the executing instruction. Separate native allocations from PC semantics.",
           "existingVisuals": "Existing SourceFigure component.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (8-11)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Kept technical details and consolidated the introduction and recall points.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "AreaTrace printed 75.",
+            "rendered": "Chromium at 1440 and 360 px in each theme, reduced motion at mobile width.",
+            "behavior": "See the topic checks, examples and browser coverage in the Chapter 4 teaching audit.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-04-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing SourceFigure component."
+          "status": "updated-and-verified",
+          "transformation": "Follow a grade update from the launcher to the executing instruction. Separate native allocations from PC semantics.",
+          "visualization": "Runtime areas and two-thread PC figures."
         },
         {
           "id": "java-core-04:4-3",
@@ -2293,22 +2293,22 @@
             "4.3.4 Is every local variable stored on the physical stack?"
           ],
           "representationDecision": "Retain call-stack and bytecode/operand experiments plus the frame figure. They expose local-variable, operand-stack and return behavior step by step.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "changes": "Compare changing a parameter with changing its target, then return a reference from another call.",
           "existingVisuals": "Existing Download, JavaCoreLab, SourceFigure components plus jvm-stack, bytecode interactive labs.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (11-17)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Kept technical details and consolidated the introduction and recall points.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "StackDemo and FrameDemo printed 30. LifetimeTrace printed 85 and ParameterTrace printed 75.",
+            "rendered": "Chromium at 1440 and 360 px in each theme, reduced motion at mobile width.",
+            "behavior": "See the topic checks, examples and browser coverage in the Chapter 4 teaching audit.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-04-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing Download, JavaCoreLab, SourceFigure components plus jvm-stack, bytecode interactive labs."
+          "status": "updated-and-verified",
+          "transformation": "Compare changing a parameter with changing its target, then return a reference from another call.",
+          "visualization": "Call stack, bytecode, lifetime flow and original frame figure."
         },
         {
           "id": "java-core-04:4-4",
@@ -2331,22 +2331,22 @@
             "4.4.5 Escape analysis and scalar replacement"
           ],
           "representationDecision": "Retain stack-reference/heap-object, object-layout and TLAB figures. Keep the logical model and HotSpot/optimization caveats with the comparison table.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "changes": "Find a reference inside a Student and add the first array element to its roll number.",
           "existingVisuals": "Existing Download, SourceFigure components.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (17-22)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Kept technical details and consolidated the introduction and recall points.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "HeapDemo had no output. The added check printed 186.",
+            "rendered": "Chromium at 1440 and 360 px in each theme, reduced motion at mobile width.",
+            "behavior": "See the topic checks, examples and browser coverage in the Chapter 4 teaching audit.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-04-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing Download, SourceFigure components."
+          "status": "updated-and-verified",
+          "transformation": "Find a reference inside a Student and add the first array element to its roll number.",
+          "visualization": "Object field, header and TLAB diagrams."
         },
         {
           "id": "java-core-04:4-5",
@@ -2368,22 +2368,22 @@
             "4.5.6 Method Area vs Metaspace"
           ],
           "representationDecision": "Retain Method Area/Metaspace history, String-pool and code-cache figures. The text preserves specification concepts versus HotSpot implementation locations.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "changes": "Trace the field descriptor and mutable value separately. Run all three String comparisons.",
           "existingVisuals": "Existing SourceFigure component.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (22-26)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Replaced fragmented history labels. Recovered the third output line from the diagram caption.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "ClassState printed 70 75 then 101. Swapping the receiver gave 75 70 then 101. PoolTrace printed true, false, true.",
+            "rendered": "Chromium at 1440 and 360 px in each theme, reduced motion at mobile width.",
+            "behavior": "See the topic checks, examples and browser coverage in the Chapter 4 teaching audit.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-04-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing SourceFigure component."
+          "status": "updated-and-verified",
+          "transformation": "Trace the field descriptor and mutable value separately. Run all three String comparisons.",
+          "visualization": "ClassState with two or 100 students, plus the PermGen, identity and JIT figures."
         },
         {
           "id": "java-core-04:4-6",
@@ -2402,22 +2402,22 @@
             "Important correction"
           ],
           "representationDecision": "Retain the static/instance memory map and memory-placement lab. Keep modern HotSpot Class mirror storage and physical-optimization corrections explicit.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "changes": "Keep a shared college and count while assigning roll numbers to two students.",
           "existingVisuals": "Existing SourceFigure, JavaCoreLab components plus memory-placement interactive lab.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (26-30)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Joined the split class mirror explanation and separated wrapper identity from storage.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "Roster printed 101 102 then SPIT 2.",
+            "rendered": "Chromium at 1440 and 360 px in each theme, reduced motion at mobile width.",
+            "behavior": "See the topic checks, examples and browser coverage in the Chapter 4 teaching audit.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-04-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing SourceFigure, JavaCoreLab components plus memory-placement interactive lab."
+          "status": "updated-and-verified",
+          "transformation": "Keep a shared college and count while assigning roll numbers to two students.",
+          "visualization": "Placement explorer and class mirror diagram."
         },
         {
           "id": "java-core-04:4-7",
@@ -2437,22 +2437,22 @@
             "4.7.4 Class unloading"
           ],
           "representationDecision": "Retain class lifecycle figure and class-loading lab. Preserve loading without initialization, active-use triggers, unloading and bootstrap-loader inspection output.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "changes": "Move initialization earlier by replacing the constant expression with a method call.",
           "existingVisuals": "Existing SourceFigure, Download, JavaCoreLab components plus class-loading interactive lab.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (31-36)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Kept technical details and consolidated the introduction and recall points.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "LoaderDemo ran. ClassInitDemo initialized before 30 and before 100 after the edit.",
+            "rendered": "Chromium at 1440 and 360 px in each theme, reduced motion at mobile width.",
+            "behavior": "See the topic checks, examples and browser coverage in the Chapter 4 teaching audit.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-04-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing SourceFigure, Download, JavaCoreLab components plus class-loading interactive lab."
+          "status": "updated-and-verified",
+          "transformation": "Move initialization earlier by replacing the constant expression with a method call.",
+          "visualization": "Loading and initialization controls with the original phase diagram."
         },
         {
           "id": "java-core-04:4-8",
@@ -2473,22 +2473,22 @@
             "4.8.5 Can we force garbage collection?"
           ],
           "representationDecision": "Retain root-path/cycle figure and reachability lab. The model shows why an isolated cycle can be reclaimed and why nulling one alias is insufficient.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "changes": "Remove an alternate path and trace an isolated cycle.",
           "existingVisuals": "Existing SourceFigure, Download, JavaCoreLab components plus gc-reachability interactive lab.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (36-41)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Kept technical details and consolidated the introduction and recall points.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "IsolationDemo exited silently. Root and edge changes tested in Chromium.",
+            "rendered": "Chromium at 1440 and 360 px in each theme, reduced motion at mobile width.",
+            "behavior": "See the topic checks, examples and browser coverage in the Chapter 4 teaching audit.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-04-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing SourceFigure, Download, JavaCoreLab components plus gc-reachability interactive lab."
+          "status": "updated-and-verified",
+          "transformation": "Remove an alternate path and trace an isolated cycle.",
+          "visualization": "GC root graph and reachability lab."
         },
         {
           "id": "java-core-04:4-9",
@@ -2511,22 +2511,22 @@
             "Algorithm comparison"
           ],
           "representationDecision": "Retain the reference-counting, mark/sweep/compact/copy figures and algorithm experiment. Keep fragmentation/copy-space tradeoffs without implying one universal collector algorithm.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "changes": "Compare four-slot gaps with a single eight-slot gap after packing.",
           "existingVisuals": "Existing SourceFigure, JavaCoreLab components plus gc-algorithms interactive lab.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (41-45)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Kept technical details and consolidated the introduction and recall points.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "Worked layout and free-run model checked. No Java allocator timing claim.",
+            "rendered": "Chromium at 1440 and 360 px in each theme, reduced motion at mobile width.",
+            "behavior": "See the topic checks, examples and browser coverage in the Chapter 4 teaching audit.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-04-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing SourceFigure, JavaCoreLab components plus gc-algorithms interactive lab."
+          "status": "updated-and-verified",
+          "transformation": "Compare four-slot gaps with a single eight-slot gap after packing.",
+          "visualization": "Mark, sweep, compaction and evacuation views."
         },
         {
           "id": "java-core-04:4-10",
@@ -2550,22 +2550,22 @@
             "objects?"
           ],
           "representationDecision": "Retain generational heap and remembered-reference figures with promotion experiment. Keep survivor aging, promotion and cross-generation caveats tied to the conceptual model.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "changes": "Store a child under an existing owner, then decide why the collector needs remembered edges.",
           "existingVisuals": "Existing SourceFigure, JavaCoreLab components plus promotion interactive lab.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (45-49)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Repaired a split heading and condensed the list of temporary objects.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "Directory printed 75. Promotion lab reached Old on the third survival.",
+            "rendered": "Chromium at 1440 and 360 px in each theme, reduced motion at mobile width.",
+            "behavior": "See the topic checks, examples and browser coverage in the Chapter 4 teaching audit.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-04-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing SourceFigure, JavaCoreLab components plus promotion interactive lab."
+          "status": "updated-and-verified",
+          "transformation": "Store a child under an existing owner, then decide why the collector needs remembered edges.",
+          "visualization": "Survivor and promotion simulation, age and card figures."
         },
         {
           "id": "java-core-04:4-11",
@@ -2589,22 +2589,22 @@
             "Garbage collector comparison"
           ],
           "representationDecision": "Retain collector timeline/region figures, tradeoff table and selection experiment. Avoid invented performance measurements; preserve collector/version/flag distinctions.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "changes": "Use one workload to check collector selection before discussing performance.",
           "existingVisuals": "Existing SourceFigure, JavaCoreLab components plus collector interactive lab.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (49-54)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Kept technical details and consolidated the introduction and recall points.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "Parallel and G1 startup logs verified. No benchmark inferred.",
+            "rendered": "Chromium at 1440 and 360 px in each theme, reduced motion at mobile width.",
+            "behavior": "See the topic checks, examples and browser coverage in the Chapter 4 teaching audit.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-04-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing SourceFigure, JavaCoreLab components plus collector interactive lab."
+          "status": "updated-and-verified",
+          "transformation": "Use one workload to check collector selection before discussing performance.",
+          "visualization": "Collector selector and concurrent work diagrams."
         },
         {
           "id": "java-core-04:4-12",
@@ -2628,22 +2628,22 @@
             "4.12.6 Reference comparison"
           ],
           "representationDecision": "Retain reference-strength and phantom-queue figures plus references lab. Keep get/clearing/enqueue semantics, non-determinism and cleanup caveats with full examples.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "changes": "Distinguish clearing a wrapper from collecting the target, and read a weak reference once.",
           "existingVisuals": "Existing SourceFigure, Download, JavaCoreLab components plus references interactive lab.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (54-61)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Kept technical details and consolidated the introduction and recall points.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "Four downloaded demos ran. ReferenceRead deterministically printed Amit then null.",
+            "rendered": "Chromium at 1440 and 360 px in each theme, reduced motion at mobile width.",
+            "behavior": "See the topic checks, examples and browser coverage in the Chapter 4 teaching audit.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-04-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing SourceFigure, Download, JavaCoreLab components plus references interactive lab."
+          "status": "updated-and-verified",
+          "transformation": "Distinguish clearing a wrapper from collecting the target, and read a weak reference once.",
+          "visualization": "Reference strength explorer and notification diagram."
         },
         {
           "id": "java-core-04:4-13",
@@ -2666,22 +2666,22 @@
             "4.13.6 Normal heap behavior vs suspected memory leak"
           ],
           "representationDecision": "Retain cache/listener retention and heap-trend figures plus cache experiment. Keep ThreadLocal cleanup and bounded-storage solutions with their ownership explanations.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "changes": "Run a FIFO cache driver and distinguish eviction from reclamation.",
           "existingVisuals": "Existing Download, SourceFigure, JavaCoreLab components plus cache interactive lab.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (62-68)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Removed repeated chart tick labels from article prose.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "CacheLeak compiled. BoundedCache with the size probe retained 10 after 12.",
+            "rendered": "Chromium at 1440 and 360 px in each theme, reduced motion at mobile width.",
+            "behavior": "See the topic checks, examples and browser coverage in the Chapter 4 teaching audit.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-04-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing Download, SourceFigure, JavaCoreLab components plus cache interactive lab."
+          "status": "updated-and-verified",
+          "transformation": "Run a FIFO cache driver and distinguish eviction from reclamation.",
+          "visualization": "Cache capacity graph, listener paths and live-set trends."
         },
         {
           "id": "java-core-04:4-14",
@@ -2701,22 +2701,22 @@
             "4.14.5 Why -Xmx is not the entire application's RAM usage"
           ],
           "representationDecision": "Retain error/flag tables and memory-budget lab. It shows why heap maximum differs from total process memory while code demonstrates stack/heap failures.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "changes": "Diagnose a failure by resource and compute a process budget.",
           "existingVisuals": "Existing Download, JavaCoreLab components plus budget interactive lab.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (68-72)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Kept technical details and consolidated the introduction and recall points.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "Isolated overflow and exhaustion produced the expected errors, with a 32 MiB heap limit.",
+            "rendered": "Chromium at 1440 and 360 px in each theme, reduced motion at mobile width.",
+            "behavior": "See the topic checks, examples and browser coverage in the Chapter 4 teaching audit.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-04-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing Download, JavaCoreLab components plus budget interactive lab."
+          "status": "updated-and-verified",
+          "transformation": "Diagnose a failure by resource and compute a process budget.",
+          "visualization": "Memory budget controls."
         },
         {
           "id": "java-core-04:4-15",
@@ -2750,22 +2750,22 @@
             "PART II — JAVA CLASS STRUCTURE"
           ],
           "representationDecision": "Use a searchable responsive symptom-to-route table beside the existing source screenshots and command examples.",
-          "changes": "Replaced the scattered diagnostic-tool list in section 4.15.4 with a symptom-to-diagnostic Markdown table. Preserved all commands, examples, screenshots, tool distinctions, NMT/JFR caveats, overhead/privacy warnings, metadata and anchors.",
+          "changes": "Interpret a histogram and distinguish occupied, resident, committed and retained storage.",
           "existingVisuals": "Existing Download, SourceFigure components.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (72-81)."
           ],
-          "redundancyRemoved": "Consolidated repeated tool-selection prose into eight symptom rows without deleting diagnostic caveats.",
+          "redundancyRemoved": "Removed scattered log labels. Placed diagnostic provenance in the audit.",
           "verification": {
-            "content": "edited passage checked against current section and existing source/visual coverage; final MDX build/typecheck passed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "responsive table/tree inspected; interactive behavior not applicable",
+            "content": "MemoryInfo and MXBeanDemo ran. Three jcmd queries succeeded on the local lab.",
+            "rendered": "Chromium at 1440 and 360 px in each theme, reduced motion at mobile width.",
+            "behavior": "See the topic checks, examples and browser coverage in the Chapter 4 teaching audit.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-04-tutor.md"
           },
           "status": "updated-and-verified",
-          "transformation": "Replaced the scattered diagnostic-tool list in section 4.15.4 with a symptom-to-diagnostic Markdown table. Preserved all commands, examples, screenshots, tool distinctions, NMT/JFR caveats, overhead/privacy warnings, metadata and anchors.",
-          "visualization": "Existing Download, SourceFigure components."
+          "transformation": "Interpret a histogram and distinguish occupied, resident, committed and retained storage.",
+          "visualization": "Monitoring tool views, retained paths and GC event."
         },
         {
           "id": "java-core-04:4-16",
@@ -2789,22 +2789,22 @@
             "4.16.7 Package naming convention"
           ],
           "representationDecision": "Use a hierarchy tree for package containment and generated class-file placement, then keep code and command blocks for the compile/run sequence.",
-          "changes": "Converted the package overview and source/output directory listings to the existing accessible FileTree component; joined the two-file javac command into one copyable command. Preserved paths, filenames, code, output and package caveats.",
+          "changes": "Trace the declared type from its source through compilation into a package root.",
           "existingVisuals": "Existing FileTree, Download components.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (81-87)."
           ],
-          "redundancyRemoved": "Removed duplicated ASCII tree glyphs while retaining every directory and file.",
+          "redundancyRemoved": "Kept technical details and consolidated the introduction and recall points.",
           "verification": {
-            "content": "edited passage checked against current section and existing source/visual coverage; final MDX build/typecheck passed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "responsive table/tree inspected; interactive behavior not applicable",
+            "content": "School printed Amit. The unnamed-package Main printed Hello.",
+            "rendered": "Chromium at 1440 and 360 px in each theme, reduced motion at mobile width.",
+            "behavior": "See the topic checks, examples and browser coverage in the Chapter 4 teaching audit.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-04-tutor.md"
           },
           "status": "updated-and-verified",
-          "transformation": "Converted the package overview and source/output directory listings to the existing accessible FileTree component; joined the two-file javac command into one copyable command. Preserved paths, filenames, code, output and package caveats.",
-          "visualization": "Existing FileTree, Download components."
+          "transformation": "Trace the declared type from its source through compilation into a package root.",
+          "visualization": "Source and output trees. Runtime memory placement is outside this naming decision."
         },
         {
           "id": "java-core-04:4-17",
@@ -2830,22 +2830,22 @@
             "4.17.7 Packages vs modules"
           ],
           "representationDecision": "Retain the fully-qualified-name/class-file mapping source figure and import/classpath/module tables. Copyable commands and ambiguity examples explain compile-time names versus runtime lookup.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "changes": "Introduce an ambiguous Date and repair the name before launching the archive.",
           "existingVisuals": "Existing Download, SourceFigure components.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (87-92)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Kept technical details and consolidated the introduction and recall points.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "Dates printed 2026-12-02. Ambiguity rejected. StaticImportDemo ran. The school JAR printed Amit.",
+            "rendered": "Chromium at 1440 and 360 px in each theme, reduced motion at mobile width.",
+            "behavior": "See the topic checks, examples and browser coverage in the Chapter 4 teaching audit.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-04-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing Download, SourceFigure components."
+          "status": "updated-and-verified",
+          "transformation": "Introduce an ambiguous Date and repair the name before launching the archive.",
+          "visualization": "Package path diagram. Import resolution itself has no runtime allocation."
         },
         {
           "id": "java-core-04:4-18",
@@ -2864,22 +2864,22 @@
             "4.18.4 How many classes can one Java file contain?"
           ],
           "representationDecision": "Retain access/top-level-versus-nested tables and exact source programs. These are discrete language constraints rather than a new dynamic model.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "changes": "Change only a protected qualifier type and compare subclass and client code.",
           "existingVisuals": "Existing Download component.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (92-95)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Kept technical details and consolidated the introduction and recall points.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "Def3 printed 20 then 30. The Def1 parameter variant failed. Multi-class Main printed Hello.",
+            "rendered": "Chromium at 1440 and 360 px in each theme, reduced motion at mobile width.",
+            "behavior": "See the topic checks, examples and browser coverage in the Chapter 4 teaching audit.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-04-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing Download component."
+          "status": "updated-and-verified",
+          "transformation": "Change only a protected qualifier type and compare subclass and client code.",
+          "visualization": "Access matrix. Access legality is a compilation question here."
         },
         {
           "id": "java-core-04:4-19",
@@ -2901,22 +2901,22 @@
             "static?"
           ],
           "representationDecision": "Retain nested-class classification and static-nested memory figures. The absence of an implicit enclosing instance is the central relationship.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "changes": "Pass an explicit outer argument to one nested helper.",
           "existingVisuals": "Existing SourceFigure, Download components.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (95-98)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Kept technical details and consolidated the introduction and recall points.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "StaticNestedDemo printed 100 then 50.",
+            "rendered": "Chromium at 1440 and 360 px in each theme, reduced motion at mobile width.",
+            "behavior": "See the topic checks, examples and browser coverage in the Chapter 4 teaching audit.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-04-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing SourceFigure, Download components."
+          "status": "updated-and-verified",
+          "transformation": "Pass an explicit outer argument to one nested helper.",
+          "visualization": "Nested type tree and heap diagram."
         },
         {
           "id": "java-core-04:4-20",
@@ -2937,22 +2937,22 @@
             "One more detail about your class names"
           ],
           "representationDecision": "Retain member-inner memory figure and enclosing-instance lab. Preserve Outer.this shadowing and the original java1/temp.fun1/jav.var program.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "changes": "Select the enclosing instance, then contrast a static inner-class method.",
           "existingVisuals": "Existing Download, SourceFigure, JavaCoreLab components plus enclosing interactive lab.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (98-105)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Kept technical details and consolidated the introduction and recall points.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "InnerClassDemo printed 100 then 500. java1 printed a, b and 10. Java 15 target rejected the static method.",
+            "rendered": "Chromium at 1440 and 360 px in each theme, reduced motion at mobile width.",
+            "behavior": "See the topic checks, examples and browser coverage in the Chapter 4 teaching audit.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-04-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing Download, SourceFigure, JavaCoreLab components plus enclosing interactive lab."
+          "status": "updated-and-verified",
+          "transformation": "Select the enclosing instance, then contrast a static inner-class method.",
+          "visualization": "Enclosing graph and Outer.this table."
         },
         {
           "id": "java-core-04:4-21",
@@ -2971,22 +2971,22 @@
             "Can we modify an object through a captured final reference?"
           ],
           "representationDecision": "Retain captured-value/lifetime figure and complete local-class code. Keep final/effectively-final capture distinct from mutating an object reached by a captured reference.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "changes": "Compare an array reference with the shared state reachable through it.",
           "existingVisuals": "Existing Download, SourceFigure components.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (105-110)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Kept technical details and consolidated the introduction and recall points.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "LocalClassDemo printed SPIT, Amit and 40. Capture printed 2. Reassignment failed compilation.",
+            "rendered": "Chromium at 1440 and 360 px in each theme, reduced motion at mobile width.",
+            "behavior": "See the topic checks, examples and browser coverage in the Chapter 4 teaching audit.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-04-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing Download, SourceFigure components."
+          "status": "updated-and-verified",
+          "transformation": "Compare an array reference with the shared state reachable through it.",
+          "visualization": "Captured task and expired frame diagram."
         },
         {
           "id": "java-core-04:4-22",
@@ -3010,22 +3010,22 @@
             "Which type should you prefer?"
           ],
           "representationDecision": "Retain anonymous-class/lambda comparison matrix and complete interface/class examples. Exact code expresses constructor, this, capture and functional-interface distinctions.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "changes": "Change callback form and identify the receiver behind this.",
           "existingVisuals": "Existing Download component.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (110-118)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Kept technical details and consolidated the introduction and recall points.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "AnonymousDemo, AnonymousAnimal and NestedLab ran. Callback printed listener then screen.",
+            "rendered": "Chromium at 1440 and 360 px in each theme, reduced motion at mobile width.",
+            "behavior": "See the topic checks, examples and browser coverage in the Chapter 4 teaching audit.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-04-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing Download component."
+          "status": "updated-and-verified",
+          "transformation": "Change callback form and identify the receiver behind this.",
+          "visualization": "Receiver paths and nested-class comparison."
         },
         {
           "id": "java-core-04:4-23",
@@ -3046,22 +3046,22 @@
             "4.23.4 What happens if static initialization fails?"
           ],
           "representationDecision": "Retain initialization-order experiment and full parent/child/nested programs. It shows first active use and per-instance initialization without adding another duplicated timeline.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "changes": "Compare the second construction with the second active use after a failed initializer.",
           "existingVisuals": "Existing Download, JavaCoreLab components plus initialization interactive lab.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (118-125)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Consolidated the split class and instance introduction into an order table.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "Both constructor traces and NestedInitDemo ran. InitFailure printed ExceptionInInitializerError then NoClassDefFoundError.",
+            "rendered": "Chromium at 1440 and 360 px in each theme, reduced motion at mobile width.",
+            "behavior": "See the topic checks, examples and browser coverage in the Chapter 4 teaching audit.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-04-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing Download, JavaCoreLab components plus initialization interactive lab."
+          "status": "updated-and-verified",
+          "transformation": "Compare the second construction with the second active use after a failed initializer.",
+          "visualization": "Initialization timeline, order table and lab."
         },
         {
           "id": "java-core-04:4-24",
@@ -3087,22 +3087,22 @@
             "Project limitations"
           ],
           "representationDecision": "Retain bounded-versus-growing retention graph and diagnostic lab. Keep calculated payload, actual measurements and GC/environment limitations explicitly separate.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "changes": "Compare policy, actual retained bytes and measured heap for the same requests.",
           "existingVisuals": "Existing Download, SourceFigure, JavaCoreLab components plus memory-lab interactive lab.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (125-133)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Collected historical sample provenance in the audit and separated new runs.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "Both policies ran at 40 and 80 rounds. Clearing reported zero. Live heap, histogram and NMT checked.",
+            "rendered": "Chromium at 1440 and 360 px in each theme, reduced motion at mobile width.",
+            "behavior": "See the topic checks, examples and browser coverage in the Chapter 4 teaching audit.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-04-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing Download, SourceFigure, JavaCoreLab components plus memory-lab interactive lab."
+          "status": "updated-and-verified",
+          "transformation": "Compare policy, actual retained bytes and measured heap for the same requests.",
+          "visualization": "MemoryLab model, retention graph and process samples."
         },
         {
           "id": "java-core-04:4-25",
@@ -3121,22 +3121,22 @@
             "Official reference material"
           ],
           "representationDecision": "Retain revision component and source/verification/reference matrices. They provide the chapter mental model without repeating every prior tool screenshot.",
-          "changes": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
+          "changes": "Predict the report output, then follow the last class-level path and discuss isolation.",
           "existingVisuals": "Existing Revision component.",
           "preservedTechnicalDetails": [
             "Preserved the section definitions, examples, code/output, caveats, version-specific notes, references and source-page mapping (133-153)."
           ],
-          "redundancyRemoved": "No redundancy removed in this review.",
+          "redundancyRemoved": "Moved the source integration and prior verification discussion to the teaching audit.",
           "verification": {
-            "content": "structural MDX/registry/coverage review; full technical re-verification not claimed",
-            "rendered": "Passed Chromium rendering at 1440×1000 and 390×844 in light and dark themes. Checked the section title, anchor, article body and chapter overflow.",
-            "behavior": "See the site verification record for exercised controls and remaining coverage limits.",
+            "content": "Report printed 75. Revision and the review path rendered.",
+            "rendered": "Chromium at 1440 and 360 px in each theme, reduced motion at mobile width.",
+            "behavior": "See the topic checks, examples and browser coverage in the Chapter 4 teaching audit.",
             "siteRender": "passed",
-            "siteRecord": "docs/implementation/visual-learning-verification.md"
+            "siteRecord": "docs/implementation/chapter-04-tutor.md"
           },
-          "status": "reviewed-existing-treatment",
-          "transformation": "No new visual component was required in this review; retained the existing teaching structure and stable content.",
-          "visualization": "Existing Revision component."
+          "status": "updated-and-verified",
+          "transformation": "Predict the report output, then follow the last class-level path and discuss isolation.",
+          "visualization": "Report reference diagram and the chapter revision map."
         }
       ]
     },

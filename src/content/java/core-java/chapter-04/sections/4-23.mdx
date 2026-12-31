@@ -1,28 +1,16 @@
-Chapter 3 introduced constructor chaining and superclass initialization.
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
 
-Now we will combine everything we know about class loading, static fields, instance fields, initializer blocks and object creation.
+Why does the setup message appear once, while the constructor message appears twice? A class can be ready to use long before its last instance is created.
 
-There are two separate processes:
+**Interview definition.** Class initialization runs the required static initialization actions for a class identity. Instance initialization runs during each construction, starting from default field values and following the constructor chain.
 
-Class initialization
+| Stage | First new Child() | Second new Child() |
+| --- | --- | --- |
+| Class initialization if needed | Parent then Child | Already done |
+| Allocation | Fresh fields with defaults | Fresh fields with defaults |
+| Construction in this Java 17 example | Parent fields, block, body → Child fields, block, body | Same instance steps again |
 
-Instance initialization
-
-Static field initialization and static
-
-Instance field initialization, instance
-
-initializer blocks.
-
-initializer blocks and constructors.
-
-Normally occurs successfully once per
-
-Occurs for each ordinarily constructed
-
-loaded class de`fi`nition.
-
-object.
+Ordinary field initializers and blocks within a class follow textual order. A <Term title="constant variable" href="#section-4-7" lesson="4.7 · Initialization triggers">A final primitive or String initialized by a constant expression. A compiled read can use the value directly.</Term> has special rules.
 
 #### 4.23.1 Initialization without inheritance
 
@@ -102,8 +90,6 @@ Instance field initializers and instance initializer blocks execute during the c
 Compile-time constants have special initialization rules and should not be treated as ordinary runtime initializer expressions.
 
 #### 4.23.2 Initialization with inheritance
-
-InheritanceInitDemo.java
 
 <Download id="inheritance-init-demo" />
 
@@ -195,9 +181,27 @@ Child constructor
 
 <JavaCoreLab id="initialization" />
 
-#### 4.23.3 Advanced doubt: Does initializing an outer class
+<Doubts>
 
-### initialize its nested class?
+<Doubt title="Does a constructor calling this() repeat all the initializers?">
+
+No. The chain delegates to another constructor in the same class. The instance initializers for that class run once during construction, before the remaining constructor bodies finish.
+
+</Doubt>
+
+<Doubt title="Why avoid calling overridable methods in a constructor?">
+
+Dispatch can reach a child override before child initializers have run. For this Java 17 sequence, a child int field intended to start at 70 could still read as zero.
+
+</Doubt>
+
+</Doubts>
+
+The trace uses Java 17. Java 25 permits a restricted constructor prologue before an explicit constructor invocation. Check which statements execute early when reviewing newer code. [Java 17 construction](https://docs.oracle.com/javase/specs/jls/se17/html/jls-12.html#jls-12.5) · [Java 25 constructor bodies](https://docs.oracle.com/javase/specs/jls/se25/html/jls-8.html#jls-8.8.7)
+
+#### 4.23.3 Does initializing an outer class initialize its nested class?
+
+Suppose we add `static final int LIMIT = 10;` to Outer. Reading `Outer.LIMIT` alone triggers neither initializer. A call to a static method declared by `Outer` triggers its initialization if needed. The nested type has its own initialization trigger. Merely declaring it inside the outer class creates no additional active use. Does the outer call alone cause both initializers to run?
 
 Not automatically.
 
@@ -249,39 +253,48 @@ If Nested's initialization or method execution accesses an applicable non-consta
 
 #### 4.23.4 What happens if static initialization fails?
 
-~~~java
+~~~java filename=InitFailure.java verify
 class Configuration {
-
     static int value = initialize();
-
     static int initialize() {
-
-        throw new IllegalStateException(
-            "Configuration failed"
-        );
+        throw new IllegalStateException("Configuration failed");
+    }
+}
+public class InitFailure {
+    public static void main(String[] args) {
+        for (int attempt = 1; attempt <= 2; attempt++) {
+            try {
+                System.out.println(Configuration.value);
+            } catch (LinkageError problem) {
+                System.out.println(problem.getClass().getSimpleName());
+            }
+        }
     }
 }
 ~~~
 
-An active use of Configuration may initially fail with:
-
 ~~~text
 ExceptionInInitializerError
+NoClassDefFoundError
 ~~~
 
-Subsequent attempts to use the same erroneous class definition may fail with:
+The first read fails inside initialization. The unchecked exception in this example is wrapped. The second read finds the same class in an erroneous state. A message such as `Could not initialize class Configuration` directs you back to the first failure. Catching the errors here exposes the sequence for study.
 
-~~~text
-NoClassDefFoundError: Could not initialize class Configuration
-~~~
+<Remember>
 
-The latter message does not necessarily mean that the class file is missing.
+Initialize a class on qualifying use. Run instance steps for each new object. Check constants and nested types separately. A failed initializer changes later uses.
 
-It may mean that class initialization previously failed.
+</Remember>
 
-This is particularly important when diagnosing Java and Spring Boot startup errors.
+<Interview title="A Spring Boot service says a class could not initialize, but its JAR is present. What next?">
 
-Initialization has both class-level and instance-level steps. Class initialization runs when required and follows its ordering rules. Each new object gets default field values, the superclass construction chain, and the class's own instance initialization actions and constructor body.
+**Can I retry by constructing another instance?** An erroneous class stays erroneous for that class identity. **Would optional I/O belong here?** A separate startup operation can expose failures and support retries.
+
+**Best interview answer**
+
+I’d find the earliest exception on startup. A class can be present and load successfully but fail while computing a static field. In this example the first active use reports an initializer error and later uses report NoClassDefFoundError. I’d fix the underlying configuration and start with a fresh class identity. For operations that need retries I’d move the work out of static initialization.
+
+</Interview>
 
 <ReasoningCheck>
 

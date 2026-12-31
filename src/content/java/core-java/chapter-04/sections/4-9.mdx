@@ -1,6 +1,8 @@
-Garbage collection is not a single algorithm.
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
 
-Different collectors combine several algorithms and optimization techniques to identify unreachable objects, reclaim memory and reduce the effect of collection on application performance.
+The allocator needs six consecutive slots. Eight are free, split into two groups of four. An allocator looking for one continuous run still cannot satisfy this request.
+
+**Interview definition.** A collection algorithm specifies how to identify survivors and recover space. A collector can combine tracing, sweeping, compaction and copying strategies in different parts of the heap.
 
 #### 4.9.1 Reference counting
 
@@ -12,7 +14,7 @@ When the reference count reaches zero, the object can be reclaimed.
 
 <SourceFigure src="/assets/java/memory-and-types/page-41-figure-1.webp" description={"Two references; One reference; No references; Object; Object; Object; Count = 2; Count = 1; Count = 0; Simplified reference-counting model"} width={951} height={345} />
 
-### Major limitation: Circular references
+### Why cycles defeat simple reference counts
 
 If object A refers to B and B refers to A, both reference counts may remain greater than zero even after the application stops using them.
 
@@ -24,9 +26,9 @@ Java's mainstream HotSpot collectors instead primarily use tracing-based techniq
 
 Mark and sweep consists of two conceptual phases.
 
-Mark: Begin at GC roots and traverse the object graph, identifying live objects.
+1. **Mark.** Start at the roots and follow references to identify live objects.
 
-Sweep: Reclaim the memory occupied by objects that were not marked live.
+2. **Sweep.** Recover the space occupied by unmarked objects.
 
 <SourceFigure src="/assets/java/memory-and-types/page-42-figure-1.webp" description={"Initially A through H occupy the heap. Marking identifies A, C, D and G. Sweeping leaves the survivors in place with free gaps."} width={951} height={487} />
 
@@ -34,7 +36,7 @@ Sweep: Reclaim the memory occupied by objects that were not marked live.
 
 Mark and sweep can reclaim unreachable object cycles and does not necessarily need to move all surviving objects.
 
-### Disadvantage: Memory fragmentation
+### When free space is fragmented
 
 Although there is enough total free memory, it may be divided into many smaller gaps.
 
@@ -62,6 +64,18 @@ Copying is especially attractive when most objects in a collected area are short
 
 However, evacuation requires sufficient destination space and appropriate reference updating.
 
+### Make the same survivors fit
+
+In this toy layout, dots are free slots and letters are live objects. <Term title="Fragmentation" href="#section-4-14" lesson="4.14 · Allocation failures">Usable space is split into gaps. Even when the total is sufficient, a contiguous allocation may fail.</Term> matters when one allocation needs an unbroken run.
+
+~~~text
+Sweep       AA....BB....    largest gap 4
+Compact     AABB........    largest gap 8
+Copy        AABB            in a destination with room
+~~~
+
+Keep the live objects fixed in the lab. Change only the algorithm and compare the largest gap after each pass.
+
 <JavaCoreLab id="gc-algorithms" />
 
 ### Algorithm comparison
@@ -75,7 +89,37 @@ However, evacuation requires sufficient destination space and appropriate refere
 
 Real HotSpot collectors combine these ideas rather than implementing only one textbook algorithm.
 
-Garbage collection algorithms perform the shared task of distinguishing live from reclaimable objects. Marking discovers live objects. Sweeping recovers unused locations. Compacting moves objects where appropriate to create larger contiguous free regions, and copying moves live objects between regions.
+<Doubts>
+
+<Doubt title="Does moving an object invalidate my variable?">
+
+A moving collector maintains usable references through updates or indirection. Java identity is preserved. The labels A and B stay the same even if their locations change.
+
+</Doubt>
+
+<Doubt title="Why leave gaps if compaction can fix them?">
+
+Moving survivors and fixing references costs work. If small allocations fit available gaps, sweeping may already achieve the goal.
+
+</Doubt>
+
+</Doubts>
+
+<Remember>
+
+Tracing finds survivors. Sweeping frees dead slots. Compaction packs survivors. Evacuation moves them to a destination with capacity.
+
+</Remember>
+
+<Interview title="Which strategy fits a region full of temporary request data?">
+
+**What if nearly every object survives?** More copying and more destination space are needed. The usual advantage shrinks.
+
+**Best interview answer**
+
+I’d consider evacuation for a region where most objects die quickly. Once the collector identifies the few survivors, it can copy them out and reuse the entire source region. That makes the next allocations straightforward. I’d check survival rates and available destination space first. If most objects live, moving them all can become the expensive part of the collection.
+
+</Interview>
 
 <ReasoningCheck>
 

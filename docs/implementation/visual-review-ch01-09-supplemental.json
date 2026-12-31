@@ -286,20 +286,20 @@
           "Simplified HotSpot memory diagram, source-note integration and chapter connections"
         ],
         "representationDecision": "Keep the orientation close to the start of the chapter and retain its source context.",
-        "transformation": "Reviewed the existing treatment alongside the section-level changes.",
-        "visualization": "SourceFigure, comparison and reference tables, source figure",
+        "transformation": "Follow the student record from creation through cleanup and revisit prerequisites.",
+        "visualization": "HotSpot orientation map and 11 verified lesson destinations.",
         "preservedTechnicalDetails": [
           "Simplified HotSpot memory diagram, source-note integration and chapter connections"
         ],
-        "redundancyRemoved": "No edits to this supplemental article in this pass.",
+        "redundancyRemoved": "Source and reconstruction history is recorded in the chapter audit.",
         "verification": {
-          "content": "Checked the current article and its relationship to the notes, learning modes and source coverage record.",
-          "behavior": "See the site regression results for exercised controls.",
-          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "content": "Opened the introduction in four viewport/theme combinations and followed its 11 links.",
+          "behavior": "See the topic checks, examples and browser coverage in the Chapter 4 teaching audit.",
+          "rendered": "Chromium at 1440 and 360 px in each theme, reduced motion at mobile width.",
           "siteRender": "passed",
-          "siteRecord": "docs/implementation/visual-learning-verification.md"
+          "siteRecord": "docs/implementation/chapter-04-tutor.md"
         },
-        "status": "reviewed-existing-treatment"
+        "status": "updated-and-verified"
       }
     },
     {
@@ -311,20 +311,20 @@
           "JVM memory mental model, review tables and technical corrections"
         ],
         "representationDecision": "Keep recall cues and references in the quick revision route.",
-        "transformation": "Reviewed the existing treatment alongside the section-level changes.",
-        "visualization": "SourceFigure, comparison and reference tables, source figure",
+        "transformation": "Condense the 25 topics into one reference example, key comparisons and interview traps.",
+        "visualization": "Chapter map, comparison table and 35-term expandable glossary.",
         "preservedTechnicalDetails": [
           "JVM memory mental model, review tables and technical corrections"
         ],
-        "redundancyRemoved": "No edits to this supplemental article in this pass.",
+        "redundancyRemoved": "Source and reconstruction history is recorded in the chapter audit.",
         "verification": {
-          "content": "Checked the current article and its relationship to the notes, learning modes and source coverage record.",
-          "behavior": "See the site regression results for exercised controls.",
-          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "content": "Checked the glossary and layout in both sizes and themes.",
+          "behavior": "See the topic checks, examples and browser coverage in the Chapter 4 teaching audit.",
+          "rendered": "Chromium at 1440 and 360 px in each theme, reduced motion at mobile width.",
           "siteRender": "passed",
-          "siteRecord": "docs/implementation/visual-learning-verification.md"
+          "siteRecord": "docs/implementation/chapter-04-tutor.md"
         },
-        "status": "reviewed-existing-treatment"
+        "status": "updated-and-verified"
       }
     },
     {
@@ -336,20 +336,20 @@
           "Fourteen memory and class-structure experiments, with reconstruction provenance"
         ],
         "representationDecision": "Keep prediction prompts and simulations within reach of the corresponding lessons.",
-        "transformation": "Reviewed the existing treatment alongside the section-level changes.",
-        "visualization": "JavaCoreLab",
+        "transformation": "Add a three-level report interview and specific goals for each group of labs.",
+        "visualization": "Report code, three answer disclosures and 14 existing controls.",
         "preservedTechnicalDetails": [
           "Fourteen memory and class-structure experiments, with reconstruction provenance"
         ],
-        "redundancyRemoved": "No edits to this supplemental article in this pass.",
+        "redundancyRemoved": "Source and reconstruction history is recorded in the chapter audit.",
         "verification": {
-          "content": "Checked the current article and its relationship to the notes, learning modes and source coverage record.",
-          "behavior": "See the site regression results for exercised controls.",
-          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "content": "Exercised all fourteen labs. Verified their independent state and opened the new model answers.",
+          "behavior": "See the topic checks, examples and browser coverage in the Chapter 4 teaching audit.",
+          "rendered": "Chromium at 1440 and 360 px in each theme, reduced motion at mobile width.",
           "siteRender": "passed",
-          "siteRecord": "docs/implementation/visual-learning-verification.md"
+          "siteRecord": "docs/implementation/chapter-04-tutor.md"
         },
-        "status": "reviewed-existing-treatment"
+        "status": "updated-and-verified"
       }
     },
     {
@@ -361,20 +361,20 @@
           "Memory and class initialization prediction exercises and answer reveals"
         ],
         "representationDecision": "Keep the prediction prompts visible and let learners choose when to reveal answers.",
-        "transformation": "Reviewed the existing treatment alongside the section-level changes.",
-        "visualization": "PredictOutput, Object, String",
+        "transformation": "Explain how to predict behavior before opening answers. Preserve task IDs and code.",
+        "visualization": "Twelve existing code and prediction pairs.",
         "preservedTechnicalDetails": [
           "Memory and class initialization prediction exercises and answer reveals"
         ],
-        "redundancyRemoved": "No edits to this supplemental article in this pass.",
+        "redundancyRemoved": "Source and reconstruction history is recorded in the chapter audit.",
         "verification": {
-          "content": "Checked the current article and its relationship to the notes, learning modes and source coverage record.",
-          "behavior": "See the site regression results for exercised controls.",
-          "rendered": "Passed Chromium render in its learning mode at 1440×1000 in the light theme.",
+          "content": "Verified nine outputs and three compiler rejections. Checked reveal, persistence and return to section 4.8 in Chromium.",
+          "behavior": "See the topic checks, examples and browser coverage in the Chapter 4 teaching audit.",
+          "rendered": "Chromium at 1440 and 360 px in each theme, reduced motion at mobile width.",
           "siteRender": "passed",
-          "siteRecord": "docs/implementation/visual-learning-verification.md"
+          "siteRecord": "docs/implementation/chapter-04-tutor.md"
         },
-        "status": "reviewed-existing-treatment"
+        "status": "updated-and-verified"
       }
     },
     {

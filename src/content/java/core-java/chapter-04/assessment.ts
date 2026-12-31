@@ -31,12 +31,12 @@ export const interview: InterviewQuestion[] = [
   {
     "id": "what-is-metaspace",
     "question": "What is Metaspace?",
-    "answer": "Metaspace is HotSpot’s native-memory implementation for much runtime class metadata."
+    "answer": "HotSpot stores much of its class metadata in native Metaspace. For a field like static int count, its name, type and modifiers are descriptive information. The current value lives with the heap class mirror. Metaspace replaced PermGen in HotSpot 8."
   },
   {
     "id": "is-metaspace-the-same-as-the-method-area",
     "question": "Is Metaspace the same as the Method Area?",
-    "answer": "The method area is a JVMS logical concept. Metaspace implements much of that concept in HotSpot."
+    "answer": "The Method Area describes required class-level information such as method code and the runtime constant pool. Metaspace is one way HotSpot provides physical storage for much of that information. These labels describe different levels of the same design, so there is no required second copy."
   },
   {
     "id": "where-are-static-variables-stored",
@@ -51,7 +51,7 @@ export const interview: InterviewQuestion[] = [
   {
     "id": "does-every-object-contain-a-separate-copy-of-method-code",
     "question": "Does every object contain a separate copy of method code?",
-    "answer": "No. Method information is associated with the loaded class, with compiled machine code potentially in the Code Cache."
+    "answer": "No. A hundred Student instances share the class’s method information. Each active call has its own logical frame, with this identifying the receiver for an instance method. HotSpot may generate optimized machine code in the Code Cache independently of the object count."
   },
   {
     "id": "what-is-the-code-cache",
@@ -126,7 +126,7 @@ export const interview: InterviewQuestion[] = [
   {
     "id": "what-is-the-difference-between-soft-and-weak-references",
     "question": "What is the difference between soft and weak references?",
-    "answer": "Soft references are cleared at collector discretion in response to memory demand. Weak references can be cleared once a referent is only weakly reachable."
+    "answer": "A collector has discretion over soft retention in response to memory demand. When it determines weak reachability it clears the relevant weak references. No application timer controls that discovery. In both cases, read get() once into a local and handle null."
   },
   {
     "id": "why-does-phantomreference-get-return-null",
@@ -161,7 +161,7 @@ export const interview: InterviewQuestion[] = [
   {
     "id": "does-import-java-util-import-subpackages",
     "question": "Does import java.util.* import subpackages?",
-    "answer": "No. java.util.* does not bring in java.util.concurrent classes."
+    "answer": "No. java.util.* covers accessible types directly in java.util. The concurrent subpackage has its own name. Import java.util.concurrent.ConcurrentHashMap explicitly or qualify the type where you use it."
   },
   {
     "id": "does-importing-a-class-initialize-it",
@@ -176,7 +176,7 @@ export const interview: InterviewQuestion[] = [
   {
     "id": "can-an-inner-class-declare-static-methods-in-java-17",
     "question": "Can an inner class declare static methods in Java 17?",
-    "answer": "Yes. Java 16 relaxed the historical restrictions on static members of inner classes."
+    "answer": "Yes, beginning with Java 16 an inner class can declare ordinary static methods. A call such as temp.fun1() needs no temp instance. The method has no implicit this, even though an instance of that inner class would have an enclosing object."
   },
   {
     "id": "what-is-an-effectively-final-variable",
@@ -186,7 +186,7 @@ export const interview: InterviewQuestion[] = [
   {
     "id": "can-an-anonymous-class-declare-an-explicit-constructor",
     "question": "Can an anonymous class declare an explicit constructor?",
-    "answer": "No. Anonymous classes can use instance initializers and forward arguments to a superclass constructor."
+    "answer": "No. There is no declared class name to use for a constructor declaration. An expression like new Animal(\"Dog\") with an anonymous body supplies arguments to the superclass constructor. An instance initializer can then run extra setup."
   },
   {
     "id": "does-accessing-a-compile-time-constant-initialize-the-declaring-class",

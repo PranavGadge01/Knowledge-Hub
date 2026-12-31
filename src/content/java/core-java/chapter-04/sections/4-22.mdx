@@ -1,6 +1,8 @@
-An anonymous class is a class without an explicitly declared name, defined as part of an object creation expression.
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
 
-It is useful when a specialized implementation is needed at a particular location without defining a separate named class.
+One export needs a special completion callback. A named class is useful if several exports share it. At a single call site you can define the behavior exactly where the object is created.
+
+**Interview definition.** An anonymous class expression declares an unnamed class and creates an instance of it. It can implement an interface or extend an eligible class, with its own instance members and receiver.
 
 #### 4.22.1 Implementing an interface using an anonymous class
 
@@ -116,6 +118,8 @@ Custom sound
 
 The anonymous object participates in ordinary runtime polymorphism.
 
+The variable is typed as Animal. Runtime dispatch selects the override on the actual anonymous object.
+
 #### 4.22.3 Anonymous class constructors
 
 An anonymous class cannot declare an ordinary constructor using a class name because it has no explicit class name.
@@ -200,6 +204,52 @@ The observable operation in this example is equivalent, but the language and imp
 | Can extend an applicable class | Requires a suitable functional-interface target |
 | More verbose | More concise for small behavior |
 
+A <Term title="functional interface" href="#section-4-21" lesson="4.21 · Local tasks">An interface with a single abstract method contract, such as Runnable.run(). A local class can implement it too.</Term> provides the target type for a lambda. A lambda uses the enclosing meaning of `this`. Predict which label each callback prints.
+
+~~~java filename=Callback.java verify
+public class Callback {
+    String label = "screen";
+    void compare() {
+        Runnable listener = new Runnable() {
+            String label = "listener";
+            public void run() { System.out.println(this.label); }
+        };
+        Runnable action = () -> System.out.println(this.label);
+        listener.run();
+        action.run();
+    }
+    public static void main(String[] args) {
+        new Callback().compare();
+    }
+}
+~~~
+
+~~~text
+listener
+screen
+~~~
+
+~~~text
+listener.run() → this → anonymous object → label "listener"
+action.run()   → this → Callback object  → label "screen"
+~~~
+
+<Doubts>
+
+<Doubt title="Can I replace every anonymous class with a lambda?">
+
+No. A lambda needs a compatible functional interface. It cannot subclass Animal or introduce its own instance field like this listener.
+
+</Doubt>
+
+<Doubt title="Could the lambda retain the screen too?">
+
+Yes. Reading `this.label` needs the enclosing Callback. A long-lived registry retaining the callback can therefore retain the screen.
+
+</Doubt>
+
+</Doubts>
+
 Lambdas and their internal implementation will be explored in Chapter 8.
 
 #### 4.22.5 Complete comparison of all four nested-class types
@@ -211,14 +261,11 @@ Lambdas and their internal implementation will be explored in Chapter 8.
 | Requires enclosing object | No | Yes | Depends on context | Depends on context |
 | Can capture applicable local variables | Not from ordinary method scope | Not from ordinary method scope | Yes | Yes |
 | Can declare explicit constructor | Yes | Yes | Yes | No |
-| Typical use | Internal helper | Behavior tied to an outer object | Method- specific type | One-off implementatio |
-|  |  |  |  | n |
+| Typical use | Internal helper | Behavior tied to an outer object | Method-specific type | One-off implementation |
 
 ### Complete combined nested-class program
 
 The following example combines all four categories in one runnable program.
-
-NestedLab.java
 
 <Download id="nested-lab" />
 
@@ -296,7 +343,7 @@ Compile and execute:
 ~~~bash
 javac --release 17 NestedLab.java
 
-java NestedLab
+java -cp . NestedLab
 ~~~
 
 Verified output:
@@ -309,19 +356,17 @@ Hello Amit
 
 ### What class files are generated?
 
-I compiled the combined program and inspected the actual output files.
+A typical `javac` build gives these files. The binary names help identify which declarations produced classes.
 
+~~~text
 NestedLab.class Outer class
-
 NestedLab$Helper.class Static nested class
-
 NestedLab$Inner.class Member inner class
-
 NestedLab$1Local.class Local class
-
 NestedLab$1.class Anonymous class
+~~~
 
-The numbering of local and anonymous class binary names follows compiler- generated naming patterns and should not be relied upon as a stable public API.
+The numbering of local and anonymous class binary names follows compiler-generated naming patterns and should not be relied upon as a stable public API.
 
 ### Which type should you prefer?
 
@@ -335,7 +380,21 @@ Use a local or anonymous class when a specialized type is only required within a
 
 Use a lambda for concise functional-interface behavior where it is appropriate.
 
-An anonymous class creates an instance of an unnamed implementation or subclass in one expression. Its body can define overridden methods and additional implementation details.
+<Remember>
+
+An anonymous class has a receiver of its own. A lambda inherits the surrounding meaning of this. Pick by behavior, captured data and need for a type.
+
+</Remember>
+
+<Interview title="Why did replacing a listener with a lambda break removal?">
+
+**Which object does this name?** In an anonymous instance method it can mean the listener. Inside a lambda it can mean the surrounding screen. **How would you remove it?** Save the registered callback.
+
+**Best interview answer**
+
+I’d check whether the old listener passed this to unregister itself. In an anonymous class that can be the listener object. A lambda uses the enclosing meaning of this, so the same code can identify a different object or fail compilation. I’d keep a reference to the callback I registered and pass that same reference to removal when the screen closes.
+
+</Interview>
 
 <ReasoningCheck>
 

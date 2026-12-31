@@ -1,8 +1,8 @@
-This section is particularly important from a professional backend development perspective.
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
 
-Knowing that a memory leak is possible is useful. Knowing how to identify the objects responsible for it in a running application is much more valuable.
+The process monitor says 900 MiB. Java reports 240 MiB of used heap. Before subtracting the two figures, check what each instrument counts.
 
-Java provides several diagnostic tools through the JDK and its ecosystem.
+**Interview definition.** JVM diagnostics combine snapshots of memory pools, recorded events and object graphs to distinguish allocation pressure, retained heap and native growth. A <Term title="heap dump" href="#section-4-13" lesson="4.13 · Leaks and ownership">A snapshot of heap objects and their references. A path from a class to a cache entry can reveal the owner.</Term> can show who keeps a particular student alive.
 
 #### 4.15.1 Understanding memory measurements
 
@@ -23,8 +23,6 @@ Likewise, a garbage collector reclaiming objects does not necessarily mean the p
 #### 4.15.2 Runtime memory information
 
 Java's Runtime class provides basic heap-memory measurements.
-
-MemoryInfo.java
 
 <Download id="memory-info" />
 
@@ -63,7 +61,7 @@ public class MemoryInfo {
 }
 ~~~
 
-These measurements concern JVM heap memory rather than the entire operating- system process.
+These measurements concern JVM heap memory rather than the entire operating-system process.
 
 They may also change between individual measurements because allocation and garbage collection can continue.
 
@@ -103,6 +101,22 @@ The returned memory usage information includes values such as used, committed, i
 
 Non-heap memory reported through this API does not necessarily account for every native allocation made by the JVM process.
 
+<Doubts>
+
+<Doubt title="Can I subtract heap used from RSS to get native usage?">
+
+No. Used heap is a JVM accounting measure. Resident set size counts resident process pages, including shared pages, and committed heap pages need not all be resident.
+
+</Doubt>
+
+<Doubt title="Which number should fall after clearing a cache?">
+
+Its entry count should drop immediately. Used heap may fall after collection. Committed memory and RSS can remain high for reuse.
+
+</Doubt>
+
+</Doubts>
+
 #### 4.15.4 Choose a diagnostic path
 
 Start with the symptom, then collect the kind of evidence that can answer it.
@@ -117,7 +131,10 @@ Start with the symptom, then collect the kind of evidence that can answer it.
 | Need JVM events and application performance over time | Record with JFR and inspect with JMC. Available events depend on recording settings; GC logs show collection events. |
 | Need a graphical overview | JConsole (`jconsole`) covers memory, threads, class loading and management beans. VisualVM adds profiling, thread analysis and heap-dump inspection. |
 
-[visualvm.github.io](https://visualvm.github.io/?utm_source=chatgpt.com) · [openjdk.org](https://openjdk.org/projects/jmc/?utm_source=chatgpt.com) · eclipse.dev
+<details className="technical-details">
+<summary>Recognize the graphical tools</summary>
+
+[VisualVM](https://visualvm.github.io/) · [JDK Mission Control](https://openjdk.org/projects/jmc/) · [Eclipse Memory Analyzer](https://eclipse.dev/mat/)
 
 <SourceFigure src="/assets/java/memory-and-types/page-75-tool-323.webp" description={"JConsole interface thumbnail from the source"} width={902} height={750} />
 
@@ -129,11 +146,11 @@ Start with the symptom, then collect the kind of evidence that can answer it.
 
 VisualVM, MAT and JMC may require separate installation. They should not be assumed to be bundled with every JDK.
 
+</details>
+
 #### 4.15.5 jcmd — Java diagnostic commands
 
-`jcmd` is one of the most useful command-line tools for interacting with a running
-
-HotSpot JVM.
+Start with a local MemoryLab process you control. Use diagnostic tools from the same JDK under the same account. Inspect flags and heap information before considering heavier operations.
 
 First, list accessible JVM processes:
 
@@ -200,9 +217,7 @@ Some commands, especially heap dumps and class histograms, can have significant 
 
 #### 4.15.6 Understanding a class histogram
 
-The PDF author reports running `jcmd GC.class_histogram` against the memory demonstration program used later in this chapter.
-
-An excerpt from the actual run:
+In this sample from a MemoryLab run, read `[B` as byte arrays. Which row would you inspect for retained payload?
 
 | Class | Instances | Total shallow bytes |
 | --- | --- | --- |
@@ -242,21 +257,13 @@ In this simplified graph, removing the Cache object would also release the three
 
 ### How to diagnose a heap leak
 
-1\. Observe memory usage under a reasonably stable workload.
-
-2\. Check whether the live heap baseline continues to increase across comparable
-
-GC cycles.
-
-3\. Compare class histograms or heap dumps from different points in time.
-
-4\. Identify growing object types and large retained-memory structures.
-
-5\. Inspect paths to GC roots to find what retains those objects.
-
-6\. Correct the ownership, expiration or lifecycle issue in the application.
-
-7\. Repeat the same workload and verify that retention stabilizes.
+1. Observe memory usage under a reasonably stable workload.
+2. Check whether the live heap baseline continues to increase across comparable GC cycles.
+3. Compare class histograms or heap dumps from different points in time.
+4. Identify growing object types and large retained-memory structures.
+5. Inspect paths to GC roots to find what retains those objects.
+6. Correct the ownership, expiration or lifecycle issue in the application.
+7. Repeat the same workload and verify that retention stabilizes.
 
 #### 4.15.8 Native Memory Tracking — NMT
 
@@ -295,27 +302,12 @@ JFR provides event recordings that can be used to investigate JVM and applicatio
 Example:
 
 ~~~bash
-jcmd 12345 JFR.start name=memoryLab settings=profile duration=60s
-filename=memory.jfr
+jcmd 12345 JFR.start name=memoryLab settings=profile duration=60s filename=memory.jfr
 ~~~
 
 The resulting recording can be inspected with JDK Mission Control.
 
-Potentially useful events include:
-
-Garbage collection and pause events.
-
-Allocation-related events.
-
-Thread activity.
-
-CPU usage.
-
-Lock contention.
-
-Class loading.
-
-The exact recorded events depend on the recording configuration.
+Check the recording configuration for pauses, allocations, thread activity, CPU samples, lock contention and class loading.
 
 #### 4.15.10 Reading garbage collection logs
 
@@ -338,37 +330,31 @@ GC(3) Pause Young (Normal) (G1 Evacuation Pause)
 96M->25M(128M) 12.4ms
 ~~~
 
-Before collection
-
 <SourceFigure src="/assets/java/memory-and-types/page-81-figure-1.webp" description={"One GC log event breaks down to 96 MiB before collection, 25 MiB after collection, 128 MiB heap capacity and a 12.4 ms pause."} width={951} height={235} />
-
-After collection
-
-96 MiB
-
-25 MiB
-
-Reported heap capacity
-
-Pause duration
-
-128 MiB
-
-12.4 ms
 
 This illustrative collection reduced reported heap usage by approximately 71 MiB.
 
 One GC log entry alone cannot establish whether the application has a leak or a performance problem.
 
-The diagnostic commands and options in this section are based on the Java 17 troubleshooting and HotSpot tooling documentation. \[Diagnostic Tools; The jcmd Command; The java Command\]
+With a 128 MiB heap capacity in this example, 25 MiB remained in use. The 12.4 ms figure describes one pause. Compare many similar events to see whether the floor rises.
 
-### PART II — JAVA CLASS STRUCTURE
+[Java 17 diagnostic tools](https://docs.oracle.com/en/java/javase/17/troubleshoot/diagnostic-tools.html) · [jcmd command impact](https://docs.oracle.com/en/java/javase/17/docs/specs/man/jcmd.html) · [Java launcher](https://docs.oracle.com/en/java/javase/17/docs/specs/man/java.html)
 
-We have completed the memory-management portion of the chapter.
+<Remember>
 
-Now we will understand how Java organizes classes, files, packages and nested types, including how those structures influence object creation and memory retention.
+Use logs for trends, histograms for types, dumps for paths, and native tracking for HotSpot allocations. Protect diagnostic files because they can contain application data.
 
-Diagnostic tools observe different kinds of runtime state. A thread dump helps locate execution and blocking, a heap dump can show retained object graphs, and garbage-collection logs show collection events and timing.
+</Remember>
+
+<Interview title="The histogram is dominated by byte arrays. Is the cache leaking?">
+
+**What evidence would convince you?** Repeated growth after comparable collections, a path to the cache and entries older than its policy allows. **Would you dump immediately?** Check pause impact, space and access first.
+
+**Best interview answer**
+
+A histogram tells me how much shallow space those arrays occupy in aggregate. It can’t tell me which service retains them. I’d compare several samples under a stable workload, then inspect a suitable heap dump for owners and paths to roots. Once I find a retention policy violation, I’d fix it and repeat the same workload to check whether the live set stabilizes.
+
+</Interview>
 
 <ReasoningCheck>
 

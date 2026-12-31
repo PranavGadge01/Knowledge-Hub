@@ -1,4 +1,8 @@
-A non-static member class is an inner class associated with an enclosing instance.
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
+
+Two students each open an editor. A save button should update the record of the student who opened that editor. How does the button know its owner?
+
+**Interview definition.** A non-static member class is an inner class. Each ordinary instance is associated with a particular enclosing object. Its methods can use members of that object, including private state.
 
 ~~~java
 class Outer {
@@ -25,9 +29,9 @@ inner.show();
 
 Notice the difference from static nested class creation.
 
-#### 4.20.1 Complete member inner-class program
+The type is `Outer.Inner`. The expression before `.new` supplies the owner. With a <Term title="static nested class" href="#section-4-19" lesson="4.19 · Static nested classes">A member type that needs no enclosing object. Use new Outer.Nested() and pass any required data explicitly.</Term>, the type name alone suffices.
 
-InnerClassDemo.java
+#### 4.20.1 Complete member inner-class program
 
 <Download id="inner-class-demo" />
 
@@ -104,14 +108,10 @@ class GeneratedInner {
 
 This is a simplified illustration, not the exact generated Java source.
 
-The actual compiler may use a synthetic field conventionally named something like
-
-`this$0` , and may optimize unnecessary enclosing-instance storage.
-
-Inspect the generated class using:
+A compiler can generate a field such as `this$0` to hold the outer reference. Its name and even its presence when unused depend on the compiler. Inspect a compiled class from its output folder. Single quotes prevent PowerShell and Unix shells from expanding `$Inner`.
 
 ~~~bash
-javap -p "Outer$Inner"
+javap -classpath . -p 'Outer$Inner'
 ~~~
 
 #### 4.20.3 Outer.this and variable shadowing
@@ -169,13 +169,25 @@ This is called a qualified `this` expression.
 
 <JavaCoreLab id="enclosing" />
 
-#### 4.20.4 Your original `java1` and `temp.fun1()` program
+<Doubts>
 
-This example appears on page 8 of your PDF and is especially interesting because it demonstrates a Java-version-specific rule.
+<Doubt title="If I assign outer to a new object, does inner follow it?">
 
-Here is your original code, formatted without changing the class names or structure.
+No. The enclosing instance was selected during construction. Reassigning the local changes only that local. Create another inner instance for the new owner.
 
-java1.java
+</Doubt>
+
+<Doubt title="Can an editor keep a closed screen alive?">
+
+Yes. A registry can reach a listener that uses the screen’s data. Unregister the listener, or make its dependencies explicit if it needs no outer object.
+
+</Doubt>
+
+</Doubts>
+
+#### 4.20.4 Can an inner class declare a static method?
+
+Try `temp.fun1()` below before constructing either class. Read `fun1()` as a call in java1 and `temp.fun1()` as a call qualified by the member type.
 
 <Download id="java1" />
 
@@ -211,11 +223,13 @@ class jav {
 }
 ~~~
 
-I compiled this original example using `javac --release 17` and executed it.
+~~~text
+a
+b
+10
+~~~
 
-Veri`fi`ed output `a` `b` `10`
-
-### Why does this program work?
+The first call prints a. The second prints b without creating a `temp` or a `java1` instance. Reading `jav.var` triggers the appropriate initialization and yields 10.
 
 The `temp` class is a non-static member inner class.
 
@@ -223,35 +237,25 @@ Before Java 16, inner classes were subject to strict restrictions on static memb
 
 Starting with Java 16, those restrictions were relaxed.
 
-Therefore, this original code is valid under Java 17. \[Chapter 8. Classes\]
+Java 17 accepts this declaration. The member class itself is still non-static. An instance method would need a receiver, and a static method cannot refer to `java1.this`. [JLS §8.1.3](https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html#jls-8.1.3)
 
-The following call:
+The names `java1`, `temp` and `jav` are legal. Conventional type names such as `JavaDemo`, `Temp` and `Jav` make calls easier to distinguish from variables.
 
-~~~java
-temp.fun1();
-~~~
+<Remember>
 
-invokes a static method. It does not create a `temp` instance and does not require a
+outer.new Inner() chooses the owner. This inner object has its own this. Outer.this selects the enclosing instance. A static member call needs neither.
 
-`java1` instance.
+</Remember>
 
-### One more detail about your class names
+<Interview title="Why can a static method in an inner class compile on one build and fail on another?">
 
-The names `java1` , `temp` and `jav` are legal Java identifiers.
+**What would you check?** Compare the source or release target, including the IDE language level. **Can the method touch the outer object?** Pass it explicitly.
 
-However, professional Java naming conventions prefer:
+**Best interview answer**
 
-~~~text
-JavaDemo
+The rule changed in Java 16. With a Java 17 target this inner class can declare a static method, and I can invoke it through the type name. That changes what members can be declared. It doesn’t give a static method a receiver or an enclosing instance. If the method needs a specific outer object, I’d accept it as a parameter or use an instance method.
 
-Temp
-
-Jav
-~~~
-
-Your code is preserved because understanding its actual behavior matters more than changing its names.
-
-A member inner class is associated with a particular enclosing object. Its methods can use members of that enclosing instance. The relationship is especially useful when the inner behavior depends on the surrounding object's state.
+</Interview>
 
 <ReasoningCheck>
 

@@ -1,68 +1,86 @@
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
+
+A report prints a surprising grade, and its student remains in memory after the request. Use the same diagram to explain both symptoms.
+
+**Interview definition.** An alias is another reference to the same object. Retention depends on whether a live path still reaches that object after a call returns. A <Term title="class mirror" href="#section-4-5" lesson="4.5 · Class metadata and mirrors">The heap object representing a loaded class. On HotSpot it also holds that class’s static field values.</Term> can provide such a path.
+
+### Predict the grade and draw the surviving path
+
+~~~java filename=Report.java verify
+public class Report {
+    static class Student { int marks = 70; }
+    static Student latest;
+    static void publish(Student copy) {
+        latest = copy;
+        copy.marks += 5;
+        copy = new Student();
+    }
+    public static void main(String[] args) {
+        Student first = new Student();
+        publish(first);
+        first = null;
+        System.out.println(latest.marks);
+        latest = null;
+    }
+}
+~~~
+
+~~~text
+75
+~~~
+
+~~~text
+During publish     first → A ← copy
+                            ↑
+                          latest
+After return       first → A ← latest
+After first clears         A ← latest
+After latest clears        A   eligible
+~~~
+
+The new student assigned to `copy` never enters `latest`. The temporary reference vanishes when the call returns at the latest. The caller reads the changed field of A through the live class.
+
+<Doubts>
+
+<Doubt title="Would a second publish call retain every previous student?">
+
+A single slot replaces the previous reference. Unless other paths survive, it can retain only the current student. A list that appends every publication has different behavior.
+
+</Doubt>
+
+<Doubt title="Does a static nested Student make marks shared?">
+
+No. Nesting removes the enclosing Report instance requirement. Only declaring the marks field itself static would share that field across students of this class.
+
+</Doubt>
+
+</Doubts>
+
 <Revision />
 
-### Chapter coverage and quality review
+### Check the rules at their source
 
-### Source integration
+[JVM runtime areas and frames](https://docs.oracle.com/javase/specs/jvms/se17/html/jvms-2.html) · [Loading and linking](https://docs.oracle.com/javase/specs/jvms/se17/html/jvms-5.html) · [HotSpot GC tuning](https://docs.oracle.com/en/java/javase/17/gctuning/) · [Reference API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/ref/package-summary.html)
 
-| Topic | Treatment |
-| --- | --- |
-| Original stack and heap notes | Preserved and expanded |
-| Original static-memory explanation | Technically corrected |
-| Primitive and wrapper memory | Preserved and corrected |
-| Class metadata and method storage | Detailed expansion |
-| Garbage collection fundamentals | Expanded |
-| GC algorithms and collectors | New material |
-| Reachability and reference strengths | New material |
-| Memory leaks and error diagnosis | New material |
-| JVM diagnostic tools | New practical material |
-| Packages | Completed |
-| Imports, classpath and JARs | Added |
-| Java modules | Supplementary introduction |
-| Original access specifier examples | Preserved |
-| Original `java1` and `temp` program | Compiled and verified |
-| All four nested-class categories | Completed |
-| Class and instance initialization | Expanded |
-| MemoryLab practical project | Implemented and executed |
+[Diagnostic tools](https://docs.oracle.com/en/java/javase/17/troubleshoot/diagnostic-tools.html) · [jcmd](https://docs.oracle.com/en/java/javase/17/docs/specs/man/jcmd.html) · [Packages](https://docs.oracle.com/javase/specs/jls/se17/html/jls-7.html) · [Classes](https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html) · [Execution](https://docs.oracle.com/javase/specs/jls/se17/html/jls-12.html)
 
-### Verification reported by the PDF author
+[Next chapter · Strings, Wrappers and Generics](/library/java/core-java/strings-wrappers-and-generics)
 
-The PDF attributes the following checks to a selected OpenJDK 21 run targeting Java 17.
+<Remember>
 
-| Check | Reported result |
-| --- | --- |
-| Original java1.java program | Passed |
-| FrameDemo compilation and bytecode inspection | Passed |
-| Class loading without initialization | Passed |
-| Multi-file package application | Passed |
-| NestedLab execution | Passed |
-| Generated nested class files | Passed |
-| MemoryLab bounded mode | Passed |
-| MemoryLab growing mode | Passed |
-| Live jcmd heap inspection | Passed |
-| Native Memory Tracking | Passed |
-| Live object-class histogram | Passed |
+Name the owner of each variable. Give each new object an identity. Copy arrows on assignment. Cross out finished frames. Trace the paths that remain.
 
-The author distinguishes these checks from the remaining standalone snippets. This handbook reports its independent compiler, runtime and browser checks separately. Browser labs use educational models.
+</Remember>
 
-### Official reference material
+<Interview title="Would this implementation safely publish the latest grade for each student?">
 
-[docs.oracle.com](https://docs.oracle.com/javase/specs/jvms/se17/html/jvms-2.html)
+**What is the logical bug?** There is one global slot. Requests overwrite each other. **What might improve it?** Choose request-local state or a keyed store with explicit ownership, expiry and safe concurrent access.
 
-[docs.oracle.com](https://docs.oracle.com/en/java/javase/17/gctuning/)
+**Best interview answer**
 
-[docs.oracle.com](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/ref/package-summary.html)
+The example is useful for tracing references, but the latest field belongs to the class. Two different requests could overwrite each other’s result, and sharing a mutable Student introduces visibility and coordination concerns. I’d return a result to the caller if it belongs to one request. If later readers need it, I’d store immutable results by student ID and define who removes them.
 
-[docs.oracle.com](https://docs.oracle.com/en/java/javase/17/troubleshoot/diagnostic-tools.html)
-
-[docs.oracle.com](https://docs.oracle.com/en/java/javase/17/docs/specs/man/jcmd.html)
-
-[docs.oracle.com](https://docs.oracle.com/javase/specs/jls/se17/html/jls-7.html)
-
-[docs.oracle.com](https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html)
-
-[docs.oracle.com](https://docs.oracle.com/javase/specs/jls/se17/html/jls-12.html)
-
-[Next chapter: Strings, Wrappers and Generics](/library/java/core-java/strings-wrappers-and-generics)
+</Interview>
 
 Make a sketch of one Java thread, its active frames, a heap object referenced by a local variable, and the metadata used for its class. Trace a method call, assignment of an alias and return.
 

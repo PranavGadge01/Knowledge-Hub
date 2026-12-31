@@ -1,6 +1,8 @@
-A local class is declared within a block, commonly inside a method.
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
 
-It is useful when a type is only required within a particular operation.
+A report needs a helper for one method only. It also needs the student name supplied to that call. A local class gives the helper a name without adding it to the whole service.
+
+**Interview definition.** A local class is declared inside a block. An ordinary local class can <Term title="capture" href="#section-4-3" lesson="4.3 · Frame lifetime">Keep a value from the surrounding code for later use. A report can keep a copy of the reference to a student even after the creating frame disappears.</Term> final or effectively final local variables and parameters.
 
 ~~~java
 class Outer {
@@ -72,13 +74,7 @@ Amit
 40
 ~~~
 
-The local class accesses:
-
-An enclosing instance field.
-
-A method parameter.
-
-A local variable.
+`college` comes from the enclosing instance. `name` is a parameter and `passingMarks` is a local. Change only the college field before printing and the report reads the updated field.
 
 #### 4.21.2 Final and effectively final variables
 
@@ -122,6 +118,22 @@ void show() {
 
 Because marks was reassigned, it is not effectively final.
 
+<Doubts>
+
+<Doubt title="Why is the assignment to 50 a problem if it happens before construction?">
+
+The variable already has an initializer. Assigning to it again disqualifies it from effective finality. Capture a new variable holding the final score.
+
+</Doubt>
+
+<Doubt title="Can a local variable be assigned just once inside an if?">
+
+Yes, if every path that reaches its use definitely assigned it exactly once and the other capture rules hold. An initializer at the declaration is optional.
+
+</Doubt>
+
+</Doubts>
+
 #### 4.21.3 Why does Java restrict captured local variables?
 
 Consider:
@@ -158,7 +170,7 @@ task.run();
 
 The `createTask()` invocation has already completed by the time `run()` is invoked.
 
-How can it still access number?
+When the task runs, it prints `100` using the captured value.
 
 The compiler can capture the local variable's value and store that value as part of the created object.
 
@@ -168,27 +180,41 @@ The local object does not need to keep the entire original method invocation ali
 
 ### Can we modify an object through a captured final reference?
 
-Yes, if the referenced object is mutable.
-
-~~~java
-int[] counter = {0};
-
-class Task {
-
-    void increment() {
-
-        counter[0]++;
+~~~java filename=Capture.java verify
+public class Capture {
+    public static void main(String[] args) {
+        int[] counter = {0};
+        class Task {
+            void increment() { counter[0]++; }
+        }
+        new Task().increment();
+        new Task().increment();
+        System.out.println(counter[0]);
     }
 }
 ~~~
 
-The variable `counter` itself is effectively final because it is never reassigned.
+~~~text
+2
+~~~
 
-Modifying an array element does not reassign that reference.
+Both tasks reach the same array through copied references. Replacing `counter` with another array anywhere after its initializer would break effective finality. Updating element zero does not reassign the variable. Concurrent increments would still need coordination.
 
-This distinction is useful when studying lambdas, but mutable captured state also requires caution in concurrent applications.
+<Remember>
 
-A local class is declared inside a block such as a method body. It can be given behavior and instantiated while its name is in scope. It may capture local variables that are final or effectively final.
+Scope limits where a class name is usable. Reachability controls how long the object lives. A captured reference can lead to mutable state.
+
+</Remember>
+
+<Interview title="How can a task run after the creating method returns?">
+
+**Is the old frame preserved?** No. **Is the referenced Student frozen?** Its fields can still change unless the object itself enforces immutability.
+
+**Best interview answer**
+
+The task can carry the values it needs out of the creating method. A captured int gives it a value such as 100. Capturing a Student gives it a copy of a reference to the same student. The method’s frame can disappear while that task stays reachable. Effective finality restricts reassigning the local variable, so I’d copy the data explicitly if the report needs a snapshot.
+
+</Interview>
 
 <ReasoningCheck>
 

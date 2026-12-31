@@ -1,10 +1,60 @@
-### What is memory management?
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
 
-Memory management is the process of allocating, tracking, using and reclaiming memory required by a running program.
+import { StudentTrace } from '../../../../../components/interactive/java-core/StudentTrace'
 
-Whenever an application creates an object, declares a variable, invokes a method or loads a class, some form of runtime storage may be required.
+Two screens show the same student. If one screen closes, can Java reuse that student’s memory? First check whether the other screen can still get to the record.
 
-Without effective memory management, an application would eventually exhaust the available resources.
+**Interview definition.** Memory management allocates, tracks and reclaims runtime storage. Java’s garbage collector can recover ordinary heap objects once they become <Term title="unreachable" href="#section-4-8" lesson="4.8 · Roots and reachability">No continuing computation can reach the object through a live path. A saved entry in a shared list can keep a student reachable even after a request ends.</Term>.
+
+### Follow one student through a request
+
+In `Student a = new Student(70)`, `Student` names the reference type. `a` is a variable. `new` creates an instance and `Student(70)` invokes the constructor to initialize it. The assignment stores the resulting reference in `a`. Splitting declaration and assignment below makes the gap visible.
+
+`marks` belongs to one student. `static count` counts constructions here, and `static saved` lets the live class keep one student. `bonus()` adds five to its receiver. Which object does `b` select?
+
+~~~java filename=Student.java
+public class Student {
+  static int count;
+  static Student saved;
+  int marks;
+  Student(int marks) {
+    this.marks = marks;
+    count++;
+  }
+  void bonus() { marks += 5; }
+  public static void main(String[] args) {
+    Student a;
+    a = new Student(70);
+    Student b = a;
+    b.bonus();
+    System.out.println(a.marks + " " + count);
+    saved = b;
+    b = null;
+    a = null;
+    saved = null;
+  }
+}
+~~~
+
+<StudentTrace />
+
+The trace follows source statements and treats locals as live until cleared. A and B label identities, independent of physical addresses. The stack shows active calls, the heap shows instances and the class object, and Metaspace holds class descriptions in HotSpot. The trace omits library calls and temporary operands. A real JVM can establish last use sooner.
+
+<Doubts>
+
+<Doubt title="Why does copying b leave count unchanged?">
+
+`Student b = a` copies a reference. Only `new Student(70)` invokes the constructor here. The first version prints `75 1`. Change line 13 to construct a second student and only its marks change. Printing the first now gives `70 2`.
+
+</Doubt>
+
+<Doubt title="Does clearing saved erase the student?">
+
+It removes one path. With no other path the student can be collected later. The final step shows a possible collection, even though this short program could exit without one.
+
+</Doubt>
+
+</Doubts>
 
 #### 4.1.1 Manual vs automatic memory management
 
@@ -23,24 +73,10 @@ if (number != NULL) {
 In Java, we usually create objects without explicitly freeing their memory.
 
 ~~~java
-Student student = new Student();
+Student student = new Student(70);
 ~~~
 
-The JVM manages ordinary object allocation and reclamation through its memory- management mechanisms and garbage collector.
-
-C — Manual memory management
-
-Java — Managed memory
-
 <SourceFigure src="/assets/java/memory-and-types/page-7-figure-1.webp" description={"malloc(); new Object(); Use allocated memory; Object becomes unreachable; free(); GC may reclaim memory"} width={951} height={542} />
-
-Programmer explicitly releases dynamically
-
-Garbage collection manages ordinary object
-
-allocated memory.
-
-reclamation.
 
 | Manual memory management | Java managed memory |
 | --- | --- |
@@ -50,41 +86,35 @@ reclamation.
 | Greater direct control | Greater abstraction and safety |
 | Memory leaks are possible | Memory leaks are still possible |
 
-### Important correction from your original notes
+### What the collector cannot decide
 
-Your PDF states that preventing memory leaks is one of the JVM's responsibilities and that the programmer does nothing manually.
-
-This is only partially correct.
-
-The JVM handles ordinary object memory reclamation, but it cannot automatically determine whether an object that remains reachable is still useful to your business logic. For example:
+A cache that retains every uploaded transcript can keep yesterday’s files reachable forever. Imagine this field inside a service using `java.util.List` and `java.util.ArrayList`.
 
 ~~~java
 static List<byte[]> cache = new ArrayList<>();
 ~~~
 
-If an application keeps adding data to this list indefinitely, the objects may remain reachable forever.
+Set a size or expiry policy, remove unused listeners and stop workers when their owner shuts down. Close files, sockets and database connections promptly with try-with-resources. Waiting for memory reclamation can leave those resources unavailable to the next request.
 
-The garbage collector cannot safely remove those objects merely because the programmer no longer needs them.
+<Remember>
 
-Automatic memory management does not mean automatic memory-leak prevention.
+A variable holds a value. Copying a reference adds a path. Losing the last path permits reclamation. External resources still need a close policy.
 
-Developers must still manage:
+</Remember>
 
-Unnecessary object references.
+<Interview title="A request finished. Why is its transcript still in memory?">
 
-Cache size and expiration.
+**Would setting the request variable to null fix it?** Only if that removes the last live path. **Would a collection help?** A live cache still owns its entries.
 
-Collection growth.
+**Best interview answer**
 
-Thread and listener lifecycles.
+I’d follow the reference from the service down to the transcript. Returning from the handler removes its frame, but a cache can still hold the same object. The collector has to preserve data the application can reach. I’d check who owns the cache, give it a size or time limit and compare retained entries under the same workload. I’d close any open file separately.
 
-Database connections, files and network resources.
-
-Memory management answers how execution gets storage and how that storage can be reused. Java tracks reachable objects automatically, which reduces manual deallocation work. The program still controls the references it keeps and the resources it opens.
+</Interview>
 
 <ReasoningCheck>
 
-Follow `Student s = new Student();` from requesting an instance to storing the reference. If s is the final strong-reference path to the object and that path disappears, the object becomes eligible for collection. Explain why eligibility is separate from immediate reclamation.
+Follow `Student s = new Student(70);` from requesting an instance to storing the reference. If s is the final strong-reference path to the object and that path disappears, the object becomes eligible for collection. Explain why eligibility is separate from immediate reclamation.
 
 <ReasoningAnswer>
 

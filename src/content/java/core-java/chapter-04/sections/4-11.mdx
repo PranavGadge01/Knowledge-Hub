@@ -1,8 +1,8 @@
-### What is a garbage collector?
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
 
-A garbage collector is a concrete JVM memory-management implementation that applies collection algorithms and policies.
+An overnight grade export needs to finish by dawn. A student looking up a result cares about the slowest requests. The same amount of collection work can feel very different in those two applications.
 
-Algorithms explain how collection operations work. Collectors determine how these operations are combined and scheduled.
+**Interview definition.** A garbage collector implements a set of algorithms and policies for reclaiming heap space. Its design trades pause time against throughput, CPU use and spare memory.
 
 #### 4.11.1 Important performance terminology
 
@@ -22,7 +22,7 @@ Concurrent and parallel do not mean the same thing.
 
 <SourceFigure src="/assets/java/memory-and-types/page-50-figure-1.webp" description={"Serial stop-the-world; Application; GC; Parallel stop-the-world; Application; GC; Mostly concurrent; Application; GC; Conceptual timeline, not measured GC pause durations. Mostly concurrent collectors still have"} width={951} height={524} />
 
-some pause phases.
+Parallel work uses several workers. Concurrent work overlaps application execution. A concurrent collector can still pause the application for particular phases.
 
 #### 4.11.2 Serial GC
 
@@ -54,9 +54,7 @@ It divides the heap into regions rather than requiring the young and old generat
 
 <SourceFigure src="/assets/java/memory-and-types/page-51-figure-1.webp" description={"Illustrative G1 regions labeled E for Eden, S for Survivor, O for Old, H for Humongous and F for Free."} width={951} height={615} />
 
-H — Humongous
-
-F — Free
+In the region map, H means humongous and F means free.
 
 G1 can perform concurrent marking, young collections and mixed collections that include selected old regions.
 
@@ -126,17 +124,56 @@ When its available heap is exhausted, the application cannot continue allocating
 | Parallel | Throughput | Available |
 | G1 | Balance between throughput and pause goals | Available, typical server default |
 | ZGC | Low pause latency | Available on supported configurations |
-| Shenandoa h | Low pause latency | Distribution-dependent |
+| Shenandoah | Low pause latency | Distribution-dependent |
 | Epsilon | Allocation without reclamation | Experimental, build-dependent |
 | CMS | Historical concurrent collection | Removed |
 
-These collector descriptions follow the Java 17 baseline rather than assuming the latest JDK uses identical implementations. \[Java Platform, Standard Edition HotSpot Virtual Machine Garbage Collection Tuning Guide, Release 17; Available Collectors; Garbage-First (G1) Garbage Collector\]
+These choices use Java 17 as the baseline. [HotSpot collector guide](https://docs.oracle.com/en/java/javase/17/gctuning/available-collectors.html)
 
 <JavaCoreLab id="collector" />
 
-Do not choose a collector solely based on popularity or theoretical benchmarks. Measure the application under its actual resource limits and workload.
+### Verify which collector ran
 
-A garbage collector chooses how to balance throughput, pause duration and memory overhead. A stop-the-world phase pauses relevant application execution, whereas concurrent work can overlap with application activity and requires coordination.
+Use the same compiled MemoryLab from 4.24 in two separate processes. Press Enter when each run finishes its allocation loop.
+
+~~~bash
+java -Xms64m -Xmx64m -XX:+UseParallelGC -Xlog:gc -cp . MemoryLab bounded 40
+java -Xms64m -Xmx64m -XX:+UseG1GC -Xlog:gc -cp . MemoryLab bounded 40
+~~~
+
+Look for `Using Parallel` or `Using G1` in the startup log. Both runs should keep eight blocks at round 40. A short run may show no collection at all. This verifies selection and <Term title="retained payload" href="#section-4-24" lesson="4.24 · MemoryLab">The bytes the application deliberately keeps. Eight arrays of 256 KiB account for 2 MiB before headers and other heap objects.</Term>. A latency comparison requires representative traffic, warm-up and repeated measurements.
+
+<Doubts>
+
+<Doubt title="Is a 200 ms G1 pause goal a deadline?">
+
+No. A target influences scheduling. Check actual pause distributions and end-to-end request latency.
+
+</Doubt>
+
+<Doubt title="Does a concurrent collector do its work for free?">
+
+It competes with application threads for CPU and needs space while the application continues allocating. Check both limits before changing collectors.
+
+</Doubt>
+
+</Doubts>
+
+<Remember>
+
+Select for a measured workload. Parallel describes workers. Concurrent describes overlap. A pause target expresses a goal.
+
+</Remember>
+
+<Interview title="Would you choose the same collector for an API and a batch job?">
+
+**How would you decide?** For an API measure slow requests, such as the 99th percentile. For a batch compare completed work per unit time at equal CPU and memory limits.
+
+**Best interview answer**
+
+I’d define the service target first. For a batch process I’d compare throughput with Parallel GC and the existing baseline. For a latency-sensitive API I’d start with measured G1 behavior and evaluate a supported low-pause collector if pauses dominate. I’d hold traffic and resource limits constant and check tail latency, allocation rate and CPU together before recommending a change.
+
+</Interview>
 
 <ReasoningCheck>
 

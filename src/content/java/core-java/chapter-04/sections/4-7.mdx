@@ -1,10 +1,12 @@
-Class loading was introduced in Chapter 1. We will now focus on its relationship to memory and initialization.
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
 
-When a JVM needs a class, it must obtain its binary representation and prepare it for use.
+A school plugin has an expensive static initializer. A scanner needs to inspect its type without starting it. The JVM separates obtaining a class from running its setup code.
+
+**Interview definition.** Loading creates the runtime type from its binary representation. Linking checks it, prepares static storage and resolves symbolic references, possibly lazily. Initialization executes the class’s static initialization logic on qualifying active use.
 
 <SourceFigure src="/assets/java/memory-and-types/page-32-figure-1.webp" description={"Loading; Obtain class binary and define runtime class; Verification; Check class-file structural and type safety; Preparation; Create static fields and assign default values; Resolution; Resolve symbolic references as required; Initialization; Execute class initialization logic"} width={951} height={769} />
 
-Verification, preparation and resolution belong to linking. Resolution can be performed lazily, so not all symbolic references need to be resolved before initialization.
+During preparation ordinary static fields receive defaults. In this example `timeout` starts at zero. The assignment to 30 runs during initialization. A <Term title="constant variable" href="#section-4-23" lesson="4.23 · Initialization order">A final primitive or String initialized with a constant expression. A client can embed LIMIT directly in its own bytecode.</Term> follows special rules.
 
 #### 4.7.1 Class loaders
 
@@ -55,7 +57,7 @@ The `null` for String represents bootstrap loading in this API. It does not mean
 
 #### 4.7.2 Loading does not always mean initialization
 
-Consider:
+Predict when the initializer’s message appears. Does merely finding the class run its code?
 
 <Download id="class-init-demo" />
 
@@ -100,15 +102,23 @@ Config initialized
 30
 ~~~
 
-Why?
+The compiler can embed 100 into the caller. The `false` argument to `Class.forName` then requests loading without initialization. Reading `timeout` finally requires initialization and prints the message before 30.
 
-`LIMIT` is a compile-time constant variable. Reading it does not ordinarily trigger
+<Doubts>
 
-Config's initialization.
+<Doubt title="What if LIMIT is final but assigned by a method?">
 
-`Class.forName()` with `initialize = false` requests loading without initialization.
+With `static final int LIMIT = readLimit()` it is no longer a constant variable. The first read now triggers initialization, so the initializer message precedes the value.
 
-Reading the non-constant static field `timeout` triggers initialization before its value is used.
+</Doubt>
+
+<Doubt title="Why did my client keep the old limit after an upgrade?">
+
+The old value can be present in the client’s bytecode. Recompile the client or expose a method when consumers must see a changing setting.
+
+</Doubt>
+
+</Doubts>
 
 <JavaCoreLab id="class-loading" />
 
@@ -130,7 +140,7 @@ Common initialization triggers include:
 
 Class initialization is synchronized by the JVM so that concurrent requests normally observe the completed initialization or its failure.
 
-For class initialization, superclass initialization and certain relevant superinterface initialization rules also apply. \[Chapter 12. Execution\]
+Before a class initializes, the JVM initializes its superclass and relevant superinterfaces that declare default methods. [JLS §12.4](https://docs.oracle.com/javase/specs/jls/se17/html/jls-12.html#jls-12.4)
 
 #### 4.7.4 Class unloading
 
@@ -138,21 +148,23 @@ Classes do not necessarily remain in memory for the entire lifetime of a JVM.
 
 A class may be unloaded when its defining class loader can be reclaimed, subject to JVM rules and collector behavior.
 
-This matters in:
+A server can reload a plugin through a new loader. If a callback, proxy cache or long-lived thread still reaches the previous loader, its classes can remain loaded. Development hot reload and repeated redeployments can expose this as growing Metaspace usage.
 
-Application-server redeployments.
+<Remember>
 
-Plugin-based applications.
+Load the type. Link its structure. Run its initializer on active use. A constant embedded in a client can bypass the last step.
 
-Dynamic proxy generation.
+</Remember>
 
-Development hot-reload mechanisms.
+<Interview title="Can two plugins share a binary name but fail a cast?">
 
-If an obsolete class loader remains reachable, classes and metadata associated with it may remain retained.
+**What defines the type?** Binary name plus defining loader for ordinary classes. **How do they exchange data?** Put a shared contract in a common parent loader.
 
-This is one way a Java application can develop a Metaspace leak.
+**Best interview answer**
 
-A class definition must become available before Java can use its fields and methods normally. Loading obtains the definition, linking verifies and prepares it and resolves symbolic references as needed, and initialization executes the class initialization actions.
+A class name alone doesn’t identify a runtime type. If each plugin defines its own copy of Student, their instances can be incompatible even with identical class files. I’d inspect the defining loaders on both sides of the cast. For a shared API I’d arrange for both plugins to obtain the interface from the same parent and exchange objects through that interface.
+
+</Interview>
 
 <ReasoningCheck>
 

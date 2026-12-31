@@ -1,6 +1,8 @@
-The Java Virtual Machine Specification defines several logical runtime data areas.
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
 
-It is important to distinguish these specification-defined areas from the particular way a JVM implementation such as HotSpot stores them physically. \[Chapter 2. The Structure of the Java Virtual Machine\]
+Two teachers can run the same grading method at different points while looking at one shared student record. Each needs a place to resume. Both need access to the same object.
+
+**Interview definition.** JVM runtime data areas organize execution state by lifetime and ownership. A thread has its own stack and program counter. Threads share the heap and Method Area. These are logical responsibilities, independent of a particular machine layout.
 
 <SourceFigure src="/assets/java/memory-and-types/page-9-figure-1.webp" description={"JVM runtime data areas; Shared between threads; Heap; Method Area; Instances and arrays; Class structures; Thread 1; Thread 2; PC register; PC register; JVM stack; JVM stack; Native method stack*; Native method stack*"} width={951} height={860} />
 
@@ -17,7 +19,29 @@ It is important to distinguish these specification-defined areas from the partic
 | PC register | Per thread | Current JVM instruction tracking |
 | Native method stack | Typically per thread, when implemented | Native method execution support |
 
-HotSpot additionally uses implementation-specific memory structures, including Metaspace, the JIT Code Cache, garbage collector bookkeeping and other native allocations.
+### From a source file to one update
+
+`javac` in the JDK (development tools plus runtime) compiles `Student.java` into bytecode in `Student.class`. The runtime environment supplies libraries and a JVM. The JVM loads and links the class, initializes it when required and enters `main`. HotSpot can interpret bytecode and later compile busy paths to native code.
+
+Run this smaller version with `javac --release 17 AreaTrace.java` and `java AreaTrace`.
+
+~~~java filename=AreaTrace.java verify
+public class AreaTrace {
+    int marks = 70;
+    void bonus() { marks += 5; }
+    public static void main(String[] args) {
+        AreaTrace student = new AreaTrace();
+        student.bonus();
+        System.out.println(student.marks);
+    }
+}
+~~~
+
+~~~text
+75
+~~~
+
+During `bonus`, the active <Term title="frame" href="#section-4-3" lesson="4.3 · Stack frames">The execution state for one call. A bonus invocation has a receiver and temporary values used while adding five.</Term> contains a reference to the receiver. The heap object holds the 70. An instruction reads the field, another adds 5, and a store changes the field. The caller reads 75 after the frame goes away. See those instructions with `javap -c AreaTrace`.
 
 #### 4.2.1 Program Counter register
 
@@ -25,17 +49,9 @@ Each JVM thread has its own program counter.
 
 Suppose two threads execute different methods simultaneously.
 
-Thread 1
-
-Thread 2
-
 <SourceFigure src="/assets/java/memory-and-types/page-10-figure-1.webp" description={"Two threads have their own PCs. Thread 1 points at iadd and thread 2 points at getfield."} width={951} height={411} />
 
-For a non-native method, the PC register contains the address of the JVM instruction currently being executed.
-
-For a native method, its value is undefined under the JVM specification.
-
-It should not be confused with a Java source-code line number.
+The PC identifies the executing JVM instruction for a non-native method. Several instructions can come from a single line. For a native method the JVM specification leaves the PC value undefined.
 
 #### 4.2.2 Native method stack
 
@@ -49,9 +65,37 @@ Such a declaration does not contain an ordinary Java method body. Its implementa
 
 Native execution can be used for operating-system services, existing native libraries and lower-level operations.
 
-Native memory problems are particularly important because they may occur even when the Java heap is not full.
+<Doubts>
 
-The JVM specification defines logical memory areas because classes, active method calls and objects need different kinds of state. A frame tracks one invocation, the heap contains logical object and array storage, and class-related structures support method and class resolution.
+<Doubt title="Is every native allocation on a native method stack?">
+
+No. An implementation can use a native stack for calls into native code. HotSpot also allocates class metadata, generated instructions and collector bookkeeping outside the Java heap.
+
+</Doubt>
+
+<Doubt title="Where does a direct network buffer fit?">
+
+`java.nio.ByteBuffer.allocateDirect(1024)` returns a Java buffer object. Its data can live outside the ordinary heap. A healthy heap graph alone cannot rule out process memory pressure.
+
+</Doubt>
+
+</Doubts>
+
+<Remember>
+
+Per thread, follow the instruction and active calls. Across threads, follow the shared object and its class. For a process limit, include native memory.
+
+</Remember>
+
+<Interview title="Can two threads have the same PC and different local values?">
+
+**What if both update the same student?** The local receiver values can point to the same object. Separate frames supply no mutual exclusion.
+
+**Best interview answer**
+
+Yes. Both threads can reach the same bytecode instruction while executing separate invocations. Each has its own program counter and frames. A local reference in either frame can lead to shared heap data. If two teachers both read 70 and write back 75, one bonus may be lost. I’d coordinate updates to that shared field independently of how the JVM arranges the stacks.
+
+</Interview>
 
 <ReasoningCheck>
 

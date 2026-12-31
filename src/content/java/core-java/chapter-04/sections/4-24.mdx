@@ -1,39 +1,23 @@
-CHAPTER 4 MINI PROJECT MemoryLab
+import { Doubt, Doubts, Interview, Remember, Term } from '../../../../../components/content/Tutor'
 
-Real JVM memory-retention and diagnostic experiment
+A school service allocates a transcript buffer for each request. What changes if it keeps the latest eight instead of the entire history?
 
-Allocation
-
-Retention
-
-Repeated creation of byte arrays
-
-Bounded vs growing collection
-
-Monitoring
-
-Diagnostics MemoryMXBean and process ID
-
-jcmd, GC logs and NMT
-
-Unlike our previous projects, this program is designed specifically to help us observe JVM memory behavior.
-
-We will simulate an application that processes repeated requests.
-
-Each request creates a byte array with a payload size of 256 KiB.
-
-There will be two operating modes:
+**Interview definition.** Allocation measures how much storage is requested over time. Retention measures what remains reachable. This experiment holds each payload at 256 KiB, changes the retention policy and samples <Term title="used heap" href="#section-4-15" lesson="4.15 · Heap measurements">The heap space reported as occupied at the sampling instant. It can include arrays already waiting for reclamation.</Term>.
 
 | Mode | Behavior |
 | --- | --- |
 | `bounded` | Retains at most eight arrays after each request |
 | `grow` | Retains every allocated array until explicitly cleared |
 
-By comparing these modes, we can distinguish the total allocation rate from the amount of data the application keeps reachable.
+### Make a prediction before running Java
+
+Follow the path `MemoryLab.class → retained → deque → byte[]`. A deque is a collection with two ends. Each request adds at the back. Bounded mode removes the oldest item from the front if the new size exceeds eight. Predict the payload at round 40 in each mode.
+
+<JavaCoreLab id="memory-lab" />
+
+The browser models a 32 MiB payload area. Try both policies from reset. Clear the collection and then simulate collection. The first action removes paths. The second reuses space. Its fixed capacity and refusal counter belong to the simulation.
 
 #### 4.24.1 Complete runnable code
-
-MemoryLab.java
 
 <Download id="memory-lab" />
 
@@ -131,7 +115,7 @@ javac --release 17 MemoryLab.java
 ### Experiment 1 — Bounded retention
 
 ~~~bash
-java -Xms16m -Xmx64m -XX:+UseG1GC MemoryLab bounded 80
+java -Xms16m -Xmx64m -XX:+UseG1GC -cp . MemoryLab bounded 80
 ~~~
 
 The application allocates 80 arrays during the experiment.
@@ -149,7 +133,7 @@ The remaining arrays become eligible for garbage collection, assuming no other l
 ### Experiment 2 — Growing retention
 
 ~~~bash
-java -Xms16m -Xmx64m -XX:+UseG1GC MemoryLab grow 80
+java -Xms16m -Xmx64m -XX:+UseG1GC -cp . MemoryLab grow 80
 ~~~
 
 Now every array remains reachable through the static collection.
@@ -166,50 +150,60 @@ This experiment demonstrates the kind of object retention that can eventually be
 
 Calculated retained array payload from the program logic, excluding object headers and all other heap allocations.
 
-#### 4.24.3 Actual verified program execution
+#### 4.24.3 Read a real pair of samples
 
-The PDF author reports compiling the program on OpenJDK 21, targeting Java 17, and running both modes for 20 rounds.
+Here is one local HotSpot 21 run with `-Xmx64m` and a Java 17 compilation target. Run `java -Xmx64m -cp . MemoryLab bounded 40` and repeat with `grow 40` to compare the policies.
 
-Test 1 — Bounded mode
+| Mode at round 40 | Retained arrays | Payload | Sampled heap used |
+| --- | --- | --- | --- |
+| bounded | 8 | 2.00 MiB | 15.00 MiB |
+| grow | 40 | 10.00 MiB | 15.00 MiB |
+
+Both processes allocated 10 MiB of array data. The first dropped its references to 32 arrays. Used heap can still include those arrays, object headers and other activity. Expect the retained counts, with different heap readings possible on each run.
+
+<Doubts>
+
+<Doubt title="Why sample every ten rounds?">
+
+The condition `i % 10 == 0` prints when division by ten leaves no remainder. A nine-round run can finish without printing a sample.
+
+</Doubt>
+
+<Doubt title="Does pressing Enter free exactly 2 MiB?">
+
+It clears the deque. Expect `Retained blocks: 0`. The time of collection and the memory returned to the operating system are independent observations.
+
+</Doubt>
+
+</Doubts>
+
+#### 4.24.4 Compare a different run
+
+<details className="technical-details">
+<summary>Round 10 and 20 samples from another process pair</summary>
+
+**Bounded**
 
 `round=10 retained=8 payload=2.00 MiB heapUsed=4.05 MiB` `round=20 retained=8 payload=2.00 MiB heapUsed=7.05 MiB`
 
 `Holding for inspection; press Enter to clear.` `Retained blocks: 0`
 
-Test 2 — Growing mode
+**Growing**
 
 `round=10 retained=10 payload=2.50 MiB heapUsed=4.05 MiB` `round=20 retained=20 payload=5.00 MiB heapUsed=7.05 MiB`
 
 `Holding for inspection; press Enter to clear.` `Retained blocks: 0`
 
-### Interesting observation
+The same pattern can occur at smaller sample sizes. Two similar readings alone cannot establish equal retention.
 
-Both runs reported the same heap usage at rounds 10 and 20, despite retaining different numbers of arrays.
-
-Why?
-
-Heap usage is not the same as retained live application data.
-
-In bounded mode, removed objects may still occupy heap memory until the JVM collects them. Library objects and runtime allocations also contribute to the measured heap usage.
-
-This is a practical demonstration of why you should not diagnose a memory leak from one heap-usage measurement alone.
-
-<JavaCoreLab id="memory-lab" />
-
-Try the following experiment:
-
-Select Growing mode and allocate several batches. Run simulated GC and observe that the retained payload does not decrease.
-
-Then clear the collection. The objects become unreachable, but their memory remains occupied in the simulation until the next GC.
-
-This demonstrates the difference between removing references and actually reclaiming object memory.
+</details>
 
 #### 4.24.5 Attach diagnostic tools to the real program
 
 Start the application with native memory tracking and GC logging enabled.
 
 ~~~bash
-java -Xms16m -Xmx64m -XX:NativeMemoryTracking=summary -Xlog:gc* MemoryLab bounded 80
+java -Xms16m -Xmx64m -XX:NativeMemoryTracking=summary -Xlog:gc* -cp . MemoryLab bounded 80
 ~~~
 
 The program prints its PID and pauses for input after finishing its allocation loop.
@@ -224,6 +218,8 @@ jcmd -l
 
 Use the actual PID:
 
+Use the process you launched. A histogram can pause the application and request collection. Take the heap sample first.
+
 ~~~bash
 jcmd 12345 GC.heap_info
 
@@ -232,11 +228,9 @@ jcmd 12345 GC.class_histogram
 jcmd 12345 VM.native_memory summary
 ~~~
 
-### Diagnostic results reported by the PDF author
+### Separate reserved and committed memory
 
-The PDF author reports attaching `jcmd` to the running bounded-mode application.
-
-A portion of its real diagnostic output was:
+This example snapshot comes from a bounded run. Read the heap and class metadata lines separately.
 
 ~~~text
 garbage-first heap
@@ -249,7 +243,7 @@ used 767K, committed 960K
 
 Native Memory Tracking also reported:
 
-~~~java
+~~~text
 Total: reserved=1509056KB, committed=86624KB
 
 Java Heap
@@ -282,7 +276,21 @@ This is a controlled learning experiment rather than a production cache benchmar
 
 Its reported memory usage depends on the JDK, collector, platform and execution timing.
 
-In the memory diagnostic lab, track allocations, reachability and reclamation as distinct steps. Select one object and identify all reference paths that keep it live. Remove a path and observe whether another remains.
+<Remember>
+
+At 80 requests, both modes allocate 20 MiB of array data. After the last eviction, bounded retains 2 MiB and growing retains 20 MiB. The heap sample is a third number.
+
+</Remember>
+
+<Interview title="How would you turn this lab into a regression test?">
+
+**What should the test assert?** Retained entries after each operation and after clear. **What changes with variable uploads?** Use a byte budget too.
+
+**Best interview answer**
+
+I’d keep the workload fixed and compare both policies. For every completed request I can assert that bounded mode retains at most eight arrays, while growing mode retains one per request. After clear I expect zero entries. I wouldn’t assert exact heap readings or collection times. For a real service I’d vary payload sizes, enforce a byte budget and track longer-term occupancy under comparable traffic.
+
+</Interview>
 
 <ReasoningCheck>
 
